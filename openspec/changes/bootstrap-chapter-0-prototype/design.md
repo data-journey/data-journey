@@ -41,21 +41,29 @@ data-journey/
 ### 2. Localização Multi-Idioma (PT-BR / EN / JA) e Vozes em Japonês
 
 - **Idioma base do script:** PT-BR nos arquivos `.rpy`, com todas as strings de UI encapsuladas em `_("...")` e traduções gerenciadas nativamente em `game/tl/english/` e `game/tl/japanese/`.
-- **Desafios técnicos multi-idioma:** enunciados, dicas progressivas, feedback das mentoras e entradas do Caderno do Estagiário ficam em dicionários localizados (`pt_br`, `en`, `ja`). A sintaxe de programação (Python/SQL/PySpark) permanece padrão internacional, enquanto saídas esperadas específicas (ex.: classificação do Filtro de Mochila) aceitam o rótulo do idioma ativo (ou identificador normalizado) sem quebrar testes.
+- **Desafios técnicos multi-idioma:** enunciados, dicas progressivas, feedback das mentoras e entradas do Caderno do Estagiário ficam em dicionários localizados (`pt_br`, `en`, `ja`). Já os identificadores técnicos (código, variáveis, tabelas/colunas e tokens de saída como `rarity`, `"LOCK_SSR"`, `"KEEP"`, `"SELL"`) permanecem sempre em **Inglês simples** para manter validação única entre idiomas e refletir o mercado real de dados.
 - **Vozes em Japonês:** habilitar `define config.auto_voice = "audio/voice/{id}.ogg"` para acoplamento automático por linha de diálogo, mantendo também suporte a clipes curtos de reação (`voice "audio/voice/yara_hmph.ogg"`).
 
-### 3. Isolamento da lógica Python em `game/engines/`
+### 3. Isolamento da lógica Python em `game/engines/` (POO Limpa + Controllers Testáveis)
 
-- Toda validação de desafios (execução segura de lógica/Python agora; SQL/DuckDB, APIs, DAGs e PySpark no futuro) ficará em módulos Python puros dentro de `game/engines/`.
-- Benefício: podemos escrever testes unitários automatizados em Python puro fora do Ren'Py para garantir que os desafios nunca quebrem, mantendo os arquivos `.rpy` focados apenas em história e interface.
+- Toda validação de desafios, progressão, glossário e controle de estado de telas interativas vive em classes Python puras dentro de `game/engines/` (zero dependência de `renpy.*`):
+  - `base.py` / `registry.py`: contrato abstrato `BaseChallengeEngine(ABC)` + `ChallengeRegistry` central — cada arco (0 a 6) registra seu motor sem criar `if/elif` monolíticos nas telas.
+  - `backpack_filter_engine.py`: `BackpackFilterEngine(BaseChallengeEngine)` + `BackpackFilterSession` (controller/ViewModel testável para todas as ações da tela `laptop_challenge.rpy`).
+  - `glossary.py`: `GlossaryCatalog` + `MangaDeckSession` (catálogo localizado PT-BR/EN/JA para `manga_panel.rpy` e `notebook_glossary.rpy`).
+  - `progression.py`: `ProgressionService` (Ranks 0–5, cargos localizados, Bond Events, Maestria `S/A/B` e trava anti-farm).
+- **Regra de ouro Save-Safe:** objetos POO vivem em `game/engines/` e em variáveis locais transitórias de telas (`Session`), enquanto o estado persistido em `game/state/player_state.rpy` (`default`) permanece em **tipos simples (`dict`, `list`, `str`, `int`)** para garantir Save/Load e Rollback 100% compatíveis entre atualizações do jogo.
+- **Benefício:** 100% da lógica de negócios e de interação de UI é verificada em milissegundos via `unittest` fora do Ren'Py, mantendo `.rpy` enxutos (1 tela por arquivo; 1 episódio por arquivo).
 
 ### 4. Padrão de Estado do Jogador
 
-- Usar `default` do Ren'Py em `game/state/player_state.rpy` para que o sistema nativo de Save/Load e Rollback do Ren'Py funcione automaticamente sem código extra:
+- Usar `default` do Ren'Py em `game/state/player_state.rpy` (conforme `openspec/specs/progression-and-affinity/spec.md`) para que o sistema nativo de Save/Load e Rollback do Ren'Py funcione automaticamente sem código extra:
   - `default player_name = "Ren"` *(editável pelo jogador no início do Cap. 0)*
   - `default player_role = "Aspirante Zero"`
-  - `default affinity = {"yara": 0, "lia": 0, "dba": 0, "analytics": 0}`
+  - `default affinity_points = {"yara": 0, "lia": 0, "dba": 0, "analytics": 0}`
+  - `default completed_bond_events = []`
+  - `default challenge_mastery = {}`
   - `default unlocked_notes = []`
+  - `persistent.unlocked_endings = set()`
 
 ### 5. Placeholders com Nomenclatura Definitiva
 

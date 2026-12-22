@@ -12,11 +12,19 @@ Registrar os pré-requisitos completos da **Fase 1 (Conceito / Ideação)** ante
 
 O jogo DEVE manter um conceito de alto nível claro, capaz de resumir sua proposta em uma frase e orientar todas as decisões de narrativa, arte e mecânica.
 
-- **Título provisório:** Data Journey
+- **Título oficial provisório:** Data Journey *(subtítulo opcional estilo mangá a avaliar antes do lançamento comercial)*
 - **Pitch em 1 frase:** *Uma Visual Novel de comédia e romance slice-of-life inspirada no Guia Mangá onde você, fã nº 1 do RPG Gacha "Starlight Chronicles", chega sem saber nada ao processo seletivo da PixelNeko Studios, tenta impressionar a Engenheira de Dados Sênior (Yara) e conta com um elenco de mentoras para aprender Engenharia de Dados de verdade dentro do próprio jogo.*
 - **Fantasia do jogador:** "Eu comecei sem saber absolutamente nada, dei boas risadas no escritório da PixelNeko Studios, conquistei o respeito (e o coração) da Yara e do time — e no final eu realmente aprendi a programar, escrever SQL, consumir APIs e montar pipelines usando dados de games."
 - **Nome da startup de games:** **PixelNeko Studios**
 - **Jogo carro-chefe da startup:** **Starlight Chronicles** *(RPG Gacha de fantasia — fonte dos datasets de invocações, taxas SSR/SR/R, sistema de pity, eventos, economia de gemas e servidores)*
+
+### Requirement: Posicionamento de Mercado e Diferencial Único (USP)
+
+O projeto DEVE manter diferenciação clara frente às referências próximas do mercado de jogos educativos e Visual Novels:
+- **Jogos de programação/puzzles puros** (*while True: learn()*, *Human Resource Machine*, *Shenzhen I/O*): oferecem boa prática lógica, mas tendem a ser abstratos, intimidadores para iniciantes absolutos e sem conexão emocional forte com personagens.
+- **Desafios educativos pontuais** (*SQL Murder Mystery*, plataformas de exercícios web): ensinam consultas isoladas, mas carecem de humor *slice-of-life*, progressão de carreira integrada e trilha completa de Engenharia de Dados.
+- **Visual Novels de escritório/romance** (*Wotakoi*, *New Game!*, VNs indie no itch.io): entregam carisma e ritmo leve, mas não ensinam habilidades técnicas reais executáveis in-game.
+- **Diferencial Único (USP) de *Data Journey*:** combinar **carisma de comédia romântica estilo *Guia Mangá*** + **datasets temáticos de um RPG Gacha** + **execução prática real 100% offline** (Algoritmos → Python → SQL → DuckDB → APIs → DAGs → PySpark), acolhendo o iniciante do nível zero sem punição.
 
 #### Scenario: Validação de aderência de uma nova ideia ao High Concept
 - **GIVEN** que uma nova mecânica, cena ou módulo técnico é proposto
@@ -67,7 +75,32 @@ O planejamento DEVE respeitar as restrições reais de produção para manter o 
   - Arquitetura multi-idioma (`_("...")`, `game/tl/english/`, `game/tl/japanese/`, fonte CJK+Latin e `config.auto_voice`) configurada desde o Dia 1 para evitar retrabalho;
   - Nos protótipos e Vertical Slice, utilizar clipes curtos de reação ou vozes sintéticas japonesas gratuitas/licenciadas (ex.: **VOICEVOX** com créditos), deixando gravação/dublagem integral final apenas **após o congelamento do roteiro** na Fase 4 (regra de estúdio para não desperdiçar gravações com falas alteradas).
 - **Estratégia técnica:** Zero dependências pesadas para o jogador (sem Java/JVM, Docker ou banco externo); tudo roda embutido no Python 3 do Ren'Py (`sqlite3`/camada DuckDB, mock HTTP offline, simuladores didáticos de DAG e PySpark).
-- **Distribuição inicial prevista:** Build gratuita/indie (ex.: **itch.io**) para validação com jogadores reais (playtest) antes de pensar em expansão comercial.
+- **Modelo de distribuição e licenciamento dual:**
+  - **Lançamento comercial gradual:** Demo gratuita do Capítulo 0 no **itch.io** para validação com jogadores reais; jogo completo distribuído como produto pago ou *Pay-What-You-Want (PWYW)* no itch.io / Steam após validação.
+  - **Licenciamento dual:** código-fonte e motores educativos (`game/engines/`, infraestrutura) sob **Apache 2.0**; roteiro, narrativa, personagens originais, arte definitiva e áudio original sob **Todos os Direitos Reservados**; ativos de terceiros (fontes OFL, BGM/SFX, vozes sintéticas/licenciadas) obrigatoriamente catalogados em `CREDITS.md` conforme suas respectivas licenças.
+
+---
+
+### Requirement: Estratégia de Marcos Públicos (Ponte Solo: 15 min → 10–15h)
+
+Para evitar *burnout* solo e validar o jogo antes de investir meses na produção completa, a entrega pública DEVE seguir **3 Marcos Públicos** com validação explícita entre eles:
+
+| Marco | Conteúdo Entregue | Modelo | Critério para Avançar |
+| :--- | :--- | :--- | :--- |
+| **M1 — Demo Pública (Vertical Slice)** | Capítulo 0 completo (~10–15 min, PT-BR + EN/JA opcional pós-freeze, placeholders ou arte MVP) | Gratuito (**itch.io**) | Aprovação no playtest de validação do *Fun Risk* (sem travamentos e interesse pelo Cap. 1) |
+| **M2 — Temporada 1 / Early Access** | Arcos 0 a 2 (Algoritmos, Python e SQL) + Hub de Escritório (NekoSlack + Mapa) + primeiros *Bond Events* | Pago / PWYW ou Early Access (**itch.io / Steam**) | Retenção comprovada entre episódios + pipeline de arte/localização sustentável |
+| **M3 — Versão 1.0 (Jogo Completo)** | Arcos 3 a 6 (DuckDB, APIs, Workflows/DAGs, PySpark) + Mega Evento de 1 Ano + Finais Românticos e de Equipe | Versão Completa (**itch.io / Steam**) | QA Gate completo, build limpo multi-SO e cobertura integral de créditos/licenças |
+
+---
+
+### Requirement: Controles Base e Acessibilidade (Desde o Conceito)
+
+Para garantir inclusão e compatibilidade futura com Web/Android, o jogo DEVE respeitar requisitos mínimos de controles e acessibilidade desde o Capítulo 0:
+- **Controles:** Capítulo 0 **100% jogável apenas com mouse ou toque** (sem exigir digitação de código); Capítulos 1+ com suporte confortável a teclado + atalhos/snippets clicáveis de apoio.
+- **Acessibilidade visual e sensorial:**
+  - Nunca depender apenas de cor verde/vermelha para feedback: todo resultado de teste DEVE combinar cor + ícone/rótulo explícito (`✓ PASS` / `✗ FAIL`);
+  - Opção nas preferências para desativar tremores de tela (`vpunch`/`hpunch`) e toasts de afinidade (`+N ♪`);
+  - Tipografia legível (`M PLUS 1p`) com alto contraste em papel creme (`#FAF6EE` / `#1A233A`) e tema escuro do Notebook (`#161B26` / `#F1F5F9`).
 
 ---
 
@@ -98,9 +131,11 @@ O projeto DEVE obedecer às seguintes blindagens estratégicas para evitar colap
 
 | Risco Identificado | Severidade | Blindagem Obrigatória |
 | :--- | :--- | :--- |
+| **#1 Risco de Diversão (*Fun Risk*): quebra de clima entre VN e desafio técnico** | Alta | Validar no playtest do **M1 (Cap. 0)** com 2–5 iniciantes sem contexto prévio. **Critérios de aprovação do conceito:** ≥ 80% concluem o Cap. 0 sem desistir, tempo entre 10–15 min, engajamento/risada em pelo menos 1 cena de Yara/Lia e desejo explícito de jogar o Cap. 1. |
 | **Explosão combinatória de rotas (Harém x 7 Arcos)** | Alta | Estrutura **Tronco Comum + Bond Events + Finais no Encerramento**: todos os 7 arcos técnicos acontecem na linha principal única; afinidade desbloqueia eventos opcionais curtos (almoço/café/pós-expediente), variações de diálogo/ciúmes e o final romântico na efetivação Júnior. |
 | **Imposto dos 3 idiomas + Dublagem JP (burnout solo)** | Alta | Arquitetura i18n (`game/tl/`, `_("...")`, fonte CJK+Latin) e `config.auto_voice` prontas no Dia 1, porém **produção escalonada**: escrever e validar 100% em PT-BR primeiro usando **clipes curtos de voz JP** (10–15 reações por personagem); traduzir para EN/JA e expandir falas dubladas apenas por episódio congelado pós-playtest. |
 | **Desequilíbrio didático (raso demais vs. prova chata)** | Alta | Dividir Arcos 1–6 em **2–3 episódios curtos (10–20 min)** fechando cada arco com um **"Incidente de Sexta-Feira às 17h"** que integra o novo conceito aos anteriores. |
+| **Conformidade legal de lojas (IA na Steam + termos do VOICEVOX/terceiros)** | Alta | Separar licença de código (Apache 2.0) vs. conteúdo original (Todos os Direitos Reservados); registrar todos os assets e termos comerciais em `CREDITS.md`; verificar licença comercial de cada voz VOICEVOX (ou substituir por dublagem indie licenciada antes da venda); declarar transparentemente uso de IA conforme política vigente da Steam/itch.io. |
 | **Efeito "Frankenstein Visual"** | Média | Manter placeholders nas Fases 2–3 e fechar **1 única pipeline de sprites + guia de paleta/estilo** antes de produzir arte definitiva na Fase 4. |
 | **Dependências pesadas / portabilidade** | Média | 100% Python puro + `sqlite3`/camada DuckDB (zero JVM, Docker ou binários C++ obrigatórios). |
 
@@ -114,7 +149,8 @@ Critérios validados:
 1. [x] Nome da startup (**PixelNeko Studios**) e jogo carro-chefe (**Starlight Chronicles** — RPG Gacha de fantasia) definidos;
 2. [x] Público-alvo, classificação (**Livre/12+**), duração (10–20 min; arcos de 2–3 episódios), plataforma (**PC-first 100% Python puro**, portável para Web/Android), idiomas (Vozes JA; Texto PT-BR/EN/JA escalonado; código/datasets em Inglês simples) e protagonista (masculino, nome editável) confirmados;
 3. [x] Elenco do Capítulo 0 (**Yara** + **Lia**), estrutura de rotas (**Tronco Comum + Bond Events + Finais no Encerramento**), gancho cômico (Open House/Entrevista) e interação do 1º desafio (blocos/regras clicáveis visuais de lógica SE/SENÃO no Filtro de Mochila) aprovados;
-4. [x] Registro de Riscos e Blindagens de Estúdio validado antes do início da Pré-Produção.
+4. [x] Registro de Riscos e Blindagens de Estúdio validado (incluindo *Fun Risk* + critérios de playtest e conformidade legal de lojas/IA/VOICEVOX);
+5. [x] Posicionamento/USP, Licenciamento Dual, 3 Marcos Públicos (`M1` Demo → `M2` Temporada 1 → `M3` v1.0) e requisitos base de controles/acessibilidade definidos.
 
 ## Log de Decisões (Fase 1)
 - **2026-12-22:** Definida startup **PixelNeko Studios** e RPG Gacha **Starlight Chronicles** como fonte temática de todos os datasets do currículo.
@@ -124,6 +160,7 @@ Critérios validados:
 - **2026-12-22:** Fixada arquitetura **100% Python puro + `sqlite3`/camada compatível com DuckDB** (PC-first, sem binários C++ obrigatórios) para viabilizar builds Web/Android futuros.
 - **2026-12-22:** Aprovadas as 5 blindagens de estúdio (Tronco Comum + Bond Events, localização escalonada pós-script-freeze com clipes curtos de voz JP, arcos de 2–3 episódios com "Incidente de Sexta-Feira às 17h", coesão visual de 1 pipeline de sprites antes da Fase 4 e classificação Livre/12+). **Gate 1 encerrado com 10/10.**
 - **2026-12-22:** Incorporadas as **4 Camadas de Profundidade Macro (Arcos 1–6 — meta de 10–15+ horas)** no OpenSpec: Rotina de Escritório (`office-life-hub`: NekoSlack + Calendário 6 Semanas + Mapa da PixelNeko), Estação de Trabalho em 4 Abas com dados sujos reais e Medidor de Saúde do Servidor, Trama do Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles*, e arcos emocionais profundos para Yara e Lia — preservando o Capítulo 0 enxuto como Prólogo / Vertical Slice.
+- **2026-12-22:** Auditoria final da Fase 1 concluída e sincronizada: definidos **Licenciamento Dual** (código/motores Apache 2.0 vs. roteiro/arte/áudio original Todos os Direitos Reservados), **3 Marcos Públicos** (`M1` Demo Cap. 0 gratuita no itch.io → `M2` Temporada 1 / Early Access Arcos 0–2 → `M3` v1.0), **USP vs. concorrentes**, **#1 Fun Risk com métricas de playtest**, **conformidade legal de lojas (IA/VOICEVOX)** e **requisitos base de acessibilidade e controles**.
 
 #### Scenario: Aprovação do Gate 1 para iniciar a Pré-Produção Técnica
 - **GIVEN** que todos os 3 critérios de saída da Fase 1 estão preenchidos e sincronizados no OpenSpec

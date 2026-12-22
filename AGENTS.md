@@ -42,6 +42,20 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 - **Zero dependências externas pesadas:** nunca exigir JVM, Docker, banco externo ou binários C++ obrigatórios para o jogador.
 - **Datasets Canônicos:** reutilizar consistentemente as 5 tabelas de *Starlight Chronicles* (`items`, `players`, `banners`, `summons`, `server_events`) do Arco 0 ao Arco 6.
 
+### Padrões de Código & Boas Práticas (Obrigatórios em Todo o Repositório)
+- **KISS (*Keep It Simple, Stupid*):** preferir sempre a solução mais simples, direta e legível; nunca criar abstrações especulativas ou código monolítico.
+- **POO limpa onde gera valor + Save-Safe:**
+  - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `ProgressionService`, `GlossaryCatalog`).
+  - Em `game/state/`: manter o estado persistido (`default`) em tipos primitivos (`dict`, `list`, `str`, `int`) para Save/Load e rollback imunes a quebras entre versões.
+  - Em `game/screens/` e `game/chapters/`: 1 tela por arquivo e 1 episódio por arquivo (nunca scripts colossais).
+- **Zero God Classes:** cada classe deve ter uma única responsabilidade bem delimitada.
+- **Herança apenas por contrato/interface:** usar herança somente quando houver interface/classe base clara (ex.: `BaseChallengeEngine`); no restante, preferir composição.
+- **Sem `if`s aninhados sem necessidade:** usar *early returns* (*guard clauses*), funções auxiliares curtas e tabelas de despacho (*lookup dicts/tuples*) em vez de pirâmides condicionais.
+- **Zero magic strings e magic numbers (nunca):** toda constante de regra, limite, status, ação, raridade ou código de erro deve ser declarada como constante nomeada em maiúsculas (ou `Enum`) e reutilizada em código e testes.
+- **Loops claros e nomes autodescritivos:** variáveis, parâmetros e métodos devem deixar a intenção óbvia na leitura, sem abreviações crípticas ou loops obscuros.
+- **Docstrings nas funções e classes cruciais:** documentar propósito, contrato e invariantes em toda interface, serviço, motor, sessão e helper central.
+- **100% da lógica testável em `tests/`:** nenhuma regra de negócio, validação ou lógica de interação de tela pode ficar presa em `.rpy` sem testes automatizados em `unittest`.
+
 ### Idiomas, Vozes e Assets
 - **Tipografia:** usar **`M PLUS 1p`** (OFL, cobertura completa PT-BR + EN + Hiragana/Katakana/Kanji) e fonte monoespaçada para código/tabelas.
 - **i18n desde o Dia 1:** envolver textos de UI em `_("...")`, manter traduções em `game/tl/english/` e `game/tl/japanese/` e localizar enunciados/dicas/feedback nos motores em `pt_br`, `en` e `ja`.

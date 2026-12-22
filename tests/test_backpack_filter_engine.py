@@ -1,0 +1,146 @@
+"""Unit tests for the Chapter 0 Backpack Filter Engine."""
+
+import os
+import sys
+import unittest
+
+GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game"))
+if GAME_DIR not in sys.path:
+    sys.path.insert(0, GAME_DIR)
+
+from engines.backpack_filter_engine import (
+    default_ch00_rules,
+    evaluate_backpack_rules,
+    get_ch00_definition,
+    get_ch00_hint,
+)
+
+
+class TestBackpackFilterEngine(unittest.TestCase):
+    def test_valid_three_rule_solution_rank_s(self):
+        rules = [
+            {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
+            {"condition": 'rarity in ("R", "SR")', "action": "KEEP"},
+            {"condition": "ELSE", "action": "SELL"},
+        ]
+        result = evaluate_backpack_rules(rules, language="pt_br", max_hint_tier=0)
+
+        self.assertTrue(result.passed)
+        self.assertIsNone(result.error_code)
+        self.assertEqual(result.mastery_rank, "S")
+        self.assertEqual(result.mentor_id, "yara")
+        self.assertEqual(result.mentor_expression, "blush")
+        self.assertEqual(len(result.rows_preview), 5)
+        self.assertTrue(all(row["status"] == "PASS" for row in result.rows_preview))
+
+    def test_valid_four_rule_explicit_solution_with_single_quotes(self):
+        rules = [
+            {"condition": "rarity == 'SR'", "action": "KEEP"},
+            {"condition": "rarity == 'R'", "action": "KEEP"},
+            {"condition": "rarity == 'SSR'", "action": "LOCK_SSR"},
+            {"condition": "rarity == 'C'", "action": "SELL"},
+        ]
+        result = evaluate_backpack_rules(rules, language="en", max_hint_tier=2)
+
+        self.assertTrue(result.passed)
+        self.assertEqual(result.mastery_rank, "A")
+        self.assertIn("All 5 rows passed", result.feedback_message)
+
+    def test_valid_solution_with_tier_3_hint_gives_rank_b(self):
+        rules = [
+            {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
+            {"condition": 'rarity in ("R", "SR")', "action": "KEEP"},
+            {"condition": "ELSE", "action": "SELL"},
+        ]
+        result = evaluate_backpack_rules(rules, language="japanese", max_hint_tier=3)
+
+        self.assertTrue(result.passed)
+        self.assertEqual(result.mastery_rank, "B")
+        self.assertEqual(result.mentor_expression, "happy")
+        self.assertIn("クリア", result.feedback_message)
+
+    def test_default_starter_rules_sell_ssr_triggering_comedy_error(self):
+        result = evaluate_backpack_rules(default_ch00_rules(), language=None)
+
+        self.assertFalse(result.passed)
+        self.assertEqual(result.error_code, "SSR_SOLD")
+        self.assertEqual(result.mentor_id, "yara")
+        self.assertEqual(result.mentor_expression, "shock")
+        self.assertIn("ASTRAL DRAGON BLADE", result.feedback_message)
+
+    def test_else_before_other_rules_is_detected(self):
+        rules = [
+            {"condition": "ELSE", "action": "SELL"},
+            {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
+            {"condition": 'rarity in ("R", "SR")', "action": "KEEP"},
+        ]
+        result = evaluate_backpack_rules(rules, language="pt_br")
+
+        self.assertFalse(result.passed)
+        self.assertEqual(result.error_code, "ELSE_BEFORE_IF")
+        self.assertEqual(result.mentor_id, "yara")
+        self.assertEqual(result.mentor_expression, "smug")
+        self.assertIsNone(result.mastery_rank)
+
+    def test_ssr_kept_instead_of_locked(self):
+        rules = [
+            {"condition": 'rarity == "SSR"', "action": "KEEP"},
+            {"condition": 'rarity in ("R", "SR")', "action": "KEEP"},
+            {"condition": "ELSE", "action": "SELL"},
+        ]
+        result = evaluate_backpack_rules(rules, language="en")
+
+        self.assertFalse(result.passed)
+        self.assertEqual(result.error_code, "SSR_NOT_LOCKED")
+        self.assertEqual(result.mentor_id, "yara")
+        self.assertEqual(result.mentor_expression, "explaining")
+
+    def test_unmatched_item_when_missing_else(self):
+        rules = [
+            {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
+            {"condition": 'rarity in ("R", "SR")', "action": "KEEP"},
+        ]
+        result = evaluate_backpack_rules(rules, language="pt_br")
+
+        self.assertFalse(result.passed)
+        self.assertEqual(result.error_code, "UNMATCHED_ITEM")
+        self.assertEqual(result.mentor_id, "lia")
+        self.assertEqual(result.mentor_expression, "panic")
+        unmatched_rows = [r for r in result.rows_preview if r["actual_action"] == "NONE"]
+        self.assertEqual(len(unmatched_rows), 2)
+
+    def test_wrong_action_on_common_items(self):
+        rules = [
+            {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
+            {"condition": "ELSE", "action": "KEEP"},
+        ]
+        result = evaluate_backpack_rules(rules, language="pt_br")
+
+        self.assertFalse(result.passed)
+        self.assertEqual(result.error_code, "WRONG_ACTION")
+        self.assertEqual(result.mentor_id, "lia")
+
+    def test_empty_and_invalid_rules(self):
+        empty_res = evaluate_backpack_rules([], language="pt_br")
+        self.assertFalse(empty_res.passed)
+        self.assertEqual(empty_res.error_code, "EMPTY_RULES")
+
+        invalid_res = evaluate_backpack_rules(
+            [{"condition": "DROP TABLE items", "action": "HACK"}],
+            language="en",
+        )
+        self.assertFalse(invalid_res.passed)
+        self.assertEqual(invalid_res.error_code, "INVALID_RULE")
+
+    def test_definition_and_hints_exist_for_all_languages(self):
+        definition = get_ch00_definition()
+        self.assertEqual(definition.challenge_id, "ch00_backpack_filter")
+        self.assertEqual(definition.mode, "logic_blocks")
+        for lang in ("pt_br", "en", "ja", None, "english", "japanese"):
+            for tier in (1, 2, 3):
+                hint = get_ch00_hint(tier, lang)
+                self.assertTrue(len(hint) > 10)
+
+
+if __name__ == "__main__":
+    unittest.main()

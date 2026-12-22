@@ -13,16 +13,16 @@
 - [x] 2A.2 **Rodada 2:** Fechar Wireframes & Fluxo de Telas UI/UX (`ui-ux-wireframes/spec.md`) + Contrato Canônico dos 5 Datasets de *Starlight Chronicles* e Estrutura de Desafios Multi-Idioma (`in-game-tech-engines/spec.md`).
 - [x] 2A.3 **Rodada 3:** Fechar Mini-Guia de Estilo Visual (Mangá Moderno Colorido + `M PLUS 1p` + pipeline de sprites por IA consistente) + Inventário Fechado de Assets do Cap. 0 (`manga-assets-pipeline/spec.md`) + **Game Design Review Completa (Gate 2A — APROVADO!)**.
 
-## Fase 2B — Ambiente e Esqueleto do Projeto Ren'Py (Após Gate 2A)
-- [ ] 2.1 Verificar/instalar o **Ren'Py SDK (8.x)** na máquina do criador e confirmar que o launcher abre o projeto `data-journey`.
-- [ ] 2.2 Criar a estrutura de diretórios `game/` conforme o `design.md` (`state/`, `chapters/`, `screens/`, `engines/`, `images/`, `audio/voice/`, `fonts/`, `tl/`).
-- [ ] 2.3 Configurar fonte CJK+Latin (`Noto Sans JP` / `M PLUS 1p`), suporte i18n (PT-BR, EN, JA) e `config.auto_voice` para vozes em japonês.
-- [ ] 2.4 Implementar `game/state/player_state.rpy` conforme o contrato de `progression-and-affinity/spec.md`.
+## Fase 2B — Ambiente e Esqueleto do Projeto Ren'Py (Após Gate 2A) — GATE 2B APROVADO!
+- [x] 2.1 Verificar/instalar o **Ren'Py SDK (8.6.2)** na máquina do criador e confirmar que o launcher abre o projeto `data-journey` + passa em `renpy lint` com 0 erros/avisos *(pendente apenas baixar `MPLUS1p-Regular.ttf`/`Bold.ttf` para `game/fonts/` para exibir kanji/kana de `JA`)*.
+- [x] 2.2 Criar a estrutura de diretórios `game/` conforme o `design.md` (`state/`, `chapters/`, `screens/`, `engines/`, `images/`, `audio/voice/`, `fonts/`, `tl/`) + `CREDITS.md` + `options.rpy`, `gui.rpy`, `screens.rpy`, `script.rpy` e `images/placeholders.rpy`.
+- [x] 2.3 Configurar suporte à fonte CJK+Latin (`M PLUS 1p` com fallback seguro `DejaVuSans.ttf`), i18n (PT-BR, EN, JA em `game/tl/`), acessibilidade e `config.auto_voice` para vozes em japonês.
+- [x] 2.4 Implementar `game/state/player_state.rpy` + `game/engines/progression.py` (com testes unitários de Ranks 0–5, Bond Events e anti-farm) conforme o contrato de `progression-and-affinity/spec.md`.
 
 ## Fase 3 — Sistemas Centrais Mínimos (MVP)
 - [ ] 3.1 Criar a tela `game/screens/manga_panel.rpy` para exibir painéis explicativos estilo *Guia Mangá*.
 - [ ] 3.2 Criar a tela `game/screens/notebook_glossary.rpy` ("Caderno do Estagiário") acessível durante o jogo e nos desafios.
-- [ ] 3.3 Implementar o motor inicial `game/engines/backpack_filter_engine.py` em Python puro (validação das regras clicáveis + feedback localizado PT-BR/EN/JA) e testes unitários em Python.
+- [x] 3.3 Implementar o motor inicial `game/engines/backpack_filter_engine.py` em Python puro (contrato `ChallengeDefinition`/`ChallengeResult`, validação das regras clicáveis, feedback localizado PT-BR/EN/JA e 3 níveis de dica) e testes unitários em `tests/` (15/15 passando).
 - [ ] 3.4 Criar a tela `game/screens/laptop_challenge.rpy` ("Notebook do Estagiário") com montador visual de regras clicáveis integrado ao motor e às dicas progressivas em 3 níveis.
 
 ## Fase 4 — Capítulo 0 Jogável e Placeholders

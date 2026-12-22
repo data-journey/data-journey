@@ -58,6 +58,7 @@ rules:
   design:
     - Separar claramente roteiro Ren'Py (.rpy), lógica dos motores educativos (.py) e telas/UI (Screen Language).
     - Garantir que todos os desafios funcionem 100% offline sem dependências externas pesadas (como JVM ou Docker).
+    - Seguir KISS + POO limpa em game/engines/ (BaseChallengeEngine, Sessions testáveis, sem God Classes, herança apenas por interface, sem ifs aninhados desnecessários, zero magic strings/numbers, loops claros, nomes claros e docstrings nas funções cruciais) mantendo estado salvo em tipos primitivos.
   tasks:
     - Quebrar tarefas em passos pequenos, testáveis e ordenados, adequados para quem está aprendendo Ren'Py na prática.
 
@@ -66,6 +67,7 @@ operations:
     guidance:
       - Implementar uma tarefa por vez e validar no Ren'Py antes de avançar para o próximo módulo.
       - Usar placeholders visuais sempre que o asset final ainda não existir, para nunca bloquear o código.
+      - Aplicar rigorosamente os padrões de código do AGENTS.md (KISS, zero magic strings/numbers, sem ifs aninhados, sem God Classes, docstrings nas funções cruciais e testes unitários em tests/).
   archive:
     guidance:
       - Sincronizar qualquer alteração de requisitos dos delta specs de volta para openspec/specs/ antes de arquivar.

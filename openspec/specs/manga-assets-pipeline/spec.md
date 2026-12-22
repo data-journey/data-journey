@@ -84,6 +84,6 @@ O desenvolvimento do código, roteiro e mini-games NÃO DEVE ficar bloqueado agu
 - **Regra de Coesão Visual (Anti-Frankenstein):** Antes de iniciar a arte definitiva na Fase 4 (Produção), a equipe DEVE travar **1 única pipeline principal de sprites** e um guia curto de paleta/estilo (evitando misturar estilos incompatíveis entre personagens, cenários e UI).
 
 #### Scenario: Troca de placeholder por asset final sem alterar roteiro
-- **GIVEN** que o Capítulo 0 utiliza `images/characters/senior_happy.png` como placeholder
-- **WHEN** o sprite definitivo da Sênior feliz é produzido
+- **GIVEN** que o Capítulo 0 utiliza `images/characters/yara_happy.png` como placeholder
+- **WHEN** o sprite definitivo da Yara feliz é produzido
 - **THEN** substituir o arquivo mantendo o mesmo caminho e resolução padrão (1920x1080 para cenários) DEVE atualizar todas as cenas automaticamente sem editar o código `.rpy`

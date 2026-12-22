@@ -1,0 +1,101 @@
+"""Unit tests for Bond Ranks (0-5), Mastery Ranks (S/A/B), and Anti-Farm rules."""
+
+import os
+import sys
+import unittest
+
+GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game"))
+if GAME_DIR not in sys.path:
+    sys.path.insert(0, GAME_DIR)
+
+from engines.contracts import normalize_language
+from engines.progression import (
+    apply_challenge_mastery,
+    compute_mastery_rank,
+    get_bond_rank,
+    get_bond_rank_title,
+    get_role_title,
+    newly_unlocked_bond_events,
+    points_to_next_rank,
+)
+
+
+class TestProgression(unittest.TestCase):
+    def test_bond_rank_thresholds(self):
+        self.assertEqual(get_bond_rank(-5), 0)
+        self.assertEqual(get_bond_rank(0), 0)
+        self.assertEqual(get_bond_rank(1), 0)
+        self.assertEqual(get_bond_rank(2), 1)
+        self.assertEqual(get_bond_rank(5), 1)
+        self.assertEqual(get_bond_rank(6), 2)
+        self.assertEqual(get_bond_rank(11), 3)
+        self.assertEqual(get_bond_rank(17), 4)
+        self.assertEqual(get_bond_rank(24), 5)
+        self.assertEqual(get_bond_rank(99), 5)
+
+    def test_points_to_next_rank(self):
+        self.assertEqual(points_to_next_rank(0), 2)
+        self.assertEqual(points_to_next_rank(2), 4)
+        self.assertEqual(points_to_next_rank(23), 1)
+        self.assertIsNone(points_to_next_rank(24))
+
+    def test_newly_unlocked_bond_events_does_not_duplicate(self):
+        unlocked = newly_unlocked_bond_events("yara", old_points=0, new_points=6)
+        self.assertEqual(unlocked, ["yara_bond_1", "yara_bond_2"])
+
+        unlocked_again = newly_unlocked_bond_events(
+            "yara",
+            old_points=0,
+            new_points=6,
+            completed_events=["yara_bond_1"],
+            available_events=["yara_bond_2"],
+        )
+        self.assertEqual(unlocked_again, [])
+
+    def test_mastery_rank_and_anti_farm_rules(self):
+        self.assertEqual(compute_mastery_rank(0), "S")
+        self.assertEqual(compute_mastery_rank(1), "A")
+        self.assertEqual(compute_mastery_rank(2), "A")
+        self.assertEqual(compute_mastery_rank(3), "B")
+
+        mastery = {}
+
+        # First completion with Tier 3 hint -> Rank B (+1)
+        rank, delta, record = apply_challenge_mastery(mastery, "ch00_backpack_filter", 3)
+        mastery["ch00_backpack_filter"] = record
+        self.assertEqual((rank, delta), ("B", 1))
+
+        # Replay with Tier 3 hint again -> Rank B (+0, no farming!)
+        rank, delta, record = apply_challenge_mastery(mastery, "ch00_backpack_filter", 3)
+        mastery["ch00_backpack_filter"] = record
+        self.assertEqual((rank, delta), ("B", 0))
+
+        # Replay cleanly with 0 hints -> upgrades B -> S, grants only remaining +1 (total cap 2)
+        rank, delta, record = apply_challenge_mastery(mastery, "ch00_backpack_filter", 0)
+        mastery["ch00_backpack_filter"] = record
+        self.assertEqual((rank, delta), ("S", 1))
+        self.assertEqual(record["affinity_awarded"], 2)
+
+        # Replay again with S or worse -> keeps S, grants 0
+        rank, delta, record = apply_challenge_mastery(mastery, "ch00_backpack_filter", 3)
+        self.assertEqual((rank, delta), ("S", 0))
+        self.assertEqual(record["affinity_awarded"], 2)
+
+    def test_normalize_language(self):
+        self.assertEqual(normalize_language(None), "pt_br")
+        self.assertEqual(normalize_language("english"), "en")
+        self.assertEqual(normalize_language("japanese"), "ja")
+        self.assertEqual(normalize_language("unknown"), "pt_br")
+
+    def test_localized_rank_and_role_titles(self):
+        self.assertEqual(get_bond_rank_title(1, "pt_br"), "Colega de Escritório")
+        self.assertEqual(get_bond_rank_title(1, "english"), "Office Teammate")
+        self.assertEqual(get_bond_rank_title(5, "japanese"), "最大絆 (SSR Bond)")
+        self.assertEqual(get_role_title("aspirante_zero", "pt_br"), "Aspirante Zero")
+        self.assertEqual(get_role_title("pre_selecionado", "en"), "Shortlisted (Logic Passed)")
+        self.assertEqual(get_role_title("efetivado_junior", "ja"), "ジュニアデータエンジニア（正社員）")
+        self.assertEqual(get_role_title("unknown_role", "en"), "Zero-Exp Applicant")
+
+
+if __name__ == "__main__":
+    unittest.main()
