@@ -1,0 +1,89 @@
+# Especificação: Direção de Arte Mangá e Pipeline de Assets
+
+## Propósito
+
+Catalogar o padrão visual estilo mangá/anime do projeto, as ferramentas recomendadas para criação de assets sem exigir experiência prévia em desenho, a organização dos arquivos no projeto Ren'Py e a estratégia de placeholders para prototipagem rápida.
+
+---
+
+## Requisitos
+
+### Requirement: Identidade Visual Estilo Guia Mangá
+
+A apresentação visual do jogo DEVE combinar estética de Visual Novel anime/mangá com elementos gráficos editoriais inspirados na série *Guia Mangá*, incluindo:
+- Sprites de personagens com variações claras de expressão (neutro, feliz, explicando, chocada, brava, corada);
+- Painéis didáticos estilo página de mangá com diagramas e analogias;
+- Elementos expressivos de quadrinhos (balões de fala estilizados, linhas de velocidade/*speedlines* e onomatopeias visuais).
+
+#### Scenario: Transição entre diálogo normal e explicação Guia Mangá
+- **GIVEN** que uma mentora inicia a explicação de um conceito técnico
+- **WHEN** a cena entra no modo explicativo
+- **THEN** o jogo DEVE exibir painéis/diagramas estilizados no formato mangá que reforçam visualmente a analogia narrada
+
+---
+
+### Requirement: Catálogo de Ferramentas Acessíveis por Tipo de Asset
+
+O pipeline de produção de assets DEVE priorizar ferramentas acessíveis para desenvolvedores solo sem experiência prévia em ilustração:
+
+| Categoria | Ferramentas Recomendadas | Observação de Uso |
+| :--- | :--- | :--- |
+| **Sprites de Personagens** | **VRoid Studio** (grátis, 3D com visual 2D e 100% de consistência), **Mannequin Character Generator** (pago, barato, focado em VN), **IA com consistência** (NovelAI, Niji/Midjourney `--cref`, Stable Diffusion/ComfyUI + inpainting facial), packs no **itch.io** (Sutemo, Noraneko Games) | Definir 1 estilo único antes da versão final para manter coesão entre personagens |
+| **Cenários (Backgrounds)** | **Foto + Filtro Mangá** no **Krita** (grátis), **GIMP** (grátis) ou **Clip Studio Paint**; packs gratuitos (**Uncle Mugen**, **Kimagure After**, **itch.io**); geração por IA | Escritório, sala de reunião com lousa branca, copa do café, quarto do protagonista |
+| **UI e Efeitos Mangá** | **Figma** (grátis), **Krita** (grátis), **Photopea** (grátis) | Caixas de diálogo, tela do "notebook do estagiário", speedlines e onomatopeias |
+| **Tipografia (PT-BR + EN + JA)** | **Noto Sans JP** ou **M PLUS 1p** (Google Fonts, licença OFL gratuita) | Suporte completo a acentos em português + Hiragana, Katakana e Kanji sem caracteres quebrados |
+| **Áudio (BGM e SFX)** | **DOVA-SYNDROME**, **Pixabay Audio**, **Freesound.org** | Trilhas estilo anime/slice-of-life/comédia e efeitos de teclado, notificação e impacto cômico |
+| **Vozes em Japonês (Dublagem / Clipes)** | **VOICEVOX** (grátis/open-source japonês com vozes estilo anime — respeitar créditos por personagem), **AivisSpeech / Style-Bert-VITS2**, ou voice actors indie (**Casting Call Club / Fiverr / Skeb**) na versão final | Usar clipes de reação curtos ou protótipo VOICEVOX no Vertical Slice; dublagem integral só após congelar roteiro |
+
+#### Scenario: Verificação de licença antes de incluir asset de terceiros
+- **GIVEN** que um asset pronto (sprite, cenário, música ou fonte) é selecionado de uma fonte externa
+- **WHEN** o asset é adicionado ao projeto
+- **THEN** sua origem e licença DEVEM ser registradas em um arquivo de créditos/licenças do projeto
+
+---
+
+### Requirement: Mini-Guia de Estilo Visual Oficial (Mangá Moderno Colorido)
+
+Para evitar o efeito "Frankenstein Visual", todas as telas, cenários, painéis e sprites de **Data Journey** DEVEM seguir uma identidade unificada de **Mangá Moderno Colorido**:
+
+- **Atmosfera & Paleta Principal (Diálogos, Painéis *Guia Mangá* e Caderno do Estagiário):**
+  - Papel mangá claro/creme: `#FAF6EE` (fundo de painéis, caderno e caixas editoriais)
+  - Tinta azul-marinho escuro: `#1A233A` (contornos de quadrinho, texto principal em papel claro, cabeçalhos)
+  - Acento Ciano PixelNeko: `#38BDF8` (destaques técnicos, botões de ação e foco)
+  - Acento Rosa Neon PixelNeko: `#F472B6` (afinidade, toast `+N ♪`, cor da marca PixelNeko)
+  - Dourado SSR (*Starlight Chronicles*): `#FACC15` (tags `SSR`, `LOCK_SSR`, Rank `S` e estrelas de vínculo)
+- **Contraste do "Notebook do Estagiário" (Tela de Desafio):**
+  - Superfície IDE/Terminal escura (`#161B26` / `#1E2636`) com texto claro (`#F1F5F9`), verde `PASS` (`#4ADE80`) e vermelho `FAIL` (`#F87171`), criando separação imediata entre "momento história/mangá" e "momento mão na massa".
+- **Tipografia Oficial:**
+  - **Fonte principal (UI, diálogos, PT-BR + EN + JA):** **`M PLUS 1p`** (Google Fonts, licença OFL gratuita — traço levemente arredondado com estética *slice-of-life* e cobertura completa Latin + Hiragana/Katakana/Kanji).
+  - **Fonte monoespaçada (código, identificadores e tabelas técnicas em inglês):** `DejaVu Sans Mono` (nativa no Ren'Py) ou `JetBrains Mono` (OFL).
+- **Pipeline Alvo de Sprites Definitivos (Fase 4):**
+  - **IA com consistência de personagem** (ex.: NovelAI / ComfyUI / geração com imagem de referência + *inpainting* apenas no rosto para manter cabelo, jaqueta/camisa e traço 100% idênticos entre todas as expressões).
+
+---
+
+### Requirement: Inventário Fechado de Assets do Capítulo 0 (Vertical Slice)
+
+Todo asset necessário para o Capítulo 0 DEVE obedecer aos caminhos definitivos abaixo (iniciando como `Placeholder` padronizado nas Fases 2B–3 e sendo substituído sem mexer no roteiro na Fase 4):
+
+| Categoria | Arquivo Final (`game/...`) | Especificação | Prioridade Cap. 0 |
+| :--- | :--- | :--- | :--- |
+| **Cenários (2)** | `images/backgrounds/pixelneko_lobby.png`<br>`images/backgrounds/pixelneko_data_room.png` | `1920x1080` PNG | Must Have (Placeholder -> Final) |
+| **Sprites Yara (6)** | `images/characters/yara_neutral.png`<br>`images/characters/yara_smug.png`<br>`images/characters/yara_blush.png`<br>`images/characters/yara_shock.png`<br>`images/characters/yara_explaining.png`<br>`images/characters/yara_happy.png` | Fundo transparente, altura ~950px; rabo de cavalo alto + fone + jaqueta | Must Have (Placeholder -> Final) |
+| **Sprites Lia (5)** | `images/characters/lia_neutral.png`<br>`images/characters/lia_excited.png`<br>`images/characters/lia_grin.png`<br>`images/characters/lia_panic.png`<br>`images/characters/lia_explaining.png` | Fundo transparente, altura ~920px; mecha colorida + camisa xadrez | Must Have (Placeholder -> Final) |
+| **Painéis Guia Mangá (4)** | `images/manga_panels/ch00_p1_input.png`<br>`images/manga_panels/ch00_p2_if_else.png`<br>`images/manga_panels/ch00_p3_order.png`<br>`images/manga_panels/ch00_p4_spec.png` | `1280x720` estilo página de mangá | Must Have (Placeholder -> Final) |
+| **Tipografia (1)** | `fonts/MPLUS1p-Regular.ttf` (+ `Bold.ttf`) | Google Fonts (OFL) | Must Have |
+| **BGM / SFX** | `audio/bgm/office_slice_of_life.ogg`, `challenge_focus.ogg`<br>`audio/sfx/alert.ogg`, `click.ogg`, `pass.ogg`, `fail.ogg`, `affinity.ogg` | OGG Vorbis (DOVA-SYNDROME / Freesound / Pixabay) | Should Have |
+| **Vozes JP (Clipes)** | `audio/voice/yara_<tag>.ogg` (10 tags)<br>`audio/voice/lia_<tag>.ogg` (10 tags) | OGG Vorbis (VOICEVOX no protótipo, com créditos em `CREDITS.md`) | Should Have |
+
+---
+
+### Requirement: Coesão Visual e Estratégia de Placeholders para Desenvolvimento Ágil
+
+O desenvolvimento do código, roteiro e mini-games NÃO DEVE ficar bloqueado aguardando arte final. O projeto DEVE suportar placeholders padronizados (silhuetas, cores sólidas rotuladas ou artes conceituais temporárias) com nomes de arquivo já definitivos para substituição direta posterior.
+- **Regra de Coesão Visual (Anti-Frankenstein):** Antes de iniciar a arte definitiva na Fase 4 (Produção), a equipe DEVE travar **1 única pipeline principal de sprites** e um guia curto de paleta/estilo (evitando misturar estilos incompatíveis entre personagens, cenários e UI).
+
+#### Scenario: Troca de placeholder por asset final sem alterar roteiro
+- **GIVEN** que o Capítulo 0 utiliza `images/characters/senior_happy.png` como placeholder
+- **WHEN** o sprite definitivo da Sênior feliz é produzido
+- **THEN** substituir o arquivo mantendo o mesmo caminho e resolução padrão (1920x1080 para cenários) DEVE atualizar todas as cenas automaticamente sem editar o código `.rpy`

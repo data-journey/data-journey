@@ -1,0 +1,149 @@
+# Especificação: Motores Técnicos Interativos no Ren'Py
+
+## Propósito
+
+Especificar como cada tecnologia da trilha de Engenharia de Dados será executada ou simulada com fidelidade didática dentro do **Ren'Py (Python 3)**, garantindo execução 100% offline e zero configuração externa para o jogador final.
+
+---
+
+## Requisitos
+
+### Requirement: Esquema Canônico dos 5 Datasets de *Starlight Chronicles*
+
+Todos os 7 arcos do jogo DEVEM reutilizar o mesmo universo coerente de **5 entidades canônicas da PixelNeko Studios**, com nomes de tabelas, colunas e códigos de ação sempre em **Inglês simples** (independente do idioma da UI PT-BR/EN/JA):
+
+| Entidade / Tabela | Colunas Canônicas | Arcos em que Aparece |
+| :--- | :--- | :--- |
+| **`items`** | `item_id`, `item_name`, `rarity` (`"C"`, `"R"`, `"SR"`, `"SSR"`), `sell_gold` | Arco 0 (Filtro de Mochila), Arco 1 (Python), Arco 2 (SQL), Arco 3 (DuckDB) |
+| **`players`** | `player_id`, `nickname`, `level`, `country`, `gems_balance`, `created_at` | Arco 1 (Python), Arco 2 (SQL), Arco 3 (DuckDB), Arco 5 (Workflows), Arco 6 (Spark) |
+| **`banners`** | `banner_id`, `banner_name`, `featured_ssr`, `start_date`, `end_date` | Arco 2 (SQL `JOIN`), Arco 3 (DuckDB analítico), Arco 6 (Spark) |
+| **`summons`** | `summon_id`, `player_id`, `banner_id`, `item_id`, `pity_count`, `summoned_at` | Arco 2 (SQL), Arco 3 (DuckDB OLAP / Window Functions), Arco 5 (Medallion), Arco 6 (Spark particionado) |
+| **`server_events`** | `event_id`, `player_id`, `event_type`, `payload_json`, `status_code`, `created_at` | Arco 4 (Consumo de APIs REST/JSON), Arco 5 (Pipelines Bronze->Silver->Gold & DAGs), Arco 6 (Spark) |
+
+#### Scenario: Continuidade de dados entre o Capítulo 0 e módulos futuros
+- **GIVEN** que o jogador classificou os itens da tabela `items` (`rarity` -> `"LOCK_SSR"`, `"KEEP"`, `"SELL"`) no Capítulo 0
+- **WHEN** avança para os arcos de Python, SQL e DuckDB
+- **THEN** as mesmas colunas (`item_name`, `rarity`, `sell_gold`) DEVEM permanecer consistentes, permitindo que o jogador reconheça imediatamente o domínio da PixelNeko Studios
+
+---
+
+### Requirement: Contrato Padrão de Definição de Desafios Multi-Idioma (`ChallengeSpec` / `ChallengeResult`)
+
+Todo motor em `game/engines/` DEVE obedecer a um contrato único de entrada e saída em Python puro, desacoplando a interface Ren'Py da tecnologia específica do desafio:
+
+- **Definição do Desafio (`ChallengeDefinition`):**
+  - `challenge_id`: identificador único estável (ex.: `"ch00_backpack_filter"`)
+  - `arc`: índice do arco (`0..6`)
+  - `mentor_id`: mentora principal que reage ao desafio (ex.: `"yara"`, `"lia"`)
+  - `mode`: tipo de interface (`"logic_blocks"`, `"python_code"`, `"sql_query"`, `"api_client"`, `"dag_builder"`, `"pyspark_sim"`)
+  - `title`, `prompt`, `hints` (`1`, `2`, `3`): dicionários indexados por idioma (`"pt_br"`, `"en"`, `"ja"`)
+  - `dataset_refs`: lista de datasets canônicos carregados para o desafio
+- **Resultado da Avaliação (`ChallengeResult`):**
+  - `passed` (`bool`): indica se todos os critérios foram atendidos
+  - `rows_preview` (`list[dict]`): prévia estruturada item-a-item / linha-a-linha com status individual (`"PASS"` / `"FAIL"`)
+  - `error_code` (`str | None`): código semântico de erro (ex.: `"SSR_SOLD"`, `"ELSE_BEFORE_IF"`, `"WRONG_ACTION"`, `"SYNTAX_ERROR"`)
+  - `mentor_id` (`str`) e `mentor_expression` (`str`): quem reage e com qual sprite (ex.: `"yara"`, `"shock"`)
+  - `feedback_message` (`dict[str, str]` ou string já resolvida no idioma ativo): fala cômica e diagnóstica
+  - `mastery_rank` (`"S" | "A" | "B" | None`): calculado automaticamente a partir de `max_hint_tier` quando `passed == True`
+
+#### Scenario: Troca de idioma durante a avaliação de um desafio
+- **GIVEN** que o jogador alterna o idioma da interface de `pt_br` para `en` ou `ja`
+- **WHEN** o motor avalia uma submissão no Notebook do Estagiário
+- **THEN** a lógica de validação sobre os identificadores em inglês (`rarity`, `"LOCK_SSR"`, `"KEEP"`, `"SELL"`) DEVE permanecer idêntica
+- **AND** o feedback da mentora e as dicas DEVEM ser retornados no idioma ativo selecionado
+
+---
+
+### Requirement: Interface Unificada do "Notebook do Estagiário" (Evolução em 4 Abas do Arco 1 ao 6)
+
+Todos os desafios práticos DEVEM ser apresentados dentro de uma interface padronizada em Ren'Py Screen Language simulando o ambiente de trabalho do protagonista:
+- **Capítulo 0 (Prólogo):** versão simplificada (Esquerda: Blocos Clicáveis | Direita: 5 itens em tempo real + Mentora reativa) para onboarding sem sobrecarga.
+- **Arcos 1 a 6 (Estação de Trabalho Completa em 4 Abas):** para garantir aprendizado plausível e profundidade real de Engenharia de Dados, o Notebook DEVE evoluir para 4 abas integradas:
+  1. **Aba 1 — Ticket / NekoSlack:** o pedido de negócio (muitas vezes incompleto ou ambíguo, exigindo interpretação do estagiário);
+  2. **Aba 2 — Explorador de Dados & Logs:** inspeção real de amostras de tabelas, schemas, payloads JSON, `NULL`s, registros duplicados e mensagens de erro;
+  3. **Aba 3 — Editor / Console / DAG / PySpark:** área principal de resolução prática;
+  4. **Aba 4 — Monitor de Servidor & Performance:** exibe custo estimado de leitura, linhas escaneadas, *shuffle* (no Spark) e **Medidor de Saúde do Servidor da PixelNeko**.
+
+#### Scenario: Abertura e retorno do ambiente de desafio
+- **GIVEN** que uma cena de diálogo chama um desafio técnico
+- **WHEN** a tela do "Notebook do Estagiário" é aberta
+- **THEN** o jogador DEVE conseguir inspecionar os dados, editar sua solução, executar quantas vezes precisar e visualizar logs/erros reais
+- **AND** ao passar em todos os critérios de validação, o jogo DEVE retornar automaticamente para a label de continuação da história
+
+---
+
+### Requirement: Dados Sujos Reais e Medidor de Saúde do Servidor (Performance como Gameplay)
+
+A partir do Arco 1, os desafios NÃO DEVEM usar apenas datasets "perfeitos de livro didático". Os motores DEVEM simular problemas autênticos de Engenharia de Dados com consequências visuais divertidas:
+- **Sujeira Real por Arco:**
+  - *Python (Arco 1):* strings com espaços/maiúsculas misturadas, campos faltando, números salvos como texto, formatos de data quebrados;
+  - *SQL / DuckDB (Arcos 2–3):* registros duplicados, `NULL`s afetando médias/joins, chaves órfãs, contas de bots inflando métricas;
+  - *APIs (Arco 4):* tokens expirados (`401`), endpoints inexistentes (`404`), limite de taxa (`429 Too Many Requests` exigindo backoff/retry), paginação com cursor e JSON profundamente aninhado;
+  - *Workflows (Arco 5):* tarefas que falham no meio da execução exigindo **idempotência** (rodar duas vezes sem duplicar linhas) e separação Bronze -> Silver -> Gold;
+  - *Spark (Arco 6):* partições desbalanceadas (*data skew*), *shuffles* pesados em `groupBy`/`join` e uso de broadcast join.
+- **Medidor de Saúde do Servidor:** em desafios de SQL, DuckDB e Spark, soluções ineficientes (ex.: `SELECT *` sem filtro em milhões de linhas simuladas ou *shuffle* excessivo) DEVEM fazer o medidor de servidor esquentar/ficar vermelho em tempo real, disparando reações cômicas de Yara/DBA e estimulando otimização para atingir Rank S!
+
+#### Scenario: Query ineficiente esquentando o servidor da PixelNeko
+- **GIVEN** que o jogador está em um desafio de SQL/DuckDB sobre a tabela `summons`
+- **WHEN** executa uma query com `SELECT *` sem filtro ou `JOIN` cartesiano acidental
+- **THEN** o Monitor de Servidor DEVE exibir alerta de sobrecarga (`CPU 98% — SERVIDOR FRITANDO!`)
+- **AND** a DBA ou Yara DEVEM reagir em pânico cômico explicando por que a query pesou e como otimizar
+
+---
+
+### Requirement: Motor de Algoritmos (Blocos Visuais no Arco 0) e Python Seguro (Arco 1+)
+
+O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programação real, mantendo **100% dos motores em Python puro** e usando **identificadores técnicos em Inglês simples** (enquanto enunciados, dicas e feedback são localizados em PT-BR, EN e JA):
+- **Arco 0 (Algoritmos / Capítulo 0):** montador visual de regras clicáveis (`IF / ELSE` sobre campos como `rarity` -> `"LOCK_SSR"`, `"KEEP"`, `"SELL"`), permitindo que iniciantes absolutos validem lógica passo a passo antes de digitar código.
+- **Arco 1+ (Python):** utilizar o interpretador Python 3 embutido no Ren'Py para executar código digitado pelo jogador contra casos de teste ocultos e visíveis, utilizando validação via AST e ambiente restrito para impedir operações destrutivas no sistema de arquivos do jogador.
+
+#### Scenario: Execução de desafio visual de regras no Arco 0
+- **GIVEN** que o jogador monta suas regras clicáveis no Filtro de Mochila / Raridade no Capítulo 0
+- **WHEN** clica em "Testar Regras"
+- **THEN** o motor DEVE rodar as regras sobre o conjunto de itens de teste de *Starlight Chronicles* e exibir item por item qual ação (`"LOCK_SSR"`, `"KEEP"`, `"SELL"`) foi aplicada e se algum item SSR correu risco de venda acidental
+
+#### Scenario: Execução de desafio Python do jogador no Arco 1+
+- **GIVEN** que o jogador escreve uma função Python no editor in-game
+- **WHEN** clica em "Executar / Testar"
+- **THEN** o motor DEVE validar a sintaxe e bloquear chamadas perigosas (ex.: `os.system`, acesso arbitrário a disco/rede)
+- **AND** DEVE rodar os testes unitários do desafio e exibir quais testes passaram ou falharam com mensagens amigáveis no idioma ativo
+
+---
+
+### Requirement: Motor de Banco de Dados (SQLite Nativo + Camada DuckDB em Python Puro)
+
+O jogo DEVE oferecer execução real de queries SQL sobre datasets fictícios da **PixelNeko Studios** sem exigir binários C++ nativos (garantindo funcionamento liso no PC e portabilidade futura para Web/Android):
+- O motor base DEVE usar `sqlite3` nativo do Python em memória (`:memory:`).
+- Para os módulos de **DuckDB (Arco 3)**, o motor DEVE fornecer uma camada adaptadora em **Python puro** sobre `sqlite3` que permita praticar leitura direta de arquivos simulados (ex.: `FROM 'summons.csv'` / `'events.parquet'`), CTEs, Window Functions e consultas analíticas ensinadas no currículo com a mesma sintaxe didática do DuckDB.
+
+#### Scenario: Validação de query SQL contra o banco da empresa
+- **GIVEN** que o desafio carrega tabelas fictícias (ex.: `vendas`, `clientes`, `produtos`) em memória
+- **WHEN** o jogador executa uma query SQL
+- **THEN** o motor DEVE renderizar a tabela resultante na tela do jogo
+- **AND** DEVE comparar o resultado (e opcionalmente boas práticas como ausência de `SELECT *` quando exigido) contra a expectativa do desafio
+
+---
+
+### Requirement: Servidor Mock de APIs Offline
+
+Para o módulo de consumo de APIs, o jogo DEVE implementar um simulador HTTP/REST em Python puro (em memória), permitindo que o jogador pratique chamadas no estilo `requests.get(...)` sem depender de internet ou APIs externas instáveis.
+
+#### Scenario: Simulação de cenários reais de API
+- **GIVEN** que o jogador faz chamadas para endpoints fictícios da empresa parceira no desafio
+- **WHEN** o código do jogador envia requisições com ou sem token, filtros ou cursor de paginação
+- **THEN** o mock DEVE retornar objetos de resposta fiéis (status `200`, `401`, `404`, `429`, `500`, headers e payloads JSON aninhados)
+- **AND** DEVE validar se o jogador tratou erros, paginação e extração de campos corretamente
+
+---
+
+### Requirement: Simulador Didático de Workflows (DAGs) e PySpark em Python Puro
+
+Como empacotar Apache Airflow ou Apache Spark + JVM não é viável em uma Visual Novel distribuível, o jogo DEVE fornecer simuladores didáticos em Python puro focados no modelo mental real dessas ferramentas:
+- **Workflows (DAGs):** permitir conectar tarefas com dependências, detectar ciclos, simular falhas, retentativas e idempotência, mostrando o status visual de cada nó da DAG.
+- **PySpark:** oferecer uma API compatível com o subconjunto didático de PySpark (`spark.read`, `.filter()`, `.select()`, `.withColumn()`, `.groupBy().agg()`, `.join()`, `.show()`, `.collect()`) e renderizar visualmente o plano de execução (*lazy evaluation*), partições e eventos de *shuffle* entre "workers".
+
+#### Scenario: Visualização de Lazy Evaluation e Shuffle no simulador PySpark
+- **GIVEN** que o jogador encadeia transformações (`filter`, `groupBy`) em um DataFrame simulado
+- **WHEN** ainda não chamou uma ação (`show` ou `collect`)
+- **THEN** o simulador DEVE mostrar visualmente que apenas o plano lógico (DAG) foi montado sem processar os dados
+- **AND** ao executar a ação, o simulador DEVE destacar visualmente o momento em que ocorre *shuffle* entre partições

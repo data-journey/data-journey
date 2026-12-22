@@ -1,0 +1,54 @@
+# Especificação: Rotina Viva de Escritório (NekoSlack, Calendário e Mapa da PixelNeko)
+
+## Propósito
+
+Garantir que **Data Journey** (a partir do **Arco 1 / Capítulo 1**) seja um jogo rico e imersivo de *slice-of-life* com autonomia real — e não apenas uma sequência linear de slides e quizzes curtos — através de rotina semanal, chat interno (**NekoSlack**) e exploração do escritório nos intervalos.
+
+> **Escopo por Marco:** O Capítulo 0 (Prólogo de Open House) permanece linear e enxuto (~10–15 min) para acolher iniciantes. O Hub de Escritório, Calendário e NekoSlack entram oficialmente a partir do **Arco 1 (1º Dia de Estágio)**.
+
+---
+
+## Requisitos
+
+### Requirement: Calendário Semanal e Contagem Regressiva do Mega Evento
+
+A partir do Arco 1, a campanha principal DEVE transcorrer ao longo de **6 Semanas de Estágio (Segunda a Sexta)** em contagem regressiva para o **Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles***:
+- **Segunda a Quinta:** ciclos jogáveis com abertura no NekoSlack, investigação/desafio técnico e escolha de tempo livre no escritório;
+- **Sexta-Feira às 17h:** **"Incidente de Sexta-Feira às 17h"** — mini-boss cômico/tenso da semana que combina os conceitos aprendidos e avança o mistério principal da startup.
+
+#### Scenario: Transição de período do dia no escritório
+- **GIVEN** que o jogador concluiu a tarefa técnica da manhã na terça-feira da Semana 1
+- **WHEN** o período muda para `Intervalo / Almoço` ou `Pós-Expediente`
+- **THEN** o jogo DEVE abrir o **Mapa do Escritório da PixelNeko Studios** permitindo escolher livremente qual ambiente visitar e com qual mentora interagir
+
+---
+
+### Requirement: Chat Interno da Startup ("NekoSlack")
+
+O jogo DEVE incluir uma interface interativa de chat corporativo fictício (**NekoSlack**) acessível pelo HUD/Notebook com canais temáticos:
+- **`#geral`:** anúncios do CEO/PM, contagem regressiva do Mega Evento e pedidos de negócio muitas vezes vagos ou engraçados que originam os desafios;
+- **`#dados-alertas`:** alertas automáticos de queda de servidor, anomalias de gemas, falhas de API e pipelines quebrados;
+- **`#random-memes`:** humor *slice-of-life*, memes da Lia sobre café/gacha e reações secas da Yara;
+- **`Mensagens Diretas (DMs)`:** convites para almoço/estudo, dicas extras e gatilhos de *Bond Events* com as personagens.
+
+#### Scenario: Pedido real de negócio chegando pelo NekoSlack
+- **GIVEN** que inicia um novo episódio a partir do Arco 1
+- **WHEN** aparece uma notificação de nova mensagem no `#geral` ou `#dados-alertas`
+- **THEN** o jogador DEVE ler a conversa (com banter natural entre o time) para extrair o requisito real do problema antes de abrir o Notebook do Estagiário
+
+---
+
+### Requirement: Mapa Interativo do Escritório (Tempo Livre & Harém)
+
+Durante as janelas de tempo livre (*Almoço*, *Pausa do Café* ou *Pós-Expediente*), o jogador DEVE escolher em um mapa estilizado da **PixelNeko Studios** qual local visitar:
+- **Copa do Café:** ponto clássico da Lia e conversas descontraídas;
+- **Sala de Servidores / Ilha de Arquitetura:** onde Yara costuma ficar revisando pipelines e gráficos;
+- **Mesa de Dados / Analytics:** espaço da DBA (Arco 2+) e da Engenheira de Workflows (Arco 5+);
+- **Terraço / Varanda da Startup:** palco de *Bond Events* emocionais ao entardecer.
+
+Cada local DEVE indicar o mini-retrato de quem está lá no momento (e um ícone especial `★` quando houver um **Bond Event** disponível).
+
+#### Scenario: Escolha de personagem no intervalo pelo mapa do escritório
+- **GIVEN** que o jogador tem 1 ação de Tempo Livre no almoço e tanto Yara (Sala de Servidores) quanto Lia (Copa do Café) estão disponíveis
+- **WHEN** o jogador clica na Sala de Servidores
+- **THEN** o jogo DEVE disparar a cena *slice-of-life* ou *Bond Event* correspondente com a Yara e avançar o relógio do dia
