@@ -2,7 +2,7 @@
 
 define config.name = _("Data Journey")
 define gui.show_name = True
-define config.version = "0.1.1-alpha"
+define config.version = "0.1.2-alpha"
 define config.window_icon = "gui/window_icon.png"
 
 define gui.about = _p("""
