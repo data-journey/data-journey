@@ -4,15 +4,15 @@ Matches `openspec/specs/in-game-tech-engines/spec.md`.
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 LANG_PT_BR = "pt_br"
 LANG_EN = "en"
 LANG_JA = "ja"
 DEFAULT_LANGUAGE = LANG_PT_BR
-SUPPORTED_LANGUAGES: Tuple[str, ...] = (LANG_PT_BR, LANG_EN, LANG_JA)
+SUPPORTED_LANGUAGES: tuple[str, ...] = (LANG_PT_BR, LANG_EN, LANG_JA)
 
-LANGUAGE_ALIASES: Dict[str, str] = {
+LANGUAGE_ALIASES: dict[str, str] = {
     "": LANG_PT_BR,
     "pt": LANG_PT_BR,
     "pt-br": LANG_PT_BR,
@@ -29,7 +29,7 @@ LANGUAGE_ALIASES: Dict[str, str] = {
 }
 
 
-def normalize_language(language: Optional[str]) -> str:
+def normalize_language(language: str | None) -> str:
     """Normalize Ren'Py `_preferences.language` or locale tags into pt_br/en/ja."""
     if language is None:
         return DEFAULT_LANGUAGE
@@ -37,7 +37,7 @@ def normalize_language(language: Optional[str]) -> str:
     return LANGUAGE_ALIASES.get(cleaned, DEFAULT_LANGUAGE)
 
 
-def resolve_localized(localized: Dict[str, str], language: Optional[str]) -> str:
+def resolve_localized(localized: dict[str, str], language: str | None) -> str:
     """Resolve a localized dictionary to the active language with safe fallback."""
     active_language = normalize_language(language)
     for candidate in (active_language, DEFAULT_LANGUAGE, LANG_EN):
@@ -54,10 +54,18 @@ class ChallengeDefinition:
     arc: int
     mentor_id: str
     mode: str
-    title: Dict[str, str]
-    prompt: Dict[str, str]
-    hints: Dict[int, Dict[str, str]]
-    dataset_refs: List[str] = field(default_factory=list)
+    title: dict[str, str]
+    prompt: dict[str, str]
+    hints: dict[int, dict[str, str]]
+    dataset_refs: list[str] = field(default_factory=list)
+    reward_mentors: tuple[str, ...] = ()
+
+    @property
+    def effective_reward_mentors(self) -> tuple[str, ...]:
+        """Mentors who share the challenge's affinity reward (defaults to primary mentor)."""
+        if self.reward_mentors:
+            return self.reward_mentors
+        return (self.mentor_id,)
 
 
 @dataclass
@@ -65,9 +73,33 @@ class ChallengeResult:
     """Structured evaluation outcome returned by every `BaseChallengeEngine`."""
 
     passed: bool
-    rows_preview: List[Dict[str, Any]]
-    error_code: Optional[str]
+    rows_preview: list[dict[str, Any]]
+    error_code: str | None
     mentor_id: str
     mentor_expression: str
     feedback_message: str
-    mastery_rank: Optional[str] = None
+    mastery_rank: str | None = None
+
+
+PAYLOAD_MAX_HINT_TIER = "max_hint_tier"
+PAYLOAD_FAILED_ATTEMPTS = "failed_attempts"
+
+
+def _read_non_negative_int(payload: Any, key: str) -> int:
+    """Read `payload[key]` as an int >= 0, tolerating missing keys and bad types."""
+    if not isinstance(payload, dict):
+        return 0
+    try:
+        return max(0, int(payload.get(key, 0)))
+    except (TypeError, ValueError):
+        return 0
+
+
+def read_max_hint_tier(payload: Any) -> int:
+    """Highest hint tier used, read defensively from a challenge completion payload."""
+    return _read_non_negative_int(payload, PAYLOAD_MAX_HINT_TIER)
+
+
+def read_failed_attempts(payload: Any) -> int:
+    """Number of test runs that failed before success, read defensively from a payload."""
+    return _read_non_negative_int(payload, PAYLOAD_FAILED_ATTEMPTS)

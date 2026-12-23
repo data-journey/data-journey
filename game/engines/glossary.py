@@ -3,8 +3,8 @@
 Pure Python (zero renpy.* dependencies), localized in PT-BR, EN, and JA.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Optional, Tuple
 
 from engines.contracts import resolve_localized
 
@@ -14,18 +14,18 @@ class MangaPanelSlide:
     image_tag: str
     mentor_id: str
     mentor_expression: str
-    heading: Dict[str, str]
-    caption: Dict[str, str]
+    heading: dict[str, str]
+    caption: dict[str, str]
 
 
 @dataclass(frozen=True)
 class GlossaryEntry:
     note_id: str
     arc: int
-    title: Dict[str, str]
-    summary: Dict[str, str]
+    title: dict[str, str]
+    summary: dict[str, str]
     key_syntax: str
-    slides: Tuple[MangaPanelSlide, ...]
+    slides: tuple[MangaPanelSlide, ...]
 
 
 CH00_ALGO_ENTRY = GlossaryEntry(
@@ -50,14 +50,16 @@ CH00_ALGO_ENTRY = GlossaryEntry(
         ),
         "ja": (
             "アルゴリズムとは、上から下へ順番に実行される明確なルールの列です。"
-            "バックパックフィルターでは、各アイテムの `rarity` を `IF / ELIF / ELSE` で判定し（最初に一致した条件が優先）、"
+            "バックパックフィルターでは、各アイテムの `rarity` を `IF / ELIF / ELSE` で判定し"
+            "（最初に一致した条件が優先）、"
             "`LOCK_SSR`・`KEEP`・`SELL` のいずれかを出力します。"
         ),
     },
+    # Code-style tokens stay in plain English in every language (AGENTS.md / GAP-B5).
     key_syntax=(
-        'IF rarity == "SSR"       -> "LOCK_SSR"\n'
-        'ELIF rarity in ("R","SR") -> "KEEP"\n'
-        'ELSE                      -> "SELL"'
+        "IF <priority_condition> -> <action>\n"
+        "ELIF <next_condition>   -> <action>\n"
+        "ELSE                    -> <default_action>"
     ),
     slides=(
         MangaPanelSlide(
@@ -120,7 +122,8 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             caption={
                 "pt_br": (
                     "Lia: História real — um dia eu coloquei `ELSE` no topo antes de checar `SSR` e "
-                    "quase apaguei a espada lendária do CEO! A primeira regra que bater vence; `ELSE` fica sempre no final."
+                    "quase apaguei a espada lendária do CEO! A primeira regra que bater vence; `ELSE` fica sempre no "
+                    "final."
                 ),
                 "en": (
                     "Lia: True story — I once put `ELSE` at the top before checking `SSR` and almost "
@@ -163,23 +166,23 @@ CH00_ALGO_ENTRY = GlossaryEntry(
 class GlossaryCatalog:
     """Central catalog for Manga Guide lessons and Intern Notebook entries."""
 
-    def __init__(self, entries: Optional[Iterable[GlossaryEntry]] = None) -> None:
+    def __init__(self, entries: Iterable[GlossaryEntry] | None = None) -> None:
         items = list(entries) if entries is not None else [CH00_ALGO_ENTRY]
-        self._entries: Dict[str, GlossaryEntry] = {e.note_id: e for e in items}
+        self._entries: dict[str, GlossaryEntry] = {e.note_id: e for e in items}
 
     def get(self, note_id: str) -> GlossaryEntry:
         if note_id not in self._entries:
-            raise KeyError("Unknown glossary note_id: {}".format(note_id))
+            raise KeyError(f"Unknown glossary note_id: {note_id}")
         return self._entries[note_id]
 
     def has(self, note_id: str) -> bool:
         return note_id in self._entries
 
-    def list_unlocked(self, unlocked_ids: Iterable[str]) -> List[GlossaryEntry]:
+    def list_unlocked(self, unlocked_ids: Iterable[str]) -> list[GlossaryEntry]:
         unlocked_set = set(unlocked_ids)
         return [entry for nid, entry in self._entries.items() if nid in unlocked_set]
 
-    def render_entry(self, note_id: str, language: Optional[str] = "pt_br") -> Dict[str, object]:
+    def render_entry(self, note_id: str, language: str | None = "pt_br") -> dict[str, object]:
         entry = self.get(note_id)
         return {
             "note_id": entry.note_id,
@@ -228,7 +231,7 @@ class MangaDeckSession:
         self.index -= 1
         return True
 
-    def current_slide_view(self, language: Optional[str] = "pt_br") -> Dict[str, str]:
+    def current_slide_view(self, language: str | None = "pt_br") -> dict[str, str]:
         slide = self.entry.slides[self.index]
         return {
             "image_tag": slide.image_tag,

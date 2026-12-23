@@ -122,6 +122,8 @@ Para blindar o projeto contra excesso de escopo na entrada da Fase 2/3, os eleme
 | Sprites definitivos desenhados/renderizados | **Could Have** | Pode ficar para depois do playtest com placeholders |
 | Dublagem integral definitiva de todas as falas | **Won't Have (no Cap. 0)** | Só gravar/finalizar após congelar o roteiro (Fase 4) |
 | Motores de SQL/DuckDB, Mock de APIs, DAGs e PySpark | **Won't Have (no Cap. 0)** | Entram nos Arcos 2 a 6, um por mudança no OpenSpec |
+| Animação de feedback ao Rodar Testes no Cap. 0 (itens indo para MANTER/VENDER, SSR caindo na lixeira) | **Could Have** (depois das decisões D1–D5) | Feita em ATL, sem CDD, respeitando "Reduzir Movimento"; CDD fica para minigames visuais a partir do Arco 1 (`chapter-gameplay-loop`) |
+| Tela "Capítulos" no Menu Principal (seleção de capítulo) | **Won't Have (no Cap. 0)** / **Should Have (marco do Cap. 1)** | Com 1 só capítulo duplica "Novo Jogo"; rejogo do desafio já existe no Caderno. Ver `ui-ux-wireframes` |
 
 ---
 

@@ -20,6 +20,11 @@ class TestGlossaryAndMangaDeck(unittest.TestCase):
             self.assertEqual(rendered["slide_count"], 4)
             self.assertTrue(len(rendered["title"]) > 5)
             self.assertTrue(len(rendered["summary"]) > 20)
+            # Anti-exploit: glossary must teach the conceptual pattern, never leak LOCK_SSR solution
+            self.assertNotIn("LOCK_SSR", rendered["key_syntax"])
+            # GAP-B5: syntax uses plain-English code tokens, so no language leaks Portuguese
+            self.assertTrue(rendered["key_syntax"].isascii())
+            self.assertNotIn("condicao", rendered["key_syntax"])
 
     def test_list_unlocked_filters_only_unlocked(self):
         self.assertEqual(DEFAULT_GLOSSARY.list_unlocked([]), [])

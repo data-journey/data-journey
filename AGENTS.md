@@ -21,11 +21,18 @@ Toda decisão criativa, técnica e de escopo vive em **`openspec/`**:
 
 ---
 
-## 3. Skills do Repositório (Usar Sempre!)
+## 3. Skills & Agentes Especialistas do Repositório (Usar Sempre!)
 Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.agents/skills/`:
 1. **`game-design-gdd`** — Direção Sênior de Game Design, Ciclo de Vida (6 fases e *Stage Gates*), Pilares de Design, Core Loop, MDA, MoSCoW e Game Design Review.
-2. **`storytelling-dialogue`** — Direção Sênior de Narrativa e Diálogos (*Voice Cards* / Teste do Crachá Coberto, Subtexto/Iceberg, *Boke/Tsukkomi* + The Beat, caixas curtas de 1–3 linhas e revisão obrigatória *Anti-AI-Slop*).
-3. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x (`define` vs `default` vs `persistent`, Screen Language seguro para rollback, isolamento em `game/engines/`, i18n, `auto_voice` e QA Gate).
+2. **`level-design`** — Direção Sênior de Level Design, arquitetura de desafios/puzzles (*Kishotenketsu*), curva de dificuldade/Flow Channel, orçamento de carga cognitiva, taxonomia de erros diagnósticos, dicas em 3 níveis e auditoria anti-exploit.
+3. **`narrative-design`** — Direção Sênior de Narrative Design, arquitetura macro de arcos/temporadas, densidade de agência do jogador (3–4 escolhas por episódio), equilíbrio matemático de escolhas, *Tronco Comum + Bond Events*, arcos emocionais (Ranks 1–5) e integração narrativa Ren'Py 8.x.
+4. **`storytelling-dialogue`** — Direção Sênior de Diálogos (*Voice Cards* / Teste do Crachá Coberto, Subtexto/Iceberg, *Boke/Tsukkomi* + The Beat, caixas curtas de 1–3 linhas e revisão obrigatória *Anti-AI-Slop*).
+5. **`ui-ux-design`** — Direção Sênior de UI/UX & Estilização, Design System Mangá Moderno Colorido, hierarquia visual, contraste WCAG AA+, 9-Slice `Frame`, estilos `style ... is ...`, micro-interações ATL acessíveis, tabela de `zorder` e acessibilidade nativa (`alt` / Self-Voicing).
+6. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
+
+**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`.
+
+> **Fonte única + espelhos:** `.agents/skills/` e `.agents/agents/` são a única fonte da verdade. Pastas de ferramentas específicas (ex.: `.claude/skills/`, `.claude/agents/`) contêm só espelhos gerados por `python tools/sync_agent_mirrors.py` e nunca são editadas à mão; `tests/test_agent_mirrors.py` barra qualquer divergência.
 
 > **Postura de Trabalho:** Atue como **Diretor Sênior** guiando o criador passo a passo, apresentando decisões em blocos curtos (3–4 perguntas com recomendação justificada), protegendo o escopo contra *feature creep* e respeitando os *Stage Gates*.
 
@@ -48,6 +55,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
   - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `ProgressionService`, `GlossaryCatalog`).
   - Em `game/state/`: manter o estado persistido (`default`) em tipos primitivos (`dict`, `list`, `str`, `int`) para Save/Load e rollback imunes a quebras entre versões.
   - Em `game/screens/` e `game/chapters/`: 1 tela por arquivo e 1 episódio por arquivo (nunca scripts colossais).
+- **Complexidade sob controle (ruff):** funções com complexidade ciclomática ≤ 8, até 5 argumentos, 10 ramos, 6 retornos e 40 instruções; números mágicos em comparação são erro. Configuração em `pyproject.toml`, checada pelo QA Gate.
 - **Zero God Classes:** cada classe deve ter uma única responsabilidade bem delimitada.
 - **Herança apenas por contrato/interface:** usar herança somente quando houver interface/classe base clara (ex.: `BaseChallengeEngine`); no restante, preferir composição.
 - **Sem `if`s aninhados sem necessidade:** usar *early returns* (*guard clauses*), funções auxiliares curtas e tabelas de despacho (*lookup dicts/tuples*) em vez de pirâmides condicionais.
@@ -71,8 +79,18 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 ---
 
 ## 5. QA Gate Obrigatório (Ao Implementar Código)
+Comando único: `python tools/qa_gate.py` (`--fast` sem lint; SDK em `RENPY_SDK`). Bundle: `python tools/build_bundle.py`. Detalhes em `openspec/specs/dev-workflow/spec.md`.
+
 Antes de marcar qualquer tarefa técnica como concluída:
 1. Rodar testes unitários Python em `game/engines/` (incluindo entradas inválidas e casos de borda).
 2. Rodar `renpy lint` (via CLI ou Launcher) quando o Ren'Py SDK estiver configurado.
 3. Validar Save/Load, rollback após telas modais e ausência de farm infinito de afinidade.
 4. Atualizar `openspec/changes/<change>/tasks.md` e os specs afetados.
+
+---
+
+## 6. Fluxo de Git (Obrigatório)
+- **Nunca** commitar nem enviar direto para `main` ou `develop`.
+- Trabalhar em `feat/<descricao>`, `fix/<descricao>`, `chore/<descricao>` ou `docs/<descricao>`, criadas a partir de `develop`; PR para `develop`. `main` só recebe PR de `develop` (release) ou `fix/*` (hotfix).
+- Commits no padrão Conventional Commits com os tipos `feat`, `fix`, `chore`, `docs` (ex.: `fix(ui): rodapé do Guia Mangá`).
+- Hooks locais pelo framework **pre-commit** (`.pre-commit-config.yaml`); ativar uma vez por clone: `python -m pip install -r requirements-dev.txt` e `pre-commit install`. O CI (`.github/workflows/ci.yml`) repete as mesmas validações e é a barreira obrigatória (hook local pode ser pulado).

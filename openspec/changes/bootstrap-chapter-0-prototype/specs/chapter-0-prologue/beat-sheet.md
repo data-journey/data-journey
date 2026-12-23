@@ -1,6 +1,6 @@
 # Ficha de Design (4 Batidas): Capítulo 0 — "Nunca Venda Seu SSR!"
 
-> **Arco:** Arco 0 — Algoritmos e Lógica | **Duração Alvo:** ~10–12 minutos  
+> **Arco:** Arco 0 — Algoritmos e Lógica | **Duração Alvo:** ~10–15 minutos  
 > **Elenco Presente:** Protagonista (nome editável, padrão `Ren`), **Yara** (Tech Lead de Dados), **Lia** (Dev Python / Backend)  
 > **Conceito Ensinado (1 foco único):** **Algoritmo** = `Entrada (Dados)` -> `Regras de Decisão (IF / ELIF / ELSE)` -> `Saída (Ação)`  
 > **Contexto da Startup:** Dia de Open House / Seleção de Estágio na **PixelNeko Studios** (*Starlight Chronicles*)
@@ -10,20 +10,22 @@
 ## Batida 1 — Perrengue Cômico / Gancho *In Media Res* (2–3 min)
 
 * **Cenário:** `bg pixelneko_lobby` (Recepção cheia de pôsteres gigantes de *Starlight Chronicles* e estátua de gato pixelado) -> `bg pixelneko_data_room` (Sala do time de dados cheia de monitores e canecas de café).
-* **Abertura rápida (< 2 min):**
-  1. O jogador escolhe o **nome do protagonista** (padrão: `Ren`).
-  2. Ele chega suando frio ao **Open House / Seleção de Estágio de Dados** da *PixelNeko Studios*. Ele é top 1% em *Starlight Chronicles* — sabe de cor todas as taxas de banner e lore das personagens —, mas **nunca abriu um editor de código na vida**.
-  3. **A Gafe:** Enquanto admira um monitor com um gráfico de quedas de jogadores, ele solta em voz alta: *"Nossa, esse gráfico parece fácil de arrumar — é só dar 10 giros grátis pra todo mundo!"*
-  4. **Entrada da Yara** (`yara smug`, rabo de cavalo alto, fone no pescoço, jaqueta estilosa de startup): *"Interessante... E quem exatamente vai pagar a conta do servidor quando a economia de gemas colapsar, fã nº 1?"*
-  5. Ela pega o currículo praticamente em branco do protagonista, dá um sorrisinho sarcástico e esnoba: *"Sem Python, sem SQL, sem estágio prévio... Você veio pra vaga de Engenharia de Dados ou pro campeonato de cosplay?"*
-  6. **Entrada da Lia** (`lia excited` com `hop` + `vpunch`, mecha colorida, camisa xadrez, notebook cheio de adesivos): *"Ei, pega leve com o garoto, Yara! Pelo menos ele sabe jogar o nosso jogo — metade dos candidatos ontem chamou o Dragão Estelar de 'lagarto azul'!"*
-* **Micro-Escolha 1 (Primeira Afinidade + Reação Imediata):**
-  * **Opção A:** *"Eu não sei programar ainda, mas aprendo rápido — me testa agora!"* -> `Yara +2` (ela arqueia a sobrancelha, disfarça um sorriso orgulhoso/corado: *"Hmph... coragem você tem. Vamos ver se aguenta 5 minutos."*)
-  * **Opção B:** *"Valeu por me salvar, Lia! A propósito, o Dragão Estelar é claramente de elemento Luz."* -> `Lia +2` (Lia explode de rir e dá um soco amigável no ombro dele; Yara revira os olhos com um leve ciúme cômico)
-  * **Opção C:** *"Na verdade... posso começar servindo café enquanto aprendo?"* -> `Yara +1`, `Lia +1` (Yara: *"Nossa máquina de espresso é mais cara que seu celular, nem encosta."*)
-* **O Incidente que dispara o Teste Relâmpago:**
-  * Um alerta pisca na tela da Lia: um patch novo de *Starlight Chronicles* adicionou o botão **"Limpar Mochila Automática"** e os jogadores estão em pânico no fórum porque têm medo de vender itens **SSR** por acidente!
-  * **Yara** joga um notebook no colo do protagonista: *"Quer provar que consegue pensar como alguém de Dados? Esquece código por hoje. Se você conseguir montar a **lógica** certa desse filtro sem destruir o inventário de nenhum jogador, eu aprovo você pra próxima fase."*
+* **Abertura rápida + Escolha 1 — Chegada no Lobby (< 2 min):**
+  1. O jogador escolhe o **nome do protagonista** (padrão: `Ren`) no Crachá de Visitante.
+  2. Ele chega suando frio ao **Open House / Seleção de Estágio de Dados** da *PixelNeko Studios*. **Escolha 1 (Quebra-gelo no Lobby — dá voz ao protagonista e gera callback na cena):** enquanto espera, decide entre *(A) admirar o pôster do Dragão Estelar*, *(B) espiar o telão de métricas ao vivo*, ou *(C) encarar a cafeteira futurista da recepção*.
+  3. **A Gafe:** Ao analisar o gráfico de quedas no telão, solta em voz alta: *"Ué, esse gráfico aí é fácil de arrumar — é só dar dez giros grátis pra todo mundo!"*
+  4. **Entrada da Yara** (`yara smug`, rabo de cavalo alto, fone no pescoço, jaqueta estilosa de startup): *"Maravilhoso. E você vai passar o seu cartão pra pagar o servidor quando a economia de gemas evaporar, fã nº 1?"*
+  5. **Entrada da Lia** (`lia excited` com `hop` + `vpunch`, mecha colorida, camisa xadrez, notebook cheio de adesivos) + bate-bola de trio com o protagonista participando ativamente da discussão.
+* **Escolha 2 — Reação à Esnobada da Yara e Defesa da Lia (Primeira Afinidade):**
+  * **Opção A:** *"Não sei programar ainda, mas aprendo rápido — me testa agora!"* -> `Yara +2` (ela cora disfarçando, ajeita o fone e aceita o desafio)
+  * **Opção B:** *"Valeu por me salvar, Lia! E o Dragão Estelar é claramente de elemento Luz."* -> `Lia +2` (Lia explode de rir; Yara solta um ciúme cômico seco)
+  * **Opção C:** *"Olha... posso começar servindo café enquanto aprendo?"* -> `Yara +1`, `Lia +1` (Yara: *"Nossa máquina de espresso custa mais que o seu celular, nem chega perto."*)
+* **O Incidente + Escolha 3 — Pergunta-Pegadinha na Sala de Dados (Aquecimento Pré-Desafio):**
+  * Alerta no fórum: o patch novo liberou **"Limpar Mochila Automática"** e os jogadores temem vender **SSR** por acidente.
+  * Antes de abrir os painéis do Guia Mangá, **Yara** testa o instinto lógico do protagonista com uma pergunta rápida (*"Se você só pudesse garantir UMA coisa na regra número um do filtro, qual seria?"*):
+    * *Trancar os SSR primeiro* -> `Yara +1` (instinto certeiro);
+    * *Vender lixo Comum primeiro* -> `Lia +1` (gancho cômico antecipando o bug do rascunho);
+    * *Colocar 5 pop-ups de "Tem certeza?"* -> `Lia +1` (Lia ri do caos; Yara suspira sobre queda de retenção).
 
 ---
 
@@ -82,13 +84,15 @@ A tela `laptop_challenge` mostra:
 * **Todos os 5 itens verdes (`PASS`):**
   * **Lia** comemora exageradamente (`lia excited` + `hop`): *"PASSOU DE PRIMEIRA — ou quase! A mochila dos jogadores está salva!"*
   * **Reação dinâmica da Yara** (varia conforme desempenho!):
-    * *Passou sem usar Dica Nível 3 (ou em até 2 tentativas):* `Yara +2`. Ela cruza os braços, olha pro lado levemente corada (`yara blush`): *"Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Só não deixa isso subir à cabeça."*
-    * *Usou todas as dicas, mas persistiu até acertar:* `Yara +1`, `Lia +1`. Yara: *"Você não desistiu quando quebrou — e em Engenharia de Dados, sobreviver ao primeiro bug já te coloca na frente de metade dos candidatos."*
-* **Recompensa & Progressão:**
-  * Yara entrega um crachá temporário de visitante/pré-selecionado: *"Parabéns, [player_name]. Você sobreviveu ao filtro de lógica. Amanhã às 9h eu quero ver você transformar essas mesmas regras em **Python de verdade**."*
-  * Lia sussurra pro protagonista antes de fechar a cena (`lia grin`): *"Relaxa, eu levo café duplo amanhã pra te ensinar Python antes da Yara chegar — se ela descobrir minhas gambiarras, eu nego até a morte!"*
-  * **Cargo atualizado:** `Aspirante Zero` -> `Pré-Selecionado (Lógica Aprovada)`.
-* **Gancho final:** Tela de encerramento do Prólogo com resumo da afinidade (`Yara`, `Lia`), conceito salvo no Caderno do Estagiário e prévia: **"Próximo Episódio — Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"**
+    * *Passou com Rank S ou A (sem Dica Nível 3):* `+2` para Yara (via `record_challenge_completion`). Ela cruza os braços, olha pro lado levemente corada (`yara blush`): *"Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Só não deixa isso subir à cabeça."*
+    * *Passou com Rank B (usou Dica Nível 3):* `+1` para Yara (via `record_challenge_completion`, com teto de `+2` ao melhorar no replay — zero exploit). Yara: *"Você não desistiu quando quebrou — e em Engenharia de Dados, sobreviver ao primeiro bug já te coloca na frente de metade dos candidatos."* (Lia reforça o incentivo em cena sem ponto bônus paralelo fora do teto.)
+* **Recompensa, Promoção & Escolha 4 — Cena Social de Encerramento (2–3 min, Fator Replay!):**
+  * Yara entrega o crachá de pré-selecionado (`Pré-Selecionado (Lógica Aprovada)`) e marca o teste de Python para amanhã às 9h.
+  * **Escolha 4 (Quem abordar antes de ir embora? — cada opção concede +2 pts totais balanceados):**
+    * **Ficar 2 minutos com a Yara** (`Yara +2`): mini-cena *tsundere* perto da saída plantando a primeira pista sutil da armadura emocional dela (já viu código sem teste quebrar produção; valoriza que ele testou antes de entregar).
+    * **Tomar um café rápido com a Lia** (`Lia +2`): mini-cena energética/humana mostrando a admiração (e leve síndrome do impostor) dela pela Yara + promessa do café duplo pra ensinar Python.
+    * **Ficar com as duas provocando uma à outra** (`Yara +1`, `Lia +1`): comédia de trio equilibrada fechando o dia com risada.
+* **Gancho final:** Pausa de encerramento navegável com HUD/Caderno ativos (Cargo, Rank de Maestria, vínculos Yara/Lia) e prévia: **"Próximo Episódio — Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"**
 
 ---
 

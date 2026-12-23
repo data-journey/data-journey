@@ -234,3 +234,6 @@ traceback.txt
 errors.txt
 tmp/
 
+
+# Configuração local do Claude Code (caminho do SDK etc.)
+.claude/settings.local.json

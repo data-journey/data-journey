@@ -1,22 +1,335 @@
-## Capítulo 0 — Prólogo (Stub da Fase 2B)
-## O roteiro completo em 4 batidas será implementado na Fase 3/4 conforme beat-sheet.md.
+## Capítulo 0 — Prólogo: "Nunca Venda Seu SSR!" (Vertical Slice PT-BR — Edição Expandida 4 Escolhas)
+## Specs:
+##   - openspec/changes/bootstrap-chapter-0-prototype/specs/chapter-0-prologue/beat-sheet.md
+##   - openspec/changes/bootstrap-chapter-0-prototype/specs/ch00-prologue-script/spec.md
+## Revisado com Voice Cards (Yara, Lia, MC), ritmo de 4 escolhas (~10-15 min) e Anti-AI-Slop Polish Pass.
+
+define CH00_NOTE_ALGO = "algo_if_else"
+define CH00_CHALLENGE_ID = "ch00_backpack_filter"
+define CH00_MENTOR_YARA = "yara"
+define CH00_MENTOR_LIA = "lia"
+define CH00_ROLE_PASSED = "pre_selecionado"
+define CH00_TITLE = _("Nunca Venda Seu SSR!")
+
+define CH00_LOBBY_POSTER = "poster"
+define CH00_LOBBY_METRICS = "metrics"
+define CH00_LOBBY_COFFEE = "coffee"
 
 label ch00_prologue:
-    $ current_chapter_label = "CAP. 0 • OPEN HOUSE"
+    $ show_vn_hud = False
+    $ current_chapter_label = DEFAULT_CHAPTER_LABEL
 
     scene bg pixelneko_lobby with dissolve
 
-    narrator "Bem-vindo ao esqueleto técnico da Fase 2B de Data Journey!"
-    narrator "A estrutura base de estado, placeholders, i18n (PT-BR/EN/JA) e o motor do Filtro de Mochila estão prontos."
+    ## Abertura & Crachá de Visitante ------------------------------------------
+    $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
+    $ renpy.checkpoint()
+    $ show_vn_hud = True
 
-    $ introduce_mentor("yara")
-    show yara smug at center, hop with dissolve
-    $ play_voice_tag("yara", "hmph")
-    yara "Hmph... O projeto abriu sem quebrar. Agora vamos ver se você sobrevive à Fase 3."
+    ## BATIDA 1 — Chegada no Lobby + Escolha 1 (Quebra-gelo com protagonismo) --
+    narrator "O ar-condicionado da PixelNeko Studios parece regulado para congelar servidores — ou candidatos suando frio."
+    narrator "Cheiro de espresso forte no ar. Na parede central, um pôster de três metros do Dragão Estelar brilha bem acima da minha pasta com o currículo quase em branco."
 
-    $ introduce_mentor("lia")
+    mc "Calma, [player_name]. Você finalmente pisou dentro do estúdio de Starlight Chronicles."
+    mc "Eu não sei uma linha de código... mas eu zerei o Abismo Estelar sem gastar um centavo. Isso tem que contar pra alguma coisa, né?"
+    narrator "{i}(Duvido que o RH aceite print de rank no Abismo.){/i}"
+
+    narrator "Ainda faltam cinco minutos para chamarem o pessoal do Open House. A recepção inteira parece um museu gamer com orçamento de startup."
+
+    ## ESCOLHA 1 — Quebra-gelo no Lobby (Dá voz ao MC + callback em cena) ------
+    menu:
+        "Ficar admirando o pôster gigante do Dragão Estelar":
+            $ ch00_lobby_focus = CH00_LOBBY_POSTER
+            mc "Olha o detalhe desse pôster... até a textura da armadura bate com o banner do patch 1.4."
+            mc "Se eu não passar na entrevista, pelo menos já valeu a passagem de ônibus."
+
+        "Espiar de perto o telão de métricas ao vivo na parede":
+            $ ch00_lobby_focus = CH00_LOBBY_METRICS
+            mc "Caramba, eles deixam o painel de jogadores online rodando bem aqui na recepção..."
+            mc "Espera — por que tem uma linha vermelha ali no canto parecendo montanha-russa em queda livre?"
+
+        "Investigar a máquina de espresso cromada no canto":
+            $ ch00_lobby_focus = CH00_LOBBY_COFFEE
+            mc "Essa cafeteira tem mais botões que o painel de habilidades da minha healer SSR."
+            mc "Melhor não encostar antes de ser contratado... vai que eu quebro o patrimônio da empresa no minuto um."
+
+    ## A Gafe no Telão + Entrada da Yara ---------------------------------------
+    narrator "Acabo parando bem em frente ao telão de retenção da última atualização. Um gráfico vermelho despenca sem dó."
+    narrator "A galera de Starlight Chronicles tá reclamando no fórum desde ontem. No impulso de fã raiz, eu penso alto demais."
+
+    mc "Ué, esse gráfico de queda aí é moleza de arrumar — é só mandar dez giros grátis no correio de todo mundo!"
+
+    narrator "Silêncio absoluto na recepção.{w=0.4} Até o zumbido da máquina de espresso parece congelar."
+
+    $ introduce_mentor(CH00_MENTOR_YARA)
+    show yara smug at center with dissolve
+    $ play_voice_tag(CH00_MENTOR_YARA, "hmph")
+
+    yara "...Maravilhoso."
+    yara "E você vai passar o seu cartão pra pagar a fatura do servidor quando a economia de gemas evaporar, fã nº 1?"
+
+    mc "Ah—! Desculpa! Eu não vi você aí atrás, eu só tava—"
+
+    narrator "Rabo de cavalo alto, fone pendurado no pescoço, jaqueta escura da startup e um olhar afiado o bastante pra derrubar servidor só de encarar."
+    narrator "Antes que eu termine a frase, ela puxa a folha do meu currículo da prancheta da recepção. Lê tudo em dois segundos."
+
+    mc "{i}(Sendo justo... meu currículo realmente só dura dois segundos de leitura.){/i}"
+
+    yara "Sem Python. Sem SQL. Sem estágio prévio."
+    $ play_voice_tag(CH00_MENTOR_YARA, "tease")
+    yara "Só pra eu não perder tempo: você veio pra seleção de Engenharia de Dados ou pro campeonato de cosplay?"
+
+    if ch00_lobby_focus == CH00_LOBBY_POSTER:
+        mc "Ei, eu só tava admirando o Dragão Estelar! Não significa que eu vim de cosplay..."
+    elif ch00_lobby_focus == CH00_LOBBY_COFFEE:
+        mc "Pelo menos eu tive bom senso de não encostar naquela cafeteira assustadora!"
+    else:
+        mc "Eu até tava tentando entender aquele gráfico vermelho antes de abrir a boca!"
+
+    mc "Eu jogo Starlight desde o beta fechado e queria muito aprender a trabalhar com os dados do jogo, só que—{nw}"
+
+    ## Entrada da Lia + Banter de Trio -----------------------------------------
+    $ introduce_mentor(CH00_MENTOR_LIA)
+    show yara neutral at left with move
     show lia excited at right, hop with dissolve
-    $ play_voice_tag("lia", "greet")
-    lia "Yaho~! Esqueleto rodando liso! Próximo passo: telas do Guia Mangá e Notebook do Estagiário!"
+    $ dj_impact(vpunch)
+    $ play_voice_tag(CH00_MENTOR_LIA, "greet")
 
+    lia "EI! Para de assustar os calouros antes do café, Yara!"
+    lia "Pelo menos ele conhece o nosso jogo! Ontem metade dos candidatos chamou o Dragão Estelar de 'lagarto azul'!"
+
+    narrator "Uma garota de mecha colorida, camisa xadrez aberta e um notebook coberto de adesivos de gatinho surge do corredor como um furacão movido a cafeína."
+
+    mc "Lagarto azul?! É um dragão celestial de cinco estrelas!"
+
+    show lia grin at right, hop
+    lia "VIU?! Eu já gostei dele! Prazer, [player_name] — sou a Lia, do time de Python."
+    lia "E essa muralha de gelo com fone caro aí do lado é a Yara, nossa Tech Lead de Dados."
+
+    show yara smug at left
+    yara "Lia, eu não contrato enciclopédia de lore. Eu contrato gente que não derruba produção sexta às cinco."
+
+    mc "Prometer que não vou quebrar nada eu não prometo... mas desistir fácil não é comigo."
+
+    show lia grin at right
+    lia "Opa, gostei da postura! Vai encarar a chefe brava ou vai correr pro elevador, [player_name]?"
+
+    ## ESCOLHA 2 — Reação à Yara e Lia (Primeira Afinidade) --------------------
+    menu:
+        "Não sei programar ainda, mas aprendo rápido — me testa agora!":
+            $ add_affinity(CH00_MENTOR_YARA, 2)
+            show yara blush at left
+            $ play_voice_tag(CH00_MENTOR_YARA, "blush")
+            yara "...Hmph.{w=0.3} Cara de pau você tem de sobra."
+            narrator "Ela ajeita o fone no pescoço e desvia o olhar pro tablet por meio segundo."
+            show yara smug at left
+            yara "Então vamos ver se essa confiança sobrevive a cinco minutos na sala de dados."
+            mc "Fechado. Só não vale pedir pra eu programar em assembly logo de cara."
+
+        "Valeu por me salvar, Lia! E o Dragão Estelar é claramente de elemento Luz.":
+            $ add_affinity(CH00_MENTOR_LIA, 2)
+            show lia excited at right, hop
+            $ play_voice_tag(CH00_MENTOR_LIA, "tease")
+            lia "EXATO!! Alguém finalmente lê as passivas dos banners nesse prédio!"
+            mc "E a build dele só fecha direito se você não vender os artefatos SR sem querer!"
+            show yara smug at left
+            $ play_voice_tag(CH00_MENTOR_YARA, "sigh")
+            yara "Lia, quando terminar de adotar o candidato, devolve ele pra entrevista."
+            yara "Sala de dados. Agora. Antes que eu mude de ideia."
+
+        "Olha... posso começar passando café enquanto aprendo?":
+            $ add_affinity(CH00_MENTOR_YARA, 1)
+            $ add_affinity(CH00_MENTOR_LIA, 1)
+            show yara shock at left
+            $ play_voice_tag(CH00_MENTOR_YARA, "wait")
+            yara "Aquela máquina de espresso custa mais que o seu celular e o seu aluguel juntos. Nem sonha."
+            if ch00_lobby_focus == CH00_LOBBY_COFFEE:
+                mc "Eu sabia. Aquela cafeteira tinha cara de patrimônio tombado."
+            else:
+                mc "Anotado: ficar a três metros de distância da cafeteira."
+            show lia grin at right
+            lia "Relaxa, [player_name], eu passo o café! A gente já te adota pro time do caos organizado."
+            show yara smug at left
+            yara "Sala de dados. Agora. Antes que eu mude de ideia."
+
+    ## Transição para a Sala de Dados + Incidente ------------------------------
+    scene bg pixelneko_data_room with dissolve
+    show yara neutral at left
+    show lia panic at right, hop
+    $ dj_impact(hpunch)
+    $ play_voice_tag(CH00_MENTOR_LIA, "shock")
+
+    narrator "Mal entramos na sala de dados — cheia de monitores azuis, post-its neon e canecas vazias — e um alerta vermelho pisca no notebook da Lia."
+
+    lia "YARA! O fórum de Starlight Chronicles acabou de entrar em combustão!"
+    lia "O patch novo liberou o botão 'Limpar Mochila Automática' e os jogadores estão em pânico achando que vai vender item SSR sem querer!"
+
+    mc "Espera — vender um SSR automático?! Se alguém perder uma Astral Dragon Blade assim, vai ter motim no Discord em dez segundos!"
+
+    show yara explaining at left
+    yara "A queda no gráfico que você viu lá no lobby? Metade daquilo é jogador com medo de clicar nesse botão."
+    yara "Faltam seis semanas pro Mega Evento de Aniversário de 1 Ano. Se a economia de Starlight sangrar agora, a gente não chega lá."
+    narrator "Ela desliza um notebook escuro pela mesa até ele encostar na ponta dos meus dedos."
+
+    show yara smug at left
+    yara "Você pediu uma chance, [player_name]. Esquece sintaxe de Python por hoje."
+    yara "Antes de abrir o filtro, me responde uma coisa pra eu ver se você pensa como alguém de Dados..."
+
+    ## ESCOLHA 3 — Pergunta-Pegadinha da Yara (Aquecimento Pré-Desafio — 0 afinidade, GAP-D1)
+    yara "Esse filtro vai processar milhares de mochilas em meio segundo. Se você só pudesse garantir UMA coisa na regra número um, qual seria?"
+
+    menu:
+        "Proteger os itens SSR no topo — ninguém perdoa perder lendário!":
+            show yara explaining at left
+            $ play_voice_tag(CH00_MENTOR_YARA, "approve")
+            yara "...Certo. Priorizar o risco mais caro primeiro. Não foi um chute ruim."
+            mc "Jogar gacha por três anos finalmente serviu pra alguma coisa!"
+            show lia grin at right
+            lia "Hahaha, instinto de sobrevivência gamer aprovado pela Tech Lead!"
+
+        "Vender logo todo o lixo Comum ('C') pra esvaziar a mochila rápido!":
+            show lia excited at right, hop
+            lia "HAHAHA! Esse aí pensa igualzinho a mim às duas da manhã!"
+            show yara smug at left
+            yara "E é exatamente por pensar assim que o rascunho atual quase triturou uma espada lendária."
+            mc "Opa... então o perigo tá no que cai no 'resto' da regra?"
+
+        "Colocar cinco telas perguntando 'Tem certeza mesmo?' antes de vender!":
+            show lia grin at right, hop
+            lia "Cinco pop-ups com sirene e confete! Eu apoio cem por cento!"
+            show yara smug at left
+            $ play_voice_tag(CH00_MENTOR_YARA, "sigh")
+            yara "E os jogadores desinstalam o jogo no terceiro pop-up. A gente precisa de regra certa, não de tortura de UX."
+            mc "...Tá, zero pop-up. Entendi."
+
+    show yara neutral at left
+    mc "Tá, mas... eu nunca montei regra nenhuma. Eu só sei apertar 'vender tudo'."
+
+    show lia explaining at right, hop
+    $ play_voice_tag(CH00_MENTOR_LIA, "explain")
+    lia "Pera, pera — eu desenho! Quatro quadrinhos, mais rápido que o manual da Yara!"
+
+    ## BATIDA 2 — Explicação Estilo Guia Mangá (4 Painéis via Micro-Engine) ----
+    call dj_run_manga_panel(CH00_NOTE_ALGO)
+
+    show yara explaining at left
+    show lia grin at right
+    $ play_voice_tag(CH00_MENTOR_YARA, "explain")
+
+    yara "Anotei no seu Caderno. Colar do caderno pode. Colar da Lia, não."
+    lia "Ei!"
+    mc "Bora salvar essa espada."
+
+    ## BATIDA 3 — Desafio Prático no Notebook do Estagiário (Micro-Engine) -----
+    call dj_run_challenge(CH00_CHALLENGE_ID, CH00_MENTOR_YARA)
+    $ ch00_rank = last_challenge_rank or challenge_mastery.get(CH00_CHALLENGE_ID, {}).get("rank", RANK_B)
+
+    ## BATIDA 4 — Reação Dinâmica (Zero Exploit!) + Promoção -------------------
+    show yara neutral at left
+    show lia excited at right, hop
+    $ play_voice_tag(CH00_MENTOR_LIA, "approve")
+
+    lia "CINCO DE CINCO!! A Astral Dragon Blade tá trancada e intacta! O fórum tá salvo!"
+    if last_challenge_failed_attempts > 0:
+        mc "CARAMBA, FICOU TUDO VERDE! Meu coração quase saiu pela boca quando o rascunho vendeu a espada!"
+    else:
+        mc "FICOU TUDO VERDE! Eu tava suando mais que no pity do banner do Dragão!"
+
+    if ch00_rank in (RANK_S, RANK_A):
+        narrator "Yara confere a tabela verde duas vezes, como se ainda procurasse um bug escondido em algum canto."
+        show yara blush at left
+        $ play_voice_tag(CH00_MENTOR_YARA, "blush")
+        yara "...Espera.{w=0.3} Você realmente fechou todos os casos sem precisar da cola final?"
+        narrator "Dois segundos de silêncio. Ela ajeita o fone no pescoço e vira o rosto pro monitor."
+        if ch00_rank == RANK_S:
+            yara "{cps=24}Zero dicas. Regra limpa de primeira... Hmph. Vou até carimbar selo SSR no seu caderno antes que eu mude de ideia.{/cps}"
+        else:
+            yara "{cps=24}Espiou a dica, mas a cola final não. Hmph... aceitável.{/cps}"
+        show yara smug at left
+        yara "Viu? Nenhum giro grátis."
+        mc "Tá bom, tá bom — você ganhou essa, Tech Lead!"
+    else:
+        show yara happy at left
+        $ play_voice_tag(CH00_MENTOR_YARA, "approve")
+        yara "Quebrou, pediu ajuda, consertou."
+        yara "Metade dos candidatos para no 'quebrou'."
+        show yara smug at left
+        yara "E viu? Nenhum giro grátis."
+        mc "Valeu, Yara! Da próxima vez eu tento fechar sem dica nenhuma."
+
+    narrator "Yara pega um crachá plástico com o logo do gato pixelado e estende na minha direção."
+
+    $ set_player_role(CH00_ROLE_PASSED)
+    show yara happy at left
+    yara "Crachá provisório. Não perde, que o RH cobra."
+    yara "Amanhã às nove em ponto eu quero ver você transformar essas mesmas regras em Python de verdade."
+
+    mc "Python de verdade... amanhã?! Espera, eu tenho uma noite inteira pra não passar vergonha!"
+
+    show lia grin at right, hop
+    lia "{cps=58}Psiu! Amanhã eu chego quinze minutos antes com café duplo pra te ensinar Python antes da chefe — e se ela perguntar das minhas gambiarras, eu nego até o fim!{/cps}"
+
+    show yara smug at left
+    yara "Eu tô literalmente a dois metros de você, Lia."
+
+    ## ESCOLHA 4 — Cena Social de Encerramento (Harém / Slice-of-Life + Replay)
+    narrator "O relógio da sala marca o fim do Open House. Antes de descer o elevador com o meu crachá novo na mão, ainda tenho uns minutinhos pra conversar."
+
+    menu:
+        "Ficar dois minutos conversando com a Yara perto da saída":
+            $ add_affinity(CH00_MENTOR_YARA, 2)
+            hide lia with dissolve
+            show yara neutral at center with move
+            mc "Ei, Yara... posso perguntar uma coisa sincera antes de ir?"
+            yara "Se for sobre taxas de banner, a resposta é não."
+            mc "Haha, não! É que no começo achei que você ia me mandar embora em dez segundos. Por que decidiu me testar de verdade?"
+            narrator "Ela para com a mão na maçaneta. O sarcasmo some do rosto dela por um segundo raro."
+            show yara blush at center
+            $ play_voice_tag(CH00_MENTOR_YARA, "blush")
+            yara "...Você apertou 'testar' antes de 'entregar'."
+            narrator "Ela solta um suspiro baixo, desviando o olhar pro corredor vazio."
+            yara "Tem sênior que nunca aprendeu isso."
+            show yara smug at center
+            yara "Não se atrasa amanhã às nove. Eu odeio atraso."
+            mc "Pode deixar. Nove em ponto — com caderno na mão!"
+
+        "Aceitar o café rápido com a Lia antes de ir embora":
+            $ add_affinity(CH00_MENTOR_LIA, 2)
+            hide yara with dissolve
+            show lia excited at center with move
+            $ play_voice_tag(CH00_MENTOR_LIA, "approve")
+            lia "ISSO!! Bora pegar dois copos na copa antes que o pessoal de Arte seque a garrafa!"
+            mc "Lia, fala a verdade: a Yara é sempre exigente daquele jeito ou eu dei sorte de pegar ela num dia difícil?"
+            show lia grin at center
+            lia "Exigente? Semana passada ela segurou um pico de jogadores sozinha até meia-noite. Nem pizza pediu!"
+            lia "Eu? Eu sou a da fita isolante. Ela é a da arquitetura."
+            show lia neutral at center
+            lia "...Funciona, tá? Quase sempre."
+            mc "Se você não tivesse aparecido lá no lobby, eu ainda tava congelado na frente do pôster. Obrigado mesmo, Lia."
+            show lia excited at center, hop
+            lia "Tamo junto, parceiro! Amanhã a gente vai fazer seu primeiro 'print' brilhar mais que um SSR!"
+
+        "Ficar zoando com as duas antes de pegar o elevador":
+            $ add_affinity(CH00_MENTOR_YARA, 1)
+            $ add_affinity(CH00_MENTOR_LIA, 1)
+            mc "Sendo bem honesto: eu cheguei achando que ia ser humilhado por um gráfico vermelho e tô saindo com crachá."
+            show lia grin at right, hop
+            lia "E com trauma vitalício de vender a Astral Dragon Blade!"
+            show yara smug at left
+            yara "Se o trauma impedir vocês dois de subirem código sem filtro em produção, meu trabalho hoje valeu a pena."
+            mc "Prometo que amanhã eu chego pronto pra aprender Python — e sem chegar perto da cafeteira milionária."
+            show yara happy at left
+            yara "Até amanhã às nove, [player_name]."
+            show lia excited at right
+            lia "Tchauuu! Dorme bem que amanhã começa o caos de verdade!"
+
+    ## Pausa de Encerramento Navegável (HUD e Caderno ativos!) -----------------
+    ## Resumo em card (GAP-E4); o card não é modal, então HUD/Caderno/Salvar seguem ativos.
+    scene bg pixelneko_data_room with dissolve
+    show screen chapter_end_card(CH00_TITLE, get_player_role_display(), ch00_rank)
+    narrator "Amanhã às nove. Café, gambiarras e o meu primeiro script em Python."
+    narrator "Próximo Episódio — Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"
+    hide screen chapter_end_card
+
+    $ show_vn_hud = False
     return

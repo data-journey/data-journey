@@ -15,11 +15,12 @@ init offset = -2
 init python:
     gui.init(1920, 1080)
 
-    def dj_font(preferred, fallback="DejaVuSans.ttf"):
-        """Usa a fonte oficial M PLUS 1p se presente em game/fonts/, ou fallback nativo seguro."""
-        if renpy.loadable(preferred):
-            return preferred
-        return fallback
+    def dj_font(*candidates):
+        """Retorna a primeira fonte carregável na lista, garantindo fallback seguro para DejaVuSans.ttf."""
+        for candidate in candidates:
+            if renpy.loadable(candidate):
+                return candidate
+        return "DejaVuSans.ttf"
 
 ## Constantes de paleta reutilizadas em todas as telas customizadas
 define DJ_PAPER = "#FAF6EE"
@@ -35,6 +36,36 @@ define DJ_LIGHT_TEXT = "#F1F5F9"
 define DJ_PASS = "#4ADE80"
 define DJ_FAIL = "#F87171"
 
+## Tons auxiliares (GAP-B6: nenhuma tela usa hex solto)
+define DJ_MUTED_ON_DARK = "#94A3B8"  # texto secundário sobre fundo escuro
+define DJ_SOFT_ON_DARK = "#CBD5E1"  # texto de apoio sobre fundo escuro
+define DJ_CARD = "#FFFFFF"  # cartões e campos sobre papel
+define DJ_PAPER_SHADE = "#F1ECE1"  # papel sombreado (estados vazios)
+define DJ_CYAN_HOVER = "#7DD3FC"  # hover de botões ciano
+define DJ_CYAN_DEEP = "#0284C7"  # ciano legível sobre papel/branco
+define DJ_CYAN_PALE = "#E0F2FE"  # hover claro sobre papel
+define DJ_SELECTED_BG = "#1D4ED8"  # fundo de botão selecionado
+define DJ_HOVER_BG = "#283449"  # fundo de botão em hover (escuro)
+define DJ_PANEL_HOVER_BG = "#26344F"  # hover de itens de painel escuro
+define DJ_SCRIM = "#0F172AE8"  # véu escuro atrás de modais
+define DJ_SCRIM_SOFT = "#0F172ACC"  # véu escuro leve (confirmações)
+define DJ_SCRIM_STRONG = "#0F172AF2"  # véu escuro forte (Guia Mangá)
+define DJ_INK_GLASS = "#1A233AE8"  # barra do HUD translúcida
+define DJ_PAPER_GLASS = "#FAF6EEF2"  # caixa de diálogo translúcida
+define DJ_PLACEHOLDER_NAVY = "#23304F"  # miolo dos cenários placeholder
+define DJ_PINK_DEEP = "#DB2777"  # rosa legível sobre papel
+define DJ_PLACEHOLDER_YARA_NEUTRAL = "#26324DE6"  # fundo do placeholder yara neutral
+define DJ_PLACEHOLDER_YARA_SMUG = "#2D254CE6"  # fundo do placeholder yara smug
+define DJ_PLACEHOLDER_YARA_BLUSH = "#4A2540E6"  # fundo do placeholder yara blush
+define DJ_PLACEHOLDER_YARA_SHOCK = "#4C1D24E6"  # fundo do placeholder yara shock
+define DJ_PLACEHOLDER_YARA_EXPLAINING = "#1F334DE6"  # fundo do placeholder yara explaining
+define DJ_PLACEHOLDER_YARA_HAPPY = "#203A3AE6"  # fundo do placeholder yara happy
+define DJ_PLACEHOLDER_LIA_NEUTRAL = "#2B354AE6"  # fundo do placeholder lia neutral
+define DJ_PLACEHOLDER_LIA_EXCITED = "#3F3420E6"  # fundo do placeholder lia excited
+define DJ_PLACEHOLDER_LIA_GRIN = "#223A4AE6"  # fundo do placeholder lia grin
+define DJ_PLACEHOLDER_LIA_PANIC = "#4B232AE6"  # fundo do placeholder lia panic
+define DJ_PLACEHOLDER_LIA_EXPLAINING = "#24364BE6"  # fundo do placeholder lia explaining
+
 ## Cores padrão da GUI do Ren'Py
 define gui.accent_color = DJ_CYAN
 define gui.idle_color = "#CBD5E1"
@@ -49,9 +80,9 @@ define gui.interface_text_color = DJ_LIGHT_TEXT
 
 ## Tipografia oficial (M PLUS 1p com fallback automático para DejaVuSans)
 define gui.text_font = dj_font("fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
-define gui.name_text_font = dj_font("fonts/MPLUS1p-Bold.ttf", "DejaVuSans.ttf")
+define gui.name_text_font = dj_font("fonts/MPLUS1p-Bold.ttf", "fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
 define gui.interface_text_font = dj_font("fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
-define DJ_MONO_FONT = dj_font("fonts/JetBrainsMono-Regular.ttf", "DejaVuSansMono.ttf")
+define DJ_MONO_FONT = dj_font("fonts/JetBrainsMono-Regular.ttf", "DejaVuSans.ttf")
 
 ## Tamanhos de fonte legíveis em 1920x1080
 define gui.text_size = 33
@@ -68,7 +99,8 @@ define gui.name_xpos = 260
 define gui.name_ypos = 18
 define gui.name_xalign = 0.0
 define gui.dialogue_xpos = 260
-define gui.dialogue_ypos = 78
+## 3 linhas de diálogo terminam acima do menu rápido (GAP-B3)
+define gui.dialogue_ypos = 56
 define gui.dialogue_width = 1400
 define gui.dialogue_text_xalign = 0.0
 

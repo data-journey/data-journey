@@ -1,0 +1,54 @@
+# Hooks locais do Data Journey (framework pre-commit: https://pre-commit.com).
+# Ativar uma vez por clone:  python -m pip install -r requirements-dev.txt && pre-commit install
+# O CI roda os mesmos hooks (`pre-commit run --all-files`) e as checagens de PR: os hooks locais
+# podem ser pulados com --no-verify, o CI não.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+exclude: ^(game/cache/|game/tl/|dist/)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args: [--branch, main, --branch, develop]
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8  # igual a requirements-dev.txt
+    hooks:
+      - id: ruff-check
+
+  # Conventional Commits; a lista de tipos precisa bater com ALLOWED_TYPES de tools/git_policy.py
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [feat, fix, chore, docs]
+
+  # Regras próprias do projeto, sem equivalente pronto
+  - repo: local
+    hooks:
+      - id: branch-name
+        name: nome da branch (<tipo>/<descricao>)
+        entry: python tools/git_policy.py current-branch
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: qa-gate-fast
+        name: QA Gate rápido (regras, tradução, OpenSpec, testes)
+        entry: python tools/qa_gate.py --fast
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: protected-push
+        name: sem push direto em main/develop
+        entry: python tools/git_policy.py pre-push
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true

@@ -44,8 +44,11 @@ context: |
 
   Skills do Workspace (.agents/skills/):
   - game-design-gdd: Skill reutilizável de Game Design, GDD vivo, MDA, Core Loop, MoSCoW e Design Review.
-  - storytelling-dialogue: Skill reutilizável de Direção Narrativa e Diálogos imersivos (Voice Cards, Subtexto, Boke/Tsukkomi, pacing de VN e revisão Anti-AI-Slop).
-  - renpy-dev: Skill reutilizável de desenvolvimento e QA em Ren'Py 8.x (define vs default, Screen Language, lint e motores Python).
+  - level-design: Skill reutilizável de Level Design, curva de dificuldade (Kishotenketsu / Flow), carga cognitiva, erros diagnósticos e auditoria anti-exploit.
+  - narrative-design: Skill reutilizável de Narrative Design (macro arcos, densidade de agência 3–4 escolhas/ep., balanço matemático de escolhas, arcos emocionais Ranks 1–5 e sistemas narrativos Ren'Py 8.x).
+  - storytelling-dialogue: Skill reutilizável de Direção de Diálogos imersivos (Voice Cards, Subtexto, Boke/Tsukkomi, pacing de VN e revisão Anti-AI-Slop).
+  - ui-ux-design: Skill reutilizável de UI/UX e Estilização (Design System Mangá, 9-Slice Frame, estilos Ren'Py, ATL acessível, hierarquia zorder e Self-Voicing/alt).
+  - renpy-dev: Skill reutilizável de desenvolvimento e QA em Ren'Py 8.x + Knowledge Base oficial anti-alucinação (references/renpy-official-kb.md).
 
 rules:
   proposal:

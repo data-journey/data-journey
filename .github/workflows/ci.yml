@@ -1,0 +1,129 @@
+# CI do Data Journey: política de git -> QA Gate (com renpy lint) -> bundle.
+# Fonte das regras: .pre-commit-config.yaml, tools/git_policy.py, tools/qa_gate.py, tools/build_bundle.py (as mesmas usadas localmente).
+# Os hooks locais podem ser pulados (--no-verify); estas checagens não, por isso são obrigatórias aqui.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, develop]
+    # `edited`: trocar o título do PR revalida o título (re-run usaria o título antigo)
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RENPY_VERSION: "8.6.2"
+  PYTHON_VERSION: "3.12"
+  # Ren'Py sem tela/áudio no runner
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+
+jobs:
+  git-policy:
+    name: Política de git
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Ferramentas de dev (ruff + pre-commit)
+        run: python -m pip install -r requirements-dev.txt
+      - name: Hooks do pre-commit em todos os arquivos
+        env:
+          # no-commit-to-branch só faz sentido no commit local; o QA Gate roda completo no job seguinte
+          SKIP: no-commit-to-branch,qa-gate-fast
+        run: pre-commit run --all-files --show-diff-on-failure
+      - name: Nome da branch
+        if: github.event_name != 'pull_request' && github.ref_type == 'branch'
+        run: python tools/git_policy.py branch "${{ github.ref_name }}"
+      - name: Origem e destino do PR
+        if: github.event_name == 'pull_request'
+        run: python tools/git_policy.py pr "${{ github.head_ref }}" "${{ github.base_ref }}"
+      - name: Título do PR (Conventional Commits)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$PR_TITLE" > "$RUNNER_TEMP/pr_title.txt"
+          pre-commit run conventional-pre-commit --hook-stage commit-msg --commit-msg-filename "$RUNNER_TEMP/pr_title.txt"
+      - name: Mensagens dos commits do PR (Conventional Commits)
+        if: github.event_name == 'pull_request'
+        run: |
+          failed=0
+          for sha in $(git rev-list --no-merges "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"); do
+            git log -1 --format=%B "$sha" > "$RUNNER_TEMP/msg.txt"
+            pre-commit run conventional-pre-commit --hook-stage commit-msg --commit-msg-filename "$RUNNER_TEMP/msg.txt" \
+              || { echo "  commit $sha"; failed=1; }
+          done
+          exit $failed
+
+  qa-gate:
+    name: QA Gate (regras + tradução + OpenSpec + ruff + testes + renpy lint)
+    runs-on: ubuntu-latest
+    needs: git-policy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Ferramentas de dev (ruff)
+        run: python -m pip install -r requirements-dev.txt
+      - name: Cache do Ren'Py SDK
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/renpy-sdk
+          key: renpy-sdk-${{ env.RENPY_VERSION }}
+      - name: Baixar Ren'Py SDK
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://www.renpy.org/dl/${RENPY_VERSION}/renpy-${RENPY_VERSION}-sdk.tar.bz2" -o sdk.tar.bz2
+          mkdir -p ~/renpy-sdk
+          tar -xjf sdk.tar.bz2 -C ~/renpy-sdk --strip-components=1
+      - name: QA Gate completo
+        run: python tools/qa_gate.py --sdk ~/renpy-sdk
+
+  bundle:
+    name: Bundle (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    needs: qa-gate
+    # Bundle só em main/develop, tags de versão ou disparo manual
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'develop'))
+    strategy:
+      fail-fast: false  # uma plataforma quebrada não cancela a outra
+      matrix:
+        package: [pc, mac]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Cache do Ren'Py SDK
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/renpy-sdk
+          key: renpy-sdk-${{ env.RENPY_VERSION }}
+      - name: Baixar Ren'Py SDK
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://www.renpy.org/dl/${RENPY_VERSION}/renpy-${RENPY_VERSION}-sdk.tar.bz2" -o sdk.tar.bz2
+          mkdir -p ~/renpy-sdk
+          tar -xjf sdk.tar.bz2 -C ~/renpy-sdk --strip-components=1
+      - name: Gerar bundle
+        run: python tools/build_bundle.py --sdk ~/renpy-sdk --package ${{ matrix.package }} --destination dist --skip-gate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-journey-${{ matrix.package }}-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14

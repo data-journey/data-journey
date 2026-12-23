@@ -39,6 +39,16 @@ Nenhum jogador iniciante PODE ficar permanentemente travado em um desafio técni
 
 ---
 
+### Requirement: Minigames Visuais com CDD (decisão de 22/12/2026)
+Minigames visuais em tempo real (Arco 1 · animação de ordenação/busca, Arco 5 · DAG arrastável, Arco 6 · shuffle de partições Spark) PODEM usar *Creator-Defined Displayables* (`renpy.Displayable`). O editor de regras do Notebook (Cap. 0) permanece em Screen Language. A CDD DEVE ser só a visão: regra e estado ficam numa `*Session` de `game/engines/` coberta por `unittest`, o objeto é *pickleable* (sem `Render` guardado) e todo minigame tem alternativa acessível por teclado/lista, respeitando "Reduzir Movimento". Referência verificada: seção 6.1 da KB do `renpy-dev`.
+
+#### Scenario: Minigame de DAG arrastável no Arco 5
+- **GIVEN** um `DagBuilderSession` testado em `tests/`
+- **WHEN** o jogador arrasta um nó e liga duas tarefas na CDD
+- **THEN** a CDD chama métodos da sessão e só redesenha o estado dela
+- **AND** salvar, carregar e dar rollback mantêm o grafo montado
+- **AND** a mesma montagem é possível pela lista acessível por teclado.
+
 ### Requirement: Arquitetura Modular por Episódios e "Incidente de Sexta-Feira às 17h"
 
 O conteúdo do jogo DEVE ser estruturado em episódios independentes (10–20 min) que reutilizam os mesmos sistemas centrais (diálogo, afinidade, painéis de mangá e motores de desafio), permitindo entregar o jogo incrementalmente a partir de um Vertical Slice (Capítulo 0).
