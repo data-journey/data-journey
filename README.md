@@ -53,7 +53,7 @@ python -m unittest discover -s tests -v
 
 ## Documentação para quem desenvolve
 
-Comece por **[`docs/`](docs/README.md)**: como o projeto funciona, como escrever e ajustar as falas dos desafios ([roteiro](docs/roteiro.md)), como a [micro-engine](docs/micro-engine.md) funciona e como [criar um capítulo](docs/capitulos.md).
+Comece por **[`docs/`](docs/README.md)**: como o projeto funciona, como escrever e ajustar as falas dos desafios ([roteiro](docs/roteiro.md)), como a [micro-engine](docs/micro-engine.md) funciona e como [criar um capítulo](docs/capitulos.md), além de quais [agentes e skills](docs/agentes-e-skills.md) podem ajudar.
 
 ---
 

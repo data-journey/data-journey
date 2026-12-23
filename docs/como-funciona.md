@@ -73,6 +73,8 @@ Detalhes em [micro-engine.md](micro-engine.md) e [roteiro.md](roteiro.md).
 
 ## Antes de commitar
 
+Peça uma revisão ao agente `python-senior-reviewer` (ver [agentes-e-skills.md](agentes-e-skills.md)) e rode:
+
 ```
 python tools/qa_gate.py         # completo: OpenSpec, ruff, testes e renpy lint
 python tools/qa_gate.py --fast  # sem o renpy lint

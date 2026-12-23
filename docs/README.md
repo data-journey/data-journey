@@ -10,6 +10,7 @@ Aqui fica o *como fazer*.
 | [Roteiro (screenplay)](roteiro.md) | Escrever ou ajustar falas de desafio: título, enunciado, dicas, passo a passo, reações |
 | [Micro-engine de desafios](micro-engine.md) | Entender o motor, a Session e a tela, ou criar um tipo de desafio novo |
 | [Criar um capítulo](capitulos.md) | Montar um capítulo novo do começo ao fim: cena, desafios, afinidade, fechamento |
+| [Agentes e skills](agentes-e-skills.md) | Saber quem pode ajudar: agentes especialistas (revisor Python, narrativa, UI/UX, arte) e skills por domínio |
 
 ## Mapa rápido: "quero mudar X, onde mexo?"
 

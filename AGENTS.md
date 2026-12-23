@@ -32,7 +32,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 6. **`challenge-engine`** — Micro-engine de desafios do Notebook: cada desafio ensina **1 conceito novo** do currículo e reutiliza `BaseChallengeEngine`, `ChallengeSessionBase`, `ChallengeRegistry`, `MasteryService`, datasets canônicos e `dj_run_challenge`, estendendo a peça compartilhada em vez de recriá-la.
 7. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
 
-**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`.
+**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`, `python-senior-reviewer` (revisão de código Python: KISS, magic, funções, POO, god class, modularização, laços/condicionais legíveis). Guia humano de quando usar cada um: `docs/agentes-e-skills.md`.
 
 > **Fonte única + espelhos:** `.agents/skills/` e `.agents/agents/` são a única fonte da verdade. Pastas de ferramentas específicas (ex.: `.claude/skills/`, `.claude/agents/`) contêm só espelhos gerados por `python tools/sync_agent_mirrors.py` e nunca são editadas à mão; `tests/test_agent_mirrors.py` barra qualquer divergência.
 
@@ -54,7 +54,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 ### Padrões de Código & Boas Práticas (Obrigatórios em Todo o Repositório)
 - **KISS (*Keep It Simple, Stupid*):** preferir sempre a solução mais simples, direta e legível; nunca criar abstrações especulativas ou código monolítico.
 - **POO limpa onde gera valor + Save-Safe:**
-  - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `MasteryService`/`BondService`/`AffinityRewardService`, `GlossaryCatalog`). Estado com regras próprias vira uma classe pequena composta (ex.: `Walkthrough` dentro da Session), não mais métodos numa classe base.
+  - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `MasteryService`/`BondService`/`AffinityRewardService`, `GlossaryCatalog`). Estado com regras próprias vira uma classe pequena composta (ex.: `Walkthrough` dentro da Session), não mais métodos numa classe base. Valor fixo é atributo (não `@property` que só repassa campo); `@property` só para valor derivado de estado que muda; vários booleanos sobre o mesmo estado viram um `Enum` (ex.: `RunState`).
   - Em `game/state/`: manter o estado persistido (`default`) em tipos primitivos (`dict`, `list`, `str`, `int`) para Save/Load e rollback imunes a quebras entre versões.
   - Em `game/screens/` e `game/chapters/`: 1 tela por arquivo e 1 episódio por arquivo (nunca scripts colossais).
 - **Complexidade sob controle (ruff):** funções com complexidade ciclomática ≤ 8, até 5 argumentos, 10 ramos, 6 retornos e 40 instruções; números mágicos em comparação são erro. Configuração em `pyproject.toml`, checada pelo QA Gate.
