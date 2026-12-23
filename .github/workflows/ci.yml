@@ -9,6 +9,8 @@ on:
     tags: ["v*"]
   pull_request:
     branches: [main, develop]
+    # `edited`: trocar o título do PR revalida o título (re-run usaria o título antigo)
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
 concurrency:
