@@ -97,6 +97,7 @@ jobs:
     # Bundle só em main/develop, tags de versão ou disparo manual
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'develop'))
     strategy:
+      fail-fast: false  # uma plataforma quebrada não cancela a outra
       matrix:
         package: [pc, mac]
     steps:

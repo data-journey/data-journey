@@ -1,6 +1,7 @@
 """Testes dos validadores do QA Gate (`tools/`): regras, tradução, OpenSpec/Stage Gate e lint."""
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -141,6 +142,13 @@ class TestBuildBundle(unittest.TestCase):
         self.assertEqual(
             command[1:], ["launcher", "distribute", "proj", "--destination", "out", "--package", "pc", "--no-update"]
         )
+
+    def test_built_packages_filters_by_package(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("DataJourney-0.1-mac.zip", "DataJourney-0.1-pc.zip", "DataJourney-0.1-win"):
+                (Path(folder) / name).touch()
+            self.assertEqual([p.name for p in build_bundle.built_packages(folder, "mac")], ["DataJourney-0.1-mac.zip"])
+            self.assertEqual(build_bundle.built_packages(folder, "linux"), [])
 
     def test_missing_sdk_fails_fast(self):
         self.assertEqual(build_bundle.main(["--sdk", ""]), build_bundle.EXIT_FAILED)
