@@ -6,7 +6,7 @@ Garantir por máquina que o fluxo de game dev (regras do `AGENTS.md`, Doc-Sync, 
 ## Requisitos
 
 ### Requirement: QA Gate num comando só
-`python tools/qa_gate.py` DEVE rodar, em ordem: espelhos `.claude/` x `.agents/`, regras de arquitetura (`tools/repo_rules.py`), tradução EN/JA (`tools/translation_check.py`), OpenSpec + Stage Gates (`tools/openspec_check.py`), **ruff** (lint + complexidade), `unittest` e `renpy lint` (SDK em `RENPY_SDK` ou `--sdk`; sem SDK o lint é **pulado**, nunca aprovado). `--fast` pula só o lint.
+`python tools/qa_gate.py` DEVE rodar, em ordem: espelhos `.claude/` x `.agents/`, regras de arquitetura (`tools/repo_rules.py`), tradução EN/JA (`tools/translation_check.py`), OpenSpec + Stage Gates (`tools/openspec_check.py`), **ruff** (lint + complexidade), `unittest` e `renpy lint` (SDK por `--sdk`, pela variável `RENPY_SDK` ou pelo `env.RENPY_SDK` de `.claude/settings.local.json`, nessa ordem; sem SDK o lint é **pulado**, nunca aprovado). `--fast` pula só o lint.
 
 Regras de arquitetura verificadas: `default` de store só em `game/state/`; cor hex só em `game/gui.rpy`; no máximo 1 `screen` por arquivo em `game/screens/`; motores sem `import renpy`; todo módulo de `game/engines/` importado por algum teste.
 

@@ -39,20 +39,20 @@ CH00_ALGO_ENTRY = GlossaryEntry(
     summary={
         "pt_br": (
             "Um algoritmo é uma sequência exata de regras executadas de cima para baixo. "
-            "No Filtro de Mochila, cada item entra com sua etiqueta `rarity`, passa pelas "
-            "condições `IF / ELIF / ELSE` (a primeira verdadeira vence!) e sai com a ação "
-            "`LOCK_SSR`, `KEEP` ou `SELL`."
+            "No Filtro de Mochila, cada item entra com sua etiqueta rarity, passa pelas "
+            "condições IF / ELIF / ELSE (a primeira verdadeira vence!) e sai com a ação "
+            "LOCK_SSR, KEEP ou SELL."
         ),
         "en": (
             "An algorithm is an exact sequence of rules executed top-to-bottom. "
-            "In the Backpack Filter, each item enters with its `rarity` label, passes through "
-            "`IF / ELIF / ELSE` checks (first match wins!), and exits with `LOCK_SSR`, `KEEP`, or `SELL`."
+            "In the Backpack Filter, each item enters with its rarity label, passes through "
+            "IF / ELIF / ELSE checks (first match wins!), and exits with LOCK_SSR, KEEP, or SELL."
         ),
         "ja": (
             "アルゴリズムとは、上から下へ順番に実行される明確なルールの列です。"
-            "バックパックフィルターでは、各アイテムの `rarity` を `IF / ELIF / ELSE` で判定し"
+            "バックパックフィルターでは、各アイテムの rarity を IF / ELIF / ELSE で判定し"
             "（最初に一致した条件が優先）、"
-            "`LOCK_SSR`・`KEEP`・`SELL` のいずれかを出力します。"
+            "LOCK_SSR・KEEP・SELL のいずれかを出力します。"
         ),
     },
     # Code-style tokens stay in plain English in every language (AGENTS.md / GAP-B5).
@@ -73,15 +73,15 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             },
             caption={
                 "pt_br": (
-                    "Lia: Pensa numa receita de poção no RPG! O computador não 'adivinha' sua "
+                    "Pensa numa receita de poção no RPG! O computador não 'adivinha' sua "
                     "intenção — ele só pega a Entrada (item), aplica as Regras e devolve a Saída (ação)."
                 ),
                 "en": (
-                    "Lia: Think of an RPG potion recipe! Computers don't 'guess' what you meant — "
+                    "Think of an RPG potion recipe! Computers don't 'guess' what you meant — "
                     "they take an Input (item), run your Rules, and return an Output (action)."
                 ),
                 "ja": (
-                    "リア：RPGのポーションレシピと同じ！コンピュータは気持ちを察してくれないから、"
+                    "RPGのポーションレシピと同じ！コンピュータは気持ちを察してくれないから、"
                     "入力（アイテム）→ ルール → 出力（アクション）をきっちり渡すんだよ！"
                 ),
             },
@@ -97,16 +97,16 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             },
             caption={
                 "pt_br": (
-                    'Yara: Cada item chega com a etiqueta `rarity`: `"C"`, `"R"`, `"SR"` ou `"SSR"`. '
-                    "O `IF` testa uma condição; se der falso, o fluxo desce para o próximo `ELIF` ou `ELSE`."
+                    'Cada item chega com a etiqueta rarity: "C", "R", "SR" ou "SSR". '
+                    "O IF testa uma condição; se der falso, o fluxo desce para o próximo ELIF ou ELSE."
                 ),
                 "en": (
-                    'Yara: Every item carries a `rarity` tag: `"C"`, `"R"`, `"SR"`, or `"SSR"`. '
-                    "`IF` checks a condition; if it is false, execution falls through to the next `ELIF` or `ELSE`."
+                    'Every item carries a rarity tag: "C", "R", "SR", or "SSR". '
+                    "IF checks a condition; if it is false, execution falls through to the next ELIF or ELSE."
                 ),
                 "ja": (
-                    'ヤラ：各アイテムには `rarity`（`"C"`・`"R"`・`"SR"`・`"SSR"`）が付いているわ。'
-                    "`IF` が条件を判定し、合わなければ次の `ELIF` や `ELSE` に進むの。"
+                    '各アイテムには rarity（"C"・"R"・"SR"・"SSR"）が付いているわ。'
+                    "IF が条件を判定し、合わなければ次の ELIF や ELSE に進むの。"
                 ),
             },
         ),
@@ -121,17 +121,17 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             },
             caption={
                 "pt_br": (
-                    "Lia: História real — um dia eu coloquei `ELSE` no topo antes de checar `SSR` e "
-                    "quase apaguei a espada lendária do CEO! A primeira regra que bater vence; `ELSE` fica sempre no "
+                    "História real — um dia eu coloquei ELSE no topo antes de checar SSR e "
+                    "quase apaguei a espada lendária do CEO! A primeira regra que bater vence; ELSE fica sempre no "
                     "final."
                 ),
                 "en": (
-                    "Lia: True story — I once put `ELSE` at the top before checking `SSR` and almost "
-                    "deleted the CEO's legendary sword! First matching rule wins, so `ELSE` always goes last."
+                    "True story — I once put ELSE at the top before checking SSR and almost "
+                    "deleted the CEO's legendary sword! First matching rule wins, so ELSE always goes last."
                 ),
                 "ja": (
-                    "リア：実話なんだけど、昔 `ELSE` を一番上に置いて社長の伝説の剣を消しそうになったの！"
-                    "最初に一致したルールが勝つから、`ELSE` は必ず一番下に置こうね！"
+                    "実話なんだけど、昔 ELSE を一番上に置いて社長の伝説の剣を消しそうになったの！"
+                    "最初に一致したルールが勝つから、ELSE は必ず一番下に置こうね！"
                 ),
             },
         ),
@@ -146,16 +146,16 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             },
             caption={
                 "pt_br": (
-                    'Yara: Regras finais do filtro — `"SSR"` recebe `"LOCK_SSR"`, `"R"` e `"SR"` '
-                    'recebem `"KEEP"`, e o resto (`ELSE`) recebe `"SELL"`. Sem desculpas. Abre o notebook.'
+                    'Regras finais do filtro — "SSR" recebe "LOCK_SSR", "R" e "SR" '
+                    'recebem "KEEP", e o resto (ELSE) recebe "SELL". Sem desculpas. Abre o notebook.'
                 ),
                 "en": (
-                    'Yara: Final contract — `"SSR"` gets `"LOCK_SSR"`, `"R"` and `"SR"` get `"KEEP"`, '
-                    'and everything else (`ELSE`) gets `"SELL"`. No excuses. Open the laptop.'
+                    'Final contract — "SSR" gets "LOCK_SSR", "R" and "SR" get "KEEP", '
+                    'and everything else (ELSE) gets "SELL". No excuses. Open the laptop.'
                 ),
                 "ja": (
-                    'ヤラ：最終仕様よ。`"SSR"` は `"LOCK_SSR"`、`"R"` と `"SR"` は `"KEEP"`、'
-                    'それ以外（`ELSE`）は `"SELL"`。言い訳はなし。ノートPCを開きなさい。'
+                    '最終仕様よ。"SSR" は "LOCK_SSR"、"R" と "SR" は "KEEP"、'
+                    'それ以外（ELSE）は "SELL"。言い訳はなし。ノートPCを開きなさい。'
                 ),
             },
         ),

@@ -31,6 +31,7 @@ default unlocked_notes = []
 default last_challenge_rank = None
 default last_challenge_delta = 0
 default last_challenge_failed_attempts = 0
+default ch00_filter_failed_attempts = 0
 
 ## Estado do Capítulo 0 (constantes CH00_* em game/chapters/ch00_prologue.rpy)
 default ch00_rank = RANK_B
@@ -125,8 +126,8 @@ transform dj_row_ssr_trash(delay=0.0, run_id=0):
 init python:
     from engines.contracts import normalize_language
     from engines.glossary import DEFAULT_GLOSSARY, MangaDeckSession
-    from engines.progression import DEFAULT_PROGRESSION, RANK_A, RANK_B, RANK_S
-    from engines.registry import DEFAULT_REGISTRY
+    from engines.progression import DEFAULT_PROGRESSION, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
+    from engines.registry import CHALLENGE_SCREENS, DEFAULT_REGISTRY, screen_for_challenge
 
     if persistent.unlocked_endings is None:
         persistent.unlocked_endings = set()
@@ -199,15 +200,26 @@ init python:
 
         return new_points
 
-    def record_challenge_completion(challenge_id, mentor_ids, max_hint_tier):
+    def combine_chapter_mastery(challenge_ids):
+        """Rank do capítulo = o mais fraco entre os desafios dele (sem registro conta como B)."""
+        return combine_mastery_ranks(
+            [challenge_mastery.get(challenge_id, {}).get("rank") for challenge_id in challenge_ids]
+        )
+
+    def record_challenge_completion(challenge_id, mentor_ids, max_hint_tier, failed_attempts=0):
         """Registra Maestria anti-farm e distribui a afinidade entre uma ou mais mentoras."""
         previous_awarded = int(
             challenge_mastery.get(challenge_id, {}).get("affinity_awarded", 0)
         )
+        s_rank_limit = None
+        if DEFAULT_REGISTRY.has(challenge_id):
+            s_rank_limit = DEFAULT_REGISTRY.get(challenge_id).definition.max_failed_tests_for_s
         rank, affinity_delta, updated = DEFAULT_PROGRESSION.apply_challenge_mastery(
             challenge_mastery=challenge_mastery,
             challenge_id=challenge_id,
             max_hint_tier=max_hint_tier,
+            failed_attempts=failed_attempts,
+            max_failed_tests_for_s=s_rank_limit,
         )
         challenge_mastery[challenge_id] = updated
 

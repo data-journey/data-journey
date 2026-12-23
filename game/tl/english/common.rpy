@@ -360,3 +360,191 @@ translate english strings:
     old "日本語"
     new "日本語"
 
+    ## Refino UI/UX + Tela de Finalização da Demo Cap. 0
+    old "Resolvido sem dicas! Selo SSR garantido no Caderno."
+    new "Solved with zero hints! SSR Seal unlocked in your Notebook."
+
+    old "Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR)."
+    new "Great logic! Replay without hints to earn Rank S (★ SSR SEAL)."
+
+    old "Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante."
+    new "First bug squashed! Replay without the final blueprint to raise your Rank and claim +%(pts)d remaining affinity."
+
+    old "Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S."
+    new "First bug squashed! Replay without the final blueprint to earn Rank S."
+
+    old "Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"
+    new "Chapter 1: Coffee, Quick Hacks, and Your First Python Script!"
+
+    old "FIM DA DEMO • CAPÍTULO 0 CONCLUÍDO"
+    new "END OF DEMO • CHAPTER 0 COMPLETE"
+
+    old "MAESTRIA TÉCNICA"
+    new "TECHNICAL MASTERY"
+
+    old "RANK [live_rank]"
+    new "RANK [live_rank]"
+
+    old "Caderno: [unlocked_count] conceito(s) registrado(s)"
+    new "Notebook: [unlocked_count] concept(s) logged"
+
+    old "VÍNCULOS • PIXELNEKO"
+    new "BONDS • PIXELNEKO"
+
+    old "♪ Bond Event 1 desbloqueado • Cap. 1"
+    new "♪ Bond Event 1 unlocked • Ch. 1"
+
+    old "PRÓXIMO EPISÓDIO • EM DESENVOLVIMENTO"
+    new "NEXT EPISODE • IN DEVELOPMENT"
+
+    old "Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios."
+    new "Thanks for playing the Demo! Save your progress to continue tomorrow at 9 AM at PixelNeko Studios."
+
+    old "▶ Rejogar por Rank S"
+    new "▶ Replay for Rank S"
+
+    old "Rejogar Desafio"
+    new "Replay Challenge"
+
+    old "Abrir Caderno"
+    new "Open Notebook"
+
+    old "Salvar Progresso"
+    new "Save Progress"
+
+    old "Voltar ao Menu Principal"
+    new "Return to Main Menu"
+
+    old "Fechar replay do desafio"
+    new "Close challenge replay"
+
+    old "✗ Mova para o final"
+    new "✗ Move to the bottom"
+
+    old "Mover regra para cima"
+    new "Move rule up"
+
+    old "Mover regra para baixo"
+    new "Move rule down"
+
+    old "Condição anterior"
+    new "Previous condition"
+
+    old "Próxima condição"
+    new "Next condition"
+
+    old "Ação anterior"
+    new "Previous action"
+
+    old "Próxima ação"
+    new "Next action"
+
+    old "• REGRAS ALTERADAS — RETESTE"
+    new "• RULES EDITED — RETEST"
+
+    old "✗ ORDEM INVÁLIDA (ELSE NO TOPO)"
+    new "✗ INVALID ORDER (ELSE ABOVE)"
+
+    old "RETESTE PARA CONCLUIR"
+    new "RETEST TO COMPLETE"
+
+    old "Fechar Guia Mangá"
+    new "Close Manga Guide"
+
+    old "Fechar Caderno"
+    new "Close Notebook"
+
+    old "Página anterior de saves"
+    new "Previous save page"
+
+    old "Próxima página de saves"
+    new "Next save page"
+
+    ## Trio de desafios do Cap. 0 (openspec/changes/add-ch00-challenge-trio)
+
+    old "Desafio [seq_index] de [seq_total]"
+    new "Challenge [seq_index] of [seq_total]"
+
+    old "DESAFIO [seq_index] DE [seq_total]"
+    new "CHALLENGE [seq_index] OF [seq_total]"
+
+    old "Entregar ✓"
+    new "Submit ✓"
+
+    old "Entregar o desafio"
+    new "Submit the challenge"
+
+    old "Resetar regras do filtro"
+    new "Reset the filter rules"
+
+    old "Restaurar"
+    new "Restore"
+
+    old "Restaurar original?"
+    new "Restore original?"
+
+    old "Restaurar código original"
+    new "Restore the original code"
+
+    old "CONSERTE AS FUNÇÕES"
+    new "FIX THE FUNCTIONS"
+
+    old "Clique numa linha com ✎ para trocar o código."
+    new "Click a ✎ line to change its code."
+
+    old "Linha [line_no]: ver correções"
+    new "Line [line_no]: see fixes"
+
+    old "editada"
+    new "edited"
+
+    old "Linha [picker_line_no] • escolha a correção"
+    new "Line [picker_line_no] • pick a fix"
+
+    old "Fechar correções"
+    new "Close fixes"
+
+    old "original"
+    new "original"
+
+    old "• Linhas editadas: [edited_count]"
+    new "• Edited lines: [edited_count]"
+
+    old "▶ RODAR TESTES"
+    new "▶ RUN TESTS"
+
+    old "TESTES •"
+    new "TESTS •"
+
+    old "• CÓDIGO ALTERADO — RETESTE"
+    new "• CODE CHANGED — RETEST"
+
+    old "Entrada"
+    new "Input"
+
+    old "Obtido"
+    new "Got"
+
+    old "Apagar ajustes?"
+    new "Clear settings?"
+
+    old "Resetar ajustes do laço"
+    new "Reset the loop settings"
+
+    old "MONTE O LAÇO"
+    new "BUILD THE LOOP"
+
+    old "Opção anterior: [slot_label]"
+    new "Previous option: [slot_label]"
+
+    old "Próxima opção: [slot_label]"
+    new "Next option: [slot_label]"
+
+    old "▶ TESTAR LAÇO"
+    new "▶ TEST LOOP"
+
+    old "Entrou?"
+    new "Entered?"
+
+    old "TOTAL DEVOLVIDO"
+    new "RETURNED TOTAL"

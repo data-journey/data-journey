@@ -22,6 +22,7 @@ Skills **e** subagentes vivem só em `.agents/` (fonte única, compartilhada com
 | Arquitetura narrativa / arcos / escolhas / Bond Events | `narrative-design` |
 | Diálogos / Voice Cards / Anti-AI-Slop | `storytelling-dialogue` |
 | UI/UX / design system / acessibilidade | `ui-ux-design` |
+| Desafios de código / motores / Sessions / telas de desafio | `challenge-engine` |
 | Ren'Py 8.x / arquitetura / QA | `renpy-dev` |
 
 - Carregue a skill do domínio **antes** de atuar nele (seção 3 do `AGENTS.md`).

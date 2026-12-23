@@ -8,12 +8,20 @@
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from engines.base import MAX_HINT_TIER, BaseChallengeEngine
-from engines.contracts import (
+from engines.base import BaseChallengeEngine
+from engines.contracts import (  # noqa: F401 - row constants re-exported for the challenge screen
     DEFAULT_LANGUAGE,
     LANG_EN,
     LANG_JA,
     LANG_PT_BR,
+    MODE_LOGIC_BLOCKS,
+    ROW_ANIM_FAIL,
+    ROW_ANIM_NONE,
+    ROW_ANIM_PASS,
+    ROW_ANIM_SSR_TRASH,
+    STATUS_FAIL,
+    STATUS_PASS,
+    STATUS_PENDING,
     ChallengeDefinition,
     ChallengeResult,
     normalize_language,
@@ -31,10 +39,17 @@ from engines.datasets import (
     TABLE_ITEMS,
 )
 from engines.progression import RANK_A, RANK_S, compute_mastery_rank
+from engines.session_base import (  # noqa: F401 - tones re-exported for the challenge screen
+    PANEL_TONE_ERROR,
+    PANEL_TONE_HINT,
+    PANEL_TONE_NEUTRAL,
+    PANEL_TONE_PASS,
+    PANEL_TONE_STALE,
+    ChallengeSessionBase,
+)
 
 CHALLENGE_ID_CH00 = "ch00_backpack_filter"
 ARC_INDEX_CH00 = 0
-MODE_LOGIC_BLOCKS = "logic_blocks"
 
 MENTOR_YARA = "yara"
 MENTOR_LIA = "lia"
@@ -58,17 +73,8 @@ KEYWORD_IF = "IF"
 KEYWORD_ELIF = "ELIF"
 KEYWORD_ELSE = "ELSE"
 
-ROW_ANIM_NONE = "none"
-ROW_ANIM_PASS = "pass"
-ROW_ANIM_FAIL = "fail"
-ROW_ANIM_SSR_TRASH = "ssr_trash"
-
 ACTION_NONE = "NONE"
 ACTION_PENDING = "—"
-
-STATUS_PASS = "PASS"
-STATUS_FAIL = "FAIL"
-STATUS_PENDING = "PENDING"
 
 ERR_EMPTY_RULES = "EMPTY_RULES"
 ERR_INVALID_RULE = "INVALID_RULE"
@@ -127,8 +133,7 @@ _PRETEST_PROMPT_MESSAGE: dict[str, str] = {
         "depois usa ◀ ▶ e ▲ ▼ pra consertar!"
     ),
     LANG_EN: (
-        "Lia: I loaded the starter draft! Click ▶ TEST RULES first to see what breaks — "
-        "then use ◀ ▶ and ▲ ▼ to fix it!"
+        "Lia: I loaded the starter draft! Click ▶ TEST RULES first to see what breaks — then use ◀ ▶ and ▲ ▼ to fix it!"
     ),
     LANG_JA: (
         "リア：初期ルールを入れておいたよ！まずは ▶ ルールをテスト を押して何が壊れるか見てみて。"
@@ -137,6 +142,9 @@ _PRETEST_PROMPT_MESSAGE: dict[str, str] = {
 }
 
 _STRUCTURAL_BLOCKERS: tuple[str, ...] = (ERR_EMPTY_RULES, ERR_INVALID_RULE)
+
+SEQUENCE_INDEX_BACKPACK_FILTER = 1
+CH00_SEQUENCE_TOTAL = 3
 
 CH00_DEFINITION = ChallengeDefinition(
     challenge_id=CHALLENGE_ID_CH00,
@@ -213,6 +221,8 @@ CH00_DEFINITION = ChallengeDefinition(
     },
     dataset_refs=[TABLE_ITEMS],
     reward_mentors=(MENTOR_YARA, MENTOR_LIA),
+    sequence_index=SEQUENCE_INDEX_BACKPACK_FILTER,
+    sequence_total=CH00_SEQUENCE_TOTAL,
 )
 
 _FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
@@ -290,8 +300,7 @@ _FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
             "you ahead of the pack."
         ),
         LANG_JA: (
-            "クリア！壊れても諦めなかったわね。"
-            "データエンジニアリングでは最初のバグを乗り越えることが何より大事よ。"
+            "クリア！壊れても諦めなかったわね。データエンジニアリングでは最初のバグを乗り越えることが何より大事よ。"
         ),
     },
 }
@@ -301,9 +310,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
     """Pure-Python validator for Chapter 0's clickable IF/ELIF/ELSE rule builder."""
 
     def __init__(self, items: Sequence[dict[str, Any]] | None = None) -> None:
-        self._items: list[dict[str, Any]] = (
-            list(items) if items is not None else list(CH00_BACKPACK_ITEMS)
-        )
+        self._items: list[dict[str, Any]] = list(items) if items is not None else list(CH00_BACKPACK_ITEMS)
 
     @property
     def definition(self) -> ChallengeDefinition:
@@ -327,9 +334,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         return collapsed.replace("'", '"')
 
     @staticmethod
-    def _find_matching_action(
-        rules: Sequence[dict[str, str]], rarity: str
-    ) -> str | None:
+    def _find_matching_action(rules: Sequence[dict[str, str]], rarity: str) -> str | None:
         """Evaluate rules top-to-bottom and return the first matching action."""
         for rule in rules:
             predicate = _CONDITION_PREDICATES.get(rule["condition"])
@@ -338,9 +343,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         return None
 
     @staticmethod
-    def _classify_item_mismatch(
-        rarity: str, actual_action: str | None, expected_action: str
-    ) -> str | None:
+    def _classify_item_mismatch(rarity: str, actual_action: str | None, expected_action: str) -> str | None:
         """Map a single item's mismatch to a semantic diagnostic error code."""
         if actual_action is None:
             return ERR_UNMATCHED_ITEM
@@ -352,9 +355,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
             return ERR_SSR_NOT_LOCKED
         return ERR_WRONG_ACTION
 
-    def _validate_rule_list(
-        self, rules: Sequence[dict[str, Any]]
-    ) -> tuple[str | None, list[dict[str, str]]]:
+    def _validate_rule_list(self, rules: Sequence[dict[str, Any]]) -> tuple[str | None, list[dict[str, str]]]:
         """Validate rule structure and detect an ELSE placed before lower rules."""
         if not rules:
             return ERR_EMPTY_RULES, []
@@ -405,17 +406,11 @@ class BackpackFilterEngine(BaseChallengeEngine):
         detected_errors = set()
 
         for item in self._items:
-            actual_action = (
-                self._find_matching_action(normalized_rules, item["rarity"])
-                if can_run_rules
-                else None
-            )
+            actual_action = self._find_matching_action(normalized_rules, item["rarity"]) if can_run_rules else None
             expected_action = item["expected_action"]
             row_passed = (actual_action == expected_action) and structural_error is None
 
-            mismatch_code = self._classify_item_mismatch(
-                item["rarity"], actual_action, expected_action
-            )
+            mismatch_code = self._classify_item_mismatch(item["rarity"], actual_action, expected_action)
             if mismatch_code is not None:
                 detected_errors.add(mismatch_code)
 
@@ -459,7 +454,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         )
 
 
-class BackpackFilterSession:
+class BackpackFilterSession(ChallengeSessionBase):
     """Testable UI ViewModel/Controller for the Chapter 0 `laptop_challenge` screen."""
 
     def __init__(
@@ -467,17 +462,20 @@ class BackpackFilterSession:
         engine: BackpackFilterEngine | None = None,
         is_replay: bool = False,
     ) -> None:
-        self.engine = engine or _DEFAULT_ENGINE
-        self.is_replay = bool(is_replay)
-        self.rules: list[dict[str, str]] = [
-            dict(rule) for rule in self.engine.default_submission()
-        ]
-        self.last_result: ChallengeResult | None = None
-        self.max_hint_tier: int = 0
-        self.showing_hint: bool = False
-        self.attempts: int = 0
-        self.failed_attempts: int = 0
-        self._dirty: bool = True
+        super().__init__(engine or _DEFAULT_ENGINE, is_replay=is_replay)
+        self.rules: list[dict[str, str]] = [dict(rule) for rule in self.engine.default_submission()]
+
+    def current_submission(self) -> list[dict[str, str]]:
+        return self.rules
+
+    def _restore_starter_draft(self) -> None:
+        self.rules = [dict(rule) for rule in self.engine.default_submission()]
+
+    def hint_mentor(self, tier: int) -> tuple[str, str]:
+        return _HINT_MENTOR_DISPATCH[tier]
+
+    def pretest_panel(self) -> tuple[str, str, dict[str, str]]:
+        return MENTOR_LIA, EXPR_EXPLAINING, _PRETEST_PROMPT_MESSAGE
 
     def _is_valid_index(self, index: int) -> bool:
         return 0 <= index < len(self.rules)
@@ -498,7 +496,7 @@ class BackpackFilterSession:
         position = VALID_CONDITIONS.index(current) if current in VALID_CONDITIONS else 0
         next_position = (position + step) % len(VALID_CONDITIONS)
         self.rules[index]["condition"] = VALID_CONDITIONS[next_position]
-        self._dirty = True
+        self._mark_dirty()
 
     def cycle_action(self, index: int, step: int = 1) -> None:
         """Advance a rule slot to the next/previous allowed action."""
@@ -508,14 +506,14 @@ class BackpackFilterSession:
         position = VALID_ACTIONS.index(current) if current in VALID_ACTIONS else 0
         next_position = (position + step) % len(VALID_ACTIONS)
         self.rules[index]["action"] = VALID_ACTIONS[next_position]
-        self._dirty = True
+        self._mark_dirty()
 
     def move_up(self, index: int) -> bool:
         """Swap rule slot with the one above it; returns False if out of bounds."""
         if not (1 <= index < len(self.rules)):
             return False
         self.rules[index - 1], self.rules[index] = self.rules[index], self.rules[index - 1]
-        self._dirty = True
+        self._mark_dirty()
         return True
 
     def move_down(self, index: int) -> bool:
@@ -523,88 +521,36 @@ class BackpackFilterSession:
         if not (0 <= index < len(self.rules) - 1):
             return False
         self.rules[index + 1], self.rules[index] = self.rules[index], self.rules[index + 1]
-        self._dirty = True
+        self._mark_dirty()
         return True
 
     def reset_rules(self) -> None:
         """Reset rule slots to the starter draft while preserving `max_hint_tier`."""
-        self.rules = [dict(rule) for rule in self.engine.default_submission()]
-        self.last_result = None
-        self.showing_hint = False
-        self._dirty = True
-
-    def request_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str:
-        """Unlock the next progressive hint tier (up to MAX_HINT_TIER) and return its text."""
-        if self.max_hint_tier < MAX_HINT_TIER:
-            self.max_hint_tier += 1
-        self.showing_hint = True
-        return self.engine.get_hint(self.max_hint_tier, language)
-
-    def get_active_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str | None:
-        """Resolve the current unlocked hint in the active language."""
-        if self.max_hint_tier == 0:
-            return None
-        return self.engine.get_hint(self.max_hint_tier, language)
-
-    def active_mentor_panel(
-        self, language: str | None = DEFAULT_LANGUAGE
-    ) -> tuple[str, str, str]:
-        """Return synchronized (mentor_id, expression, message) for the reactive portrait box."""
-        if self.showing_hint and self.max_hint_tier > 0:
-            mentor_id, expression = _HINT_MENTOR_DISPATCH[self.max_hint_tier]
-            return mentor_id, expression, self.engine.get_hint(self.max_hint_tier, language)
-        if self.last_result is not None:
-            return (
-                self.last_result.mentor_id,
-                self.last_result.mentor_expression,
-                self.last_result.feedback_message,
-            )
-        return (
-            MENTOR_LIA,
-            EXPR_EXPLAINING,
-            resolve_localized(_PRETEST_PROMPT_MESSAGE, language),
-        )
+        self.reset_draft()
 
     @property
-    def should_shake_mentor(self) -> bool:
-        """True when the critical comedic SSR_SOLD error is actively displayed."""
+    def has_structural_order_error(self) -> bool:
+        """True when the latest evaluated run failed because ELSE appears above lower rules."""
         return bool(
-            not self.showing_hint
-            and self.last_result is not None
-            and self.last_result.error_code == ERR_SSR_SOLD
+            not self._dirty and self.last_result is not None and self.last_result.error_code == ERR_ELSE_BEFORE_IF
         )
 
-    @property
-    def should_animate_results(self) -> bool:
-        """True right after running tests (before the player edits rules again)."""
-        return bool(self.last_result is not None and not self._dirty)
+    def is_misplaced_else_slot(self, index: int) -> bool:
+        """True when a rule slot is an ELSE placed before the final rule on a failed order test."""
+        if not self.has_structural_order_error or not self._is_valid_index(index):
+            return False
+        return self.rules[index]["condition"] == COND_ELSE and index < len(self.rules) - 1
+
+    def _shake_error_codes(self) -> tuple[str, ...]:
+        return (ERR_SSR_SOLD,)
 
     def row_feedback_anim(self, row: dict[str, Any]) -> str:
-        """Return the ATL feedback tag for a preview row after running tests (G1)."""
-        if not self.should_animate_results:
-            return ROW_ANIM_NONE
-        status = row.get("status")
-        if status == STATUS_PASS:
-            return ROW_ANIM_PASS
-        if status != STATUS_FAIL:
-            return ROW_ANIM_NONE
-        if row.get("rarity") == RARITY_SSR and row.get("actual_action") == ACTION_SELL:
+        """Return the ATL feedback tag for a preview row after running tests (G1); sold SSR gets the trash anim."""
+        base_anim = super().row_feedback_anim(row)
+        is_sold_ssr = row.get("rarity") == RARITY_SSR and row.get("actual_action") == ACTION_SELL
+        if base_anim == ROW_ANIM_FAIL and is_sold_ssr:
             return ROW_ANIM_SSR_TRASH
-        return ROW_ANIM_FAIL
-
-    def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
-        """Evaluate current rule slots, record attempt, and clear dirty flag."""
-        self.attempts += 1
-        self.showing_hint = False
-        self.last_result = self.engine.evaluate(
-            self.rules,
-            language=language,
-            max_hint_tier=self.max_hint_tier,
-        )
-        self._dirty = False
-        if not self.last_result.passed:
-            self.failed_attempts += 1
-        return self.last_result
+        return base_anim
 
     def preview_rows(self) -> list[dict[str, Any]]:
         """Return latest evaluated rows or neutral pending preview before first test."""
@@ -622,29 +568,6 @@ class BackpackFilterSession:
             for item in self.engine.items
         ]
 
-    @property
-    def passed_count(self) -> int:
-        if self.last_result is None:
-            return 0
-        return sum(1 for row in self.last_result.rows_preview if row["status"] == STATUS_PASS)
-
-    @property
-    def can_complete(self) -> bool:
-        return bool(self.last_result is not None and self.last_result.passed and not self._dirty)
-
-    def build_completion_payload(self) -> dict[str, Any]:
-        """Return a simple pickle/rollback-safe dict to hand back to Ren'Py script."""
-        if not self.can_complete or self.last_result is None:
-            raise ValueError("Challenge cannot be completed until current rules pass tests.")
-        return {
-            "challenge_id": self.engine.challenge_id,
-            "passed": True,
-            "mastery_rank": self.last_result.mastery_rank,
-            "max_hint_tier": self.max_hint_tier,
-            "attempts": self.attempts,
-            "failed_attempts": self.failed_attempts,
-            "is_replay": self.is_replay,
-        }
 
 
 _DEFAULT_ENGINE = BackpackFilterEngine()

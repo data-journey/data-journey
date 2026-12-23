@@ -12,6 +12,24 @@ LANG_JA = "ja"
 DEFAULT_LANGUAGE = LANG_PT_BR
 SUPPORTED_LANGUAGES: tuple[str, ...] = (LANG_PT_BR, LANG_EN, LANG_JA)
 
+# Challenge modes: each mode has exactly one Notebook screen (see `engines.registry`).
+MODE_LOGIC_BLOCKS = "logic_blocks"
+MODE_LOOP_BLOCKS = "loop_blocks"
+MODE_CODE_FIX = "code_fix"
+
+# Result row status and row feedback animation tags shared by every challenge screen.
+STATUS_PASS = "PASS"
+STATUS_FAIL = "FAIL"
+STATUS_PENDING = "PENDING"
+STATUS_SKIPPED = "SKIPPED"
+
+ROW_ANIM_NONE = "none"
+ROW_ANIM_PASS = "pass"
+ROW_ANIM_FAIL = "fail"
+ROW_ANIM_SSR_TRASH = "ssr_trash"
+
+NOT_IN_SEQUENCE = 0
+
 LANGUAGE_ALIASES: dict[str, str] = {
     "": LANG_PT_BR,
     "pt": LANG_PT_BR,
@@ -59,10 +77,16 @@ class ChallengeDefinition:
     hints: dict[int, dict[str, str]]
     dataset_refs: list[str] = field(default_factory=list)
     reward_mentors: tuple[str, ...] = ()
+    awards_affinity: bool = True
+    sequence_index: int = NOT_IN_SEQUENCE
+    sequence_total: int = NOT_IN_SEQUENCE
+    max_failed_tests_for_s: int | None = None
 
     @property
     def effective_reward_mentors(self) -> tuple[str, ...]:
-        """Mentors who share the challenge's affinity reward (defaults to primary mentor)."""
+        """Mentors who share the challenge's affinity reward (defaults to primary mentor; none if no affinity)."""
+        if not self.awards_affinity:
+            return ()
         if self.reward_mentors:
             return self.reward_mentors
         return (self.mentor_id,)
@@ -81,8 +105,13 @@ class ChallengeResult:
     mastery_rank: str | None = None
 
 
+PAYLOAD_CHALLENGE_ID = "challenge_id"
+PAYLOAD_PASSED = "passed"
+PAYLOAD_MASTERY_RANK = "mastery_rank"
 PAYLOAD_MAX_HINT_TIER = "max_hint_tier"
+PAYLOAD_ATTEMPTS = "attempts"
 PAYLOAD_FAILED_ATTEMPTS = "failed_attempts"
+PAYLOAD_IS_REPLAY = "is_replay"
 
 
 def _read_non_negative_int(payload: Any, key: str) -> int:

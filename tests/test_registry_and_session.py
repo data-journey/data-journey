@@ -9,6 +9,11 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.backpack_filter_engine import (
+    PANEL_TONE_ERROR,
+    PANEL_TONE_HINT,
+    PANEL_TONE_NEUTRAL,
+    PANEL_TONE_PASS,
+    PANEL_TONE_STALE,
     ROW_ANIM_FAIL,
     ROW_ANIM_NONE,
     ROW_ANIM_PASS,
@@ -181,6 +186,43 @@ class TestRegistryAndSession(unittest.TestCase):
         session.cycle_action(0, 1)
         for row in session.preview_rows():
             self.assertEqual(session.row_feedback_anim(row), ROW_ANIM_NONE)
+
+    def test_dirty_state_misplaced_else_and_mentor_panel_tones(self):
+        session = BackpackFilterSession()
+        self.assertFalse(session.has_untested_edits)
+        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_NEUTRAL)
+
+        # Running starter rules triggers SSR_SOLD -> error tone
+        session.run_tests("pt_br")
+        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_ERROR)
+        self.assertFalse(session.has_structural_order_error)
+
+        # Requesting hint switches tone to hint
+        session.request_hint("pt_br")
+        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_HINT)
+
+        # Placing ELSE at slot 0 triggers structural order error and flags slot 0 only
+        session.rules[0] = {"condition": "ELSE", "action": "SELL"}
+        session.rules[1] = {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}
+        session.rules[2] = {"condition": 'rarity in ("R", "SR")', "action": "KEEP"}
+        session.run_tests("pt_br")
+        self.assertTrue(session.has_structural_order_error)
+        self.assertTrue(session.is_misplaced_else_slot(0))
+        self.assertFalse(session.is_misplaced_else_slot(1))
+        self.assertFalse(session.is_misplaced_else_slot(2))
+
+        # Solving properly switches tone to pass; editing after pass switches to stale
+        session.rules[0] = {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}
+        session.rules[1] = {"condition": 'rarity in ("R", "SR")', "action": "KEEP"}
+        session.rules[2] = {"condition": "ELSE", "action": "SELL"}
+        session.run_tests("pt_br")
+        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_PASS)
+        self.assertFalse(session.has_untested_edits)
+
+        session.cycle_action(0, 1)
+        self.assertTrue(session.has_untested_edits)
+        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_STALE)
+        self.assertFalse(session.should_shake_mentor)
 
 
 if __name__ == "__main__":

@@ -1,80 +1,38 @@
 ## Tela do Notebook do Estagiário (Desafios Interativos — Cap. 0: Blocos Visuais)
+## Modo IDE Escuro (#161B26 / #1E2636) com hierarquia clara de CTAs, cores semânticas,
+## sinalização de estado `_dirty`, faixas de status por linha e acessibilidade `alt`.
 ## 100% delegada ao controller `BackpackFilterSession` em game/engines/backpack_filter_engine.py.
-## Usa zorder fixo 115 (acima de HUD 50 e quick_menu 100; abaixo de Caderno 120 e Guia Mangá 130).
+## Barra superior e card da mentora vêm de dj_challenge_header / dj_mentor_card (via `use`).
+## Usa zorder fixo 115 (acima de HUD 50 e chapter_end_card 105; abaixo de Caderno 120 e Guia Mangá 130).
 ## Spec: openspec/changes/bootstrap-chapter-0-prototype/specs/ch00-ui-screens/spec.md
 
-define DJ_ZORDER_LAPTOP_CHALLENGE = 115
-
 init python:
-    from engines.backpack_filter_engine import (
-        BackpackFilterSession,
-        KEYWORD_ELSE,
-        ROW_ANIM_FAIL,
-        ROW_ANIM_NONE,
-        ROW_ANIM_PASS,
-        ROW_ANIM_SSR_TRASH,
-        STATUS_FAIL,
-        STATUS_PASS,
-    )
-    from engines.datasets import RARITY_SSR
+    from engines.backpack_filter_engine import BackpackFilterSession, KEYWORD_ELSE
+    from engines.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL, RARITY_SSR
 
-    DJ_ROW_ANIM_STAGGER = 0.05
+    def resolve_row_background(row, is_stale):
+        """Moldura por status; a SSR vendida ganha o destaque vermelho forte (G1)."""
+        is_ssr_sold = row["rarity"] == RARITY_SSR and row["actual_action"] == ACTION_SELL
+        if not is_stale and row["status"] == STATUS_FAIL and is_ssr_sold:
+            return dj_accent_box(DJ_ROW_SSR_BG, DJ_FAIL, DJ_FAIL, border=2, accent_width=6)
+        return resolve_status_row_background(row["status"], is_stale)
 
-    def resolve_row_transform(row_anim, row_delay, run_id):
-        """Mapeia o tag de feedback do motor para o transform ATL correspondente (G1)."""
-        if row_anim == ROW_ANIM_SSR_TRASH:
-            return dj_row_ssr_trash(row_delay, run_id)
-        if row_anim == ROW_ANIM_PASS:
-            return dj_row_pass(row_delay, run_id)
-        if row_anim == ROW_ANIM_FAIL:
-            return dj_row_fail(row_delay, run_id)
-        return dj_row_static
-
-    def format_hint_button_label(session):
-        """Retorna rótulo honesto indicando próximo nível de dica e impacto no Rank B."""
-        if session.max_hint_tier == 0:
-            return _("Dica 1/3")
-        if session.max_hint_tier == 1:
-            return _("Dica 2/3")
-        if session.max_hint_tier == 2:
-            return _("Dica 3/3 (Rank B)")
-        return _("Rever Dica 3/3")
-
-    def format_status_badge(status):
-        """Retorna par (texto_acessivel, cor) combinando símbolo + cor para daltonismo."""
-        if status == STATUS_PASS:
-            return ("✓ PASS", DJ_PASS)
-        if status == STATUS_FAIL:
-            return ("✗ FAIL", DJ_FAIL)
-        return ("• PENDING", DJ_MUTED_ON_DARK)
-
-    def complete_replay_challenge(session):
-        """Aplica pontuação anti-farm no modo replay e fecha apenas a sobreposição (nunca Return)."""
-        if not session.can_complete:
-            return
-        payload = session.build_completion_payload()
-        record_challenge_completion(
-            payload["challenge_id"],
-            session.engine.definition.effective_reward_mentors,
-            payload["max_hint_tier"],
-        )
-        renpy.hide_screen("laptop_challenge")
+    def resolve_action_color(action_token):
+        """Aplica cor semântica às ações do filtro sem diluir o ouro SSR."""
+        if action_token == ACTION_LOCK_SSR:
+            return DJ_GOLD
+        if action_token == ACTION_KEEP:
+            return DJ_CYAN
+        return DJ_SOFT_ON_DARK
 
 screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
     modal True
     zorder DJ_ZORDER_LAPTOP_CHALLENGE
 
     default session = BackpackFilterSession(DEFAULT_REGISTRY.get(challenge_id), is_replay=is_replay)
-    default confirm_reset = False
 
     $ active_lang = get_active_language()
-    $ title_text = session.engine.get_title(active_lang)
-    $ prompt_text = session.engine.get_prompt(active_lang)
     $ preview_rows = session.preview_rows()
-    $ mentor_id, mentor_expr, mentor_msg = session.active_mentor_panel(active_lang)
-    $ mentor_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
-    $ portrait_tag = "{} {}".format(mentor_id, mentor_expr)
-    $ should_shake = session.should_shake_mentor and (not persistent.reduce_motion)
 
     add Solid(DJ_DARK_BG)
 
@@ -85,66 +43,8 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
         ysize 1032
         spacing 16
 
-        ## Barra Superior do Notebook
-        frame:
-            xfill True
-            background Solid(DJ_INK)
-            padding (24, 16)
-
-            vbox:
-                spacing 10
-                xfill True
-
-                side "l r":
-                    xfill True
-                    yalign 0.5
-
-                    hbox:
-                        spacing 14
-                        yalign 0.5
-                        frame:
-                            background Solid(DJ_CYAN)
-                            padding (12, 6)
-                            text _("NOTEBOOK") font gui.name_text_font size 20 color DJ_INK
-                        text title_text font gui.name_text_font size 28 color DJ_LIGHT_TEXT yalign 0.5 substitute False
-
-                    hbox:
-                        yalign 0.5
-                        spacing 12
-
-                        textbutton _("Caderno"):
-                            style "dj_action_button"
-                            text_size 22
-                            action Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=True)
-
-                        textbutton format_hint_button_label(session):
-                            style "dj_action_button"
-                            text_size 22
-                            action DJInvoke(session.request_hint, active_lang)
-
-                        ## Resetar pede confirmação na própria barra; cancelar mantém o rascunho (GAP-E1).
-                        if confirm_reset:
-                            textbutton _("Apagar regras?"):
-                                style "dj_action_button"
-                                text_size 22
-                                action [DJInvoke(session.reset_rules), SetScreenVariable("confirm_reset", False)]
-                            textbutton _("Cancelar"):
-                                style "dj_action_button"
-                                text_size 22
-                                action SetScreenVariable("confirm_reset", False)
-                        else:
-                            textbutton _("Resetar"):
-                                style "dj_action_button"
-                                text_size 22
-                                action SetScreenVariable("confirm_reset", True)
-
-                        if is_replay:
-                            textbutton _("Fechar Replay ✕"):
-                                style "dj_action_button"
-                                text_size 22
-                                action Hide("laptop_challenge")
-
-                text prompt_text size 22 color DJ_SOFT_ON_DARK substitute False
+        ## Barra Superior compartilhada (indicador do trio, Dica, Resetar, Fechar ✕)
+        use dj_challenge_header(session, active_lang, "laptop_challenge", is_replay, _("Resetar"), _("Apagar regras?"), _("Resetar regras do filtro"))
 
         ## Corpo Dividido: Esquerda (Regras) | Direita (Tabela + Mentora)
         hbox:
@@ -156,105 +56,121 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
             frame:
                 xsize 850
                 yfill True
-                background Solid(DJ_DARK_SURFACE)
-                padding (24, 22)
+                background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=2)
+                padding (22, 18)
 
                 vbox:
                     xfill True
                     yfill True
-                    spacing 18
+                    spacing 12
 
                     side "l r":
                         xfill True
-                        text _("REGRAS DO FILTRO (DE CIMA PARA BAIXO)") font gui.name_text_font size 22 color DJ_GOLD
+                        text _("REGRAS DO FILTRO (DE CIMA PARA BAIXO)") font gui.name_text_font size 21 color DJ_SOFT_ON_DARK
                         text _("Tentativas: [session.attempts]") size 20 color DJ_MUTED_ON_DARK
 
                     for idx, rule in enumerate(session.rules):
                         $ slot_num = idx + 1
                         $ kw = session.rule_keyword(idx)
+                        $ is_misplaced = session.is_misplaced_else_slot(idx)
+                        $ slot_bg = dj_bordered_box(DJ_ROW_FAIL_BG, DJ_FAIL, border=2) if is_misplaced else dj_bordered_box(DJ_DARK_BG, DJ_DARK_BORDER, border=1)
+                        $ kw_bg = Solid(DJ_DANGER_BG) if is_misplaced else dj_bordered_box(DJ_DARK_SURFACE, (DJ_PINK if kw == KEYWORD_ELSE else DJ_CYAN), border=1)
+                        $ kw_color = DJ_LIGHT_TEXT if is_misplaced else (DJ_PINK if kw == KEYWORD_ELSE else DJ_CYAN)
                         frame:
                             xfill True
-                            background Solid(DJ_DARK_BG)
-                            padding (18, 16)
+                            background slot_bg
+                            padding (18, 12)
 
                             vbox:
-                                spacing 12
+                                spacing 9
                                 xfill True
 
-                                ## Linha 1: Palavra-chave + Ordem ▲ ▼
+                                ## Linha 1: Palavra-chave contida + Ordem ▲ ▼
                                 side "l r":
                                     xfill True
                                     yalign 0.5
 
-                                    frame:
-                                        background Solid(DJ_PINK if kw == KEYWORD_ELSE else DJ_CYAN)
-                                        padding (12, 4)
-                                        text "[slot_num]. [kw]" font DJ_MONO_FONT size 22 color DJ_INK
+                                    hbox:
+                                        spacing 12
+                                        yalign 0.5
+                                        frame:
+                                            background kw_bg
+                                            padding (12, 5)
+                                            text "[slot_num]. [kw]" font DJ_MONO_FONT size 21 color kw_color
+                                        if is_misplaced:
+                                            text _("✗ Mova para o final") font gui.name_text_font size 19 color DJ_FAIL yalign 0.5
 
                                     hbox:
                                         spacing 8
                                         textbutton "▲":
-                                            style "dj_action_button"
-                                            text_size 20
+                                            style "dj_btn_step"
+                                            alt _("Mover regra para cima")
                                             sensitive (idx > 0)
                                             action DJInvoke(session.move_up, idx)
                                         textbutton "▼":
-                                            style "dj_action_button"
-                                            text_size 20
+                                            style "dj_btn_step"
+                                            alt _("Mover regra para baixo")
                                             sensitive (idx < len(session.rules) - 1)
                                             action DJInvoke(session.move_down, idx)
 
-                                ## Linha 2: Condição ◀ [cond] ▶
+                                ## Linha 2: Condição ◀ [cond] ▶ (larguras fixas somam 770px exatos)
                                 hbox:
-                                    xfill True
                                     yalign 0.5
                                     spacing 10
 
-                                    text _("Condição:") size 20 color DJ_MUTED_ON_DARK xsize 110 yalign 0.5
+                                    frame:
+                                        xsize 112
+                                        background None
+                                        padding (0, 0)
+                                        yalign 0.5
+                                        text _("Condição:") size 20 color DJ_MUTED_ON_DARK
                                     textbutton "◀":
-                                        style "dj_action_button"
-                                        text_size 20
+                                        style "dj_btn_step"
+                                        alt _("Condição anterior")
                                         action DJInvoke(session.cycle_condition, idx, -1)
                                     frame:
-                                        xfill True
-                                        background Solid(DJ_DARK_SURFACE)
+                                        xsize 524
+                                        background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=1)
                                         padding (14, 10)
                                         text rule["condition"] font DJ_MONO_FONT size 22 color DJ_LIGHT_TEXT xalign 0.5 substitute False
                                     textbutton "▶":
-                                        style "dj_action_button"
-                                        text_size 20
+                                        style "dj_btn_step"
+                                        alt _("Próxima condição")
                                         action DJInvoke(session.cycle_condition, idx, 1)
 
-                                ## Linha 3: Ação ◀ [action] ▶
+                                ## Linha 3: Ação ◀ [action] ▶ (alinhado no pixel com Condição)
                                 hbox:
-                                    xfill True
                                     yalign 0.5
                                     spacing 10
 
-                                    text _("Ação:") size 20 color DJ_MUTED_ON_DARK xsize 110 yalign 0.5
+                                    frame:
+                                        xsize 112
+                                        background None
+                                        padding (0, 0)
+                                        yalign 0.5
+                                        text _("Ação:") size 20 color DJ_MUTED_ON_DARK
                                     textbutton "◀":
-                                        style "dj_action_button"
-                                        text_size 20
+                                        style "dj_btn_step"
+                                        alt _("Ação anterior")
                                         action DJInvoke(session.cycle_action, idx, -1)
                                     frame:
-                                        xfill True
-                                        background Solid(DJ_DARK_SURFACE)
+                                        xsize 524
+                                        background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=1)
                                         padding (14, 10)
-                                        text rule["action"] font DJ_MONO_FONT size 22 color DJ_GOLD xalign 0.5 substitute False
+                                        text rule["action"] font DJ_MONO_FONT size 22 color resolve_action_color(rule["action"]) xalign 0.5 substitute False
                                     textbutton "▶":
-                                        style "dj_action_button"
-                                        text_size 20
+                                        style "dj_btn_step"
+                                        alt _("Próxima ação")
                                         action DJInvoke(session.cycle_action, idx, 1)
 
-                    null height 4
-
+                    ## Único CTA sólido de alta energia da coluna esquerda
                     textbutton _("▶ TESTAR REGRAS"):
                         xfill True
-                        background Solid(DJ_CYAN)
+                        background (dj_bordered_box(DJ_CYAN, DJ_GOLD, border=3) if session.has_untested_edits else Solid(DJ_CYAN))
                         hover_background Solid(DJ_CYAN_HOVER)
-                        padding (24, 18)
+                        padding (24, 14)
                         text_font gui.name_text_font
-                        text_size 28
+                        text_size 26
                         text_color DJ_INK
                         text_xalign 0.5
                         action DJInvoke(session.run_tests, active_lang)
@@ -268,8 +184,8 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                 ## Tabela em Tempo Real
                 frame:
                     xfill True
-                    ysize 490
-                    background Solid(DJ_DARK_SURFACE)
+                    ysize 494
+                    background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=2)
                     padding (24, 20)
 
                     vbox:
@@ -281,118 +197,102 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                             xfill True
                             hbox:
                                 spacing 10
+                                yalign 0.5
                                 ## Texto traduzível na fonte principal: a mono não tem kana/kanji (GAP-A3).
-                                text _("TESTE EM TEMPO REAL •") font gui.name_text_font size 22 color DJ_CYAN
-                                text "TABLE: items" font DJ_MONO_FONT size 22 color DJ_CYAN
-                            text "[session.passed_count]/[total_rows] PASS" font DJ_MONO_FONT size 22 color (DJ_PASS if session.can_complete else DJ_GOLD)
+                                text _("TESTE EM TEMPO REAL •") font gui.name_text_font size 21 color DJ_CYAN
+                                text "TABLE: items" font DJ_MONO_FONT size 21 color DJ_MUTED_ON_DARK
 
-                        ## Cabeçalho da tabela
-                        hbox:
+                            if session.has_untested_edits:
+                                frame:
+                                    background dj_bordered_box(DJ_WARN_BG, DJ_GOLD, border=1)
+                                    padding (12, 4)
+                                    text _("• REGRAS ALTERADAS — RETESTE") font gui.name_text_font size 19 color DJ_GOLD
+                            elif session.has_structural_order_error:
+                                frame:
+                                    background dj_bordered_box(DJ_DANGER_BG, DJ_FAIL, border=1)
+                                    padding (12, 4)
+                                    text _("✗ ORDEM INVÁLIDA (ELSE NO TOPO)") font gui.name_text_font size 19 color DJ_LIGHT_TEXT
+                            else:
+                                text "[session.passed_count]/[total_rows] PASS" font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
+
+                        ## Cabeçalho da tabela (células de largura fixa: 296 | 90 | 144 | 144 | 170)
+                        frame:
                             xfill True
-                            spacing 10
-                            text _("Item") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 290
-                            text "rarity" font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK xsize 90
-                            text _("Esperado") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 145
-                            text _("Saída") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 145
-                            text _("Status") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 150
+                            background None
+                            padding (18, 0, 12, 0)
+                            hbox:
+                                spacing 10
+                                frame:
+                                    xsize 296
+                                    background None
+                                    padding (0, 0)
+                                    text _("Item") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    xsize 90
+                                    background None
+                                    padding (0, 0)
+                                    text "rarity" font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    xsize 144
+                                    background None
+                                    padding (0, 0)
+                                    text _("Esperado") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    xsize 144
+                                    background None
+                                    padding (0, 0)
+                                    text _("Saída") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    xsize 170
+                                    background None
+                                    padding (0, 0)
+                                    text _("Status") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
 
                         add Solid(DJ_DARK_BORDER) ysize 2
 
                         for row_idx, row in enumerate(preview_rows):
-                            $ badge_text, badge_color = format_status_badge(row["status"])
+                            $ badge_icon, badge_token, badge_color = format_status_parts(row["status"], session.has_untested_edits)
                             $ row_anim = session.row_feedback_anim(row) if (not persistent.reduce_motion) else ROW_ANIM_NONE
                             $ row_tf = resolve_row_transform(row_anim, row_idx * DJ_ROW_ANIM_STAGGER, session.attempts)
-                            $ actual_color = DJ_FAIL if row_anim == ROW_ANIM_SSR_TRASH else DJ_LIGHT_TEXT
+                            $ row_bg = resolve_row_background(row, session.has_untested_edits)
+                            $ actual_color = DJ_FAIL if (row_anim == ROW_ANIM_SSR_TRASH and not session.has_untested_edits) else (DJ_MUTED_ON_DARK if session.has_untested_edits else DJ_LIGHT_TEXT)
                             frame at row_tf:
                                 xfill True
-                                background Solid(DJ_DARK_BG)
-                                padding (10, 10)
+                                background row_bg
+                                padding (18, 10, 12, 10)
                                 hbox:
-                                    xfill True
                                     spacing 10
-                                    text row["item_name"] font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT xsize 290 substitute False
-                                    text row["rarity"] font DJ_MONO_FONT size 20 color (DJ_GOLD if row["rarity"] == RARITY_SSR else DJ_CYAN) xsize 90 substitute False
-                                    text row["expected_action"] font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK xsize 145 substitute False
-                                    text row["actual_action"] font DJ_MONO_FONT size 20 color actual_color xsize 145 substitute False
-                                    text badge_text font DJ_MONO_FONT size 20 color badge_color xsize 150 substitute False
+                                    frame:
+                                        xsize 296
+                                        background None
+                                        padding (0, 0)
+                                        text row["item_name"] font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT substitute False
+                                    frame:
+                                        xsize 90
+                                        background None
+                                        padding (0, 0)
+                                        text row["rarity"] font DJ_MONO_FONT size 20 color (DJ_GOLD if row["rarity"] == RARITY_SSR else DJ_CYAN) substitute False
+                                    frame:
+                                        xsize 144
+                                        background None
+                                        padding (0, 0)
+                                        text row["expected_action"] font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                    frame:
+                                        xsize 144
+                                        background None
+                                        padding (0, 0)
+                                        text row["actual_action"] font DJ_MONO_FONT size 20 color actual_color substitute False
+                                    frame:
+                                        xsize 170
+                                        background None
+                                        padding (0, 0)
+                                        hbox:
+                                            spacing 6
+                                            text badge_icon font gui.name_text_font size 20 color badge_color substitute False
+                                            text badge_token font DJ_MONO_FONT size 20 color badge_color substitute False
 
-                ## Card da Mentora Reativa + Botão Concluir
-                frame:
-                    xfill True
-                    yfill True
-                    background Solid(DJ_INK)
-                    padding (24, 20)
-
-                    hbox:
-                        xfill True
-                        yfill True
-                        spacing 22
-
-                        if should_shake:
-                            frame at dj_mentor_shake:
-                                xsize 140
-                                ysize 210
-                                background Solid(DJ_DARK_SURFACE)
-                                padding (8, 8)
-                                add portrait_tag at dj_mini_portrait xalign 0.5 yalign 0.5
-                        else:
-                            frame:
-                                xsize 140
-                                ysize 210
-                                background Solid(DJ_DARK_SURFACE)
-                                padding (8, 8)
-                                add portrait_tag at dj_mini_portrait xalign 0.5 yalign 0.5
-
-                        ## `fixed` permite ancorar a linha do Concluir no rodapé (GAP-B1).
-                        fixed:
-                            xfill True
-                            yfill True
-
-                            vbox:
-                                xfill True
-                                spacing 12
-
-                                side "l r":
-                                    xfill True
-                                    text mentor_name font gui.name_text_font size 28 color DJ_GOLD substitute False
-                                    if session.showing_hint:
-                                        text _("DICA [session.max_hint_tier]/3") font gui.name_text_font size 22 color DJ_CYAN
-                                    else:
-                                        null
-
-                                text mentor_msg size 24 color DJ_LIGHT_TEXT substitute False
-
-                            side "l r":
-                                xfill True
-                                yalign 1.0
-
-                                if session.can_complete:
-                                    text _("Maestria atual: RANK [session.last_result.mastery_rank]") font gui.name_text_font size 22 color DJ_PASS yalign 0.5
-                                else:
-                                    null
-
-                                if is_replay:
-                                    textbutton _("Concluir Replay ✓"):
-                                        background Solid(DJ_PASS)
-                                        insensitive_background Solid(DJ_DARK_BORDER)
-                                        padding (26, 14)
-                                        text_font gui.name_text_font
-                                        text_size 24
-                                        text_color DJ_INK
-                                        text_insensitive_color DJ_MUTED_ON_DARK
-                                        sensitive session.can_complete
-                                        action DJInvoke(complete_replay_challenge, session)
-                                else:
-                                    textbutton _("Concluir ✓"):
-                                        background Solid(DJ_PASS)
-                                        insensitive_background Solid(DJ_DARK_BORDER)
-                                        padding (26, 14)
-                                        text_font gui.name_text_font
-                                        text_size 24
-                                        text_color DJ_INK
-                                        text_insensitive_color DJ_MUTED_ON_DARK
-                                        sensitive session.can_complete
-                                        action Return(session.build_completion_payload() if session.can_complete else None)
+                ## Card da Mentora Reativa + Entregar (compartilhado pelo trio)
+                use dj_mentor_card(session, active_lang)
 
     if is_replay:
         key "K_ESCAPE" action Hide("laptop_challenge")

@@ -52,6 +52,21 @@ Todo motor em `game/engines/` DEVE obedecer a um contrato único de entrada e sa
 - **THEN** a lógica de validação sobre os identificadores em inglês (`rarity`, `"LOCK_SSR"`, `"KEEP"`, `"SELL"`) DEVE permanecer idêntica
 - **AND** o feedback da mentora e as dicas DEVEM ser retornados no idioma ativo selecionado
 
+### Requirement: Peças Compartilhadas da Micro-Engine (Reaproveitar, Nunca Recriar)
+
+Todo desafio novo DEVE ser montado sobre as peças abaixo (regras de uso na skill `challenge-engine`). Se faltar algo que 2 desafios usem, a peça compartilhada é estendida com teste, nunca copiada:
+
+- **`ChallengeSessionBase`** (`game/engines/session_base.py`): fluxo Testar → Entregar, edição pendente (`_mark_dirty`), dicas em 3 níveis, painel e tom da mentora, `reset_draft` preservando `max_hint_tier` e payload de conclusão (chaves `PAYLOAD_*` de `contracts.py`). Cada Session implementa só `current_submission`, `_restore_starter_draft`, `hint_mentor` e `pretest_panel`, além das suas ações de edição.
+- **Modo → tela** (`game/engines/registry.py`): `CHALLENGE_SCREEN_BY_MODE` (`logic_blocks` → `laptop_challenge`, `loop_blocks` → `laptop_loop_challenge`, `code_fix` → `laptop_debug_challenge`) e `screen_for_challenge(challenge_id)`, usados por `dj_run_challenge`, replays do Caderno/cartão final e HUD.
+- **`ChallengeDefinition.awards_affinity`**: `False` faz o desafio registrar Maestria sem dar afinidade (equilíbrio de afinidade por capítulo).
+- **`combine_mastery_ranks(ranks)`** (`ProgressionService`): Rank de um capítulo com vários desafios = o pior Rank (B < A < S).
+- **`complete_replay_challenge(session)`** (`game/screens/dj_screen_bridge.rpy`): replay anti-farm de qualquer tela de desafio.
+- **Rank S contra força bruta:** `ChallengeDefinition.max_failed_tests_for_s` (ex.: 5 nos desafios 2 e 3 do Cap. 0); com 0 dicas e mais testes reprovados que o limite, `compute_mastery_rank` devolve A. `None` = sem limite. A Session aplica o limite no Testar, e `record_challenge_completion` no registro.
+- **Sequência de capítulo:** `sequence_index` / `sequence_total` em `ChallengeDefinition` → `session.sequence_position` → chip "DESAFIO n DE m" no cabeçalho.
+- **`item_code.py`**: tokens de condição sobre `item["rarity"]`, posições no laço (antes/dentro/depois), códigos de erro e mentoras/expressões comuns, `matches` e `items_by_ids`. Desafios que simulam código sobre `items` usam estes tokens (simulação por tabela de despacho, nunca `exec`/`eval`).
+- **`code_display.py`**: `escape_renpy_text`, `highlight_code_line` (palavras-chave em rosa, nunca dentro de strings) e `inline_code_markup` (trechos entre crases em fonte mono). Todo código/fala com `[`/`{` passa por eles antes de chegar a um `text`.
+- **Telas compartilhadas** (`game/screens/`): `dj_challenge_header` (barra superior + chip do trio + Resetar com confirmação), `dj_mentor_card` (mentora + motivo do bloqueio + "Entregar ✓") e `dj_challenge_helpers.rpy` (cores/molduras/transforms por status). Toda tela de desafio usa as duas sub-telas via `use`.
+
 ---
 
 ### Requirement: Interface Unificada do "Notebook do Estagiário" (Evolução em 4 Abas do Arco 1 ao 6)

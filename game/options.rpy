@@ -2,7 +2,7 @@
 
 define config.name = _("Data Journey")
 define gui.show_name = True
-define config.version = "0.1.0-alpha"
+define config.version = "0.1.1-alpha"
 
 define gui.about = _p("""
 Visual Novel educativa estilo Guia Mangá sobre Engenharia de Dados na PixelNeko Studios.

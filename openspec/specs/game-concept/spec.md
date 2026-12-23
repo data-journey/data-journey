@@ -54,7 +54,7 @@ O jogo DEVE ser projetado para o seguinte perfil de experiência:
 - **Público-alvo primário:** Iniciantes absolutos em programação/dados, estudantes de tecnologia/transição de carreira e fãs de anime/mangá/Visual Novels que querem aprender Engenharia de Dados de forma leve e divertida (público Brasil + internacional).
 - **Classificação indicativa e tom do romance:** **Livre / 12+** (*slice-of-life* romântico fofo e comédia leve no estilo *Wotakoi* / *New Game!*, zero conteúdo adulto/NSFW) — garantindo distribuição livre em itch.io, Steam, criadores de conteúdo tech, escolas e faculdades.
 - **Duração alvo:**
-  - **Prólogo / Vertical Slice (Capítulo 0):** ~10–15 minutos (onboarding acolhedor sem sobrecarga);
+  - **Prólogo / Vertical Slice (Capítulo 0):** ~20 minutos (trio de desafios, decisão 2026-12-23) (onboarding acolhedor sem sobrecarga);
   - **Jogo Completo (Arcos 1 a 6 — 6 Semanas na PixelNeko):** **10 a 15+ horas** distribuídas em 15–18 episódios curtos (15–25 min cada), rotina de escritório (**NekoSlack** + Mapa de Tempo Livre), *Bond Events* (Ranks 1–5) e múltiplos finais.
 - **Estrutura dos Arcos futuros:** Cada Arco técnico (Arcos 1 a 6) DEVE corresponder a **1 Semana da Contagem Regressiva para o Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles***, dividido em **2 a 3 episódios curtos**, com rotina de escritório (NekoSlack + Mapa do Escritório) e culminando em um **"Incidente de Sexta-Feira às 17h"** (mini-boss integrador com dados sujos reais e Medidor de Saúde do Servidor).
 - **Plataforma primária:** **PC-first (Windows/Linux/macOS)** via **Ren'Py 8.x**, rodando 100% offline e construído com **motores 100% Python puro + `sqlite3`** para manter portabilidade futura para Web (itch.io) e Android sem retrabalho.
@@ -87,7 +87,7 @@ Para evitar *burnout* solo e validar o jogo antes de investir meses na produçã
 
 | Marco | Conteúdo Entregue | Modelo | Critério para Avançar |
 | :--- | :--- | :--- | :--- |
-| **M1 — Demo Pública (Vertical Slice)** | Capítulo 0 completo (~10–15 min, PT-BR + EN/JA opcional pós-freeze, placeholders ou arte MVP) | Gratuito (**itch.io**) | Aprovação no playtest de validação do *Fun Risk* (sem travamentos e interesse pelo Cap. 1) |
+| **M1 — Demo Pública (Vertical Slice)** | Capítulo 0 completo (~20 min, PT-BR + EN/JA opcional pós-freeze, placeholders ou arte MVP) | Gratuito (**itch.io**) | Aprovação no playtest de validação do *Fun Risk* (sem travamentos e interesse pelo Cap. 1) |
 | **M2 — Temporada 1 / Early Access** | Arcos 0 a 2 (Algoritmos, Python e SQL) + Hub de Escritório (NekoSlack + Mapa) + primeiros *Bond Events* | Pago / PWYW ou Early Access (**itch.io / Steam**) | Retenção comprovada entre episódios + pipeline de arte/localização sustentável |
 | **M3 — Versão 1.0 (Jogo Completo)** | Arcos 3 a 6 (DuckDB, APIs, Workflows/DAGs, PySpark) + Mega Evento de 1 Ano + Finais Românticos e de Equipe | Versão Completa (**itch.io / Steam**) | QA Gate completo, build limpo multi-SO e cobertura integral de créditos/licenças |
 
@@ -133,7 +133,7 @@ O projeto DEVE obedecer às seguintes blindagens estratégicas para evitar colap
 
 | Risco Identificado | Severidade | Blindagem Obrigatória |
 | :--- | :--- | :--- |
-| **#1 Risco de Diversão (*Fun Risk*): quebra de clima entre VN e desafio técnico** | Alta | Validar no playtest do **M1 (Cap. 0)** com 2–5 iniciantes sem contexto prévio. **Critérios de aprovação do conceito:** ≥ 80% concluem o Cap. 0 sem desistir, tempo entre 10–15 min, engajamento/risada em pelo menos 1 cena de Yara/Lia e desejo explícito de jogar o Cap. 1. |
+| **#1 Risco de Diversão (*Fun Risk*): quebra de clima entre VN e desafio técnico** | Alta | Validar no playtest do **M1 (Cap. 0)** com 2–5 iniciantes sem contexto prévio. **Critérios de aprovação do conceito:** ≥ 80% concluem o Cap. 0 sem desistir, tempo em torno de ~20 min, engajamento/risada em pelo menos 1 cena de Yara/Lia e desejo explícito de jogar o Cap. 1. |
 | **Explosão combinatória de rotas (Harém x 7 Arcos)** | Alta | Estrutura **Tronco Comum + Bond Events + Finais no Encerramento**: todos os 7 arcos técnicos acontecem na linha principal única; afinidade desbloqueia eventos opcionais curtos (almoço/café/pós-expediente), variações de diálogo/ciúmes e o final romântico na efetivação Júnior. |
 | **Imposto dos 3 idiomas + Dublagem JP (burnout solo)** | Alta | Arquitetura i18n (`game/tl/`, `_("...")`, fonte CJK+Latin) e `config.auto_voice` prontas no Dia 1, porém **produção escalonada**: escrever e validar 100% em PT-BR primeiro usando **clipes curtos de voz JP** (10–15 reações por personagem); traduzir para EN/JA e expandir falas dubladas apenas por episódio congelado pós-playtest. |
 | **Desequilíbrio didático (raso demais vs. prova chata)** | Alta | Dividir Arcos 1–6 em **2–3 episódios curtos (10–20 min)** fechando cada arco com um **"Incidente de Sexta-Feira às 17h"** que integra o novo conceito aos anteriores. |
@@ -163,6 +163,7 @@ Critérios validados:
 - **2026-12-22:** Aprovadas as 5 blindagens de estúdio (Tronco Comum + Bond Events, localização escalonada pós-script-freeze com clipes curtos de voz JP, arcos de 2–3 episódios com "Incidente de Sexta-Feira às 17h", coesão visual de 1 pipeline de sprites antes da Fase 4 e classificação Livre/12+). **Gate 1 encerrado com 10/10.**
 - **2026-12-22:** Incorporadas as **4 Camadas de Profundidade Macro (Arcos 1–6 — meta de 10–15+ horas)** no OpenSpec: Rotina de Escritório (`office-life-hub`: NekoSlack + Calendário 6 Semanas + Mapa da PixelNeko), Estação de Trabalho em 4 Abas com dados sujos reais e Medidor de Saúde do Servidor, Trama do Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles*, e arcos emocionais profundos para Yara e Lia — preservando o Capítulo 0 enxuto como Prólogo / Vertical Slice.
 - **2026-12-22:** Auditoria final da Fase 1 concluída e sincronizada: definidos **Licenciamento Dual** (código/motores Apache 2.0 vs. roteiro/arte/áudio original Todos os Direitos Reservados), **3 Marcos Públicos** (`M1` Demo Cap. 0 gratuita no itch.io → `M2` Temporada 1 / Early Access Arcos 0–2 → `M3` v1.0), **USP vs. concorrentes**, **#1 Fun Risk com métricas de playtest**, **conformidade legal de lojas (IA/VOICEVOX)** e **requisitos base de acessibilidade e controles**.
+- **2026-12-23:** Aprovado o **trio de desafios do Notebook no Cap. 0** (`IF/ELSE` → laço `for` → consertar 1–2 funções Python reais por clique, sem digitação), com o prólogo passando para **~20 min**; orientação a objetos fica para o Arco 1. Implementação liberada pelo criador no mesmo dia (antes do Gate 3A), na mudança `add-ch00-challenge-trio`; Rank S dos desafios 2 e 3 exige ≤ 5 testes reprovados.
 
 #### Scenario: Aprovação do Gate 1 para iniciar a Pré-Produção Técnica
 - **GIVEN** que todos os 3 critérios de saída da Fase 1 estão preenchidos e sincronizados no OpenSpec

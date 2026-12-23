@@ -28,7 +28,8 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 3. **`narrative-design`** — Direção Sênior de Narrative Design, arquitetura macro de arcos/temporadas, densidade de agência do jogador (3–4 escolhas por episódio), equilíbrio matemático de escolhas, *Tronco Comum + Bond Events*, arcos emocionais (Ranks 1–5) e integração narrativa Ren'Py 8.x.
 4. **`storytelling-dialogue`** — Direção Sênior de Diálogos (*Voice Cards* / Teste do Crachá Coberto, Subtexto/Iceberg, *Boke/Tsukkomi* + The Beat, caixas curtas de 1–3 linhas e revisão obrigatória *Anti-AI-Slop*).
 5. **`ui-ux-design`** — Direção Sênior de UI/UX & Estilização, Design System Mangá Moderno Colorido, hierarquia visual, contraste WCAG AA+, 9-Slice `Frame`, estilos `style ... is ...`, micro-interações ATL acessíveis, tabela de `zorder` e acessibilidade nativa (`alt` / Self-Voicing).
-6. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
+6. **`challenge-engine`** — Micro-engine de desafios do Notebook: cada desafio ensina **1 conceito novo** do currículo e reutiliza `BaseChallengeEngine`, `ChallengeSessionBase`, `ChallengeRegistry`, `ProgressionService`, datasets canônicos e `dj_run_challenge`, estendendo a peça compartilhada em vez de recriá-la.
+7. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
 
 **Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`.
 

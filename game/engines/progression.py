@@ -141,18 +141,14 @@ class ProgressionService:
                 achieved_rank = rank_level
         return achieved_rank
 
-    def get_bond_rank_title(
-        self, rank: int, language: str | None = DEFAULT_LANGUAGE
-    ) -> str:
+    def get_bond_rank_title(self, rank: int, language: str | None = DEFAULT_LANGUAGE) -> str:
         """Return the localized display title for a Bond Rank [0..5]."""
         for rank_level, _, localized_titles in BOND_RANK_THRESHOLDS:
             if rank_level == rank:
                 return resolve_localized(localized_titles, language)
         return resolve_localized(BOND_RANK_THRESHOLDS[MIN_BOND_RANK][2], language)
 
-    def get_role_title(
-        self, role_id: str, language: str | None = DEFAULT_LANGUAGE
-    ) -> str:
+    def get_role_title(self, role_id: str, language: str | None = DEFAULT_LANGUAGE) -> str:
         """Return the localized display title for a player career role ID."""
         localized_titles = PLAYER_ROLES.get(role_id, PLAYER_ROLES[ROLE_ASPIRANTE_ZERO])
         return resolve_localized(localized_titles, language)
@@ -241,20 +237,42 @@ class ProgressionService:
                 unlocked_events.append(event_id)
         return unlocked_events
 
-    def compute_mastery_rank(self, max_hint_tier: int) -> str:
-        """Map the highest hint tier used into Mastery Rank (S, A, or B)."""
+    def compute_mastery_rank(
+        self,
+        max_hint_tier: int,
+        failed_attempts: int = 0,
+        max_failed_tests_for_s: int | None = None,
+    ) -> str:
+        """Map the highest hint tier used into Mastery Rank (S, A, or B).
+
+        With `max_failed_tests_for_s` set, a no-hint run with more failed tests than
+        the limit gets A instead of S (blocks blind brute force); hints still decide A/B.
+        """
         safe_tier = max(NO_HINT_TIER, int(max_hint_tier))
         if safe_tier == NO_HINT_TIER:
-            return RANK_S
+            over_limit = max_failed_tests_for_s is not None and int(failed_attempts) > max_failed_tests_for_s
+            return RANK_A if over_limit else RANK_S
         if safe_tier in MEDIUM_HINT_TIERS:
             return RANK_A
         return RANK_B
+
+    def combine_mastery_ranks(self, ranks: Iterable[str]) -> str:
+        """Chapter rank for a sequence of challenges: the weakest rank wins (B < A < S).
+
+        Unknown ranks count as B; an empty sequence is B (nothing proved yet).
+        """
+        known_ranks = [rank if rank in MASTERY_ORDER else RANK_B for rank in ranks]
+        if not known_ranks:
+            return RANK_B
+        return min(known_ranks, key=MASTERY_ORDER.__getitem__)
 
     def apply_challenge_mastery(
         self,
         challenge_mastery: dict[str, dict[str, object]],
         challenge_id: str,
         max_hint_tier: int,
+        failed_attempts: int = 0,
+        max_failed_tests_for_s: int | None = None,
     ) -> tuple[str, int, dict[str, object]]:
         """Update mastery record and compute non-farmable affinity delta for a challenge.
 
@@ -262,7 +280,7 @@ class ProgressionService:
         - Saved rank never downgrades (e.g., S -> B remains S).
         - Total affinity granted per challenge never exceeds its rank cap.
         """
-        achieved_rank = self.compute_mastery_rank(max_hint_tier)
+        achieved_rank = self.compute_mastery_rank(max_hint_tier, failed_attempts, max_failed_tests_for_s)
         achieved_cap = MASTERY_AFFINITY_CAP[achieved_rank]
         previous_record = challenge_mastery.get(challenge_id)
 
@@ -318,15 +336,25 @@ def newly_unlocked_bond_events(
     )
 
 
-def compute_mastery_rank(max_hint_tier: int) -> str:
-    return DEFAULT_PROGRESSION.compute_mastery_rank(max_hint_tier)
+def compute_mastery_rank(
+    max_hint_tier: int,
+    failed_attempts: int = 0,
+    max_failed_tests_for_s: int | None = None,
+) -> str:
+    return DEFAULT_PROGRESSION.compute_mastery_rank(max_hint_tier, failed_attempts, max_failed_tests_for_s)
 
 
 def apply_challenge_mastery(
     challenge_mastery: dict[str, dict[str, object]],
     challenge_id: str,
     max_hint_tier: int,
+    failed_attempts: int = 0,
+    max_failed_tests_for_s: int | None = None,
 ) -> tuple[str, int, dict[str, object]]:
     return DEFAULT_PROGRESSION.apply_challenge_mastery(
-        challenge_mastery, challenge_id, max_hint_tier
+        challenge_mastery, challenge_id, max_hint_tier, failed_attempts, max_failed_tests_for_s
     )
+
+
+def combine_mastery_ranks(ranks: Iterable[str]) -> str:
+    return DEFAULT_PROGRESSION.combine_mastery_ranks(ranks)

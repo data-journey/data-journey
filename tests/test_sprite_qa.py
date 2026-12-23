@@ -14,9 +14,7 @@ from verify_sprite_consistency import (
     evaluate_sprite_consistency,
 )
 
-CHAR_DIR = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "game", "images", "characters")
-)
+CHAR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game", "images", "characters"))
 
 
 ## Expressões usadas pelo roteiro (game/images/placeholders.rpy)

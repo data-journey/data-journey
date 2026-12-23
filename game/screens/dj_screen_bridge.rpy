@@ -25,6 +25,19 @@ init -1 python:
 
     from engines.contracts import read_failed_attempts, read_max_hint_tier
 
+    def complete_replay_challenge(session):
+        """Aplica pontuação anti-farm no replay de qualquer desafio e fecha só a sobreposição (nunca Return)."""
+        if not session.can_complete:
+            return
+        payload = session.build_completion_payload()
+        record_challenge_completion(
+            payload["challenge_id"],
+            session.engine.definition.effective_reward_mentors,
+            read_max_hint_tier(payload),
+            read_failed_attempts(payload),
+        )
+        renpy.hide_screen(screen_for_challenge(payload["challenge_id"]))
+
 ## Labels reutilizáveis da Micro-Engine (Arcos 0..6) ---------------------------
 
 label dj_run_manga_panel(note_id):
@@ -37,10 +50,10 @@ label dj_run_manga_panel(note_id):
 
 label dj_run_challenge(challenge_id, mentor_id=None):
     $ show_vn_hud = False
-    $ _dj_payload = renpy.call_screen("laptop_challenge", challenge_id=challenge_id, is_replay=False)
+    $ _dj_payload = renpy.call_screen(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=False)
     $ last_challenge_failed_attempts = read_failed_attempts(_dj_payload)
     $ _dj_targets = DEFAULT_REGISTRY.get(challenge_id).definition.effective_reward_mentors if DEFAULT_REGISTRY.has(challenge_id) else mentor_id
-    $ last_challenge_rank, last_challenge_delta = record_challenge_completion(challenge_id, _dj_targets, read_max_hint_tier(_dj_payload))
+    $ last_challenge_rank, last_challenge_delta = record_challenge_completion(challenge_id, _dj_targets, read_max_hint_tier(_dj_payload), last_challenge_failed_attempts)
     $ renpy.checkpoint()
     ## Impede voltar para antes da conclusão e refazer o desafio com o contador de dicas zerado (GAP-A2).
     $ renpy.block_rollback()

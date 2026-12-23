@@ -132,8 +132,7 @@ class TestProgressBarAndCaps(unittest.TestCase):
         self.assertEqual(replay_upgrade_grant, {"lia": 1})
 
         combined = {
-            mentor: rank_b_grant.get(mentor, 0) + replay_upgrade_grant.get(mentor, 0)
-            for mentor in ("yara", "lia")
+            mentor: rank_b_grant.get(mentor, 0) + replay_upgrade_grant.get(mentor, 0) for mentor in ("yara", "lia")
         }
         self.assertEqual(combined, first_try_s)
 

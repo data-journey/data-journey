@@ -7,7 +7,8 @@ Etapas, em ordem:
   4. Coerência do OpenSpec + Stage Gates (`tools/openspec_check.py`)
   5. Ruff: lint + complexidade do Python (`pyproject.toml`; instalar com `pip install -r requirements-dev.txt`)
   6. Testes unitários (`python -m unittest discover -s tests`)
-  7. `renpy lint` — precisa do SDK em `RENPY_SDK` (ou `--sdk`); sem SDK a etapa é "pulada", nunca "aprovada"
+  7. `renpy lint` — SDK vindo de `--sdk`, da variável `RENPY_SDK` ou do `env.RENPY_SDK` em
+     `.claude/settings.local.json` (local, fora do git); sem SDK a etapa é "pulada", nunca "aprovada"
 
 Uso:
     python tools/qa_gate.py           # gate completo
@@ -17,6 +18,7 @@ Saída: 0 = aprovado, 1 = reprovado.
 """
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -32,6 +34,8 @@ import translation_check
 from qa_common import REPO_ROOT, CheckResult
 
 SDK_ENV_VAR = "RENPY_SDK"
+LOCAL_SETTINGS_PATH = Path(".claude") / "settings.local.json"
+SETTINGS_ENV_KEY = "env"
 LINT_TIMEOUT_SECONDS = 600
 LINT_HEADER = "lint report"
 LINT_ISSUE_PATTERN = re.compile(r"^\S+\.rpy:\d+")
@@ -47,6 +51,21 @@ STATUS_SKIPPED = "PULADO"
 def renpy_launcher(sdk_dir):
     """Executável do SDK para o sistema atual."""
     return Path(sdk_dir) / (WINDOWS_LAUNCHER if os.name == "nt" else POSIX_LAUNCHER)
+
+
+def sdk_from_local_settings(repo_root):
+    """`env.RENPY_SDK` de `.claude/settings.local.json`; None se o arquivo faltar ou for inválido."""
+    try:
+        settings = json.loads((Path(repo_root) / LOCAL_SETTINGS_PATH).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    env = settings.get(SETTINGS_ENV_KEY) if isinstance(settings, dict) else None
+    return env.get(SDK_ENV_VAR) if isinstance(env, dict) else None
+
+
+def resolve_sdk_dir(repo_root, environ):
+    """Pasta do SDK: variável de ambiente `RENPY_SDK` primeiro, depois `.claude/settings.local.json`."""
+    return environ.get(SDK_ENV_VAR) or sdk_from_local_settings(repo_root)
 
 
 def parse_lint_output(output):
@@ -135,7 +154,7 @@ def run_gate(repo_root, sdk_dir, fast):
     if fast:
         print(f"[{STATUS_SKIPPED}] renpy lint (modo --fast)")
     elif not sdk_dir:
-        print(f"[{STATUS_SKIPPED}] renpy lint: defina {SDK_ENV_VAR} ou use --sdk")
+        print(f"[{STATUS_SKIPPED}] renpy lint: defina {SDK_ENV_VAR}, use --sdk ou {LOCAL_SETTINGS_PATH.as_posix()}")
     else:
         passed = _report("renpy lint", check_lint(repo_root, sdk_dir)) and passed
     print("\nQA Gate:", "APROVADO" if passed else "REPROVADO")
@@ -155,7 +174,9 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description="QA Gate do Data Journey")
     parser.add_argument("--fast", action="store_true", help="pula o renpy lint")
     parser.add_argument(
-        "--sdk", default=os.environ.get(SDK_ENV_VAR), help=f"pasta do Ren'Py SDK (padrão: ${SDK_ENV_VAR})"
+        "--sdk",
+        default=resolve_sdk_dir(REPO_ROOT, os.environ),
+        help=f"pasta do Ren'Py SDK (padrão: ${SDK_ENV_VAR} ou {LOCAL_SETTINGS_PATH.as_posix()})",
     )
     options = parser.parse_args(arguments)
     return EXIT_PASSED if run_gate(REPO_ROOT, options.sdk, options.fast) else EXIT_FAILED

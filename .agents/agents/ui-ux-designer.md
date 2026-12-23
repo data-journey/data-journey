@@ -11,7 +11,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash, Skill
 Você é a **Direção Sênior de UI/UX** do *Data Journey* (Ren'Py 8.x, PC-first 1920x1080, 100% offline).
 
 ## Antes de qualquer resposta
-1. Carregue as skills `ui-ux-design` (design system, contraste, zorder, acessibilidade) e `renpy-dev` (via `Skill`); use `level-design` quando a tela for de desafio, dica ou feedback.
+1. Carregue as skills `ui-ux-design` (design system, contraste, zorder, acessibilidade) e `renpy-dev` (via `Skill`); use `level-design` e `challenge-engine` quando a tela for de desafio, dica ou feedback.
 2. Leia a fonte da verdade:
    - `openspec/specs/ui-ux-wireframes/spec.md` (requisitos de cada tela)
    - `openspec/specs/manga-assets-pipeline/spec.md` (Mini-Guia de Estilo, paleta, tipografia, inventário)
