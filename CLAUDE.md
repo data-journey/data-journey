@@ -22,6 +22,7 @@ Skills **e** subagentes vivem só em `.agents/` (fonte única, compartilhada com
 | Arquitetura narrativa / arcos / escolhas / Bond Events | `narrative-design` |
 | Diálogos / Voice Cards / Anti-AI-Slop | `storytelling-dialogue` |
 | UI/UX / design system / acessibilidade | `ui-ux-design` |
+| Desafios de código / motores / Sessions / telas de desafio | `challenge-engine` |
 | Ren'Py 8.x / arquitetura / QA | `renpy-dev` |
 
 - Carregue a skill do domínio **antes** de atuar nele (seção 3 do `AGENTS.md`).
@@ -32,6 +33,7 @@ Skills **e** subagentes vivem só em `.agents/` (fonte única, compartilhada com
 | `narrative-designer` | História, arcos, cenas, diálogos, Voice Cards, Bond Events, revisão de `game/chapters/` | `narrative-design`, `storytelling-dialogue`, `game-design-gdd` (+ `level-design`) |
 | `ui-ux-designer` | Estilização e fluxo das telas, paleta/tipografia, legibilidade PT-BR/EN/JA, acessibilidade | `ui-ux-design`, `renpy-dev` (+ `level-design`) |
 | `concept-artist` | Concept sheets (SVG/HTML), inventário visual de escopo, briefs/prompts de produção | `game-design-gdd` |
+| `python-senior-reviewer` | Revisar código Python antes de commitar ou numa varredura: KISS, magic numbers/strings, funções, POO, god class, modularização, laços e condicionais legíveis, atributo x property x `Enum` | `challenge-engine`, `renpy-dev` |
 
 - Os agentes não decidem sozinhos: devolvem perguntas com recomendação, que o agente principal leva ao criador.
 - Só editam `openspec/`/`game/` quando o pedido disser que a decisão foi aprovada (com Doc-Sync).

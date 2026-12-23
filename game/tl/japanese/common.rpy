@@ -360,3 +360,251 @@ translate japanese strings:
     old "日本語"
     new "日本語"
 
+    ## Refino UI/UX + Tela de Finalização da Demo Cap. 0
+    old "Resolvido sem dicas! Selo SSR garantido no Caderno."
+    new "ヒントなしでクリア！ノートにSSRスタンプを獲得しました。"
+
+    old "Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR)."
+    new "ナイスロジック！ヒントなしで再挑戦するとSランク（★ SSRスタンプ）を獲得できます。"
+
+    old "Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante."
+    new "最初のバグを突破！最終ヒントなしで再挑戦するとランクアップ＆残り好感度 +%(pts)d を獲得できます。"
+
+    old "Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S."
+    new "最初のバグを突破！最終ヒントなしで再挑戦してSランクを目指しましょう。"
+
+    old "Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"
+    new "第1章：コーヒーと応急処置と、はじめてのPythonスクリプト！"
+
+    old "FIM DA DEMO • CAPÍTULO 0 CONCLUÍDO"
+    new "体験版クリア • 第0章 完"
+
+    old "MAESTRIA TÉCNICA"
+    new "テクニカルマスタリー"
+
+    old "RANK [live_rank]"
+    new "ランク [live_rank]"
+
+    old "Caderno: [unlocked_count] conceito(s) registrado(s)"
+    new "ノート：登録済みコンセプト [unlocked_count] 件"
+
+    old "VÍNCULOS • PIXELNEKO"
+    new "絆 • PIXELNEKO"
+
+    old "♪ Bond Event 1 desbloqueado • Cap. 1"
+    new "♪ 絆イベント1 解放済み • 第1章で発生"
+
+    old "PRÓXIMO EPISÓDIO • EM DESENVOLVIMENTO"
+    new "次回エピソード • 開発中"
+
+    old "Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios."
+    new "体験版をプレイしてくれてありがとう！明日の朝9時に備えて、進行状況をセーブしておこう。"
+
+    old "▶ Rejogar por Rank S"
+    new "▶ Sランクを目指して再挑戦"
+
+    old "Rejogar Desafio"
+    new "課題に再挑戦"
+
+    old "Abrir Caderno"
+    new "ノートを開く"
+
+    old "Salvar Progresso"
+    new "セーブする"
+
+    old "Voltar ao Menu Principal"
+    new "タイトルに戻る"
+
+    old "Fechar replay do desafio"
+    new "リプレイを閉じる"
+
+    old "✗ Mova para o final"
+    new "✗ 一番下に移動"
+
+    old "Mover regra para cima"
+    new "ルールを上に移動"
+
+    old "Mover regra para baixo"
+    new "ルールを下に移動"
+
+    old "Condição anterior"
+    new "前の条件"
+
+    old "Próxima condição"
+    new "次の条件"
+
+    old "Ação anterior"
+    new "前のアクション"
+
+    old "Próxima ação"
+    new "次のアクション"
+
+    old "• REGRAS ALTERADAS — RETESTE"
+    new "• ルール変更あり — 再テスト"
+
+    old "✗ ORDEM INVÁLIDA (ELSE NO TOPO)"
+    new "✗ 順序エラー（ELSEが上位）"
+
+    old "RETESTE PARA CONCLUIR"
+    new "完了するには再テスト"
+
+    old "Fechar Guia Mangá"
+    new "マンガガイドを閉じる"
+
+    old "Fechar Caderno"
+    new "ノートを閉じる"
+
+    old "Página anterior de saves"
+    new "前のセーブページ"
+
+    old "Próxima página de saves"
+    new "次のセーブページ"
+
+    ## Trio de desafios do Cap. 0 (openspec/changes/add-ch00-challenge-trio)
+
+    old "Desafio [seq_index] de [seq_total]"
+    new "チャレンジ [seq_index]／[seq_total]"
+
+    old "DESAFIO [seq_index] DE [seq_total]"
+    new "チャレンジ [seq_index]／[seq_total]"
+
+    old "Entregar ✓"
+    new "提出 ✓"
+
+    old "Entregar o desafio"
+    new "チャレンジを提出"
+
+    old "Resetar regras do filtro"
+    new "フィルタールールをリセット"
+
+    old "Restaurar"
+    new "元に戻す"
+
+    old "Restaurar original?"
+    new "元に戻す？"
+
+    old "Restaurar código original"
+    new "元のコードに戻す"
+
+    old "CONSERTE AS FUNÇÕES"
+    new "関数を直そう"
+
+    old "Clique numa linha com ✎ para trocar o código."
+    new "✎ の行をクリックしてコードを変えよう。"
+
+    old "Linha [line_no]: ver correções"
+    new "[line_no]行目：修正案を見る"
+
+    old "editada"
+    new "編集済み"
+
+    old "Linha [picker_line_no] • escolha a correção"
+    new "[picker_line_no]行目 • 修正を選ぶ"
+
+    old "Fechar correções"
+    new "修正案を閉じる"
+
+    old "original"
+    new "元のコード"
+
+    old "• Linhas editadas: [edited_count]"
+    new "• 編集した行：[edited_count]"
+
+    old "▶ RODAR TESTES"
+    new "▶ テストを実行"
+
+    old "TESTES •"
+    new "テスト •"
+
+    old "• CÓDIGO ALTERADO — RETESTE"
+    new "• コード変更あり — 再テスト"
+
+    old "Entrada"
+    new "入力"
+
+    old "Obtido"
+    new "結果"
+
+    old "Apagar ajustes?"
+    new "設定を消す？"
+
+    old "Resetar ajustes do laço"
+    new "ループの設定をリセット"
+
+    old "MONTE O LAÇO"
+    new "ループを組み立てよう"
+
+    old "Opção anterior: [slot_label]"
+    new "前の選択肢：[slot_label]"
+
+    old "Próxima opção: [slot_label]"
+    new "次の選択肢：[slot_label]"
+
+    old "▶ TESTAR LAÇO"
+    new "▶ ループをテスト"
+
+    old "Entrou?"
+    new "通過？"
+
+    old "TOTAL DEVOLVIDO"
+    new "返した合計"
+
+    # Passo a passo da Lia (depois da Dica 3 + 1 teste errado)
+    old "PASSO [walkthrough_no]/[walkthrough_total]"
+    new "ステップ [walkthrough_no]/[walkthrough_total]"
+
+    old "◀ Voltar"
+    new "◀ 戻る"
+
+    old "Próximo ▶"
+    new "次へ ▶"
+
+    old "Entendi ✓"
+    new "わかった ✓"
+
+    old "Lia, me explica o raciocínio"
+    new "リア、考え方を教えて"
+
+    old "Lia explica passo a passo como pensar para acertar"
+    new "リアが正解への考え方を一歩ずつ説明する"
+
+    # Modo treino (menu Desafios)
+    old "Desafios"
+    new "チャレンジ"
+
+    old "Sair do treino ✕"
+    new "トレーニング終了 ✕"
+
+    old "Sair do desafio de treino sem salvar"
+    new "保存せずにトレーニングを終える"
+
+    old "DESAFIOS • TREINO"
+    new "チャレンジ • トレーニング"
+
+    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
+    new "本編の外でチャレンジに再挑戦して、担当メンターとのポイントを稼ごう。"
+
+    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram quando você continua ou começa um jogo."
+    new "各チャレンジは最大+2ポイント、セーブごとに1回。続きから/新しく始めた時に反映。"
+
+    old "Termine o Prólogo para liberar os desafios de treino."
+    new "プロローグをクリアするとトレーニングが解放されます。"
+
+    old "com [row_mentor_name]"
+    new "[row_mentor_name]と"
+
+    old "RANK [row_rank]"
+    new "ランク [row_rank]"
+
+    old "Jogar ▶"
+    new "プレイ ▶"
+
+    old "Jogar este desafio de treino"
+    new "このトレーニングをプレイ"
+
+    old "Último treino: RANK [dj_training_last_rank]"
+    new "前回のトレーニング：ランク [dj_training_last_rank]"
+
+    old "Treino"
+    new "トレーニング"
+

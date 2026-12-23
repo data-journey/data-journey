@@ -360,3 +360,251 @@ translate english strings:
     old "日本語"
     new "日本語"
 
+    ## Refino UI/UX + Tela de Finalização da Demo Cap. 0
+    old "Resolvido sem dicas! Selo SSR garantido no Caderno."
+    new "Solved with zero hints! SSR Seal unlocked in your Notebook."
+
+    old "Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR)."
+    new "Great logic! Replay without hints to earn Rank S (★ SSR SEAL)."
+
+    old "Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante."
+    new "First bug squashed! Replay without the final blueprint to raise your Rank and claim +%(pts)d remaining affinity."
+
+    old "Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S."
+    new "First bug squashed! Replay without the final blueprint to earn Rank S."
+
+    old "Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"
+    new "Chapter 1: Coffee, Quick Hacks, and Your First Python Script!"
+
+    old "FIM DA DEMO • CAPÍTULO 0 CONCLUÍDO"
+    new "END OF DEMO • CHAPTER 0 COMPLETE"
+
+    old "MAESTRIA TÉCNICA"
+    new "TECHNICAL MASTERY"
+
+    old "RANK [live_rank]"
+    new "RANK [live_rank]"
+
+    old "Caderno: [unlocked_count] conceito(s) registrado(s)"
+    new "Notebook: [unlocked_count] concept(s) logged"
+
+    old "VÍNCULOS • PIXELNEKO"
+    new "BONDS • PIXELNEKO"
+
+    old "♪ Bond Event 1 desbloqueado • Cap. 1"
+    new "♪ Bond Event 1 unlocked • Ch. 1"
+
+    old "PRÓXIMO EPISÓDIO • EM DESENVOLVIMENTO"
+    new "NEXT EPISODE • IN DEVELOPMENT"
+
+    old "Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios."
+    new "Thanks for playing the Demo! Save your progress to continue tomorrow at 9 AM at PixelNeko Studios."
+
+    old "▶ Rejogar por Rank S"
+    new "▶ Replay for Rank S"
+
+    old "Rejogar Desafio"
+    new "Replay Challenge"
+
+    old "Abrir Caderno"
+    new "Open Notebook"
+
+    old "Salvar Progresso"
+    new "Save Progress"
+
+    old "Voltar ao Menu Principal"
+    new "Return to Main Menu"
+
+    old "Fechar replay do desafio"
+    new "Close challenge replay"
+
+    old "✗ Mova para o final"
+    new "✗ Move to the bottom"
+
+    old "Mover regra para cima"
+    new "Move rule up"
+
+    old "Mover regra para baixo"
+    new "Move rule down"
+
+    old "Condição anterior"
+    new "Previous condition"
+
+    old "Próxima condição"
+    new "Next condition"
+
+    old "Ação anterior"
+    new "Previous action"
+
+    old "Próxima ação"
+    new "Next action"
+
+    old "• REGRAS ALTERADAS — RETESTE"
+    new "• RULES EDITED — RETEST"
+
+    old "✗ ORDEM INVÁLIDA (ELSE NO TOPO)"
+    new "✗ INVALID ORDER (ELSE ABOVE)"
+
+    old "RETESTE PARA CONCLUIR"
+    new "RETEST TO COMPLETE"
+
+    old "Fechar Guia Mangá"
+    new "Close Manga Guide"
+
+    old "Fechar Caderno"
+    new "Close Notebook"
+
+    old "Página anterior de saves"
+    new "Previous save page"
+
+    old "Próxima página de saves"
+    new "Next save page"
+
+    ## Trio de desafios do Cap. 0 (openspec/changes/add-ch00-challenge-trio)
+
+    old "Desafio [seq_index] de [seq_total]"
+    new "Challenge [seq_index] of [seq_total]"
+
+    old "DESAFIO [seq_index] DE [seq_total]"
+    new "CHALLENGE [seq_index] OF [seq_total]"
+
+    old "Entregar ✓"
+    new "Submit ✓"
+
+    old "Entregar o desafio"
+    new "Submit the challenge"
+
+    old "Resetar regras do filtro"
+    new "Reset the filter rules"
+
+    old "Restaurar"
+    new "Restore"
+
+    old "Restaurar original?"
+    new "Restore original?"
+
+    old "Restaurar código original"
+    new "Restore the original code"
+
+    old "CONSERTE AS FUNÇÕES"
+    new "FIX THE FUNCTIONS"
+
+    old "Clique numa linha com ✎ para trocar o código."
+    new "Click a ✎ line to change its code."
+
+    old "Linha [line_no]: ver correções"
+    new "Line [line_no]: see fixes"
+
+    old "editada"
+    new "edited"
+
+    old "Linha [picker_line_no] • escolha a correção"
+    new "Line [picker_line_no] • pick a fix"
+
+    old "Fechar correções"
+    new "Close fixes"
+
+    old "original"
+    new "original"
+
+    old "• Linhas editadas: [edited_count]"
+    new "• Edited lines: [edited_count]"
+
+    old "▶ RODAR TESTES"
+    new "▶ RUN TESTS"
+
+    old "TESTES •"
+    new "TESTS •"
+
+    old "• CÓDIGO ALTERADO — RETESTE"
+    new "• CODE CHANGED — RETEST"
+
+    old "Entrada"
+    new "Input"
+
+    old "Obtido"
+    new "Got"
+
+    old "Apagar ajustes?"
+    new "Clear settings?"
+
+    old "Resetar ajustes do laço"
+    new "Reset the loop settings"
+
+    old "MONTE O LAÇO"
+    new "BUILD THE LOOP"
+
+    old "Opção anterior: [slot_label]"
+    new "Previous option: [slot_label]"
+
+    old "Próxima opção: [slot_label]"
+    new "Next option: [slot_label]"
+
+    old "▶ TESTAR LAÇO"
+    new "▶ TEST LOOP"
+
+    old "Entrou?"
+    new "Entered?"
+
+    old "TOTAL DEVOLVIDO"
+    new "RETURNED TOTAL"
+
+    # Passo a passo da Lia (depois da Dica 3 + 1 teste errado)
+    old "PASSO [walkthrough_no]/[walkthrough_total]"
+    new "STEP [walkthrough_no]/[walkthrough_total]"
+
+    old "◀ Voltar"
+    new "◀ Back"
+
+    old "Próximo ▶"
+    new "Next ▶"
+
+    old "Entendi ✓"
+    new "Got it ✓"
+
+    old "Lia, me explica o raciocínio"
+    new "Lia, walk me through it"
+
+    old "Lia explica passo a passo como pensar para acertar"
+    new "Lia explains, step by step, how to think it through"
+
+    # Modo treino (menu Desafios)
+    old "Desafios"
+    new "Challenges"
+
+    old "Sair do treino ✕"
+    new "Leave training ✕"
+
+    old "Sair do desafio de treino sem salvar"
+    new "Leave the training challenge without saving"
+
+    old "DESAFIOS • TREINO"
+    new "CHALLENGES • TRAINING"
+
+    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
+    new "Replay challenges outside the story and earn points with each one's mentor."
+
+    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram quando você continua ou começa um jogo."
+    new "Each challenge gives up to +2 points, once per save. They arrive when you continue or start a game."
+
+    old "Termine o Prólogo para liberar os desafios de treino."
+    new "Finish the Prologue to unlock training challenges."
+
+    old "com [row_mentor_name]"
+    new "with [row_mentor_name]"
+
+    old "RANK [row_rank]"
+    new "RANK [row_rank]"
+
+    old "Jogar ▶"
+    new "Play ▶"
+
+    old "Jogar este desafio de treino"
+    new "Play this training challenge"
+
+    old "Último treino: RANK [dj_training_last_rank]"
+    new "Last training: RANK [dj_training_last_rank]"
+
+    old "Treino"
+    new "Training"
+

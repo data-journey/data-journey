@@ -19,8 +19,8 @@ screen name_badge():
     frame:
         xalign 0.5
         yalign 0.5
-        xsize 920
-        background Solid(DJ_PAPER)
+        xsize 940
+        background dj_bordered_box(DJ_PAPER, DJ_INK, border=3)
         padding (56, 48)
 
         vbox:
@@ -29,17 +29,18 @@ screen name_badge():
 
             side "l r":
                 xfill True
-                text _("PIXELNEKO STUDIOS • OPEN HOUSE") font gui.name_text_font size 24 color DJ_PINK
-                text _("CRACHÁ DE VISITANTE") font gui.name_text_font size 22 color DJ_INK_MUTED
+                text _("PIXELNEKO STUDIOS • OPEN HOUSE") font gui.name_text_font size 23 color DJ_PINK_DEEP
+                text _("CRACHÁ DE VISITANTE") font gui.name_text_font size 21 color DJ_INK_MUTED
 
             add Solid(DJ_INK) ysize 4
 
             text _("Como devemos chamar você no estágio?") font gui.name_text_font size 40 color DJ_INK
             text _("Digite o nome do protagonista (máx. 16 caracteres). Deixe em branco para usar o padrão.") size 24 color DJ_INK_MUTED
 
+            ## Campo com contorno tinta nítido para sinalizar área editável
             frame:
                 xfill True
-                background Solid(DJ_CARD)
+                background dj_bordered_box(DJ_CARD, DJ_INK, border=2)
                 padding (22, 16)
                 input:
                     value badge_input
@@ -51,8 +52,8 @@ screen name_badge():
             side "l r":
                 xfill True
 
-                text _("Cargo inicial: [role_display]") size 22 color DJ_INK_MUTED yalign 0.5
+                text _("Cargo inicial: [role_display]") font gui.name_text_font size 22 color DJ_CYAN_DEEP yalign 0.5
 
                 textbutton _("Confirmar Crachá ✓"):
-                    style "dj_action_button"
+                    style "dj_btn_primary"
                     action Return(sanitize_player_name(draft_name))

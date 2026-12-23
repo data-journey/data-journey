@@ -8,7 +8,7 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.datasets import (
+from engines.data.datasets import (
     ACTION_KEEP,
     ACTION_LOCK_SSR,
     ACTION_SELL,

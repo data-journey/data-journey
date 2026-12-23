@@ -6,23 +6,58 @@ Matches `openspec/specs/in-game-tech-engines/spec.md`.
 from dataclasses import dataclass, field
 from typing import Any
 
+LocalizedText = dict[str, str]
+"""Text in every UI language: {LANG_PT_BR: ..., LANG_EN: ..., LANG_JA: ...}."""
+
+MentorPose = tuple[str, str]
+"""(mentor_id, sprite expression) shown in the mentor card."""
+
+WalkthroughSteps = tuple[tuple[str | None, LocalizedText], ...]
+"""Lia's walkthrough: (slot/line id to highlight or None, localized text) per step."""
+
 LANG_PT_BR = "pt_br"
 LANG_EN = "en"
 LANG_JA = "ja"
 DEFAULT_LANGUAGE = LANG_PT_BR
 SUPPORTED_LANGUAGES: tuple[str, ...] = (LANG_PT_BR, LANG_EN, LANG_JA)
 
+# Challenge modes: each mode has exactly one Notebook screen (see `engines.registry`).
+MODE_LOGIC_BLOCKS = "logic_blocks"
+MODE_LOOP_BLOCKS = "loop_blocks"
+MODE_CODE_FIX = "code_fix"
+
+# Result row status and row feedback animation tags shared by every challenge screen.
+STATUS_PASS = "PASS"
+STATUS_FAIL = "FAIL"
+STATUS_PENDING = "PENDING"
+STATUS_SKIPPED = "SKIPPED"
+
+ROW_ANIM_NONE = "none"
+ROW_ANIM_PASS = "pass"
+ROW_ANIM_FAIL = "fail"
+ROW_ANIM_SSR_TRASH = "ssr_trash"
+
+# Shown in a result cell before the first test.
+PENDING_MARK = "—"
+
+NOT_IN_SEQUENCE = 0
+
+# Progressive hint tiers: 0 = no hint seen, 1 = concept, 2 = scaffold, 3 = cheat sheet.
+NO_HINT = 0
+MIN_HINT_TIER = 1
+MAX_HINT_TIER = 3
+
 LANGUAGE_ALIASES: dict[str, str] = {
     "": LANG_PT_BR,
     "pt": LANG_PT_BR,
     "pt-br": LANG_PT_BR,
-    "pt_br": LANG_PT_BR,
+    LANG_PT_BR: LANG_PT_BR,
     "portuguese": LANG_PT_BR,
-    "en": LANG_EN,
+    LANG_EN: LANG_EN,
     "en-us": LANG_EN,
     "en_us": LANG_EN,
     "english": LANG_EN,
-    "ja": LANG_JA,
+    LANG_JA: LANG_JA,
     "jp": LANG_JA,
     "ja-jp": LANG_JA,
     "japanese": LANG_JA,
@@ -37,7 +72,7 @@ def normalize_language(language: str | None) -> str:
     return LANGUAGE_ALIASES.get(cleaned, DEFAULT_LANGUAGE)
 
 
-def resolve_localized(localized: dict[str, str], language: str | None) -> str:
+def resolve_localized(localized: LocalizedText, language: str | None) -> str:
     """Resolve a localized dictionary to the active language with safe fallback."""
     active_language = normalize_language(language)
     for candidate in (active_language, DEFAULT_LANGUAGE, LANG_EN):
@@ -48,24 +83,48 @@ def resolve_localized(localized: dict[str, str], language: str | None) -> str:
 
 @dataclass(frozen=True)
 class ChallengeDefinition:
-    """Immutable specification for an interactive challenge across all 3 languages."""
+    """Immutable specification for an interactive challenge across all 3 languages.
+
+    `pretest_mentor` + `pretest_message` fill the mentor card before the first test.
+    """
 
     challenge_id: str
     arc: int
     mentor_id: str
     mode: str
-    title: dict[str, str]
-    prompt: dict[str, str]
-    hints: dict[int, dict[str, str]]
+    title: LocalizedText
+    prompt: LocalizedText
+    hints: dict[int, LocalizedText]
+    pretest_mentor: MentorPose
+    pretest_message: LocalizedText
     dataset_refs: list[str] = field(default_factory=list)
     reward_mentors: tuple[str, ...] = ()
+    awards_affinity: bool = True
+    sequence_index: int = NOT_IN_SEQUENCE
+    sequence_total: int = NOT_IN_SEQUENCE
+    max_failed_tests_for_s: int | None = None
+    walkthrough: WalkthroughSteps = ()
 
     @property
     def effective_reward_mentors(self) -> tuple[str, ...]:
-        """Mentors who share the challenge's affinity reward (defaults to primary mentor)."""
+        """Mentors who share the challenge's affinity reward (defaults to primary mentor; none if no affinity)."""
+        if not self.awards_affinity:
+            return ()
         if self.reward_mentors:
             return self.reward_mentors
         return (self.mentor_id,)
+
+
+@dataclass(frozen=True, kw_only=True)
+class ResultRow:
+    """One row of a challenge's result table; every challenge extends it with its own columns.
+
+    `fail_anim` is the ATL tag played when the row fails (a sold SSR plays the trash animation).
+    Rows go into saves inside `ChallengeResult`: keep fields primitive.
+    """
+
+    status: str
+    fail_anim: str = ROW_ANIM_FAIL
 
 
 @dataclass
@@ -73,7 +132,7 @@ class ChallengeResult:
     """Structured evaluation outcome returned by every `BaseChallengeEngine`."""
 
     passed: bool
-    rows_preview: list[dict[str, Any]]
+    rows_preview: list[ResultRow]
     error_code: str | None
     mentor_id: str
     mentor_expression: str
@@ -81,8 +140,13 @@ class ChallengeResult:
     mastery_rank: str | None = None
 
 
+PAYLOAD_CHALLENGE_ID = "challenge_id"
+PAYLOAD_PASSED = "passed"
+PAYLOAD_MASTERY_RANK = "mastery_rank"
 PAYLOAD_MAX_HINT_TIER = "max_hint_tier"
+PAYLOAD_ATTEMPTS = "attempts"
 PAYLOAD_FAILED_ATTEMPTS = "failed_attempts"
+PAYLOAD_IS_REPLAY = "is_replay"
 
 
 def _read_non_negative_int(payload: Any, key: str) -> int:

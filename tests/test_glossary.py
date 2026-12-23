@@ -8,7 +8,8 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.glossary import DEFAULT_GLOSSARY, MangaDeckSession
+from engines.data.glossary import DEFAULT_GLOSSARY
+from engines.manga_guide.deck_session import MangaDeckSession
 
 
 class TestGlossaryAndMangaDeck(unittest.TestCase):
@@ -16,15 +17,15 @@ class TestGlossaryAndMangaDeck(unittest.TestCase):
         self.assertTrue(DEFAULT_GLOSSARY.has("algo_if_else"))
         for lang in ("pt_br", "en", "ja", None, "english", "japanese"):
             rendered = DEFAULT_GLOSSARY.render_entry("algo_if_else", lang)
-            self.assertEqual(rendered["note_id"], "algo_if_else")
-            self.assertEqual(rendered["slide_count"], 4)
-            self.assertTrue(len(rendered["title"]) > 5)
-            self.assertTrue(len(rendered["summary"]) > 20)
+            self.assertEqual(rendered.note_id, "algo_if_else")
+            self.assertEqual(rendered.slide_count, 4)
+            self.assertTrue(len(rendered.title) > 5)
+            self.assertTrue(len(rendered.summary) > 20)
             # Anti-exploit: glossary must teach the conceptual pattern, never leak LOCK_SSR solution
-            self.assertNotIn("LOCK_SSR", rendered["key_syntax"])
+            self.assertNotIn("LOCK_SSR", rendered.key_syntax)
             # GAP-B5: syntax uses plain-English code tokens, so no language leaks Portuguese
-            self.assertTrue(rendered["key_syntax"].isascii())
-            self.assertNotIn("condicao", rendered["key_syntax"])
+            self.assertTrue(rendered.key_syntax.isascii())
+            self.assertNotIn("condicao", rendered.key_syntax)
 
     def test_list_unlocked_filters_only_unlocked(self):
         self.assertEqual(DEFAULT_GLOSSARY.list_unlocked([]), [])
@@ -39,22 +40,24 @@ class TestGlossaryAndMangaDeck(unittest.TestCase):
         self.assertEqual(deck.page_number, 1)
         self.assertTrue(deck.is_first)
         self.assertFalse(deck.is_last)
-        self.assertFalse(deck.prev_page())
+        deck.prev_page()
+        self.assertEqual(deck.page_number, 1)
 
-        self.assertEqual(deck.current_slide_view("pt_br")["image_tag"], "manga ch00_p1_input")
+        self.assertEqual(deck.current_slide_view("pt_br").image_tag, "manga ch00_p1_input")
 
-        self.assertTrue(deck.next_page())
+        deck.next_page()
         self.assertEqual(deck.page_number, 2)
-        self.assertEqual(deck.current_slide_view("en")["mentor_id"], "yara")
+        self.assertEqual(deck.current_slide_view("en").mentor_id, "yara")
 
-        self.assertTrue(deck.next_page())
-        self.assertTrue(deck.next_page())
+        deck.next_page()
+        deck.next_page()
         self.assertTrue(deck.is_last)
         self.assertEqual(deck.page_number, 4)
-        self.assertFalse(deck.next_page())
-        self.assertEqual(deck.current_slide_view("ja")["image_tag"], "manga ch00_p4_spec")
+        deck.next_page()
+        self.assertEqual(deck.page_number, 4)
+        self.assertEqual(deck.current_slide_view("ja").image_tag, "manga ch00_p4_spec")
 
-        self.assertTrue(deck.prev_page())
+        deck.prev_page()
         self.assertEqual(deck.page_number, 3)
 
 

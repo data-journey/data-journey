@@ -8,15 +8,17 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.backpack_filter_engine import (
-    ROW_ANIM_FAIL,
-    ROW_ANIM_NONE,
-    ROW_ANIM_PASS,
-    ROW_ANIM_SSR_TRASH,
-    BackpackFilterEngine,
-    BackpackFilterSession,
+from engines.challenges.backpack_filter.engine import BackpackFilterEngine
+from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.core.base import ChallengeRegistry
+from engines.core.contracts import ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH
+from engines.core.mentor_panel import (
+    PANEL_TONE_ERROR,
+    PANEL_TONE_HINT,
+    PANEL_TONE_NEUTRAL,
+    PANEL_TONE_PASS,
+    PANEL_TONE_STALE,
 )
-from engines.base import ChallengeRegistry
 from engines.registry import DEFAULT_REGISTRY
 
 
@@ -25,7 +27,7 @@ class TestRegistryAndSession(unittest.TestCase):
         self.assertTrue(DEFAULT_REGISTRY.has("ch00_backpack_filter"))
         engine = DEFAULT_REGISTRY.get("ch00_backpack_filter")
         self.assertIsInstance(engine, BackpackFilterEngine)
-        self.assertEqual(engine.challenge_id, "ch00_backpack_filter")
+        self.assertEqual(engine.definition.challenge_id, "ch00_backpack_filter")
         self.assertIn("ch00_backpack_filter", DEFAULT_REGISTRY.list_ids())
 
     def test_registry_rejects_duplicate_and_unknown_ids(self):
@@ -41,8 +43,8 @@ class TestRegistryAndSession(unittest.TestCase):
 
         # Before running tests, preview rows are PENDING and cannot complete
         self.assertFalse(session.can_complete)
-        self.assertEqual(len(session.preview_rows()), 5)
-        self.assertTrue(all(r["status"] == "PENDING" for r in session.preview_rows()))
+        self.assertEqual(len(session.results.rows()), 5)
+        self.assertTrue(all(r.status == "PENDING" for r in session.results.rows()))
         with self.assertRaises(ValueError):
             session.build_completion_payload()
 
@@ -51,9 +53,9 @@ class TestRegistryAndSession(unittest.TestCase):
         self.assertFalse(res.passed)
         self.assertEqual(res.error_code, "SSR_SOLD")
         self.assertEqual(session.attempts, 1)
-        self.assertTrue(session.should_shake_mentor)
-        sr_row = next(r for r in res.rows_preview if r["rarity"] == "SR")
-        self.assertEqual(sr_row["status"], "FAIL")
+        self.assertTrue(session.mentor_panel.should_shake)
+        sr_row = next(r for r in res.rows_preview if r.rarity == "SR")
+        self.assertEqual(sr_row.status, "FAIL")
 
         # Configure valid rules via session UI helpers
         session.rules[0] = {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}
@@ -66,7 +68,7 @@ class TestRegistryAndSession(unittest.TestCase):
         # Run tests -> PASS with Rank S
         res_ok = session.run_tests("en")
         self.assertTrue(res_ok.passed)
-        self.assertEqual(session.passed_count, 5)
+        self.assertEqual(session.results.passed_count, 5)
         self.assertTrue(session.can_complete)
 
         payload = session.build_completion_payload()
@@ -81,40 +83,43 @@ class TestRegistryAndSession(unittest.TestCase):
 
     def test_session_reorder_and_bounds(self):
         session = BackpackFilterSession()
-        self.assertFalse(session.move_up(0))
-        self.assertFalse(session.move_down(2))
+        starter_rules = [dict(rule) for rule in session.rules]
+        session.move_up(0)
+        session.move_down(len(session.rules) - 1)
+        self.assertEqual(session.rules, starter_rules)
+        self.assertFalse(session.has_untested_edits)
 
         first_before = session.rules[0]["condition"]
         second_before = session.rules[1]["condition"]
-        self.assertTrue(session.move_down(0))
+        session.move_down(0)
         self.assertEqual(session.rules[0]["condition"], second_before)
         self.assertEqual(session.rules[1]["condition"], first_before)
 
-        self.assertTrue(session.move_up(1))
+        session.move_up(1)
         self.assertEqual(session.rules[0]["condition"], first_before)
 
     def test_session_hints_and_reset_never_clears_hint_tier(self):
         session = BackpackFilterSession(is_replay=True)
-        self.assertIsNone(session.get_active_hint("pt_br"))
+        self.assertFalse(session.showing_hint)
 
         h1 = session.request_hint("pt_br")
         self.assertEqual(session.max_hint_tier, 1)
         self.assertTrue(session.showing_hint)
         self.assertIn("ELSE", h1)
-        self.assertEqual(session.active_mentor_panel("pt_br")[:2], ("lia", "explaining"))
+        self.assertEqual(session.mentor_panel.content("pt_br")[:2], ("lia", "explaining"))
 
         session.request_hint("en")
-        self.assertEqual(session.active_mentor_panel("en")[:2], ("yara", "explaining"))
+        self.assertEqual(session.mentor_panel.content("en")[:2], ("yara", "explaining"))
         session.request_hint("ja")
-        self.assertEqual(session.active_mentor_panel("ja")[:2], ("lia", "grin"))
+        self.assertEqual(session.mentor_panel.content("ja")[:2], ("lia", "grin"))
         session.request_hint("ja")  # capped at tier 3
         self.assertEqual(session.max_hint_tier, 3)
 
         # Resetting rules must NOT wipe max_hint_tier
-        session.reset_rules()
+        session.reset_draft()
         self.assertEqual(session.max_hint_tier, 3)
         self.assertFalse(session.showing_hint)
-        self.assertEqual(session.active_mentor_panel("pt_br")[:2], ("lia", "explaining"))
+        self.assertEqual(session.mentor_panel.content("pt_br")[:2], ("lia", "explaining"))
 
         session.rules = [
             {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
@@ -134,13 +139,13 @@ class TestRegistryAndSession(unittest.TestCase):
         session = BackpackFilterSession()
 
         # Pretest state
-        mentor, expr, _ = session.active_mentor_panel("pt_br")
+        mentor, expr, _ = session.mentor_panel.content("pt_br")
         self.assertIn(expr, valid_expressions[mentor])
 
         # All 3 hint tiers
         for _ in range(3):
             session.request_hint("pt_br")
-            mentor, expr, _ = session.active_mentor_panel("pt_br")
+            mentor, expr, _ = session.mentor_panel.content("pt_br")
             self.assertIn(expr, valid_expressions[mentor])
 
         # Failure + Pass states
@@ -166,12 +171,12 @@ class TestRegistryAndSession(unittest.TestCase):
     def test_row_feedback_anim_classifies_pass_fail_ssr_trash_and_dirty_guard(self):
         session = BackpackFilterSession()
         # Before running tests, every row stays static
-        for row in session.preview_rows():
-            self.assertEqual(session.row_feedback_anim(row), ROW_ANIM_NONE)
+        for row in session.results.rows():
+            self.assertEqual(session.results.row_anim(row), ROW_ANIM_NONE)
 
         # Starter rules sell SSR (ssr_trash), fail SR (fail), and pass C/R (pass)
         session.run_tests("pt_br")
-        anims_by_rarity = {row["rarity"]: session.row_feedback_anim(row) for row in session.preview_rows()}
+        anims_by_rarity = {row.rarity: session.results.row_anim(row) for row in session.results.rows()}
         self.assertEqual(anims_by_rarity["SSR"], ROW_ANIM_SSR_TRASH)
         self.assertEqual(anims_by_rarity["SR"], ROW_ANIM_FAIL)
         self.assertEqual(anims_by_rarity["R"], ROW_ANIM_PASS)
@@ -179,8 +184,45 @@ class TestRegistryAndSession(unittest.TestCase):
 
         # Editing a rule marks session dirty and pauses row animations until retested
         session.cycle_action(0, 1)
-        for row in session.preview_rows():
-            self.assertEqual(session.row_feedback_anim(row), ROW_ANIM_NONE)
+        for row in session.results.rows():
+            self.assertEqual(session.results.row_anim(row), ROW_ANIM_NONE)
+
+    def test_dirty_state_misplaced_else_and_mentor_panel_tones(self):
+        session = BackpackFilterSession()
+        self.assertFalse(session.has_untested_edits)
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_NEUTRAL)
+
+        # Running starter rules triggers SSR_SOLD -> error tone
+        session.run_tests("pt_br")
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_ERROR)
+        self.assertFalse(session.has_structural_order_error)
+
+        # Requesting hint switches tone to hint
+        session.request_hint("pt_br")
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_HINT)
+
+        # Placing ELSE at slot 0 triggers structural order error and flags slot 0 only
+        session.rules[0] = {"condition": "ELSE", "action": "SELL"}
+        session.rules[1] = {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}
+        session.rules[2] = {"condition": 'rarity in ("R", "SR")', "action": "KEEP"}
+        session.run_tests("pt_br")
+        self.assertTrue(session.has_structural_order_error)
+        self.assertTrue(session.is_misplaced_else_slot(0))
+        self.assertFalse(session.is_misplaced_else_slot(1))
+        self.assertFalse(session.is_misplaced_else_slot(2))
+
+        # Solving properly switches tone to pass; editing after pass switches to stale
+        session.rules[0] = {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}
+        session.rules[1] = {"condition": 'rarity in ("R", "SR")', "action": "KEEP"}
+        session.rules[2] = {"condition": "ELSE", "action": "SELL"}
+        session.run_tests("pt_br")
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_PASS)
+        self.assertFalse(session.has_untested_edits)
+
+        session.cycle_action(0, 1)
+        self.assertTrue(session.has_untested_edits)
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_STALE)
+        self.assertFalse(session.mentor_panel.should_shake)
 
 
 if __name__ == "__main__":

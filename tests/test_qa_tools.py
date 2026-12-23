@@ -1,5 +1,6 @@
 """Testes dos validadores do QA Gate (`tools/`): regras, tradução, OpenSpec/Stage Gate e lint."""
 
+import json
 import sys
 import tempfile
 import unittest
@@ -35,10 +36,11 @@ class TestRepoRules(unittest.TestCase):
         self.assertEqual(repo_rules.find_hex_colors(text), [1, 3])
 
     def test_engine_is_tested(self):
-        sources = ["from engines.glossary import X", "import engines.progression"]
-        self.assertTrue(repo_rules.engine_is_tested("glossary", sources))
-        self.assertTrue(repo_rules.engine_is_tested("progression", sources))
-        self.assertFalse(repo_rules.engine_is_tested("gloss", sources))
+        sources = ["from engines.data.glossary import X", "import engines.progression.service"]
+        self.assertTrue(repo_rules.engine_is_tested("data.glossary", sources))
+        self.assertTrue(repo_rules.engine_is_tested("progression.service", sources))
+        self.assertFalse(repo_rules.engine_is_tested("data.gloss", sources))
+        self.assertFalse(repo_rules.engine_is_tested("glossary", sources))
 
     def test_real_repository_follows_the_rules(self):
         self.assertEqual(repo_rules.check(REPO_ROOT).errors, [])
@@ -133,6 +135,34 @@ class TestLintParsing(unittest.TestCase):
 
     def test_missing_report_is_an_error(self):
         self.assertEqual(len(qa_gate.parse_lint_output("Traceback: boom")), 1)
+
+
+class TestSdkResolution(unittest.TestCase):
+    ENV_SDK = "C:/env/renpy-sdk"
+    SETTINGS_SDK = "C:/settings/renpy-sdk"
+
+    def _repo_with_settings(self, content):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        settings = Path(folder.name) / qa_gate.LOCAL_SETTINGS_PATH
+        settings.parent.mkdir(parents=True)
+        settings.write_text(content, encoding="utf-8")
+        return folder.name
+
+    def test_environment_variable_wins(self):
+        repo = self._repo_with_settings(json.dumps({"env": {qa_gate.SDK_ENV_VAR: self.SETTINGS_SDK}}))
+        self.assertEqual(qa_gate.resolve_sdk_dir(repo, {qa_gate.SDK_ENV_VAR: self.ENV_SDK}), self.ENV_SDK)
+
+    def test_falls_back_to_local_settings(self):
+        repo = self._repo_with_settings(json.dumps({"env": {qa_gate.SDK_ENV_VAR: self.SETTINGS_SDK}}))
+        self.assertEqual(qa_gate.resolve_sdk_dir(repo, {}), self.SETTINGS_SDK)
+
+    def test_invalid_or_missing_settings_give_none(self):
+        for content in ("{not json", "[]", json.dumps({"env": "x"}), json.dumps({})):
+            with self.subTest(content=content):
+                self.assertIsNone(qa_gate.resolve_sdk_dir(self._repo_with_settings(content), {}))
+        with tempfile.TemporaryDirectory() as empty_repo:
+            self.assertIsNone(qa_gate.resolve_sdk_dir(empty_repo, {}))
 
 
 class TestBuildBundle(unittest.TestCase):

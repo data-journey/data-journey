@@ -45,7 +45,7 @@ def find_hex_colors(text):
 
 
 def engine_is_tested(module_name, test_sources):
-    """True se algum arquivo de teste importa `engines.<module_name>`."""
+    """True se algum arquivo de teste importa `engines.<module_name>` (caminho com pontos, ex.: `core.base`)."""
     import_pattern = re.compile(rf"\bengines\.{re.escape(module_name)}\b")
     return any(import_pattern.search(source) for source in test_sources)
 
@@ -67,14 +67,16 @@ def _check_scripts(repo_root, errors):
 def _check_engines(repo_root, errors):
     root = Path(repo_root)
     test_sources = [read_text(path) for path in sorted((root / TESTS_DIR).glob("test_*.py"))]
-    for module in sorted((root / ENGINES_DIR).glob("*.py")):
+    engines_root = root / ENGINES_DIR
+    for module in sorted(engines_root.rglob("*.py")):
         path = relative(module, repo_root)
+        dotted_name = ".".join(module.relative_to(engines_root).with_suffix("").parts)
         errors += [
             f"{path}:{line}: motor importa renpy (deve ser Python puro)"
             for line in find_renpy_imports(read_text(module))
         ]
-        if module.stem != PACKAGE_INIT and not engine_is_tested(module.stem, test_sources):
-            errors.append(f"{path}: nenhum teste em {TESTS_DIR}/ importa engines.{module.stem}")
+        if module.stem != PACKAGE_INIT and not engine_is_tested(dotted_name, test_sources):
+            errors.append(f"{path}: nenhum teste em {TESTS_DIR}/ importa engines.{dotted_name}")
 
 
 def check(repo_root):

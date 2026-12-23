@@ -12,10 +12,10 @@ Documentar a arquitetura visual e o fluxo de navegação de todas as telas custo
 
 ### Requirement: HUD Estilo "RPG / Persona" Durante a Visual Novel
 
-Durante as cenas normais de diálogo, o jogo DEVE exibir uma barra superior discreta e estilizada no estilo RPG/Persona contendo:
+Durante as cenas normais de diálogo, o jogo DEVE exibir uma barra superior no **Modo Editorial Claro** puramente informativa (`#FAF6EE` translúcido + contorno inferior tinta `#1A233A` de 3px, harmonizando com a caixa de diálogo e a luz quente do lobby), sem duplicar botões do menu rápido inferior:
 - **Esquerda:** Indicador de **Dia / Capítulo** (ex.: `CAP. 0 • OPEN HOUSE`) e **Cargo Atual** do protagonista (ex.: `Aspirante Zero`);
-- **Centro-Direita:** Mini-retratos apenas das mentoras **já apresentadas na história** com seu Rank atual (`Yara ★1`, `Lia ★0`) — sem dar spoiler de personagens ainda não conhecidas;
-- **Extremo Direito:** Botão rápido **`[Caderno]`** (abre o Caderno do Estagiário) e atalho de **Config/Idioma**.
+- **Direita:** Badges apenas das mentoras **já apresentadas na história** com seu Rank atual (`Yara ★1`, `Lia ★0`) — sem dar spoiler de personagens ainda não conhecidas;
+- **Barra Inferior Unificada (`quick_menu`, dentro da caixa `say`):** concentra todos os controles clicáveis alinhados ao grid do texto (`xsize gui.dialogue_width`) — **`[Caderno]`** à esquerda e `Voltar | Histórico | Auto | Pular | Salvar | Carregar | Config` à direita, com alvo `>= 44 px` e zero vazamento lateral.
 
 ```text
 +-------------------------------------------------------------------------+
@@ -138,15 +138,37 @@ Cada slot ocupado (Auto, Rápido e páginas 1–5) DEVE mostrar um botão **"Apa
 
 ---
 
-### Requirement: Menu Principal com Key Art, Continuar e Idioma (GAP-D5)
+### Requirement: Menu Principal com Key Art, Continuar e Idioma (GAP-D5 / Refino Visual)
 
-O Menu Principal (`main_menu`) DEVE seguir a identidade editorial Mangá Moderno Colorido com composição assimétrica:
-1. **Coluna esquerda:** título estilizado, tag de versão e menu vertical contendo **Continuar** (ação nativa `Continue()`, desabilitada quando não há save), **Novo Jogo**, **Carregar**, **Preferências**, **Sobre** e **Sair** + seletor rápido de idioma (`PT-BR` / `EN` / `日本語`).
-2. **Coluna direita (Key Art / Vitrine das Mentoras):** exibição das sprites oficiais da **Yara** (`yara smug`) e da **Lia** (`lia excited`) sobre o fundo editorial, ancoradas na base para dar presença de elenco já na abertura.
+O Menu Principal (`main_menu`) DEVE seguir a identidade editorial Mangá Moderno Colorido com composição assimétrica sobre o cenário real do estúdio:
+1. **Coluna esquerda (Editorial Claro):** painel `#FAF6EE` com contorno tinta `#1A233A` e barra de acento, contendo título estilizado, tag de versão, menu vertical com **Continuar** (ação nativa `Continue()`, com estado `insensitive` claro quando não há save), **Novo Jogo** (CTA primário), **Carregar**, **Preferências**, **Sobre** e **Sair** + seletor rápido de idioma (`PT-BR` / `EN` / `日本語`).
+2. **Coluna direita (Vitrine Lobby + Mentoras):** cenário `pixelneko_lobby.png` com vinheta quente suave, exibindo `yara smug` e `lia excited` ancoradas na base (`yalign 1.0`, sem corte flutuante) e card editorial compacto sem cobrir os rostos nem o tronco principal das mentoras.
 
 #### Scenario: Abertura do Menu Principal com ou sem saves
 - **GIVEN** que o jogador abre o jogo no Menu Principal
 - **WHEN** não existe nenhum save salvo
 - **THEN** o botão **Continuar** aparece desabilitado (`insensitive`) sem quebrar o layout
 - **AND** quando existe ao menos um save, clicar em **Continuar** carrega diretamente o save mais recente
-- **AND** Yara e Lia aparecem enquadradas à direita sem sobrepor os botões de navegação.
+- **AND** Yara e Lia aparecem ancoradas na base (`yalign 1.0`) sobre o lobby real à direita sem sobrepor os botões de navegação.
+
+---
+
+### Requirement: Tela de Finalização da Demo / Capítulo 0 (`chapter_end_card`)
+
+Ao concluir o Prólogo (mesmo com os próximos capítulos ainda em desenvolvimento), o jogo DEVE exibir uma tela modal cheia dedicada em estilo página final de volume de mangá (`zorder 105`, ocultando o HUD) sobre `pixelneko_lobby.png` com vinheta suave e `yara happy` + `lia excited` ancoradas à direita (`yalign 1.0`):
+1. **Selo honesto de Demo Concluída:** cabeçalho `FIM DA DEMO • CAPÍTULO 0 CONCLUÍDO`, título `"Nunca Venda Seu SSR!"`, nome do jogador e cargo conquistado (`Pré-Selecionado — Lógica Aprovada`).
+2. **Resumo Ao Vivo (nunca congelado por valor):**
+   - **Maestria Técnica:** lê `challenge_mastery` em tempo real exibindo Rank (`S / A / B`), selo `★ SELO SSR` (no Rank S) e gancho contextual de melhoria (incluindo aviso de `+1` afinidade restante quando o jogador concluiu em Rank B).
+   - **Vínculos & Gancho do Cap. 1:** lê `affinity_points` ao vivo exibindo Yara e Lia com Rank `★X / 5`, barra de progresso e badge `♪ Bond Event 1 desbloqueado — disponível no Cap. 1` quando `rank >= 1`.
+   - **Teaser do Capítulo 1:** prévia de *"Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"* + orientação para salvar o progresso.
+3. **4 Ações Diretas e Seguras (sem saída abrupta para o Menu Principal):**
+   - **`▶ Rejogar por Rank S`** *(CTA primário quando Rank < S; secundário quando já Rank S)* → `Show("laptop_challenge", challenge_id=..., is_replay=True)` (`zorder 115`), atualizando a tela final instantaneamente ao concluir (com anti-farm ativo);
+   - **`Abrir Caderno`** → `Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=False)` (`zorder 120`);
+   - **`Salvar Progresso`** → `ShowMenu("save")`;
+   - **`Voltar ao Menu Principal`** → único botão que executa `Return(True)` encerrando o capítulo (com `rollback` bloqueado na tela final).
+
+#### Scenario: Replay pela Tela Final atualiza Rank S ao vivo sem farm infinito
+- **GIVEN** que o jogador concluiu o Capítulo 0 com Rank B e está na tela `chapter_end_card`
+- **WHEN** clica em **▶ Rejogar por Rank S** e conclui o desafio sem dicas
+- **THEN** o replay fecha via `Hide("laptop_challenge")` mantendo a tela `chapter_end_card` aberta por baixo
+- **AND** o resumo da tela final atualiza imediatamente para `RANK S` + `★ SELO SSR` e reflete o `+1` de afinidade restante (respeitando o teto anti-farm `+2`).
