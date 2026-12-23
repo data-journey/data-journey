@@ -41,6 +41,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Desafio que não dá afinidade | `ChallengeDefinition(awards_affinity=False)` | `game/engines/contracts.py` |
 | Rank S contra força bruta | `ChallengeDefinition(max_failed_tests_for_s=N)` (a Session e `record_challenge_completion` já aplicam) | `game/engines/contracts.py`, `game/engines/progression.py` |
 | Passo a passo da Lia para quem não conseguiu | `ChallengeDefinition(walkthrough=...)` (4 passos com foco); a Session e o `dj_mentor_card` já fazem o resto | `game/engines/session_base.py`, `game/screens/dj_mentor_card.rpy` |
+| Desafio no menu "Desafios" (treino) | 1 id em `TRAINING_CHALLENGE_IDS`; `TrainingService` grava em persistent e entrega 1 vez por save | `game/engines/registry.py`, `game/engines/training.py` |
 | Desafio em sequência no capítulo | `ChallengeDefinition(sequence_index, sequence_total)` → chip "DESAFIO n DE m" | `game/engines/contracts.py` |
 | Simular código sobre `items` | tokens de condição, posições no laço, `matches`, `items_by_ids`, erros/mentoras comuns | `game/engines/item_code.py` |
 | Mostrar código ou fala com `[`/`{` | `escape_renpy_text`, `highlight_code_line`, `inline_code_markup` (na tela: `dj_code_markup`, `dj_message_markup`) | `game/engines/code_display.py`, `game/screens/dj_challenge_helpers.rpy` |

@@ -44,6 +44,14 @@ default quick_menu = True
 default persistent.show_affinity_toast = True
 default persistent.reduce_motion = False
 
+## Modo treino ("Desafios" no menu principal) — fora de qualquer save, por isso em persistent.
+## Os pontos de treino entram em cada save uma única vez (training_delivered), via sync_training_points.
+default persistent.dj_training_unlocked = False
+default persistent.dj_training_mastery = {}
+default training_delivered = {}
+default dj_training_active = False
+default dj_training_last_rank = None
+
 ## 3. Definições Imutáveis de Personagens (define)
 define mc = Character("[player_name]", color=DJ_CYAN)
 define yara = Character("Yara", color=DJ_PINK)
@@ -124,10 +132,10 @@ transform dj_row_ssr_trash(delay=0.0, run_id=0):
 
 ## 6. Funções Auxiliares Conectadas aos Motores Python Puros
 init python:
-    from engines.contracts import normalize_language
+    from engines.contracts import normalize_language, read_failed_attempts, read_max_hint_tier
     from engines.glossary import DEFAULT_GLOSSARY, MangaDeckSession
     from engines.progression import DEFAULT_PROGRESSION, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
-    from engines.registry import CHALLENGE_SCREENS, DEFAULT_REGISTRY, screen_for_challenge
+    from engines.registry import CHALLENGE_SCREENS, DEFAULT_REGISTRY, DEFAULT_TRAINING, screen_for_challenge
 
     if persistent.unlocked_endings is None:
         persistent.unlocked_endings = set()
@@ -245,6 +253,33 @@ init python:
             _emit_affinity_toast(" • ".join(toast_parts) + " ♪")
 
         return rank, affinity_delta
+
+    def record_training_completion(challenge_id, payload):
+        """Grava o resultado do treino em persistent (melhor Rank, pontos com teto) e devolve o Rank."""
+        rank, updated = DEFAULT_TRAINING.record(
+            dict(persistent.dj_training_mastery or {}),
+            challenge_id,
+            read_max_hint_tier(payload),
+            read_failed_attempts(payload),
+        )
+        persistent.dj_training_mastery = updated
+        renpy.save_persistent()
+        return rank
+
+    def sync_training_points():
+        """Entrega ao save atual os pontos de treino que ele ainda não recebeu (no máximo 1 vez por desafio)."""
+        global training_delivered
+        grants, training_delivered = DEFAULT_TRAINING.pending_grants(
+            dict(persistent.dj_training_mastery or {}), dict(training_delivered or {})
+        )
+        toast_parts = []
+        for mentor_id, points in grants.items():
+            add_affinity(mentor_id, points, show_toast=False)
+            toast_parts.append("{} +{}".format(MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title()), points))
+        if toast_parts:
+            _emit_affinity_toast(__("Treino") + ": " + " • ".join(toast_parts) + " ♪")
+
+    config.after_load_callbacks.append(sync_training_points)
 
     def unlock_note(note_id):
         if note_id not in unlocked_notes:

@@ -370,6 +370,7 @@ label ch00_prologue:
     narrator "Amanhã às nove. Café, gambiarras e o meu primeiro script em Python."
 
     $ show_vn_hud = False
+    $ persistent.dj_training_unlocked = True
     $ renpy.checkpoint()
     call screen chapter_end_card(CH00_TITLE, CH00_CHALLENGE_ID, CH01_TEASER_TITLE)
     return

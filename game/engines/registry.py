@@ -4,11 +4,13 @@ Add each future arc's engine here (1 line per arc) so screens resolve challenges
 purely by `challenge_id`. Each challenge `mode` opens exactly one Notebook screen.
 """
 
-from engines.backpack_filter_engine import BackpackFilterEngine
+from engines.backpack_filter_engine import CHALLENGE_ID_CH00, BackpackFilterEngine
 from engines.base import ChallengeRegistry
 from engines.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS
-from engines.fix_functions_engine import FixFunctionsEngine
-from engines.loop_sum_engine import LoopSumEngine
+from engines.fix_functions_engine import CHALLENGE_ID_FIX_FUNCTIONS, FixFunctionsEngine
+from engines.loop_sum_engine import CHALLENGE_ID_LOOP_SUM, LoopSumEngine
+from engines.progression import DEFAULT_PROGRESSION
+from engines.training import TrainingService
 
 SCREEN_LOGIC_BLOCKS = "laptop_challenge"
 SCREEN_LOOP_BLOCKS = "laptop_loop_challenge"
@@ -31,6 +33,10 @@ def build_default_registry() -> ChallengeRegistry:
 
 
 DEFAULT_REGISTRY = build_default_registry()
+
+# Challenges listed in the main-menu training mode ("Desafios"), in display order.
+TRAINING_CHALLENGE_IDS: tuple[str, ...] = (CHALLENGE_ID_CH00, CHALLENGE_ID_LOOP_SUM, CHALLENGE_ID_FIX_FUNCTIONS)
+DEFAULT_TRAINING = TrainingService(DEFAULT_REGISTRY, DEFAULT_PROGRESSION, TRAINING_CHALLENGE_IDS)
 
 
 def screen_for_challenge(challenge_id: str, registry: ChallengeRegistry = DEFAULT_REGISTRY) -> str:

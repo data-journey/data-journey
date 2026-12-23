@@ -568,3 +568,43 @@ translate japanese strings:
     old "Lia explica passo a passo como pensar para acertar"
     new "リアが正解への考え方を一歩ずつ説明する"
 
+    # Modo treino (menu Desafios)
+    old "Desafios"
+    new "チャレンジ"
+
+    old "Sair do treino ✕"
+    new "トレーニング終了 ✕"
+
+    old "Sair do desafio de treino sem salvar"
+    new "保存せずにトレーニングを終える"
+
+    old "DESAFIOS • TREINO"
+    new "チャレンジ • トレーニング"
+
+    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
+    new "本編の外でチャレンジに再挑戦して、担当メンターとのポイントを稼ごう。"
+
+    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram quando você continua ou começa um jogo."
+    new "各チャレンジは最大+2ポイント、セーブごとに1回。続きから/新しく始めた時に反映。"
+
+    old "Termine o Prólogo para liberar os desafios de treino."
+    new "プロローグをクリアするとトレーニングが解放されます。"
+
+    old "com [row_mentor_name]"
+    new "[row_mentor_name]と"
+
+    old "RANK [row_rank]"
+    new "ランク [row_rank]"
+
+    old "Jogar ▶"
+    new "プレイ ▶"
+
+    old "Jogar este desafio de treino"
+    new "このトレーニングをプレイ"
+
+    old "Último treino: RANK [dj_training_last_rank]"
+    new "前回のトレーニング：ランク [dj_training_last_rank]"
+
+    old "Treino"
+    new "トレーニング"
+

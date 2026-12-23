@@ -1,0 +1,18 @@
+# Tasks: Menu "Desafios" (modo treino)
+
+Pedido do criador em 2026-12-23. Requisitos em `specs/training-challenges/spec.md`.
+
+Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/state/` · **[screen]** `game/screens*` · **[docs]** `openspec/`
+
+## Desenho
+- [x] 0.1 Decisões do criador registradas (menu principal, teto por desafio, mentora por desafio, Cap. 0 + 2 extras) **[docs]**
+- [ ] 0.2 Criador confirma o destino dos pontos (aplicado: persistent → 1 vez por save) **[docs]**
+
+## Implementação
+- [x] 1.1 `TrainingService` (lista, registro, entrega por save) + testes **[eng]** — `game/engines/training.py`, `tests/test_training.py`
+- [x] 1.2 Estado e entrega dos pontos **[state]** — `persistent.dj_training_*`, `training_delivered`, `record_training_completion`, `sync_training_points`
+- [x] 1.3 Tela `dj_training_menu` + botão "Desafios" + "Sair do treino" + traduções **[screen]**
+- [ ] 1.4 2 desafios extras (Yara `IF/ELSE`, Lia `for`) com `level-design` **[eng][screen]**
+
+## Fechamento
+- [ ] 2.1 QA Gate + teste manual: jogar treino no menu, continuar um save e ver o toast; repetir e confirmar que não paga de novo

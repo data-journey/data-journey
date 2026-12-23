@@ -48,6 +48,16 @@ label dj_run_manga_panel(note_id):
     $ show_vn_hud = True
     return
 
+## Modo treino: roda o desafio fora da história (aberto pelo menu "Desafios" via call_in_new_context).
+## Grava só em persistent; os pontos entram em cada save depois, por sync_training_points.
+label dj_training_run(challenge_id):
+    $ dj_training_active = True
+    $ _dj_payload = renpy.call_screen(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=False)
+    $ dj_training_active = False
+    if _dj_payload:
+        $ dj_training_last_rank = record_training_completion(challenge_id, _dj_payload)
+    return
+
 label dj_run_challenge(challenge_id, mentor_id=None):
     $ show_vn_hud = False
     $ _dj_payload = renpy.call_screen(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=False)

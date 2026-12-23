@@ -94,5 +94,12 @@ screen dj_challenge_header(session, active_lang, screen_name, is_replay, reset_l
                             text_size 20
                             alt _("Fechar replay do desafio")
                             action Hide(screen_name)
+                    elif dj_training_active:
+                        textbutton _("Sair do treino ✕"):
+                            style "dj_btn_dark"
+                            padding (14, 9)
+                            text_size 20
+                            alt _("Sair do desafio de treino sem salvar")
+                            action Return(None)
 
             text prompt_markup size 22 color DJ_SOFT_ON_DARK

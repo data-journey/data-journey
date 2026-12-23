@@ -568,3 +568,43 @@ translate english strings:
     old "Lia explica passo a passo como pensar para acertar"
     new "Lia explains, step by step, how to think it through"
 
+    # Modo treino (menu Desafios)
+    old "Desafios"
+    new "Challenges"
+
+    old "Sair do treino ✕"
+    new "Leave training ✕"
+
+    old "Sair do desafio de treino sem salvar"
+    new "Leave the training challenge without saving"
+
+    old "DESAFIOS • TREINO"
+    new "CHALLENGES • TRAINING"
+
+    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
+    new "Replay challenges outside the story and earn points with each one's mentor."
+
+    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram quando você continua ou começa um jogo."
+    new "Each challenge gives up to +2 points, once per save. They arrive when you continue or start a game."
+
+    old "Termine o Prólogo para liberar os desafios de treino."
+    new "Finish the Prologue to unlock training challenges."
+
+    old "com [row_mentor_name]"
+    new "with [row_mentor_name]"
+
+    old "RANK [row_rank]"
+    new "RANK [row_rank]"
+
+    old "Jogar ▶"
+    new "Play ▶"
+
+    old "Jogar este desafio de treino"
+    new "Play this training challenge"
+
+    old "Último treino: RANK [dj_training_last_rank]"
+    new "Last training: RANK [dj_training_last_rank]"
+
+    old "Treino"
+    new "Training"
+

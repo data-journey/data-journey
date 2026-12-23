@@ -1,0 +1,90 @@
+"""Training mode ("Desafios" no menu principal): registro em persistent e entrega anti-farm por save."""
+
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "game"))
+
+from engines.backpack_filter_engine import CHALLENGE_ID_CH00
+from engines.base import MAX_HINT_TIER
+from engines.contracts import LANG_EN
+from engines.item_code import MENTOR_LIA, MENTOR_YARA
+from engines.loop_sum_engine import CHALLENGE_ID_LOOP_SUM
+from engines.progression import KEY_AFFINITY_AWARDED, KEY_RANK, MASTERY_AFFINITY_CAP, RANK_A, RANK_B, RANK_S
+from engines.registry import DEFAULT_TRAINING, TRAINING_CHALLENGE_IDS
+from engines.training import (
+    ENTRY_BEST_RANK,
+    ENTRY_CHALLENGE_ID,
+    ENTRY_MENTOR_ID,
+    ENTRY_POINTS_EARNED,
+    ENTRY_TITLE,
+)
+
+NO_HINTS = 0
+TOO_MANY_FAILED_TESTS = 6
+
+
+class TestTrainingEntries(unittest.TestCase):
+    def test_lists_every_training_challenge_with_its_mentor(self):
+        rows = DEFAULT_TRAINING.entries({}, LANG_EN)
+        self.assertEqual(tuple(row[ENTRY_CHALLENGE_ID] for row in rows), TRAINING_CHALLENGE_IDS)
+        self.assertEqual(rows[0][ENTRY_MENTOR_ID], MENTOR_YARA)
+        self.assertEqual(rows[1][ENTRY_MENTOR_ID], MENTOR_LIA)
+        self.assertTrue(all(row[ENTRY_TITLE] for row in rows))
+        self.assertTrue(all(row[ENTRY_BEST_RANK] is None and row[ENTRY_POINTS_EARNED] == 0 for row in rows))
+
+
+class TestTrainingRecord(unittest.TestCase):
+    def test_record_keeps_best_rank_and_does_not_mutate_input(self):
+        original: dict = {}
+        rank, mastery = DEFAULT_TRAINING.record(original, CHALLENGE_ID_CH00, MAX_HINT_TIER)
+        self.assertEqual(rank, RANK_B)
+        self.assertEqual(original, {})
+        rank, mastery = DEFAULT_TRAINING.record(mastery, CHALLENGE_ID_CH00, NO_HINTS)
+        self.assertEqual(rank, RANK_S)
+        rank, mastery = DEFAULT_TRAINING.record(mastery, CHALLENGE_ID_CH00, MAX_HINT_TIER)
+        self.assertEqual(rank, RANK_B)
+        self.assertEqual(mastery[CHALLENGE_ID_CH00][KEY_RANK], RANK_S)
+        self.assertEqual(mastery[CHALLENGE_ID_CH00][KEY_AFFINITY_AWARDED], MASTERY_AFFINITY_CAP[RANK_S])
+
+    def test_rank_s_limit_applies_in_training(self):
+        rank, _mastery = DEFAULT_TRAINING.record({}, CHALLENGE_ID_LOOP_SUM, NO_HINTS, TOO_MANY_FAILED_TESTS)
+        self.assertEqual(rank, RANK_A)
+
+
+class TestTrainingDelivery(unittest.TestCase):
+    def test_points_reach_each_save_once_and_only_the_difference(self):
+        _rank, mastery = DEFAULT_TRAINING.record({}, CHALLENGE_ID_CH00, MAX_HINT_TIER)
+        grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, {})
+        self.assertEqual(grants, {MENTOR_YARA: MASTERY_AFFINITY_CAP[RANK_B]})
+        self.assertEqual(DEFAULT_TRAINING.pending_grants(mastery, delivered)[0], {})
+        _rank, mastery = DEFAULT_TRAINING.record(mastery, CHALLENGE_ID_CH00, NO_HINTS)
+        grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, delivered)
+        self.assertEqual(grants, {MENTOR_YARA: MASTERY_AFFINITY_CAP[RANK_S] - MASTERY_AFFINITY_CAP[RANK_B]})
+        self.assertEqual(delivered[CHALLENGE_ID_CH00], MASTERY_AFFINITY_CAP[RANK_S])
+
+    def test_each_save_gets_its_own_delivery(self):
+        _rank, mastery = DEFAULT_TRAINING.record({}, CHALLENGE_ID_LOOP_SUM, NO_HINTS)
+        first_save = DEFAULT_TRAINING.pending_grants(mastery, {})[0]
+        second_save = DEFAULT_TRAINING.pending_grants(mastery, {})[0]
+        self.assertEqual(first_save, second_save)
+        self.assertEqual(first_save, {MENTOR_LIA: MASTERY_AFFINITY_CAP[RANK_S]})
+
+    def test_farming_never_exceeds_the_cap(self):
+        mastery: dict = {}
+        delivered: dict = {}
+        total = 0
+        for _ in range(10):
+            _rank, mastery = DEFAULT_TRAINING.record(mastery, CHALLENGE_ID_CH00, NO_HINTS)
+            grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, delivered)
+            total += sum(grants.values())
+        self.assertEqual(total, MASTERY_AFFINITY_CAP[RANK_S])
+
+    def test_unknown_challenges_are_ignored(self):
+        grants, delivered = DEFAULT_TRAINING.pending_grants({"ghost": {KEY_AFFINITY_AWARDED: 9}}, {})
+        self.assertEqual((grants, delivered), ({}, {}))
+
+
+if __name__ == "__main__":
+    unittest.main()

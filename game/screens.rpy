@@ -323,6 +323,7 @@ screen main_menu():
             textbutton _("Novo Jogo") style "dj_btn_primary" xfill True action Start()
             textbutton _("Continuar") style "dj_btn_editorial" xfill True action Continue()
             textbutton _("Carregar") style "dj_btn_editorial" xfill True action ShowMenu("load")
+            textbutton _("Desafios") style "dj_btn_editorial" xfill True action Show("dj_training_menu")
             textbutton _("Preferências / Idioma") style "dj_btn_editorial" xfill True action ShowMenu("preferences")
             textbutton _("Sobre") style "dj_btn_editorial" xfill True action ShowMenu("about")
             textbutton _("Sair") style "dj_btn_editorial" xfill True action Quit(confirm=not main_menu)
