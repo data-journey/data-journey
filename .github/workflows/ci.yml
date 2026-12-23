@@ -28,6 +28,9 @@ jobs:
   git-policy:
     name: Política de git
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write  # só para corrigir o título do PR de release
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,10 +51,27 @@ jobs:
       - name: Origem e destino do PR
         if: github.event_name == 'pull_request'
         run: python tools/git_policy.py pr "${{ github.head_ref }}" "${{ github.base_ref }}"
+      - name: Título do PR de release (develop -> main)
+        id: release-title
+        if: github.event_name == 'pull_request' && github.head_ref == 'develop' && github.base_ref == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # o GitHub sugere "Develop" como título; release ganha o título padrão com a versão do jogo
+          printf '%s\n' "$PR_TITLE" > "$RUNNER_TEMP/pr_title.txt"
+          if ! pre-commit run conventional-pre-commit --hook-stage commit-msg --commit-msg-filename "$RUNNER_TEMP/pr_title.txt" > /dev/null; then
+            version=$(sed -n 's/^define config.version = "\(.*\)"$/\1/p' game/options.rpy)
+            title="chore(release): v$version"
+            gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --title "$title"
+            echo "Título do PR corrigido para: $title"
+            echo "title=$title" >> "$GITHUB_OUTPUT"
+          fi
       - name: Título do PR (Conventional Commits)
         if: github.event_name == 'pull_request'
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_TITLE: ${{ steps.release-title.outputs.title || github.event.pull_request.title }}
         run: |
           printf '%s\n' "$PR_TITLE" > "$RUNNER_TEMP/pr_title.txt"
           pre-commit run conventional-pre-commit --hook-stage commit-msg --commit-msg-filename "$RUNNER_TEMP/pr_title.txt"
