@@ -36,6 +36,9 @@ define config.window_hide_transition = Dissolve(.2)
 define config.default_text_cps = 45
 define config.default_afm_time = 15
 
+## Habilita o registro do Histórico de Diálogos (_history_list)
+define config.history_length = 250
+
 ## Diretório isolado de saves
 define config.save_directory = "DataJourney-PixelNeko"
 
@@ -57,11 +60,17 @@ init python:
     build.classify("**.pyc", None)
     build.classify("**.pyo", None)
     build.classify("AGENTS.md", None)
+    build.classify("CLAUDE.md", None)
+    build.classify("dist/**", None)
+    build.classify(".pre-commit-config.yaml", None)
+    build.classify("pyproject.toml", None)
+    build.classify("requirements-dev.txt", None)
     build.classify("README.md", None)
     build.classify("game/fonts/README.md", None)
     build.classify("openspec/**", None)
     build.classify(".agents/**", None)
     build.classify("tests/**", None)
+    build.classify("tools/**", None)
     build.classify("game/**.rpy", "archive")
     build.classify("game/**.rpyc", "archive")
     build.classify("game/**.py", "archive")

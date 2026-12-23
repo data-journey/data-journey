@@ -1,0 +1,50 @@
+# Especificação: Fluxo de Desenvolvimento, QA Gate, Git e Bundle
+
+## Propósito
+Garantir por máquina que o fluxo de game dev (regras do `AGENTS.md`, Doc-Sync, Stage Gates, git e build) é respeitado, localmente e no CI, com as **mesmas** ferramentas em `tools/`. Decisão do criador em 22/12/2026.
+
+## Requisitos
+
+### Requirement: QA Gate num comando só
+`python tools/qa_gate.py` DEVE rodar, em ordem: espelhos `.claude/` x `.agents/`, regras de arquitetura (`tools/repo_rules.py`), tradução EN/JA (`tools/translation_check.py`), OpenSpec + Stage Gates (`tools/openspec_check.py`), **ruff** (lint + complexidade), `unittest` e `renpy lint` (SDK em `RENPY_SDK` ou `--sdk`; sem SDK o lint é **pulado**, nunca aprovado). `--fast` pula só o lint.
+
+Regras de arquitetura verificadas: `default` de store só em `game/state/`; cor hex só em `game/gui.rpy`; no máximo 1 `screen` por arquivo em `game/screens/`; motores sem `import renpy`; todo módulo de `game/engines/` importado por algum teste.
+
+Ruff (`pyproject.toml`, versão fixada em `requirements-dev.txt`, alvo Python 3.12 do Ren'Py 8.6) cobre `game/engines/`, `tools/` e `tests/` com: pycodestyle, pyflakes, ordem de imports, bugbear, nomes PEP 8, pyupgrade, simplificações, **complexidade ciclomática ≤ 8** (mccabe) e limites pylint (≤ 5 argumentos, ≤ 10 ramos, ≤ 6 retornos, ≤ 40 instruções por função) e **números mágicos em comparações** (`PLR2004`, liberado só em `tests/`). Linhas até 120 colunas; ruff sem instalação reprova o gate.
+
+Tradução: texto de UI (`_()` fora de `game/chapters/`) sem EN/JA = **erro**; texto de roteiro = **aviso** até o *script freeze*.
+
+#### Scenario: Cor solta numa tela
+- **GIVEN** alguém escreve `color "#FF0000"` em `game/screens/vn_hud.rpy`
+- **WHEN** roda o QA Gate (ou tenta commitar)
+- **THEN** o gate reprova apontando arquivo e linha, pedindo uma constante `DJ_*`.
+
+### Requirement: Stage Gate com evidência (piloto)
+Uma mudança PODE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da skill `game-design-gdd`) e critérios em checkbox. Critério marcado exige "evidência:" preenchida, e caminhos citados em crase precisam existir. Com o Fechamento do `tasks.md` iniciado ou a mudança arquivada, todos os critérios precisam estar marcados. Nenhuma tarefa de "Fechamento" é marcada com tarefa aberta antes dela (seções "Backlog" ficam de fora). Piloto: `openspec/changes/fix-ch00-session1-gaps/gate.md`.
+
+### Requirement: Política de git
+- Branches protegidas: `main` e `develop`, sem commit nem push direto.
+- Branches de trabalho: `feat/<descricao>`, `fix/<descricao>`, `chore/<descricao>`, `docs/<descricao>` (minúsculas, kebab-case), criadas a partir de `develop`.
+- PR de trabalho mira `develop`; `main` só recebe PR de `develop` (release) ou de `fix/*` (hotfix).
+- Commits e títulos de PR: Conventional Commits só com `feat`, `fix`, `chore`, `docs` (escopo opcional, `!` para quebra), checados pelo hook pronto `conventional-pre-commit`.
+- Fonte única: `.pre-commit-config.yaml` (tipos de commit e hooks) + `tools/git_policy.py` (nome de branch, origem/destino do PR, push protegido: regras sem hook pronto). Um teste garante que os tipos dos dois são iguais.
+
+#### Scenario: Commit direto na main
+- **GIVEN** o desenvolvedor está em `main`
+- **WHEN** tenta commitar ou enviar a branch
+- **THEN** o hook local bloqueia e orienta a criar `feat/<descricao>` a partir de `develop`
+- **AND** a proteção de branch do GitHub também recusa o envio.
+
+### Requirement: Onde a validação roda
+- **Hooks de git** pelo framework pre-commit (`.pre-commit-config.yaml`, ativar com `pre-commit install`): no commit, `no-commit-to-branch` (main/develop), checagem de YAML/JSON/TOML e conflitos, `ruff-check`, nome da branch e `qa_gate --fast`; no `commit-msg`, `conventional-pre-commit`; no `pre-push`, bloqueio de `main`/`develop`.
+- **CI é obrigatório** para as regras de git: hook local pode ser pulado com `--no-verify` ou nem estar instalado; o CI roda os mesmos hooks, valida branch, origem/destino e título do PR e cada mensagem de commit, e a proteção de branch do GitHub exige o CI verde.
+- **Hook do Claude Code** em `.claude/settings.json` (`tools/claude_commit_gate.py`): antes de commit feito por agentes roda o `qa_gate` (completo se `RENPY_SDK` estiver em `.claude/settings.local.json`) e bloqueia envio para branches protegidas.
+- **CI** em `.github/workflows/ci.yml`: hooks do pre-commit em todos os arquivos + política de git (branch, origem/destino do PR, título e commits) → QA Gate completo com `renpy lint` (SDK baixado e em cache) → bundle.
+
+### Requirement: Bundle distribuível
+`python tools/build_bundle.py [--package pc|win|linux|mac|market]` DEVE rodar o QA Gate completo e então `renpy launcher distribute` para `dist/`. No CI, o bundle (`pc` e `mac`) é gerado em push para `main`/`develop`, tags `v*` ou disparo manual, e publicado como artefato por 14 dias. Arquivos de desenvolvimento (`openspec/`, `.agents/`, `.claude/`, `tests/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `dist/`) ficam fora do bundle via `build.classify` em `game/options.rpy`.
+
+#### Scenario: Bundle local
+- **GIVEN** `RENPY_SDK` aponta para o Ren'Py 8.6.2 SDK
+- **WHEN** roda `python tools/build_bundle.py`
+- **THEN** o QA Gate passa e `dist/DataJourney-<versão>-pc.zip` é gerado sem arquivos de desenvolvimento.

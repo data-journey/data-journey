@@ -9,6 +9,10 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.backpack_filter_engine import (
+    ROW_ANIM_FAIL,
+    ROW_ANIM_NONE,
+    ROW_ANIM_PASS,
+    ROW_ANIM_SSR_TRASH,
     BackpackFilterEngine,
     BackpackFilterSession,
 )
@@ -42,11 +46,14 @@ class TestRegistryAndSession(unittest.TestCase):
         with self.assertRaises(ValueError):
             session.build_completion_payload()
 
-        # Initial starter rules fail with SSR_SOLD
+        # Initial starter rules fail with SSR_SOLD and also misclassify SR (Twist!)
         res = session.run_tests("pt_br")
         self.assertFalse(res.passed)
         self.assertEqual(res.error_code, "SSR_SOLD")
         self.assertEqual(session.attempts, 1)
+        self.assertTrue(session.should_shake_mentor)
+        sr_row = next(r for r in res.rows_preview if r["rarity"] == "SR")
+        self.assertEqual(sr_row["status"], "FAIL")
 
         # Configure valid rules via session UI helpers
         session.rules[0] = {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}
@@ -93,10 +100,13 @@ class TestRegistryAndSession(unittest.TestCase):
         h1 = session.request_hint("pt_br")
         self.assertEqual(session.max_hint_tier, 1)
         self.assertTrue(session.showing_hint)
-        self.assertIn("SSR", h1)
+        self.assertIn("ELSE", h1)
+        self.assertEqual(session.active_mentor_panel("pt_br")[:2], ("lia", "explaining"))
 
         session.request_hint("en")
+        self.assertEqual(session.active_mentor_panel("en")[:2], ("yara", "explaining"))
         session.request_hint("ja")
+        self.assertEqual(session.active_mentor_panel("ja")[:2], ("lia", "grin"))
         session.request_hint("ja")  # capped at tier 3
         self.assertEqual(session.max_hint_tier, 3)
 
@@ -104,6 +114,7 @@ class TestRegistryAndSession(unittest.TestCase):
         session.reset_rules()
         self.assertEqual(session.max_hint_tier, 3)
         self.assertFalse(session.showing_hint)
+        self.assertEqual(session.active_mentor_panel("pt_br")[:2], ("lia", "explaining"))
 
         session.rules = [
             {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
@@ -114,6 +125,62 @@ class TestRegistryAndSession(unittest.TestCase):
         self.assertTrue(res.passed)
         self.assertEqual(res.mastery_rank, "B")
         self.assertTrue(session.build_completion_payload()["is_replay"])
+
+    def test_all_mentor_expressions_match_mvp_inventory(self):
+        valid_expressions = {
+            "yara": {"neutral", "smug", "blush", "shock", "explaining", "happy"},
+            "lia": {"neutral", "excited", "grin", "panic", "explaining"},
+        }
+        session = BackpackFilterSession()
+
+        # Pretest state
+        mentor, expr, _ = session.active_mentor_panel("pt_br")
+        self.assertIn(expr, valid_expressions[mentor])
+
+        # All 3 hint tiers
+        for _ in range(3):
+            session.request_hint("pt_br")
+            mentor, expr, _ = session.active_mentor_panel("pt_br")
+            self.assertIn(expr, valid_expressions[mentor])
+
+        # Failure + Pass states
+        sample_rule_sets = (
+            [],
+            [{"condition": "BAD", "action": "BAD"}],
+            [{"condition": "ELSE", "action": "SELL"}, {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}],
+            session.engine.default_submission(),
+            [{"condition": 'rarity == "SSR"', "action": "KEEP"}, {"condition": "ELSE", "action": "SELL"}],
+            [{"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}],
+            [{"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}, {"condition": "ELSE", "action": "KEEP"}],
+            [
+                {"condition": 'rarity == "SSR"', "action": "LOCK_SSR"},
+                {"condition": 'rarity in ("R", "SR")', "action": "KEEP"},
+                {"condition": "ELSE", "action": "SELL"},
+            ],
+        )
+        for rules in sample_rule_sets:
+            for tier in (0, 3):
+                result = session.engine.evaluate(rules, language="pt_br", max_hint_tier=tier)
+                self.assertIn(result.mentor_expression, valid_expressions[result.mentor_id])
+
+    def test_row_feedback_anim_classifies_pass_fail_ssr_trash_and_dirty_guard(self):
+        session = BackpackFilterSession()
+        # Before running tests, every row stays static
+        for row in session.preview_rows():
+            self.assertEqual(session.row_feedback_anim(row), ROW_ANIM_NONE)
+
+        # Starter rules sell SSR (ssr_trash), fail SR (fail), and pass C/R (pass)
+        session.run_tests("pt_br")
+        anims_by_rarity = {row["rarity"]: session.row_feedback_anim(row) for row in session.preview_rows()}
+        self.assertEqual(anims_by_rarity["SSR"], ROW_ANIM_SSR_TRASH)
+        self.assertEqual(anims_by_rarity["SR"], ROW_ANIM_FAIL)
+        self.assertEqual(anims_by_rarity["R"], ROW_ANIM_PASS)
+        self.assertEqual(anims_by_rarity["C"], ROW_ANIM_PASS)
+
+        # Editing a rule marks session dirty and pauses row animations until retested
+        session.cycle_action(0, 1)
+        for row in session.preview_rows():
+            self.assertEqual(session.row_feedback_anim(row), ROW_ANIM_NONE)
 
 
 if __name__ == "__main__":

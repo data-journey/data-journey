@@ -12,6 +12,7 @@ description: >-
 
 Reusable architecture, coding guardrails, and QA standards for any **Ren'Py 8.x** project—from pure Visual Novels to interactive mini-game, RPG, or educational hybrids.
 
+> **Anti-Hallucination Official Knowledge Base (Read Before Coding `.rpy`):** [renpy-official-kb.md](./references/renpy-official-kb.md) — verified Ren'Py 8.x official docs (`renpy.org/doc/html/`) covering `zorder`, `Function` vs `Action`, `Frame` 9-slice, `layeredimage`, `config.history_length`, `auto_voice`, `Character` callbacks, `alt`/Self-Voicing, and embedded font rules.
 > For concrete code patterns (rollback-safe screens, safe AST sandbox, placeholder definitions, and cross-platform rules), see [renpy-patterns.md](./references/renpy-patterns.md).
 
 ---
@@ -55,6 +56,7 @@ game/
 - **Explicit parameter lists:** Always declare parameters on reusable screens (`screen codex_popup(entries, active_id=None):`) rather than reading arbitrary globals.
 - **Screen-local transient state:** Use `default` inside `screen` blocks for UI-only state (draft text input, selected tab, active hint tier).
 - **No heavy work during render:** Never execute SQL queries, AST parsing, file I/O, or loops over large datasets directly inside displayable layout evaluation; run them inside button `Action` callbacks or Python helpers.
+- **Never leak non-`None` returns from `Function(...)` inside `call screen`:** In Ren'Py, `Function(fn)` returns `fn`'s return value directly to `renpy.ui.interact()`, which immediately closes `call screen` if `fn` returns `bool`, `str`, or an object! Wrap mutating ViewModel/Session callbacks in a custom `Action` subclass that calls `renpy.restart_interaction()` and returns `None`, and keep screen `zorder` values as static constants (since `zorder` is evaluated before screen parameters are bound).
 - **Rollback hygiene:** When entering modal mini-games via `call screen ...`, manage state transitions cleanly and consider `renpy.checkpoint()` after completion so rolling back behaves predictably without corrupting scores or repeating rewards infinitely.
 - **User-code sandboxing (coding mini-games):** Always parse with `ast`, enforce a strict node/builtin allowlist, block imports/filesystem/network access, bound loop iterations, and translate raw exceptions into friendly in-game messages.
 

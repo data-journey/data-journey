@@ -1,0 +1,41 @@
+# Configuração das ferramentas de desenvolvimento do Data Journey.
+# O jogo roda no Python embutido do Ren'Py 8.6 (3.12); motores, ferramentas e testes seguem essa versão.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["game", "tools"]
+extend-exclude = ["game/cache", "game/tl", "dist"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes (imports/variáveis não usados, nomes indefinidos)
+    "I",        # ordem dos imports
+    "B",        # bugbear (armadilhas comuns)
+    "N",        # nomes PEP 8
+    "UP",       # sintaxe moderna para py312
+    "SIM",      # simplificações
+    "C90",      # complexidade ciclomática (mccabe)
+    "PL",       # pylint: excesso de argumentos/ramos/retornos/instruções e números mágicos
+    "RUF",      # regras do próprio ruff
+]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # travessão, aspas e acentos são legítimos em texto PT-BR/JA
+]
+
+[tool.ruff.lint.mccabe]
+# AGENTS.md: sem ifs aninhados, guard clauses e funções curtas
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-branches = 10
+max-returns = 6
+max-statements = 40
+
+[tool.ruff.lint.per-file-ignores]
+# Testes comparam com valores esperados literais e ajustam sys.path antes dos imports
+"tests/**" = ["PLR2004", "E402"]
+# Ferramentas ajustam sys.path antes de importar os módulos irmãos
+"tools/**" = ["E402"]

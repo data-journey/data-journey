@@ -1,11 +1,12 @@
 # Tipografia Oficial — Data Journey
 
-Para ativar a fonte oficial com cobertura completa de **PT-BR + EN + Japonês (Hiragana/Katakana/Kanji)**:
+Fontes instaladas nesta pasta (todas **SIL OFL 1.1**, licença ao lado de cada uma):
 
-1. Baixe a família **M PLUS 1p** gratuitamente (licença **SIL OFL 1.1**) em:
-   https://fonts.google.com/specimen/M+PLUS+1p
-2. Coloque os arquivos nesta pasta (`game/fonts/`):
-   - `MPLUS1p-Regular.ttf`
-   - `MPLUS1p-Bold.ttf`
+| Arquivo | Uso | Licença |
+| :--- | :--- | :--- |
+| `MPLUS1p-Regular.ttf`, `MPLUS1p-Bold.ttf` | Texto, nomes e UI (PT-BR + EN + Hiragana/Katakana/Kanji) | `OFL-MPLUS1p.txt` |
+| `JetBrainsMono-Regular.ttf` | Código, tabelas e identificadores técnicos | `OFL-JetBrainsMono.txt` |
 
-> Enquanto os arquivos `.ttf` não estiverem aqui, `game/gui.rpy` usa automaticamente o fallback seguro `DejaVuSans.ttf` embutido no Ren'Py para não bloquear a execução.
+Origem: `github.com/google/fonts` (`ofl/mplus1p`) e `github.com/JetBrains/JetBrainsMono`.
+
+> Se algum `.ttf` faltar, `game/gui.rpy` (`dj_font`) usa o fallback `DejaVuSans.ttf` embutido no Ren'Py, mas sem kana/kanji (aparecem como □).

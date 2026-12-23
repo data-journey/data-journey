@@ -46,9 +46,33 @@ style dj_dark_frame:
 
 style dj_action_button:
     background Solid(DJ_DARK_SURFACE)
-    hover_background Solid("#283449")
-    selected_background Solid("#1D4ED8")
+    hover_background Solid(DJ_HOVER_BG)
+    selected_background Solid(DJ_SELECTED_BG)
     padding (24, 14)
+
+## Menu rápido: alvo de clique >= 44 px (GAP-B3)
+style dj_quick_button:
+    padding (12, 10)
+    hover_background Solid(DJ_CYAN_PALE)
+
+style dj_quick_button_text:
+    font gui.interface_text_font
+    size 22
+    idle_color DJ_INK_MUTED
+    hover_color DJ_PINK
+    selected_color DJ_PINK
+
+## Botão "Apagar" no canto do slot de save
+style dj_slot_delete_button:
+    background Solid(DJ_DARK_SURFACE)
+    hover_background Solid(DJ_PINK)
+    padding (14, 10)
+
+style dj_slot_delete_button_text:
+    font gui.name_text_font
+    size 20
+    idle_color DJ_PINK
+    hover_color DJ_INK
 
 style dj_action_button_text:
     font gui.name_text_font
@@ -68,7 +92,7 @@ screen say(who, what):
         yalign 1.0
         xfill True
         ysize gui.textbox_height
-        background Solid("#FAF6EEF2")
+        background Solid(DJ_PAPER_GLASS)
         padding (0, 0)
 
         ## Barra superior de tinta mangá
@@ -103,18 +127,16 @@ screen quick_menu():
     if quick_menu:
         hbox:
             xalign 0.96
-            yalign 0.98
-            spacing 20
+            yalign 0.99
+            spacing 8
 
-            textbutton _("Voltar") action Rollback() text_size 22 text_color DJ_INK_MUTED text_hover_color DJ_PINK
-            textbutton _("Histórico") action ShowMenu("history") text_size 22 text_color DJ_INK_MUTED text_hover_color DJ_PINK
-            textbutton _("Auto") action Preference("auto-forward", "toggle") text_size 22 text_color DJ_INK_MUTED text_hover_color DJ_PINK
-            textbutton _("Pular") action Skip() text_size 22 text_color DJ_INK_MUTED text_hover_color DJ_PINK
-            textbutton _("Salvar") action ShowMenu("save") text_size 22 text_color DJ_INK_MUTED text_hover_color DJ_PINK
-            textbutton _("Carregar") action ShowMenu("load") text_size 22 text_color DJ_INK_MUTED text_hover_color DJ_PINK
-            textbutton _("Config") action ShowMenu("preferences") text_size 22 text_color DJ_INK_MUTED text_hover_color DJ_PINK
-
-default quick_menu = True
+            textbutton _("Voltar") action Rollback() style "dj_quick_button"
+            textbutton _("Histórico") action ShowMenu("history") style "dj_quick_button"
+            textbutton _("Auto") action Preference("auto-forward", "toggle") style "dj_quick_button"
+            textbutton _("Pular") action Skip() style "dj_quick_button"
+            textbutton _("Salvar") action ShowMenu("save") style "dj_quick_button"
+            textbutton _("Carregar") action ShowMenu("load") style "dj_quick_button"
+            textbutton _("Config") action ShowMenu("preferences") style "dj_quick_button"
 
 ## Tela de Escolhas (Choice) ---------------------------------------------------
 
@@ -127,8 +149,8 @@ screen choice(items):
         for i in items:
             button:
                 xsize gui.choice_button_width
-                background Solid("#FAF6EEF5")
-                hover_background Solid("#E0F2FE")
+                background Solid(DJ_PAPER_GLASS)
+                hover_background Solid(DJ_CYAN_PALE)
                 padding (36, 20)
                 action i.action
 
@@ -160,38 +182,52 @@ screen main_menu():
             text _("DATA JOURNEY") font gui.name_text_font size 64 color DJ_PAPER
             text _("Guia Mangá de Engenharia de Dados") font gui.text_font size 26 color DJ_CYAN
 
-            null height 48
+            null height 36
 
+            textbutton _("Continuar") style "dj_action_button" xfill True action Continue()
             textbutton _("Novo Jogo") style "dj_action_button" xfill True action Start()
             textbutton _("Carregar") style "dj_action_button" xfill True action ShowMenu("load")
             textbutton _("Preferências / Idioma") style "dj_action_button" xfill True action ShowMenu("preferences")
             textbutton _("Sobre") style "dj_action_button" xfill True action ShowMenu("about")
             textbutton _("Sair") style "dj_action_button" xfill True action Quit(confirm=not main_menu)
 
-            null height 36
+            null height 28
 
-            text _("Idioma / Language / 言語") size 22 color "#94A3B8"
+            text _("Idioma / Language / 言語") size 22 color DJ_MUTED_ON_DARK
             hbox:
                 spacing 10
                 textbutton "PT-BR" style "dj_action_button" action Language(None)
                 textbutton "EN" style "dj_action_button" action Language("english")
                 textbutton "JA" style "dj_action_button" action Language("japanese")
 
-    ## Painel editorial à direita
-    frame:
-        xpos 640
-        yalign 0.5
-        xsize 1160
-        background Solid(DJ_PAPER)
-        padding (64, 56)
+    ## Vitrine à direita — Key Art de Yara e Lia + Card Editorial (GAP-D5)
+    fixed:
+        xpos 540
+        ypos 0
+        xsize 1380
+        ysize 1080
 
-        vbox:
-            spacing 24
-            text _("EDIÇÃO VERTICAL SLICE • CAPÍTULO 0") font gui.name_text_font size 24 color DJ_PINK
-            text _("Nunca Venda Seu SSR!") font gui.name_text_font size 56 color DJ_INK
-            text _("Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda.") size 30 color DJ_INK_MUTED
-            null height 12
-            text ("v" + config.version) size 22 color DJ_INK_MUTED
+        add Solid(DJ_DARK_SURFACE) xpos 0 ypos 0 xsize 1380 ysize 1080
+        add Solid(DJ_CYAN) xpos 0 ypos 0 xsize 1380 ysize 6
+
+        ## Sprites reais de Yara e Lia (ou placeholders se ausentes)
+        add "yara smug" xpos 320 ypos 110 zoom 0.95
+        add "lia excited" xpos 710 ypos 140 zoom 0.95
+
+        ## Card editorial compacto sem cobrir os rostos das mentoras
+        frame:
+            xpos 48
+            ypos 640
+            xsize 680
+            background Solid(DJ_PAPER)
+            padding (42, 34)
+
+            vbox:
+                spacing 16
+                text _("EDIÇÃO VERTICAL SLICE • CAPÍTULO 0") font gui.name_text_font size 22 color DJ_PINK
+                text _("Nunca Venda Seu SSR!") font gui.name_text_font size 46 color DJ_INK
+                text _("Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda.") size 24 color DJ_INK_MUTED
+                text ("v" + config.version) size 20 color DJ_INK_MUTED
 
 ## Estrutura base de Menus Internos -------------------------------------------
 
@@ -274,19 +310,33 @@ screen file_slots(title):
 
                 for i in range(gui.file_slot_cols * gui.file_slot_rows):
                     $ slot = i + 1
-                    button:
+                    fixed:
                         xsize 410
                         ysize 310
-                        background Solid(DJ_INK)
-                        hover_background Solid("#26344F")
-                        padding (14, 14)
-                        action FileAction(slot)
 
-                        vbox:
-                            spacing 8
-                            add FileScreenshot(slot) xalign 0.5
-                            text FileTime(slot, format=_("{#file_time}%d/%m/%Y %H:%M"), empty=_("Slot vazio")) size 20 color DJ_LIGHT_TEXT xalign 0.5
-                            text FileSaveName(slot) size 18 color DJ_CYAN xalign 0.5
+                        button:
+                            xfill True
+                            yfill True
+                            background Solid(DJ_INK)
+                            hover_background Solid(DJ_PANEL_HOVER_BG)
+                            padding (14, 14)
+                            action FileAction(slot)
+                            ## Tecla Delete sobre o slot também apaga (com a mesma confirmação)
+                            key "save_delete" action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
+
+                            vbox:
+                                spacing 8
+                                add FileScreenshot(slot) xalign 0.5
+                                text FileTime(slot, format=_("{#file_time}%d/%m/%Y %H:%M"), empty=_("Slot vazio")) size 20 color DJ_LIGHT_TEXT xalign 0.5
+                                text FileSaveName(slot) size 18 color DJ_CYAN xalign 0.5
+
+                        ## Apagar: só em slot ocupado; botão irmão (não aninhado) para não disparar o Load/Save
+                        if FileLoadable(slot):
+                            textbutton _("Apagar"):
+                                style "dj_slot_delete_button"
+                                xalign 1.0
+                                yalign 1.0
+                                action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
 
 ## Preferências (Idioma + Áudio + Acessibilidade) -----------------------------
 
@@ -320,10 +370,13 @@ screen preferences():
             vbox:
                 spacing 12
                 label _("Acessibilidade & Interface")
+                ## Estado escrito por extenso, não só por cor (GAP-B3)
+                $ toast_state = _("Ligado") if persistent.show_affinity_toast else _("Desligado")
+                $ motion_state = _("Ligado") if persistent.reduce_motion else _("Desligado")
                 hbox:
                     spacing 16
-                    textbutton _("Toast de Afinidade (+N ♪)") style "dj_action_button" action ToggleField(persistent, "show_affinity_toast")
-                    textbutton _("Reduzir Tremor de Tela") style "dj_action_button" action ToggleField(persistent, "reduce_motion")
+                    textbutton _("Toast de Afinidade (+N ♪): [toast_state]") style "dj_action_button" action ToggleField(persistent, "show_affinity_toast")
+                    textbutton _("Reduzir Movimento: [motion_state]") style "dj_action_button" action ToggleField(persistent, "reduce_motion")
 
             vbox:
                 spacing 14
@@ -362,11 +415,11 @@ screen history():
                 vbox:
                     spacing 4
                     if h.who:
-                        text h.who font gui.name_text_font size 28 color DJ_GOLD
-                    text h.what size 26 color DJ_LIGHT_TEXT
+                        text h.who font gui.name_text_font size 28 color DJ_GOLD substitute False
+                    text h.what size 26 color DJ_LIGHT_TEXT substitute False
 
             if not _history_list:
-                text _("Nenhum diálogo registrado ainda.") size 26 color "#94A3B8"
+                text _("Nenhum diálogo registrado ainda.") size 26 color DJ_MUTED_ON_DARK
 
 ## Sobre -----------------------------------------------------------------------
 
@@ -380,7 +433,7 @@ screen about():
             text _("Versão [config.version!t]") size 24 color DJ_CYAN
             if gui.about:
                 text "[gui.about!t]" size 28 color DJ_LIGHT_TEXT
-            text _("Feito com Ren'Py [renpy.version_only].") size 22 color "#94A3B8"
+            text _("Feito com Ren'Py [renpy.version_only].") size 22 color DJ_MUTED_ON_DARK
 
 ## Confirmação & Notificação ---------------------------------------------------
 
@@ -388,7 +441,7 @@ screen confirm(message, yes_action, no_action):
     modal True
     zorder 200
 
-    add Solid("#0F172ACC")
+    add Solid(DJ_SCRIM_SOFT)
 
     frame:
         xalign 0.5

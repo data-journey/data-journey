@@ -8,6 +8,8 @@ Documentar a arquitetura visual e o fluxo de navegação de todas as telas custo
 
 ## Requisitos
 
+> **Glifos:** rótulos de UI usam apenas símbolos cobertos pela `M PLUS 1p` (★ ♪ ▶ ◀ ▲ ▼ ► ◄ ✓ ✕ ✗ •); nada de emoji. `JetBrains Mono` só para identificadores técnicos em inglês (não tem kana/kanji nem ★ ♪).
+
 ### Requirement: HUD Estilo "RPG / Persona" Durante a Visual Novel
 
 Durante as cenas normais de diálogo, o jogo DEVE exibir uma barra superior discreta e estilizada no estilo RPG/Persona contendo:
@@ -17,7 +19,7 @@ Durante as cenas normais de diálogo, o jogo DEVE exibir uma barra superior disc
 
 ```text
 +-------------------------------------------------------------------------+
-| [CAP. 0 • OPEN HOUSE]  [Cargo: Aspirante Zero]   [Yara ★1] [Lia ★0] [📖]|
+| [CAP. 0 • OPEN HOUSE]  [Cargo: Aspirante Zero]   [Yara ★1] [Lia ★0] [Caderno]|
 +-------------------------------------------------------------------------+
 |                                                                         |
 |                      (Cenário + Sprites das Mentoras)                   |
@@ -46,7 +48,7 @@ A tela modal `laptop_challenge` DEVE seguir um layout dividido padronizado que s
 
 ```text
 +-------------------------------------------------------------------------+
-| [💻 NOTEBOOK DO ESTAGIÁRIO — Cap. 0: Filtro de Mochila]  [📖] [💡 0/3]  |
+| [NOTEBOOK DO ESTAGIÁRIO — Cap. 0: Filtro de Mochila] [Caderno] [Dica 1/3] |
 +------------------------------------+------------------------------------+
 |  ÁREA DE SOLUÇÃO (Esquerda)        |  TESTE EM TEMPO REAL (Direita)     |
 |  * Cap. 0: Blocos IF/ELIF/ELSE     |  item_name            rarity  Ação |
@@ -67,7 +69,7 @@ A tela modal `laptop_challenge` DEVE seguir um layout dividido padronizado que s
 
 #### Scenario: Abertura do Caderno sem perder o rascunho do desafio
 - **GIVEN** que o jogador já configurou regras (ou digitou código) na área esquerda do Notebook do Estagiário
-- **WHEN** clica no botão `[📖 Caderno]` no topo da tela
+- **WHEN** clica no botão `[Caderno]` no topo da tela
 - **THEN** o Caderno do Estagiário DEVE abrir como sobreposição modal
 - **AND** ao fechar o Caderno, todas as regras/código em edição no Notebook DEVEM permanecer intactos
 
@@ -104,6 +106,47 @@ Acessível pelo HUD ou dentro de qualquer desafio, o Caderno DEVE organizar o pr
 
 ---
 
+### Requirement: Tela "Capítulos" no Menu Principal (Should Have — marco do Cap. 1)
+
+Fora do escopo do Vertical Slice do Cap. 0. Quando o Cap. 1 existir, o Menu Principal DEVE ganhar o botão **Capítulos**, com:
+1. Lista de capítulos em ordem; os ainda não alcançados aparecem bloqueados (cadeado), sem spoiler de título além do número;
+2. Por capítulo concluído: título, melhor Rank de Maestria (`S`, `A`, `B`) e vínculos obtidos;
+3. **Modo Revisitar:** reabre o capítulo a partir de um estado isolado, sem alterar o save atual. Afinidade e *Bond Events* NÃO são creditados (anti-farm), mesma regra do rejogo de desafios no Caderno;
+4. Fonte de dados: `persistent.*` (capítulos concluídos e melhor Rank), pois a tela fica fora de um playthrough.
+
+#### Scenario: Revisitar capítulo concluído sem farm de afinidade
+- **GIVEN** que o jogador concluiu o Cap. 0 com Rank A e afinidade Yara ★1
+- **WHEN** ele abre **Capítulos** no Menu Principal e revisita o Cap. 0
+- **THEN** ele joga o capítulo inteiro e pode melhorar o Rank exibido na lista
+- **AND** nenhum ponto de afinidade é somado ao seu save principal.
+
+---
+
 ### Requirement: Tela Inicial de Nome do Protagonista
 
 Ao clicar em **Novo Jogo**, o jogo DEVE exibir uma tela estilizada como "Crachá de Visitante — Open House PixelNeko Studios" onde o jogador digita o nome do protagonista (padrão pré-preenchido/sugerido: `Ren`, máximo ~16 caracteres, removendo espaços vazios extras).
+
+### Requisito: Apagar Saves nas Telas Salvar/Carregar
+Cada slot ocupado (Auto, Rápido e páginas 1–5) DEVE mostrar um botão **"Apagar"** no canto inferior direito; a tecla `Delete` sobre o slot faz o mesmo. Toda exclusão passa pela confirmação traduzida "Apagar este save? Esta ação não pode ser desfeita." e remove **só aquele arquivo**: desbloqueios e preferências (`persistent.*`) nunca são apagados por esta tela.
+
+#### Cenário: Apagar um save sem perder desbloqueios
+- **GIVEN** o jogador tem saves no slot 1 e preferências salvas
+- **WHEN** clica em "Apagar" no slot 1 e confirma com "Sim"
+- **THEN** o slot 1 passa a mostrar "Slot vazio"
+- **AND** os outros slots, o idioma e os toggles de acessibilidade permanecem iguais
+- **AND** "Não" fecha a confirmação sem apagar nada.
+
+---
+
+### Requirement: Menu Principal com Key Art, Continuar e Idioma (GAP-D5)
+
+O Menu Principal (`main_menu`) DEVE seguir a identidade editorial Mangá Moderno Colorido com composição assimétrica:
+1. **Coluna esquerda:** título estilizado, tag de versão e menu vertical contendo **Continuar** (ação nativa `Continue()`, desabilitada quando não há save), **Novo Jogo**, **Carregar**, **Preferências**, **Sobre** e **Sair** + seletor rápido de idioma (`PT-BR` / `EN` / `日本語`).
+2. **Coluna direita (Key Art / Vitrine das Mentoras):** exibição das sprites oficiais da **Yara** (`yara smug`) e da **Lia** (`lia excited`) sobre o fundo editorial, ancoradas na base para dar presença de elenco já na abertura.
+
+#### Scenario: Abertura do Menu Principal com ou sem saves
+- **GIVEN** que o jogador abre o jogo no Menu Principal
+- **WHEN** não existe nenhum save salvo
+- **THEN** o botão **Continuar** aparece desabilitado (`insensitive`) sem quebrar o layout
+- **AND** quando existe ao menos um save, clicar em **Continuar** carrega diretamente o save mais recente
+- **AND** Yara e Lia aparecem enquadradas à direita sem sobrepor os botões de navegação.

@@ -5,13 +5,14 @@
 define DEFAULT_PLAYER_NAME = "Ren"
 define MAX_PLAYER_NAME_LENGTH = 16
 define DEFAULT_ROLE_ID = "aspirante_zero"
-define DEFAULT_CHAPTER_LABEL = "CAP. 0 • OPEN HOUSE"
+define DEFAULT_CHAPTER_LABEL = _("CAP. 0 • OPEN HOUSE")
 
 ## 1. Estado Mutável por Playthrough (default = Save/Load e Rollback seguros)
 default player_name = DEFAULT_PLAYER_NAME
 default player_role_id = DEFAULT_ROLE_ID
 default player_role = "Aspirante Zero"
 default current_chapter_label = DEFAULT_CHAPTER_LABEL
+default show_vn_hud = False
 default known_mentors = []
 
 default affinity_points = {
@@ -26,15 +27,26 @@ default available_bond_events = []
 default challenge_mastery = {}
 default unlocked_notes = []
 
+## Resultado do último desafio concluído (preenchido por `dj_run_challenge`)
+default last_challenge_rank = None
+default last_challenge_delta = 0
+default last_challenge_failed_attempts = 0
+
+## Estado do Capítulo 0 (constantes CH00_* em game/chapters/ch00_prologue.rpy)
+default ch00_rank = RANK_B
+default ch00_lobby_focus = CH00_LOBBY_POSTER
+
 ## 2. Estado Persistente entre Playthroughs e Acessibilidade
 default persistent.unlocked_endings = set()
+## Menu rápido visível (variável padrão das telas do Ren'Py, movida para cá pela regra de estado)
+default quick_menu = True
 default persistent.show_affinity_toast = True
 default persistent.reduce_motion = False
 
 ## 3. Definições Imutáveis de Personagens (define)
-define mc = Character("[player_name]", color="#38BDF8")
-define yara = Character("Yara", color="#F472B6")
-define lia = Character("Lia", color="#FACC15")
+define mc = Character("[player_name]", color=DJ_CYAN)
+define yara = Character("Yara", color=DJ_PINK)
+define lia = Character("Lia", color=DJ_GOLD)
 define narrator = Character(None)
 
 ## 4. Metadados Imutáveis das Mentoras (para HUD e Toast)
@@ -51,11 +63,69 @@ transform hop:
     easein 0.08 yoffset -22
     easeout 0.08 yoffset 0
 
+transform dj_mini_portrait:
+    zoom 0.17
+
+transform dj_toast_slide:
+    on show:
+        xoffset 80
+        alpha 0.0
+        easeout 0.22 xoffset 0 alpha 1.0
+    on hide:
+        easein 0.20 xoffset 80 alpha 0.0
+
+transform dj_toast_fade:
+    on show:
+        alpha 0.0
+        linear 0.22 alpha 1.0
+    on hide:
+        linear 0.20 alpha 0.0
+
+transform dj_mentor_shake:
+    xoffset 0
+    linear 0.04 xoffset -10
+    linear 0.04 xoffset 10
+    linear 0.04 xoffset -8
+    linear 0.04 xoffset 8
+    linear 0.04 xoffset 0
+
+transform dj_row_static:
+    xoffset 0
+    yoffset 0
+    alpha 1.0
+
+transform dj_row_pass(delay=0.0, run_id=0):
+    alpha 0.25
+    xoffset -18
+    pause delay
+    parallel:
+        easeout 0.16 xoffset 0
+    parallel:
+        linear 0.16 alpha 1.0
+
+transform dj_row_fail(delay=0.0, run_id=0):
+    xoffset 0
+    pause delay
+    linear 0.04 xoffset -8
+    linear 0.04 xoffset 8
+    linear 0.04 xoffset -5
+    linear 0.04 xoffset 5
+    linear 0.04 xoffset 0
+
+transform dj_row_ssr_trash(delay=0.0, run_id=0):
+    xoffset 0
+    yoffset 0
+    pause delay
+    easein 0.08 yoffset 14 xoffset -8
+    linear 0.05 xoffset 8
+    linear 0.05 xoffset -6
+    easeout 0.12 yoffset 0 xoffset 0
+
 ## 6. Funções Auxiliares Conectadas aos Motores Python Puros
 init python:
     from engines.contracts import normalize_language
     from engines.glossary import DEFAULT_GLOSSARY, MangaDeckSession
-    from engines.progression import DEFAULT_PROGRESSION
+    from engines.progression import DEFAULT_PROGRESSION, RANK_A, RANK_B, RANK_S
     from engines.registry import DEFAULT_REGISTRY
 
     if persistent.unlocked_endings is None:
@@ -81,7 +151,11 @@ init python:
         if not (delta > 0 and persistent.show_affinity_toast):
             return
         display = MENTOR_DISPLAY_NAMES.get(char_id, char_id.title())
-        message = "{} +{} ♪".format(display, delta)
+        _emit_affinity_toast("{} +{} ♪".format(display, delta))
+
+    def _emit_affinity_toast(message):
+        if not (message and persistent.show_affinity_toast):
+            return
         if renpy.has_screen("affinity_toast"):
             renpy.show_screen("affinity_toast", message=message)
         else:
@@ -125,15 +199,39 @@ init python:
 
         return new_points
 
-    def record_challenge_completion(challenge_id, mentor_id, max_hint_tier):
+    def record_challenge_completion(challenge_id, mentor_ids, max_hint_tier):
+        """Registra Maestria anti-farm e distribui a afinidade entre uma ou mais mentoras."""
+        previous_awarded = int(
+            challenge_mastery.get(challenge_id, {}).get("affinity_awarded", 0)
+        )
         rank, affinity_delta, updated = DEFAULT_PROGRESSION.apply_challenge_mastery(
             challenge_mastery=challenge_mastery,
             challenge_id=challenge_id,
             max_hint_tier=max_hint_tier,
         )
         challenge_mastery[challenge_id] = updated
-        if affinity_delta > 0 and mentor_id:
-            add_affinity(mentor_id, affinity_delta, show_toast=True)
+
+        if isinstance(mentor_ids, str):
+            targets = (mentor_ids,) if mentor_ids else ()
+        elif mentor_ids:
+            targets = tuple(mentor_ids)
+        elif DEFAULT_REGISTRY.has(challenge_id):
+            targets = DEFAULT_REGISTRY.get(challenge_id).definition.effective_reward_mentors
+        else:
+            targets = ()
+
+        grants = DEFAULT_PROGRESSION.distribute_challenge_affinity(
+            targets, affinity_delta, previous_awarded=previous_awarded
+        )
+        toast_parts = []
+        for target_id, points in grants.items():
+            add_affinity(target_id, points, show_toast=False)
+            display = MENTOR_DISPLAY_NAMES.get(target_id, target_id.title())
+            toast_parts.append("{} +{}".format(display, points))
+
+        if toast_parts:
+            _emit_affinity_toast(" • ".join(toast_parts) + " ♪")
+
         return rank, affinity_delta
 
     def unlock_note(note_id):

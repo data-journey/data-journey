@@ -57,13 +57,17 @@ data-journey/
 ### 4. Padrão de Estado do Jogador
 
 - Usar `default` do Ren'Py em `game/state/player_state.rpy` (conforme `openspec/specs/progression-and-affinity/spec.md`) para que o sistema nativo de Save/Load e Rollback do Ren'Py funcione automaticamente sem código extra:
-  - `default player_name = "Ren"` *(editável pelo jogador no início do Cap. 0)*
-  - `default player_role = "Aspirante Zero"`
+  - `default player_name = DEFAULT_PLAYER_NAME` (`"Ren"`) *(editável pelo jogador no início do Cap. 0)*
+  - `default player_role_id = DEFAULT_ROLE_ID` e `default player_role = "Aspirante Zero"` (id estável + título PT-BR para saves antigos)
+  - `default current_chapter_label = DEFAULT_CHAPTER_LABEL` (marcado com `_()` e exibido com `!t`)
+  - `default show_vn_hud = False` e `default known_mentors = []` (HUD sem spoiler)
   - `default affinity_points = {"yara": 0, "lia": 0, "dba": 0, "analytics": 0}`
-  - `default completed_bond_events = []`
+  - `default completed_bond_events = []` e `default available_bond_events = []`
   - `default challenge_mastery = {}`
   - `default unlocked_notes = []`
-  - `persistent.unlocked_endings = set()`
+  - `default last_challenge_rank = None`, `default last_challenge_delta = 0`, `default last_challenge_failed_attempts = 0` (resultado do último desafio, preenchido por `dj_run_challenge`)
+  - `default ch00_rank = RANK_B` e `default ch00_lobby_focus = CH00_LOBBY_POSTER` (estado do Cap. 0)
+  - `persistent.unlocked_endings = set()`, `persistent.show_affinity_toast = True`, `persistent.reduce_motion = False`
 
 ### 5. Placeholders com Nomenclatura Definitiva
 
@@ -77,7 +81,7 @@ data-journey/
 - **Risco:** Quebra de caracteres japoneses ou inconsistência de validação entre PT-BR, EN e JA.
   - **Mitigação:** Fonte `M PLUS 1p` desde o Dia 1, strings de UI em `_("...")` + `game/tl/`, identificadores técnicos sempre em Inglês simples (`rarity`, `"LOCK_SSR"`, `"KEEP"`, `"SELL"`).
 - **Risco:** Escopo do Capítulo 0 crescer demais antes de ficar jogável.
-  - **Mitigação:** MoSCoW rígido (~10–12 min, 4 painéis Guia Mangá, 1 desafio visual, placeholders substituíveis).
+  - **Mitigação:** MoSCoW rígido (~10–15 min, 4 painéis Guia Mangá, 1 desafio visual, placeholders substituíveis).
 
 ## Game Design Review (Gate 2A — Aprovado em 2026-12-22)
 

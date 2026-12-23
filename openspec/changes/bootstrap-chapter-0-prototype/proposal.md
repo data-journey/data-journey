@@ -27,5 +27,10 @@ Esta mudança estabelece a fundação do projeto **Data Journey** no Ren'Py e en
 
 ## Capacidades impactadas
 
-- **Nova capacidade (delta):** `chapter-0-prologue`
-- **Referências vivas utilizadas:** `narrative-and-characters`, `chapter-gameplay-loop`, `learning-curriculum`, `in-game-tech-engines`, `manga-assets-pipeline`
+- **Novas capacidades (delta specs em `specs/`):**
+  - `chapter-0-prologue` (`spec.md` + `beat-sheet.md`) — Visão narrativa e 4 batidas do Prólogo
+  - `ch00-ui-screens` — Contrato técnico/visual das 5 telas interativas da Fase 3 (`3.1` → `3.6`)
+  - `ch00-prologue-script` — Requisitos do roteiro PT-BR, *Voice Cards* e revisão *Anti-AI-Slop* (`4.2`)
+  - `ch00-qa-gate` — Protocolo automatizado + 7 testes manuais do Gate 3A (`4.3`)
+  - `ch00-m1-demo-release` — Polimento, playtest cego, pós-*script-freeze* EN/JA + VOICEVOX e build M1 no itch.io (`4.4` → `4.5`)
+- **Referências vivas utilizadas:** `game-concept`, `narrative-and-characters`, `progression-and-affinity`, `chapter-gameplay-loop`, `learning-curriculum`, `in-game-tech-engines`, `ui-ux-wireframes`, `manga-assets-pipeline`

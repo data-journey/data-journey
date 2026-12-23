@@ -3,7 +3,7 @@
 Matches `openspec/specs/progression-and-affinity/spec.md`.
 """
 
-from typing import Dict, Iterable, List, Optional, Tuple
+from collections.abc import Iterable
 
 from engines.contracts import (
     DEFAULT_LANGUAGE,
@@ -22,7 +22,7 @@ RANK_S = "S"
 RANK_A = "A"
 RANK_B = "B"
 NO_HINT_TIER = 0
-MEDIUM_HINT_TIERS: Tuple[int, ...] = (1, 2)
+MEDIUM_HINT_TIERS: tuple[int, ...] = (1, 2)
 
 ROLE_ASPIRANTE_ZERO = "aspirante_zero"
 ROLE_PRE_SELECIONADO = "pre_selecionado"
@@ -34,7 +34,7 @@ ROLE_EFETIVADO_JUNIOR = "efetivado_junior"
 KEY_RANK = "rank"
 KEY_AFFINITY_AWARDED = "affinity_awarded"
 
-BOND_RANK_THRESHOLDS: Tuple[Tuple[int, int, Dict[str, str]], ...] = (
+BOND_RANK_THRESHOLDS: tuple[tuple[int, int, dict[str, str]], ...] = (
     (
         0,
         0,
@@ -91,7 +91,7 @@ BOND_RANK_THRESHOLDS: Tuple[Tuple[int, int, Dict[str, str]], ...] = (
     ),
 )
 
-PLAYER_ROLES: Dict[str, Dict[str, str]] = {
+PLAYER_ROLES: dict[str, dict[str, str]] = {
     ROLE_ASPIRANTE_ZERO: {
         LANG_PT_BR: "Aspirante Zero",
         LANG_EN: "Zero-Exp Applicant",
@@ -124,8 +124,9 @@ PLAYER_ROLES: Dict[str, Dict[str, str]] = {
     },
 }
 
-MASTERY_ORDER: Dict[str, int] = {RANK_B: 1, RANK_A: 2, RANK_S: 3}
-MASTERY_AFFINITY_CAP: Dict[str, int] = {RANK_B: 1, RANK_A: 2, RANK_S: 2}
+MASTERY_ORDER: dict[str, int] = {RANK_B: 1, RANK_A: 2, RANK_S: 3}
+MASTERY_AFFINITY_CAP: dict[str, int] = {RANK_B: 1, RANK_A: 2, RANK_S: 2}
+FULL_PROGRESS_BAR: tuple[int, int] = (1, 1)
 
 
 class ProgressionService:
@@ -141,7 +142,7 @@ class ProgressionService:
         return achieved_rank
 
     def get_bond_rank_title(
-        self, rank: int, language: Optional[str] = DEFAULT_LANGUAGE
+        self, rank: int, language: str | None = DEFAULT_LANGUAGE
     ) -> str:
         """Return the localized display title for a Bond Rank [0..5]."""
         for rank_level, _, localized_titles in BOND_RANK_THRESHOLDS:
@@ -150,13 +151,13 @@ class ProgressionService:
         return resolve_localized(BOND_RANK_THRESHOLDS[MIN_BOND_RANK][2], language)
 
     def get_role_title(
-        self, role_id: str, language: Optional[str] = DEFAULT_LANGUAGE
+        self, role_id: str, language: str | None = DEFAULT_LANGUAGE
     ) -> str:
         """Return the localized display title for a player career role ID."""
         localized_titles = PLAYER_ROLES.get(role_id, PLAYER_ROLES[ROLE_ASPIRANTE_ZERO])
         return resolve_localized(localized_titles, language)
 
-    def points_to_next_rank(self, points: int) -> Optional[int]:
+    def points_to_next_rank(self, points: int) -> int | None:
         """Return points remaining to the next Bond Rank, or None if already at MAX_BOND_RANK."""
         safe_points = max(MIN_AFFINITY_POINTS, int(points))
         current_rank = self.get_bond_rank(safe_points)
@@ -169,6 +170,53 @@ class ProgressionService:
                 return max(MIN_AFFINITY_POINTS, required_points - safe_points)
         return None
 
+    def _required_points(self, rank_level: int) -> int:
+        """Points needed to reach `rank_level` according to BOND_RANK_THRESHOLDS."""
+        for level, required_points, _ in BOND_RANK_THRESHOLDS:
+            if level == rank_level:
+                return required_points
+        return MIN_AFFINITY_POINTS
+
+    def rank_progress(self, points: int) -> tuple[int, int]:
+        """Return (points earned inside the current rank, points the rank spans) for a progress bar.
+
+        At MAX_BOND_RANK the bar is full: both values are equal and greater than zero.
+        """
+        safe_points = max(MIN_AFFINITY_POINTS, int(points))
+        current_rank = self.get_bond_rank(safe_points)
+        if current_rank >= MAX_BOND_RANK:
+            return FULL_PROGRESS_BAR
+        floor_points = self._required_points(current_rank)
+        ceiling_points = self._required_points(current_rank + 1)
+        return safe_points - floor_points, ceiling_points - floor_points
+
+    def max_challenge_affinity(self) -> int:
+        """Highest affinity a single challenge can ever award (anti-farm cap shown in the UI)."""
+        return max(MASTERY_AFFINITY_CAP.values())
+
+    def distribute_challenge_affinity(
+        self,
+        mentor_ids: Iterable[str],
+        affinity_delta: int,
+        previous_awarded: int = 0,
+    ) -> dict[str, int]:
+        """Distribute newly earned challenge affinity points round-robin across reward mentors.
+
+        Guarantees that earning Rank B (+1) then upgrading via Replay to Rank S (+1)
+        produces the exact same per-mentor totals as achieving Rank S on the first try.
+        """
+        mentors = [m for m in mentor_ids if m]
+        safe_delta = max(0, int(affinity_delta))
+        if not mentors or safe_delta == 0:
+            return {}
+
+        start_index = max(0, int(previous_awarded))
+        grants: dict[str, int] = {}
+        for step in range(safe_delta):
+            target = mentors[(start_index + step) % len(mentors)]
+            grants[target] = grants.get(target, 0) + 1
+        return grants
+
     def newly_unlocked_bond_events(
         self,
         char_id: str,
@@ -176,7 +224,7 @@ class ProgressionService:
         new_points: int,
         completed_events: Iterable[str] = (),
         available_events: Iterable[str] = (),
-    ) -> List[str]:
+    ) -> list[str]:
         """Return Bond Event IDs newly unlocked when crossing rank thresholds."""
         old_rank = self.get_bond_rank(old_points)
         new_rank = self.get_bond_rank(new_points)
@@ -185,10 +233,10 @@ class ProgressionService:
 
         already_known = set(completed_events) | set(available_events)
         first_rank = max(FIRST_UNLOCKABLE_BOND_RANK, old_rank + 1)
-        unlocked_events: List[str] = []
+        unlocked_events: list[str] = []
 
         for rank_level in range(first_rank, new_rank + 1):
-            event_id = "{}_bond_{}".format(char_id, rank_level)
+            event_id = f"{char_id}_bond_{rank_level}"
             if event_id not in already_known:
                 unlocked_events.append(event_id)
         return unlocked_events
@@ -204,10 +252,10 @@ class ProgressionService:
 
     def apply_challenge_mastery(
         self,
-        challenge_mastery: Dict[str, Dict[str, object]],
+        challenge_mastery: dict[str, dict[str, object]],
         challenge_id: str,
         max_hint_tier: int,
-    ) -> Tuple[str, int, Dict[str, object]]:
+    ) -> tuple[str, int, dict[str, object]]:
         """Update mastery record and compute non-farmable affinity delta for a challenge.
 
         Invariants:
@@ -219,7 +267,7 @@ class ProgressionService:
         previous_record = challenge_mastery.get(challenge_id)
 
         if not previous_record:
-            initial_record: Dict[str, object] = {
+            initial_record: dict[str, object] = {
                 KEY_RANK: achieved_rank,
                 KEY_AFFINITY_AWARDED: achieved_cap,
             }
@@ -232,7 +280,7 @@ class ProgressionService:
 
         target_cap = MASTERY_AFFINITY_CAP[best_rank]
         affinity_delta = max(0, target_cap - previous_awarded)
-        updated_record: Dict[str, object] = {
+        updated_record: dict[str, object] = {
             KEY_RANK: best_rank,
             KEY_AFFINITY_AWARDED: previous_awarded + affinity_delta,
         }
@@ -246,15 +294,15 @@ def get_bond_rank(points: int) -> int:
     return DEFAULT_PROGRESSION.get_bond_rank(points)
 
 
-def get_bond_rank_title(rank: int, language: Optional[str] = DEFAULT_LANGUAGE) -> str:
+def get_bond_rank_title(rank: int, language: str | None = DEFAULT_LANGUAGE) -> str:
     return DEFAULT_PROGRESSION.get_bond_rank_title(rank, language)
 
 
-def get_role_title(role_id: str, language: Optional[str] = DEFAULT_LANGUAGE) -> str:
+def get_role_title(role_id: str, language: str | None = DEFAULT_LANGUAGE) -> str:
     return DEFAULT_PROGRESSION.get_role_title(role_id, language)
 
 
-def points_to_next_rank(points: int) -> Optional[int]:
+def points_to_next_rank(points: int) -> int | None:
     return DEFAULT_PROGRESSION.points_to_next_rank(points)
 
 
@@ -264,7 +312,7 @@ def newly_unlocked_bond_events(
     new_points: int,
     completed_events: Iterable[str] = (),
     available_events: Iterable[str] = (),
-) -> List[str]:
+) -> list[str]:
     return DEFAULT_PROGRESSION.newly_unlocked_bond_events(
         char_id, old_points, new_points, completed_events, available_events
     )
@@ -275,10 +323,10 @@ def compute_mastery_rank(max_hint_tier: int) -> str:
 
 
 def apply_challenge_mastery(
-    challenge_mastery: Dict[str, Dict[str, object]],
+    challenge_mastery: dict[str, dict[str, object]],
     challenge_id: str,
     max_hint_tier: int,
-) -> Tuple[str, int, Dict[str, object]]:
+) -> tuple[str, int, dict[str, object]]:
     return DEFAULT_PROGRESSION.apply_challenge_mastery(
         challenge_mastery, challenge_id, max_hint_tier
     )
