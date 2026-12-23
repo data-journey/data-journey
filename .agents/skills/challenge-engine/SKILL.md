@@ -71,6 +71,8 @@ game/engines/
     shared/        tokens de código sobre `items` e destaque de sintaxe
     <desafio>/     1 pasta por tipo de desafio (ex.: backpack_filter, loop_sum, fix_functions)
     training_extras/  variantes só de conteúdo para o modo treino
+  screenplay/    o roteiro: TODAS as falas dos desafios, 1 arquivo por capítulo (chapter_00.py, training.py)
+                 + lines.py (say/line/step/walkthrough/ChallengeLines)
   registry.py    só monta o catálogo (composição) e o mapa modo → tela
 ```
 
@@ -79,17 +81,17 @@ Cada pasta de desafio separa as responsabilidades em módulos pequenos, nesta or
 | Módulo | Responsabilidade única |
 |---|---|
 | `rules.py` | vocabulário: ids de opção/slot/linha, códigos `ERR_*`, prioridade de erros, mentora por erro, funções puras de simulação |
-| `content.py` | conteúdo do capítulo: `ChallengeDefinition`, dicas, passo a passo, falas, rascunho inicial, variante padrão |
+| `content.py` | monta o desafio: `ChallengeDefinition` (ids, mentora, Maestria) e variante padrão, plugando os textos do roteiro (`engines/screenplay/`); nenhum texto escrito aqui |
 | `variant.py` | (se o tipo aceita variantes) o dataclass de conteúdo que o motor recebe |
 | `engine.py` | `XxxEngine(BaseChallengeEngine)`: só avaliação e diagnóstico |
 | `session.py` | `XxxSession(ChallengeSessionBase)`: só as ações de edição da tela e o rascunho |
 
-Regras: arquivo novo de desafio nunca vai solto na raiz de `game/engines/`; um módulo com motor **e** sessão **e** textos é uma god class em formação, então divida. Estado que tem regras próprias (ex.: o passo a passo) vira uma classe pequena em `core/` composta na Session, não mais métodos na base. Serviço também: um serviço por responsabilidade, dentro de uma pasta `services/` (ex.: `progression/services/` tem `MasteryService`, `AffinityRewardService`, `BondService`), nunca um serviço único que cresce com tudo. O `tools/repo_rules.py` exige um teste importando cada módulo (caminho com pontos, ex.: `engines.core.walkthrough`).
+Regras: arquivo novo de desafio nunca vai solto na raiz de `game/engines/`; um módulo com motor **e** sessão **e** textos é uma god class em formação, então divida. Estado que tem regras próprias (ex.: o passo a passo) vira uma classe pequena em `core/` composta na Session, não mais métodos na base. Serviço também: um serviço por responsabilidade, dentro de uma pasta `services/` (ex.: `progression/services/` tem `MasteryService`, `AffinityRewardService`, `BondService`), nunca um serviço único que cresce com tudo. **Falas só no roteiro:** todo texto mostrado ao jogador num desafio (título, enunciado, fala antes do 1º teste, dicas 1–3, passo a passo, reação por erro e de aprovação) vai num `ChallengeLines` em `game/engines/screenplay/<capitulo>.py`, na ordem da tela. Fala com dono usa `say(MENTOR_X, pt_br=..., en=..., ja=...)` (a tag "Lia: "/"リア：" é gerada); texto sem dono usa `line(...)`; o passo a passo é `walkthrough(step(foco, ...), ...)`, que numera "Passo N —" sozinho. Extra de treino reaproveita a fala do capítulo por referência (`LOOP_SUM.feedback[ERR_X]`), nunca por cópia. `tests/test_screenplay.py` barra idioma faltando e erro sem fala. O `tools/repo_rules.py` exige um teste importando cada módulo (caminho com pontos, ex.: `engines.core.walkthrough`).
 
 ## 3. Receita para um desafio novo
 
 1. Spec aprovado (seção 1) na mudança ativa.
-2. Pasta `game/engines/challenges/<desafio>/` (seção 2.1). Constantes nomeadas em `rules.py` (`ERR_*`, opções) e `content.py` (`CHALLENGE_ID_*`, textos). Zero string ou número mágico.
+2. Pasta `game/engines/challenges/<desafio>/` (seção 2.1). Constantes nomeadas em `rules.py` (`ERR_*`, opções) e `content.py` (`CHALLENGE_ID_*`); os textos vão no roteiro `game/engines/screenplay/<capitulo>.py`. Zero string ou número mágico.
 3. Motor `XxxEngine(BaseChallengeEngine)` 100% Python puro em `engine.py`: avaliação determinística, um código de erro por modo de falha, prioridade de erros em tupla, mentora/expressão por erro em dict de despacho.
 4. Session `XxxSession(ChallengeSessionBase)` em `session.py`: só as ações de edição do desafio (ciclar, mover, escolher linha…) e o rascunho; marque edição com `self._mark_dirty()`.
 5. Registro + modo → tela em `game/engines/registry.py`.

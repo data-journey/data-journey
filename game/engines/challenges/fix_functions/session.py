@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from engines.challenges.fix_functions.content import FILE_LABEL_FIX_FUNCTIONS, PRETEST_MESSAGE
+from engines.challenges.fix_functions.content import FILE_LABEL_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
 from engines.challenges.fix_functions.rules import (
     BUG_LINES,
@@ -39,6 +39,7 @@ from engines.core.mentors import (
     MENTOR_YARA,
 )
 from engines.core.session_base import ChallengeSessionBase
+from engines.screenplay.chapter_00 import FIX_FUNCTIONS
 
 
 class FixFunctionsSession(ChallengeSessionBase):
@@ -61,7 +62,7 @@ class FixFunctionsSession(ChallengeSessionBase):
         return HINT_MENTOR_DISPATCH[tier]
 
     def pretest_panel(self) -> tuple[str, str, dict[str, str]]:
-        return MENTOR_YARA, EXPR_SMUG, PRETEST_MESSAGE
+        return MENTOR_YARA, EXPR_SMUG, FIX_FUNCTIONS.pretest
 
     def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
         self.open_line_id = None

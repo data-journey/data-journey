@@ -18,6 +18,7 @@ Toda decisão criativa, técnica e de escopo vive em **`openspec/`**:
 - Leia `openspec/config.yaml` e os specs relevantes em `openspec/specs/` antes de propor ou implementar mudanças.
 - Acompanhe a mudança ativa em `openspec/changes/<change>/` (`proposal.md`, `design.md`, `specs/`, `tasks.md`).
 - **Doc-Sync obrigatório:** qualquer alteração aprovada de design, narrativa, sistema ou arquitetura deve ser sincronizada no `openspec/` no mesmo turno.
+- **Manual humano (`docs/`):** explica como o projeto funciona e traz as receitas (roteiro, micro-engine, capítulos). Mudou um *como fazer* (pasta, peça ou passo de receita)? Atualize o guia de `docs/` no mesmo commit.
 
 ---
 
@@ -46,7 +47,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
   - `game/state/` -> todas as variáveis mutáveis em `default` (Save/Load e rollback seguros); `define` apenas para constantes e objetos `Character(...)`; `persistent.*` para desbloqueios globais.
   - `game/chapters/` -> apenas narrativa, escolhas, chamadas de telas e atualizações de estado.
   - `game/screens/` -> apenas UI em Ren'Py Screen Language (com listas explícitas de parâmetros e sem computação pesada durante renderização).
-  - `game/engines/` -> lógica **100% Python puro** (validadores, runners AST seguros, `sqlite3`/camada DuckDB, mock HTTP offline, simuladores de DAG e PySpark), sem dependência de `renpy.*` e testável via `unittest`/`pytest`. Organizado em pastas por responsabilidade: `core/` (contratos e bases), `data/` (datasets e glossário), `progression/` (`services/` com 1 serviço por responsabilidade: Maestria, divisão de pontos, vínculo e treino; `roles.py` com o catálogo de cargos), `challenges/<desafio>/` (1 pasta por desafio: `rules`, `content`, `variant`, `engine`, `session`) e `challenges/shared/`; `registry.py` só compõe. Nenhum módulo solto na raiz de `engines/`.
+  - `game/engines/` -> lógica **100% Python puro** (validadores, runners AST seguros, `sqlite3`/camada DuckDB, mock HTTP offline, simuladores de DAG e PySpark), sem dependência de `renpy.*` e testável via `unittest`/`pytest`. Organizado em pastas por responsabilidade: `core/` (contratos e bases), `data/` (datasets e glossário), `progression/` (`services/` com 1 serviço por responsabilidade: Maestria, divisão de pontos, vínculo e treino; `roles.py` com o catálogo de cargos), `challenges/<desafio>/` (1 pasta por desafio: `rules`, `content`, `variant`, `engine`, `session`) e `challenges/shared/`; `screenplay/` é o roteiro (1 arquivo por capítulo com todas as falas dos desafios: título, enunciado, dicas, passo a passo e reações, cada fala com quem fala via `say(...)`); `registry.py` só compõe. Nenhum módulo solto na raiz de `engines/`.
 - **Zero dependências externas pesadas:** nunca exigir JVM, Docker, banco externo ou binários C++ obrigatórios para o jogador.
 - **Datasets Canônicos:** reutilizar consistentemente as 5 tabelas de *Starlight Chronicles* (`items`, `players`, `banners`, `summons`, `server_events`) do Arco 0 ao Arco 6.
 

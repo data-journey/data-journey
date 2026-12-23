@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from engines.challenges.fix_functions.content import FEEDBACK_MESSAGES, FIX_FUNCTIONS_DEFINITION
+from engines.challenges.fix_functions.content import FIX_FUNCTIONS_DEFINITION
 from engines.challenges.fix_functions.rules import (
     CORRECT_CHOICES,
     ERR_INVALID_CHOICES,
@@ -39,6 +39,7 @@ from engines.core.mentors import (
 )
 from engines.data.datasets import CH00_BACKPACK_ITEMS
 from engines.progression.services.mastery import RANK_A, RANK_S, compute_mastery_rank
+from engines.screenplay.chapter_00 import FIX_FUNCTIONS
 
 
 class FixFunctionsEngine(BaseChallengeEngine):
@@ -100,7 +101,7 @@ class FixFunctionsEngine(BaseChallengeEngine):
             error_code=None if passed else code,
             mentor_id=mentor_id,
             mentor_expression=expression,
-            feedback_message=resolve_localized(FEEDBACK_MESSAGES[code], language),
+            feedback_message=resolve_localized(FIX_FUNCTIONS.feedback[code], language),
             mastery_rank=None,
         )
 

@@ -172,6 +172,4 @@ def newly_unlocked_bond_events(
     completed_events: Iterable[str] = (),
     available_events: Iterable[str] = (),
 ) -> list[str]:
-    return DEFAULT_BOND.newly_unlocked_bond_events(
-        char_id, old_points, new_points, completed_events, available_events
-    )
+    return DEFAULT_BOND.newly_unlocked_bond_events(char_id, old_points, new_points, completed_events, available_events)

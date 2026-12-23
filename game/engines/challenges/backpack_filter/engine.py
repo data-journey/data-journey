@@ -185,7 +185,6 @@ class BackpackFilterEngine(BaseChallengeEngine):
         )
 
 
-
 DEFAULT_ENGINE = BackpackFilterEngine()
 
 
