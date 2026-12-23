@@ -5,7 +5,7 @@ All table/column identifiers and action tokens stay in plain English across all
 UI languages (PT-BR, EN, JA).
 """
 
-from typing import Any, Dict, List
+from typing import Any
 
 TABLE_ITEMS = "items"
 
@@ -18,7 +18,7 @@ ACTION_LOCK_SSR = "LOCK_SSR"
 ACTION_KEEP = "KEEP"
 ACTION_SELL = "SELL"
 
-CH00_BACKPACK_ITEMS: List[Dict[str, Any]] = [
+CH00_BACKPACK_ITEMS: list[dict[str, Any]] = [
     {
         "item_id": 101,
         "item_name": "Broken Wooden Stick",

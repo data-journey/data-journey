@@ -14,18 +14,26 @@
 - [x] 2A.3 **Rodada 3:** Fechar Mini-Guia de Estilo Visual (Mangá Moderno Colorido + `M PLUS 1p` + pipeline de sprites por IA consistente) + Inventário Fechado de Assets do Cap. 0 (`manga-assets-pipeline/spec.md`) + **Game Design Review Completa (Gate 2A — APROVADO!)**.
 
 ## Fase 2B — Ambiente e Esqueleto do Projeto Ren'Py (Após Gate 2A) — GATE 2B APROVADO!
-- [x] 2.1 Verificar/instalar o **Ren'Py SDK (8.6.2)** na máquina do criador e confirmar que o launcher abre o projeto `data-journey` + passa em `renpy lint` com 0 erros/avisos *(pendente apenas baixar `MPLUS1p-Regular.ttf`/`Bold.ttf` para `game/fonts/` para exibir kanji/kana de `JA`)*.
+- [x] 2.1 Verificar/instalar o **Ren'Py SDK (8.6.2)** na máquina do criador e confirmar que o launcher abre o projeto `data-journey` + passa em `renpy lint` com 0 erros/avisos *(fontes `MPLUS1p-Regular/Bold.ttf` e `JetBrainsMono-Regular.ttf` instaladas em `game/fonts/` com `OFL-*.txt`)*.
 - [x] 2.2 Criar a estrutura de diretórios `game/` conforme o `design.md` (`state/`, `chapters/`, `screens/`, `engines/`, `images/`, `audio/voice/`, `fonts/`, `tl/`) + `CREDITS.md` + `options.rpy`, `gui.rpy`, `screens.rpy`, `script.rpy` e `images/placeholders.rpy`.
 - [x] 2.3 Configurar suporte à fonte CJK+Latin (`M PLUS 1p` com fallback seguro `DejaVuSans.ttf`), i18n (PT-BR, EN, JA em `game/tl/`), acessibilidade e `config.auto_voice` para vozes em japonês.
 - [x] 2.4 Implementar `game/state/player_state.rpy` + `game/engines/progression.py` (com testes unitários de Ranks 0–5, Bond Events e anti-farm) conforme o contrato de `progression-and-affinity/spec.md`.
 
-## Fase 3 — Sistemas Centrais Mínimos (MVP)
-- [ ] 3.1 Criar a tela `game/screens/manga_panel.rpy` para exibir painéis explicativos estilo *Guia Mangá*.
-- [ ] 3.2 Criar a tela `game/screens/notebook_glossary.rpy` ("Caderno do Estagiário") acessível durante o jogo e nos desafios.
-- [x] 3.3 Implementar o motor inicial `game/engines/backpack_filter_engine.py` em Python puro (contrato `ChallengeDefinition`/`ChallengeResult`, validação das regras clicáveis, feedback localizado PT-BR/EN/JA e 3 níveis de dica) e testes unitários em `tests/` (15/15 passando).
-- [ ] 3.4 Criar a tela `game/screens/laptop_challenge.rpy` ("Notebook do Estagiário") com montador visual de regras clicáveis integrado ao motor e às dicas progressivas em 3 níveis.
+## Fase 3 — Sistemas Centrais Mínimos (MVP — Spec: `specs/ch00-ui-screens/spec.md`)
+- [x] 3.1 Criar `game/screens/vn_hud.rpy` (HUD superior estilo RPG/Persona controlado por `show_vn_hud` + screen dedicada `affinity_toast` no canto superior direito) e `game/screens/name_badge.rpy` (Crachá de Visitante com confirmação por clique e tecla `Enter`).
+- [x] 3.2 Criar `game/screens/manga_panel.rpy` conectado ao `MangaDeckSession` (`game/engines/glossary.py`, com modo `is_overlay=True` em `zorder 130` usando `Hide`) para exibir os 4 painéis explicativos estilo *Guia Mangá*.
+- [x] 3.3 Implementar o motor `BackpackFilterEngine` + `BackpackFilterSession` (com rascunho Twist `SR`, `active_mentor_panel`, `should_shake_mentor`), `BaseChallengeEngine`, `ChallengeRegistry`, `GlossaryCatalog` (padrão conceitual anti-vazamento), `MangaDeckSession` e `ProgressionService` em Python puro + 25 testes unitários em `tests/`.
+- [x] 3.4 Criar `game/screens/notebook_glossary.rpy` ("Caderno do Estagiário" em 3 abas) como sobreposição modal (`zorder 120`, `Show`/`Hide` e nunca `ShowMenu`) preservando 100% do rascunho quando aberto dentro de um desafio ou replay.
+- [x] 3.5 Criar `game/screens/laptop_challenge.rpy` ("Notebook do Estagiário") conectado ao `BackpackFilterSession` (blocos clicáveis com `◀ ▶` e `▲ ▼`, coluna `Esperado` + `Saída` + `✓ PASS`/`✗ FAIL`, mini-retrato reativo com shake acessível, rótulo honesto de dica e modo seguro `is_replay` em `zorder 115`).
+- [x] 3.6 Sincronizar novas strings `_("...")` das telas em `game/tl/english/common.rpy` e `game/tl/japanese/common.rpy` e validar no **Ren'Py Lint** com 0 erros/avisos *(21 telas, 57 falas, média de 15,1 palavras/bloco — 100% limpo!)*.
 
-## Fase 4 — Capítulo 0 Jogável e Placeholders
-- [ ] 4.1 Adicionar placeholders padronizados para cenários, sprites da Sênior e painel estilo mangá do Prólogo.
-- [ ] 4.2 Escrever o roteiro completo de `game/chapters/ch00_prologue.rpy` seguindo o loop em 4 batidas (Perrengue -> Explicação -> Desafio -> Recompensa/Afinidade).
-- [ ] 4.3 Jogar o Capítulo 0 de ponta a ponta no Ren'Py, testar erros/dicas/save-load e registrar ajustes para o Arco 1 (Python).
+## Fase 4A — Capítulo 0 Jogável em PT-BR e QA Gate (Gate 3A — Specs: `ch00-prologue-script` + `ch00-qa-gate`)
+- [x] 4.1 Placeholders padronizados criados em `game/images/placeholders.rpy` (2 cenários, 6 expressões Yara, 5 expressões Lia e 4 painéis Guia Mangá).
+- [x] 4.2 Escrever o roteiro completo de `game/chapters/ch00_prologue.rpy` em PT-BR conforme `specs/ch00-prologue-script/spec.md` (4 batidas de `beat-sheet.md` + pausa navegável de encerramento + revisão obrigatória *Anti-AI-Slop* da skill `storytelling-dialogue`).
+- [ ] 4.3 Executar QA Gate completo conforme `specs/ch00-qa-gate/spec.md`: `unittest` (25/25 OK) + `renpy lint` + checklist manual `QA-01` a `QA-07` no Ren'Py Launcher.
+  - *Fix parcial:* `ch00_rank` tem um único `default` (ainda `"B"` em `game/chapters/ch00_prologue.rpy`; mover para `game/state/` com `RANK_B` em GAP-A6). Revalidar Save/Load e rollback em volta do desafio.
+  - *Bloqueada por:* `openspec/changes/fix-ch00-session1-gaps/` (issues GAP-A1..E5 da auditoria da Sessão 1).
+
+## Fase 4B — Polimento de Demo Pública M1 (Gate 3B — Spec: `specs/ch00-m1-demo-release/spec.md`)
+- [ ] 4.4 Instalar fonte `M PLUS 1p` em `game/fonts/`, adicionar BGM/SFX livres de direitos (registrados em `CREDITS.md`) e rodar playtest cego (2–5 iniciantes) validando as métricas do *Fun Risk* (`game-concept/spec.md`).
+- [ ] 4.5 Após congelamento do roteiro (*script freeze*): traduzir `ch00_prologue.rpy` para EN e JA, adicionar clipes curtos de voz JP (VOICEVOX com créditos em `CREDITS.md`) e testar build empacotado fora do ambiente dev antes de publicar o **M1 no itch.io**.

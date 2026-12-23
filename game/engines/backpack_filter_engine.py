@@ -5,9 +5,10 @@
   UI logic stays flat, readable, constant-driven, and unit-tested outside Ren'Py.
 """
 
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from collections.abc import Callable, Sequence
+from typing import Any
 
-from engines.base import BaseChallengeEngine, MAX_HINT_TIER
+from engines.base import MAX_HINT_TIER, BaseChallengeEngine
 from engines.contracts import (
     DEFAULT_LANGUAGE,
     LANG_EN,
@@ -40,6 +41,7 @@ MENTOR_LIA = "lia"
 
 EXPR_BLUSH = "blush"
 EXPR_EXPLAINING = "explaining"
+EXPR_GRIN = "grin"
 EXPR_HAPPY = "happy"
 EXPR_PANIC = "panic"
 EXPR_SHOCK = "shock"
@@ -55,6 +57,11 @@ COND_ELSE = "ELSE"
 KEYWORD_IF = "IF"
 KEYWORD_ELIF = "ELIF"
 KEYWORD_ELSE = "ELSE"
+
+ROW_ANIM_NONE = "none"
+ROW_ANIM_PASS = "pass"
+ROW_ANIM_FAIL = "fail"
+ROW_ANIM_SSR_TRASH = "ssr_trash"
 
 ACTION_NONE = "NONE"
 ACTION_PENDING = "—"
@@ -74,7 +81,7 @@ ERR_WRONG_ACTION = "WRONG_ACTION"
 FEEDBACK_PASS_HIGH = "PASS_HIGH"
 FEEDBACK_PASS_B = "PASS_B"
 
-VALID_CONDITIONS: Tuple[str, ...] = (
+VALID_CONDITIONS: tuple[str, ...] = (
     COND_SSR,
     COND_SR,
     COND_R,
@@ -83,13 +90,13 @@ VALID_CONDITIONS: Tuple[str, ...] = (
     COND_ELSE,
 )
 
-VALID_ACTIONS: Tuple[str, ...] = (
+VALID_ACTIONS: tuple[str, ...] = (
     ACTION_LOCK_SSR,
     ACTION_KEEP,
     ACTION_SELL,
 )
 
-_CONDITION_PREDICATES: Dict[str, Callable[[str], bool]] = {
+_CONDITION_PREDICATES: dict[str, Callable[[str], bool]] = {
     COND_ELSE: lambda _rarity: True,
     COND_SSR: lambda rarity: rarity == RARITY_SSR,
     COND_SR: lambda rarity: rarity == RARITY_SR,
@@ -98,7 +105,7 @@ _CONDITION_PREDICATES: Dict[str, Callable[[str], bool]] = {
     COND_R_OR_SR: lambda rarity: rarity in (RARITY_R, RARITY_SR),
 }
 
-_ERROR_MENTOR_DISPATCH: Dict[str, Tuple[str, str]] = {
+_ERROR_MENTOR_DISPATCH: dict[str, tuple[str, str]] = {
     ERR_EMPTY_RULES: (MENTOR_LIA, EXPR_PANIC),
     ERR_INVALID_RULE: (MENTOR_LIA, EXPR_PANIC),
     ERR_ELSE_BEFORE_IF: (MENTOR_YARA, EXPR_SMUG),
@@ -108,7 +115,28 @@ _ERROR_MENTOR_DISPATCH: Dict[str, Tuple[str, str]] = {
     ERR_WRONG_ACTION: (MENTOR_LIA, EXPR_PANIC),
 }
 
-_STRUCTURAL_BLOCKERS: Tuple[str, ...] = (ERR_EMPTY_RULES, ERR_INVALID_RULE)
+_HINT_MENTOR_DISPATCH: dict[int, tuple[str, str]] = {
+    1: (MENTOR_LIA, EXPR_EXPLAINING),
+    2: (MENTOR_YARA, EXPR_EXPLAINING),
+    3: (MENTOR_LIA, EXPR_GRIN),
+}
+
+_PRETEST_PROMPT_MESSAGE: dict[str, str] = {
+    LANG_PT_BR: (
+        "Lia: Já deixei um rascunho rodando aí! Clica em ▶ TESTAR REGRAS primeiro pra ver o que quebra — "
+        "depois usa ◀ ▶ e ▲ ▼ pra consertar!"
+    ),
+    LANG_EN: (
+        "Lia: I loaded the starter draft! Click ▶ TEST RULES first to see what breaks — "
+        "then use ◀ ▶ and ▲ ▼ to fix it!"
+    ),
+    LANG_JA: (
+        "リア：初期ルールを入れておいたよ！まずは ▶ ルールをテスト を押して何が壊れるか見てみて。"
+        "それから ◀ ▶ と ▲ ▼ で直そう！"
+    ),
+}
+
+_STRUCTURAL_BLOCKERS: tuple[str, ...] = (ERR_EMPTY_RULES, ERR_INVALID_RULE)
 
 CH00_DEFINITION = ChallengeDefinition(
     challenge_id=CHALLENGE_ID_CH00,
@@ -137,16 +165,18 @@ CH00_DEFINITION = ChallengeDefinition(
     hints={
         1: {
             LANG_PT_BR: (
-                "Lia: Começa protegendo o mais precioso no topo! Primeiro verifica se "
-                'rarity == "SSR", depois cuida de "R" e "SR", e deixa o resto pro ELSE no final.'
+                "Lia: Olha o truque — você só tem 3 slots para 4 raridades! "
+                "Protege o item mais raro no topo, junta as duas raridades intermediárias em 1 única condição e deixa "
+                "o resto pro ELSE no fundo."
             ),
             LANG_EN: (
-                "Lia: Protect the most precious item at the top! Check "
-                'rarity == "SSR" first, then handle "R" and "SR", and leave ELSE for the bottom.'
+                "Lia: Here is the trick — you only have 3 slots for 4 rarities! "
+                "Guard the rarest tier at the top, group the two mid-tier rarities into 1 condition, and let ELSE "
+                "catch the rest at the bottom."
             ),
             LANG_JA: (
-                "リア：いちばん大事なアイテムを一番上で守ろう！最初に "
-                'rarity == "SSR"、次に "R" と "SR"、最後に ELSE を置いてみて！'
+                "リア：コツはね、4つのレアリティを3つの枠でさばくこと！一番レアなのを一番上で守って、"
+                "真ん中2つは1つの条件にまとめて、残りを一番下の ELSE に任せよう！"
             ),
         },
         2: {
@@ -182,9 +212,10 @@ CH00_DEFINITION = ChallengeDefinition(
         },
     },
     dataset_refs=[TABLE_ITEMS],
+    reward_mentors=(MENTOR_YARA, MENTOR_LIA),
 )
 
-_FEEDBACK_MESSAGES: Dict[str, Dict[str, str]] = {
+_FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
     ERR_EMPTY_RULES: {
         LANG_PT_BR: "Monta pelo menos uma regra completa antes de clicar em testar — o computador não lê mentes!",
         LANG_EN: "Configure at least one valid rule before testing — computers still cannot read minds!",
@@ -196,9 +227,18 @@ _FEEDBACK_MESSAGES: Dict[str, Dict[str, str]] = {
         LANG_JA: "ちょっと待って、条件かアクションが未設定・無効なルールがあるよ。有効なブロックを選んでね。",
     },
     ERR_ELSE_BEFORE_IF: {
-        LANG_PT_BR: "Se você colocar o ELSE no topo (ou antes de outras regras), ele engole tudo antes mesmo de checar o resto. Pensa de cima pra baixo.",
-        LANG_EN: "If you place ELSE above other rules, it swallows every item before the lower rules ever run. Think top-to-bottom.",
-        LANG_JA: "ELSE を他のルールより上に置くと、下の条件を見る前に全部吸い込んじゃうよ。上から下に評価されるのを意識して。",
+        LANG_PT_BR: (
+            "Se você colocar o ELSE no topo (ou antes de outras regras), ele engole tudo antes mesmo de checar o "
+            "resto. Pensa de cima pra baixo."
+        ),
+        LANG_EN: (
+            "If you place ELSE above other rules, it swallows every item before the lower rules ever run. Think "
+            "top-to-bottom."
+        ),
+        LANG_JA: (
+            "ELSE を他のルールより上に置くと、下の条件を見る前に全部吸い込んじゃうよ。"
+            "上から下に評価されるのを意識して。"
+        ),
     },
     ERR_SSR_SOLD: {
         LANG_PT_BR: "VOCÊ VENDEU A ASTRAL DRAGON BLADE?! O suporte vai receber 40 mil tickets em 3 segundos!",
@@ -211,24 +251,48 @@ _FEEDBACK_MESSAGES: Dict[str, Dict[str, str]] = {
         LANG_JA: '惜しい！SSRは売られなかったけど、誤売却を防ぐために "LOCK_SSR" でロックする必要があるよ。',
     },
     ERR_UNMATCHED_ITEM: {
-        LANG_PT_BR: "Alguns itens ficaram sem nenhuma ação! Confere se você cobriu todas as raridades ou fechou com um ELSE no final.",
-        LANG_EN: "Some items did not match any rule! Make sure all rarities are covered or finish with an ELSE at the bottom.",
+        LANG_PT_BR: (
+            "Alguns itens ficaram sem nenhuma ação! Confere se você cobriu todas as raridades ou fechou com um ELSE no "
+            "final."
+        ),
+        LANG_EN: (
+            "Some items did not match any rule! Make sure all rarities are covered or finish with an ELSE at the "
+            "bottom."
+        ),
         LANG_JA: "どのルールにも当てはまらないアイテムがあるよ！全レアリティをカバーするか、最後に ELSE を入れてみて。",
     },
     ERR_WRONG_ACTION: {
         LANG_PT_BR: "Quase lá! Checa a linha marcada com ✗ FAIL na tabela à direita — algum item caiu na ação errada.",
-        LANG_EN: "Almost there! Check the row marked ✗ FAIL in the table on the right — at least one item got the wrong action.",
+        LANG_EN: (
+            "Almost there! Check the row marked ✗ FAIL in the table on the right — at least one item got the wrong "
+            "action."
+        ),
         LANG_JA: "あと少し！右の表で ✗ FAIL になっている行を確認して。違うアクションになったアイテムがあるよ。",
     },
     FEEDBACK_PASS_HIGH: {
-        LANG_PT_BR: "Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Todas as 5 linhas passaram sem arranhar nenhum SSR.",
-        LANG_EN: "Hmph... Not bad for someone who walked in without knowing what an algorithm was. All 5 rows passed with zero SSR casualties.",
+        LANG_PT_BR: (
+            "Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Todas as 5 linhas passaram sem "
+            "arranhar nenhum SSR."
+        ),
+        LANG_EN: (
+            "Hmph... Not bad for someone who walked in without knowing what an algorithm was. All 5 rows passed with "
+            "zero SSR casualties."
+        ),
         LANG_JA: "ふぅん…アルゴリズムも知らずに来た割には悪くないじゃない。5件すべて通過、SSRも無傷ね。",
     },
     FEEDBACK_PASS_B: {
-        LANG_PT_BR: "Passou! Você não desistiu quando quebrou — e em Engenharia de Dados, sobreviver ao primeiro bug já te coloca na frente de muita gente.",
-        LANG_EN: "Passed! You didn't quit when it broke — and in Data Engineering, surviving your first bug already puts you ahead of the pack.",
-        LANG_JA: "クリア！壊れても諦めなかったわね。データエンジニアリングでは最初のバグを乗り越えることが何より大事よ。",
+        LANG_PT_BR: (
+            "Passou! Você não desistiu quando quebrou — e em Engenharia de Dados, sobreviver ao primeiro bug já te "
+            "coloca na frente de muita gente."
+        ),
+        LANG_EN: (
+            "Passed! You didn't quit when it broke — and in Data Engineering, surviving your first bug already puts "
+            "you ahead of the pack."
+        ),
+        LANG_JA: (
+            "クリア！壊れても諦めなかったわね。"
+            "データエンジニアリングでは最初のバグを乗り越えることが何より大事よ。"
+        ),
     },
 }
 
@@ -236,8 +300,8 @@ _FEEDBACK_MESSAGES: Dict[str, Dict[str, str]] = {
 class BackpackFilterEngine(BaseChallengeEngine):
     """Pure-Python validator for Chapter 0's clickable IF/ELIF/ELSE rule builder."""
 
-    def __init__(self, items: Optional[Sequence[Dict[str, Any]]] = None) -> None:
-        self._items: List[Dict[str, Any]] = (
+    def __init__(self, items: Sequence[dict[str, Any]] | None = None) -> None:
+        self._items: list[dict[str, Any]] = (
             list(items) if items is not None else list(CH00_BACKPACK_ITEMS)
         )
 
@@ -246,14 +310,14 @@ class BackpackFilterEngine(BaseChallengeEngine):
         return CH00_DEFINITION
 
     @property
-    def items(self) -> List[Dict[str, Any]]:
+    def items(self) -> list[dict[str, Any]]:
         return list(self._items)
 
-    def default_submission(self) -> List[Dict[str, str]]:
-        """Return starter intentionally flawed rules so the player feels the bug immediately."""
+    def default_submission(self) -> list[dict[str, str]]:
+        """Return starter flawed rules triggering SSR_SOLD and requiring (R, SR) grouping."""
         return [
             {"condition": COND_C, "action": ACTION_SELL},
-            {"condition": COND_R_OR_SR, "action": ACTION_KEEP},
+            {"condition": COND_R, "action": ACTION_KEEP},
             {"condition": COND_ELSE, "action": ACTION_SELL},
         ]
 
@@ -264,8 +328,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
 
     @staticmethod
     def _find_matching_action(
-        rules: Sequence[Dict[str, str]], rarity: str
-    ) -> Optional[str]:
+        rules: Sequence[dict[str, str]], rarity: str
+    ) -> str | None:
         """Evaluate rules top-to-bottom and return the first matching action."""
         for rule in rules:
             predicate = _CONDITION_PREDICATES.get(rule["condition"])
@@ -275,8 +339,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
 
     @staticmethod
     def _classify_item_mismatch(
-        rarity: str, actual_action: Optional[str], expected_action: str
-    ) -> Optional[str]:
+        rarity: str, actual_action: str | None, expected_action: str
+    ) -> str | None:
         """Map a single item's mismatch to a semantic diagnostic error code."""
         if actual_action is None:
             return ERR_UNMATCHED_ITEM
@@ -289,13 +353,13 @@ class BackpackFilterEngine(BaseChallengeEngine):
         return ERR_WRONG_ACTION
 
     def _validate_rule_list(
-        self, rules: Sequence[Dict[str, Any]]
-    ) -> Tuple[Optional[str], List[Dict[str, str]]]:
+        self, rules: Sequence[dict[str, Any]]
+    ) -> tuple[str | None, list[dict[str, str]]]:
         """Validate rule structure and detect an ELSE placed before lower rules."""
         if not rules:
             return ERR_EMPTY_RULES, []
 
-        normalized_rules: List[Dict[str, str]] = []
+        normalized_rules: list[dict[str, str]] = []
         for raw_rule in rules:
             if not isinstance(raw_rule, dict):
                 return ERR_INVALID_RULE, []
@@ -313,7 +377,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         return None, normalized_rules
 
     def _build_failure_result(
-        self, error_code: str, rows_preview: List[Dict[str, Any]], language: str
+        self, error_code: str, rows_preview: list[dict[str, Any]], language: str
     ) -> ChallengeResult:
         mentor_id, mentor_expression = _ERROR_MENTOR_DISPATCH[error_code]
         return ChallengeResult(
@@ -328,8 +392,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
 
     def evaluate(
         self,
-        submission: Sequence[Dict[str, Any]],
-        language: Optional[str] = DEFAULT_LANGUAGE,
+        submission: Sequence[dict[str, Any]],
+        language: str | None = DEFAULT_LANGUAGE,
         max_hint_tier: int = 0,
     ) -> ChallengeResult:
         """Evaluate clickable rules against Starlight Chronicles items."""
@@ -337,7 +401,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         structural_error, normalized_rules = self._validate_rule_list(submission)
         can_run_rules = structural_error not in _STRUCTURAL_BLOCKERS
 
-        rows_preview: List[Dict[str, Any]] = []
+        rows_preview: list[dict[str, Any]] = []
         detected_errors = set()
 
         for item in self._items:
@@ -400,18 +464,19 @@ class BackpackFilterSession:
 
     def __init__(
         self,
-        engine: Optional[BackpackFilterEngine] = None,
+        engine: BackpackFilterEngine | None = None,
         is_replay: bool = False,
     ) -> None:
         self.engine = engine or _DEFAULT_ENGINE
         self.is_replay = bool(is_replay)
-        self.rules: List[Dict[str, str]] = [
+        self.rules: list[dict[str, str]] = [
             dict(rule) for rule in self.engine.default_submission()
         ]
-        self.last_result: Optional[ChallengeResult] = None
+        self.last_result: ChallengeResult | None = None
         self.max_hint_tier: int = 0
         self.showing_hint: bool = False
         self.attempts: int = 0
+        self.failed_attempts: int = 0
         self._dirty: bool = True
 
     def _is_valid_index(self, index: int) -> bool:
@@ -468,20 +533,66 @@ class BackpackFilterSession:
         self.showing_hint = False
         self._dirty = True
 
-    def request_hint(self, language: Optional[str] = DEFAULT_LANGUAGE) -> str:
+    def request_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str:
         """Unlock the next progressive hint tier (up to MAX_HINT_TIER) and return its text."""
         if self.max_hint_tier < MAX_HINT_TIER:
             self.max_hint_tier += 1
         self.showing_hint = True
         return self.engine.get_hint(self.max_hint_tier, language)
 
-    def get_active_hint(self, language: Optional[str] = DEFAULT_LANGUAGE) -> Optional[str]:
+    def get_active_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str | None:
         """Resolve the current unlocked hint in the active language."""
         if self.max_hint_tier == 0:
             return None
         return self.engine.get_hint(self.max_hint_tier, language)
 
-    def run_tests(self, language: Optional[str] = DEFAULT_LANGUAGE) -> ChallengeResult:
+    def active_mentor_panel(
+        self, language: str | None = DEFAULT_LANGUAGE
+    ) -> tuple[str, str, str]:
+        """Return synchronized (mentor_id, expression, message) for the reactive portrait box."""
+        if self.showing_hint and self.max_hint_tier > 0:
+            mentor_id, expression = _HINT_MENTOR_DISPATCH[self.max_hint_tier]
+            return mentor_id, expression, self.engine.get_hint(self.max_hint_tier, language)
+        if self.last_result is not None:
+            return (
+                self.last_result.mentor_id,
+                self.last_result.mentor_expression,
+                self.last_result.feedback_message,
+            )
+        return (
+            MENTOR_LIA,
+            EXPR_EXPLAINING,
+            resolve_localized(_PRETEST_PROMPT_MESSAGE, language),
+        )
+
+    @property
+    def should_shake_mentor(self) -> bool:
+        """True when the critical comedic SSR_SOLD error is actively displayed."""
+        return bool(
+            not self.showing_hint
+            and self.last_result is not None
+            and self.last_result.error_code == ERR_SSR_SOLD
+        )
+
+    @property
+    def should_animate_results(self) -> bool:
+        """True right after running tests (before the player edits rules again)."""
+        return bool(self.last_result is not None and not self._dirty)
+
+    def row_feedback_anim(self, row: dict[str, Any]) -> str:
+        """Return the ATL feedback tag for a preview row after running tests (G1)."""
+        if not self.should_animate_results:
+            return ROW_ANIM_NONE
+        status = row.get("status")
+        if status == STATUS_PASS:
+            return ROW_ANIM_PASS
+        if status != STATUS_FAIL:
+            return ROW_ANIM_NONE
+        if row.get("rarity") == RARITY_SSR and row.get("actual_action") == ACTION_SELL:
+            return ROW_ANIM_SSR_TRASH
+        return ROW_ANIM_FAIL
+
+    def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
         """Evaluate current rule slots, record attempt, and clear dirty flag."""
         self.attempts += 1
         self.showing_hint = False
@@ -491,9 +602,11 @@ class BackpackFilterSession:
             max_hint_tier=self.max_hint_tier,
         )
         self._dirty = False
+        if not self.last_result.passed:
+            self.failed_attempts += 1
         return self.last_result
 
-    def preview_rows(self) -> List[Dict[str, Any]]:
+    def preview_rows(self) -> list[dict[str, Any]]:
         """Return latest evaluated rows or neutral pending preview before first test."""
         if self.last_result is not None:
             return self.last_result.rows_preview
@@ -519,7 +632,7 @@ class BackpackFilterSession:
     def can_complete(self) -> bool:
         return bool(self.last_result is not None and self.last_result.passed and not self._dirty)
 
-    def build_completion_payload(self) -> Dict[str, Any]:
+    def build_completion_payload(self) -> dict[str, Any]:
         """Return a simple pickle/rollback-safe dict to hand back to Ren'Py script."""
         if not self.can_complete or self.last_result is None:
             raise ValueError("Challenge cannot be completed until current rules pass tests.")
@@ -529,6 +642,7 @@ class BackpackFilterSession:
             "mastery_rank": self.last_result.mastery_rank,
             "max_hint_tier": self.max_hint_tier,
             "attempts": self.attempts,
+            "failed_attempts": self.failed_attempts,
             "is_replay": self.is_replay,
         }
 
@@ -540,19 +654,19 @@ def get_ch00_definition() -> ChallengeDefinition:
     return _DEFAULT_ENGINE.definition
 
 
-def get_ch00_hint(tier: int, language: Optional[str] = DEFAULT_LANGUAGE) -> str:
+def get_ch00_hint(tier: int, language: str | None = DEFAULT_LANGUAGE) -> str:
     return _DEFAULT_ENGINE.get_hint(tier, language)
 
 
-def default_ch00_rules() -> List[Dict[str, str]]:
+def default_ch00_rules() -> list[dict[str, str]]:
     return _DEFAULT_ENGINE.default_submission()
 
 
 def evaluate_backpack_rules(
-    rules: Sequence[Dict[str, Any]],
-    language: Optional[str] = DEFAULT_LANGUAGE,
+    rules: Sequence[dict[str, Any]],
+    language: str | None = DEFAULT_LANGUAGE,
     max_hint_tier: int = 0,
-    items: Optional[Sequence[Dict[str, Any]]] = None,
+    items: Sequence[dict[str, Any]] | None = None,
 ) -> ChallengeResult:
     engine = BackpackFilterEngine(items=items) if items is not None else _DEFAULT_ENGINE
     return engine.evaluate(rules, language=language, max_hint_tier=max_hint_tier)
