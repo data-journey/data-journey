@@ -76,6 +76,15 @@ Todo asset necessário para o Capítulo 0 DEVE obedecer aos caminhos definitivos
 | **BGM / SFX** | `audio/bgm/office_slice_of_life.ogg`, `challenge_focus.ogg`<br>`audio/sfx/alert.ogg`, `click.ogg`, `pass.ogg`, `fail.ogg`, `affinity.ogg` | OGG Vorbis (DOVA-SYNDROME / Freesound / Pixabay) | Should Have |
 | **Vozes JP (Clipes)** | `audio/voice/yara_<tag>.ogg` (10 tags)<br>`audio/voice/lia_<tag>.ogg` (10 tags) | OGG Vorbis (VOICEVOX no protótipo, com créditos em `CREDITS.md`) | Should Have |
 
+**Originais brutos e processamento (23/12/2026):** os PNGs gerados (NovelAI, `832x1216`) ficam em `art/raw/characters/` (versionados como fonte, fora do bundle) e só entram em `game/images/characters/` pelo `python tools/process_assets.py --mode sprite --target-height 950|920`, seguido do QA `tools/verify_sprite_consistency.py --mode pose`.
+
+| Expressão no jogo | Original (pose dinâmica) |
+| :--- | :--- |
+| `yara neutral` / `smug` / `blush` / `shock` / `explaining` | `yara_looking` / `yara_vibe` / `yara_shy` / `yara_panic` / `yara_explain` |
+| `lia excited` / `explaining` / `grin` / `panic` | `lia_happy` / `lia_explain` / `lia_peace` / `lia_panic` |
+| `yara happy`, `lia neutral` | lote anterior (sem pose nova ainda) |
+| sem uso no roteiro | `lia_vibe` (paz no queixo + piscadinha), `lia_game` (setas de fundo embutidas: precisa limpar antes de usar) |
+
 ---
 
 ### Requirement: Coesão Visual e Estratégia de Placeholders para Desenvolvimento Ágil

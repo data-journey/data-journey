@@ -62,6 +62,7 @@ init python:
     build.classify("AGENTS.md", None)
     build.classify("CLAUDE.md", None)
     build.classify("dist/**", None)
+    build.classify("art/**", None)
     build.classify(".pre-commit-config.yaml", None)
     build.classify("pyproject.toml", None)
     build.classify("requirements-dev.txt", None)

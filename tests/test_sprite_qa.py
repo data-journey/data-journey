@@ -19,19 +19,26 @@ CHAR_DIR = os.path.abspath(
 )
 
 
-class TestSpriteConsistencyQa(unittest.TestCase):
-    def test_yara_expression_passes_strict_consistency(self):
-        base = os.path.join(CHAR_DIR, "yara_neutral.png")
-        cand = os.path.join(CHAR_DIR, "yara_blush.png")
-        if not (os.path.exists(base) and os.path.exists(cand)):
-            self.skipTest("Yara sprite PNGs not present.")
+## Expressões usadas pelo roteiro (game/images/placeholders.rpy)
+SPRITE_SET = {
+    "yara": ("smug", "blush", "shock", "explaining", "happy"),
+    "lia": ("excited", "grin", "panic", "explaining"),
+}
 
-        report = evaluate_sprite_consistency(base, cand, mode=MODE_EXPRESSION)
-        self.assertTrue(report.passed, report.summary)
-        self.assertGreaterEqual(report.silhouette_iou, 0.96)
-        self.assertLessEqual(report.body_mae, 12.0)
-        self.assertGreaterEqual(report.face_mae, 2.5)
-        self.assertEqual(report.chroma_residue_pixels, 0)
+
+class TestSpriteConsistencyQa(unittest.TestCase):
+    def test_every_character_sprite_passes_pose_qa_against_neutral(self):
+        """Lote de poses dinâmicas: mesma tela do `neutral`, alpha válido e zero resíduo de chroma."""
+        for character, expressions in SPRITE_SET.items():
+            base = os.path.join(CHAR_DIR, f"{character}_neutral.png")
+            for expression in expressions:
+                cand = os.path.join(CHAR_DIR, f"{character}_{expression}.png")
+                with self.subTest(sprite=f"{character} {expression}"):
+                    if not (os.path.exists(base) and os.path.exists(cand)):
+                        self.skipTest(f"{character} sprite PNGs not present.")
+                    report = evaluate_sprite_consistency(base, cand, mode=MODE_POSE)
+                    self.assertTrue(report.passed, report.summary)
+                    self.assertEqual(report.chroma_residue_pixels, 0)
 
     def test_identical_image_fails_expression_mode_because_face_did_not_change(self):
         base = os.path.join(CHAR_DIR, "yara_neutral.png")
