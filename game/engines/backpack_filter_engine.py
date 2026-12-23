@@ -6,6 +6,7 @@
 """
 
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from typing import Any
 
 from engines.base import BaseChallengeEngine
@@ -332,27 +333,58 @@ _FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
 }
 
 
+@dataclass(frozen=True)
+class FilterVariant:
+    """Content of one IF/ELIF/ELSE filter challenge (the engine logic stays the same).
+
+    `expected_by_rarity` overrides each item's canonical `expected_action` (None keeps it),
+    so a variant can change the business rule without a parallel dataset.
+    """
+
+    definition: ChallengeDefinition
+    items: tuple[dict[str, Any], ...]
+    starter_rules: tuple[tuple[str, str], ...]
+    feedback_messages: dict[str, dict[str, str]]
+    pretest_message: dict[str, str]
+    expected_by_rarity: dict[str, str] | None = None
+
+    def expected_action(self, item: dict[str, Any]) -> str:
+        if self.expected_by_rarity is None:
+            return item["expected_action"]
+        return self.expected_by_rarity[item["rarity"]]
+
+
+CH00_FILTER_VARIANT = FilterVariant(
+    definition=CH00_DEFINITION,
+    items=tuple(CH00_BACKPACK_ITEMS),
+    starter_rules=((COND_C, ACTION_SELL), (COND_R, ACTION_KEEP), (COND_ELSE, ACTION_SELL)),
+    feedback_messages=_FEEDBACK_MESSAGES,
+    pretest_message=_PRETEST_PROMPT_MESSAGE,
+)
+
+
 class BackpackFilterEngine(BaseChallengeEngine):
     """Pure-Python validator for Chapter 0's clickable IF/ELIF/ELSE rule builder."""
 
-    def __init__(self, items: Sequence[dict[str, Any]] | None = None) -> None:
-        self._items: list[dict[str, Any]] = list(items) if items is not None else list(CH00_BACKPACK_ITEMS)
+    def __init__(
+        self,
+        items: Sequence[dict[str, Any]] | None = None,
+        variant: FilterVariant = CH00_FILTER_VARIANT,
+    ) -> None:
+        self.variant = variant
+        self._items: list[dict[str, Any]] = list(items) if items is not None else list(variant.items)
 
     @property
     def definition(self) -> ChallengeDefinition:
-        return CH00_DEFINITION
+        return self.variant.definition
 
     @property
     def items(self) -> list[dict[str, Any]]:
         return list(self._items)
 
     def default_submission(self) -> list[dict[str, str]]:
-        """Return starter flawed rules triggering SSR_SOLD and requiring (R, SR) grouping."""
-        return [
-            {"condition": COND_C, "action": ACTION_SELL},
-            {"condition": COND_R, "action": ACTION_KEEP},
-            {"condition": COND_ELSE, "action": ACTION_SELL},
-        ]
+        """Return the variant's flawed starter rules (Ch. 0: triggers SSR_SOLD, needs (R, SR) grouping)."""
+        return [{"condition": condition, "action": action} for condition, action in self.variant.starter_rules]
 
     @staticmethod
     def _normalize_condition(condition: str) -> str:
@@ -413,7 +445,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
             error_code=error_code,
             mentor_id=mentor_id,
             mentor_expression=mentor_expression,
-            feedback_message=resolve_localized(_FEEDBACK_MESSAGES[error_code], language),
+            feedback_message=resolve_localized(self.variant.feedback_messages[error_code], language),
             mastery_rank=None,
         )
 
@@ -433,7 +465,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
 
         for item in self._items:
             actual_action = self._find_matching_action(normalized_rules, item["rarity"]) if can_run_rules else None
-            expected_action = item["expected_action"]
+            expected_action = self.variant.expected_action(item)
             row_passed = (actual_action == expected_action) and structural_error is None
 
             mismatch_code = self._classify_item_mismatch(item["rarity"], actual_action, expected_action)
@@ -475,7 +507,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
             error_code=None,
             mentor_id=MENTOR_YARA,
             mentor_expression=expression,
-            feedback_message=resolve_localized(_FEEDBACK_MESSAGES[feedback_key], active_language),
+            feedback_message=resolve_localized(self.variant.feedback_messages[feedback_key], active_language),
             mastery_rank=mastery_rank,
         )
 
@@ -501,7 +533,7 @@ class BackpackFilterSession(ChallengeSessionBase):
         return _HINT_MENTOR_DISPATCH[tier]
 
     def pretest_panel(self) -> tuple[str, str, dict[str, str]]:
-        return MENTOR_LIA, EXPR_EXPLAINING, _PRETEST_PROMPT_MESSAGE
+        return MENTOR_LIA, EXPR_EXPLAINING, self.engine.variant.pretest_message
 
     def _is_valid_index(self, index: int) -> bool:
         return 0 <= index < len(self.rules)
@@ -587,7 +619,7 @@ class BackpackFilterSession(ChallengeSessionBase):
                 "item_id": item["item_id"],
                 "item_name": item["item_name"],
                 "rarity": item["rarity"],
-                "expected_action": item["expected_action"],
+                "expected_action": self.engine.variant.expected_action(item),
                 "actual_action": ACTION_PENDING,
                 "status": STATUS_PENDING,
             }

@@ -27,6 +27,16 @@ init python:
     DJ_TRACE_ANIM_STAGGER = 0.12
     DJ_TRIO_DASH_SIZE = (28, 8)
 
+    DJ_TABLE_ROW_HEIGHT = 44
+    DJ_TABLE_ROW_HEIGHT_COMPACT = 36
+    DJ_TABLE_COMPACT_FROM_ROWS = 6
+
+    def resolve_table_row_height(row_count):
+        """Altura da linha da tabela de testes: compacta a partir de 6 itens, para caber no painel."""
+        if row_count >= DJ_TABLE_COMPACT_FROM_ROWS:
+            return DJ_TABLE_ROW_HEIGHT_COMPACT
+        return DJ_TABLE_ROW_HEIGHT
+
     def resolve_row_transform(row_anim, row_delay, run_id):
         """Mapeia o tag de feedback do motor para o transform ATL correspondente (G1)."""
         if row_anim == ROW_ANIM_SSR_TRASH:

@@ -248,9 +248,9 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                             $ actual_color = DJ_MUTED_ON_DARK if (is_stale or is_skipped) else (DJ_FAIL if row["status"] == STATUS_FAIL else DJ_LIGHT_TEXT)
                             frame at row_tf:
                                 xfill True
-                                ysize 44
+                                ysize resolve_table_row_height(len(trace_rows))
                                 background resolve_status_row_background(row["status"], is_stale or is_skipped)
-                                padding (18, 8, 12, 8)
+                                padding (18, 4, 12, 4)
                                 hbox:
                                     spacing 10
                                     yalign 0.5

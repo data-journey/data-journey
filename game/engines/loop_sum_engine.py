@@ -8,6 +8,7 @@ Spec: `openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/spec.m
 """
 
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
 from engines.base import MAX_HINT_TIER, BaseChallengeEngine
@@ -419,6 +420,34 @@ _FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
 }
 
 
+@dataclass(frozen=True)
+class LoopVariant:
+    """Content of one `for`-loop accumulator challenge; the simulation and session stay shared.
+
+    `wrong_value_errors` maps (slot, wrong option) -> error code; `error_priority` orders them.
+    """
+
+    definition: ChallengeDefinition
+    items: tuple[dict[str, Any], ...]
+    slot_options: dict[str, tuple[str, ...]]
+    correct_draft: dict[str, str]
+    starter_draft: dict[str, str]
+    wrong_value_errors: dict[tuple[str, str], str]
+    error_priority: tuple[str, ...]
+    error_mentors: dict[str, tuple[str, str]]
+    feedback_messages: dict[str, dict[str, str]]
+    pretest_message: dict[str, str]
+    file_label: str
+    code_def: str
+    pass_mentor_high: tuple[str, str] = (MENTOR_YARA, EXPR_BLUSH)
+    pass_mentor_b: tuple[str, str] = (MENTOR_YARA, EXPR_HAPPY)
+
+    @property
+    def error_slot(self) -> dict[str, str]:
+        """Error code -> slot it points at (drives the ✗ marker and the hint-3 highlight)."""
+        return {code: slot for (slot, _value), code in self.wrong_value_errors.items()}
+
+
 def simulate_sell_total(draft: dict[str, str], items: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
     """Run the drafted `sell_total` over `items` and return (per-item trace, returned total).
 
@@ -446,11 +475,11 @@ def simulate_sell_total(draft: dict[str, str], items: list[dict[str, Any]]) -> t
     return trace, returned if returns_early and trace else total
 
 
-def is_valid_draft(draft: Any) -> bool:
+def is_valid_draft(draft: Any, slot_options: dict[str, tuple[str, ...]] = SLOT_OPTIONS) -> bool:
     """True when `draft` has a known option in every slot."""
     if not isinstance(draft, dict):
         return False
-    return all(draft.get(slot) in SLOT_OPTIONS[slot] for slot in SLOT_IDS)
+    return all(draft.get(slot) in slot_options[slot] for slot in SLOT_IDS)
 
 
 def _row_status(matched: bool | None, row_passed: bool) -> str:
@@ -466,16 +495,33 @@ def _entered_key(matched: bool | None) -> str:
     return ENTERED_YES if matched else ENTERED_NO
 
 
+LOOP_SUM_VARIANT = LoopVariant(
+    definition=LOOP_SUM_DEFINITION,
+    items=tuple(CH00_BACKPACK_ITEMS),
+    slot_options=SLOT_OPTIONS,
+    correct_draft=CORRECT_DRAFT,
+    starter_draft=STARTER_DRAFT,
+    wrong_value_errors=_WRONG_VALUE_ERRORS,
+    error_priority=ERROR_PRIORITY,
+    error_mentors=_ERROR_MENTOR_DISPATCH,
+    feedback_messages=_FEEDBACK_MESSAGES,
+    pretest_message=_PRETEST_MESSAGE,
+    file_label=FILE_LABEL_LOOP_SUM,
+    code_def=CODE_DEF,
+)
+
+
 class LoopSumEngine(BaseChallengeEngine):
     """Pure-Python validator for the Chapter 0 `for`-loop accumulator challenge."""
 
-    def __init__(self, items: list[dict[str, Any]] | None = None) -> None:
-        self._items: list[dict[str, Any]] = list(items) if items is not None else list(CH00_BACKPACK_ITEMS)
-        self._expected_trace, self._expected_total = simulate_sell_total(CORRECT_DRAFT, self._items)
+    def __init__(self, items: list[dict[str, Any]] | None = None, variant: LoopVariant = LOOP_SUM_VARIANT) -> None:
+        self.variant = variant
+        self._items: list[dict[str, Any]] = list(items) if items is not None else list(variant.items)
+        self._expected_trace, self._expected_total = simulate_sell_total(variant.correct_draft, self._items)
 
     @property
     def definition(self) -> ChallengeDefinition:
-        return LOOP_SUM_DEFINITION
+        return self.variant.definition
 
     @property
     def items(self) -> list[dict[str, Any]]:
@@ -492,12 +538,12 @@ class LoopSumEngine(BaseChallengeEngine):
 
     def default_submission(self) -> dict[str, str]:
         """Starter draft: condition sums kept items and `total = 0` sits inside the loop."""
-        return dict(STARTER_DRAFT)
+        return dict(self.variant.starter_draft)
 
     def first_error(self, draft: dict[str, str]) -> str | None:
         """Highest-priority diagnostic code among the wrong slots, or None when all are right."""
-        detected = {_WRONG_VALUE_ERRORS.get((slot, draft[slot])) for slot in SLOT_IDS}
-        return next((code for code in ERROR_PRIORITY if code in detected), None)
+        detected = {self.variant.wrong_value_errors.get((slot, draft[slot])) for slot in SLOT_IDS}
+        return next((code for code in self.variant.error_priority if code in detected), None)
 
     def build_rows(self, trace: list[dict[str, Any]], language: str) -> list[dict[str, Any]]:
         """Merge the actual trace with the expected one into display rows (status per item)."""
@@ -522,14 +568,14 @@ class LoopSumEngine(BaseChallengeEngine):
         return rows
 
     def _result(self, passed: bool, rows: list[dict[str, Any]], code: str, language: str) -> ChallengeResult:
-        mentor_id, expression = _ERROR_MENTOR_DISPATCH.get(code, (MENTOR_YARA, EXPR_BLUSH))
+        mentor_id, expression = self.variant.error_mentors.get(code, (MENTOR_YARA, EXPR_BLUSH))
         return ChallengeResult(
             passed=passed,
             rows_preview=rows,
             error_code=None if passed else code,
             mentor_id=mentor_id,
             mentor_expression=expression,
-            feedback_message=resolve_localized(_FEEDBACK_MESSAGES[code], language),
+            feedback_message=resolve_localized(self.variant.feedback_messages[code], language),
             mastery_rank=None,
         )
 
@@ -541,7 +587,7 @@ class LoopSumEngine(BaseChallengeEngine):
     ) -> ChallengeResult:
         """Simulate the drafted function and diagnose the first wrong slot by priority."""
         active_language = normalize_language(language)
-        if not is_valid_draft(submission):
+        if not is_valid_draft(submission, self.variant.slot_options):
             return self._result(False, [], ERR_INVALID_DRAFT, active_language)
         trace, _returned = simulate_sell_total(submission, self._items)
         rows = self.build_rows(trace, active_language)
@@ -551,7 +597,8 @@ class LoopSumEngine(BaseChallengeEngine):
         mastery_rank = compute_mastery_rank(max_hint_tier)
         is_high_rank = mastery_rank in (RANK_S, RANK_A)
         result = self._result(True, rows, FEEDBACK_PASS_HIGH if is_high_rank else FEEDBACK_PASS_B, active_language)
-        result.mentor_expression = EXPR_BLUSH if is_high_rank else EXPR_HAPPY
+        pass_mentor = self.variant.pass_mentor_high if is_high_rank else self.variant.pass_mentor_b
+        result.mentor_id, result.mentor_expression = pass_mentor
         result.mastery_rank = mastery_rank
         return result
 
@@ -576,12 +623,13 @@ class LoopSumSession(ChallengeSessionBase):
         return HINT_MENTOR_DISPATCH[tier]
 
     def pretest_panel(self) -> tuple[str, str, dict[str, str]]:
-        return MENTOR_LIA, EXPR_GRIN, _PRETEST_MESSAGE
+        return MENTOR_LIA, EXPR_GRIN, self.engine.variant.pretest_message
 
     def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
         """Run the shared test flow and keep the value the drafted function returned."""
         result = super().run_tests(language)
-        self.last_total = simulate_sell_total(self.draft, self.engine.items)[1] if is_valid_draft(self.draft) else None
+        is_valid = is_valid_draft(self.draft, self.engine.variant.slot_options)
+        self.last_total = simulate_sell_total(self.draft, self.engine.items)[1] if is_valid else None
         return result
 
     # Slots
@@ -591,7 +639,7 @@ class LoopSumSession(ChallengeSessionBase):
 
     @property
     def file_label(self) -> str:
-        return FILE_LABEL_LOOP_SUM
+        return self.engine.variant.file_label
 
     def slot_tag(self, slot_id: str) -> str:
         return SLOT_TAGS.get(slot_id, "")
@@ -608,7 +656,7 @@ class LoopSumSession(ChallengeSessionBase):
 
     def cycle_slot(self, slot_id: str, step: int = 1) -> None:
         """Move a slot to the next/previous option (wraps around); unknown slots are ignored."""
-        options = SLOT_OPTIONS.get(slot_id)
+        options = self.engine.variant.slot_options.get(slot_id)
         if not options:
             return
         current = self.draft.get(slot_id)
@@ -621,7 +669,7 @@ class LoopSumSession(ChallengeSessionBase):
         init_before = self.draft[SLOT_TOTAL_INIT] == POSITION_BEFORE_LOOP
         return_after = self.draft[SLOT_RETURN] == POSITION_AFTER_LOOP
         layout = (
-            (CODE_DEF, None, False),
+            (self.engine.variant.code_def, None, False),
             (INDENT + CODE_INIT, SLOT_TOTAL_INIT, not init_before),
             (CODE_FOR, None, False),
             (INDENT * 2 + CODE_INIT, SLOT_TOTAL_INIT, init_before),
@@ -640,7 +688,7 @@ class LoopSumSession(ChallengeSessionBase):
         """True only for the slot behind the main error of the latest test (no pending edit)."""
         if self._dirty or self.last_result is None or self.last_result.error_code is None:
             return False
-        return ERROR_SLOT.get(self.last_result.error_code) == slot_id
+        return self.engine.variant.error_slot.get(self.last_result.error_code) == slot_id
 
     @property
     def hint_target_slot_id(self) -> str | None:
@@ -650,7 +698,7 @@ class LoopSumSession(ChallengeSessionBase):
         if not (self.showing_hint and self.max_hint_tier == MAX_HINT_TIER):
             return None
         error_code = self.engine.first_error(self.draft)
-        return ERROR_SLOT.get(error_code) if error_code else None
+        return self.engine.variant.error_slot.get(error_code) if error_code else None
 
     def preview_rows(self) -> list[dict[str, Any]]:
         """Latest trace, or one pending row per item before the first test."""

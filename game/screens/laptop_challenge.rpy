@@ -258,10 +258,12 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                             $ actual_color = DJ_FAIL if (row_anim == ROW_ANIM_SSR_TRASH and not session.has_untested_edits) else (DJ_MUTED_ON_DARK if session.has_untested_edits else DJ_LIGHT_TEXT)
                             frame at row_tf:
                                 xfill True
+                                ysize resolve_table_row_height(len(preview_rows))
                                 background row_bg
-                                padding (18, 10, 12, 10)
+                                padding (18, 4, 12, 4)
                                 hbox:
                                     spacing 10
+                                    yalign 0.5
                                     frame:
                                         xsize 296
                                         background None

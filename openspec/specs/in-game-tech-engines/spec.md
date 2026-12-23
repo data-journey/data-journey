@@ -20,6 +20,8 @@ Todos os 7 arcos do jogo DEVEM reutilizar o mesmo universo coerente de **5 entid
 | **`summons`** | `summon_id`, `player_id`, `banner_id`, `item_id`, `pity_count`, `summoned_at` | Arco 2 (SQL), Arco 3 (DuckDB OLAP / Window Functions), Arco 5 (Medallion), Arco 6 (Spark particionado) |
 | **`server_events`** | `event_id`, `player_id`, `event_type`, `payload_json`, `status_code`, `created_at` | Arco 4 (Consumo de APIs REST/JSON), Arco 5 (Pipelines Bronze->Silver->Gold & DAGs), Arco 6 (Spark) |
 
+- **Linhas de `items` em uso:** a mochila do Cap. 0 (`CH00_BACKPACK_ITEMS`: 101, 102, 201, 301, 401) e a mochila do evento (`CH00_EVENT_BACKPACK_ITEMS`: as mesmas + `302 Starlit Hairpin`, SR, 700), usada pelos extras de treino. Linha nova entra na mesma tabela, nunca num dataset paralelo.
+
 #### Scenario: Continuidade de dados entre o Capítulo 0 e módulos futuros
 - **GIVEN** que o jogador classificou os itens da tabela `items` (`rarity` -> `"LOCK_SSR"`, `"KEEP"`, `"SELL"`) no Capítulo 0
 - **WHEN** avança para os arcos de Python, SQL e DuckDB
@@ -62,6 +64,7 @@ Todo desafio novo DEVE ser montado sobre as peças abaixo (regras de uso na skil
 - **`combine_mastery_ranks(ranks)`** (`ProgressionService`): Rank de um capítulo com vários desafios = o pior Rank (B < A < S).
 - **`complete_replay_challenge(session)`** (`game/screens/dj_screen_bridge.rpy`): replay anti-farm de qualquer tela de desafio.
 - **Rank S contra força bruta:** `ChallengeDefinition.max_failed_tests_for_s` (ex.: 5 nos desafios 2 e 3 do Cap. 0); com 0 dicas e mais testes reprovados que o limite, `compute_mastery_rank` devolve A. `None` = sem limite. A Session aplica o limite no Testar, e `record_challenge_completion` no registro.
+- **Variantes de conteúdo:** `FilterVariant` (filtro `IF/ELIF/ELSE`) e `LoopVariant` (laço com acumulador) separam o conteúdo (definição, itens, rascunho, resposta, erros, falas, mentora do acerto) da lógica do motor. Desafio novo do mesmo tipo = 1 variante nova em arquivo próprio, sem copiar motor nem tela (ex.: `extra_event_filter.py`, `extra_sr_stock.py`).
 - **Passo a passo da Lia:** `ChallengeDefinition.walkthrough` = passos `(focus_id ou None, texto pt_br/en/ja)`; `ChallengeSessionBase` libera depois da Dica 3 + 1 teste reprovado (`can_open_walkthrough`) e expõe `open/next/previous/close_walkthrough` e `walkthrough_focus_id`; `dj_mentor_card` mostra os botões. Não altera Maestria.
 - **Sequência de capítulo:** `sequence_index` / `sequence_total` em `ChallengeDefinition` → `session.sequence_position` → chip "DESAFIO n DE m" no cabeçalho.
 - **`item_code.py`**: tokens de condição sobre `item["rarity"]`, posições no laço (antes/dentro/depois), códigos de erro e mentoras/expressões comuns, `matches` e `items_by_ids`. Desafios que simulam código sobre `items` usam estes tokens (simulação por tabela de despacho, nunca `exec`/`eval`).

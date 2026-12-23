@@ -26,6 +26,8 @@ Todo desafio DEVE responder, no spec da mudança em `openspec/changes/<change>/`
 
 Sem esses 5 itens aprovados pelo criador, não implemente.
 
+**Exceção — treino:** um desafio que só aparece no menu "Desafios" (modo treino) pode **revisar** um conceito já ensinado, desde que traga uma variação (twist) e responda os itens 2–5. Desafio da história continua com exatamente 1 conceito novo.
+
 ## 2. O que já existe (use, não recrie)
 
 | Precisa de… | Use | Onde |
@@ -41,6 +43,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Desafio que não dá afinidade | `ChallengeDefinition(awards_affinity=False)` | `game/engines/contracts.py` |
 | Rank S contra força bruta | `ChallengeDefinition(max_failed_tests_for_s=N)` (a Session e `record_challenge_completion` já aplicam) | `game/engines/contracts.py`, `game/engines/progression.py` |
 | Passo a passo da Lia para quem não conseguiu | `ChallengeDefinition(walkthrough=...)` (4 passos com foco); a Session e o `dj_mentor_card` já fazem o resto | `game/engines/session_base.py`, `game/screens/dj_mentor_card.rpy` |
+| Outro desafio do mesmo tipo (filtro ou laço) | 1 `FilterVariant` ou `LoopVariant` novo em arquivo próprio (conteúdo só), registrado com `BackpackFilterEngine(variant=...)` / `LoopSumEngine(variant=...)` | `game/engines/backpack_filter_engine.py`, `game/engines/loop_sum_engine.py` |
 | Desafio no menu "Desafios" (treino) | 1 id em `TRAINING_CHALLENGE_IDS`; `TrainingService` grava em persistent e entrega 1 vez por save | `game/engines/registry.py`, `game/engines/training.py` |
 | Desafio em sequência no capítulo | `ChallengeDefinition(sequence_index, sequence_total)` → chip "DESAFIO n DE m" | `game/engines/contracts.py` |
 | Simular código sobre `items` | tokens de condição, posições no laço, `matches`, `items_by_ids`, erros/mentoras comuns | `game/engines/item_code.py` |

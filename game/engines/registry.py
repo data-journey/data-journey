@@ -7,6 +7,8 @@ purely by `challenge_id`. Each challenge `mode` opens exactly one Notebook scree
 from engines.backpack_filter_engine import CHALLENGE_ID_CH00, BackpackFilterEngine
 from engines.base import ChallengeRegistry
 from engines.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS
+from engines.extra_event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER, build_extra_event_filter_engine
+from engines.extra_sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
 from engines.fix_functions_engine import CHALLENGE_ID_FIX_FUNCTIONS, FixFunctionsEngine
 from engines.loop_sum_engine import CHALLENGE_ID_LOOP_SUM, LoopSumEngine
 from engines.progression import DEFAULT_PROGRESSION
@@ -29,13 +31,21 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(BackpackFilterEngine())
     registry.register(LoopSumEngine())
     registry.register(FixFunctionsEngine())
+    registry.register(build_extra_event_filter_engine())
+    registry.register(build_extra_sr_stock_engine())
     return registry
 
 
 DEFAULT_REGISTRY = build_default_registry()
 
 # Challenges listed in the main-menu training mode ("Desafios"), in display order.
-TRAINING_CHALLENGE_IDS: tuple[str, ...] = (CHALLENGE_ID_CH00, CHALLENGE_ID_LOOP_SUM, CHALLENGE_ID_FIX_FUNCTIONS)
+TRAINING_CHALLENGE_IDS: tuple[str, ...] = (
+    CHALLENGE_ID_CH00,
+    CHALLENGE_ID_LOOP_SUM,
+    CHALLENGE_ID_FIX_FUNCTIONS,
+    CHALLENGE_ID_EXTRA_EVENT_FILTER,
+    CHALLENGE_ID_EXTRA_SR_STOCK,
+)
 DEFAULT_TRAINING = TrainingService(DEFAULT_REGISTRY, DEFAULT_PROGRESSION, TRAINING_CHALLENGE_IDS)
 
 

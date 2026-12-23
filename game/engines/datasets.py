@@ -55,3 +55,19 @@ CH00_BACKPACK_ITEMS: list[dict[str, Any]] = [
         "expected_action": ACTION_LOCK_SSR,
     },
 ]
+
+# Extra row of the same canonical `items` table (used by the training extras of the event).
+ITEM_STARLIT_HAIRPIN: dict[str, Any] = {
+    "item_id": 302,
+    "item_name": "Starlit Hairpin",
+    "rarity": RARITY_SR,
+    "sell_gold": 700,
+    "expected_action": ACTION_KEEP,
+}
+
+# Event backpack: the Ch. 0 backpack plus a second SR, so "only the SR" sums more than one item.
+CH00_EVENT_BACKPACK_ITEMS: list[dict[str, Any]] = [
+    *CH00_BACKPACK_ITEMS[:4],
+    ITEM_STARLIT_HAIRPIN,
+    *CH00_BACKPACK_ITEMS[4:],
+]
