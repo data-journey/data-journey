@@ -40,6 +40,7 @@ LOOP_SUM_DEFINITION = ChallengeDefinition(
     sequence_total=CH00_SEQUENCE_TOTAL,
     max_failed_tests_for_s=CH00_MAX_FAILED_TESTS_FOR_S,
     walkthrough=LOOP_SUM.walkthrough,
+    briefing=LOOP_SUM.briefing,
 )
 
 

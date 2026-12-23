@@ -65,6 +65,18 @@ class BaseChallengeEngine(ABC):
         """Return the localized challenge instructions."""
         return resolve_localized(self.definition.prompt, language)
 
+    # Mission Card hooks: what the backpack table shows before the first test ------------
+    briefing_expected_header: LocalizedText | None = None
+    """Header of the Mission Card's "expected" column, or None when the card has no such column."""
+
+    def briefing_expectations(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+        """Expected value of each item in `self.items` order (empty when there is no column)."""
+        return ()
+
+    def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+        """Right answer in words, one line each (ex.: "sell_total(items) → 35")."""
+        return ()
+
     def get_hint(self, tier: int, language: str | None = DEFAULT_LANGUAGE) -> str:
         """Return the localized progressive hint clamped to [MIN_HINT_TIER, MAX_HINT_TIER]."""
         clamped_tier = min(MAX_HINT_TIER, max(MIN_HINT_TIER, int(tier)))
@@ -81,6 +93,7 @@ class BaseChallengeEngine(ABC):
             mentor_id=mentor_id,
             mentor_expression=expression,
             feedback_message=resolve_localized(self.feedback_messages[error_code], language),
+            feedback_texts=self.feedback_messages[error_code],
         )
 
     def _success(self, rows: list[ResultRow], max_hint_tier: int, language: str) -> ChallengeResult:
@@ -99,6 +112,7 @@ class BaseChallengeEngine(ABC):
             mentor_expression=expression,
             feedback_message=resolve_localized(self.feedback_messages[feedback_key], language),
             mastery_rank=mastery_rank,
+            feedback_texts=self.feedback_messages[feedback_key],
         )
 
 

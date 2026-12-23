@@ -8,6 +8,7 @@ from engines.challenges.fix_functions.rules import (
     ERR_INVALID_CHOICES,
     ERROR_MENTOR_DISPATCH,
     FUNCTION_RUNNERS,
+    FUNCTION_SIGNATURES,
     LINE_ORDER,
     STARTER_CHOICES,
     TEST_CASES,
@@ -26,9 +27,11 @@ from engines.core.contracts import (
     ChallengeDefinition,
     ChallengeResult,
     normalize_language,
+    resolve_localized,
 )
 from engines.core.mentors import PASS_MENTORS_LIA
 from engines.data.datasets import CH00_BACKPACK_ITEMS
+from engines.screenplay.ui_labels import CASE_LABELS, FIX_EXPECTED_CASE
 
 
 class FixFunctionsEngine(BaseChallengeEngine):
@@ -49,6 +52,18 @@ class FixFunctionsEngine(BaseChallengeEngine):
     def expected_value(self, function_id: str, item_ids: tuple[int, ...]) -> int | None:
         """Value the correct function returns for a case."""
         return FUNCTION_RUNNERS[function_id](CORRECT_CHOICES, items_by_ids(self.items, item_ids))
+
+    def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+        """One line per test case: function · backpack → the value the correct function returns."""
+        template = resolve_localized(FIX_EXPECTED_CASE, language)
+        return tuple(
+            template.format(
+                function=FUNCTION_SIGNATURES[function_id],
+                case=resolve_localized(CASE_LABELS[case_id], language),
+                expected=self.expected_value(function_id, item_ids),
+            )
+            for function_id, case_id, item_ids in TEST_CASES
+        )
 
     def first_error(self, choices: dict[str, str]) -> str | None:
         """Error of the first wrong line in reading order, or None when every line is right."""

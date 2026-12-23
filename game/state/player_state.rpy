@@ -26,6 +26,9 @@ default completed_bond_events = []
 default available_bond_events = []
 default challenge_mastery = {}
 default unlocked_notes = []
+## Desafios cujo Cartão de Missão já foi lido (abre sozinho só na 1ª vez). No treino, vale o persistent.
+default mission_seen = []
+default persistent.dj_mission_seen = []
 
 ## Resultado do último desafio concluído (preenchido por `dj_run_challenge`)
 default last_challenge_rank = None
@@ -54,16 +57,16 @@ default dj_training_last_rank = None
 
 ## 3. Definições Imutáveis de Personagens (define)
 define mc = Character("[player_name]", color=DJ_CYAN)
-define yara = Character("Yara", color=DJ_PINK)
-define lia = Character("Lia", color=DJ_GOLD)
+define yara = Character(_("Yara"), color=DJ_PINK)
+define lia = Character(_("Lia"), color=DJ_GOLD)
 define narrator = Character(None)
 
 ## 4. Metadados Imutáveis das Mentoras (para HUD e Toast)
 define MENTOR_DISPLAY_NAMES = {
-    "yara": "Yara",
-    "lia": "Lia",
-    "dba": "DBA",
-    "analytics": "Analytics",
+    "yara": _("Yara"),
+    "lia": _("Lia"),
+    "dba": _("DBA"),
+    "analytics": _("Analytics"),
 }
 
 ## 5. Transformações Expressivas (ATL)
@@ -160,10 +163,14 @@ init python:
             get_mentor_rank(char_id), get_active_language()
         )
 
+    def get_mentor_display_name(mentor_id):
+        """Nome da mentora no idioma ativo (as telas exibem com `substitute False`, então traduz aqui)."""
+        return __(MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title()))
+
     def show_affinity_toast_message(char_id, delta):
         if not (delta > 0 and persistent.show_affinity_toast):
             return
-        display = MENTOR_DISPLAY_NAMES.get(char_id, char_id.title())
+        display = get_mentor_display_name(char_id)
         _emit_affinity_toast("{} +{} ♪".format(display, delta))
 
     def _emit_affinity_toast(message):
@@ -250,7 +257,7 @@ init python:
         toast_parts = []
         for target_id, points in grants.items():
             add_affinity(target_id, points, show_toast=False)
-            display = MENTOR_DISPLAY_NAMES.get(target_id, target_id.title())
+            display = get_mentor_display_name(target_id)
             toast_parts.append("{} +{}".format(display, points))
 
         if toast_parts:
@@ -279,11 +286,29 @@ init python:
         toast_parts = []
         for mentor_id, points in grants.items():
             add_affinity(mentor_id, points, show_toast=False)
-            toast_parts.append("{} +{}".format(MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title()), points))
+            toast_parts.append("{} +{}".format(get_mentor_display_name(mentor_id), points))
         if toast_parts:
             _emit_affinity_toast(__("Treino") + ": " + " • ".join(toast_parts) + " ♪")
 
     config.after_load_callbacks.append(sync_training_points)
+
+    from engines.core.mission_briefing import should_auto_open
+
+    def _mission_seen_ids():
+        if dj_training_active:
+            if persistent.dj_mission_seen is None:
+                persistent.dj_mission_seen = []
+            return persistent.dj_mission_seen
+        return mission_seen
+
+    def should_open_mission(challenge_id):
+        """True na 1ª entrada do desafio (o cartão abre sozinho)."""
+        return should_auto_open(challenge_id, _mission_seen_ids())
+
+    def mark_mission_seen(challenge_id):
+        seen_ids = _mission_seen_ids()
+        if challenge_id not in seen_ids:
+            seen_ids.append(challenge_id)
 
     def unlock_note(note_id):
         if note_id not in unlocked_notes:

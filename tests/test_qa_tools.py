@@ -55,6 +55,13 @@ class TestTranslationCheck(unittest.TestCase):
     def test_ignores_other_functions_named_like_underscore(self):
         self.assertEqual(translation_check.find_translatable_strings('x = foo_("no") + obj._("no")', False), [])
 
+    def test_immediate_translation_call_is_collected(self):
+        self.assertEqual(translation_check.find_translatable_strings('x = __("Agora")', False), ["Agora"])
+
+    def test_formatting_right_after_mark_is_flagged(self):
+        text = 'a = _("Faltam %(n)d") % {"n": 1}\nb = _("Oi {}").format(x)\nc = __("Ok %d") % 2'
+        self.assertEqual(translation_check.find_formatted_after_mark(text), ["Faltam %(n)d", "Oi {}"])
+
     def test_escaped_quotes_survive(self):
         text = r'text _("Diga \"oi\"")'
         self.assertEqual(translation_check.find_translatable_strings(text, False), [r"Diga \"oi\""])

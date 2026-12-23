@@ -56,6 +56,7 @@ EXTRA_EVENT_FILTER_DEFINITION = ChallengeDefinition(
     awards_affinity=False,
     max_failed_tests_for_s=CH00_MAX_FAILED_TESTS_FOR_S,
     walkthrough=EVENT_FILTER.walkthrough,
+    briefing=EVENT_FILTER.briefing,
 )
 
 

@@ -11,6 +11,8 @@ from engines.core.contracts import DEFAULT_LANGUAGE, LANG_EN, LANG_JA, LANG_PT_B
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_PANIC, EXPR_SMUG, MENTOR_LIA, MENTOR_YARA
 
 NOTE_ALGO_IF_ELSE = "algo_if_else"
+NOTE_LOOP_ACCUMULATOR = "loop_accumulator"
+NOTE_TESTING = "testing_debugging"
 
 
 @dataclass(frozen=True)
@@ -183,11 +185,175 @@ CH00_ALGO_ENTRY = GlossaryEntry(
 )
 
 
+def _slide(image_tag, mentor_id, expression, heading, caption):
+    """Compact builder for a Manga Guide slide: heading and caption as (pt_br, en, ja)."""
+    return MangaPanelSlide(
+        image_tag=image_tag,
+        mentor_id=mentor_id,
+        mentor_expression=expression,
+        heading=dict(zip((LANG_PT_BR, LANG_EN, LANG_JA), heading, strict=True)),
+        caption=dict(zip((LANG_PT_BR, LANG_EN, LANG_JA), caption, strict=True)),
+    )
+
+
+CH00_LOOP_ENTRY = GlossaryEntry(
+    note_id=NOTE_LOOP_ACCUMULATOR,
+    arc=0,
+    title={
+        LANG_PT_BR: "Laço `for` + acumulador",
+        LANG_EN: "`for` loop + accumulator",
+        LANG_JA: "`for` ループ + 累積変数",
+    },
+    summary={
+        LANG_PT_BR: (
+            "O `for item in items:` repete o bloco de dentro uma vez para cada item. Para somar, o total "
+            "começa antes do laço (`total = 0`), cresce dentro dele (`total += ...`) e é devolvido depois "
+            "(`return total`). Um `if` dentro do laço decide quem entra na soma."
+        ),
+        LANG_EN: (
+            "`for item in items:` repeats the block inside it once for every item. To add things up, the total "
+            "starts before the loop (`total = 0`), grows inside it (`total += ...`) and is returned after it "
+            "(`return total`). An `if` inside the loop decides who counts."
+        ),
+        LANG_JA: (
+            "`for item in items:` は中のブロックをアイテムごとに1回ずつ繰り返す。合計するときは、total を"
+            "ループの前で始め（`total = 0`）、中で増やし（`total += ...`）、後で返す（`return total`）。"
+            "ループの中の `if` が、誰を合計に入れるかを決める。"
+        ),
+    },
+    key_syntax=(
+        "total = 0\n"
+        "for item in items:\n"
+        "    if <condition>:\n"
+        "        total += item[\"sell_gold\"]\n"
+        "return total"
+    ),
+    slides=(
+        _slide(
+            "manga ch00_p5_loop", MENTOR_LIA, EXPR_EXPLAINING,
+            ("Uma conta, 200 mil mochilas", "One sum, 200,000 backpacks", "計算は1回、バッグは20万個"),
+            (
+                "Você escreve a conta uma vez e o `for item in items:` repete para cada item. Tipo auto-battle!",
+                "You write the math once and `for item in items:` repeats it for every item. Like auto-battle!",
+                "計算は1回書くだけ。`for item in items:` がアイテムごとに繰り返してくれる。オートバトルみたいに！",
+            ),
+        ),
+        _slide(
+            "manga ch00_p6_accumulator", MENTOR_YARA, EXPR_EXPLAINING,
+            ("O placar: o acumulador", "The scoreboard: the accumulator", "スコアボード：累積変数"),
+            (
+                "`total = 0` antes do laço. Dentro, `total += item[\"sell_gold\"]` soma em cima do que já tinha. "
+                "Rastro: 0 → 10 → 35.",
+                "`total = 0` before the loop. Inside, `total += item[\"sell_gold\"]` adds on top of what was "
+                "there. Trace: 0 → 10 → 35.",
+                "ループの前に `total = 0`。中で `total += item[\"sell_gold\"]` が今までの値に足していく。"
+                "流れ：0 → 10 → 35。",
+            ),
+        ),
+        _slide(
+            "manga ch00_p7_loop_trap", MENTOR_LIA, EXPR_PANIC,
+            ("A pegadinha do auto-battle!", "The auto-battle trap!", "オートバトルの落とし穴！"),
+            (
+                "Com o `total = 0` dentro do `for`, o placar zera a cada round. Com o `return` dentro, a luta "
+                "acaba no primeiro item.",
+                "Put `total = 0` inside the `for` and the score resets every round. Put the `return` inside "
+                "and the fight ends on the first item.",
+                "`total = 0` を `for` の中に置くと、毎ラウンドでスコアがリセット。`return` を中に置くと、"
+                "最初のアイテムで戦闘終了。",
+            ),
+        ),
+        _slide(
+            "manga ch00_p8_filter_sum", MENTOR_YARA, EXPR_SMUG,
+            ("O porteiro", "The doorkeeper", "門番"),
+            (
+                "Um `if` dentro do `for` decide quem entra na soma. Só os C. Abre o notebook.",
+                "An `if` inside the `for` decides who gets into the sum. Only the C items. Open the notebook.",
+                "`for` の中の `if` が、誰を合計に入れるかを決める。Cだけよ。ノートPCを開いて。",
+            ),
+        ),
+    ),
+)
+
+CH00_TESTING_ENTRY = GlossaryEntry(
+    note_id=NOTE_TESTING,
+    arc=0,
+    title={
+        LANG_PT_BR: "Testes e depuração",
+        LANG_EN: "Testing and debugging",
+        LANG_JA: "テストとデバッグ",
+    },
+    summary={
+        LANG_PT_BR: (
+            "Um teste é uma entrada conhecida mais o resultado esperado. Um verde sozinho não prova nada: teste "
+            "casos diferentes (cheia, sem SSR, vazia). Cada ✗ é uma pista: compare Esperado e Obtido, mude só a "
+            "linha culpada e rode tudo de novo."
+        ),
+        LANG_EN: (
+            "A test is a known input plus the expected result. One green alone proves nothing: test different "
+            "cases (full, no SSR, empty). Every ✗ is a clue: compare Expected and Got, change only the guilty "
+            "line and run everything again."
+        ),
+        LANG_JA: (
+            "テストとは、決まった入力と期待する結果のセット。緑が1つだけでは何も証明できないから、別のケース"
+            "（全部・SSRなし・空）も試す。✗ はヒント。期待値と実際の値を比べて、"
+            "犯人の行だけ直し、全部もう一度実行する。"
+        ),
+    },
+    key_syntax=(
+        "assert count_ssr(full_bag) == 1\n"
+        "assert count_ssr(no_ssr_bag) == 0\n"
+        "assert count_ssr([]) == 0"
+    ),
+    slides=(
+        _slide(
+            "manga ch00_p9_test_case", MENTOR_YARA, EXPR_SMUG,
+            ("\"Funcionou na minha máquina\"", "\"It worked on my machine\"", "「私のPCでは動いた」"),
+            (
+                "Um teste é a entrada conhecida mais o resultado esperado. Se o obtido bater, ✓.",
+                "A test is a known input plus the expected result. If what you get matches, ✓.",
+                "テストとは、決まった入力と期待する結果。実際の値が一致したら ✓。",
+            ),
+        ),
+        _slide(
+            "manga ch00_p10_edge_cases", MENTOR_LIA, EXPR_PANIC,
+            ("Um verde não prova nada!", "One green proves nothing!", "緑1つじゃ何も証明できない！"),
+            (
+                "Tem que testar casos diferentes (cheia, sem SSR, vazia), porque cada bug só aparece em alguns.",
+                "You have to test different cases (full, no SSR, empty), because each bug only shows up in some.",
+                "別のケース（全部・SSRなし・空）も試さなきゃ。バグは一部のケースでしか出てこないから。",
+            ),
+        ),
+        _slide(
+            "manga ch00_p11_read_failure", MENTOR_YARA, EXPR_EXPLAINING,
+            ("Leia o ✗ como pista", "Read the ✗ as a clue", "✗ はヒントとして読む"),
+            (
+                "Obteve 0 quando esperava 1? A condição está errada. Somou só o 1º item? O `return` está dentro "
+                "do `for`.",
+                "Got 0 when you expected 1? The condition is wrong. Only added the 1st item? The `return` is "
+                "inside the `for`.",
+                "1のはずが0？条件が間違ってる。最初のアイテムしか足されてない？`return` が `for` の中にある。",
+            ),
+        ),
+        _slide(
+            "manga ch00_p12_minimal_fix", MENTOR_LIA, EXPR_EXPLAINING,
+            ("Conserta o mínimo", "Fix the minimum", "直すのは最小限"),
+            (
+                "Muda só a linha culpada e roda tudo de novo. 6 verdes = pronto.",
+                "Change only the guilty line and run everything again. 6 greens = done.",
+                "犯人の行だけ直して、全部もう一度実行。緑が6つで完成。",
+            ),
+        ),
+    ),
+)
+
+
+CH00_ENTRIES = (CH00_ALGO_ENTRY, CH00_LOOP_ENTRY, CH00_TESTING_ENTRY)
+
 class GlossaryCatalog:
     """Central catalog for Manga Guide lessons and Intern Notebook entries."""
 
     def __init__(self, entries: Iterable[GlossaryEntry] | None = None) -> None:
-        catalog_entries = list(entries) if entries is not None else [CH00_ALGO_ENTRY]
+        catalog_entries = list(entries) if entries is not None else list(CH00_ENTRIES)
         self._entries: dict[str, GlossaryEntry] = {entry.note_id: entry for entry in catalog_entries}
 
     def get(self, note_id: str) -> GlossaryEntry:

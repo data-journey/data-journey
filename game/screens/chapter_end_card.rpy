@@ -13,12 +13,12 @@ init python:
     def format_end_card_mastery_tip(live_rank, remaining_affinity):
         """Retorna feedback contextual de Maestria e gancho honesto de replay para Rank S."""
         if live_rank == RANK_S:
-            return _("Resolvido sem dicas! Selo SSR garantido no Caderno.")
+            return __("Resolvido sem dicas! Selo SSR garantido no Caderno.")
         if live_rank == RANK_A:
-            return _("Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR).")
+            return __("Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR).")
         if remaining_affinity > 0:
-            return _("Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante.") % {"pts": remaining_affinity}
-        return _("Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S.")
+            return __("Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante.") % {"pts": remaining_affinity}
+        return __("Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S.")
 
 screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next_chapter_title=None):
     modal True
@@ -143,7 +143,7 @@ screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next
                                 xfill True
 
                                 for mentor_id in known_mentors:
-                                    $ m_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
+                                    $ m_name = get_mentor_display_name(mentor_id)
                                     $ m_points = affinity_points.get(mentor_id, 0)
                                     $ m_rank = get_mentor_rank(mentor_id)
                                     $ m_remaining = DEFAULT_BOND.points_to_next_rank(m_points)

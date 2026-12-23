@@ -33,6 +33,7 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
     default session = BackpackFilterSession(DEFAULT_REGISTRY.get(challenge_id), is_replay=is_replay)
 
     $ active_lang = get_active_language()
+    on "show" action If(should_open_mission(challenge_id), true=Show("dj_mission_card", session=session, active_lang=active_lang))
     $ preview_rows = session.results.rows()
 
     add Solid(DJ_DARK_BG)
@@ -214,7 +215,7 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                                     padding (12, 4)
                                     text _("✗ ORDEM INVÁLIDA (ELSE NO TOPO)") font gui.name_text_font size 19 color DJ_LIGHT_TEXT
                             else:
-                                text "[session.results.passed_count]/[total_rows] PASS" font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
+                                text _("[session.results.passed_count]/[total_rows] passaram") font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
 
                         ## Cabeçalho da tabela (células de largura fixa: 296 | 90 | 144 | 144 | 170)
                         frame:

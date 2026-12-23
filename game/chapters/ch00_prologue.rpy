@@ -9,9 +9,11 @@ init -1 python:
     from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
     from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
     from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
-    from engines.data.glossary import NOTE_ALGO_IF_ELSE
+    from engines.data.glossary import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR, NOTE_TESTING
 
 define CH00_NOTE_ALGO = NOTE_ALGO_IF_ELSE
+define CH00_NOTE_LOOP = NOTE_LOOP_ACCUMULATOR
+define CH00_NOTE_TESTING = NOTE_TESTING
 define CH00_CHALLENGE_ID = CHALLENGE_ID_CH00
 define CH00_LOOP_CHALLENGE_ID = CHALLENGE_ID_LOOP_SUM
 define CH00_FIX_CHALLENGE_ID = CHALLENGE_ID_FIX_FUNCTIONS
@@ -251,6 +253,9 @@ label ch00_prologue:
     lia "Você escreve a conta uma vez e o for repete pra cada item. Tipo auto-battle!"
     yara "Desde que o seu auto-battle não zere o placar a cada round."
 
+    ## Guia Mangá 2: laço for + acumulador (antes do desafio 2).
+    call dj_run_manga_panel(CH00_NOTE_LOOP)
+
     ## Desafio 2/3: laço for com acumulador.
     call dj_run_challenge(CH00_LOOP_CHALLENGE_ID, CH00_MENTOR_LIA)
 
@@ -267,6 +272,9 @@ label ch00_prologue:
     yara "O relatório sai hoje. Conserta o que tá quebrado. Não reescreve o resto."
     show lia neutral at right
     lia "E se o bug for muito vergonhoso... fica entre a gente, tá?"
+
+    ## Guia Mangá 3: testes e depuração (antes do desafio 3).
+    call dj_run_manga_panel(CH00_NOTE_TESTING)
 
     ## Desafio 3/3: consertar as funções do relatório da Lia.
     call dj_run_challenge(CH00_FIX_CHALLENGE_ID, CH00_MENTOR_YARA)

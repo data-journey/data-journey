@@ -21,12 +21,12 @@ init python:
         }
         return rank_colors.get(rank, DJ_LIGHT_TEXT)
 
-screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
+screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initial_note_id=None):
     modal True
     zorder DJ_ZORDER_GLOSSARY
 
     default active_tab = initial_tab
-    default selected_note_id = None
+    default selected_note_id = initial_note_id
 
     $ active_lang = get_active_language()
     $ unlocked_entries = DEFAULT_GLOSSARY.list_unlocked(unlocked_notes)
@@ -185,7 +185,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                             draggable True
 
                             for mentor_id in known_mentors:
-                                $ m_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
+                                $ m_name = get_mentor_display_name(mentor_id)
                                 $ m_points = affinity_points.get(mentor_id, 0)
                                 $ m_rank = get_mentor_rank(mentor_id)
                                 $ m_title = get_mentor_rank_title(mentor_id)

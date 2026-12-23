@@ -103,6 +103,7 @@ EXTRA_SR_STOCK_DEFINITION = ChallengeDefinition(
     awards_affinity=False,
     max_failed_tests_for_s=CH00_MAX_FAILED_TESTS_FOR_S,
     walkthrough=SR_STOCK.walkthrough,
+    briefing=SR_STOCK.briefing,
 )
 
 

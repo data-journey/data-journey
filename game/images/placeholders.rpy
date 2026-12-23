@@ -221,3 +221,91 @@ image manga ch00_p4_spec = dj_asset(
         (60, 180), Text("• rarity == 'SSR'        -->  'LOCK_SSR' (Trancar!)\n• rarity in ('R', 'SR')  -->  'KEEP' (Guardar)\n• ELSE (resto / 'C')     -->  'SELL' (Vender)", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch00_p5_loop = dj_asset(
+    "images/manga_panels/ch00_p5_loop.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAÇO 1/4: UMA CONTA, 200 MIL MOCHILAS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("for item in items:\n    # a mesma conta, item por item", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch00_p6_accumulator = dj_asset(
+    "images/manga_panels/ch00_p6_accumulator.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAÇO 2/4: O PLACAR", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("total = 0\nfor item in items:\n    total += item['sell_gold']\n# 0 -> 10 -> 35", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch00_p7_loop_trap = dj_asset(
+    "images/manga_panels/ch00_p7_loop_trap.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAÇO 3/4: A PEGADINHA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("for item in items:\n    total = 0      # zera todo round!\n    return total   # sai no 1º item!", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch00_p8_filter_sum = dj_asset(
+    "images/manga_panels/ch00_p8_filter_sum.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAÇO 4/4: O PORTEIRO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("for item in items:\n    if item['rarity'] == 'C':\n        total += item['sell_gold']", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch00_p9_test_case = dj_asset(
+    "images/manga_panels/ch00_p9_test_case.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TESTES 1/4: ENTRADA + ESPERADO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("count_ssr(mochila_toda)  esperado 1  obtido 1  ✓", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch00_p10_edge_cases = dj_asset(
+    "images/manga_panels/ch00_p10_edge_cases.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TESTES 2/4: UM VERDE NÃO BASTA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("mochila toda   ✓\nsem SSR        ✗\nvazia          ✓", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch00_p11_read_failure = dj_asset(
+    "images/manga_panels/ch00_p11_read_failure.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TESTES 3/4: O ✗ É PISTA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("esperado 1, obtido 0  -> condição errada\nsó o 1º item somado   -> return dentro do for", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch00_p12_minimal_fix = dj_asset(
+    "images/manga_panels/ch00_p12_minimal_fix.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TESTES 4/4: CONSERTE O MÍNIMO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("1 linha trocada -> rodar tudo de novo\n6/6 ✓ = pronto", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

@@ -82,6 +82,21 @@ def resolve_localized(localized: LocalizedText, language: str | None) -> str:
 
 
 @dataclass(frozen=True)
+class ChallengeBriefing:
+    """Fixed texts of a challenge's Mission Card (the data and the expected result come from the engine).
+
+    `situation` is said by the challenge's mentor; `example` is code, the same in every language;
+    `note_id` is the Notebook note that teaches the concept (None when there is none yet).
+    """
+
+    situation: LocalizedText
+    concept: LocalizedText
+    example: str
+    controls: LocalizedText
+    note_id: str | None = None
+
+
+@dataclass(frozen=True)
 class ChallengeDefinition:
     """Immutable specification for an interactive challenge across all 3 languages.
 
@@ -104,6 +119,7 @@ class ChallengeDefinition:
     sequence_total: int = NOT_IN_SEQUENCE
     max_failed_tests_for_s: int | None = None
     walkthrough: WalkthroughSteps = ()
+    briefing: ChallengeBriefing | None = None
 
     @property
     def effective_reward_mentors(self) -> tuple[str, ...]:
@@ -138,6 +154,9 @@ class ChallengeResult:
     mentor_expression: str
     feedback_message: str
     mastery_rank: str | None = None
+    # Every language of the reaction: the card resolves it on display, so switching language
+    # (or loading the save in another one) never leaves the line in the old language.
+    feedback_texts: LocalizedText | None = None
 
 
 PAYLOAD_CHALLENGE_ID = "challenge_id"

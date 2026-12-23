@@ -14,7 +14,7 @@ screen manga_panel(note_id=NOTE_ALGO_IF_ELSE, is_overlay=False):
 
     $ active_lang = get_active_language()
     $ slide = deck.current_slide_view(active_lang)
-    $ mentor_display = MENTOR_DISPLAY_NAMES.get(slide.mentor_id, slide.mentor_id.title())
+    $ mentor_display = get_mentor_display_name(slide.mentor_id)
     $ mentor_accent = DJ_PINK_DEEP if slide.mentor_id == MENTOR_YARA else DJ_GOLD_DEEP
     $ portrait_tag = "{} {}".format(slide.mentor_id, slide.mentor_expression)
 
