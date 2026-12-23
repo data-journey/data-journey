@@ -83,7 +83,7 @@ from engines.core.contracts import (
     STATUS_SKIPPED,
 )
 from engines.core.mentors import EXPR_BLUSH, EXPR_HAPPY, MENTOR_LIA, MENTOR_YARA
-from engines.progression.service import RANK_A, RANK_B, RANK_S
+from engines.progression.services.mastery import RANK_A, RANK_B, RANK_S
 from engines.registry import (
     DEFAULT_REGISTRY,
     SCREEN_CODE_FIX,

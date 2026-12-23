@@ -34,7 +34,7 @@ from engines.core.contracts import (
     resolve_localized,
 )
 from engines.core.walkthrough import WALKTHROUGH_MENTOR, Walkthrough
-from engines.progression.service import compute_mastery_rank
+from engines.progression.services.mastery import compute_mastery_rank
 
 NO_HINT = 0
 

@@ -55,8 +55,8 @@ from engines.data.datasets import (
     RARITY_SR,
     RARITY_SSR,
 )
-from engines.progression.service import RANK_B, RANK_S
-from engines.progression.training import ENTRY_MENTOR_ID
+from engines.progression.services.mastery import RANK_B, RANK_S
+from engines.progression.services.training import ENTRY_MENTOR_ID
 from engines.registry import (
     DEFAULT_REGISTRY,
     DEFAULT_TRAINING,

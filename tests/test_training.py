@@ -11,8 +11,15 @@ from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.core.base import MAX_HINT_TIER
 from engines.core.contracts import LANG_EN
 from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
-from engines.progression.service import KEY_AFFINITY_AWARDED, KEY_RANK, MASTERY_AFFINITY_CAP, RANK_A, RANK_B, RANK_S
-from engines.progression.training import (
+from engines.progression.services.mastery import (
+    KEY_AFFINITY_AWARDED,
+    KEY_RANK,
+    MASTERY_AFFINITY_CAP,
+    RANK_A,
+    RANK_B,
+    RANK_S,
+)
+from engines.progression.services.training import (
     ENTRY_BEST_RANK,
     ENTRY_CHALLENGE_ID,
     ENTRY_MENTOR_ID,

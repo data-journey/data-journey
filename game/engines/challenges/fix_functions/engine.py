@@ -38,7 +38,7 @@ from engines.core.mentors import (
     FEEDBACK_PASS_HIGH,
 )
 from engines.data.datasets import CH00_BACKPACK_ITEMS
-from engines.progression.service import RANK_A, RANK_S, compute_mastery_rank
+from engines.progression.services.mastery import RANK_A, RANK_S, compute_mastery_rank
 
 
 class FixFunctionsEngine(BaseChallengeEngine):

@@ -17,8 +17,8 @@ from engines.challenges.training_extras.event_filter import (
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
 from engines.core.base import ChallengeRegistry
 from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS
-from engines.progression.service import DEFAULT_PROGRESSION
-from engines.progression.training import TrainingService
+from engines.progression.services.mastery import DEFAULT_MASTERY
+from engines.progression.services.training import TrainingService
 
 SCREEN_LOGIC_BLOCKS = "laptop_challenge"
 SCREEN_LOOP_BLOCKS = "laptop_loop_challenge"
@@ -52,7 +52,7 @@ TRAINING_CHALLENGE_IDS: tuple[str, ...] = (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     CHALLENGE_ID_EXTRA_SR_STOCK,
 )
-DEFAULT_TRAINING = TrainingService(DEFAULT_REGISTRY, DEFAULT_PROGRESSION, TRAINING_CHALLENGE_IDS)
+DEFAULT_TRAINING = TrainingService(DEFAULT_REGISTRY, DEFAULT_MASTERY, TRAINING_CHALLENGE_IDS)
 
 
 def screen_for_challenge(challenge_id: str, registry: ChallengeRegistry = DEFAULT_REGISTRY) -> str:

@@ -31,7 +31,7 @@ from engines.core.contracts import (
     resolve_localized,
 )
 from engines.core.mentors import EXPR_BLUSH, FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_YARA
-from engines.progression.service import RANK_A, RANK_S, compute_mastery_rank
+from engines.progression.services.mastery import RANK_A, RANK_S, compute_mastery_rank
 
 
 class LoopSumEngine(BaseChallengeEngine):

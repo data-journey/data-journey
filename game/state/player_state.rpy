@@ -134,7 +134,10 @@ transform dj_row_ssr_trash(delay=0.0, run_id=0):
 init python:
     from engines.core.contracts import normalize_language, read_failed_attempts, read_max_hint_tier
     from engines.data.glossary import DEFAULT_GLOSSARY, MangaDeckSession
-    from engines.progression.service import DEFAULT_PROGRESSION, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
+    from engines.progression.services.bond import DEFAULT_BOND
+    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
+    from engines.progression.services.rewards import DEFAULT_REWARDS
+    from engines.progression.roles import get_role_title
     from engines.registry import CHALLENGE_SCREENS, DEFAULT_REGISTRY, DEFAULT_TRAINING, screen_for_challenge
 
     if persistent.unlocked_endings is None:
@@ -144,15 +147,15 @@ init python:
         return normalize_language(_preferences.language)
 
     def get_player_role_display():
-        return DEFAULT_PROGRESSION.get_role_title(player_role_id, get_active_language())
+        return get_role_title(player_role_id, get_active_language())
 
     def set_player_role(role_id):
         global player_role_id, player_role
         player_role_id = role_id
-        player_role = DEFAULT_PROGRESSION.get_role_title(role_id, "pt_br")
+        player_role = get_role_title(role_id, "pt_br")
 
     def get_mentor_rank_title(char_id):
-        return DEFAULT_PROGRESSION.get_bond_rank_title(
+        return DEFAULT_BOND.get_bond_rank_title(
             get_mentor_rank(char_id), get_active_language()
         )
 
@@ -182,7 +185,7 @@ init python:
             known_mentors.append(char_id)
 
     def get_mentor_rank(char_id):
-        return DEFAULT_PROGRESSION.get_bond_rank(affinity_points.get(char_id, 0))
+        return DEFAULT_BOND.get_bond_rank(affinity_points.get(char_id, 0))
 
     def add_affinity(char_id, delta, show_toast=True):
         if delta == 0:
@@ -192,7 +195,7 @@ init python:
         new_points = max(0, old_points + delta)
         affinity_points[char_id] = new_points
 
-        unlocked = DEFAULT_PROGRESSION.newly_unlocked_bond_events(
+        unlocked = DEFAULT_BOND.newly_unlocked_bond_events(
             char_id=char_id,
             old_points=old_points,
             new_points=new_points,
@@ -222,7 +225,7 @@ init python:
         s_rank_limit = None
         if DEFAULT_REGISTRY.has(challenge_id):
             s_rank_limit = DEFAULT_REGISTRY.get(challenge_id).definition.max_failed_tests_for_s
-        rank, affinity_delta, updated = DEFAULT_PROGRESSION.apply_challenge_mastery(
+        rank, affinity_delta, updated = DEFAULT_MASTERY.apply_challenge_mastery(
             challenge_mastery=challenge_mastery,
             challenge_id=challenge_id,
             max_hint_tier=max_hint_tier,
@@ -240,7 +243,7 @@ init python:
         else:
             targets = ()
 
-        grants = DEFAULT_PROGRESSION.distribute_challenge_affinity(
+        grants = DEFAULT_REWARDS.distribute_challenge_affinity(
             targets, affinity_delta, previous_awarded=previous_awarded
         )
         toast_parts = []

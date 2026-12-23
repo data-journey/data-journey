@@ -33,7 +33,7 @@ from engines.core.session_base import (
     PANEL_TONE_STALE,
     ChallengeSessionBase,
 )
-from engines.progression.service import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
+from engines.progression.services.mastery import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
 from engines.registry import (
     SCREEN_CODE_FIX,
     SCREEN_LOGIC_BLOCKS,

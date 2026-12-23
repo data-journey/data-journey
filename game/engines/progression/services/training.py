@@ -2,7 +2,7 @@
 
 Training runs with no save open, so its results live in `persistent` as plain dicts:
 - `training_mastery`: challenge_id -> {"rank", "affinity_awarded"}, built by
-  `ProgressionService.apply_challenge_mastery` (best rank kept, points capped per challenge).
+  `MasteryService.apply_challenge_mastery` (best rank kept, points capped per challenge).
 - `delivered` (one per save): challenge_id -> points already added to that save's affinity.
 
 `TrainingService.pending_grants` hands each save only the difference between what training
@@ -15,7 +15,7 @@ from typing import Any
 
 from engines.core.base import ChallengeRegistry
 from engines.core.contracts import DEFAULT_LANGUAGE
-from engines.progression.service import KEY_AFFINITY_AWARDED, KEY_RANK, ProgressionService
+from engines.progression.services.mastery import KEY_AFFINITY_AWARDED, KEY_RANK, MasteryService
 
 ENTRY_CHALLENGE_ID = "challenge_id"
 ENTRY_TITLE = "title"
@@ -34,11 +34,11 @@ class TrainingService:
     def __init__(
         self,
         registry: ChallengeRegistry,
-        progression: ProgressionService,
+        mastery: MasteryService,
         challenge_ids: Iterable[str],
     ) -> None:
         self.registry = registry
-        self.progression = progression
+        self.mastery = mastery
         self.challenge_ids: tuple[str, ...] = tuple(cid for cid in challenge_ids if registry.has(cid))
 
     def mentor_for(self, challenge_id: str) -> str:
@@ -60,7 +60,7 @@ class TrainingService:
                     ENTRY_MENTOR_ID: self.mentor_for(challenge_id),
                     ENTRY_BEST_RANK: record.get(KEY_RANK),
                     ENTRY_POINTS_EARNED: int(record.get(KEY_AFFINITY_AWARDED, 0)),
-                    ENTRY_MAX_POINTS: self.progression.max_challenge_affinity(),
+                    ENTRY_MAX_POINTS: self.mastery.max_challenge_affinity(),
                 }
             )
         return rows
@@ -74,14 +74,14 @@ class TrainingService:
     ) -> tuple[str, dict[str, dict[str, Any]]]:
         """Return (rank achieved this run, new training_mastery dict); the input dict is not mutated."""
         s_rank_limit = self.registry.get(challenge_id).definition.max_failed_tests_for_s
-        _best_rank, _delta, updated_record = self.progression.apply_challenge_mastery(
+        _best_rank, _delta, updated_record = self.mastery.apply_challenge_mastery(
             challenge_mastery=training_mastery,
             challenge_id=challenge_id,
             max_hint_tier=max_hint_tier,
             failed_attempts=failed_attempts,
             max_failed_tests_for_s=s_rank_limit,
         )
-        achieved_rank = self.progression.compute_mastery_rank(max_hint_tier, failed_attempts, s_rank_limit)
+        achieved_rank = self.mastery.compute_mastery_rank(max_hint_tier, failed_attempts, s_rank_limit)
         updated = dict(training_mastery)
         updated[challenge_id] = updated_record
         return achieved_rank, updated

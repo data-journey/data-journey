@@ -4,7 +4,7 @@ description: >-
   Regras do Data Journey para criar ou mudar qualquer desafio de código do Notebook
   (Arcos 0–6): cada desafio ensina exatamente 1 conceito novo do currículo e é montado
   sobre a micro-engine existente (BaseChallengeEngine, ChallengeDefinition/Result,
-  ChallengeRegistry, ChallengeSessionBase, ProgressionService, datasets canônicos,
+  ChallengeRegistry, ChallengeSessionBase, MasteryService/BondService, datasets canônicos,
   DJInvoke e dj_run_challenge), estendendo a peça compartilhada em vez de recriá-la.
   Use sempre que for desenhar, implementar, revisar ou depurar um desafio, motor,
   Session ou tela de desafio em game/engines/ ou game/screens/.

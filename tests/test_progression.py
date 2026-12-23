@@ -9,17 +9,21 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.core.contracts import normalize_language
-from engines.progression.service import (
-    DEFAULT_PROGRESSION,
-    MASTERY_AFFINITY_CAP,
-    apply_challenge_mastery,
-    compute_mastery_rank,
+from engines.progression.roles import get_role_title
+from engines.progression.services.bond import (
+    DEFAULT_BOND,
     get_bond_rank,
     get_bond_rank_title,
-    get_role_title,
     newly_unlocked_bond_events,
     points_to_next_rank,
 )
+from engines.progression.services.mastery import (
+    DEFAULT_MASTERY,
+    MASTERY_AFFINITY_CAP,
+    apply_challenge_mastery,
+    compute_mastery_rank,
+)
+from engines.progression.services.rewards import DEFAULT_REWARDS
 
 
 class TestProgression(unittest.TestCase):
@@ -102,32 +106,29 @@ class TestProgression(unittest.TestCase):
 class TestProgressBarAndCaps(unittest.TestCase):
     """GAP-B4 / GAP-B7 / GAP-D1: progression helpers consumed by screens and chapter bridges."""
 
-    def setUp(self):
-        self.service = DEFAULT_PROGRESSION
-
     def test_rank_progress_inside_first_rank(self):
-        self.assertEqual(self.service.rank_progress(0), (0, 2))
-        self.assertEqual(self.service.rank_progress(1), (1, 2))
+        self.assertEqual(DEFAULT_BOND.rank_progress(0), (0, 2))
+        self.assertEqual(DEFAULT_BOND.rank_progress(1), (1, 2))
 
     def test_rank_progress_resets_at_each_threshold(self):
-        self.assertEqual(self.service.rank_progress(2), (0, 4))
-        self.assertEqual(self.service.rank_progress(5), (3, 4))
+        self.assertEqual(DEFAULT_BOND.rank_progress(2), (0, 4))
+        self.assertEqual(DEFAULT_BOND.rank_progress(5), (3, 4))
 
     def test_rank_progress_full_at_max_rank_and_safe_for_bad_input(self):
-        value, span = self.service.rank_progress(10_000)
+        value, span = DEFAULT_BOND.rank_progress(10_000)
         self.assertEqual(value, span)
         self.assertGreater(span, 0)
-        self.assertEqual(self.service.rank_progress(-5), (0, 2))
+        self.assertEqual(DEFAULT_BOND.rank_progress(-5), (0, 2))
 
     def test_max_challenge_affinity_matches_cap_table(self):
-        self.assertEqual(self.service.max_challenge_affinity(), max(MASTERY_AFFINITY_CAP.values()))
+        self.assertEqual(DEFAULT_MASTERY.max_challenge_affinity(), max(MASTERY_AFFINITY_CAP.values()))
 
     def test_distribute_challenge_affinity_splits_fairly_and_matches_replay_upgrade(self):
-        first_try_s = self.service.distribute_challenge_affinity(("yara", "lia"), 2, previous_awarded=0)
+        first_try_s = DEFAULT_REWARDS.distribute_challenge_affinity(("yara", "lia"), 2, previous_awarded=0)
         self.assertEqual(first_try_s, {"yara": 1, "lia": 1})
 
-        rank_b_grant = self.service.distribute_challenge_affinity(("yara", "lia"), 1, previous_awarded=0)
-        replay_upgrade_grant = self.service.distribute_challenge_affinity(("yara", "lia"), 1, previous_awarded=1)
+        rank_b_grant = DEFAULT_REWARDS.distribute_challenge_affinity(("yara", "lia"), 1, previous_awarded=0)
+        replay_upgrade_grant = DEFAULT_REWARDS.distribute_challenge_affinity(("yara", "lia"), 1, previous_awarded=1)
         self.assertEqual(rank_b_grant, {"yara": 1})
         self.assertEqual(replay_upgrade_grant, {"lia": 1})
 
@@ -137,9 +138,9 @@ class TestProgressBarAndCaps(unittest.TestCase):
         self.assertEqual(combined, first_try_s)
 
     def test_distribute_challenge_affinity_handles_single_mentor_and_zero_delta(self):
-        self.assertEqual(self.service.distribute_challenge_affinity(("yara",), 2, 0), {"yara": 2})
-        self.assertEqual(self.service.distribute_challenge_affinity(("yara", "lia"), 0, 0), {})
-        self.assertEqual(self.service.distribute_challenge_affinity((), 2, 0), {})
+        self.assertEqual(DEFAULT_REWARDS.distribute_challenge_affinity(("yara",), 2, 0), {"yara": 2})
+        self.assertEqual(DEFAULT_REWARDS.distribute_challenge_affinity(("yara", "lia"), 0, 0), {})
+        self.assertEqual(DEFAULT_REWARDS.distribute_challenge_affinity((), 2, 0), {})
 
 
 if __name__ == "__main__":

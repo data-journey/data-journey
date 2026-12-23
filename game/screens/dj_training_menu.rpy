@@ -1,14 +1,14 @@
 ## Menu "Desafios" (modo treino) — aberto pelo menu principal com Show("dj_training_menu").
 ## Refaz desafios fora da história: grava o melhor Rank em persistent e paga até +2 com a mentora
 ## do desafio, entregues 1 vez por save quando o jogador continua ou começa um jogo.
-## Lógica 100% em game/engines/progression/training.py (TrainingService); esta tela só lista e chama.
+## Lógica 100% em game/engines/progression/services/training.py (TrainingService); esta tela só lista e chama.
 
 define DJ_ZORDER_TRAINING_MENU = 110
 define DJ_TRAINING_MENU_WIDTH = 1240
 
 init python:
     from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
-    from engines.progression.training import ENTRY_BEST_RANK, ENTRY_CHALLENGE_ID, ENTRY_MAX_POINTS, ENTRY_MENTOR_ID, ENTRY_POINTS_EARNED, ENTRY_TITLE
+    from engines.progression.services.training import ENTRY_BEST_RANK, ENTRY_CHALLENGE_ID, ENTRY_MAX_POINTS, ENTRY_MENTOR_ID, ENTRY_POINTS_EARNED, ENTRY_TITLE
 
     TRAINING_MENTOR_COLORS = {MENTOR_YARA: DJ_PINK_DEEP, MENTOR_LIA: DJ_GOLD_DEEP}
 

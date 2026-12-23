@@ -4,7 +4,7 @@ description: >-
   Regras do Data Journey para criar ou mudar qualquer desafio de código do Notebook
   (Arcos 0–6): cada desafio ensina exatamente 1 conceito novo do currículo e é montado
   sobre a micro-engine existente (BaseChallengeEngine, ChallengeDefinition/Result,
-  ChallengeRegistry, ChallengeSessionBase, ProgressionService, datasets canônicos,
+  ChallengeRegistry, ChallengeSessionBase, MasteryService/BondService, datasets canônicos,
   DJInvoke e dj_run_challenge), estendendo a peça compartilhada em vez de recriá-la.
   Use sempre que for desenhar, implementar, revisar ou depurar um desafio, motor,
   Session ou tela de desafio em game/engines/ ou game/screens/.
@@ -39,12 +39,14 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Fluxo da tela (Testar → Entregar, dicas, edição pendente, painel da mentora, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa o que é dele | `game/engines/core/session_base.py` |
 | Registrar o desafio | 1 linha em `build_default_registry()` | `game/engines/registry.py` |
 | Qual tela abre o desafio | mapa `mode → screen` + `screen_for_challenge(challenge_id)` | `game/engines/registry.py` |
-| Maestria S/A/B e afinidade anti-farm | `ProgressionService` (`compute_mastery_rank`, `apply_challenge_mastery`, `distribute_challenge_affinity`, `combine_mastery_ranks`) | `game/engines/progression/service.py` |
+| Maestria S/A/B, teto de pontos por desafio e rank do capítulo | `MasteryService` (`compute_mastery_rank`, `apply_challenge_mastery`, `max_challenge_affinity`, `combine_mastery_ranks`) | `game/engines/progression/services/mastery.py` |
+| Repartir os pontos entre as mentoras | `AffinityRewardService.distribute_challenge_affinity` | `game/engines/progression/services/rewards.py` |
+| Rank de vínculo 0–5, barra de progresso, Bond Events liberados | `BondService` | `game/engines/progression/services/bond.py` |
 | Desafio que não dá afinidade | `ChallengeDefinition(awards_affinity=False)` | `game/engines/core/contracts.py` |
-| Rank S contra força bruta | `ChallengeDefinition(max_failed_tests_for_s=N)` (a Session e `record_challenge_completion` já aplicam) | `game/engines/core/contracts.py`, `game/engines/progression/service.py` |
+| Rank S contra força bruta | `ChallengeDefinition(max_failed_tests_for_s=N)` (a Session e `record_challenge_completion` já aplicam) | `game/engines/core/contracts.py`, `game/engines/progression/services/mastery.py` |
 | Passo a passo da Lia para quem não conseguiu | `ChallengeDefinition(walkthrough=...)` (4 passos com foco); o `Walkthrough` (em `session.walkthrough`) e o `dj_mentor_card` já fazem o resto | `game/engines/core/walkthrough.py`, `game/screens/dj_mentor_card.rpy` |
 | Outro desafio do mesmo tipo (filtro ou laço) | 1 `FilterVariant` ou `LoopVariant` novo em arquivo próprio (conteúdo só), registrado com `BackpackFilterEngine(variant=...)` / `LoopSumEngine(variant=...)` | `game/engines/challenges/backpack_filter/variant.py`, `game/engines/challenges/loop_sum/variant.py`; exemplos em `game/engines/challenges/training_extras/` |
-| Desafio no menu "Desafios" (treino) | 1 id em `TRAINING_CHALLENGE_IDS`; `TrainingService` grava em persistent e entrega 1 vez por save | `game/engines/registry.py`, `game/engines/progression/training.py` |
+| Desafio no menu "Desafios" (treino) | 1 id em `TRAINING_CHALLENGE_IDS`; `TrainingService` grava em persistent e entrega 1 vez por save | `game/engines/registry.py`, `game/engines/progression/services/training.py` |
 | Mentoras, expressões, chaves de acerto e quem entrega cada dica | `MENTOR_*`, `EXPR_*`, `FEEDBACK_PASS_*`, `HINT_MENTOR_DISPATCH` | `game/engines/core/mentors.py` |
 | Desafio em sequência no capítulo | `ChallengeDefinition(sequence_index, sequence_total)` → chip "DESAFIO n DE m" | `game/engines/core/contracts.py` |
 | Simular código sobre `items` | tokens de condição, posições no laço, `matches`, `items_by_ids`, erros comuns | `game/engines/challenges/shared/item_code.py` |
@@ -61,7 +63,10 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 game/engines/
   core/          contratos, BaseChallengeEngine, ChallengeSessionBase, Walkthrough, mentoras
   data/          datasets canônicos e glossário
-  progression/   Maestria/afinidade (service.py) e modo treino (training.py)
+  progression/
+    services/      1 serviço por responsabilidade: mastery.py (Rank S/A/B e teto), rewards.py (divisão
+                   entre mentoras), bond.py (vínculo 0–5 e Bond Events), training.py (modo treino)
+    roles.py       catálogo de cargos do jogador (dados, não serviço)
   challenges/
     shared/        tokens de código sobre `items` e destaque de sintaxe
     <desafio>/     1 pasta por tipo de desafio (ex.: backpack_filter, loop_sum, fix_functions)
@@ -79,7 +84,7 @@ Cada pasta de desafio separa as responsabilidades em módulos pequenos, nesta or
 | `engine.py` | `XxxEngine(BaseChallengeEngine)`: só avaliação e diagnóstico |
 | `session.py` | `XxxSession(ChallengeSessionBase)`: só as ações de edição da tela e o rascunho |
 
-Regras: arquivo novo de desafio nunca vai solto na raiz de `game/engines/`; um módulo com motor **e** sessão **e** textos é uma god class em formação, então divida. Estado que tem regras próprias (ex.: o passo a passo) vira uma classe pequena em `core/` composta na Session, não mais métodos na base. O `tools/repo_rules.py` exige um teste importando cada módulo (caminho com pontos, ex.: `engines.core.walkthrough`).
+Regras: arquivo novo de desafio nunca vai solto na raiz de `game/engines/`; um módulo com motor **e** sessão **e** textos é uma god class em formação, então divida. Estado que tem regras próprias (ex.: o passo a passo) vira uma classe pequena em `core/` composta na Session, não mais métodos na base. Serviço também: um serviço por responsabilidade, dentro de uma pasta `services/` (ex.: `progression/services/` tem `MasteryService`, `AffinityRewardService`, `BondService`), nunca um serviço único que cresce com tudo. O `tools/repo_rules.py` exige um teste importando cada módulo (caminho com pontos, ex.: `engines.core.walkthrough`).
 
 ## 3. Receita para um desafio novo
 

@@ -9,7 +9,8 @@ define DJ_TAB_BONDS = "bonds"
 define DJ_TAB_CHALLENGES = "challenges"
 
 init python:
-    from engines.progression.service import MAX_BOND_RANK, RANK_A, RANK_B, RANK_S
+    from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
+    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S
 
     def get_rank_badge_color(rank):
         """Retorna a cor oficial da paleta para Maestria S / A / B sobre badge escuro (DJ_INK)."""
@@ -188,8 +189,8 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                                 $ m_points = affinity_points.get(mentor_id, 0)
                                 $ m_rank = get_mentor_rank(mentor_id)
                                 $ m_title = get_mentor_rank_title(mentor_id)
-                                $ m_remaining = DEFAULT_PROGRESSION.points_to_next_rank(m_points)
-                                $ m_bar_value, m_bar_range = DEFAULT_PROGRESSION.rank_progress(m_points)
+                                $ m_remaining = DEFAULT_BOND.points_to_next_rank(m_points)
+                                $ m_bar_value, m_bar_range = DEFAULT_BOND.rank_progress(m_points)
                                 frame:
                                     xsize 680
                                     background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
@@ -254,7 +255,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                                 $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if DEFAULT_REGISTRY.has(cid) else cid
                                 $ c_rank = record.get("rank", RANK_B)
                                 $ c_awarded = record.get("affinity_awarded", 0)
-                                $ c_cap = DEFAULT_PROGRESSION.max_challenge_affinity()
+                                $ c_cap = DEFAULT_MASTERY.max_challenge_affinity()
                                 $ c_color = get_rank_badge_color(c_rank)
 
                                 frame:

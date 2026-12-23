@@ -7,7 +7,8 @@
 define DJ_ZORDER_CHAPTER_END_CARD = 105
 
 init python:
-    from engines.progression.service import MAX_BOND_RANK, RANK_A, RANK_B, RANK_S
+    from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
+    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S
 
     def format_end_card_mastery_tip(live_rank, remaining_affinity):
         """Retorna feedback contextual de Maestria e gancho honesto de replay para Rank S."""
@@ -27,7 +28,7 @@ screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next
     $ live_record = challenge_mastery.get(challenge_id, {})
     $ live_rank = live_record.get("rank", RANK_B)
     $ live_awarded = int(live_record.get("affinity_awarded", 0))
-    $ max_cap = DEFAULT_PROGRESSION.max_challenge_affinity()
+    $ max_cap = DEFAULT_MASTERY.max_challenge_affinity()
     $ remaining_affinity = max(0, max_cap - live_awarded)
     $ mastery_tip = format_end_card_mastery_tip(live_rank, remaining_affinity)
     $ rank_color = get_rank_badge_color(live_rank)
@@ -145,8 +146,8 @@ screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next
                                     $ m_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
                                     $ m_points = affinity_points.get(mentor_id, 0)
                                     $ m_rank = get_mentor_rank(mentor_id)
-                                    $ m_remaining = DEFAULT_PROGRESSION.points_to_next_rank(m_points)
-                                    $ m_bar_value, m_bar_range = DEFAULT_PROGRESSION.rank_progress(m_points)
+                                    $ m_remaining = DEFAULT_BOND.points_to_next_rank(m_points)
+                                    $ m_bar_value, m_bar_range = DEFAULT_BOND.rank_progress(m_points)
 
                                     frame:
                                         xfill True

@@ -33,7 +33,7 @@ from engines.core.contracts import (
 )
 from engines.core.mentors import EXPR_BLUSH, EXPR_HAPPY, FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_YARA
 from engines.data.datasets import ACTION_SELL, RARITY_SSR
-from engines.progression.service import RANK_A, RANK_S, compute_mastery_rank
+from engines.progression.services.mastery import RANK_A, RANK_S, compute_mastery_rank
 
 
 class BackpackFilterEngine(BaseChallengeEngine):
