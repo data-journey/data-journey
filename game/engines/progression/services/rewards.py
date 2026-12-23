@@ -17,7 +17,7 @@ class AffinityRewardService:
         Guarantees that earning Rank B (+1) then upgrading via Replay to Rank S (+1)
         produces the exact same per-mentor totals as achieving Rank S on the first try.
         """
-        mentors = [m for m in mentor_ids if m]
+        mentors = [mentor_id for mentor_id in mentor_ids if mentor_id]
         safe_delta = max(0, int(affinity_delta))
         if not mentors or safe_delta == 0:
             return {}

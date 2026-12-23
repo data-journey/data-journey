@@ -39,7 +39,9 @@ class TrainingService:
     ) -> None:
         self.registry = registry
         self.mastery = mastery
-        self.challenge_ids: tuple[str, ...] = tuple(cid for cid in challenge_ids if registry.has(cid))
+        self.challenge_ids: tuple[str, ...] = tuple(
+            challenge_id for challenge_id in challenge_ids if registry.has(challenge_id)
+        )
 
     def mentor_for(self, challenge_id: str) -> str:
         return self.registry.get(challenge_id).definition.mentor_id

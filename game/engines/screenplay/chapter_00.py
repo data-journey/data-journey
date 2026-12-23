@@ -53,7 +53,7 @@ BACKPACK_FILTER = ChallengeLines(
         ),
         ja=(
             '上から順にルールを設定し、rarity == "SSR" を "LOCK_SSR"、"R" と "SR" を "KEEP"、それ以外を "SELL" '
-            'にしてください。'
+            "にしてください。"
         ),
     ),
     pretest=say(
@@ -88,15 +88,15 @@ BACKPACK_FILTER = ChallengeLines(
             MENTOR_YARA,
             pt_br=(
                 'Regra 1: IF rarity == "SSR" -> "LOCK_SSR". Agora decide na Regra 2 o que fazer com "R" e "SR", e '
-                'fecha a Regra 3 com ELSE.'
+                "fecha a Regra 3 com ELSE."
             ),
             en=(
                 'Rule 1: IF rarity == "SSR" -> "LOCK_SSR". Now decide Rule 2 for "R" and "SR", and finish Rule 3 with '
-                'ELSE.'
+                "ELSE."
             ),
             ja=(
                 'ルール1は IF rarity == "SSR" -> "LOCK_SSR"。ルール2で "R" と "SR" を処理して、ルール3を ELSE '
-                'で締めなさい。'
+                "で締めなさい。"
             ),
         ),
         3: say(
@@ -227,11 +227,11 @@ LOOP_SUM = ChallengeLines(
     prompt=line(
         pt_br=(
             'Monte `sell_total(items)` para somar o `sell_gold` só dos itens que vão ser vendidos ("SELL"). Resultado '
-            'esperado: 35.'
+            "esperado: 35."
         ),
         en=(
             'Build `sell_total(items)` so it adds up the `sell_gold` of only the items being sold ("SELL"). Expected '
-            'result: 35.'
+            "result: 35."
         ),
         ja='`sell_total(items)` を組み立てて、売るアイテム（"SELL"）の `sell_gold` だけを合計してください。正解は 35。',
     ),
@@ -285,7 +285,7 @@ LOOP_SUM = ChallengeLines(
             MENTOR_LIA,
             pt_br=(
                 'Cola! `total = 0` antes do `for` · `if item["rarity"] == "C":` · `total += item["sell_gold"]` · '
-                '`return total` depois do `for`. Testa!'
+                "`return total` depois do `for`. Testa!"
             ),
             en=(
                 'Cheat sheet! `total = 0` before the `for` · `if item["rarity"] == "C":` · `total += '
@@ -448,7 +448,7 @@ FIX_FUNCTIONS = ChallengeLines(
         ),
         ja=(
             '`count_ssr(items)` は "SSR" のアイテム数を数え、`sell_total(items)` は "C" のアイテムの `sell_gold` '
-            'を合計します。✎ の行だけを直して、6つのテストを全部通してください。'
+            "を合計します。✎ の行だけを直して、6つのテストを全部通してください。"
         ),
     ),
     pretest=say(
@@ -500,7 +500,7 @@ FIX_FUNCTIONS = ChallengeLines(
             ),
             ja=(
                 'カンペ！`count_ssr` の4行目は `if item["rarity"] == "SSR":`。`sell_total` の6行目の `return total` '
-                'は「`for` のあと」へ。テストして！'
+                "は「`for` のあと」へ。テストして！"
             ),
         ),
     },

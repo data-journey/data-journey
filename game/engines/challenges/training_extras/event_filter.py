@@ -7,7 +7,7 @@ and R joins C in the sell pile. The starter draft still carries the old rule
 Teaches (review + twist): when the request changes, the rule must change with it.
 """
 
-from engines.challenges.backpack_filter.content import ARC_INDEX_CH00, CH00_FILTER_VARIANT
+from engines.challenges.backpack_filter.content import CH00_FILTER_VARIANT
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.rules import (
     COND_ELSE,
@@ -16,8 +16,9 @@ from engines.challenges.backpack_filter.rules import (
     COND_SSR,
 )
 from engines.challenges.backpack_filter.variant import FilterVariant
+from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S
 from engines.core.contracts import MODE_LOGIC_BLOCKS, ChallengeDefinition
-from engines.core.mentors import MENTOR_YARA
+from engines.core.mentors import EXPR_EXPLAINING, MENTOR_LIA, MENTOR_YARA
 from engines.data.datasets import (
     ACTION_KEEP,
     ACTION_LOCK_SSR,
@@ -32,7 +33,6 @@ from engines.data.datasets import (
 from engines.screenplay.training import EVENT_FILTER
 
 CHALLENGE_ID_EXTRA_EVENT_FILTER = "extra_event_filter"
-EXTRA_MAX_FAILED_TESTS_FOR_S = 5
 
 EVENT_EXPECTED_BY_RARITY: dict[str, str] = {
     RARITY_SSR: ACTION_LOCK_SSR,
@@ -50,9 +50,11 @@ EXTRA_EVENT_FILTER_DEFINITION = ChallengeDefinition(
     title=EVENT_FILTER.title,
     prompt=EVENT_FILTER.prompt,
     hints=EVENT_FILTER.hints,
+    pretest_mentor=(MENTOR_LIA, EXPR_EXPLAINING),
+    pretest_message=EVENT_FILTER.pretest,
     dataset_refs=[TABLE_ITEMS],
     awards_affinity=False,
-    max_failed_tests_for_s=EXTRA_MAX_FAILED_TESTS_FOR_S,
+    max_failed_tests_for_s=CH00_MAX_FAILED_TESTS_FOR_S,
     walkthrough=EVENT_FILTER.walkthrough,
 )
 
@@ -62,7 +64,6 @@ EXTRA_EVENT_FILTER_VARIANT = FilterVariant(
     items=tuple(CH00_EVENT_BACKPACK_ITEMS),
     starter_rules=((COND_R_OR_SR, ACTION_KEEP), (COND_SSR, ACTION_LOCK_SSR), (COND_ELSE, ACTION_SELL)),
     feedback_messages={**CH00_FILTER_VARIANT.feedback_messages, **EVENT_FILTER.feedback},
-    pretest_message=EVENT_FILTER.pretest,
     expected_by_rarity=EVENT_EXPECTED_BY_RARITY,
 )
 

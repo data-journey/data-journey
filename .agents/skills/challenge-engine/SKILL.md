@@ -32,11 +32,14 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 
 | Precisa de… | Use | Onde |
 |---|---|---|
-| Interface do motor | `BaseChallengeEngine` (`definition`, `default_submission`, `evaluate`, `get_title/prompt/hint`) | `game/engines/core/base.py` |
-| Metadados e resultado | `ChallengeDefinition`, `ChallengeResult` | `game/engines/core/contracts.py` |
+| Interface do motor | `BaseChallengeEngine` (atributos `definition`, `feedback_messages`, `error_mentors`, `pass_mentors`; `default_submission`, `pending_rows`, `evaluate`, `get_title/prompt/hint`; `_failure`/`_success` montam o resultado) | `game/engines/core/base.py` |
+| Metadados e resultado | `ChallengeDefinition` (com `pretest_mentor` + `pretest_message`), `ChallengeResult`, linha base `ResultRow` (dataclass congelado; cada desafio herda com seus campos) | `game/engines/core/contracts.py` |
 | Texto em 3 idiomas | dicts `{LANG_PT_BR, LANG_EN, LANG_JA}` + `resolve_localized`, `normalize_language` | `game/engines/core/contracts.py` |
 | Ler o payload de conclusão | `read_max_hint_tier`, `read_failed_attempts` e as chaves `PAYLOAD_*` | `game/engines/core/contracts.py` |
-| Fluxo da tela (Testar → Entregar, dicas, edição pendente, painel da mentora, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa o que é dele | `game/engines/core/session_base.py` |
+| Fluxo da tela (Testar → Entregar, dicas, edição pendente, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa `current_submission`, `_restore_starter_draft` e as ações de edição | `game/engines/core/session_base.py`, `run_state.py` |
+| Card da mentora (fala, tom, tremida, motivo do Entregar travado) | `session.mentor_panel` (`MentorPanel`: `content`, `tone`, `should_shake`, `completion_blocker`); erro que treme vai em `shake_error_codes` | `game/engines/core/mentor_panel.py` |
+| Tabela de resultado (linhas, contador, animação) | `session.results` (`ResultTable`: `rows`, `passed_count`, `case_count`, `row_anim`) | `game/engines/core/result_table.py` |
+| Rótulos curtos da tela ("dentro do for", nome do caso, motivo do bloqueio) | `POSITION_LABELS`, `SLOT_LABELS`, `ENTERED_LABELS`, `CASE_LABELS`, `BLOCKER_*` | `game/engines/screenplay/ui_labels.py` |
 | Registrar o desafio | 1 linha em `build_default_registry()` | `game/engines/registry.py` |
 | Qual tela abre o desafio | mapa `mode → screen` + `screen_for_challenge(challenge_id)` | `game/engines/registry.py` |
 | Maestria S/A/B, teto de pontos por desafio e rank do capítulo | `MasteryService` (`compute_mastery_rank`, `apply_challenge_mastery`, `max_challenge_affinity`, `combine_mastery_ranks`) | `game/engines/progression/services/mastery.py` |
@@ -47,7 +50,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Passo a passo da Lia para quem não conseguiu | `ChallengeDefinition(walkthrough=...)` (4 passos com foco); o `Walkthrough` (em `session.walkthrough`) e o `dj_mentor_card` já fazem o resto | `game/engines/core/walkthrough.py`, `game/screens/dj_mentor_card.rpy` |
 | Outro desafio do mesmo tipo (filtro ou laço) | 1 `FilterVariant` ou `LoopVariant` novo em arquivo próprio (conteúdo só), registrado com `BackpackFilterEngine(variant=...)` / `LoopSumEngine(variant=...)` | `game/engines/challenges/backpack_filter/variant.py`, `game/engines/challenges/loop_sum/variant.py`; exemplos em `game/engines/challenges/training_extras/` |
 | Desafio no menu "Desafios" (treino) | 1 id em `TRAINING_CHALLENGE_IDS`; `TrainingService` grava em persistent e entrega 1 vez por save | `game/engines/registry.py`, `game/engines/progression/services/training.py` |
-| Mentoras, expressões, chaves de acerto e quem entrega cada dica | `MENTOR_*`, `EXPR_*`, `FEEDBACK_PASS_*`, `HINT_MENTOR_DISPATCH` | `game/engines/core/mentors.py` |
+| Mentoras, expressões, chaves de acerto, quem entrega cada dica e quem comemora | `MENTOR_*`, `EXPR_*`, `FEEDBACK_PASS_*`, `HINT_MENTOR_DISPATCH`, `PASS_MENTORS_YARA/LIA` | `game/engines/core/mentors.py` |
 | Desafio em sequência no capítulo | `ChallengeDefinition(sequence_index, sequence_total)` → chip "DESAFIO n DE m" | `game/engines/core/contracts.py` |
 | Simular código sobre `items` | tokens de condição, posições no laço, `matches`, `items_by_ids`, erros comuns | `game/engines/challenges/shared/item_code.py` |
 | Mostrar código ou fala com `[`/`{` | `escape_renpy_text`, `highlight_code_line`, `inline_code_markup` (na tela: `dj_code_markup`, `dj_message_markup`) | `game/engines/challenges/shared/code_display.py`, `game/screens/dj_challenge_helpers.rpy` |
@@ -55,24 +58,27 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Botão que chama método da Session | `DJInvoke(session.metodo, ...)` (nunca `Function`) | `game/screens/dj_screen_bridge.rpy` |
 | Registrar conclusão / replay | `record_challenge_completion` | `game/state/player_state.rpy` |
 | Visual da tela | `use dj_challenge_header(...)` + `use dj_mentor_card(...)`; helpers de status/moldura/ATL; estilos `dj_btn_*`, `DJ_*` | `game/screens/dj_challenge_header.rpy`, `dj_mentor_card.rpy`, `dj_challenge_helpers.rpy`, `game/gui.rpy` |
-| Teoria antes do desafio | `call dj_run_manga_panel(note_id)` + `GlossaryCatalog` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py` |
+| Fatos comuns do Cap. 0 (arco, tamanho da sequência, limite do S) | `ARC_INDEX_CH00`, `CH00_SEQUENCE_TOTAL`, `CH00_MAX_FAILED_TESTS_FOR_S` | `game/engines/challenges/shared/chapter_00.py` |
+| Teoria antes do desafio | `call dj_run_manga_panel(note_id)` + `GlossaryCatalog`; a tela usa `MangaDeckSession` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py`, `game/engines/manga_guide/deck_session.py` |
 
 ## 2.1 Onde cada coisa mora (organização de `game/engines/`)
 
 ```
 game/engines/
-  core/          contratos, BaseChallengeEngine, ChallengeSessionBase, Walkthrough, mentoras
-  data/          datasets canônicos e glossário
+  core/          contratos, BaseChallengeEngine, ChallengeSessionBase, RunState e as peças compostas
+                 na Session (Walkthrough, MentorPanel, ResultTable), mentoras
+  data/          datasets canônicos e glossário (catálogo)
+  manga_guide/   ViewModel da tela do Guia Mangá (MangaDeckSession)
   progression/
     services/      1 serviço por responsabilidade: mastery.py (Rank S/A/B e teto), rewards.py (divisão
                    entre mentoras), bond.py (vínculo 0–5 e Bond Events), training.py (modo treino)
     roles.py       catálogo de cargos do jogador (dados, não serviço)
   challenges/
-    shared/        tokens de código sobre `items` e destaque de sintaxe
+    shared/        tokens de código sobre `items`, destaque de sintaxe e fatos comuns de um capítulo (chapter_00.py)
     <desafio>/     1 pasta por tipo de desafio (ex.: backpack_filter, loop_sum, fix_functions)
     training_extras/  variantes só de conteúdo para o modo treino
   screenplay/    o roteiro: TODAS as falas dos desafios, 1 arquivo por capítulo (chapter_00.py, training.py)
-                 + lines.py (say/line/step/walkthrough/ChallengeLines)
+                 + lines.py (say/line/step/walkthrough/ChallengeLines) + ui_labels.py (rótulos curtos da tela)
   registry.py    só monta o catálogo (composição) e o mapa modo → tela
 ```
 
@@ -80,13 +86,13 @@ Cada pasta de desafio separa as responsabilidades em módulos pequenos, nesta or
 
 | Módulo | Responsabilidade única |
 |---|---|
-| `rules.py` | vocabulário: ids de opção/slot/linha, códigos `ERR_*`, prioridade de erros, mentora por erro, funções puras de simulação |
+| `rules.py` | vocabulário: ids de opção/slot/linha (opção é sempre um token semântico, nunca índice), códigos `ERR_*` (toda opção errada tem um), prioridade de erros, mentora por erro, dataclasses congelados das linhas que a tela lê, funções puras de simulação |
 | `content.py` | monta o desafio: `ChallengeDefinition` (ids, mentora, Maestria) e variante padrão, plugando os textos do roteiro (`engines/screenplay/`); nenhum texto escrito aqui |
 | `variant.py` | (se o tipo aceita variantes) o dataclass de conteúdo que o motor recebe |
 | `engine.py` | `XxxEngine(BaseChallengeEngine)`: só avaliação e diagnóstico |
 | `session.py` | `XxxSession(ChallengeSessionBase)`: só as ações de edição da tela e o rascunho |
 
-Regras: arquivo novo de desafio nunca vai solto na raiz de `game/engines/`; um módulo com motor **e** sessão **e** textos é uma god class em formação, então divida. Estado que tem regras próprias (ex.: o passo a passo) vira uma classe pequena em `core/` composta na Session, não mais métodos na base. Serviço também: um serviço por responsabilidade, dentro de uma pasta `services/` (ex.: `progression/services/` tem `MasteryService`, `AffinityRewardService`, `BondService`), nunca um serviço único que cresce com tudo. **Atributo x property:** valor fixo depois do `__init__` é atributo (`self.definition = ...`, `self.items = tuple(...)`), nunca `@property` que só devolve outro campo; valor calculado uma vez de dados imutáveis é `functools.cached_property`; `@property` só para valor derivado de estado que muda; vários booleanos sobre as mesmas variáveis viram um `Enum` com 1 property (ex.: `RunState` em `session.run_state`, lido por tabelas de despacho). **Falas só no roteiro:** todo texto mostrado ao jogador num desafio (título, enunciado, fala antes do 1º teste, dicas 1–3, passo a passo, reação por erro e de aprovação) vai num `ChallengeLines` em `game/engines/screenplay/<capitulo>.py`, na ordem da tela. Fala com dono usa `say(MENTOR_X, pt_br=..., en=..., ja=...)` (a tag "Lia: "/"リア：" é gerada); texto sem dono usa `line(...)`; o passo a passo é `walkthrough(step(foco, ...), ...)`, que numera "Passo N —" sozinho. Extra de treino reaproveita a fala do capítulo por referência (`LOOP_SUM.feedback[ERR_X]`), nunca por cópia. `tests/test_screenplay.py` barra idioma faltando e erro sem fala. O `tools/repo_rules.py` exige um teste importando cada módulo (caminho com pontos, ex.: `engines.core.walkthrough`).
+Regras: arquivo novo de desafio nunca vai solto na raiz de `game/engines/`; um módulo com motor **e** sessão **e** textos é uma god class em formação, então divida. Estado que tem regras próprias (ex.: o passo a passo) vira uma classe pequena em `core/` composta na Session, não mais métodos na base. Serviço também: um serviço por responsabilidade, dentro de uma pasta `services/` (ex.: `progression/services/` tem `MasteryService`, `AffinityRewardService`, `BondService`), nunca um serviço único que cresce com tudo. **Atributo x property:** valor fixo depois do `__init__` é atributo (`self.definition = ...`, `self.items = tuple(...)`), nunca `@property` que só devolve outro campo; valor calculado uma vez de dados imutáveis é `functools.cached_property`; `@property` só para valor derivado de estado que muda; vários booleanos sobre as mesmas variáveis viram um `Enum` com 1 property (ex.: `RunState` em `session.run_state`, lido por tabelas de despacho). **Falas só no roteiro:** todo texto mostrado ao jogador num desafio (título, enunciado, fala antes do 1º teste, dicas 1–3, passo a passo, reação por erro e de aprovação) vai num `ChallengeLines` em `game/engines/screenplay/<capitulo>.py`, na ordem da tela. Fala com dono usa `say(MENTOR_X, pt_br=..., en=..., ja=...)` (a tag "Lia: "/"リア：" é gerada); texto sem dono usa `line(...)`; o passo a passo é `walkthrough(step(foco, ...), ...)`, que numera "Passo N —" sozinho. Extra de treino reaproveita a fala do capítulo por referência (`LOOP_SUM.feedback[ERR_X]`), nunca por cópia. `tests/test_screenplay.py` barra idioma faltando e erro sem fala. O `tools/repo_rules.py` exige um teste importando cada módulo (caminho com pontos, ex.: `engines.core.walkthrough`). **Linhas e opções da tela são dataclasses congelados** (`row.status`, nunca `row["status"]`). **Save-safe:** Sessions e dataclasses vão para o save enquanto a tela está aberta; o caminho do módulo de cada um está fixado em `SAVED_CLASS_MODULES` (`tests/test_review_invariants.py`): mover ou renomear quebra saves antigos, então só com nota de incompatibilidade no release.
 
 ## 3. Receita para um desafio novo
 

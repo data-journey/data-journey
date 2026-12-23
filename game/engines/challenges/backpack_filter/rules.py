@@ -1,7 +1,9 @@
 """Vocabulary of the filter: conditions, actions, error codes and predicates."""
 
 from collections.abc import Callable
+from dataclasses import dataclass
 
+from engines.core.contracts import ResultRow
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_PANIC, EXPR_SHOCK, EXPR_SMUG, MENTOR_LIA, MENTOR_YARA
 from engines.data.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL, RARITY_C, RARITY_R, RARITY_SR, RARITY_SSR
 
@@ -17,7 +19,10 @@ KEYWORD_ELIF = "ELIF"
 KEYWORD_ELSE = "ELSE"
 
 ACTION_NONE = "NONE"
-ACTION_PENDING = "—"
+
+# Keys of one rule of the player's draft: {RULE_CONDITION: COND_*, RULE_ACTION: ACTION_*}.
+RULE_CONDITION = "condition"
+RULE_ACTION = "action"
 
 ERR_EMPTY_RULES = "EMPTY_RULES"
 ERR_INVALID_RULE = "INVALID_RULE"
@@ -64,3 +69,22 @@ ERROR_MENTOR_DISPATCH: dict[str, tuple[str, str]] = {
 
 
 STRUCTURAL_BLOCKERS: tuple[str, ...] = (ERR_EMPTY_RULES, ERR_INVALID_RULE)
+
+# Item mismatches, most serious first: the first one found is the reaction shown.
+ERROR_PRIORITY: tuple[str, ...] = (
+    ERR_SSR_SOLD,
+    ERR_SSR_NOT_LOCKED,
+    ERR_UNMATCHED_ITEM,
+    ERR_WRONG_ACTION,
+)
+
+
+@dataclass(frozen=True, kw_only=True)
+class FilterRow(ResultRow):
+    """One item of the backpack: what the rules did with it vs what was expected."""
+
+    item_id: int
+    item_name: str
+    rarity: str
+    expected_action: str
+    actual_action: str

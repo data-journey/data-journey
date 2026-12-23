@@ -7,7 +7,7 @@ screen dj_challenge_header(session, active_lang, screen_name, is_replay, reset_l
 
     $ title_text = session.engine.get_title(active_lang)
     $ prompt_markup = dj_message_markup(session.engine.get_prompt(active_lang))
-    $ hint_btn_style = "dj_btn_warning" if session.max_hint_tier == 2 else "dj_btn_dark"
+    $ hint_btn_style = "dj_btn_warning" if session.max_hint_tier == SCAFFOLD_HINT_TIER else "dj_btn_dark"
     $ sequence = session.sequence_position
 
     frame:

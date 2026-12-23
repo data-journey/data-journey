@@ -12,10 +12,11 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.core.base import MAX_HINT_TIER, BaseChallengeEngine, ChallengeRegistry
+from engines.core.base import BaseChallengeEngine, ChallengeRegistry
 from engines.core.contracts import (
     LANG_EN,
     LANG_PT_BR,
+    MAX_HINT_TIER,
     MODE_CODE_FIX,
     MODE_LOGIC_BLOCKS,
     MODE_LOOP_BLOCKS,
@@ -25,15 +26,15 @@ from engines.core.contracts import (
     ChallengeDefinition,
     ChallengeResult,
 )
-from engines.core.session_base import (
+from engines.core.mentor_panel import (
     PANEL_TONE_ERROR,
     PANEL_TONE_HINT,
     PANEL_TONE_NEUTRAL,
     PANEL_TONE_PASS,
     PANEL_TONE_STALE,
-    ChallengeSessionBase,
-    RunState,
 )
+from engines.core.run_state import RunState
+from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.mastery import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
 from engines.registry import (
     SCREEN_CODE_FIX,
@@ -60,6 +61,8 @@ def _definition(challenge_id=FAKE_ID, mode=MODE_LOGIC_BLOCKS, awards_affinity=Tr
         title={LANG_PT_BR: "t"},
         prompt={LANG_PT_BR: "p"},
         hints={1: hint, 2: hint, 3: hint},
+        pretest_mentor=(MENTOR, EXPRESSION),
+        pretest_message=PRETEST,
         awards_affinity=awards_affinity,
     )
 
@@ -101,12 +104,6 @@ class FakeAnswerSession(ChallengeSessionBase):
     def _restore_starter_draft(self):
         self.answer = self.engine.default_submission()
 
-    def hint_mentor(self, tier):
-        return MENTOR, EXPRESSION
-
-    def pretest_panel(self):
-        return MENTOR, EXPRESSION, PRETEST
-
 
 class TestChallengeSessionBase(unittest.TestCase):
     def test_run_state_follows_test_edit_cycle(self):
@@ -121,19 +118,19 @@ class TestChallengeSessionBase(unittest.TestCase):
         self.assertTrue(session.should_animate_results)
         session.reset_draft()
         self.assertIs(session.run_state, RunState.UNTESTED)
-        self.assertIsNotNone(session.completion_blocker(LANG_EN))
+        self.assertIsNotNone(session.mentor_panel.completion_blocker(LANG_EN))
 
     def test_pretest_panel_is_localized_and_neutral(self):
         session = FakeAnswerSession()
-        self.assertEqual(session.active_mentor_panel(LANG_EN), (MENTOR, EXPRESSION, "Test first!"))
-        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_NEUTRAL)
+        self.assertEqual(session.mentor_panel.content(LANG_EN), (MENTOR, EXPRESSION, "Test first!"))
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_NEUTRAL)
         self.assertFalse(session.can_complete)
 
     def test_failed_test_counts_attempt_but_not_mastery(self):
         session = FakeAnswerSession()
         session.run_tests()
         self.assertEqual((session.attempts, session.failed_attempts), (1, 1))
-        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_ERROR)
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_ERROR)
         session.set_answer(CORRECT_ANSWER)
         session.run_tests()
         self.assertTrue(session.can_complete)
@@ -146,7 +143,7 @@ class TestChallengeSessionBase(unittest.TestCase):
         session.set_answer(CORRECT_ANSWER)
         self.assertTrue(session.has_untested_edits)
         self.assertFalse(session.can_complete)
-        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_STALE)
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_STALE)
         with self.assertRaises(ValueError):
             session.build_completion_payload()
 
@@ -155,7 +152,7 @@ class TestChallengeSessionBase(unittest.TestCase):
         for _ in range(MAX_HINT_TIER + 2):
             session.request_hint()
         self.assertEqual(session.max_hint_tier, MAX_HINT_TIER)
-        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_HINT)
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_HINT)
         session.set_answer(CORRECT_ANSWER)
         session.reset_draft()
         self.assertEqual(session.answer, WRONG_ANSWER)
@@ -168,7 +165,7 @@ class TestChallengeSessionBase(unittest.TestCase):
         session.run_tests()
         session.set_answer(CORRECT_ANSWER)
         session.run_tests()
-        self.assertEqual(session.mentor_panel_tone, PANEL_TONE_PASS)
+        self.assertEqual(session.mentor_panel.tone, PANEL_TONE_PASS)
         payload = session.build_completion_payload()
         self.assertEqual(payload[PAYLOAD_CHALLENGE_ID], FAKE_ID)
         self.assertEqual(payload[PAYLOAD_MAX_HINT_TIER], 1)

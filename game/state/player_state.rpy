@@ -133,7 +133,8 @@ transform dj_row_ssr_trash(delay=0.0, run_id=0):
 ## 6. Funções Auxiliares Conectadas aos Motores Python Puros
 init python:
     from engines.core.contracts import normalize_language, read_failed_attempts, read_max_hint_tier
-    from engines.data.glossary import DEFAULT_GLOSSARY, MangaDeckSession
+    from engines.data.glossary import DEFAULT_GLOSSARY, NOTE_ALGO_IF_ELSE
+    from engines.manga_guide.deck_session import MangaDeckSession
     from engines.progression.services.bond import DEFAULT_BOND
     from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
     from engines.progression.services.rewards import DEFAULT_REWARDS

@@ -7,16 +7,16 @@
 ## Spec: openspec/changes/bootstrap-chapter-0-prototype/specs/ch00-ui-screens/spec.md
 
 init python:
-    from engines.challenges.backpack_filter.rules import KEYWORD_ELSE
+    from engines.challenges.backpack_filter.rules import KEYWORD_ELSE, RULE_ACTION, RULE_CONDITION
     from engines.challenges.backpack_filter.session import BackpackFilterSession
-    from engines.data.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL, RARITY_SSR
+    from engines.data.datasets import ACTION_KEEP, ACTION_LOCK_SSR, RARITY_SSR
 
     def resolve_row_background(row, is_stale):
         """Moldura por status; a SSR vendida ganha o destaque vermelho forte (G1)."""
-        is_ssr_sold = row["rarity"] == RARITY_SSR and row["actual_action"] == ACTION_SELL
-        if not is_stale and row["status"] == STATUS_FAIL and is_ssr_sold:
+        is_ssr_sold = row.fail_anim == ROW_ANIM_SSR_TRASH
+        if not is_stale and row.status == STATUS_FAIL and is_ssr_sold:
             return dj_accent_box(DJ_ROW_SSR_BG, DJ_FAIL, DJ_FAIL, border=2, accent_width=6)
-        return resolve_status_row_background(row["status"], is_stale)
+        return resolve_status_row_background(row.status, is_stale)
 
     def resolve_action_color(action_token):
         """Aplica cor semântica às ações do filtro sem diluir o ouro SSR."""
@@ -33,7 +33,7 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
     default session = BackpackFilterSession(DEFAULT_REGISTRY.get(challenge_id), is_replay=is_replay)
 
     $ active_lang = get_active_language()
-    $ preview_rows = session.preview_rows()
+    $ preview_rows = session.results.rows()
 
     add Solid(DJ_DARK_BG)
 
@@ -133,7 +133,7 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                                         xsize 524
                                         background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=1)
                                         padding (14, 10)
-                                        text rule["condition"] font DJ_MONO_FONT size 22 color DJ_LIGHT_TEXT xalign 0.5 substitute False
+                                        text rule[RULE_CONDITION] font DJ_MONO_FONT size 22 color DJ_LIGHT_TEXT xalign 0.5 substitute False
                                     textbutton "▶":
                                         style "dj_btn_step"
                                         alt _("Próxima condição")
@@ -158,7 +158,7 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                                         xsize 524
                                         background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=1)
                                         padding (14, 10)
-                                        text rule["action"] font DJ_MONO_FONT size 22 color resolve_action_color(rule["action"]) xalign 0.5 substitute False
+                                        text rule[RULE_ACTION] font DJ_MONO_FONT size 22 color resolve_action_color(rule[RULE_ACTION]) xalign 0.5 substitute False
                                     textbutton "▶":
                                         style "dj_btn_step"
                                         alt _("Próxima ação")
@@ -214,7 +214,7 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                                     padding (12, 4)
                                     text _("✗ ORDEM INVÁLIDA (ELSE NO TOPO)") font gui.name_text_font size 19 color DJ_LIGHT_TEXT
                             else:
-                                text "[session.passed_count]/[total_rows] PASS" font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
+                                text "[session.results.passed_count]/[total_rows] PASS" font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
 
                         ## Cabeçalho da tabela (células de largura fixa: 296 | 90 | 144 | 144 | 170)
                         frame:
@@ -252,8 +252,8 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                         add Solid(DJ_DARK_BORDER) ysize 2
 
                         for row_idx, row in enumerate(preview_rows):
-                            $ badge_icon, badge_token, badge_color = format_status_parts(row["status"], session.has_untested_edits)
-                            $ row_anim = session.row_feedback_anim(row) if (not persistent.reduce_motion) else ROW_ANIM_NONE
+                            $ badge_icon, badge_token, badge_color = format_status_parts(row.status, session.has_untested_edits)
+                            $ row_anim = session.results.row_anim(row) if (not persistent.reduce_motion) else ROW_ANIM_NONE
                             $ row_tf = resolve_row_transform(row_anim, row_idx * DJ_ROW_ANIM_STAGGER, session.attempts)
                             $ row_bg = resolve_row_background(row, session.has_untested_edits)
                             $ actual_color = DJ_FAIL if (row_anim == ROW_ANIM_SSR_TRASH and not session.has_untested_edits) else (DJ_MUTED_ON_DARK if session.has_untested_edits else DJ_LIGHT_TEXT)
@@ -269,22 +269,22 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
                                         xsize 296
                                         background None
                                         padding (0, 0)
-                                        text row["item_name"] font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT substitute False
+                                        text row.item_name font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT substitute False
                                     frame:
                                         xsize 90
                                         background None
                                         padding (0, 0)
-                                        text row["rarity"] font DJ_MONO_FONT size 20 color (DJ_GOLD if row["rarity"] == RARITY_SSR else DJ_CYAN) substitute False
+                                        text row.rarity font DJ_MONO_FONT size 20 color (DJ_GOLD if row.rarity == RARITY_SSR else DJ_CYAN) substitute False
                                     frame:
                                         xsize 144
                                         background None
                                         padding (0, 0)
-                                        text row["expected_action"] font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                        text row.expected_action font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
                                     frame:
                                         xsize 144
                                         background None
                                         padding (0, 0)
-                                        text row["actual_action"] font DJ_MONO_FONT size 20 color actual_color substitute False
+                                        text row.actual_action font DJ_MONO_FONT size 20 color actual_color substitute False
                                     frame:
                                         xsize 170
                                         background None

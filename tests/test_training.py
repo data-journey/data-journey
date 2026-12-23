@@ -8,8 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "game"))
 
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
-from engines.core.base import MAX_HINT_TIER
-from engines.core.contracts import LANG_EN
+from engines.core.contracts import LANG_EN, MAX_HINT_TIER
 from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
 from engines.progression.services.mastery import (
     KEY_AFFINITY_AWARDED,

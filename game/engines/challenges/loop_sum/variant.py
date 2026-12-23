@@ -1,20 +1,19 @@
 """`LoopVariant`: the content one accumulator-loop challenge plugs into the shared engine."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Any
 
-from engines.core.contracts import (
-    ChallengeDefinition,
-)
-from engines.core.mentors import EXPR_BLUSH, EXPR_HAPPY, MENTOR_YARA
+from engines.core.contracts import ChallengeDefinition, LocalizedText, MentorPose
+from engines.core.mentors import PASS_MENTORS_YARA
 
 
 @dataclass(frozen=True)
 class LoopVariant:
     """Content of one `for`-loop accumulator challenge; the simulation and session stay shared.
 
-    `wrong_value_errors` maps (slot, wrong option) -> error code; `error_priority` orders them.
+    `wrong_value_errors` maps (slot, wrong option) -> error code, in priority order:
+    when several slots are wrong, the first entry found is the reaction shown.
     """
 
     definition: ChallengeDefinition
@@ -23,14 +22,11 @@ class LoopVariant:
     correct_draft: dict[str, str]
     starter_draft: dict[str, str]
     wrong_value_errors: dict[tuple[str, str], str]
-    error_priority: tuple[str, ...]
-    error_mentors: dict[str, tuple[str, str]]
-    feedback_messages: dict[str, dict[str, str]]
-    pretest_message: dict[str, str]
+    error_mentors: dict[str, MentorPose]
+    feedback_messages: dict[str, LocalizedText]
     file_label: str
     code_def: str
-    pass_mentor_high: tuple[str, str] = (MENTOR_YARA, EXPR_BLUSH)
-    pass_mentor_b: tuple[str, str] = (MENTOR_YARA, EXPR_HAPPY)
+    pass_mentors: dict[str, MentorPose] = field(default_factory=lambda: PASS_MENTORS_YARA)
 
     @cached_property
     def error_slot(self) -> dict[str, str]:

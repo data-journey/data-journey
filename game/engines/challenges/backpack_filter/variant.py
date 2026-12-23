@@ -1,11 +1,11 @@
 """`FilterVariant`: the content one filter challenge plugs into the shared engine."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
-from engines.core.contracts import (
-    ChallengeDefinition,
-)
+from engines.core.contracts import ChallengeDefinition, LocalizedText, MentorPose
+from engines.core.mentors import PASS_MENTORS_YARA
+from engines.data.datasets import KEY_EXPECTED_ACTION, KEY_RARITY
 
 
 @dataclass(frozen=True)
@@ -19,11 +19,11 @@ class FilterVariant:
     definition: ChallengeDefinition
     items: tuple[dict[str, Any], ...]
     starter_rules: tuple[tuple[str, str], ...]
-    feedback_messages: dict[str, dict[str, str]]
-    pretest_message: dict[str, str]
+    feedback_messages: dict[str, LocalizedText]
     expected_by_rarity: dict[str, str] | None = None
+    pass_mentors: dict[str, MentorPose] = field(default_factory=lambda: PASS_MENTORS_YARA)
 
     def expected_action(self, item: dict[str, Any]) -> str:
         if self.expected_by_rarity is None:
-            return item["expected_action"]
-        return self.expected_by_rarity[item["rarity"]]
+            return item[KEY_EXPECTED_ACTION]
+        return self.expected_by_rarity[item[KEY_RARITY]]

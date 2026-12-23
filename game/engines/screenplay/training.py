@@ -155,7 +155,7 @@ SR_STOCK = ChallengeLines(
             MENTOR_LIA,
             pt_br=(
                 'Cola! `total = 0` antes do `for` · `if item["rarity"] == "SR":` · `total += item["sell_gold"]` · '
-                '`return total` depois do `for`.'
+                "`return total` depois do `for`."
             ),
             en=(
                 'Cheat sheet! `total = 0` before the `for` · `if item["rarity"] == "SR":` · `total += '
@@ -163,7 +163,7 @@ SR_STOCK = ChallengeLines(
             ),
             ja=(
                 'カンペ！`for` の前に `total = 0` ・ `if item["rarity"] == "SR":` ・ `total += item["sell_gold"]` ・ '
-                '`for` の後に `return total`'
+                "`for` の後に `return total`"
             ),
         ),
     },

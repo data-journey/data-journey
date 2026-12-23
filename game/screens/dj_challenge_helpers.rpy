@@ -6,9 +6,9 @@ define DJ_ZORDER_LAPTOP_CHALLENGE = 115
 
 init python:
     from engines.challenges.shared.code_display import highlight_code_line, inline_code_markup
-    from engines.core.contracts import ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
-    from engines.core.mentors import MENTOR_YARA
-    from engines.core.session_base import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
+    from engines.core.contracts import MIN_HINT_TIER, NO_HINT, ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
+    from engines.core.mentor_panel import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
+    from engines.core.mentors import MENTOR_YARA, SCAFFOLD_HINT_TIER
 
     DJ_ROW_ANIM_STAGGER = 0.05
     DJ_TRACE_ANIM_STAGGER = 0.12
@@ -61,11 +61,11 @@ init python:
 
     def format_hint_button_label(session):
         """Retorna rótulo honesto indicando próximo nível de dica e impacto no Rank B."""
-        if session.max_hint_tier == 0:
+        if session.max_hint_tier == NO_HINT:
             return _("Dica 1/3")
-        if session.max_hint_tier == 1:
+        if session.max_hint_tier == MIN_HINT_TIER:
             return _("Dica 2/3")
-        if session.max_hint_tier == 2:
+        if session.max_hint_tier == SCAFFOLD_HINT_TIER:
             return _("Dica 3/3 (Rank B)")
         return _("Rever Dica 3/3")
 

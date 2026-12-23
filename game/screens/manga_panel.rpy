@@ -6,7 +6,7 @@
 
 define DJ_ZORDER_MANGA_PANEL = 130
 
-screen manga_panel(note_id="algo_if_else", is_overlay=False):
+screen manga_panel(note_id=NOTE_ALGO_IF_ELSE, is_overlay=False):
     modal True
     zorder DJ_ZORDER_MANGA_PANEL
 
@@ -14,9 +14,9 @@ screen manga_panel(note_id="algo_if_else", is_overlay=False):
 
     $ active_lang = get_active_language()
     $ slide = deck.current_slide_view(active_lang)
-    $ mentor_display = MENTOR_DISPLAY_NAMES.get(slide["mentor_id"], slide["mentor_id"].title())
-    $ mentor_accent = DJ_PINK_DEEP if slide["mentor_id"] == "yara" else DJ_GOLD_DEEP
-    $ portrait_tag = "{} {}".format(slide["mentor_id"], slide["mentor_expression"])
+    $ mentor_display = MENTOR_DISPLAY_NAMES.get(slide.mentor_id, slide.mentor_id.title())
+    $ mentor_accent = DJ_PINK_DEEP if slide.mentor_id == MENTOR_YARA else DJ_GOLD_DEEP
+    $ portrait_tag = "{} {}".format(slide.mentor_id, slide.mentor_expression)
 
     add Solid(DJ_SCRIM_STRONG)
 
@@ -45,7 +45,7 @@ screen manga_panel(note_id="algo_if_else", is_overlay=False):
                         background Solid(DJ_INK)
                         padding (16, 7)
                         text _("GUIA MANGÁ") font gui.name_text_font size 20 color DJ_GOLD
-                    text slide["heading"] font gui.name_text_font size 30 color DJ_INK yalign 0.5 substitute False
+                    text slide.heading font gui.name_text_font size 30 color DJ_INK yalign 0.5 substitute False
 
                 hbox:
                     yalign 0.5
@@ -71,7 +71,7 @@ screen manga_panel(note_id="algo_if_else", is_overlay=False):
                 ysize 592
                 background dj_bordered_box(DJ_PAPER, DJ_INK, border=4)
                 padding (8, 8)
-                add slide["image_tag"] xalign 0.5 yalign 0.5 zoom 0.80
+                add slide.image_tag xalign 0.5 yalign 0.5 zoom 0.80
 
             ## Balão / Faixa de comentário da mentora em estilo mangá + navegação
             frame:
@@ -108,7 +108,7 @@ screen manga_panel(note_id="algo_if_else", is_overlay=False):
                                 xfill True
                                 spacing 6
                                 text mentor_display font gui.name_text_font size 25 color mentor_accent substitute False
-                                text slide["caption"] size 24 color DJ_INK substitute False
+                                text slide.caption size 24 color DJ_INK substitute False
 
                         side "l r":
                             xfill True

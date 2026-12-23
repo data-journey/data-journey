@@ -3,74 +3,35 @@
 Stateless; works on the save-safe `affinity_points` ints. Matches `openspec/specs/progression-and-affinity/spec.md`.
 """
 
+from bisect import bisect_right
 from collections.abc import Iterable
 
-from engines.core.contracts import DEFAULT_LANGUAGE, LANG_EN, LANG_JA, LANG_PT_BR, resolve_localized
+from engines.core.contracts import DEFAULT_LANGUAGE, LANG_EN, LANG_JA, LANG_PT_BR, LocalizedText, resolve_localized
 
 MIN_BOND_RANK = 0
 FIRST_UNLOCKABLE_BOND_RANK = 1
 MAX_BOND_RANK = 5
 MIN_AFFINITY_POINTS = 0
 
-BOND_RANK_THRESHOLDS: tuple[tuple[int, int, dict[str, str]], ...] = (
-    (
-        0,
-        0,
-        {
-            LANG_PT_BR: "Desconhecido / Novato",
-            LANG_EN: "Stranger / Newcomer",
-            LANG_JA: "初対面 / 新人",
-        },
-    ),
-    (
-        1,
-        2,
-        {
-            LANG_PT_BR: "Colega de Escritório",
-            LANG_EN: "Office Teammate",
-            LANG_JA: "オフィスの同僚",
-        },
-    ),
-    (
-        2,
-        6,
-        {
-            LANG_PT_BR: "Parceiro de Bugs",
-            LANG_EN: "Bug-Hunting Partner",
-            LANG_JA: "バグ退治の相棒",
-        },
-    ),
-    (
-        3,
-        11,
-        {
-            LANG_PT_BR: "Confiança em Produção",
-            LANG_EN: "Trusted in Production",
-            LANG_JA: "本番を任せられる仲",
-        },
-    ),
-    (
-        4,
-        17,
-        {
-            LANG_PT_BR: "Quase Mais que Colegas",
-            LANG_EN: "More Than Coworkers",
-            LANG_JA: "同僚以上、恋人未満",
-        },
-    ),
-    (
-        5,
-        24,
-        {
-            LANG_PT_BR: "Vínculo Máximo (SSR Bond)",
-            LANG_EN: "Max Bond (SSR Bond)",
-            LANG_JA: "最大絆 (SSR Bond)",
-        },
-    ),
+# Bond Event ids match the `.rpy` labels: "<char_id>_bond_<rank>" (e.g. "yara_bond_1").
+BOND_EVENT_ID_TEMPLATE = "{char_id}_bond_{rank}"
+
+# Index = Bond Rank (0..5): points needed to reach it and its title.
+BOND_RANK_REQUIRED_POINTS: tuple[int, ...] = (0, 2, 6, 11, 17, 24)
+BOND_RANK_TITLES: tuple[LocalizedText, ...] = (
+    {LANG_PT_BR: "Desconhecido / Novato", LANG_EN: "Stranger / Newcomer", LANG_JA: "初対面 / 新人"},
+    {LANG_PT_BR: "Colega de Escritório", LANG_EN: "Office Teammate", LANG_JA: "オフィスの同僚"},
+    {LANG_PT_BR: "Parceiro de Bugs", LANG_EN: "Bug-Hunting Partner", LANG_JA: "バグ退治の相棒"},
+    {LANG_PT_BR: "Confiança em Produção", LANG_EN: "Trusted in Production", LANG_JA: "本番を任せられる仲"},
+    {LANG_PT_BR: "Quase Mais que Colegas", LANG_EN: "More Than Coworkers", LANG_JA: "同僚以上、恋人未満"},
+    {LANG_PT_BR: "Vínculo Máximo (SSR Bond)", LANG_EN: "Max Bond (SSR Bond)", LANG_JA: "最大絆 (SSR Bond)"},
 )
 
-
 FULL_PROGRESS_BAR: tuple[int, int] = (1, 1)
+
+
+def _safe_points(points: int) -> int:
+    return max(MIN_AFFINITY_POINTS, int(points))
 
 
 class BondService:
@@ -78,51 +39,32 @@ class BondService:
 
     def get_bond_rank(self, points: int) -> int:
         """Compute the Bond Rank [0..5] corresponding to accumulated affinity points."""
-        safe_points = max(MIN_AFFINITY_POINTS, int(points))
-        achieved_rank = MIN_BOND_RANK
-        for rank_level, required_points, _ in BOND_RANK_THRESHOLDS:
-            if safe_points >= required_points:
-                achieved_rank = rank_level
-        return achieved_rank
+        return bisect_right(BOND_RANK_REQUIRED_POINTS, _safe_points(points)) - 1
 
     def get_bond_rank_title(self, rank: int, language: str | None = DEFAULT_LANGUAGE) -> str:
-        """Return the localized display title for a Bond Rank [0..5]."""
-        for rank_level, _, localized_titles in BOND_RANK_THRESHOLDS:
-            if rank_level == rank:
-                return resolve_localized(localized_titles, language)
-        return resolve_localized(BOND_RANK_THRESHOLDS[MIN_BOND_RANK][2], language)
+        """Return the localized display title for a Bond Rank [0..5] (unknown ranks show rank 0)."""
+        is_known_rank = MIN_BOND_RANK <= rank <= MAX_BOND_RANK
+        return resolve_localized(BOND_RANK_TITLES[rank if is_known_rank else MIN_BOND_RANK], language)
 
     def points_to_next_rank(self, points: int) -> int | None:
         """Return points remaining to the next Bond Rank, or None if already at MAX_BOND_RANK."""
-        safe_points = max(MIN_AFFINITY_POINTS, int(points))
+        safe_points = _safe_points(points)
         current_rank = self.get_bond_rank(safe_points)
         if current_rank >= MAX_BOND_RANK:
             return None
-
-        next_rank = current_rank + 1
-        for rank_level, required_points, _ in BOND_RANK_THRESHOLDS:
-            if rank_level == next_rank:
-                return max(MIN_AFFINITY_POINTS, required_points - safe_points)
-        return None
-
-    def _required_points(self, rank_level: int) -> int:
-        """Points needed to reach `rank_level` according to BOND_RANK_THRESHOLDS."""
-        for level, required_points, _ in BOND_RANK_THRESHOLDS:
-            if level == rank_level:
-                return required_points
-        return MIN_AFFINITY_POINTS
+        return BOND_RANK_REQUIRED_POINTS[current_rank + 1] - safe_points
 
     def rank_progress(self, points: int) -> tuple[int, int]:
         """Return (points earned inside the current rank, points the rank spans) for a progress bar.
 
         At MAX_BOND_RANK the bar is full: both values are equal and greater than zero.
         """
-        safe_points = max(MIN_AFFINITY_POINTS, int(points))
+        safe_points = _safe_points(points)
         current_rank = self.get_bond_rank(safe_points)
         if current_rank >= MAX_BOND_RANK:
             return FULL_PROGRESS_BAR
-        floor_points = self._required_points(current_rank)
-        ceiling_points = self._required_points(current_rank + 1)
+        floor_points = BOND_RANK_REQUIRED_POINTS[current_rank]
+        ceiling_points = BOND_RANK_REQUIRED_POINTS[current_rank + 1]
         return safe_points - floor_points, ceiling_points - floor_points
 
     def newly_unlocked_bond_events(
@@ -138,16 +80,11 @@ class BondService:
         new_rank = self.get_bond_rank(new_points)
         if new_rank <= old_rank:
             return []
-
         already_known = set(completed_events) | set(available_events)
         first_rank = max(FIRST_UNLOCKABLE_BOND_RANK, old_rank + 1)
-        unlocked_events: list[str] = []
-
-        for rank_level in range(first_rank, new_rank + 1):
-            event_id = f"{char_id}_bond_{rank_level}"
-            if event_id not in already_known:
-                unlocked_events.append(event_id)
-        return unlocked_events
+        unlocked_ranks = range(first_rank, new_rank + 1)
+        event_ids = (BOND_EVENT_ID_TEMPLATE.format(char_id=char_id, rank=rank) for rank in unlocked_ranks)
+        return [event_id for event_id in event_ids if event_id not in already_known]
 
 
 DEFAULT_BOND = BondService()

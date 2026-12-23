@@ -10,17 +10,14 @@ from engines.challenges.backpack_filter.rules import (
     COND_R,
 )
 from engines.challenges.backpack_filter.variant import FilterVariant
+from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_SEQUENCE_TOTAL
 from engines.core.contracts import MODE_LOGIC_BLOCKS, ChallengeDefinition
-from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
+from engines.core.mentors import EXPR_EXPLAINING, MENTOR_LIA, MENTOR_YARA
 from engines.data.datasets import ACTION_KEEP, ACTION_SELL, CH00_BACKPACK_ITEMS, TABLE_ITEMS
 from engines.screenplay.chapter_00 import BACKPACK_FILTER
 
 CHALLENGE_ID_CH00 = "ch00_backpack_filter"
-ARC_INDEX_CH00 = 0
-
-
 SEQUENCE_INDEX_BACKPACK_FILTER = 1
-CH00_SEQUENCE_TOTAL = 3
 
 
 CH00_DEFINITION = ChallengeDefinition(
@@ -31,6 +28,8 @@ CH00_DEFINITION = ChallengeDefinition(
     title=BACKPACK_FILTER.title,
     prompt=BACKPACK_FILTER.prompt,
     hints=BACKPACK_FILTER.hints,
+    pretest_mentor=(MENTOR_LIA, EXPR_EXPLAINING),
+    pretest_message=BACKPACK_FILTER.pretest,
     dataset_refs=[TABLE_ITEMS],
     reward_mentors=(MENTOR_YARA, MENTOR_LIA),
     sequence_index=SEQUENCE_INDEX_BACKPACK_FILTER,
@@ -44,5 +43,4 @@ CH00_FILTER_VARIANT = FilterVariant(
     items=tuple(CH00_BACKPACK_ITEMS),
     starter_rules=((COND_C, ACTION_SELL), (COND_R, ACTION_KEEP), (COND_ELSE, ACTION_SELL)),
     feedback_messages=BACKPACK_FILTER.feedback,
-    pretest_message=BACKPACK_FILTER.pretest,
 )

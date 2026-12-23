@@ -70,7 +70,6 @@ class TestContentVariants(unittest.TestCase):
             items=CH00_FILTER_VARIANT.items,
             starter_rules=CH00_FILTER_VARIANT.starter_rules,
             feedback_messages=CH00_FILTER_VARIANT.feedback_messages,
-            pretest_message=CH00_FILTER_VARIANT.pretest_message,
             expected_by_rarity={item["rarity"]: ACTION_SELL for item in CH00_FILTER_VARIANT.items},
         )
         self.assertEqual(sell_all.expected_action(ssr_item), ACTION_SELL)

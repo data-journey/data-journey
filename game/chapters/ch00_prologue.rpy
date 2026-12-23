@@ -5,10 +5,16 @@
 ##   - openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/spec.md (trio de desafios + pontes)
 ## Revisado com Voice Cards (Yara, Lia, MC), ritmo de 4 escolhas (~20 min com o trio) e Anti-AI-Slop Polish Pass.
 
-define CH00_NOTE_ALGO = "algo_if_else"
-define CH00_CHALLENGE_ID = "ch00_backpack_filter"
-define CH00_LOOP_CHALLENGE_ID = "ch00_loop_sum"
-define CH00_FIX_CHALLENGE_ID = "ch00_fix_functions"
+init -1 python:
+    from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+    from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
+    from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
+    from engines.data.glossary import NOTE_ALGO_IF_ELSE
+
+define CH00_NOTE_ALGO = NOTE_ALGO_IF_ELSE
+define CH00_CHALLENGE_ID = CHALLENGE_ID_CH00
+define CH00_LOOP_CHALLENGE_ID = CHALLENGE_ID_LOOP_SUM
+define CH00_FIX_CHALLENGE_ID = CHALLENGE_ID_FIX_FUNCTIONS
 define CH00_TRIO_CHALLENGE_IDS = (CH00_CHALLENGE_ID, CH00_LOOP_CHALLENGE_ID, CH00_FIX_CHALLENGE_ID)
 define CH00_MENTOR_YARA = "yara"
 define CH00_MENTOR_LIA = "lia"

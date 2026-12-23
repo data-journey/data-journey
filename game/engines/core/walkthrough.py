@@ -7,14 +7,13 @@ Invariants:
 - Advancing past the last step closes it.
 """
 
-from engines.core.contracts import DEFAULT_LANGUAGE, resolve_localized
+from engines.core.contracts import DEFAULT_LANGUAGE, WalkthroughSteps, resolve_localized
 from engines.core.mentors import EXPR_EXPLAINING, MENTOR_LIA
 
 CLOSED = -1
 UNLOCK_FAILED_TESTS = 1
 WALKTHROUGH_MENTOR = (MENTOR_LIA, EXPR_EXPLAINING)
 
-WalkthroughSteps = tuple[tuple[str | None, dict[str, str]], ...]
 
 
 class Walkthrough:
@@ -22,6 +21,7 @@ class Walkthrough:
 
     def __init__(self, steps: WalkthroughSteps) -> None:
         self.steps = steps
+        self.total: int = len(steps)
         self.failed_after_final_hint: int = 0
         self.step: int = CLOSED
 
@@ -37,10 +37,6 @@ class Walkthrough:
     @property
     def is_showing(self) -> bool:
         return self.step != CLOSED
-
-    @property
-    def total(self) -> int:
-        return len(self.steps)
 
     @property
     def step_number(self) -> int:
@@ -81,4 +77,7 @@ class Walkthrough:
         return self.steps[self.step][0]
 
     def text(self, language: str | None = DEFAULT_LANGUAGE) -> str:
+        """Text of the current step ("" while closed)."""
+        if not self.is_showing:
+            return ""
         return resolve_localized(self.steps[self.step][1], language)

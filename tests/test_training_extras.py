@@ -42,8 +42,7 @@ from engines.challenges.training_extras.sr_stock import (
     SR_STOCK_SLOT_OPTIONS,
     build_extra_sr_stock_engine,
 )
-from engines.core.base import MAX_HINT_TIER
-from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MODE_LOGIC_BLOCKS, STATUS_PASS
+from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MAX_HINT_TIER, MODE_LOGIC_BLOCKS, STATUS_PASS
 from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
 from engines.data.datasets import (
     ACTION_KEEP,
@@ -91,7 +90,7 @@ class TestEventFilterExtra(unittest.TestCase):
     def test_starter_keeps_the_r_by_the_old_rule(self):
         result = self.engine.evaluate(self.engine.default_submission())
         self.assertEqual(result.error_code, ERR_WRONG_ACTION)
-        failing = [row["rarity"] for row in result.rows_preview if row["status"] != STATUS_PASS]
+        failing = [row.rarity for row in result.rows_preview if row.status != STATUS_PASS]
         self.assertEqual(failing, [RARITY_R])
 
     def test_solution_passes_with_rank_s_and_yara(self):
@@ -125,9 +124,10 @@ class TestEventFilterExtra(unittest.TestCase):
 
     def test_session_uses_the_variant(self):
         session = BackpackFilterSession(self.engine)
-        self.assertEqual(len(session.preview_rows()), len(CH00_EVENT_BACKPACK_ITEMS))
-        self.assertEqual(session.preview_rows()[2]["expected_action"], ACTION_SELL)
-        self.assertEqual(session.pretest_panel()[2], EXTRA_EVENT_FILTER_VARIANT.pretest_message)
+        self.assertEqual(len(session.results.rows()), len(CH00_EVENT_BACKPACK_ITEMS))
+        self.assertEqual(session.results.rows()[2].expected_action, ACTION_SELL)
+        pretest_text = session.mentor_panel.content(LANG_EN)[2]
+        self.assertEqual(pretest_text, EXTRA_EVENT_FILTER_DEFINITION.pretest_message[LANG_EN])
 
 
 class TestSrStockExtra(unittest.TestCase):
@@ -161,13 +161,13 @@ class TestSrStockExtra(unittest.TestCase):
             self.assertEqual(self.engine.evaluate(dict(draft)).error_code, error_code)
 
     def test_every_error_has_localized_feedback(self):
-        for code in (*EXTRA_SR_STOCK_VARIANT.error_priority, *EXTRA_SR_STOCK_VARIANT.error_mentors):
+        for code in (*EXTRA_SR_STOCK_VARIANT.wrong_value_errors.values(), *EXTRA_SR_STOCK_VARIANT.error_mentors):
             self.assertEqual(set(EXTRA_SR_STOCK_VARIANT.feedback_messages[code]), {LANG_PT_BR, LANG_EN, LANG_JA})
 
     def test_session_shows_the_new_function(self):
         session = LoopSumSession(self.engine)
         self.assertEqual(session.file_label, FILE_LABEL_SR_STOCK)
-        self.assertEqual(session.code_lines()[0]["code"], CODE_DEF_SR_STOCK)
+        self.assertEqual(session.code_lines()[0].code, CODE_DEF_SR_STOCK)
         session.cycle_slot(SLOT_CONDITION)
         self.assertEqual(session.draft[SLOT_CONDITION], SR_STOCK_SLOT_OPTIONS[SLOT_CONDITION][1])
         session.run_tests()
@@ -195,12 +195,12 @@ class TestExtrasWiring(unittest.TestCase):
     def test_every_mentor_expression_has_a_sprite(self):
         declared = _declared_sprites()
         sr_stock_used = set(EXTRA_SR_STOCK_VARIANT.error_mentors.values())
-        sr_stock_used.update((EXTRA_SR_STOCK_VARIANT.pass_mentor_high, EXTRA_SR_STOCK_VARIANT.pass_mentor_b))
+        sr_stock_used.update(EXTRA_SR_STOCK_VARIANT.pass_mentors.values())
         self.assertLessEqual(sr_stock_used, declared)
         for engine in (build_extra_event_filter_engine(), build_extra_sr_stock_engine()):
             is_filter = engine.definition.mode == MODE_LOGIC_BLOCKS
             session = BackpackFilterSession(engine) if is_filter else LoopSumSession(engine)
-            self.assertIn(session.pretest_panel()[:2], declared)
+            self.assertIn(session.engine.definition.pretest_mentor, declared)
 
 
 if __name__ == "__main__":

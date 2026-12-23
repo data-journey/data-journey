@@ -12,11 +12,9 @@ They all return the plain `{lang: text}` dicts (and `(focus, text)` tuples) the 
 
 from dataclasses import dataclass, field
 
-from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR
+from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, LocalizedText, WalkthroughSteps
 from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
-from engines.core.walkthrough import WALKTHROUGH_MENTOR, WalkthroughSteps
-
-LocalizedText = dict[str, str]
+from engines.core.walkthrough import WALKTHROUGH_MENTOR
 
 SPEAKER_TAGS: dict[str, LocalizedText] = {
     MENTOR_LIA: {LANG_PT_BR: "Lia: ", LANG_EN: "Lia: ", LANG_JA: "リア："},
@@ -62,10 +60,7 @@ def walkthrough(*steps: Step) -> WalkthroughSteps:
     return tuple(
         (
             current.focus,
-            {
-                lang: tags[lang] + STEP_LABELS[lang].format(number=number) + text
-                for lang, text in current.text.items()
-            },
+            {lang: tags[lang] + STEP_LABELS[lang].format(number=number) + text for lang, text in current.text.items()},
         )
         for number, current in enumerate(steps, start=FIRST_STEP_NUMBER)
     )

@@ -9,6 +9,13 @@ from typing import Any
 
 TABLE_ITEMS = "items"
 
+# Columns of the `items` table.
+KEY_ITEM_ID = "item_id"
+KEY_ITEM_NAME = "item_name"
+KEY_RARITY = "rarity"
+KEY_SELL_GOLD = "sell_gold"
+KEY_EXPECTED_ACTION = "expected_action"
+
 RARITY_C = "C"
 RARITY_R = "R"
 RARITY_SR = "SR"
@@ -20,54 +27,55 @@ ACTION_SELL = "SELL"
 
 CH00_BACKPACK_ITEMS: list[dict[str, Any]] = [
     {
-        "item_id": 101,
-        "item_name": "Broken Wooden Stick",
-        "rarity": RARITY_C,
-        "sell_gold": 10,
-        "expected_action": ACTION_SELL,
+        KEY_ITEM_ID: 101,
+        KEY_ITEM_NAME: "Broken Wooden Stick",
+        KEY_RARITY: RARITY_C,
+        KEY_SELL_GOLD: 10,
+        KEY_EXPECTED_ACTION: ACTION_SELL,
     },
     {
-        "item_id": 102,
-        "item_name": "Slime Jelly",
-        "rarity": RARITY_C,
-        "sell_gold": 25,
-        "expected_action": ACTION_SELL,
+        KEY_ITEM_ID: 102,
+        KEY_ITEM_NAME: "Slime Jelly",
+        KEY_RARITY: RARITY_C,
+        KEY_SELL_GOLD: 25,
+        KEY_EXPECTED_ACTION: ACTION_SELL,
     },
     {
-        "item_id": 201,
-        "item_name": "Silver Knight Shield",
-        "rarity": RARITY_R,
-        "sell_gold": 250,
-        "expected_action": ACTION_KEEP,
+        KEY_ITEM_ID: 201,
+        KEY_ITEM_NAME: "Silver Knight Shield",
+        KEY_RARITY: RARITY_R,
+        KEY_SELL_GOLD: 250,
+        KEY_EXPECTED_ACTION: ACTION_KEEP,
     },
     {
-        "item_id": 301,
-        "item_name": "Moonlight Bow",
-        "rarity": RARITY_SR,
-        "sell_gold": 900,
-        "expected_action": ACTION_KEEP,
+        KEY_ITEM_ID: 301,
+        KEY_ITEM_NAME: "Moonlight Bow",
+        KEY_RARITY: RARITY_SR,
+        KEY_SELL_GOLD: 900,
+        KEY_EXPECTED_ACTION: ACTION_KEEP,
     },
     {
-        "item_id": 401,
-        "item_name": "Astral Dragon Blade",
-        "rarity": RARITY_SSR,
-        "sell_gold": 5000,
-        "expected_action": ACTION_LOCK_SSR,
+        KEY_ITEM_ID: 401,
+        KEY_ITEM_NAME: "Astral Dragon Blade",
+        KEY_RARITY: RARITY_SSR,
+        KEY_SELL_GOLD: 5000,
+        KEY_EXPECTED_ACTION: ACTION_LOCK_SSR,
     },
 ]
 
 # Extra row of the same canonical `items` table (used by the training extras of the event).
 ITEM_STARLIT_HAIRPIN: dict[str, Any] = {
-    "item_id": 302,
-    "item_name": "Starlit Hairpin",
-    "rarity": RARITY_SR,
-    "sell_gold": 700,
-    "expected_action": ACTION_KEEP,
+    KEY_ITEM_ID: 302,
+    KEY_ITEM_NAME: "Starlit Hairpin",
+    KEY_RARITY: RARITY_SR,
+    KEY_SELL_GOLD: 700,
+    KEY_EXPECTED_ACTION: ACTION_KEEP,
 }
 
-# Event backpack: the Ch. 0 backpack plus a second SR, so "only the SR" sums more than one item.
+# Event backpack: the Ch. 0 backpack plus a second SR right before the SSR,
+# so "only the SR" sums more than one item.
 CH00_EVENT_BACKPACK_ITEMS: list[dict[str, Any]] = [
-    *CH00_BACKPACK_ITEMS[:4],
+    *(item for item in CH00_BACKPACK_ITEMS if item[KEY_RARITY] != RARITY_SSR),
     ITEM_STARLIT_HAIRPIN,
-    *CH00_BACKPACK_ITEMS[4:],
+    *(item for item in CH00_BACKPACK_ITEMS if item[KEY_RARITY] == RARITY_SSR),
 ]

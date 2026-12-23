@@ -4,11 +4,11 @@
 ## Spec: openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/ui-wireframes.md (seção 5)
 
 screen dj_mentor_card(session, active_lang):
-    $ mentor_id, mentor_expr, mentor_msg = session.active_mentor_panel(active_lang)
+    $ mentor_id, mentor_expr, mentor_msg = session.mentor_panel.content(active_lang)
     $ mentor_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
     $ portrait_tag = "{} {}".format(mentor_id, mentor_expr)
-    $ should_shake = session.should_shake_mentor and (not persistent.reduce_motion)
-    $ blocker_text = session.completion_blocker(active_lang)
+    $ should_shake = session.mentor_panel.should_shake and (not persistent.reduce_motion)
+    $ blocker_text = session.mentor_panel.completion_blocker(active_lang)
     $ portrait_border = DJ_FAIL if should_shake else DJ_DARK_BORDER
     $ walkthrough_no = session.walkthrough.step_number
     $ walkthrough_total = session.walkthrough.total
@@ -17,7 +17,7 @@ screen dj_mentor_card(session, active_lang):
     frame:
         xfill True
         yfill True
-        background resolve_mentor_panel_background(session.mentor_panel_tone)
+        background resolve_mentor_panel_background(session.mentor_panel.tone)
         padding (32, 18, 22, 18)
 
         hbox:

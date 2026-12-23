@@ -72,10 +72,7 @@ Cuidados:
   Se os itens mudarem, revise as falas.
 - Strings longas podem ser quebradas em pedaços dentro de parênteses; o Python junta tudo:
   ```python
-  pt_br=(
-      "Primeira parte da frase, "
-      "segunda parte."
-  ),
+  pt_br = (("Primeira parte da frase, segunda parte."),)
   ```
 
 ## Criar o roteiro de um desafio novo
@@ -94,12 +91,22 @@ Cuidados:
        title=MEU_DESAFIO.title,
        prompt=MEU_DESAFIO.prompt,
        hints=MEU_DESAFIO.hints,
+       pretest_mentor=(MENTOR_LIA, EXPR_EXPLAINING),
+       pretest_message=MEU_DESAFIO.pretest,
        walkthrough=MEU_DESAFIO.walkthrough,
    )
-   # e na variante: feedback_messages=MEU_DESAFIO.feedback, pretest_message=MEU_DESAFIO.pretest
+   # e na variante (ou no atributo do motor): feedback_messages=MEU_DESAFIO.feedback
    ```
 4. Acrescente o desafio em `REQUIRED_FEEDBACK` e nas listas de `tests/test_screenplay.py`. O teste confere
    que todo erro com mentora definida tem fala.
+
+## Rótulos curtos da tela (`screenplay/ui_labels.py`)
+
+O que não é fala de mentora, mas o jogador lê, também é roteiro: por que "Entregar" está travado
+(`BLOCKER_*`), "antes/dentro/depois do for" (`POSITION_LABELS`), o nome de cada ajuste (`SLOT_LABELS`),
+a coluna "Entrou?" (`ENTERED_LABELS`) e o nome de cada caso de teste (`CASE_LABELS`). Cada tabela é
+chaveada pelo id que vem de `rules.py`; o `tests/test_review_invariants.py` confere os 3 idiomas e que
+todo id tem rótulo.
 
 ## Reaproveitar fala (modo treino e variantes)
 

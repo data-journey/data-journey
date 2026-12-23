@@ -50,8 +50,10 @@ class TestLinePieces(unittest.TestCase):
 
     def test_walkthrough_numbers_steps_and_keeps_focus(self) -> None:
         steps = walkthrough(step(pt_br="um", en="one", ja="一"), step(FOCUS_SLOT, pt_br="dois", en="two", ja="二"))
-        self.assertEqual(steps[0], (None, {LANG_PT_BR: "Lia: Passo 1 — um", LANG_EN: "Lia: Step 1 — one",
-                                           LANG_JA: "リア：ステップ1、一"}))
+        self.assertEqual(
+            steps[0],
+            (None, {LANG_PT_BR: "Lia: Passo 1 — um", LANG_EN: "Lia: Step 1 — one", LANG_JA: "リア：ステップ1、一"}),
+        )
         self.assertEqual(steps[1][0], FOCUS_SLOT)
         self.assertEqual(steps[1][1][LANG_PT_BR], "Lia: Passo 2 — dois")
 

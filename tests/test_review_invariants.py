@@ -1,0 +1,161 @@
+"""Invariants pinned by the Python review of game/engines/.
+
+- Every wrong option a player can pick has a diagnostic error code (no silent wrong answer).
+- Classes stored in saves keep their module path (a rename breaks loading old saves).
+- Every UI label of the screenplay exists in the 3 languages and covers every id it labels.
+- The composed pieces of the Session (`MentorPanel`, `ResultTable`) follow the run state.
+"""
+
+import os
+import sys
+import unittest
+
+GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game"))
+if GAME_DIR not in sys.path:
+    sys.path.insert(0, GAME_DIR)
+
+from engines.challenges.backpack_filter.rules import FilterRow
+from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.fix_functions.rules import (
+    CORRECT_CHOICES,
+    LINE_OPTIONS,
+    TEST_CASES,
+    WRONG_OPTION_ERRORS,
+    CaseRow,
+    CaseView,
+    FixCodeLine,
+    FunctionCaseGroup,
+    LineOption,
+)
+from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.loop_sum.content import LOOP_SUM_VARIANT
+from engines.challenges.loop_sum.rules import (
+    ENTERED_NO,
+    ENTERED_SKIPPED,
+    ENTERED_YES,
+    SLOT_IDS,
+    LoopCodeLine,
+    LoopRow,
+    SlotDisplay,
+    TotalSummary,
+    TraceStep,
+)
+from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
+from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
+from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
+from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, ROW_ANIM_NONE, STATUS_PENDING
+from engines.core.mentor_panel import PANEL_TONE_NEUTRAL, MentorPanel
+from engines.core.result_table import ResultTable
+from engines.core.run_state import RESULT_ON_SCREEN_STATES, RunState
+from engines.core.walkthrough import Walkthrough
+from engines.manga_guide.deck_session import MangaDeckSession, SlideView
+from engines.registry import DEFAULT_REGISTRY
+from engines.screenplay.ui_labels import (
+    BLOCKER_FAILING,
+    BLOCKER_NOT_TESTED,
+    BLOCKER_UNTESTED_EDITS,
+    CASE_LABELS,
+    ENTERED_LABELS,
+    POSITION_LABELS,
+    SLOT_LABELS,
+)
+
+ALL_LANGUAGES = {LANG_PT_BR, LANG_EN, LANG_JA}
+
+# Module path of every class pickled into a save while a challenge or manga screen is open.
+SAVED_CLASS_MODULES = {
+    BackpackFilterSession: "engines.challenges.backpack_filter.session",
+    LoopSumSession: "engines.challenges.loop_sum.session",
+    FixFunctionsSession: "engines.challenges.fix_functions.session",
+    MangaDeckSession: "engines.manga_guide.deck_session",
+    SlideView: "engines.manga_guide.deck_session",
+    Walkthrough: "engines.core.walkthrough",
+    MentorPanel: "engines.core.mentor_panel",
+    ResultTable: "engines.core.result_table",
+    FilterRow: "engines.challenges.backpack_filter.rules",
+    LoopRow: "engines.challenges.loop_sum.rules",
+    TraceStep: "engines.challenges.loop_sum.rules",
+    LoopCodeLine: "engines.challenges.loop_sum.rules",
+    SlotDisplay: "engines.challenges.loop_sum.rules",
+    TotalSummary: "engines.challenges.loop_sum.rules",
+    CaseRow: "engines.challenges.fix_functions.rules",
+    CaseView: "engines.challenges.fix_functions.rules",
+    FixCodeLine: "engines.challenges.fix_functions.rules",
+    LineOption: "engines.challenges.fix_functions.rules",
+    FunctionCaseGroup: "engines.challenges.fix_functions.rules",
+}
+
+
+class TestEveryWrongOptionIsDiagnosed(unittest.TestCase):
+    def test_loop_variants(self):
+        for variant in (LOOP_SUM_VARIANT, EXTRA_SR_STOCK_VARIANT):
+            for slot_id in SLOT_IDS:
+                for option in variant.slot_options[slot_id]:
+                    if option == variant.correct_draft[slot_id]:
+                        continue
+                    with self.subTest(challenge=variant.definition.challenge_id, slot=slot_id, option=option):
+                        self.assertIn((slot_id, option), variant.wrong_value_errors)
+
+    def test_fix_line_options(self):
+        for line_id, options in LINE_OPTIONS.items():
+            for token in options:
+                if token == CORRECT_CHOICES[line_id]:
+                    continue
+                with self.subTest(line=line_id, token=token):
+                    self.assertIn((line_id, token), WRONG_OPTION_ERRORS)
+
+
+class TestSavedClassPaths(unittest.TestCase):
+    def test_module_paths_are_pinned(self):
+        for saved_class, module_path in SAVED_CLASS_MODULES.items():
+            with self.subTest(saved_class=saved_class.__name__):
+                self.assertEqual(saved_class.__module__, module_path)
+
+
+class TestUiLabels(unittest.TestCase):
+    def test_every_label_has_the_three_languages(self):
+        tables = (POSITION_LABELS, SLOT_LABELS, ENTERED_LABELS, CASE_LABELS)
+        labels = [label for table in tables for label in table.values()]
+        labels.extend((BLOCKER_NOT_TESTED, BLOCKER_UNTESTED_EDITS, BLOCKER_FAILING))
+        for label in labels:
+            self.assertEqual(set(label), ALL_LANGUAGES)
+            self.assertTrue(all(label.values()))
+
+    def test_every_id_has_a_label(self):
+        self.assertEqual(set(SLOT_LABELS), set(SLOT_IDS))
+        self.assertEqual(set(POSITION_LABELS), {POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP, POSITION_AFTER_LOOP})
+        self.assertEqual(set(ENTERED_LABELS), {ENTERED_YES, ENTERED_NO, ENTERED_SKIPPED})
+        self.assertEqual(set(CASE_LABELS), {case_id for _function, case_id, _items in TEST_CASES})
+
+
+class TestChapterZeroFacts(unittest.TestCase):
+    def test_ch00_challenges_share_arc_s_limit_and_sequence_size(self):
+        for challenge_id in DEFAULT_REGISTRY.list_ids():
+            definition = DEFAULT_REGISTRY.get(challenge_id).definition
+            with self.subTest(challenge=challenge_id):
+                self.assertEqual(definition.arc, ARC_INDEX_CH00)
+                if definition.max_failed_tests_for_s is not None:
+                    self.assertEqual(definition.max_failed_tests_for_s, CH00_MAX_FAILED_TESTS_FOR_S)
+                if definition.sequence_total:
+                    self.assertEqual(definition.sequence_total, CH00_SEQUENCE_TOTAL)
+
+
+class TestComposedSessionPieces(unittest.TestCase):
+    def test_untested_session_shows_pending_rows_and_neutral_card(self):
+        for session in (BackpackFilterSession(), LoopSumSession(), FixFunctionsSession()):
+            with self.subTest(session=type(session).__name__):
+                self.assertIs(session.run_state, RunState.UNTESTED)
+                self.assertNotIn(session.run_state, RESULT_ON_SCREEN_STATES)
+                rows = session.results.rows()
+                self.assertTrue(rows)
+                self.assertTrue(all(row.status == STATUS_PENDING for row in rows))
+                self.assertTrue(all(session.results.row_anim(row) == ROW_ANIM_NONE for row in rows))
+                self.assertEqual(session.results.passed_count, 0)
+                self.assertEqual(session.mentor_panel.tone, PANEL_TONE_NEUTRAL)
+                self.assertFalse(session.mentor_panel.should_shake)
+                self.assertEqual(session.mentor_panel.content(LANG_EN)[:2], session.engine.definition.pretest_mentor)
+
+
+if __name__ == "__main__":
+    unittest.main()

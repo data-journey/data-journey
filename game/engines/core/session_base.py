@@ -1,22 +1,21 @@
 """Shared UI ViewModel flow for every Notebook challenge (Arcs 0..6).
 
-`ChallengeSessionBase` owns the parts every challenge screen repeats: the
-Test -> Complete flow, the dirty flag (edits after the last test), progressive
-hints, the mentor feedback panel, and the rollback-safe completion payload.
-Each challenge Session inherits it and only implements its own editing actions
-and how its draft becomes an engine submission.
+`ChallengeSessionBase` owns the attempt cycle every challenge screen repeats: the
+Test -> Complete flow, the dirty flag (edits after the last test), progressive hints
+and the rollback-safe completion payload. What the screen shows from that state lives
+in small composed parts: `walkthrough` (Lia's steps), `mentor_panel` (the mentor card)
+and `results` (the result table). Each challenge Session inherits this class and only
+implements its own editing actions and how its draft becomes an engine submission.
 """
 
 from abc import ABC, abstractmethod
-from enum import Enum
 from typing import Any
 
-from engines.core.base import MAX_HINT_TIER, BaseChallengeEngine
+from engines.core.base import BaseChallengeEngine
 from engines.core.contracts import (
     DEFAULT_LANGUAGE,
-    LANG_EN,
-    LANG_JA,
-    LANG_PT_BR,
+    MAX_HINT_TIER,
+    NO_HINT,
     NOT_IN_SEQUENCE,
     PAYLOAD_ATTEMPTS,
     PAYLOAD_CHALLENGE_ID,
@@ -25,72 +24,15 @@ from engines.core.contracts import (
     PAYLOAD_MASTERY_RANK,
     PAYLOAD_MAX_HINT_TIER,
     PAYLOAD_PASSED,
-    ROW_ANIM_FAIL,
-    ROW_ANIM_NONE,
-    ROW_ANIM_PASS,
-    STATUS_FAIL,
-    STATUS_PASS,
-    STATUS_SKIPPED,
     ChallengeResult,
-    resolve_localized,
+    MentorPose,
 )
-from engines.core.walkthrough import WALKTHROUGH_MENTOR, Walkthrough
+from engines.core.mentor_panel import MentorPanel
+from engines.core.mentors import HINT_MENTOR_DISPATCH
+from engines.core.result_table import ResultTable
+from engines.core.run_state import RESULT_ON_SCREEN_STATES, RunState
+from engines.core.walkthrough import Walkthrough
 from engines.progression.services.mastery import compute_mastery_rank
-
-NO_HINT = 0
-
-PANEL_TONE_NEUTRAL = "neutral"
-PANEL_TONE_HINT = "hint"
-PANEL_TONE_STALE = "stale"
-PANEL_TONE_ERROR = "error"
-PANEL_TONE_PASS = "pass"
-
-
-
-class RunState(Enum):
-    """Where the draft stands against the tests: the single source for Complete, tone and animations.
-
-    Derived from `last_result` + `_dirty` (the only stored fields), so saves keep only primitives.
-    """
-
-    UNTESTED = "untested"  # no test since the start or since restoring the starter draft
-    STALE = "stale"  # the draft changed after the last test
-    FAILED = "failed"  # the last test of this exact draft failed
-    PASSED = "passed"  # the last test of this exact draft passed
-
-
-RESULT_ON_SCREEN_STATES: frozenset[RunState] = frozenset({RunState.FAILED, RunState.PASSED})
-
-ROW_STATUS_KEY = "status"
-FAILING_ROW_STATUSES: tuple[str, ...] = (STATUS_FAIL, STATUS_SKIPPED)
-
-BLOCKER_NOT_TESTED: dict[str, str] = {
-    LANG_PT_BR: "Teste antes de entregar",
-    LANG_EN: "Test before you submit",
-    LANG_JA: "提出の前にテストして",
-}
-BLOCKER_UNTESTED_EDITS: dict[str, str] = {
-    LANG_PT_BR: "Você mudou o código: teste de novo",
-    LANG_EN: "You changed the code: test again",
-    LANG_JA: "コードを変えたよ：もう一度テスト",
-}
-BLOCKER_FAILING: dict[str, str] = {
-    LANG_PT_BR: "Ainda há testes falhando",
-    LANG_EN: "Some tests are still failing",
-    LANG_JA: "まだ失敗しているテストがある",
-}
-
-PANEL_TONE_BY_RUN_STATE: dict[RunState, str] = {
-    RunState.UNTESTED: PANEL_TONE_NEUTRAL,
-    RunState.STALE: PANEL_TONE_STALE,
-    RunState.FAILED: PANEL_TONE_ERROR,
-    RunState.PASSED: PANEL_TONE_PASS,
-}
-BLOCKER_BY_RUN_STATE: dict[RunState, dict[str, str]] = {
-    RunState.UNTESTED: BLOCKER_NOT_TESTED,
-    RunState.STALE: BLOCKER_UNTESTED_EDITS,
-    RunState.FAILED: BLOCKER_FAILING,
-}
 
 
 class ChallengeSessionBase(ABC):
@@ -98,10 +40,13 @@ class ChallengeSessionBase(ABC):
 
     Invariants:
     - `can_complete` is True only after a passing test with no edit since (no stale submission).
-    - Testing never changes Mastery: the rank comes only from `max_hint_tier`.
+    - Testing never changes Mastery: the rank comes only from `max_hint_tier` and failed tests.
     - `max_hint_tier` never decreases, not even after `reset_draft()`.
     - Lia's walkthrough unlocks only after hint 3 plus a failed test; it never changes the rank.
     """
+
+    # Error codes that shake the mentor portrait (each challenge may override).
+    shake_error_codes: tuple[str, ...] = ()
 
     def __init__(self, engine: BaseChallengeEngine, is_replay: bool = False) -> None:
         self.engine = engine
@@ -113,6 +58,8 @@ class ChallengeSessionBase(ABC):
         self.failed_attempts: int = 0
         self._dirty: bool = True
         self.walkthrough = Walkthrough(engine.definition.walkthrough)
+        self.mentor_panel = MentorPanel(self)
+        self.results = ResultTable(self)
 
     # Hooks each challenge implements -------------------------------------------------
     @abstractmethod
@@ -123,15 +70,11 @@ class ChallengeSessionBase(ABC):
     def _restore_starter_draft(self) -> None:
         """Replace the draft with the engine's starter submission."""
 
-    @abstractmethod
-    def hint_mentor(self, tier: int) -> tuple[str, str]:
-        """Return (mentor_id, expression) that delivers hint `tier`."""
+    def hint_mentor(self, tier: int) -> MentorPose:
+        """Mentor delivering hint `tier` (default: the shared concept/scaffold/cheat-sheet ladder)."""
+        return HINT_MENTOR_DISPATCH[tier]
 
-    @abstractmethod
-    def pretest_panel(self) -> tuple[str, str, dict[str, str]]:
-        """Return (mentor_id, expression, localized message) shown before the first test."""
-
-    # Shared flow ------------------------------------------------------------------
+    # Attempt cycle -------------------------------------------------------------------
     def _mark_dirty(self) -> None:
         """Call after every draft edit so Complete waits for a new test run."""
         self._dirty = True
@@ -174,34 +117,10 @@ class ChallengeSessionBase(ABC):
         self.walkthrough.close()
         return self.engine.get_hint(self.max_hint_tier, language)
 
-    # Lia's step-by-step walkthrough (state lives in `self.walkthrough`) ---------------
     def open_walkthrough(self) -> None:
         """Show step 1 of Lia's reasoning in place of the hint (ignored while it is still locked)."""
         if self.walkthrough.open():
             self.showing_hint = False
-
-    def get_active_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str | None:
-        """Resolve the current unlocked hint in the active language."""
-        if self.max_hint_tier == NO_HINT:
-            return None
-        return self.engine.get_hint(self.max_hint_tier, language)
-
-    def active_mentor_panel(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, str, str]:
-        """Return synchronized (mentor_id, expression, message) for the reactive portrait box."""
-        if self.walkthrough.is_showing:
-            mentor_id, expression = WALKTHROUGH_MENTOR
-            return mentor_id, expression, self.walkthrough.text(language)
-        if self.showing_hint and self.max_hint_tier > NO_HINT:
-            mentor_id, expression = self.hint_mentor(self.max_hint_tier)
-            return mentor_id, expression, self.engine.get_hint(self.max_hint_tier, language)
-        if self.last_result is not None:
-            return (
-                self.last_result.mentor_id,
-                self.last_result.mentor_expression,
-                self.last_result.feedback_message,
-            )
-        mentor_id, expression, message = self.pretest_panel()
-        return mentor_id, expression, resolve_localized(message, language)
 
     # Run state: every "can I complete / what tone / animate?" question reads from here ----
     @property
@@ -228,16 +147,22 @@ class ChallengeSessionBase(ABC):
         return self.run_state is RunState.PASSED
 
     @property
-    def is_guidance_showing(self) -> bool:
-        """True while the mentor card shows a hint or Lia's walkthrough instead of a test reaction."""
-        return self.walkthrough.is_showing or (self.showing_hint and self.max_hint_tier > NO_HINT)
+    def failed_error_code(self) -> str | None:
+        """Error code of the latest test while it is still on screen (no edit since); else None."""
+        if self.run_state is not RunState.FAILED:
+            return None
+        return self.last_result.error_code
+
+    # What the mentor card is showing ---------------------------------------------------
+    @property
+    def is_final_hint_showing(self) -> bool:
+        """True while the card shows the cheat sheet (hint 3)."""
+        return self.showing_hint and self.max_hint_tier == MAX_HINT_TIER
 
     @property
-    def mentor_panel_tone(self) -> str:
-        """Semantic visual tone for the mentor feedback panel (neutral/hint/stale/error/pass)."""
-        if self.is_guidance_showing:
-            return PANEL_TONE_HINT
-        return PANEL_TONE_BY_RUN_STATE[self.run_state]
+    def is_guidance_showing(self) -> bool:
+        """True while the card shows a hint or Lia's walkthrough instead of a test reaction."""
+        return self.walkthrough.is_showing or self.showing_hint
 
     @property
     def sequence_position(self) -> tuple[int, int] | None:
@@ -247,59 +172,12 @@ class ChallengeSessionBase(ABC):
             return None
         return definition.sequence_index, definition.sequence_total
 
-    def completion_blocker(self, language: str | None = DEFAULT_LANGUAGE) -> str | None:
-        """Localized reason why Complete is disabled, or None when the player can complete."""
-        blocker = BLOCKER_BY_RUN_STATE.get(self.run_state)
-        return resolve_localized(blocker, language) if blocker is not None else None
-
-    def _shake_error_codes(self) -> tuple[str, ...]:
-        """Error codes that shake the mentor portrait (override per challenge; default none)."""
-        return ()
-
-    @property
-    def should_shake_mentor(self) -> bool:
-        """True while a shake-worthy error from the latest test is on screen (no hint, no edit)."""
-        if self.showing_hint or self.walkthrough.is_showing or self.run_state is not RunState.FAILED:
-            return False
-        return self.last_result is not None and self.last_result.error_code in self._shake_error_codes()
-
-    @property
-    def case_count(self) -> int:
-        """Number of result rows (cases) the challenge evaluates."""
-        if self.last_result is None:
-            return len(self.preview_rows())
-        return len(self.last_result.rows_preview)
-
-    @property
-    def passed_count(self) -> int:
-        """Rows marked PASS in the latest result (0 before the first test)."""
-        if self.last_result is None:
-            return 0
-        return sum(1 for row in self.last_result.rows_preview if row.get(ROW_STATUS_KEY) == STATUS_PASS)
-
-    def preview_rows(self) -> list[dict[str, Any]]:
-        """Rows shown before the first test (override with a pending preview); default: none."""
-        if self.last_result is not None:
-            return self.last_result.rows_preview
-        return []
-
-    def row_feedback_anim(self, row: dict[str, Any]) -> str:
-        """ATL feedback tag for a result row right after a test (none while editing)."""
-        if not self.should_animate_results:
-            return ROW_ANIM_NONE
-        status = row.get(ROW_STATUS_KEY)
-        if status == STATUS_PASS:
-            return ROW_ANIM_PASS
-        if status in FAILING_ROW_STATUSES:
-            return ROW_ANIM_FAIL
-        return ROW_ANIM_NONE
-
     def build_completion_payload(self) -> dict[str, Any]:
         """Return a simple pickle/rollback-safe dict to hand back to the Ren'Py script."""
         if not self.can_complete or self.last_result is None:
             raise ValueError("Challenge cannot be completed until the current draft passes tests.")
         return {
-            PAYLOAD_CHALLENGE_ID: self.engine.challenge_id,
+            PAYLOAD_CHALLENGE_ID: self.engine.definition.challenge_id,
             PAYLOAD_PASSED: True,
             PAYLOAD_MASTERY_RANK: self.last_result.mastery_rank,
             PAYLOAD_MAX_HINT_TIER: self.max_hint_tier,

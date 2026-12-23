@@ -109,7 +109,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                                 add Solid(DJ_PAPER_BORDER) ysize 2
                                 for entry in unlocked_entries:
                                     $ rendered_item = DEFAULT_GLOSSARY.render_entry(entry.note_id, active_lang)
-                                    textbutton rendered_item["title"]:
+                                    textbutton rendered_item.title:
                                         style "dj_btn_tab"
                                         xfill True
                                         text_size 22
@@ -119,7 +119,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                         ## Detalhe do conceito selecionado
                         if current_note_id is not None:
                             $ detail = DEFAULT_GLOSSARY.render_entry(current_note_id, active_lang)
-                            $ detail_arc = detail["arc"]
+                            $ detail_arc = detail.arc
                             frame:
                                 xfill True
                                 yfill True
@@ -131,8 +131,8 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                                     xfill True
 
                                     text _("ARCO [detail_arc]") font gui.name_text_font size 20 color DJ_PINK_DEEP
-                                    text detail["title"] font gui.name_text_font size 34 color DJ_INK substitute False
-                                    text detail["summary"] size 26 color DJ_INK_MUTED substitute False
+                                    text detail.title font gui.name_text_font size 34 color DJ_INK substitute False
+                                    text detail.summary size 26 color DJ_INK_MUTED substitute False
 
                                     ## Bloco de sintaxe/código propositalmente escuro (IDE)
                                     frame:
@@ -142,7 +142,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                                         vbox:
                                             spacing 10
                                             text _("Padrão Conceitual") font gui.name_text_font size 20 color DJ_CYAN
-                                            text detail["key_syntax"] font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT substitute False
+                                            text detail.key_syntax font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT substitute False
 
                                     textbutton _("Rever Painéis do Guia Mangá"):
                                         style "dj_btn_primary"

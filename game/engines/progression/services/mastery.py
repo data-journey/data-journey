@@ -5,10 +5,13 @@ Stateless; works on the save-safe `challenge_mastery` dict. Matches `openspec/sp
 
 from collections.abc import Iterable
 
+from engines.core.contracts import NO_HINT
+from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH
+
 RANK_S = "S"
 RANK_A = "A"
 RANK_B = "B"
-NO_HINT_TIER = 0
+HIGH_RANKS: frozenset[str] = frozenset({RANK_S, RANK_A})
 MEDIUM_HINT_TIERS: tuple[int, ...] = (1, 2)
 
 KEY_RANK = "rank"
@@ -32,8 +35,8 @@ class MasteryService:
         With `max_failed_tests_for_s` set, a no-hint run with more failed tests than
         the limit gets A instead of S (blocks blind brute force); hints still decide A/B.
         """
-        safe_tier = max(NO_HINT_TIER, int(max_hint_tier))
-        if safe_tier == NO_HINT_TIER:
+        safe_tier = max(NO_HINT, int(max_hint_tier))
+        if safe_tier == NO_HINT:
             over_limit = max_failed_tests_for_s is not None and int(failed_attempts) > max_failed_tests_for_s
             return RANK_A if over_limit else RANK_S
         if safe_tier in MEDIUM_HINT_TIERS:
@@ -114,6 +117,11 @@ def apply_challenge_mastery(
     return DEFAULT_MASTERY.apply_challenge_mastery(
         challenge_mastery, challenge_id, max_hint_tier, failed_attempts, max_failed_tests_for_s
     )
+
+
+def pass_feedback_key(rank: str) -> str:
+    """Pass line a rank earns: the warm one for S/A, the "it works, but..." one for B."""
+    return FEEDBACK_PASS_HIGH if rank in HIGH_RANKS else FEEDBACK_PASS_B
 
 
 def combine_mastery_ranks(ranks: Iterable[str]) -> str:

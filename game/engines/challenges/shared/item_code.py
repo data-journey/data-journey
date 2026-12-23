@@ -8,12 +8,9 @@ codes live here so both engines mean exactly the same thing by them.
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from engines.data.datasets import RARITY_C, RARITY_SR, RARITY_SSR
+from engines.data.datasets import KEY_ITEM_ID, KEY_RARITY, RARITY_C, RARITY_SR, RARITY_SSR
 
-KEY_RARITY = "rarity"
-KEY_SELL_GOLD = "sell_gold"
-KEY_ITEM_ID = "item_id"
-KEY_ITEM_NAME = "item_name"
+INDENT = "    "
 
 COND_RARITY_C = 'item["rarity"] == "C"'
 COND_RARITY_SSR = 'item["rarity"] == "SSR"'
@@ -38,6 +35,16 @@ ERR_SUMS_KEPT_ITEMS = "SUMS_KEPT_ITEMS"
 ERR_RETURN_INSIDE_LOOP = "RETURN_INSIDE_LOOP"
 ERR_SUMS_SOLD_ITEMS = "SUMS_SOLD_ITEMS"
 ERR_SUMS_NON_SR_ITEMS = "SUMS_NON_SR_ITEMS"
+
+
+def code_line(depth: int, code: str) -> str:
+    """`code` indented `depth` levels (4 spaces each), the way the Notebook shows it."""
+    return INDENT * depth + code
+
+
+def if_line(depth: int, condition: str) -> str:
+    """`if <condition>:` indented `depth` levels."""
+    return code_line(depth, f"if {condition}:")
 
 
 def matches(condition: str, item: dict[str, Any]) -> bool:
