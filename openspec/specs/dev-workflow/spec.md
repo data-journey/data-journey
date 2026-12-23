@@ -44,6 +44,8 @@ Uma mudança PODE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da skill `
 ### Requirement: Bundle distribuível
 `python tools/build_bundle.py [--package pc|win|linux|mac|market]` DEVE rodar o QA Gate completo e então `renpy launcher distribute` para `dist/`. No CI, o bundle (`pc` e `mac`) é gerado em push para `main`/`develop`, tags `v*` ou disparo manual, e publicado como artefato por 14 dias.
 
+**Título do PR de release:** num PR `develop` → `main` com título fora do padrão (o GitHub sugere `Develop`), o CI troca o título para `chore(release): v<config.version>` antes de validar.
+
 **Release por tag:** uma tag `v<config.version>` (ex.: `v0.1.0-alpha`) num commit da `main` gera os pacotes `pc` (Windows + Linux, com o `.exe`) e `mac` e publica uma *GitHub Release* com os zips e notas geradas a partir dos PRs. O CI recusa a tag se ela não estiver na `main` ou se for diferente de `config.version` em `game/options.rpy`; versões com sufixo (`-alpha`, `-beta`, `-rc`) saem como pré-release. Arquivos de desenvolvimento (`openspec/`, `.agents/`, `.claude/`, `tests/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `dist/`) ficam fora do bundle via `build.classify` em `game/options.rpy`.
 
 #### Scenario: Bundle local
