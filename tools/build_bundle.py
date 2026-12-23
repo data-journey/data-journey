@@ -45,6 +45,11 @@ def distribute_command(sdk_dir, project_dir, destination, package):
     ]
 
 
+def built_packages(destination, package):
+    """Arquivos gerados para o pacote (ex.: `DataJourney-0.1.0-alpha-mac.zip`)."""
+    return sorted(path for path in Path(destination).iterdir() if f"-{package}" in path.name)
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Gera o bundle do Data Journey")
     parser.add_argument(
@@ -66,14 +71,20 @@ def main(arguments=None):
         print("Bundle cancelado: QA Gate reprovado.", file=sys.stderr)
         return EXIT_FAILED
 
-    Path(options.destination).mkdir(parents=True, exist_ok=True)
-    command = distribute_command(options.sdk, REPO_ROOT, options.destination, options.package)
+    # o launcher roda com cwd no SDK: um destino relativo iria parar dentro do SDK
+    destination = Path(options.destination).resolve()
+    destination.mkdir(parents=True, exist_ok=True)
+    command = distribute_command(options.sdk, REPO_ROOT, destination, options.package)
     print("Gerando bundle:", " ".join(command))
     completed = subprocess.run(command, check=False, cwd=options.sdk, timeout=DISTRIBUTE_TIMEOUT_SECONDS)
     if completed.returncode != EXIT_OK:
         print(f"distribute falhou (código {completed.returncode}).", file=sys.stderr)
         return EXIT_FAILED
-    for artifact in sorted(Path(options.destination).iterdir()):
+    artifacts = built_packages(destination, options.package)
+    if not artifacts:
+        print(f"distribute terminou, mas nenhum pacote {options.package!r} apareceu em {destination}.", file=sys.stderr)
+        return EXIT_FAILED
+    for artifact in artifacts:
         print("  ->", artifact)
     return EXIT_OK
 
