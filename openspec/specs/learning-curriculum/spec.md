@@ -10,12 +10,12 @@ Documentar a trilha completa de aprendizagem que o jogador precisa dominar do ze
 
 ### Requirement: Progressão Curricular do Zero à Engenharia de Dados (Meta: 10–15+ Horas no Jogo Completo)
 
-O currículo do jogo DEVE cobrir 7 módulos sequenciais — começando com um **Prólogo enxuto (Cap. 0, ~10–15 min)** e escalando nos Arcos 1 a 6 em **15 a 18 episódios completos + Bond Events + Hub de Escritório (meta de 10 a 15+ horas de jogo completo)** — cada um conectado à contagem regressiva de 6 semanas para o **Mega Evento de 1 Ano de *Starlight Chronicles***:
+O currículo do jogo DEVE cobrir 7 módulos sequenciais — começando com um **Prólogo enxuto (Cap. 0, ~20 min)** e escalando nos Arcos 1 a 6 em **15 a 18 episódios completos + Bond Events + Hub de Escritório (meta de 10 a 15+ horas de jogo completo)** — cada um conectado à contagem regressiva de 6 semanas para o **Mega Evento de 1 Ano de *Starlight Chronicles***:
 
 | Arco | Semana / Episódios | Módulo Técnico | Trama / Mistério na PixelNeko | Sujeira / Desafio Real In-Game |
 | :--- | :--- | :--- | :--- | :--- |
-| **Arco 0** | Prólogo (1 ep., ~10–15 min) | Algoritmos e Lógica | Open House & Teste Relâmpago da Yara ("Nunca Venda Seu SSR!") | Regras visuais `IF/ELIF/ELSE` e ordem de execução sobre `items` |
-| **Arco 1** | Semana 1 (2–3 eps.) | Fundamentos de Python | 1ª Semana de Estágio: logs de jogadores cheios de lixo impedem o relatório da Yara | Editor Python real (AST seguro): limpar textos, datas, dicionários, funções e `try/except` |
+| **Arco 0** | Prólogo (1 ep., ~20 min) | Algoritmos e Lógica | Open House & Teste Relâmpago da Yara ("Nunca Venda Seu SSR!") | Trio visual sem digitação sobre `items`: regras `IF/ELIF/ELSE` e ordem de execução → laço `for` com acumulador → ler e consertar 2 funções Python |
+| **Arco 1** | Semana 1 (2–3 eps.) | Fundamentos de Python | 1ª Semana de Estágio: logs de jogadores cheios de lixo impedem o relatório da Yara | Editor Python real (AST seguro): limpar textos, datas, dicionários, funções, classes simples (orientação a objetos) e `try/except` |
 | **Arco 2** | Semana 2 (2–3 eps.) | Bancos de Dados e SQL | Suspeita de bots drenando gemas nos banners de *Starlight Chronicles* | Console SQLite real sobre `players`, `banners`, `summons`, `items` + Medidor de Servidor (`SELECT *` alerta!) |
 | **Arco 3** | Semana 3 (2–3 eps.) | Análise Moderna com DuckDB | Relatório executivo de retenção e taxa de *pity* para investidores Série A | Camada analítica DuckDB em Python puro: CSV/Parquet simulados, CTEs, Window Functions e comparação de custo |
 | **Arco 4** | Semana 4 (2–3 eps.) | Consumo de APIs | API de parceiro de pagamento/eventos começa a falhar e derrubar sincronização | Mock HTTP offline: `GET`/`POST`, tokens (`401`), `404`/`500`, `429` com retry, paginação e JSON aninhado |

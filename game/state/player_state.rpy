@@ -31,6 +31,7 @@ default unlocked_notes = []
 default last_challenge_rank = None
 default last_challenge_delta = 0
 default last_challenge_failed_attempts = 0
+default ch00_filter_failed_attempts = 0
 
 ## Estado do Capítulo 0 (constantes CH00_* em game/chapters/ch00_prologue.rpy)
 default ch00_rank = RANK_B
@@ -42,6 +43,14 @@ default persistent.unlocked_endings = set()
 default quick_menu = True
 default persistent.show_affinity_toast = True
 default persistent.reduce_motion = False
+
+## Modo treino ("Desafios" no menu principal) — fora de qualquer save, por isso em persistent.
+## Os pontos de treino entram em cada save uma única vez (training_delivered), via sync_training_points.
+default persistent.dj_training_unlocked = False
+default persistent.dj_training_mastery = {}
+default training_delivered = {}
+default dj_training_active = False
+default dj_training_last_rank = None
 
 ## 3. Definições Imutáveis de Personagens (define)
 define mc = Character("[player_name]", color=DJ_CYAN)
@@ -123,10 +132,14 @@ transform dj_row_ssr_trash(delay=0.0, run_id=0):
 
 ## 6. Funções Auxiliares Conectadas aos Motores Python Puros
 init python:
-    from engines.contracts import normalize_language
-    from engines.glossary import DEFAULT_GLOSSARY, MangaDeckSession
-    from engines.progression import DEFAULT_PROGRESSION, RANK_A, RANK_B, RANK_S
-    from engines.registry import DEFAULT_REGISTRY
+    from engines.core.contracts import normalize_language, read_failed_attempts, read_max_hint_tier
+    from engines.data.glossary import DEFAULT_GLOSSARY, NOTE_ALGO_IF_ELSE
+    from engines.manga_guide.deck_session import MangaDeckSession
+    from engines.progression.services.bond import DEFAULT_BOND
+    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
+    from engines.progression.services.rewards import DEFAULT_REWARDS
+    from engines.progression.roles import get_role_title
+    from engines.registry import CHALLENGE_SCREENS, DEFAULT_REGISTRY, DEFAULT_TRAINING, screen_for_challenge
 
     if persistent.unlocked_endings is None:
         persistent.unlocked_endings = set()
@@ -135,15 +148,15 @@ init python:
         return normalize_language(_preferences.language)
 
     def get_player_role_display():
-        return DEFAULT_PROGRESSION.get_role_title(player_role_id, get_active_language())
+        return get_role_title(player_role_id, get_active_language())
 
     def set_player_role(role_id):
         global player_role_id, player_role
         player_role_id = role_id
-        player_role = DEFAULT_PROGRESSION.get_role_title(role_id, "pt_br")
+        player_role = get_role_title(role_id, "pt_br")
 
     def get_mentor_rank_title(char_id):
-        return DEFAULT_PROGRESSION.get_bond_rank_title(
+        return DEFAULT_BOND.get_bond_rank_title(
             get_mentor_rank(char_id), get_active_language()
         )
 
@@ -173,7 +186,7 @@ init python:
             known_mentors.append(char_id)
 
     def get_mentor_rank(char_id):
-        return DEFAULT_PROGRESSION.get_bond_rank(affinity_points.get(char_id, 0))
+        return DEFAULT_BOND.get_bond_rank(affinity_points.get(char_id, 0))
 
     def add_affinity(char_id, delta, show_toast=True):
         if delta == 0:
@@ -183,7 +196,7 @@ init python:
         new_points = max(0, old_points + delta)
         affinity_points[char_id] = new_points
 
-        unlocked = DEFAULT_PROGRESSION.newly_unlocked_bond_events(
+        unlocked = DEFAULT_BOND.newly_unlocked_bond_events(
             char_id=char_id,
             old_points=old_points,
             new_points=new_points,
@@ -199,15 +212,26 @@ init python:
 
         return new_points
 
-    def record_challenge_completion(challenge_id, mentor_ids, max_hint_tier):
+    def combine_chapter_mastery(challenge_ids):
+        """Rank do capítulo = o mais fraco entre os desafios dele (sem registro conta como B)."""
+        return combine_mastery_ranks(
+            [challenge_mastery.get(challenge_id, {}).get("rank") for challenge_id in challenge_ids]
+        )
+
+    def record_challenge_completion(challenge_id, mentor_ids, max_hint_tier, failed_attempts=0):
         """Registra Maestria anti-farm e distribui a afinidade entre uma ou mais mentoras."""
         previous_awarded = int(
             challenge_mastery.get(challenge_id, {}).get("affinity_awarded", 0)
         )
-        rank, affinity_delta, updated = DEFAULT_PROGRESSION.apply_challenge_mastery(
+        s_rank_limit = None
+        if DEFAULT_REGISTRY.has(challenge_id):
+            s_rank_limit = DEFAULT_REGISTRY.get(challenge_id).definition.max_failed_tests_for_s
+        rank, affinity_delta, updated = DEFAULT_MASTERY.apply_challenge_mastery(
             challenge_mastery=challenge_mastery,
             challenge_id=challenge_id,
             max_hint_tier=max_hint_tier,
+            failed_attempts=failed_attempts,
+            max_failed_tests_for_s=s_rank_limit,
         )
         challenge_mastery[challenge_id] = updated
 
@@ -220,7 +244,7 @@ init python:
         else:
             targets = ()
 
-        grants = DEFAULT_PROGRESSION.distribute_challenge_affinity(
+        grants = DEFAULT_REWARDS.distribute_challenge_affinity(
             targets, affinity_delta, previous_awarded=previous_awarded
         )
         toast_parts = []
@@ -233,6 +257,33 @@ init python:
             _emit_affinity_toast(" • ".join(toast_parts) + " ♪")
 
         return rank, affinity_delta
+
+    def record_training_completion(challenge_id, payload):
+        """Grava o resultado do treino em persistent (melhor Rank, pontos com teto) e devolve o Rank."""
+        rank, updated = DEFAULT_TRAINING.record(
+            dict(persistent.dj_training_mastery or {}),
+            challenge_id,
+            read_max_hint_tier(payload),
+            read_failed_attempts(payload),
+        )
+        persistent.dj_training_mastery = updated
+        renpy.save_persistent()
+        return rank
+
+    def sync_training_points():
+        """Entrega ao save atual os pontos de treino que ele ainda não recebeu (no máximo 1 vez por desafio)."""
+        global training_delivered
+        grants, training_delivered = DEFAULT_TRAINING.pending_grants(
+            dict(persistent.dj_training_mastery or {}), dict(training_delivered or {})
+        )
+        toast_parts = []
+        for mentor_id, points in grants.items():
+            add_affinity(mentor_id, points, show_toast=False)
+            toast_parts.append("{} +{}".format(MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title()), points))
+        if toast_parts:
+            _emit_affinity_toast(__("Treino") + ": " + " • ".join(toast_parts) + " ♪")
+
+    config.after_load_callbacks.append(sync_training_points)
 
     def unlock_note(note_id):
         if note_id not in unlocked_notes:

@@ -22,10 +22,10 @@
   * **Opção C:** *"Olha... posso começar servindo café enquanto aprendo?"* -> `Yara +1`, `Lia +1` (Yara: *"Nossa máquina de espresso custa mais que o seu celular, nem chega perto."*)
 * **O Incidente + Escolha 3 — Pergunta-Pegadinha na Sala de Dados (Aquecimento Pré-Desafio):**
   * Alerta no fórum: o patch novo liberou **"Limpar Mochila Automática"** e os jogadores temem vender **SSR** por acidente.
-  * Antes de abrir os painéis do Guia Mangá, **Yara** testa o instinto lógico do protagonista com uma pergunta rápida (*"Se você só pudesse garantir UMA coisa na regra número um do filtro, qual seria?"*):
-    * *Trancar os SSR primeiro* -> `Yara +1` (instinto certeiro);
-    * *Vender lixo Comum primeiro* -> `Lia +1` (gancho cômico antecipando o bug do rascunho);
-    * *Colocar 5 pop-ups de "Tem certeza?"* -> `Lia +1` (Lia ri do caos; Yara suspira sobre queda de retenção).
+  * Antes de abrir os painéis do Guia Mangá, **Yara** testa o instinto lógico do protagonista com uma pergunta rápida (*"Se você só pudesse garantir UMA coisa na regra número um do filtro, qual seria?"* — **0 pontos de afinidade**, puramente narrativa para manter simetria exata `Yara máx. 5` / `Lia máx. 5` conforme GAP-D1):
+    * *Trancar os SSR primeiro* -> Yara aprova o instinto de priorizar o risco mais caro;
+    * *Vender lixo Comum primeiro* -> gancho cômico antecipando o bug do rascunho inicial;
+    * *Colocar 5 pop-ups de "Tem certeza?"* -> Lia ri do caos; Yara suspira sobre queda de retenção.
 
 ---
 
@@ -84,15 +84,15 @@ A tela `laptop_challenge` mostra:
 * **Todos os 5 itens verdes (`PASS`):**
   * **Lia** comemora exageradamente (`lia excited` + `hop`): *"PASSOU DE PRIMEIRA — ou quase! A mochila dos jogadores está salva!"*
   * **Reação dinâmica da Yara** (varia conforme desempenho!):
-    * *Passou com Rank S ou A (sem Dica Nível 3):* `+2` para Yara (via `record_challenge_completion`). Ela cruza os braços, olha pro lado levemente corada (`yara blush`): *"Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Só não deixa isso subir à cabeça."*
-    * *Passou com Rank B (usou Dica Nível 3):* `+1` para Yara (via `record_challenge_completion`, com teto de `+2` ao melhorar no replay — zero exploit). Yara: *"Você não desistiu quando quebrou — e em Engenharia de Dados, sobreviver ao primeiro bug já te coloca na frente de metade dos candidatos."* (Lia reforça o incentivo em cena sem ponto bônus paralelo fora do teto.)
+    * *Passou com Rank S ou A (sem Dica Nível 3):* `+2` distribuídos via `record_challenge_completion` (`Yara +1 / Lia +1`). Ela cruza os braços, olha pro lado levemente corada (`yara blush`); em Rank S concede reconhecimento exclusivo + **`★ SELO SSR`** no Caderno.
+    * *Passou com Rank B (usou Dica Nível 3):* `+1` via `record_challenge_completion` (`Yara +1`, com `+1` restante para `Lia` ao melhorar no replay — teto `+2`, zero exploit). Yara: *"Quebrou, pediu ajuda, consertou. Metade dos candidatos para no 'quebrou'."*
 * **Recompensa, Promoção & Escolha 4 — Cena Social de Encerramento (2–3 min, Fator Replay!):**
   * Yara entrega o crachá de pré-selecionado (`Pré-Selecionado (Lógica Aprovada)`) e marca o teste de Python para amanhã às 9h.
   * **Escolha 4 (Quem abordar antes de ir embora? — cada opção concede +2 pts totais balanceados):**
     * **Ficar 2 minutos com a Yara** (`Yara +2`): mini-cena *tsundere* perto da saída plantando a primeira pista sutil da armadura emocional dela (já viu código sem teste quebrar produção; valoriza que ele testou antes de entregar).
     * **Tomar um café rápido com a Lia** (`Lia +2`): mini-cena energética/humana mostrando a admiração (e leve síndrome do impostor) dela pela Yara + promessa do café duplo pra ensinar Python.
     * **Ficar com as duas provocando uma à outra** (`Yara +1`, `Lia +1`): comédia de trio equilibrada fechando o dia com risada.
-* **Gancho final:** Pausa de encerramento navegável com HUD/Caderno ativos (Cargo, Rank de Maestria, vínculos Yara/Lia) e prévia: **"Próximo Episódio — Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"**
+* **Gancho final:** Tela modal dedicada de encerramento da Demo (`chapter_end_card` em `zorder 105`) com Yara e Lia, resumo ao vivo (Cargo, Maestria, vínculos + Bond Event 1 desbloqueado), prévia **"Próximo Episódio — Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"** e ações diretas (*Rejogar por Rank S*, *Abrir Caderno*, *Salvar Progresso* e *Voltar ao Menu Principal*).
 
 ---
 

@@ -51,6 +51,12 @@ python -m unittest discover -s tests -v
 
 ---
 
+## Documentação para quem desenvolve
+
+Comece por **[`docs/`](docs/README.md)**: como o projeto funciona, como escrever e ajustar as falas dos desafios ([roteiro](docs/roteiro.md)), como a [micro-engine](docs/micro-engine.md) funciona e como [criar um capítulo](docs/capitulos.md), além de quais [agentes e skills](docs/agentes-e-skills.md) podem ajudar.
+
+---
+
 ## Estrutura do Repositório
 
 ```text
@@ -64,11 +70,13 @@ data-journey/
 │   ├── chapters/            # Roteiros isolados por capítulo (.rpy)
 │   ├── screens/             # Telas customizadas (Guia Mangá, Caderno, Notebook)
 │   ├── engines/             # Motores 100% Python puro (zero dependência de renpy.*)
+│   │   └── screenplay/      # Roteiro: todas as falas dos desafios, 1 arquivo por capítulo
 │   ├── images/              # Cenários, sprites, painéis e placeholders
 │   ├── audio/               # BGM, SFX e clipes de voz em japonês
 │   ├── fonts/               # Tipografia oficial M PLUS 1p
 │   └── tl/                  # Traduções nativas (english/, japanese/)
 ├── tests/                   # Testes unitários Python (unittest)
+├── docs/                    # Manual para humanos: como funciona e como fazer (roteiro, engine, capítulos)
 ├── openspec/                # Fonte única da verdade (GDD vivo, specs, changes e tasks)
 ├── .agents/skills/          # Skills reutilizáveis de Game Design, Storytelling e Ren'Py
 ├── AGENTS.md                # Regras de arquitetura, narrativa e QA do repositório

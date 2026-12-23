@@ -1,4 +1,4 @@
-## Caderno do Estagiário (Sobreposição Modal em 3 Abas — zorder 120)
+## Caderno do Estagiário (Sobreposição Modal em 3 Abas — Modo Editorial Claro, zorder 120)
 ## Regra crítica: SEMPRE aberto via Show("notebook_glossary", ...) e fechado via Hide("notebook_glossary"),
 ## nunca ShowMenu(...), preservando 100% do rascunho quando aberto durante um desafio.
 ## Spec: openspec/changes/bootstrap-chapter-0-prototype/specs/ch00-ui-screens/spec.md
@@ -9,10 +9,11 @@ define DJ_TAB_BONDS = "bonds"
 define DJ_TAB_CHALLENGES = "challenges"
 
 init python:
-    from engines.progression import MAX_BOND_RANK, RANK_A, RANK_B, RANK_S
+    from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
+    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S
 
     def get_rank_badge_color(rank):
-        """Retorna a cor oficial da paleta para Maestria S / A / B."""
+        """Retorna a cor oficial da paleta para Maestria S / A / B sobre badge escuro (DJ_INK)."""
         rank_colors = {
             RANK_S: DJ_GOLD,
             RANK_A: DJ_CYAN,
@@ -38,7 +39,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
         yalign 0.5
         xsize 1560
         ysize 920
-        background Solid(DJ_PAPER)
+        background dj_bordered_box(DJ_PAPER, DJ_INK, border=3)
         padding (40, 32)
 
         vbox:
@@ -46,41 +47,39 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
             xfill True
             yfill True
 
-            ## Cabeçalho + Abas + Fechar
+            ## Cabeçalho + Abas Editoriais + Fechar
             side "l r":
                 xfill True
                 yalign 0.5
 
-                text _("CADERNO DO ESTAGIÁRIO") font gui.name_text_font size 36 color DJ_INK yalign 0.5
+                text _("CADERNO DO ESTAGIÁRIO") font gui.name_text_font size 34 color DJ_INK yalign 0.5
 
                 hbox:
                     yalign 0.5
-                    spacing 12
+                    spacing 10
 
                     textbutton _("Conceitos"):
-                        style "dj_action_button"
-                        text_size 24
+                        style "dj_btn_tab"
                         selected (active_tab == DJ_TAB_CONCEPTS)
                         action SetScreenVariable("active_tab", DJ_TAB_CONCEPTS)
 
                     textbutton _("Vínculos & Perfil"):
-                        style "dj_action_button"
-                        text_size 24
+                        style "dj_btn_tab"
                         selected (active_tab == DJ_TAB_BONDS)
                         action SetScreenVariable("active_tab", DJ_TAB_BONDS)
 
                     textbutton _("Desafios & Maestria"):
-                        style "dj_action_button"
-                        text_size 24
+                        style "dj_btn_tab"
                         selected (active_tab == DJ_TAB_CHALLENGES)
                         action SetScreenVariable("active_tab", DJ_TAB_CHALLENGES)
 
                     textbutton _("Fechar ✕"):
-                        style "dj_action_button"
-                        text_size 24
+                        style "dj_btn_editorial"
+                        text_size 23
+                        alt _("Fechar Caderno")
                         action Hide("notebook_glossary")
 
-            add Solid(DJ_INK) ysize 4
+            add Solid(DJ_INK) ysize 3
 
             ## ABA 1 — Conceitos (Guia Mangá)
             if active_tab == DJ_TAB_CONCEPTS:
@@ -88,7 +87,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                     frame:
                         xfill True
                         yfill True
-                        background Solid(DJ_PAPER_SHADE)
+                        background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=2)
                         padding (40, 40)
                         text _("Nenhum conceito desbloqueado ainda. Avance pela mentoria do Guia Mangá para preencher seu Caderno!") size 28 color DJ_INK_MUTED xalign 0.5 yalign 0.5
                 else:
@@ -97,20 +96,21 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                         yfill True
                         spacing 24
 
-                        ## Lista de conceitos desbloqueados
+                        ## Lista de conceitos desbloqueados (Editorial claro)
                         frame:
-                            xsize 460
+                            xsize 450
                             yfill True
-                            background Solid(DJ_DARK_BG)
+                            background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=2)
                             padding (20, 20)
 
                             vbox:
                                 spacing 12
-                                text _("Conceitos Desbloqueados") font gui.name_text_font size 24 color DJ_GOLD
+                                text _("Conceitos Desbloqueados") font gui.name_text_font size 23 color DJ_INK
+                                add Solid(DJ_PAPER_BORDER) ysize 2
                                 for entry in unlocked_entries:
                                     $ rendered_item = DEFAULT_GLOSSARY.render_entry(entry.note_id, active_lang)
-                                    textbutton rendered_item["title"]:
-                                        style "dj_action_button"
+                                    textbutton rendered_item.title:
+                                        style "dj_btn_tab"
                                         xfill True
                                         text_size 22
                                         selected (current_note_id == entry.note_id)
@@ -119,32 +119,33 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                         ## Detalhe do conceito selecionado
                         if current_note_id is not None:
                             $ detail = DEFAULT_GLOSSARY.render_entry(current_note_id, active_lang)
-                            $ detail_arc = detail["arc"]
+                            $ detail_arc = detail.arc
                             frame:
                                 xfill True
                                 yfill True
-                                background Solid(DJ_CARD)
+                                background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
                                 padding (32, 28)
 
                                 vbox:
                                     spacing 20
                                     xfill True
 
-                                    text _("ARCO [detail_arc]") font gui.name_text_font size 20 color DJ_PINK
-                                    text detail["title"] font gui.name_text_font size 34 color DJ_INK substitute False
-                                    text detail["summary"] size 26 color DJ_INK_MUTED substitute False
+                                    text _("ARCO [detail_arc]") font gui.name_text_font size 20 color DJ_PINK_DEEP
+                                    text detail.title font gui.name_text_font size 34 color DJ_INK substitute False
+                                    text detail.summary size 26 color DJ_INK_MUTED substitute False
 
+                                    ## Bloco de sintaxe/código propositalmente escuro (IDE)
                                     frame:
                                         xfill True
-                                        background Solid(DJ_DARK_BG)
+                                        background dj_bordered_box(DJ_DARK_BG, DJ_INK, border=2)
                                         padding (24, 20)
                                         vbox:
                                             spacing 10
                                             text _("Padrão Conceitual") font gui.name_text_font size 20 color DJ_CYAN
-                                            text detail["key_syntax"] font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT substitute False
+                                            text detail.key_syntax font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT substitute False
 
                                     textbutton _("Rever Painéis do Guia Mangá"):
-                                        style "dj_action_button"
+                                        style "dj_btn_primary"
                                         action Show("manga_panel", note_id=current_note_id, is_overlay=True)
 
             ## ABA 2 — Vínculos & Perfil
@@ -157,33 +158,42 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
 
                     frame:
                         xfill True
-                        background Solid(DJ_DARK_BG)
-                        padding (28, 22)
+                        background dj_accent_box(DJ_PAPER_SHADE, DJ_INK, DJ_CYAN_DEEP, border=2, accent_width=8)
+                        padding (34, 20, 26, 20)
                         side "l r":
                             xfill True
                             vbox:
                                 spacing 6
-                                text player_name font gui.name_text_font size 36 color DJ_GOLD substitute False
-                                text _("Cargo atual: [role_display]") size 24 color DJ_CYAN
-                            text "[current_chapter_label!t]" font gui.name_text_font size 22 color DJ_PINK yalign 0.5
+                                text player_name font gui.name_text_font size 36 color DJ_INK substitute False
+                                text _("Cargo atual: [role_display]") font gui.name_text_font size 23 color DJ_CYAN_DEEP
+                            frame:
+                                background Solid(DJ_INK)
+                                padding (14, 8)
+                                yalign 0.5
+                                text "[current_chapter_label!t]" font gui.name_text_font size 21 color DJ_GOLD
 
                     if not known_mentors:
                         text _("Você ainda não conheceu ninguém do time de dados.") size 26 color DJ_INK_MUTED
                     else:
-                        hbox:
+                        vpgrid:
+                            cols 2
                             spacing 24
                             xfill True
+                            yfill True
+                            scrollbars "vertical"
+                            mousewheel True
+                            draggable True
 
                             for mentor_id in known_mentors:
                                 $ m_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
                                 $ m_points = affinity_points.get(mentor_id, 0)
                                 $ m_rank = get_mentor_rank(mentor_id)
                                 $ m_title = get_mentor_rank_title(mentor_id)
-                                $ m_remaining = DEFAULT_PROGRESSION.points_to_next_rank(m_points)
-                                $ m_bar_value, m_bar_range = DEFAULT_PROGRESSION.rank_progress(m_points)
+                                $ m_remaining = DEFAULT_BOND.points_to_next_rank(m_points)
+                                $ m_bar_value, m_bar_range = DEFAULT_BOND.rank_progress(m_points)
                                 frame:
-                                    xsize 460
-                                    background Solid(DJ_CARD)
+                                    xsize 680
+                                    background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
                                     padding (24, 22)
 
                                     vbox:
@@ -191,29 +201,29 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                                         side "l r":
                                             xfill True
                                             text m_name font gui.name_text_font size 32 color DJ_INK substitute False
-                                            text "★[m_rank] / [MAX_BOND_RANK]" font gui.name_text_font size 28 color DJ_PINK
+                                            text "★[m_rank] / [MAX_BOND_RANK]" font gui.name_text_font size 28 color DJ_PINK_DEEP
 
                                         text m_title font gui.name_text_font size 24 color DJ_INK_MUTED substitute False
                                         text _("Pontos de vínculo: [m_points]") size 22 color DJ_INK
 
-                                        ## Barra até o próximo Rank (GAP-B4)
+                                        ## Barra com preenchimento mais escuro/vivo que o trilho claro (WCAG)
                                         bar:
                                             value StaticValue(m_bar_value, m_bar_range)
                                             xfill True
                                             ysize 14
-                                            left_bar Solid(DJ_PINK)
-                                            right_bar Solid(DJ_DARK_BORDER)
+                                            left_bar Solid(DJ_PINK_DEEP)
+                                            right_bar Solid(DJ_BAR_TRACK_LIGHT)
                                             thumb None
 
                                         if m_remaining is None:
-                                            text _("Vínculo máximo alcançado!") font gui.name_text_font size 22 color DJ_GOLD
+                                            text _("Vínculo máximo alcançado!") font gui.name_text_font size 22 color DJ_GOLD_DEEP
                                         else:
                                             text _("Faltam [m_remaining] pts para o próximo Rank") size 21 color DJ_INK_MUTED
 
-                                        add Solid(DJ_DARK_BORDER) ysize 2
+                                        add Solid(DJ_PAPER_BORDER) ysize 2
 
                                         if m_rank >= 1:
-                                            text _("Bond Event Rank 1 desbloqueado • disponível no Cap. 1") size 20 color DJ_CYAN_DEEP
+                                            text _("Bond Event Rank 1 desbloqueado • disponível no Cap. 1") font gui.name_text_font size 20 color DJ_CYAN_DEEP
                                         else:
                                             text _("Interaja nos capítulos para desbloquear Bond Events") size 20 color DJ_INK_MUTED
 
@@ -223,60 +233,66 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False):
                     frame:
                         xfill True
                         yfill True
-                        background Solid(DJ_PAPER_SHADE)
+                        background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=2)
                         padding (40, 40)
                         text _("Nenhum desafio concluído ainda. Resolva seu primeiro desafio no Notebook do Estagiário!") size 28 color DJ_INK_MUTED xalign 0.5 yalign 0.5
                 else:
-                    vbox:
-                        spacing 16
+                    viewport:
                         xfill True
                         yfill True
+                        scrollbars "vertical"
+                        mousewheel True
+                        draggable True
 
-                        if in_challenge:
-                            text _("Conclua ou feche o desafio atual antes de iniciar um replay.") size 22 color DJ_PINK
+                        vbox:
+                            spacing 16
+                            xfill True
 
-                        for cid, record in challenge_mastery.items():
-                            $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if DEFAULT_REGISTRY.has(cid) else cid
-                            $ c_rank = record.get("rank", RANK_B)
-                            $ c_awarded = record.get("affinity_awarded", 0)
-                            $ c_cap = DEFAULT_PROGRESSION.max_challenge_affinity()
-                            $ c_color = get_rank_badge_color(c_rank)
+                            if in_challenge:
+                                text _("Conclua ou feche o desafio atual antes de iniciar um replay.") font gui.name_text_font size 22 color DJ_PINK_DEEP
 
-                            frame:
-                                xfill True
-                                background Solid(DJ_DARK_BG)
-                                padding (26, 20)
+                            for cid, record in challenge_mastery.items():
+                                $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if DEFAULT_REGISTRY.has(cid) else cid
+                                $ c_rank = record.get("rank", RANK_B)
+                                $ c_awarded = record.get("affinity_awarded", 0)
+                                $ c_cap = DEFAULT_MASTERY.max_challenge_affinity()
+                                $ c_color = get_rank_badge_color(c_rank)
 
-                                side "l r":
+                                frame:
                                     xfill True
-                                    yalign 0.5
+                                    background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
+                                    padding (26, 20)
 
-                                    vbox:
-                                        spacing 6
-                                        text c_title font gui.name_text_font size 28 color DJ_LIGHT_TEXT substitute False
-                                        text _("Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)") size 20 color DJ_MUTED_ON_DARK
-
-                                    hbox:
+                                    side "l r":
+                                        xfill True
                                         yalign 0.5
-                                        spacing 14
 
-                                        if c_rank == RANK_S:
+                                        vbox:
+                                            spacing 6
+                                            text c_title font gui.name_text_font size 28 color DJ_INK substitute False
+                                            text _("Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)") size 20 color DJ_INK_MUTED
+
+                                        hbox:
+                                            yalign 0.5
+                                            spacing 14
+
+                                            if c_rank == RANK_S:
+                                                frame:
+                                                    background dj_bordered_box(DJ_GOLD_PALE, DJ_GOLD_DEEP, border=2)
+                                                    padding (16, 10)
+                                                    text _("★ SELO SSR") font gui.name_text_font size 22 color DJ_GOLD_DEEP
+
                                             frame:
-                                                background Solid(DJ_GOLD)
-                                                padding (16, 10)
-                                                text _("★ SELO SSR") font gui.name_text_font size 24 color DJ_INK
+                                                background Solid(DJ_INK)
+                                                padding (20, 10)
+                                                text _("RANK [c_rank]") font gui.name_text_font size 26 color c_color
 
-                                        frame:
-                                            background Solid(DJ_DARK_SURFACE)
-                                            padding (20, 10)
-                                            text _("RANK [c_rank]") font gui.name_text_font size 28 color c_color
-
-                                        if not in_challenge:
-                                            textbutton _("Rejogar"):
-                                                style "dj_action_button"
-                                                action [
-                                                    Hide("notebook_glossary"),
-                                                    Show("laptop_challenge", challenge_id=cid, is_replay=True),
-                                                ]
+                                            if not in_challenge:
+                                                textbutton _("Rejogar"):
+                                                    style "dj_btn_primary"
+                                                    action [
+                                                        Hide("notebook_glossary"),
+                                                        Show(screen_for_challenge(cid), challenge_id=cid, is_replay=True),
+                                                    ]
 
     key "K_ESCAPE" action Hide("notebook_glossary")

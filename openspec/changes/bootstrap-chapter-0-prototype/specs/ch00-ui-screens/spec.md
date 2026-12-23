@@ -16,6 +16,8 @@ Para eliminar sobreposição quebrada e fechamento acidental de desafios, todas 
 | :--- | :---: | :--- | :--- |
 | `vn_hud` | `50` | `config.overlay_screens` | Condicional (`show_vn_hud` e sem telas modais ativas) |
 | `quick_menu` | `100` | Embutido em `say` | Controlado por `quick_menu` |
+| `chapter_end_card` | `105` | `call screen` (fim do capítulo) | `Return(True)` apenas no botão explícito **Voltar ao Menu Principal** |
+| `name_badge` | `110` | `call screen` | `Return(nome_sanitizado)` |
 | `laptop_challenge` | `115` | `call screen` (história) ou `Show(..., is_replay=True)` | `Return(payload)` na história; **`Hide("laptop_challenge")`** no replay |
 | `notebook_glossary` | `120` | `Show(...)` (`modal True`) | **`Hide("notebook_glossary")`** (nunca `Return`) |
 | `manga_panel` | `130` | `call screen` (história) ou `Show(..., is_overlay=True)` | `Return(True)` na história; **`Hide("manga_panel")`** no overlay |
@@ -38,8 +40,7 @@ O jogo DEVE implementar `game/screens/vn_hud.rpy` contendo duas telas leves e in
 1. **`screen vn_hud()`** (`zorder 50`):
    - Exibida via `config.overlay_screens` apenas quando `show_vn_hud` for `True`, `not main_menu` e nenhuma tela modal (`name_badge`, `manga_panel`, `laptop_challenge`) estiver aberta; oculta-se automaticamente ao pressionar `H`.
    - Exibe à esquerda `current_chapter_label` e o cargo localizado (`get_player_role_display()`).
-   - Exibe à centro-direita apenas as mentoras presentes em `known_mentors` com seu Rank atual (`Yara ★1`, `Lia ★0`) — proibindo qualquer spoiler de mentoras futuras.
-   - Exibe à extrema direita o botão rápido **`[Caderno]`** (que abre `notebook_glossary` via `Show(...)`, nunca `ShowMenu(...)`) e atalho de **Config**.
+   - Exibe à direita apenas as mentoras presentes em `known_mentors` com seu Rank atual (`Yara ★1`, `Lia ★0`) — proibindo qualquer spoiler de mentoras futuras e mantendo todos os botões utilitários (`Caderno`, `Voltar`, `Histórico`, `Auto`, `Pular`, `Salvar`, `Carregar`, `Config`) unificados na barra inferior da caixa `say` (`quick_menu`, alinhada a `gui.dialogue_width`).
 2. **`screen affinity_toast(message)`** (`zorder 140`):
    - Exibida no **canto superior direito** (`xalign 0.98`, `ypos 96`, `zorder 140`) por `2.5s` sem bloquear cliques nem conflitar com `renpy.notify(...)`, ficando visível inclusive acima do Caderno/Replay.
    - Respeita estritamente `persistent.show_affinity_toast`.
@@ -109,7 +110,7 @@ O jogo DEVE implementar `game/screens/laptop_challenge.rpy` recebendo `(challeng
 - **Superfície escura IDE/Terminal** (`#161B26` / `#1E2636`, texto `#F1F5F9`, fonte mono `DJ_MONO_FONT` para identificadores em inglês).
 - **Barra superior:** título localizado, faixa curta de objetivo/contrato, botão `[Caderno]` (`Show("notebook_glossary", in_challenge=True)`), botão de dica com rótulo honesto indicando impacto de Maestria (`Dica 1/3`, `Dica 2/3`, `Dica 3/3 (Rank B)`, ou `Rever Dica 3/3` já em `3/3`) e botão `[Resetar]` (que nunca zera `max_hint_tier`).
 - **Esquerda (Área de Solução):** 3 slots de regra (`IF` / `ELIF` / `ELSE`) com setas **`◀` / `▶`** para alternar condição (`cycle_condition(..., -1/+1)`) e ação (`cycle_action(..., -1/+1)`), setas de ordem (`▲` `move_up` / `▼` `move_down`) e botão principal **`▶ TESTAR REGRAS`**.
-- **Direita Superior (Tabela em Tempo Real):** os 5 itens de *Starlight Chronicles* exibindo `item_name`, `rarity`, **`Esperado`** (`expected_action`), **`Saída`** (`actual_action`) e status acessível combinando cor + símbolo (**`✓ PASS`** verde `#4ADE80`, **`✗ FAIL`** vermelho `#F87171` ou **`• PENDING`** neutro) + contador `X/5 PASS`.
+- **Direita Superior (Tabela em Tempo Real):** os 5 itens de *Starlight Chronicles* exibindo `item_name`, `rarity`, **`Esperado`** (`expected_action`), **`Saída`** (`actual_action`) e status acessível combinando faixa lateral/tint + cor + símbolo (**`✓ PASS`** verde `#4ADE80`, **`✗ FAIL`** vermelho `#F87171` ou **`• PENDING`** neutro) + contador `X/5 PASS`. Quando o jogador altera regras após testar (`session.has_untested_edits`), exibe badge explícito **`• REGRAS ALTERADAS — RETESTE`** para explicar visualmente o travamento de `Concluir ✓`. Quando ocorre `ERR_ELSE_BEFORE_IF`, destaca o slot `ELSE` fora de posição à esquerda e sinaliza erro de ordem na tabela.
 - **Direita Inferior (Mentora Reativa):** consome `session.active_mentor_panel(get_active_language())` para garantir sincronia perfeita entre mini-retrato e fala nos 3 estados (convite pré-teste da Lia, dica ativa Lia/Yara ou feedback de `last_result`), aplicando shake ATL sutil no card da mentora quando `error_code == ERR_SSR_SOLD and not persistent.reduce_motion`. Inclui o botão **`Concluir ✓`** habilitado **estritamente** quando `session.can_complete == True` (inativado automaticamente se o jogador alterar qualquer regra após passar!).
 - **Modo `is_replay=True` (`zorder 115`):** inclui botão **`Fechar Replay`** (`Hide("laptop_challenge")`) para sair a qualquer momento e, ao concluir, aplica `record_challenge_completion(...)` (anti-farm, disparando `affinity_toast` no `zorder 140` se houver diferença pendente) e fecha com **`Hide("laptop_challenge")`** (nunca `Return(...)`), sem interferir no roteiro principal.
 

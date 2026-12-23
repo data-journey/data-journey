@@ -18,6 +18,7 @@ Toda decisão criativa, técnica e de escopo vive em **`openspec/`**:
 - Leia `openspec/config.yaml` e os specs relevantes em `openspec/specs/` antes de propor ou implementar mudanças.
 - Acompanhe a mudança ativa em `openspec/changes/<change>/` (`proposal.md`, `design.md`, `specs/`, `tasks.md`).
 - **Doc-Sync obrigatório:** qualquer alteração aprovada de design, narrativa, sistema ou arquitetura deve ser sincronizada no `openspec/` no mesmo turno.
+- **Manual humano (`docs/`):** explica como o projeto funciona e traz as receitas (roteiro, micro-engine, capítulos). Mudou um *como fazer* (pasta, peça ou passo de receita)? Atualize o guia de `docs/` no mesmo commit.
 
 ---
 
@@ -28,9 +29,10 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 3. **`narrative-design`** — Direção Sênior de Narrative Design, arquitetura macro de arcos/temporadas, densidade de agência do jogador (3–4 escolhas por episódio), equilíbrio matemático de escolhas, *Tronco Comum + Bond Events*, arcos emocionais (Ranks 1–5) e integração narrativa Ren'Py 8.x.
 4. **`storytelling-dialogue`** — Direção Sênior de Diálogos (*Voice Cards* / Teste do Crachá Coberto, Subtexto/Iceberg, *Boke/Tsukkomi* + The Beat, caixas curtas de 1–3 linhas e revisão obrigatória *Anti-AI-Slop*).
 5. **`ui-ux-design`** — Direção Sênior de UI/UX & Estilização, Design System Mangá Moderno Colorido, hierarquia visual, contraste WCAG AA+, 9-Slice `Frame`, estilos `style ... is ...`, micro-interações ATL acessíveis, tabela de `zorder` e acessibilidade nativa (`alt` / Self-Voicing).
-6. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
+6. **`challenge-engine`** — Micro-engine de desafios do Notebook: cada desafio ensina **1 conceito novo** do currículo e reutiliza `BaseChallengeEngine`, `ChallengeSessionBase`, `ChallengeRegistry`, `MasteryService`, datasets canônicos e `dj_run_challenge`, estendendo a peça compartilhada em vez de recriá-la.
+7. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
 
-**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`.
+**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`, `python-senior-reviewer` (revisão de código Python: KISS, magic, funções, POO, god class, modularização, laços/condicionais legíveis). Guia humano de quando usar cada um: `docs/agentes-e-skills.md`.
 
 > **Fonte única + espelhos:** `.agents/skills/` e `.agents/agents/` são a única fonte da verdade. Pastas de ferramentas específicas (ex.: `.claude/skills/`, `.claude/agents/`) contêm só espelhos gerados por `python tools/sync_agent_mirrors.py` e nunca são editadas à mão; `tests/test_agent_mirrors.py` barra qualquer divergência.
 
@@ -45,14 +47,14 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
   - `game/state/` -> todas as variáveis mutáveis em `default` (Save/Load e rollback seguros); `define` apenas para constantes e objetos `Character(...)`; `persistent.*` para desbloqueios globais.
   - `game/chapters/` -> apenas narrativa, escolhas, chamadas de telas e atualizações de estado.
   - `game/screens/` -> apenas UI em Ren'Py Screen Language (com listas explícitas de parâmetros e sem computação pesada durante renderização).
-  - `game/engines/` -> lógica **100% Python puro** (validadores, runners AST seguros, `sqlite3`/camada DuckDB, mock HTTP offline, simuladores de DAG e PySpark), sem dependência de `renpy.*` e testável via `unittest`/`pytest`.
+  - `game/engines/` -> lógica **100% Python puro** (validadores, runners AST seguros, `sqlite3`/camada DuckDB, mock HTTP offline, simuladores de DAG e PySpark), sem dependência de `renpy.*` e testável via `unittest`/`pytest`. Organizado em pastas por responsabilidade: `core/` (contratos, bases e as peças compostas na Session: `Walkthrough`, `MentorPanel`, `ResultTable`), `data/` (datasets e glossário), `manga_guide/` (ViewModel do Guia Mangá), `progression/` (`services/` com 1 serviço por responsabilidade: Maestria, divisão de pontos, vínculo e treino; `roles.py` com o catálogo de cargos), `challenges/<desafio>/` (1 pasta por desafio: `rules`, `content`, `variant`, `engine`, `session`) e `challenges/shared/`; `screenplay/` é o roteiro (1 arquivo por capítulo com todas as falas dos desafios: título, enunciado, dicas, passo a passo e reações, cada fala com quem fala via `say(...)`, mais `ui_labels.py` com os rótulos curtos das telas); `registry.py` só compõe. Linhas e opções que a tela lê são `dataclass(frozen=True)` (atributo, nunca chave de dict) e opções são tokens semânticos, nunca índices. Nenhum módulo solto na raiz de `engines/`.
 - **Zero dependências externas pesadas:** nunca exigir JVM, Docker, banco externo ou binários C++ obrigatórios para o jogador.
 - **Datasets Canônicos:** reutilizar consistentemente as 5 tabelas de *Starlight Chronicles* (`items`, `players`, `banners`, `summons`, `server_events`) do Arco 0 ao Arco 6.
 
 ### Padrões de Código & Boas Práticas (Obrigatórios em Todo o Repositório)
 - **KISS (*Keep It Simple, Stupid*):** preferir sempre a solução mais simples, direta e legível; nunca criar abstrações especulativas ou código monolítico.
 - **POO limpa onde gera valor + Save-Safe:**
-  - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `ProgressionService`, `GlossaryCatalog`).
+  - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `MasteryService`/`BondService`/`AffinityRewardService`, `GlossaryCatalog`). Estado com regras próprias vira uma classe pequena composta (ex.: `Walkthrough` dentro da Session), não mais métodos numa classe base. Valor fixo é atributo (não `@property` que só repassa campo); `@property` só para valor derivado de estado que muda; vários booleanos sobre o mesmo estado viram um `Enum` (ex.: `RunState`).
   - Em `game/state/`: manter o estado persistido (`default`) em tipos primitivos (`dict`, `list`, `str`, `int`) para Save/Load e rollback imunes a quebras entre versões.
   - Em `game/screens/` e `game/chapters/`: 1 tela por arquivo e 1 episódio por arquivo (nunca scripts colossais).
 - **Complexidade sob controle (ruff):** funções com complexidade ciclomática ≤ 8, até 5 argumentos, 10 ramos, 6 retornos e 40 instruções; números mágicos em comparação são erro. Configuração em `pyproject.toml`, checada pelo QA Gate.

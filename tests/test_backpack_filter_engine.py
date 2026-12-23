@@ -8,12 +8,11 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.backpack_filter_engine import (
-    default_ch00_rules,
-    evaluate_backpack_rules,
-    get_ch00_definition,
-    get_ch00_hint,
-)
+from engines.challenges.backpack_filter.engine import DEFAULT_ENGINE
+
+
+def evaluate_backpack_rules(rules, language="pt_br", max_hint_tier=0):
+    return DEFAULT_ENGINE.evaluate(rules, language=language, max_hint_tier=max_hint_tier)
 
 
 class TestBackpackFilterEngine(unittest.TestCase):
@@ -31,7 +30,7 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertEqual(result.mentor_id, "yara")
         self.assertEqual(result.mentor_expression, "blush")
         self.assertEqual(len(result.rows_preview), 5)
-        self.assertTrue(all(row["status"] == "PASS" for row in result.rows_preview))
+        self.assertTrue(all(row.status == "PASS" for row in result.rows_preview))
 
     def test_valid_four_rule_explicit_solution_with_single_quotes(self):
         rules = [
@@ -60,7 +59,7 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertIn("クリア", result.feedback_message)
 
     def test_default_starter_rules_sell_ssr_triggering_comedy_error(self):
-        result = evaluate_backpack_rules(default_ch00_rules(), language=None)
+        result = evaluate_backpack_rules(DEFAULT_ENGINE.default_submission(), language=None)
 
         self.assertFalse(result.passed)
         self.assertEqual(result.error_code, "SSR_SOLD")
@@ -106,7 +105,7 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertEqual(result.error_code, "UNMATCHED_ITEM")
         self.assertEqual(result.mentor_id, "lia")
         self.assertEqual(result.mentor_expression, "panic")
-        unmatched_rows = [r for r in result.rows_preview if r["actual_action"] == "NONE"]
+        unmatched_rows = [r for r in result.rows_preview if r.actual_action == "NONE"]
         self.assertEqual(len(unmatched_rows), 2)
 
     def test_wrong_action_on_common_items(self):
@@ -133,12 +132,12 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertEqual(invalid_res.error_code, "INVALID_RULE")
 
     def test_definition_and_hints_exist_for_all_languages(self):
-        definition = get_ch00_definition()
+        definition = DEFAULT_ENGINE.definition
         self.assertEqual(definition.challenge_id, "ch00_backpack_filter")
         self.assertEqual(definition.mode, "logic_blocks")
         for lang in ("pt_br", "en", "ja", None, "english", "japanese"):
             for tier in (1, 2, 3):
-                hint = get_ch00_hint(tier, lang)
+                hint = DEFAULT_ENGINE.get_hint(tier, lang)
                 self.assertTrue(len(hint) > 10)
 
 

@@ -2,14 +2,25 @@
 ## Specs:
 ##   - openspec/changes/bootstrap-chapter-0-prototype/specs/chapter-0-prologue/beat-sheet.md
 ##   - openspec/changes/bootstrap-chapter-0-prototype/specs/ch00-prologue-script/spec.md
-## Revisado com Voice Cards (Yara, Lia, MC), ritmo de 4 escolhas (~10-15 min) e Anti-AI-Slop Polish Pass.
+##   - openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/spec.md (trio de desafios + pontes)
+## Revisado com Voice Cards (Yara, Lia, MC), ritmo de 4 escolhas (~20 min com o trio) e Anti-AI-Slop Polish Pass.
 
-define CH00_NOTE_ALGO = "algo_if_else"
-define CH00_CHALLENGE_ID = "ch00_backpack_filter"
+init -1 python:
+    from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+    from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
+    from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
+    from engines.data.glossary import NOTE_ALGO_IF_ELSE
+
+define CH00_NOTE_ALGO = NOTE_ALGO_IF_ELSE
+define CH00_CHALLENGE_ID = CHALLENGE_ID_CH00
+define CH00_LOOP_CHALLENGE_ID = CHALLENGE_ID_LOOP_SUM
+define CH00_FIX_CHALLENGE_ID = CHALLENGE_ID_FIX_FUNCTIONS
+define CH00_TRIO_CHALLENGE_IDS = (CH00_CHALLENGE_ID, CH00_LOOP_CHALLENGE_ID, CH00_FIX_CHALLENGE_ID)
 define CH00_MENTOR_YARA = "yara"
 define CH00_MENTOR_LIA = "lia"
 define CH00_ROLE_PASSED = "pre_selecionado"
 define CH00_TITLE = _("Nunca Venda Seu SSR!")
+define CH01_TEASER_TITLE = _("Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!")
 
 define CH00_LOBBY_POSTER = "poster"
 define CH00_LOBBY_METRICS = "metrics"
@@ -220,17 +231,54 @@ label ch00_prologue:
     lia "Ei!"
     mc "Bora salvar essa espada."
 
-    ## BATIDA 3 — Desafio Prático no Notebook do Estagiário (Micro-Engine) -----
+    ## BATIDA 3 — Trio de Desafios no Notebook do Estagiário (Micro-Engine) ---
+    ## Desafio 1/3: filtro IF/ELSE (único que paga afinidade, GAP-D1).
     call dj_run_challenge(CH00_CHALLENGE_ID, CH00_MENTOR_YARA)
-    $ ch00_rank = last_challenge_rank or challenge_mastery.get(CH00_CHALLENGE_ID, {}).get("rank", RANK_B)
+    $ ch00_filter_failed_attempts = last_challenge_failed_attempts
+
+    ## Ponte 1 → 2: Yara pensa em escala; a última fala antecipa o bug do acumulador.
+    show yara explaining at left
+    show lia neutral at right
+    yara "Trancou a espada. Ótimo. Agora o financeiro vai perguntar quanto entra no caixa."
+    mc "Dez mais vinte e cinco, trinta e cinco. Pronto, próxima!"
+    show yara smug at left
+    $ play_voice_tag(CH00_MENTOR_YARA, "hmph")
+    yara "...Isso numa mochila. A gente tem duzentas mil."
+    show lia grin at right, hop
+    lia "Ninguém soma duzentas mil mochilas na mão. Nem com café triplo!"
+    show lia explaining at right
+    $ play_voice_tag(CH00_MENTOR_LIA, "explain")
+    lia "Você escreve a conta uma vez e o for repete pra cada item. Tipo auto-battle!"
+    yara "Desde que o seu auto-battle não zere o placar a cada round."
+
+    ## Desafio 2/3: laço for com acumulador.
+    call dj_run_challenge(CH00_LOOP_CHALLENGE_ID, CH00_MENTOR_LIA)
+
+    ## Ponte 2 → 3: a Lia tem medo de ter o código julgado (semente do arco dela).
+    show lia panic at right, hop
+    $ play_voice_tag(CH00_MENTOR_LIA, "shock")
+    lia "Ai. Ai, ai. Essa função aí... eu tenho uma igualzinha no relatório do evento."
+    show yara smug at left
+    yara "Igualzinha, ou uma que funciona?"
+    show lia grin at right
+    lia "Escrevi às três da manhã. Funcionava. Na minha máquina. Acho."
+    mc "Não é isso que os devs falam logo antes do servidor cair?"
+    show yara explaining at left
+    yara "O relatório sai hoje. Conserta o que tá quebrado. Não reescreve o resto."
+    show lia neutral at right
+    lia "E se o bug for muito vergonhoso... fica entre a gente, tá?"
+
+    ## Desafio 3/3: consertar as funções do relatório da Lia.
+    call dj_run_challenge(CH00_FIX_CHALLENGE_ID, CH00_MENTOR_YARA)
+    $ ch00_rank = combine_chapter_mastery(CH00_TRIO_CHALLENGE_IDS)
 
     ## BATIDA 4 — Reação Dinâmica (Zero Exploit!) + Promoção -------------------
     show yara neutral at left
     show lia excited at right, hop
     $ play_voice_tag(CH00_MENTOR_LIA, "approve")
 
-    lia "CINCO DE CINCO!! A Astral Dragon Blade tá trancada e intacta! O fórum tá salvo!"
-    if last_challenge_failed_attempts > 0:
+    lia "Filtro, soma e relatório: tudo verde! A Astral Dragon Blade tá trancada e o fórum tá salvo!"
+    if ch00_filter_failed_attempts > 0:
         mc "CARAMBA, FICOU TUDO VERDE! Meu coração quase saiu pela boca quando o rascunho vendeu a espada!"
     else:
         mc "FICOU TUDO VERDE! Eu tava suando mais que no pity do banner do Dragão!"
@@ -242,7 +290,7 @@ label ch00_prologue:
         yara "...Espera.{w=0.3} Você realmente fechou todos os casos sem precisar da cola final?"
         narrator "Dois segundos de silêncio. Ela ajeita o fone no pescoço e vira o rosto pro monitor."
         if ch00_rank == RANK_S:
-            yara "{cps=24}Zero dicas. Regra limpa de primeira... Hmph. Vou até carimbar selo SSR no seu caderno antes que eu mude de ideia.{/cps}"
+            yara "{cps=24}Três desafios, zero dicas... Hmph. Vou até carimbar selo SSR no seu caderno antes que eu mude de ideia.{/cps}"
         else:
             yara "{cps=24}Espiou a dica, mas a cola final não. Hmph... aceitável.{/cps}"
         show yara smug at left
@@ -323,13 +371,12 @@ label ch00_prologue:
             show lia excited at right
             lia "Tchauuu! Dorme bem que amanhã começa o caos de verdade!"
 
-    ## Pausa de Encerramento Navegável (HUD e Caderno ativos!) -----------------
-    ## Resumo em card (GAP-E4); o card não é modal, então HUD/Caderno/Salvar seguem ativos.
+    ## Encerramento narrativo + Tela de Finalização da Demo (modal, zorder 105) -
     scene bg pixelneko_data_room with dissolve
-    show screen chapter_end_card(CH00_TITLE, get_player_role_display(), ch00_rank)
     narrator "Amanhã às nove. Café, gambiarras e o meu primeiro script em Python."
-    narrator "Próximo Episódio — Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"
-    hide screen chapter_end_card
 
     $ show_vn_hud = False
+    $ persistent.dj_training_unlocked = True
+    $ renpy.checkpoint()
+    call screen chapter_end_card(CH00_TITLE, CH00_CHALLENGE_ID, CH01_TEASER_TITLE)
     return

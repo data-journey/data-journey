@@ -1,0 +1,110 @@
+# Criar um capítulo
+
+Um capítulo é um episódio de ~20 minutos: cenas com escolhas, um conceito técnico novo explicado num painel
+Guia Mangá, 1 a 3 desafios no Notebook e um fechamento com Maestria e teaser.
+O modelo é o Capítulo 0 (`game/chapters/ch00_prologue.rpy`).
+
+## 0. Antes de escrever: decidir no OpenSpec
+
+Abra uma mudança em `openspec/changes/<add-chNN-...>/` com `proposal.md`, `tasks.md` e os specs:
+
+- **Conceito novo** do currículo (`openspec/specs/learning-curriculum/spec.md`): 1 conceito por desafio.
+- **Beat sheet:** batidas, 3–4 escolhas por episódio, onde entram os desafios e as pontes entre eles
+  (`openspec/specs/chapter-gameplay-loop/`, `narrative-and-characters/`).
+- **Afinidade:** quanto cada escolha paga, sem farm (`progression-and-affinity/`).
+
+Só depois de aprovado começa o código. As skills `narrative-design`, `level-design` e `challenge-engine`
+têm os critérios de revisão.
+
+## 1. O arquivo do capítulo
+
+`game/chapters/chNN_<nome>.rpy`, 1 episódio por arquivo. Esqueleto:
+
+```renpy
+## Capítulo N — <título>
+## Specs: openspec/changes/<mudanca>/specs/...
+
+define CHNN_CHALLENGE_ID = "chNN_meu_desafio"   # mesmo id do content.py
+define CHNN_NOTE = "nota_do_conceito"           # id da nota no glossário
+define CHNN_TITLE = _("Título do Capítulo")
+
+label chNN_nome:
+    $ show_vn_hud = True
+    $ current_chapter_label = _("CAP. N • <LOCAL>")
+    scene bg <cenario> with dissolve
+
+    ## BATIDA 1 — ...
+    yara "Fala curta, 1–3 linhas."
+
+    menu:
+        "Opção A":
+            $ add_affinity(CHNN_MENTOR_YARA, 2)
+        "Opção B":
+            $ add_affinity(CHNN_MENTOR_LIA, 2)
+
+    ## BATIDA 2 — Teoria
+    call dj_run_manga_panel(CHNN_NOTE)
+
+    ## BATIDA 3 — Desafio
+    call dj_run_challenge(CHNN_CHALLENGE_ID, CHNN_MENTOR_YARA)
+
+    ## BATIDA 4 — Reação + fechamento
+    $ renpy.checkpoint()
+    call screen chapter_end_card(CHNN_TITLE, CHNN_CHALLENGE_ID, _("Teaser do próximo"))
+```
+
+Regras do `.rpy` de capítulo:
+- Só narrativa, escolhas, chamadas de tela e atualização de estado. Conta e regra vão para `game/engines/`.
+- Valores fixos viram `define` com nome em MAIÚSCULAS, nunca soltos no meio da cena.
+- Variável nova que precisa ir no save vira `default` em `game/state/player_state.rpy`.
+- Expressões: `show yara smug at left`. Voz curta: `$ play_voice_tag(CHNN_MENTOR_LIA, "explain")`.
+- Para reagir ao desempenho, use o que o desafio deixou: `last_challenge_rank`, `last_challenge_failed_attempts`
+  ou `combine_chapter_mastery((ID1, ID2, ID3))` para o rank do capítulo.
+
+## 2. Ligar ao fluxo
+
+- O primeiro capítulo entra por `label start` (`game/script.rpy`).
+- Os seguintes entram com `jump chNN_nome` no fim do anterior, depois do `chapter_end_card`.
+
+## 3. Os desafios do capítulo
+
+Para cada desafio:
+
+1. **Falas:** crie `game/engines/screenplay/chapter_NN.py` com uma `ChallengeLines` por desafio
+   (ver [roteiro.md](roteiro.md)).
+2. **Motor:** reaproveite um tipo existente com uma variante, ou crie um tipo novo
+   (receitas A e B em [micro-engine.md](micro-engine.md)).
+3. **Registro:** `registry.register(...)` em `game/engines/registry.py`.
+4. **Sequência:** em uma trilha de desafios, preencha `sequence_index` e `sequence_total` na
+   `ChallengeDefinition` para a tela mostrar "Desafio 2/3".
+5. **Quem ganha pontos:** `reward_mentors=(...)`. Use `awards_affinity=False` nos desafios que não pagam
+   afinidade (no Cap. 0 só o primeiro paga).
+
+## 4. Teoria: painel Guia Mangá e Caderno
+
+O conceito do capítulo entra no glossário (`game/engines/data/glossary.py`) com um `note_id`.
+`call dj_run_manga_panel(note_id)` mostra o painel e libera a nota no Caderno do jogador.
+
+## 5. Textos e idiomas
+
+- Diálogo da história: escrito em PT-BR no `.rpy`. A tradução vai para `game/tl/` depois do *script freeze*.
+- Interface nova: `_("...")` + entradas em `game/tl/english/common.rpy` e `game/tl/japanese/common.rpy`.
+- Falas de desafio: já nascem com os 3 idiomas no roteiro.
+
+## 6. Arte e som
+
+Use os caminhos definitivos de `openspec/specs/manga-assets-pipeline/spec.md`, mesmo com placeholder:
+- cenário em `bg <nome>`;
+- sprites `yara <expressão>` / `lia <expressão>`;
+- voz em `game/audio/voice/<personagem>_<tag>.ogg`.
+
+Licença de terceiros vai para o `CREDITS.md`.
+
+## 7. Checklist de entrega
+
+- [ ] Beat sheet e decisões no OpenSpec (Doc-Sync), `tasks.md` atualizado
+- [ ] Desafios com teste em `tests/` (caminho certo, cada erro, rascunho inicial)
+- [ ] `python tools/qa_gate.py` aprovado (inclui `renpy lint`)
+- [ ] Jogado do começo ao fim: Save/Load no meio, rollback depois de cada tela, rejogar um desafio sem
+      ganhar pontos de novo
+- [ ] Revisão de narrativa (Voice Cards e Anti-AI-Slop) pelo agente `narrative-designer`

@@ -41,3 +41,17 @@ class TestAgentMirrors(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAgentsDocumentedForHumans(unittest.TestCase):
+    """Todo agente e skill da fonte única aparece no guia humano `docs/agentes-e-skills.md`."""
+
+    GUIDE = mirrors.REPO_ROOT / "docs" / "agentes-e-skills.md"
+
+    def test_every_agent_and_skill_is_in_the_guide(self):
+        guide = self.GUIDE.read_text(encoding="utf-8")
+        source = mirrors.SOURCE_ROOT
+        names = [path.stem for path in (source / "agents").glob("*.md")]
+        names += [path.name for path in (source / "skills").iterdir() if (path / "SKILL.md").is_file()]
+        missing = sorted(name for name in names if f"`{name}`" not in guide)
+        self.assertEqual(missing, [], "acrescente em docs/agentes-e-skills.md")
