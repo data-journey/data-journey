@@ -1,0 +1,39 @@
+# Apaga automaticamente a branch de origem quando um PR é mergeado em `develop`.
+# Não apaga PR fechado sem merge, nem branches de forks, nem branches protegidas (`main`/`develop`).
+name: Apagar branch após merge em develop
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  delete-branch:
+    name: Apagar branch mergeada em develop
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref != 'main' &&
+      github.event.pull_request.head.ref != 'develop'
+    steps:
+      - name: Apagar branch remota
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [[ "$HEAD_REF" == *".."* ]]; then
+            echo "Nome de branch inválido: $HEAD_REF"
+            exit 1
+          fi
+          if output=$(gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$HEAD_REF" 2>&1); then
+            echo "Branch '$HEAD_REF' apagada após merge em develop."
+          elif [[ "$output" == *"Reference does not exist"* ]]; then
+            echo "Branch '$HEAD_REF' já havia sido apagada."
+          else
+            echo "$output" >&2
+            exit 1
+          fi
