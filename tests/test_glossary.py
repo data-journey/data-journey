@@ -9,6 +9,8 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.data.glossary import DEFAULT_GLOSSARY
+from engines.data.glossary_ch00 import CH00_ENTRIES
+from engines.data.glossary_model import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR, NOTE_TESTING
 from engines.manga_guide.deck_session import MangaDeckSession
 
 
@@ -59,6 +61,25 @@ class TestGlossaryAndMangaDeck(unittest.TestCase):
 
         deck.prev_page()
         self.assertEqual(deck.page_number, 3)
+
+
+
+CH00_SLIDES_PER_NOTE = 4
+
+
+class TestChapter0Notes(unittest.TestCase):
+    def test_catalog_serves_every_chapter_0_note(self):
+        expected_ids = (NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR, NOTE_TESTING)
+        self.assertEqual(tuple(entry.note_id for entry in CH00_ENTRIES), expected_ids)
+        for note_id in expected_ids:
+            with self.subTest(note_id=note_id):
+                self.assertEqual(DEFAULT_GLOSSARY.render_entry(note_id).slide_count, CH00_SLIDES_PER_NOTE)
+
+    def test_new_notes_do_not_leak_the_challenge_answers(self):
+        loop_syntax = DEFAULT_GLOSSARY.get(NOTE_LOOP_ACCUMULATOR).key_syntax
+        self.assertIn("<condition>", loop_syntax)
+        self.assertNotIn("'C'", loop_syntax)
+        self.assertNotIn("count_ssr(", DEFAULT_GLOSSARY.get(NOTE_TESTING).summary["en"])
 
 
 if __name__ == "__main__":

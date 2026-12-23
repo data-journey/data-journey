@@ -6,7 +6,7 @@ screens thin and avoiding monolithic if/elif dispatch scripts.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from engines.core.contracts import (
     DEFAULT_LANGUAGE,
@@ -21,6 +21,9 @@ from engines.core.contracts import (
     resolve_localized,
 )
 from engines.progression.services.mastery import compute_mastery_rank, pass_feedback_key
+
+if TYPE_CHECKING:
+    from engines.core.mission_briefing import BriefingColumn
 
 
 class BaseChallengeEngine(ABC):
@@ -66,12 +69,9 @@ class BaseChallengeEngine(ABC):
         return resolve_localized(self.definition.prompt, language)
 
     # Mission Card hooks: what the backpack table shows before the first test ------------
-    briefing_expected_header: LocalizedText | None = None
-    """Header of the Mission Card's "expected" column, or None when the card has no such column."""
-
-    def briefing_expectations(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
-        """Expected value of each item in `self.items` order (empty when there is no column)."""
-        return ()
+    def briefing_column(self, language: str | None = DEFAULT_LANGUAGE) -> "BriefingColumn | None":
+        """The card's "expected" column (header + one value per item), or None when it has none."""
+        return None
 
     def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
         """Right answer in words, one line each (ex.: "sell_total(items) → 35")."""

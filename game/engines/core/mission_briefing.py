@@ -5,17 +5,25 @@ The fixed texts (situation, concept, example, controls) come from the screenplay
 so the card can never disagree with what the tests check.
 """
 
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from engines.core.contracts import DEFAULT_LANGUAGE, resolve_localized
+from engines.core.contracts import DEFAULT_LANGUAGE, LocalizedText, resolve_localized
 from engines.data.datasets import KEY_ITEM_NAME, KEY_RARITY, KEY_SELL_GOLD
 
 if TYPE_CHECKING:
     from engines.core.base import BaseChallengeEngine
 
 NO_EXPECTED_COLUMN = ""
+
+
+@dataclass(frozen=True)
+class BriefingColumn:
+    """The card's "expected" column: its header and one value per item, in `engine.items` order."""
+
+    header: LocalizedText
+    values: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -55,16 +63,21 @@ def build_mission_briefing(engine: "BaseChallengeEngine", language: str | None =
     briefing = definition.briefing
     if briefing is None:
         raise ValueError(f"Challenge without a Mission Card: {definition.challenge_id}")
-    header = engine.briefing_expected_header
-    expectations = engine.briefing_expectations(language)
+    column = engine.briefing_column(language)
+    if column is None:
+        header = NO_EXPECTED_COLUMN
+        expectations = (NO_EXPECTED_COLUMN,) * len(engine.items)
+    else:
+        header = resolve_localized(column.header, language)
+        expectations = column.values
     rows = tuple(
         BriefingItemRow(
             item_name=item[KEY_ITEM_NAME],
             rarity=item[KEY_RARITY],
             sell_gold=item[KEY_SELL_GOLD],
-            expected=expectations[index] if expectations else NO_EXPECTED_COLUMN,
+            expected=expected,
         )
-        for index, item in enumerate(engine.items)
+        for item, expected in zip(engine.items, expectations, strict=True)
     )
     return MissionBriefing(
         challenge_id=definition.challenge_id,
@@ -75,12 +88,23 @@ def build_mission_briefing(engine: "BaseChallengeEngine", language: str | None =
         example=briefing.example,
         controls=resolve_localized(briefing.controls, language),
         note_id=briefing.note_id,
-        expected_header=resolve_localized(header, language) if header is not None else NO_EXPECTED_COLUMN,
+        expected_header=header,
         rows=rows,
         expected_lines=engine.expected_lines(language),
     )
 
 
-def should_auto_open(challenge_id: str, seen_challenge_ids: Iterable[str]) -> bool:
+def should_auto_open(challenge_id: str, seen_challenge_ids: Collection[str]) -> bool:
     """The card opens by itself only the first time a challenge is entered."""
-    return challenge_id not in set(seen_challenge_ids)
+    return challenge_id not in seen_challenge_ids
+
+
+def with_seen(seen_challenge_ids: Iterable[str], challenge_id: str) -> list[str]:
+    """A new list with `challenge_id` added once.
+
+    A new list (never an in-place append) so that Ren'Py notices the change, also on `persistent`.
+    """
+    seen = list(seen_challenge_ids)
+    if challenge_id not in seen:
+        seen.append(challenge_id)
+    return seen

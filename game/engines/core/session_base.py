@@ -62,9 +62,19 @@ class ChallengeSessionBase(ABC):
         self.mentor_panel = MentorPanel(self)
         self.results = ResultTable(self)
 
+    # Class default, so sessions restored from older saves start with no cache.
+    _mission_briefings: dict[str | None, MissionBriefing] | None = None
+
     def mission_briefing(self, language: str | None = DEFAULT_LANGUAGE) -> MissionBriefing:
-        """The Mission Card (read-only: opening it never touches attempts, hints or Mastery)."""
-        return build_mission_briefing(self.engine, language)
+        """The Mission Card (read-only: opening it never touches attempts, hints or Mastery).
+
+        Built once per language: the screen reads it on every redraw.
+        """
+        if self._mission_briefings is None:
+            self._mission_briefings = {}
+        if language not in self._mission_briefings:
+            self._mission_briefings[language] = build_mission_briefing(self.engine, language)
+        return self._mission_briefings[language]
 
     # Hooks each challenge implements -------------------------------------------------
     @abstractmethod

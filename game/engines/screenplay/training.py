@@ -17,7 +17,7 @@ from engines.challenges.loop_sum.rules import (
 )
 from engines.challenges.shared.item_code import ERR_RETURN_INSIDE_LOOP, ERR_SUMS_NON_SR_ITEMS, ERR_SUMS_SOLD_ITEMS
 from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA, MENTOR_YARA
-from engines.data.glossary import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR
+from engines.data.glossary_model import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR
 from engines.screenplay.chapter_00 import LOOP_SUM
 from engines.screenplay.lines import ChallengeLines, briefing, line, say, step, walkthrough
 
@@ -30,19 +30,18 @@ EVENT_FILTER = ChallengeLines(
     ),
     prompt=line(
         pt_br=(
-            "O evento vai usar SR como material, então o filtro de ontem ficou velho.\nResultado certo: SSR "
-            "→ LOCK_SSR · SR → KEEP · R e C → SELL.\nEscolha a condição e a ação de cada regra (◀ ▶), ajuste "
-            "a ordem (▲ ▼) e teste."
+            "O evento vai usar SR como material, então o filtro de ontem ficou velho.\nResultado certo: SSR → "
+            "LOCK_SSR · SR → KEEP · R e C → SELL.\nEscolha a condição e a ação de cada regra (◀ ▶), ajuste a ordem "
+            "(▲ ▼) e teste."
         ),
         en=(
-            "The event will use SR as material, so yesterday's filter is out of date.\nRight result: SSR → "
-            "LOCK_SSR · SR → KEEP · R and C → SELL.\nPick each rule's condition and action (◀ ▶), set their "
-            "order (▲ ▼) and test."
+            "The event will use SR as material, so yesterday's filter is out of date.\nRight result: SSR → LOCK_SSR "
+            "· SR → KEEP · R and C → SELL.\nPick each rule's condition and action (◀ ▶), set their order (▲ ▼) and "
+            "test."
         ),
         ja=(
-            "イベントでSRを素材に使うから、昨日のフィルターはもう古い。\n正解：SSR → LOCK_SS"
-            "R ・ SR → KEEP ・ R と C → SELL。\n各ルールの条件とアクションを選んで"
-            "（◀ ▶）、順番を整えて（▲ ▼）、テストしよう。"
+            "イベントでSRを素材に使うから、昨日のフィルターはもう古い。\n正解：SSR → LOCK_SSR ・ SR → KEEP ・ R と C "
+            "→ SELL。\n各ルールの条件とアクションを選んで（◀ ▶）、順番を整えて（▲ ▼）、テストしよう。"
         ),
     ),
     briefing=briefing(
@@ -53,31 +52,31 @@ EVENT_FILTER = ChallengeLines(
         ),
         concept=line(
             pt_br=(
-                "O mesmo IF / ELIF / ELSE do Filtro de Mochila: a primeira regra verdadeira decide e o ELSE fica "
-                "no fim. O que muda é quem entra em cada regra."
+                "O mesmo IF / ELIF / ELSE do Filtro de Mochila: a primeira regra verdadeira decide e o ELSE fica no "
+                "fim. O que muda é quem entra em cada regra."
             ),
             en=(
-                "The same IF / ELIF / ELSE as the Backpack Filter: the first true rule decides and ELSE goes "
-                "last. What changes is who falls into each rule."
+                "The same IF / ELIF / ELSE as the Backpack Filter: the first true rule decides and ELSE goes last. "
+                "What changes is who falls into each rule."
             ),
             ja=(
-                "バックパックフィルターと同じ IF / ELIF / ELSE。最初に当てはまったルールが決まり"
-                "で、ELSE は一番下。変わるのは、どのルールに誰が入るか。"
+                "バックパックフィルターと同じ IF / ELIF / ELSE。最初に当てはまったルールが決まりで、ELSE は一番下。"
+                "変わるのは、どのルールに誰が入るか。"
             ),
         ),
         example="IF hp == 0     -> \"GAME_OVER\"\nELIF hp < 20   -> \"WARNING\"\nELSE           -> \"OK\"",
         controls=line(
             pt_br=(
-                "◀ ▶ troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · "
-                "Dica, se travar."
+                "◀ ▶ troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · Dica, "
+                "se travar."
             ),
             en=(
-                "◀ ▶ changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole "
-                "backpack · Hint, if you get stuck."
+                "◀ ▶ changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
+                "· Hint, if you get stuck."
             ),
             ja=(
-                "◀ ▶ で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全"
-                "体を実行 ・ 困ったらヒント。"
+                "◀ ▶ で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
+                "困ったらヒント。"
             ),
         ),
         note_id=NOTE_ALGO_IF_ELSE,
@@ -174,18 +173,18 @@ SR_STOCK = ChallengeLines(
     prompt=line(
         pt_br=(
             "O evento precisa saber quanto vale o estoque de material SR da mochila.\nResultado certo: "
-            "`sr_stock_value(items)` devolve 1600 (900 + 700).\nA função reaproveita o laço do desafio 2, "
-            "com vícios novos: troque os ajustes (◀ ▶) e teste."
+            "`sr_stock_value(items)` devolve 1600 (900 + 700).\nA função reaproveita o laço do desafio 2, com vícios "
+            "novos: troque os ajustes (◀ ▶) e teste."
         ),
         en=(
             "The event needs to know what the backpack's SR material stock is worth.\nRight result: "
-            "`sr_stock_value(items)` returns 1600 (900 + 700).\nThe function reuses the loop from challenge "
-            "2, with new bad habits: change the settings (◀ ▶) and test."
+            "`sr_stock_value(items)` returns 1600 (900 + 700).\nThe function reuses the loop from challenge 2, with "
+            "new bad habits: change the settings (◀ ▶) and test."
         ),
         ja=(
-            "イベント用に、バッグのSR素材の在庫がいくらになるか知りたい。\n正解：`sr_stock_va"
-            "lue(items)` が 1600（900 + 700）を返す。\nチャレンジ2のループの使い"
-            "回しで、新しいクセ付き。設定（◀ ▶）を直してテストしよう。"
+            "イベント用に、バッグのSR素材の在庫がいくらになるか知りたい。\n正解：`sr_stock_value(items)` が "
+            "1600（900 + 700）を返す。\nチャレンジ2のループの使い回しで、新しいクセ付き。設定（◀ ▶）"
+            "を直してテストしよう。"
         ),
     ),
     briefing=briefing(
@@ -200,27 +199,26 @@ SR_STOCK = ChallengeLines(
                 "muda a pergunta do `if`: quem entra na soma agora?"
             ),
             en=(
-                "The same `for` loop with a total as challenge 2: the total starts before, grows inside and "
-                "comes out after. Only the `if` question changes: who counts now?"
+                "The same `for` loop with a total as challenge 2: the total starts before, grows inside and comes "
+                "out after. Only the `if` question changes: who counts now?"
             ),
             ja=(
-                "チャレンジ2と同じ、total を使う `for` ループ。前で始めて、中で増やして、後で返す。"
-                "変わるのは `if` の問いだけ。今回は誰を合計に入れる？"
+                "チャレンジ2と同じ、total を使う `for` ループ。前で始めて、中で増やして、後で返す。変わるのは `if` "
+                "の問いだけ。今回は誰を合計に入れる？"
             ),
         ),
         example="total = 0\nfor coin in [3, 4]:\n    total += coin\n# total: 0 → 3 → 7\nreturn total",
         controls=line(
             pt_br=(
-                "◀ ▶ troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, "
-                "se travar."
+                "◀ ▶ troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
+                "travar."
             ),
             en=(
                 "◀ ▶ changes each setting (S1–S4) · ▶ TEST LOOP shows the total item by item · Hint, if you get "
                 "stuck."
             ),
             ja=(
-                "◀ ▶ で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表"
-                "示 ・ 困ったらヒント。"
+                "◀ ▶ で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"
             ),
         ),
         note_id=NOTE_LOOP_ACCUMULATOR,

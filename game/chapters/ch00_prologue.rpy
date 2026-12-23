@@ -9,7 +9,7 @@ init -1 python:
     from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
     from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
     from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
-    from engines.data.glossary import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR, NOTE_TESTING
+    from engines.data.glossary_model import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR, NOTE_TESTING
 
 define CH00_NOTE_ALGO = NOTE_ALGO_IF_ELSE
 define CH00_NOTE_LOOP = NOTE_LOOP_ACCUMULATOR

@@ -39,6 +39,8 @@ CRITICAL_RENPY_STRINGS = (
     "Self-Voicing",
 )
 # The speaker tags are the one place where PT and EN are the same on purpose ("Lia: ").
+# Sanity floor: the walk must reach the screenplay, not stop at an empty package.
+MIN_EXPECTED_ENGINE_TEXTS = 100
 SAME_IN_PT_AND_EN = {tag[LANG_PT_BR] for tag in SPEAKER_TAGS.values()}
 # Modelo só com {campos}, `código` e símbolos (ex.: "`{function}` · {case} → {expected}"): nada a traduzir.
 PLACEHOLDERS_AND_CODE = re.compile(r"\{[^}]*\}|`[^`]*`")
@@ -98,7 +100,7 @@ def _translations(language):
 
 class TestEngineTextsHaveEveryLanguage(unittest.TestCase):
     def test_texts_found(self):
-        self.assertGreater(len(list(_all_engine_texts())), 100)
+        self.assertGreater(len(list(_all_engine_texts())), MIN_EXPECTED_ENGINE_TEXTS)
 
     def test_three_languages_filled(self):
         for module, name, text in _all_engine_texts():

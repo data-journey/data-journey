@@ -5,9 +5,9 @@ Every text (title, prompt, hints, walkthrough, feedback) lives in the screenplay
 """
 
 from engines.challenges.loop_sum.rules import (
-    CODE_DEF,
     CORRECT_DRAFT,
     ERROR_MENTOR_DISPATCH,
+    FUNCTION_SIGNATURE,
     SLOT_OPTIONS,
     STARTER_DRAFT,
     WRONG_VALUE_ERRORS,
@@ -54,5 +54,5 @@ LOOP_SUM_VARIANT = LoopVariant(
     error_mentors=ERROR_MENTOR_DISPATCH,
     feedback_messages=LOOP_SUM.feedback,
     file_label=FILE_LABEL_LOOP_SUM,
-    code_def=CODE_DEF,
+    function_signature=FUNCTION_SIGNATURE,
 )

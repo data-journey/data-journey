@@ -33,7 +33,7 @@ LOOP_SUM = ChallengeLines(
     # Enunciado: sempre 3 linhas (\n) — a situação, "Resultado certo: …" e o que fazer na tela.
     prompt=line(pt_br="O financeiro quer…\nResultado certo: `sell_total(items)` devolve 35.\nTroque os ajustes…", en="…", ja="…"),
     # Cartão de Missão (abre sozinho na 1ª entrada; botão "Missão" reabre). A tabela da mochila
-    # e o resultado esperado vêm do motor (`briefing_expectations` / `expected_lines`), nunca daqui.
+    # e o resultado esperado vêm do motor (`briefing_column` / `expected_lines`), nunca daqui.
     briefing=briefing(
         situation=line(pt_br="Ninguém soma 200 mil mochilas na mão!…", en="…", ja="…"),
         concept=line(pt_br="O `for item in items:` roda o bloco…", en="…", ja="…"),  # 2–3 linhas

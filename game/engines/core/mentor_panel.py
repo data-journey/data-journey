@@ -12,6 +12,7 @@ from engines.core.walkthrough import WALKTHROUGH_MENTOR
 from engines.screenplay.ui_labels import BLOCKER_FAILING, BLOCKER_NOT_TESTED, BLOCKER_UNTESTED_EDITS
 
 if TYPE_CHECKING:
+    from engines.core.contracts import ChallengeResult
     from engines.core.session_base import ChallengeSessionBase
 
 PANEL_TONE_NEUTRAL = "neutral"
@@ -59,7 +60,7 @@ class MentorPanel:
         return mentor_id, expression, resolve_localized(definition.pretest_message, language)
 
     @staticmethod
-    def _reaction_text(result, language: str | None) -> str:
+    def _reaction_text(result: "ChallengeResult", language: str | None) -> str:
         """The test reaction in the current language (old results carry only the resolved line)."""
         if result.feedback_texts is None:
             return result.feedback_message

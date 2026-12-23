@@ -25,18 +25,15 @@ from engines.core.contracts import (
     normalize_language,
     resolve_localized,
 )
+from engines.core.mission_briefing import BriefingColumn
 from engines.data.datasets import KEY_ITEM_NAME, KEY_RARITY
 from engines.screenplay.ui_labels import BRIEFING_HEADER_ENTERS, ENTERED_LABELS, LOOP_EXPECTED_TOTAL
 
 NOT_RUN_YET = ""
-DEF_KEYWORD = "def "
-DEF_COLON = ":"
 
 
 class LoopSumEngine(BaseChallengeEngine):
     """Pure-Python validator for the Chapter 0 `for`-loop accumulator challenge."""
-
-    briefing_expected_header = BRIEFING_HEADER_ENTERS
 
     def __init__(self, items: list[dict[str, Any]] | None = None, variant: LoopVariant = LOOP_SUM_VARIANT) -> None:
         self.variant = variant
@@ -46,19 +43,20 @@ class LoopSumEngine(BaseChallengeEngine):
         self.pass_mentors = variant.pass_mentors
         self.items: tuple[dict[str, Any], ...] = tuple(items) if items is not None else variant.items
         self._expected_trace, self.expected_total = simulate_sell_total(variant.correct_draft, self.items)
-        # `sell_total(items)` out of the variant's `def sell_total(items):` line.
-        self.function_signature = variant.code_def.removeprefix(DEF_KEYWORD).removesuffix(DEF_COLON)
 
-    def briefing_expectations(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+    def briefing_column(self, language: str | None = DEFAULT_LANGUAGE) -> BriefingColumn:
         """Whether the correct loop adds each item to the total ("yes" / "no")."""
-        return tuple(
-            resolve_localized(ENTERED_LABELS[ENTERED_YES if step.matched else ENTERED_NO], language)
-            for step in self._expected_trace
+        return BriefingColumn(
+            header=BRIEFING_HEADER_ENTERS,
+            values=tuple(
+                resolve_localized(ENTERED_LABELS[ENTERED_YES if step.matched else ENTERED_NO], language)
+                for step in self._expected_trace
+            ),
         )
 
     def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
         template = resolve_localized(LOOP_EXPECTED_TOTAL, language)
-        return (template.format(function=self.function_signature, total=self.expected_total),)
+        return (template.format(function=self.variant.function_signature, total=self.expected_total),)
 
     def default_submission(self) -> dict[str, str]:
         """Starter draft: condition sums kept items and `total = 0` sits inside the loop."""

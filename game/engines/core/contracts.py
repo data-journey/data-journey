@@ -86,14 +86,14 @@ class ChallengeBriefing:
     """Fixed texts of a challenge's Mission Card (the data and the expected result come from the engine).
 
     `situation` is said by the challenge's mentor; `example` is code, the same in every language;
-    `note_id` is the Notebook note that teaches the concept (None when there is none yet).
+    `note_id` is the Notebook note that teaches the concept (required; None only when there is none yet).
     """
 
     situation: LocalizedText
     concept: LocalizedText
     example: str
     controls: LocalizedText
-    note_id: str | None = None
+    note_id: str | None
 
 
 @dataclass(frozen=True)

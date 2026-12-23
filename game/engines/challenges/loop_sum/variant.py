@@ -7,6 +7,8 @@ from typing import Any
 from engines.core.contracts import ChallengeDefinition, LocalizedText, MentorPose
 from engines.core.mentors import PASS_MENTORS_YARA
 
+DEF_LINE_TEMPLATE = "def {signature}:"
+
 
 @dataclass(frozen=True)
 class LoopVariant:
@@ -25,8 +27,13 @@ class LoopVariant:
     error_mentors: dict[str, MentorPose]
     feedback_messages: dict[str, LocalizedText]
     file_label: str
-    code_def: str
+    function_signature: str
     pass_mentors: dict[str, MentorPose] = field(default_factory=lambda: PASS_MENTORS_YARA)
+
+    @cached_property
+    def code_def(self) -> str:
+        """The `def ...:` line shown at the top of the code panel."""
+        return DEF_LINE_TEMPLATE.format(signature=self.function_signature)
 
     @cached_property
     def error_slot(self) -> dict[str, str]:

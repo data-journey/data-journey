@@ -6,7 +6,7 @@ Stays in saves while the screen is open: keep this module path and the stored fi
 from dataclasses import dataclass
 
 from engines.core.contracts import DEFAULT_LANGUAGE, resolve_localized
-from engines.data.glossary import GlossaryEntry
+from engines.data.glossary_model import GlossaryEntry
 
 FIRST_PAGE_INDEX = 0
 

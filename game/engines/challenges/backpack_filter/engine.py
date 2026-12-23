@@ -40,6 +40,7 @@ from engines.core.contracts import (
     normalize_language,
     resolve_localized,
 )
+from engines.core.mission_briefing import BriefingColumn
 from engines.data.datasets import ACTION_SELL, KEY_ITEM_ID, KEY_ITEM_NAME, KEY_RARITY, RARITY_SSR
 from engines.screenplay.ui_labels import BRIEFING_HEADER_ACTION, FILTER_EXPECTED_SUMMARY
 
@@ -50,7 +51,6 @@ class BackpackFilterEngine(BaseChallengeEngine):
     """Pure-Python validator for Chapter 0's clickable IF/ELIF/ELSE rule builder."""
 
     error_mentors = ERROR_MENTOR_DISPATCH
-    briefing_expected_header = BRIEFING_HEADER_ACTION
 
     def __init__(
         self,
@@ -67,9 +67,12 @@ class BackpackFilterEngine(BaseChallengeEngine):
         """Return the variant's flawed starter rules (Ch. 0: triggers SSR_SOLD, needs (R, SR) grouping)."""
         return [{RULE_CONDITION: condition, RULE_ACTION: action} for condition, action in self.variant.starter_rules]
 
-    def briefing_expectations(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+    def briefing_column(self, language: str | None = DEFAULT_LANGUAGE) -> BriefingColumn:
         """The action each item must end with (action tokens stay in English)."""
-        return tuple(self.variant.expected_action(item) for item in self.items)
+        return BriefingColumn(
+            header=BRIEFING_HEADER_ACTION,
+            values=tuple(self.variant.expected_action(item) for item in self.items),
+        )
 
     def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
         return (resolve_localized(FILTER_EXPECTED_SUMMARY, language),)
