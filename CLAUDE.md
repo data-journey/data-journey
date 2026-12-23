@@ -47,7 +47,7 @@ Skills **e** subagentes vivem só em `.agents/` (fonte única, compartilhada com
 ### QA Gate, git e bundle (comandos)
 - QA Gate completo: `python tools/qa_gate.py` (o SDK vem de `RENPY_SDK`, definido em `.claude/settings.local.json`); rápido sem lint: `--fast`.
 - Ruff (lint + complexidade) roda dentro do QA Gate; sozinho: `python -m ruff check .` (instalar: `python -m pip install -r requirements-dev.txt`).
-- Bundle: `python tools/build_bundle.py [--package pc|mac|...]` → `dist/`.
+- Bundle: `python tools/build_bundle.py [--package pc|mac|...]` → `dist/`. Release: tag `v<config.version>` na `main` → CI publica a GitHub Release com os zips.
 - Um hook `PreToolUse` (`.claude/settings.json` → `tools/claude_commit_gate.py`) roda o QA Gate antes de qualquer commit e bloqueia envio para `main`/`develop`.
 - Fluxo de git (seção 6 do `AGENTS.md`): branch `feat|fix|chore|docs/<descricao>` a partir de `develop`, commits Conventional Commits só com esses tipos.
 - Não marcar tarefa técnica como concluída sem passar o QA Gate da seção 5 do `AGENTS.md`.
