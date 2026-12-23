@@ -45,15 +45,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
         variant: FilterVariant = CH00_FILTER_VARIANT,
     ) -> None:
         self.variant = variant
-        self._items: list[dict[str, Any]] = list(items) if items is not None else list(variant.items)
-
-    @property
-    def definition(self) -> ChallengeDefinition:
-        return self.variant.definition
-
-    @property
-    def items(self) -> list[dict[str, Any]]:
-        return list(self._items)
+        self.definition: ChallengeDefinition = variant.definition
+        self.items: tuple[dict[str, Any], ...] = tuple(items) if items is not None else variant.items
 
     def default_submission(self) -> list[dict[str, str]]:
         """Return the variant's flawed starter rules (Ch. 0: triggers SSR_SOLD, needs (R, SR) grouping)."""
@@ -136,7 +129,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         rows_preview: list[dict[str, Any]] = []
         detected_errors = set()
 
-        for item in self._items:
+        for item in self.items:
             actual_action = self._find_matching_action(normalized_rules, item["rarity"]) if can_run_rules else None
             expected_action = self.variant.expected_action(item)
             row_passed = (actual_action == expected_action) and structural_error is None

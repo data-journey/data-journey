@@ -15,12 +15,13 @@ MAX_HINT_TIER = 3
 
 
 class BaseChallengeEngine(ABC):
-    """Common interface implemented by every in-game technical challenge engine."""
+    """Common interface implemented by every in-game technical challenge engine.
 
-    @property
-    @abstractmethod
-    def definition(self) -> ChallengeDefinition:
-        """Return immutable challenge metadata, prompt, hints, and dataset refs."""
+    `definition` is a plain attribute (fixed for the engine's life): set it in `__init__`
+    or as a class attribute. Properties are only for values derived from state that changes.
+    """
+
+    definition: ChallengeDefinition
 
     @property
     def challenge_id(self) -> str:

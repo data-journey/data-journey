@@ -32,6 +32,7 @@ from engines.core.session_base import (
     PANEL_TONE_PASS,
     PANEL_TONE_STALE,
     ChallengeSessionBase,
+    RunState,
 )
 from engines.progression.services.mastery import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
 from engines.registry import (
@@ -67,11 +68,7 @@ class FakeAnswerEngine(BaseChallengeEngine):
     """Passes only when the submission equals CORRECT_ANSWER."""
 
     def __init__(self, definition=None):
-        self._definition = definition or _definition()
-
-    @property
-    def definition(self):
-        return self._definition
+        self.definition = definition or _definition()
 
     def default_submission(self):
         return WRONG_ANSWER
@@ -112,6 +109,20 @@ class FakeAnswerSession(ChallengeSessionBase):
 
 
 class TestChallengeSessionBase(unittest.TestCase):
+    def test_run_state_follows_test_edit_cycle(self):
+        session = FakeAnswerSession()
+        self.assertIs(session.run_state, RunState.UNTESTED)
+        session.run_tests()
+        self.assertIs(session.run_state, RunState.FAILED)
+        session.set_answer(CORRECT_ANSWER)
+        self.assertIs(session.run_state, RunState.STALE)
+        session.run_tests()
+        self.assertIs(session.run_state, RunState.PASSED)
+        self.assertTrue(session.should_animate_results)
+        session.reset_draft()
+        self.assertIs(session.run_state, RunState.UNTESTED)
+        self.assertIsNotNone(session.completion_blocker(LANG_EN))
+
     def test_pretest_panel_is_localized_and_neutral(self):
         session = FakeAnswerSession()
         self.assertEqual(session.active_mentor_panel(LANG_EN), (MENTOR, EXPRESSION, "Test first!"))

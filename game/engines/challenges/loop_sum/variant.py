@@ -1,6 +1,7 @@
 """`LoopVariant`: the content one accumulator-loop challenge plugs into the shared engine."""
 
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Any
 
 from engines.core.contracts import (
@@ -31,7 +32,7 @@ class LoopVariant:
     pass_mentor_high: tuple[str, str] = (MENTOR_YARA, EXPR_BLUSH)
     pass_mentor_b: tuple[str, str] = (MENTOR_YARA, EXPR_HAPPY)
 
-    @property
+    @cached_property
     def error_slot(self) -> dict[str, str]:
         """Error code -> slot it points at (drives the ✗ marker and the hint-3 highlight)."""
         return {code: slot for (slot, _value), code in self.wrong_value_errors.items()}

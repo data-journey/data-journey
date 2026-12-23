@@ -45,6 +45,8 @@ from engines.screenplay.chapter_00 import FIX_FUNCTIONS
 class FixFunctionsSession(ChallengeSessionBase):
     """Testable ViewModel for the `laptop_debug_challenge` screen (code lines + inline picker)."""
 
+    file_label: str = FILE_LABEL_FIX_FUNCTIONS
+
     def __init__(self, engine: FixFunctionsEngine | None = None, is_replay: bool = False) -> None:
         super().__init__(engine or FixFunctionsEngine(), is_replay=is_replay)
         self.choices: dict[str, int] = self.engine.default_submission()
@@ -67,10 +69,6 @@ class FixFunctionsSession(ChallengeSessionBase):
     def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
         self.open_line_id = None
         return super().run_tests(language)
-
-    @property
-    def file_label(self) -> str:
-        return FILE_LABEL_FIX_FUNCTIONS
 
     # Code view
     def code_lines(self) -> list[dict[str, Any]]:

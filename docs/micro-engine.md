@@ -19,9 +19,9 @@ laptop_*.rpy         a tela: só mostra a Session e chama métodos dela com DJIn
 |---|---|---|
 | `ChallengeDefinition` | Dados imutáveis do desafio. Campos-chave: `mode` (qual tela), `hints`, `walkthrough`, `reward_mentors`, `awards_affinity`, `max_failed_tests_for_s`, `sequence_index/total` ("Desafio 2/3") | `contracts.py` |
 | `ChallengeResult` | Resposta de uma avaliação: `passed`, linhas da tabela, `error_code`, mentora e expressão, `feedback_message`, `mastery_rank` | `contracts.py` |
-| `BaseChallengeEngine` | Contrato do motor: `definition`, `default_submission()`, `evaluate(submission, max_hint_tier, language)` | `base.py` |
+| `BaseChallengeEngine` | Contrato do motor: atributo `definition`, `default_submission()`, `evaluate(submission, max_hint_tier, language)` | `base.py` |
 | `ChallengeRegistry` | Catálogo `challenge_id → motor` | `base.py` |
-| `ChallengeSessionBase` | Fluxo comum: Testar → Entregar, dicas 1–3, edição pendente, payload final | `session_base.py` |
+| `ChallengeSessionBase` | Fluxo comum: Testar → Entregar, dicas 1–3, edição pendente, payload final; `run_state` (`RunState`) diz onde o rascunho está | `session_base.py` |
 | `Walkthrough` | O passo a passo da Lia: abre depois da dica 3 + 1 teste errado e nunca muda o rank | `walkthrough.py` |
 | `MENTOR_*`, `EXPR_*` | Mentoras, expressões dos sprites, quem entrega cada dica | `mentors.py` |
 
@@ -95,7 +95,7 @@ Só quando nenhum tipo existente serve. Antes, a mecânica precisa estar aprovad
    (mais `variant.py` se for ter variantes).
 2. `rules.py`: constantes nomeadas para tudo (sem string ou número solto), um `ERR_*` por modo de falha,
    `ERROR_PRIORITY` (qual erro mostrar primeiro), `ERROR_MENTOR_DISPATCH` (quem reage e com que cara).
-3. `engine.py`: `class MeuEngine(BaseChallengeEngine)` com `definition`, `default_submission()` e
+3. `engine.py`: `class MeuEngine(BaseChallengeEngine)` com o atributo `definition`, `default_submission()` e
    `evaluate()`. Só avaliação, determinística, Python puro.
 4. `session.py`: `class MinhaSession(ChallengeSessionBase)` com `current_submission()`,
    `_restore_starter_draft()`, `hint_mentor()` e as ações de edição (sempre chamando `_mark_dirty()`).
@@ -105,6 +105,20 @@ Só quando nenhum tipo existente serve. Antes, a mecânica precisa estar aprovad
    **Nunca** use `Function(...)`: o retorno fecharia a tela.
 7. Textos de interface em `_()` com tradução em `game/tl/`.
 8. Testes: um arquivo em `tests/` que importe cada módulo novo. O `tools/repo_rules.py` reprova módulo sem teste.
+
+## Atributo, property, `cached_property` ou `Enum`?
+
+| O valor… | Use | Exemplo |
+|---|---|---|
+| nunca muda depois que o objeto nasce | **atributo** no `__init__` (ou de classe) | `engine.definition`, `engine.items` (tupla), `session.file_label` |
+| é calculado uma vez de dados imutáveis | **`functools.cached_property`** | `LoopVariant.error_slot` |
+| depende de estado que muda a cada clique | **`@property`** | `walkthrough.is_showing`, `session.passed_count` |
+| é um "modo" com várias faces (vários booleanos sobre as mesmas variáveis) | **`Enum` + 1 property** | `session.run_state` (`RunState.UNTESTED/STALE/FAILED/PASSED`) |
+
+`ChallengeSessionBase.run_state` é a fonte única do ciclo testar/editar. `can_complete`,
+`has_untested_edits`, `should_animate_results`, o tom do card e o motivo de "Entregar" travado só leem
+dele, por tabelas (`PANEL_TONE_BY_RUN_STATE`, `BLOCKER_BY_RUN_STATE`). Ele é derivado de `last_result`
+e `_dirty`, então o save continua guardando só esses campos.
 
 ## Regras que o QA Gate cobra
 

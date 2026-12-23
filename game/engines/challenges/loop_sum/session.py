@@ -44,8 +44,11 @@ from engines.core.session_base import ChallengeSessionBase
 class LoopSumSession(ChallengeSessionBase):
     """Testable ViewModel for the `laptop_loop_challenge` screen (4 cyclable slots + trace)."""
 
+    slot_ids: tuple[str, ...] = SLOT_IDS
+
     def __init__(self, engine: LoopSumEngine | None = None, is_replay: bool = False) -> None:
         super().__init__(engine or LoopSumEngine(), is_replay=is_replay)
+        self.file_label: str = self.engine.variant.file_label
         self.draft: dict[str, str] = self.engine.default_submission()
         self.last_total: int | None = None
 
@@ -71,14 +74,6 @@ class LoopSumSession(ChallengeSessionBase):
         return result
 
     # Slots
-    @property
-    def slot_ids(self) -> tuple[str, ...]:
-        return SLOT_IDS
-
-    @property
-    def file_label(self) -> str:
-        return self.engine.variant.file_label
-
     def slot_tag(self, slot_id: str) -> str:
         return SLOT_TAGS.get(slot_id, "")
 

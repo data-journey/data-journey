@@ -5,7 +5,7 @@ with dispatch tables (never `exec`/`eval`). Conditions and the shared diagnostic
 codes live here so both engines mean exactly the same thing by them.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from engines.data.datasets import RARITY_C, RARITY_SR, RARITY_SSR
@@ -46,7 +46,7 @@ def matches(condition: str, item: dict[str, Any]) -> bool:
     return bool(predicate and predicate(item))
 
 
-def items_by_ids(items: list[dict[str, Any]], item_ids: tuple[int, ...]) -> list[dict[str, Any]]:
+def items_by_ids(items: Sequence[dict[str, Any]], item_ids: tuple[int, ...]) -> list[dict[str, Any]]:
     """Subset of `items` in the order of `item_ids` (unknown ids are skipped)."""
     by_id = {item[KEY_ITEM_ID]: item for item in items}
     return [by_id[item_id] for item_id in item_ids if item_id in by_id]

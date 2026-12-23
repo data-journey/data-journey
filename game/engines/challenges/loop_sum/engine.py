@@ -39,25 +39,11 @@ class LoopSumEngine(BaseChallengeEngine):
 
     def __init__(self, items: list[dict[str, Any]] | None = None, variant: LoopVariant = LOOP_SUM_VARIANT) -> None:
         self.variant = variant
-        self._items: list[dict[str, Any]] = list(items) if items is not None else list(variant.items)
-        self._expected_trace, self._expected_total = simulate_sell_total(variant.correct_draft, self._items)
-
-    @property
-    def definition(self) -> ChallengeDefinition:
-        return self.variant.definition
-
-    @property
-    def items(self) -> list[dict[str, Any]]:
-        return list(self._items)
-
-    @property
-    def expected_total(self) -> int:
-        return self._expected_total
-
-    @property
-    def expected_row_totals(self) -> list[int]:
-        """Correct running total after each item (shown before the first test, too)."""
-        return [row[ROW_ACTUAL_TOTAL] for row in self._expected_trace]
+        self.definition: ChallengeDefinition = variant.definition
+        self.items: tuple[dict[str, Any], ...] = tuple(items) if items is not None else variant.items
+        self._expected_trace, self.expected_total = simulate_sell_total(variant.correct_draft, self.items)
+        # Correct running total after each item (shown before the first test, too).
+        self.expected_row_totals: tuple[int, ...] = tuple(row[ROW_ACTUAL_TOTAL] for row in self._expected_trace)
 
     def default_submission(self) -> dict[str, str]:
         """Starter draft: condition sums kept items and `total = 0` sits inside the loop."""
@@ -71,7 +57,7 @@ class LoopSumEngine(BaseChallengeEngine):
     def build_rows(self, trace: list[dict[str, Any]], language: str) -> list[dict[str, Any]]:
         """Merge the actual trace with the expected one into display rows (status per item)."""
         rows: list[dict[str, Any]] = []
-        for item, actual, expected in zip(self._items, trace, self._expected_trace, strict=True):
+        for item, actual, expected in zip(self.items, trace, self._expected_trace, strict=True):
             row_passed = actual[ROW_MATCHED] == expected[ROW_MATCHED] and (
                 actual[ROW_ACTUAL_TOTAL] == expected[ROW_ACTUAL_TOTAL]
             )
@@ -112,7 +98,7 @@ class LoopSumEngine(BaseChallengeEngine):
         active_language = normalize_language(language)
         if not is_valid_draft(submission, self.variant.slot_options):
             return self._result(False, [], ERR_INVALID_DRAFT, active_language)
-        trace, _returned = simulate_sell_total(submission, self._items)
+        trace, _returned = simulate_sell_total(submission, self.items)
         rows = self.build_rows(trace, active_language)
         error_code = self.first_error(submission)
         if error_code is not None:

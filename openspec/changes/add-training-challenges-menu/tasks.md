@@ -14,6 +14,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] 1.3 Tela `dj_training_menu` + botão "Desafios" + "Sair do treino" + traduções **[screen]**
 - [x] 1.5 Reorganização de `game/engines/` em pastas (`core`, `data`, `progression`, `challenges/<desafio>/rules·content·variant·engine·session`) + `Walkthrough` fora da `ChallengeSessionBase` + `repo_rules` recursivo **[eng]** — `tests/test_engine_core_pieces.py`
 - [x] 1.6 Roteiro por capítulo: falas dos desafios saem dos `content.py` para `game/engines/screenplay/` (`chapter_00.py`, `training.py`, peças em `lines.py`); tag de quem fala e numeração do passo a passo gerados; textos idênticos aos de antes **[eng]** — `tests/test_screenplay.py`
+- [x] 1.7 Properties revisadas: valores fixos viram atributos, `error_slot` vira `cached_property`, ciclo testar/editar vira `RunState` (Enum) com tabelas de tom e bloqueio **[eng]** — `tests/test_session_base.py`
 - [x] 1.4 2 desafios extras (Yara `IF/ELSE`, Lia `for`) **[eng][screen]** — `FilterVariant`/`LoopVariant`, `extra_event_filter.py`, `extra_sr_stock.py`, `CH00_EVENT_BACKPACK_ITEMS`, linhas compactas nas tabelas com 6+ itens, `tests/test_training_extras.py`
 
 ## Fechamento

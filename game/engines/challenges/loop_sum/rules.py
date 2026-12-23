@@ -1,6 +1,6 @@
 """Vocabulary of the loop challenge: slots, options, error codes, code lines and the simulator."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from engines.challenges.shared.item_code import (
@@ -149,7 +149,7 @@ CODE_INIT = "total = 0"
 CODE_RETURN = "return total"
 
 
-def simulate_sell_total(draft: dict[str, str], items: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+def simulate_sell_total(draft: dict[str, str], items: Sequence[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
     """Run the drafted `sell_total` over `items` and return (per-item trace, returned total).
 
     With `total = 0` inside the loop it resets at the start of every iteration; with

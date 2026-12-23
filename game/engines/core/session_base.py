@@ -8,6 +8,7 @@ and how its draft becomes an engine submission.
 """
 
 from abc import ABC, abstractmethod
+from enum import Enum
 from typing import Any
 
 from engines.core.base import MAX_HINT_TIER, BaseChallengeEngine
@@ -44,6 +45,22 @@ PANEL_TONE_STALE = "stale"
 PANEL_TONE_ERROR = "error"
 PANEL_TONE_PASS = "pass"
 
+
+
+class RunState(Enum):
+    """Where the draft stands against the tests: the single source for Complete, tone and animations.
+
+    Derived from `last_result` + `_dirty` (the only stored fields), so saves keep only primitives.
+    """
+
+    UNTESTED = "untested"  # no test since the start or since restoring the starter draft
+    STALE = "stale"  # the draft changed after the last test
+    FAILED = "failed"  # the last test of this exact draft failed
+    PASSED = "passed"  # the last test of this exact draft passed
+
+
+RESULT_ON_SCREEN_STATES: frozenset[RunState] = frozenset({RunState.FAILED, RunState.PASSED})
+
 ROW_STATUS_KEY = "status"
 FAILING_ROW_STATUSES: tuple[str, ...] = (STATUS_FAIL, STATUS_SKIPPED)
 
@@ -61,6 +78,18 @@ BLOCKER_FAILING: dict[str, str] = {
     LANG_PT_BR: "Ainda há testes falhando",
     LANG_EN: "Some tests are still failing",
     LANG_JA: "まだ失敗しているテストがある",
+}
+
+PANEL_TONE_BY_RUN_STATE: dict[RunState, str] = {
+    RunState.UNTESTED: PANEL_TONE_NEUTRAL,
+    RunState.STALE: PANEL_TONE_STALE,
+    RunState.FAILED: PANEL_TONE_ERROR,
+    RunState.PASSED: PANEL_TONE_PASS,
+}
+BLOCKER_BY_RUN_STATE: dict[RunState, dict[str, str]] = {
+    RunState.UNTESTED: BLOCKER_NOT_TESTED,
+    RunState.STALE: BLOCKER_UNTESTED_EDITS,
+    RunState.FAILED: BLOCKER_FAILING,
 }
 
 
@@ -174,32 +203,41 @@ class ChallengeSessionBase(ABC):
         mentor_id, expression, message = self.pretest_panel()
         return mentor_id, expression, resolve_localized(message, language)
 
+    # Run state: every "can I complete / what tone / animate?" question reads from here ----
+    @property
+    def run_state(self) -> RunState:
+        """Where the draft stands: untested, edited after the test, failed or passed."""
+        if self.last_result is None:
+            return RunState.UNTESTED
+        if self._dirty:
+            return RunState.STALE
+        return RunState.PASSED if self.last_result.passed else RunState.FAILED
+
     @property
     def has_untested_edits(self) -> bool:
         """True when the draft changed after the last test run (explains disabled Complete)."""
-        return bool(self._dirty and self.last_result is not None)
+        return self.run_state is RunState.STALE
 
     @property
     def should_animate_results(self) -> bool:
         """True right after running tests (before the player edits the draft again)."""
-        return bool(self.last_result is not None and not self._dirty)
+        return self.run_state in RESULT_ON_SCREEN_STATES
 
     @property
     def can_complete(self) -> bool:
-        return bool(self.last_result is not None and self.last_result.passed and not self._dirty)
+        return self.run_state is RunState.PASSED
+
+    @property
+    def is_guidance_showing(self) -> bool:
+        """True while the mentor card shows a hint or Lia's walkthrough instead of a test reaction."""
+        return self.walkthrough.is_showing or (self.showing_hint and self.max_hint_tier > NO_HINT)
 
     @property
     def mentor_panel_tone(self) -> str:
         """Semantic visual tone for the mentor feedback panel (neutral/hint/stale/error/pass)."""
-        if self.walkthrough.is_showing or (self.showing_hint and self.max_hint_tier > NO_HINT):
+        if self.is_guidance_showing:
             return PANEL_TONE_HINT
-        if self.has_untested_edits:
-            return PANEL_TONE_STALE
-        if self.can_complete:
-            return PANEL_TONE_PASS
-        if self.last_result is not None and not self.last_result.passed:
-            return PANEL_TONE_ERROR
-        return PANEL_TONE_NEUTRAL
+        return PANEL_TONE_BY_RUN_STATE[self.run_state]
 
     @property
     def sequence_position(self) -> tuple[int, int] | None:
@@ -211,13 +249,8 @@ class ChallengeSessionBase(ABC):
 
     def completion_blocker(self, language: str | None = DEFAULT_LANGUAGE) -> str | None:
         """Localized reason why Complete is disabled, or None when the player can complete."""
-        if self.can_complete:
-            return None
-        if self.last_result is None:
-            return resolve_localized(BLOCKER_NOT_TESTED, language)
-        if self.has_untested_edits:
-            return resolve_localized(BLOCKER_UNTESTED_EDITS, language)
-        return resolve_localized(BLOCKER_FAILING, language)
+        blocker = BLOCKER_BY_RUN_STATE.get(self.run_state)
+        return resolve_localized(blocker, language) if blocker is not None else None
 
     def _shake_error_codes(self) -> tuple[str, ...]:
         """Error codes that shake the mentor portrait (override per challenge; default none)."""
@@ -226,13 +259,9 @@ class ChallengeSessionBase(ABC):
     @property
     def should_shake_mentor(self) -> bool:
         """True while a shake-worthy error from the latest test is on screen (no hint, no edit)."""
-        return bool(
-            not self.showing_hint
-            and not self.walkthrough.is_showing
-            and not self._dirty
-            and self.last_result is not None
-            and self.last_result.error_code in self._shake_error_codes()
-        )
+        if self.showing_hint or self.walkthrough.is_showing or self.run_state is not RunState.FAILED:
+            return False
+        return self.last_result is not None and self.last_result.error_code in self._shake_error_codes()
 
     @property
     def case_count(self) -> int:

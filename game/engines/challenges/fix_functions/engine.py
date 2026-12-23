@@ -45,16 +45,10 @@ from engines.screenplay.chapter_00 import FIX_FUNCTIONS
 class FixFunctionsEngine(BaseChallengeEngine):
     """Pure-Python validator for the Chapter 0 fix-the-functions challenge."""
 
+    definition: ChallengeDefinition = FIX_FUNCTIONS_DEFINITION
+
     def __init__(self, items: list[dict[str, Any]] | None = None) -> None:
-        self._items: list[dict[str, Any]] = list(items) if items is not None else list(CH00_BACKPACK_ITEMS)
-
-    @property
-    def definition(self) -> ChallengeDefinition:
-        return FIX_FUNCTIONS_DEFINITION
-
-    @property
-    def items(self) -> list[dict[str, Any]]:
-        return list(self._items)
+        self.items: tuple[dict[str, Any], ...] = tuple(items) if items is not None else tuple(CH00_BACKPACK_ITEMS)
 
     def default_submission(self) -> dict[str, int]:
         """Lia's original code: option 0 on every editable line (2 bugs, 2 correct lines)."""
@@ -62,7 +56,7 @@ class FixFunctionsEngine(BaseChallengeEngine):
 
     def expected_value(self, function_id: str, item_ids: tuple[int, ...]) -> int | None:
         """Value the correct function returns for a case."""
-        return FUNCTION_RUNNERS[function_id](CORRECT_CHOICES, items_by_ids(self._items, item_ids))
+        return FUNCTION_RUNNERS[function_id](CORRECT_CHOICES, items_by_ids(self.items, item_ids))
 
     def first_error(self, choices: dict[str, int]) -> str | None:
         """Error of the first wrong line in reading order, or None when every line is right."""
@@ -76,7 +70,7 @@ class FixFunctionsEngine(BaseChallengeEngine):
         """Run the 6 test cases; one row per case with expected vs actual and status."""
         rows: list[dict[str, Any]] = []
         for function_id, case_id, item_ids in TEST_CASES:
-            case_items = items_by_ids(self._items, item_ids)
+            case_items = items_by_ids(self.items, item_ids)
             runner = FUNCTION_RUNNERS[function_id]
             expected = self.expected_value(function_id, item_ids)
             actual = runner(choices, case_items)
