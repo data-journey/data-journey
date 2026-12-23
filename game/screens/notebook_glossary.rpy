@@ -9,7 +9,7 @@ define DJ_TAB_BONDS = "bonds"
 define DJ_TAB_CHALLENGES = "challenges"
 
 init python:
-    from engines.progression import MAX_BOND_RANK, RANK_A, RANK_B, RANK_S
+    from engines.progression.service import MAX_BOND_RANK, RANK_A, RANK_B, RANK_S
 
     def get_rank_badge_color(rank):
         """Retorna a cor oficial da paleta para Maestria S / A / B sobre badge escuro (DJ_INK)."""

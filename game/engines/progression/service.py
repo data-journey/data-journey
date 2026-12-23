@@ -5,13 +5,7 @@ Matches `openspec/specs/progression-and-affinity/spec.md`.
 
 from collections.abc import Iterable
 
-from engines.contracts import (
-    DEFAULT_LANGUAGE,
-    LANG_EN,
-    LANG_JA,
-    LANG_PT_BR,
-    resolve_localized,
-)
+from engines.core.contracts import DEFAULT_LANGUAGE, LANG_EN, LANG_JA, LANG_PT_BR, resolve_localized
 
 MIN_BOND_RANK = 0
 FIRST_UNLOCKABLE_BOND_RANK = 1

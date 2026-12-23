@@ -10,9 +10,9 @@ screen dj_mentor_card(session, active_lang):
     $ should_shake = session.should_shake_mentor and (not persistent.reduce_motion)
     $ blocker_text = session.completion_blocker(active_lang)
     $ portrait_border = DJ_FAIL if should_shake else DJ_DARK_BORDER
-    $ walkthrough_no = session.walkthrough_step + 1
-    $ walkthrough_total = session.walkthrough_total
-    $ is_last_walkthrough_step = walkthrough_no >= walkthrough_total
+    $ walkthrough_no = session.walkthrough.step_number
+    $ walkthrough_total = session.walkthrough.total
+    $ is_last_walkthrough_step = session.walkthrough.is_last_step
 
     frame:
         xfill True
@@ -61,7 +61,7 @@ screen dj_mentor_card(session, active_lang):
                         side "l r":
                             xfill True
                             text mentor_name font gui.name_text_font size 28 color resolve_mentor_name_color(mentor_id) substitute False
-                            if session.showing_walkthrough:
+                            if session.walkthrough.is_showing:
                                 text _("PASSO [walkthrough_no]/[walkthrough_total]") font gui.name_text_font size 22 color DJ_CYAN
                             elif session.showing_hint:
                                 text _("DICA [session.max_hint_tier]/3") font gui.name_text_font size 22 color DJ_CYAN
@@ -77,18 +77,18 @@ screen dj_mentor_card(session, active_lang):
                     xfill True
                     spacing 10
 
-                    if session.showing_walkthrough:
+                    if session.walkthrough.is_showing:
                         hbox:
                             xalign 1.0
                             spacing 12
                             textbutton _("◀ Voltar"):
                                 style "dj_btn_dark"
-                                sensitive session.walkthrough_step > 0
-                                action DJInvoke(session.previous_walkthrough_step)
+                                sensitive session.walkthrough.step > 0
+                                action DJInvoke(session.walkthrough.previous_step)
                             textbutton (_("Entendi ✓") if is_last_walkthrough_step else _("Próximo ▶")):
                                 style "dj_btn_primary"
-                                action DJInvoke(session.next_walkthrough_step)
-                    elif session.can_open_walkthrough and not session.can_complete:
+                                action DJInvoke(session.walkthrough.next_step)
+                    elif session.walkthrough.is_unlocked and not session.can_complete:
                         textbutton _("Lia, me explica o raciocínio"):
                             style "dj_btn_primary"
                             xalign 1.0

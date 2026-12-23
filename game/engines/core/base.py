@@ -8,12 +8,7 @@ screens thin and avoiding monolithic if/elif dispatch scripts.
 from abc import ABC, abstractmethod
 from typing import Any
 
-from engines.contracts import (
-    DEFAULT_LANGUAGE,
-    ChallengeDefinition,
-    ChallengeResult,
-    resolve_localized,
-)
+from engines.core.contracts import DEFAULT_LANGUAGE, ChallengeDefinition, ChallengeResult, resolve_localized
 
 MIN_HINT_TIER = 1
 MAX_HINT_TIER = 3

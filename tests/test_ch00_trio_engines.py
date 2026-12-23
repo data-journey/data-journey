@@ -15,26 +15,17 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.backpack_filter_engine import CH00_DEFINITION, BackpackFilterSession
-from engines.base import MAX_HINT_TIER
-from engines.code_display import escape_renpy_text, highlight_code_line, inline_code_markup
-from engines.contracts import (
-    LANG_EN,
-    LANG_JA,
-    LANG_PT_BR,
-    STATUS_FAIL,
-    STATUS_PASS,
-    STATUS_PENDING,
-    STATUS_SKIPPED,
-)
-from engines.fix_functions_engine import (
+from engines.challenges.backpack_filter.content import CH00_DEFINITION
+from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.fix_functions.content import FIX_FUNCTIONS_DEFINITION
+from engines.challenges.fix_functions.engine import FixFunctionsEngine
+from engines.challenges.fix_functions.rules import (
     BUG_LINES,
     CORRECT_CHOICES,
     ERR_COUNT_ADDS_GOLD,
     ERR_COUNTS_NON_SSR,
     ERR_INVALID_CHOICES,
     ERR_WRONG_RARITY_SR,
-    FIX_FUNCTIONS_DEFINITION,
     LINE_COUNT_CONDITION,
     LINE_COUNT_STEP,
     LINE_OPTIONS,
@@ -42,34 +33,17 @@ from engines.fix_functions_engine import (
     LINE_SELL_CONDITION,
     LINE_SELL_RETURN,
     NONE_TEXT,
-    FixFunctionsEngine,
-    FixFunctionsSession,
 )
-from engines.item_code import (
-    COND_NOT_SSR,
-    COND_RARITY_C,
-    COND_RARITY_SSR,
-    ERR_RETURN_INSIDE_LOOP,
-    ERR_SUMS_KEPT_ITEMS,
-    ERR_SUMS_SSR,
-    EXPR_BLUSH,
-    EXPR_HAPPY,
-    KEY_RARITY,
-    MENTOR_LIA,
-    MENTOR_YARA,
-    POSITION_AFTER_LOOP,
-    POSITION_BEFORE_LOOP,
-    POSITION_INSIDE_LOOP,
-    items_by_ids,
-    matches,
-)
-from engines.loop_sum_engine import (
+from engines.challenges.fix_functions.rules import ERROR_MENTOR_DISPATCH as FIX_ERROR_MENTORS
+from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.loop_sum.content import LOOP_SUM_DEFINITION
+from engines.challenges.loop_sum.engine import LoopSumEngine
+from engines.challenges.loop_sum.rules import (
     CORRECT_DRAFT,
     ERR_ACCUMULATOR_RESET,
     ERR_COUNTS_INSTEAD_OF_SUM,
     ERR_INVALID_DRAFT,
     ERR_TOTAL_OVERWRITTEN,
-    LOOP_SUM_DEFINITION,
     OP_ADD_GOLD,
     OP_ADD_ONE,
     OP_ASSIGN_GOLD,
@@ -79,11 +53,37 @@ from engines.loop_sum_engine import (
     SLOT_OPTIONS,
     SLOT_RETURN,
     SLOT_TOTAL_INIT,
-    LoopSumEngine,
-    LoopSumSession,
     simulate_sell_total,
 )
-from engines.progression import RANK_A, RANK_B, RANK_S
+from engines.challenges.loop_sum.rules import ERROR_MENTOR_DISPATCH as LOOP_ERROR_MENTORS
+from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.shared.code_display import escape_renpy_text, highlight_code_line, inline_code_markup
+from engines.challenges.shared.item_code import (
+    COND_NOT_SSR,
+    COND_RARITY_C,
+    COND_RARITY_SSR,
+    ERR_RETURN_INSIDE_LOOP,
+    ERR_SUMS_KEPT_ITEMS,
+    ERR_SUMS_SSR,
+    KEY_RARITY,
+    POSITION_AFTER_LOOP,
+    POSITION_BEFORE_LOOP,
+    POSITION_INSIDE_LOOP,
+    items_by_ids,
+    matches,
+)
+from engines.core.base import MAX_HINT_TIER
+from engines.core.contracts import (
+    LANG_EN,
+    LANG_JA,
+    LANG_PT_BR,
+    STATUS_FAIL,
+    STATUS_PASS,
+    STATUS_PENDING,
+    STATUS_SKIPPED,
+)
+from engines.core.mentors import EXPR_BLUSH, EXPR_HAPPY, MENTOR_LIA, MENTOR_YARA
+from engines.progression.service import RANK_A, RANK_B, RANK_S
 from engines.registry import (
     DEFAULT_REGISTRY,
     SCREEN_CODE_FIX,
@@ -455,6 +455,9 @@ PLACEHOLDER_IMAGES_PATH = os.path.join(GAME_DIR, "images", "placeholders.rpy")
 IMAGE_DECLARATION = re.compile(r"^image (\w+) (\w+) =", re.MULTILINE)
 
 
+ERROR_MENTORS_BY_SESSION = {LoopSumSession: LOOP_ERROR_MENTORS, FixFunctionsSession: FIX_ERROR_MENTORS}
+
+
 def _declared_sprites():
     with open(PLACEHOLDER_IMAGES_PATH, encoding="utf-8") as handle:
         return set(IMAGE_DECLARATION.findall(handle.read()))
@@ -464,8 +467,7 @@ def _used_sprites(session):
     """Every (mentor, expression) a session can show: pretest, the 3 hints and each diagnostic."""
     used = {session.pretest_panel()[:2]}
     used.update(session.hint_mentor(tier) for tier in range(1, MAX_HINT_TIER + 1))
-    engine_module = sys.modules[type(session.engine).__module__]
-    used.update(engine_module._ERROR_MENTOR_DISPATCH.values())
+    used.update(ERROR_MENTORS_BY_SESSION[type(session)].values())
     return used
 
 
@@ -512,14 +514,14 @@ class TestLiaWalkthrough(unittest.TestCase):
     def test_locked_until_final_hint_and_a_failed_test(self):
         for session in self._sessions():
             session.run_tests()
-            self.assertFalse(session.can_open_walkthrough)
+            self.assertFalse(session.walkthrough.is_unlocked)
             for _ in range(MAX_HINT_TIER):
                 session.request_hint()
-            self.assertFalse(session.can_open_walkthrough)
+            self.assertFalse(session.walkthrough.is_unlocked)
             session.open_walkthrough()
-            self.assertFalse(session.showing_walkthrough)
+            self.assertFalse(session.walkthrough.is_showing)
             session.run_tests()
-            self.assertTrue(session.can_open_walkthrough)
+            self.assertTrue(session.walkthrough.is_unlocked)
 
     def test_steps_are_localized_and_lia_explains(self):
         for definition in (CH00_DEFINITION, LOOP_SUM_DEFINITION, FIX_FUNCTIONS_DEFINITION):
@@ -538,11 +540,11 @@ class TestLiaWalkthrough(unittest.TestCase):
             self._unlock(session)
             hint_tier = session.max_hint_tier
             session.open_walkthrough()
-            session.previous_walkthrough_step()
-            self.assertEqual(session.walkthrough_step, 0)
-            for _ in range(session.walkthrough_total):
-                session.next_walkthrough_step()
-            self.assertFalse(session.showing_walkthrough)
+            session.walkthrough.previous_step()
+            self.assertEqual(session.walkthrough.step, 0)
+            for _ in range(session.walkthrough.total):
+                session.walkthrough.next_step()
+            self.assertFalse(session.walkthrough.is_showing)
             self.assertEqual(session.max_hint_tier, hint_tier)
 
     def test_focus_drives_the_existing_highlights(self):
@@ -554,7 +556,7 @@ class TestLiaWalkthrough(unittest.TestCase):
         self._unlock(fix_session)
         fix_session.open_walkthrough()
         self.assertEqual(fix_session.hint_line_ids, ())
-        fix_session.next_walkthrough_step()
+        fix_session.walkthrough.next_step()
         self.assertEqual(fix_session.hint_line_ids, (LINE_COUNT_CONDITION,))
 
     def test_hint_or_new_test_closes_walkthrough(self):
@@ -562,7 +564,7 @@ class TestLiaWalkthrough(unittest.TestCase):
         self._unlock(session)
         session.open_walkthrough()
         session.request_hint()
-        self.assertFalse(session.showing_walkthrough)
+        self.assertFalse(session.walkthrough.is_showing)
         session.open_walkthrough()
         session.run_tests()
-        self.assertFalse(session.showing_walkthrough)
+        self.assertFalse(session.walkthrough.is_showing)

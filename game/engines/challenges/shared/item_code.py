@@ -8,7 +8,7 @@ codes live here so both engines mean exactly the same thing by them.
 from collections.abc import Callable
 from typing import Any
 
-from engines.datasets import RARITY_C, RARITY_SR, RARITY_SSR
+from engines.data.datasets import RARITY_C, RARITY_SR, RARITY_SSR
 
 KEY_RARITY = "rarity"
 KEY_SELL_GOLD = "sell_gold"
@@ -36,28 +36,6 @@ POSITION_AFTER_LOOP = "AFTER_LOOP"
 ERR_SUMS_SSR = "SUMS_SSR"
 ERR_SUMS_KEPT_ITEMS = "SUMS_KEPT_ITEMS"
 ERR_RETURN_INSIDE_LOOP = "RETURN_INSIDE_LOOP"
-
-MENTOR_YARA = "yara"
-MENTOR_LIA = "lia"
-
-EXPR_BLUSH = "blush"
-EXPR_EXCITED = "excited"
-EXPR_EXPLAINING = "explaining"
-EXPR_GRIN = "grin"
-EXPR_HAPPY = "happy"
-EXPR_PANIC = "panic"
-EXPR_SHOCK = "shock"
-EXPR_SMUG = "smug"
-
-FEEDBACK_PASS_HIGH = "PASS_HIGH"
-FEEDBACK_PASS_B = "PASS_B"
-
-# Same hint deliverers as challenge 1: concept (Lia), scaffold (Yara), cheat sheet (Lia).
-HINT_MENTOR_DISPATCH: dict[int, tuple[str, str]] = {
-    1: (MENTOR_LIA, EXPR_EXPLAINING),
-    2: (MENTOR_YARA, EXPR_EXPLAINING),
-    3: (MENTOR_LIA, EXPR_GRIN),
-}
 
 
 def matches(condition: str, item: dict[str, Any]) -> bool:

@@ -302,7 +302,7 @@ Dicas: o mesmo botão `format_hint_button_label(session)` (Dica 1/3, 2/3, 3/3 (R
 
 ## 6. Contrato tela ↔ Session (nomes em inglês)
 
-### 6.1 Herdado de `ChallengeSessionBase` (`game/engines/session_base.py`, já existe)
+### 6.1 Herdado de `ChallengeSessionBase` (`game/engines/core/session_base.py`, já existe)
 `engine` (`get_title`, `get_prompt`, `definition`, `challenge_id`), `is_replay`, `attempts`, `failed_attempts`, `max_hint_tier`, `showing_hint`, `last_result` (`mastery_rank`), `run_tests(language)`, `request_hint(language)`, `active_mentor_panel(language)`, `reset_draft()`, `has_untested_edits`, `should_animate_results`, `can_complete`, `mentor_panel_tone`, `build_completion_payload()`.
 
 ### 6.2 Novo na peça compartilhada (usado pelas 3 telas)
@@ -317,7 +317,7 @@ Dicas: o mesmo botão `format_hint_button_label(session)` (Dica 1/3, 2/3, 3/3 (R
 
 As constantes `STATUS_PASS`, `STATUS_FAIL`, `STATUS_PENDING`, `ROW_ANIM_*` saem de `backpack_filter_engine.py` para um lugar comum (`contracts.py`), mais `STATUS_SKIPPED = "SKIPPED"`.
 
-### 6.3 `LoopSumSession(ChallengeSessionBase)` (tela 2, `game/engines/loop_sum_engine.py`)
+### 6.3 `LoopSumSession(ChallengeSessionBase)` (tela 2, `game/engines/challenges/loop_sum/session.py`)
 
 | Nome | Tipo | Contrato |
 | :--- | :--- | :--- |
@@ -335,7 +335,7 @@ As constantes `STATUS_PASS`, `STATUS_FAIL`, `STATUS_PENDING`, `ROW_ANIM_*` saem 
 | `total_summary()` | → `dict` | `{"actual": int \| None, "expected": int, "status": STATUS_*}` |
 | `passed_count` / `case_count` | herdados (6.2) | `case_count = 5` (um por item do rastro). O chip mostra os itens PASS; o veredito do teste é a linha de total (`total_summary()["status"]`), que decide `last_result.passed` |
 
-### 6.4 `FixFunctionsSession(ChallengeSessionBase)` (tela 3, `game/engines/fix_functions_engine.py`)
+### 6.4 `FixFunctionsSession(ChallengeSessionBase)` (tela 3, `game/engines/challenges/fix_functions/session.py`)
 
 > Implementado: `hint_line_ids` (dica 2 destaca as 2 linhas com bug) no lugar de `hint_target_line_id`; casos com 6 linhas (3 por função) em linhas de 40 px.
 

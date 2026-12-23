@@ -5,23 +5,10 @@
 define DJ_ZORDER_LAPTOP_CHALLENGE = 115
 
 init python:
-    from engines.code_display import highlight_code_line, inline_code_markup
-    from engines.contracts import (
-        ROW_ANIM_FAIL,
-        ROW_ANIM_NONE,
-        ROW_ANIM_PASS,
-        ROW_ANIM_SSR_TRASH,
-        STATUS_FAIL,
-        STATUS_PASS,
-        STATUS_SKIPPED,
-    )
-    from engines.item_code import MENTOR_YARA
-    from engines.session_base import (
-        PANEL_TONE_ERROR,
-        PANEL_TONE_HINT,
-        PANEL_TONE_PASS,
-        PANEL_TONE_STALE,
-    )
+    from engines.challenges.shared.code_display import highlight_code_line, inline_code_markup
+    from engines.core.contracts import ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
+    from engines.core.mentors import MENTOR_YARA
+    from engines.core.session_base import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
 
     DJ_ROW_ANIM_STAGGER = 0.05
     DJ_TRACE_ANIM_STAGGER = 0.12

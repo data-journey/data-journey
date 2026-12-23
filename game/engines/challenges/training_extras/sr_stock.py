@@ -7,33 +7,13 @@ first test stops after one item. Teaches (review + twist): the same loop answers
 question once the filter changes.
 """
 
-from engines.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MODE_LOOP_BLOCKS, ChallengeDefinition
-from engines.datasets import CH00_EVENT_BACKPACK_ITEMS, TABLE_ITEMS
-from engines.item_code import (
-    COND_NOT_SSR,
-    COND_RARITY_C,
-    COND_RARITY_SR,
-    ERR_RETURN_INSIDE_LOOP,
-    EXPR_EXCITED,
-    EXPR_EXPLAINING,
-    EXPR_GRIN,
-    EXPR_PANIC,
-    EXPR_SMUG,
-    MENTOR_LIA,
-    MENTOR_YARA,
-    POSITION_AFTER_LOOP,
-    POSITION_BEFORE_LOOP,
-    POSITION_INSIDE_LOOP,
-)
-from engines.loop_sum_engine import (
-    ARC_INDEX_CH00,
+from engines.challenges.loop_sum.content import ARC_INDEX_CH00, LOOP_SUM_VARIANT
+from engines.challenges.loop_sum.engine import LoopSumEngine
+from engines.challenges.loop_sum.rules import (
     ERR_ACCUMULATOR_RESET,
     ERR_COUNTS_INSTEAD_OF_SUM,
     ERR_INVALID_DRAFT,
     ERR_TOTAL_OVERWRITTEN,
-    FEEDBACK_PASS_B,
-    FEEDBACK_PASS_HIGH,
-    LOOP_SUM_VARIANT,
     OP_ADD_GOLD,
     OP_ADD_ONE,
     OP_ASSIGN_GOLD,
@@ -41,9 +21,30 @@ from engines.loop_sum_engine import (
     SLOT_OPERATION,
     SLOT_RETURN,
     SLOT_TOTAL_INIT,
-    LoopSumEngine,
-    LoopVariant,
 )
+from engines.challenges.loop_sum.variant import LoopVariant
+from engines.challenges.shared.item_code import (
+    COND_NOT_SSR,
+    COND_RARITY_C,
+    COND_RARITY_SR,
+    ERR_RETURN_INSIDE_LOOP,
+    POSITION_AFTER_LOOP,
+    POSITION_BEFORE_LOOP,
+    POSITION_INSIDE_LOOP,
+)
+from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MODE_LOOP_BLOCKS, ChallengeDefinition
+from engines.core.mentors import (
+    EXPR_EXCITED,
+    EXPR_EXPLAINING,
+    EXPR_GRIN,
+    EXPR_PANIC,
+    EXPR_SMUG,
+    FEEDBACK_PASS_B,
+    FEEDBACK_PASS_HIGH,
+    MENTOR_LIA,
+    MENTOR_YARA,
+)
+from engines.data.datasets import CH00_EVENT_BACKPACK_ITEMS, TABLE_ITEMS
 
 CHALLENGE_ID_EXTRA_SR_STOCK = "extra_sr_stock"
 EXTRA_MAX_FAILED_TESTS_FOR_S = 5
@@ -98,26 +99,41 @@ SR_STOCK_ERROR_MENTORS: dict[str, tuple[str, str]] = {
 }
 
 WALKTHROUGH_STEPS: tuple[tuple[str | None, dict[str, str]], ...] = (
-    (SLOT_RETURN, {
-        LANG_PT_BR: "Lia: Passo 1 — a pergunta é sobre a mochila inteira, então o `return` só vem DEPOIS do laço.",
-        LANG_EN: "Lia: Step 1 — the question is about the whole backpack, so `return` only comes AFTER the loop.",
-        LANG_JA: "リア：ステップ1、聞かれてるのはバッグ全体。だから `return` はループのあと。",
-    }),
-    (SLOT_CONDITION, {
-        LANG_PT_BR: 'Lia: Passo 2 — que item entra na conta? Só o material do evento: `item["rarity"] == "SR"`.',
-        LANG_EN: 'Lia: Step 2 — which item counts? Only the event material: `item["rarity"] == "SR"`.',
-        LANG_JA: 'リア：ステップ2、どのアイテムを数える？イベント素材だけ：`item["rarity"] == "SR"`',
-    }),
-    (SLOT_OPERATION, {
-        LANG_PT_BR: 'Lia: Passo 3 — cada SR soma o próprio ouro: `total += item["sell_gold"]`. São dois SR!',
-        LANG_EN: 'Lia: Step 3 — each SR adds its own gold: `total += item["sell_gold"]`. There are two SR!',
-        LANG_JA: 'リア：ステップ3、SRごとに金貨を足す：`total += item["sell_gold"]`。SRは2つあるよ！',
-    }),
-    (SLOT_TOTAL_INIT, {
-        LANG_PT_BR: "Lia: Passo 4 — e o `total = 0` fica antes do `for`, pra soma não zerar a cada volta. Testa!",
-        LANG_EN: "Lia: Step 4 — and `total = 0` stays before the `for`, so the sum doesn't reset each lap. Test it!",
-        LANG_JA: "リア：ステップ4、`total = 0` は `for` の前。毎回リセットしないようにね。テストして！",
-    }),
+    (
+        SLOT_RETURN,
+        {
+            LANG_PT_BR: "Lia: Passo 1 — a pergunta é sobre a mochila inteira, então o `return` só vem DEPOIS do laço.",
+            LANG_EN: "Lia: Step 1 — the question is about the whole backpack, so `return` only comes AFTER the loop.",
+            LANG_JA: "リア：ステップ1、聞かれてるのはバッグ全体。だから `return` はループのあと。",
+        },
+    ),
+    (
+        SLOT_CONDITION,
+        {
+            LANG_PT_BR: 'Lia: Passo 2 — que item entra na conta? Só o material do evento: `item["rarity"] == "SR"`.',
+            LANG_EN: 'Lia: Step 2 — which item counts? Only the event material: `item["rarity"] == "SR"`.',
+            LANG_JA: 'リア：ステップ2、どのアイテムを数える？イベント素材だけ：`item["rarity"] == "SR"`',
+        },
+    ),
+    (
+        SLOT_OPERATION,
+        {
+            LANG_PT_BR: 'Lia: Passo 3 — cada SR soma o próprio ouro: `total += item["sell_gold"]`. São dois SR!',
+            LANG_EN: 'Lia: Step 3 — each SR adds its own gold: `total += item["sell_gold"]`. There are two SR!',
+            LANG_JA: 'リア：ステップ3、SRごとに金貨を足す：`total += item["sell_gold"]`。SRは2つあるよ！',
+        },
+    ),
+    (
+        SLOT_TOTAL_INIT,
+        {
+            LANG_PT_BR: "Lia: Passo 4 — e o `total = 0` fica antes do `for`, pra soma não zerar a cada volta. Testa!",
+            LANG_EN: (
+                "Lia: Step 4 — and `total = 0` stays before the "
+                "`for`, so the sum doesn't reset each lap. Test it!"
+            ),
+            LANG_JA: "リア：ステップ4、`total = 0` は `for` の前。毎回リセットしないようにね。テストして！",
+        },
+    ),
 )
 
 EXTRA_SR_STOCK_DEFINITION = ChallengeDefinition(
@@ -167,7 +183,7 @@ EXTRA_SR_STOCK_DEFINITION = ChallengeDefinition(
     walkthrough=WALKTHROUGH_STEPS,
 )
 
-_FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
+FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
     ERR_INVALID_DRAFT: LOOP_SUM_VARIANT.feedback_messages[ERR_INVALID_DRAFT],
     ERR_RETURN_INSIDE_LOOP: {
         LANG_PT_BR: "Deu 10 e acabou. O `return` dentro do `for` entrega no primeiro item. A mochila tem seis.",
@@ -175,14 +191,14 @@ _FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
         LANG_JA: "10を返して終わり。`for` の中の `return` は1個目で返すのよ。バッグには6個あるわ。",
     },
     ERR_SUMS_SOLD_ITEMS: {
-        LANG_PT_BR: "Ei, isso é o ouro do lixo! O `== \"C\"` veio do desafio 2. Agora a gente quer o valor dos SR.",
+        LANG_PT_BR: 'Ei, isso é o ouro do lixo! O `== "C"` veio do desafio 2. Agora a gente quer o valor dos SR.',
         LANG_EN: "Hey, that's the junk's gold! `== \"C\"` came from challenge 2. Now we want what the SR are worth.",
-        LANG_JA: "それ、ガラクタの金額だよ！`== \"C\"` はチャレンジ2の名残。今回はSRの価値が知りたいの。",
+        LANG_JA: 'それ、ガラクタの金額だよ！`== "C"` はチャレンジ2の名残。今回はSRの価値が知りたいの。',
     },
     ERR_SUMS_NON_SR_ITEMS: {
-        LANG_PT_BR: "O `!= \"SSR\"` deixou C e R entrarem também. A soma tem que pegar só os SR.",
-        LANG_EN: "`!= \"SSR\"` let C and R in as well. The sum has to take only the SR.",
-        LANG_JA: "`!= \"SSR\"` だとCとRも入っちゃう。合計するのはSRだけ。",
+        LANG_PT_BR: 'O `!= "SSR"` deixou C e R entrarem também. A soma tem que pegar só os SR.',
+        LANG_EN: '`!= "SSR"` let C and R in as well. The sum has to take only the SR.',
+        LANG_JA: '`!= "SSR"` だとCとRも入っちゃう。合計するのはSRだけ。',
     },
     ERR_ACCUMULATOR_RESET: {
         LANG_PT_BR: "Deu 700, só o último SR! O `total = 0` dentro do `for` apaga o Moonlight Bow na volta seguinte.",
@@ -211,7 +227,7 @@ _FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
     },
 }
 
-_PRETEST_MESSAGE: dict[str, str] = {
+PRETEST_MESSAGE: dict[str, str] = {
     LANG_PT_BR: "Lia: Reaproveitei o laço do desafio 2... com uns vícios de madrugada. Testa e acompanha o total!",
     LANG_EN: "Lia: I reused the loop from challenge 2... with a few late-night habits. Test it and follow the total!",
     LANG_JA: "リア：チャレンジ2のループを使い回したよ…深夜のクセ付きで。テストして total を追ってみて！",
@@ -226,13 +242,14 @@ EXTRA_SR_STOCK_VARIANT = LoopVariant(
     wrong_value_errors=SR_STOCK_WRONG_VALUE_ERRORS,
     error_priority=SR_STOCK_ERROR_PRIORITY,
     error_mentors=SR_STOCK_ERROR_MENTORS,
-    feedback_messages=_FEEDBACK_MESSAGES,
-    pretest_message=_PRETEST_MESSAGE,
+    feedback_messages=FEEDBACK_MESSAGES,
+    pretest_message=PRETEST_MESSAGE,
     file_label=FILE_LABEL_SR_STOCK,
     code_def=CODE_DEF_SR_STOCK,
     pass_mentor_high=(MENTOR_LIA, EXPR_EXCITED),
     pass_mentor_b=(MENTOR_LIA, EXPR_GRIN),
 )
+
 
 def build_extra_sr_stock_engine() -> LoopSumEngine:
     return LoopSumEngine(variant=EXTRA_SR_STOCK_VARIANT)

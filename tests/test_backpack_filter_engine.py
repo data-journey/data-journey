@@ -8,7 +8,7 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.backpack_filter_engine import (
+from engines.challenges.backpack_filter.engine import (
     default_ch00_rules,
     evaluate_backpack_rules,
     get_ch00_definition,

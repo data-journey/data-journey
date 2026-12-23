@@ -12,8 +12,8 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.base import MAX_HINT_TIER, BaseChallengeEngine, ChallengeRegistry
-from engines.contracts import (
+from engines.core.base import MAX_HINT_TIER, BaseChallengeEngine, ChallengeRegistry
+from engines.core.contracts import (
     LANG_EN,
     LANG_PT_BR,
     MODE_CODE_FIX,
@@ -25,20 +25,20 @@ from engines.contracts import (
     ChallengeDefinition,
     ChallengeResult,
 )
-from engines.progression import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
-from engines.registry import (
-    SCREEN_CODE_FIX,
-    SCREEN_LOGIC_BLOCKS,
-    SCREEN_LOOP_BLOCKS,
-    screen_for_challenge,
-)
-from engines.session_base import (
+from engines.core.session_base import (
     PANEL_TONE_ERROR,
     PANEL_TONE_HINT,
     PANEL_TONE_NEUTRAL,
     PANEL_TONE_PASS,
     PANEL_TONE_STALE,
     ChallengeSessionBase,
+)
+from engines.progression.service import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
+from engines.registry import (
+    SCREEN_CODE_FIX,
+    SCREEN_LOGIC_BLOCKS,
+    SCREEN_LOOP_BLOCKS,
+    screen_for_challenge,
 )
 
 FAKE_ID = "fake_answer_challenge"

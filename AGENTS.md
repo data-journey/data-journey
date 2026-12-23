@@ -46,14 +46,14 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
   - `game/state/` -> todas as variáveis mutáveis em `default` (Save/Load e rollback seguros); `define` apenas para constantes e objetos `Character(...)`; `persistent.*` para desbloqueios globais.
   - `game/chapters/` -> apenas narrativa, escolhas, chamadas de telas e atualizações de estado.
   - `game/screens/` -> apenas UI em Ren'Py Screen Language (com listas explícitas de parâmetros e sem computação pesada durante renderização).
-  - `game/engines/` -> lógica **100% Python puro** (validadores, runners AST seguros, `sqlite3`/camada DuckDB, mock HTTP offline, simuladores de DAG e PySpark), sem dependência de `renpy.*` e testável via `unittest`/`pytest`.
+  - `game/engines/` -> lógica **100% Python puro** (validadores, runners AST seguros, `sqlite3`/camada DuckDB, mock HTTP offline, simuladores de DAG e PySpark), sem dependência de `renpy.*` e testável via `unittest`/`pytest`. Organizado em pastas por responsabilidade: `core/` (contratos e bases), `data/` (datasets e glossário), `progression/` (Maestria, afinidade e treino), `challenges/<desafio>/` (1 pasta por desafio: `rules`, `content`, `variant`, `engine`, `session`) e `challenges/shared/`; `registry.py` só compõe. Nenhum módulo solto na raiz de `engines/`.
 - **Zero dependências externas pesadas:** nunca exigir JVM, Docker, banco externo ou binários C++ obrigatórios para o jogador.
 - **Datasets Canônicos:** reutilizar consistentemente as 5 tabelas de *Starlight Chronicles* (`items`, `players`, `banners`, `summons`, `server_events`) do Arco 0 ao Arco 6.
 
 ### Padrões de Código & Boas Práticas (Obrigatórios em Todo o Repositório)
 - **KISS (*Keep It Simple, Stupid*):** preferir sempre a solução mais simples, direta e legível; nunca criar abstrações especulativas ou código monolítico.
 - **POO limpa onde gera valor + Save-Safe:**
-  - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `ProgressionService`, `GlossaryCatalog`).
+  - Em `game/engines/`: usar classes pequenas e coesas (`BaseChallengeEngine(ABC)`, `ChallengeRegistry`, `*Session` ViewModels testáveis, `ProgressionService`, `GlossaryCatalog`). Estado com regras próprias vira uma classe pequena composta (ex.: `Walkthrough` dentro da Session), não mais métodos numa classe base.
   - Em `game/state/`: manter o estado persistido (`default`) em tipos primitivos (`dict`, `list`, `str`, `int`) para Save/Load e rollback imunes a quebras entre versões.
   - Em `game/screens/` e `game/chapters/`: 1 tela por arquivo e 1 episódio por arquivo (nunca scripts colossais).
 - **Complexidade sob controle (ruff):** funções com complexidade ciclomática ≤ 8, até 5 argumentos, 10 ramos, 6 retornos e 40 instruções; números mágicos em comparação são erro. Configuração em `pyproject.toml`, checada pelo QA Gate.

@@ -6,20 +6,20 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "game"))
 
-from engines.backpack_filter_engine import CHALLENGE_ID_CH00
-from engines.base import MAX_HINT_TIER
-from engines.contracts import LANG_EN
-from engines.item_code import MENTOR_LIA, MENTOR_YARA
-from engines.loop_sum_engine import CHALLENGE_ID_LOOP_SUM
-from engines.progression import KEY_AFFINITY_AWARDED, KEY_RANK, MASTERY_AFFINITY_CAP, RANK_A, RANK_B, RANK_S
-from engines.registry import DEFAULT_TRAINING, TRAINING_CHALLENGE_IDS
-from engines.training import (
+from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
+from engines.core.base import MAX_HINT_TIER
+from engines.core.contracts import LANG_EN
+from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
+from engines.progression.service import KEY_AFFINITY_AWARDED, KEY_RANK, MASTERY_AFFINITY_CAP, RANK_A, RANK_B, RANK_S
+from engines.progression.training import (
     ENTRY_BEST_RANK,
     ENTRY_CHALLENGE_ID,
     ENTRY_MENTOR_ID,
     ENTRY_POINTS_EARNED,
     ENTRY_TITLE,
 )
+from engines.registry import DEFAULT_TRAINING, TRAINING_CHALLENGE_IDS
 
 NO_HINTS = 0
 TOO_MANY_FAILED_TESTS = 6

@@ -7,7 +7,7 @@
 define DJ_ZORDER_CHAPTER_END_CARD = 105
 
 init python:
-    from engines.progression import MAX_BOND_RANK, RANK_A, RANK_B, RANK_S
+    from engines.progression.service import MAX_BOND_RANK, RANK_A, RANK_B, RANK_S
 
     def format_end_card_mastery_tip(live_rank, remaining_affinity):
         """Retorna feedback contextual de Maestria e gancho honesto de replay para Rank S."""

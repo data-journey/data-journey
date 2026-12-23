@@ -9,7 +9,7 @@ import unittest
 GAME_DIR = os.path.join(os.path.dirname(__file__), "..", "game")
 sys.path.insert(0, GAME_DIR)
 
-from engines.backpack_filter_engine import (
+from engines.challenges.backpack_filter.rules import (
     COND_ELSE,
     COND_SR,
     COND_SSR,
@@ -18,28 +18,19 @@ from engines.backpack_filter_engine import (
     ERR_WRONG_ACTION,
     VALID_ACTIONS,
     VALID_CONDITIONS,
-    BackpackFilterSession,
 )
-from engines.base import MAX_HINT_TIER
-from engines.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MODE_LOGIC_BLOCKS, STATUS_PASS
-from engines.datasets import (
-    ACTION_KEEP,
-    ACTION_LOCK_SSR,
-    ACTION_SELL,
-    CH00_EVENT_BACKPACK_ITEMS,
-    RARITY_C,
-    RARITY_R,
-    RARITY_SR,
-    RARITY_SSR,
-)
-from engines.extra_event_filter import (
+from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.loop_sum.rules import SLOT_CONDITION, SLOT_IDS, SLOT_RETURN
+from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.shared.item_code import ERR_RETURN_INSIDE_LOOP
+from engines.challenges.training_extras.event_filter import (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     EXTRA_EVENT_FILTER_DEFINITION,
     EXTRA_EVENT_FILTER_SOLUTION,
     EXTRA_EVENT_FILTER_VARIANT,
     build_extra_event_filter_engine,
 )
-from engines.extra_sr_stock import (
+from engines.challenges.training_extras.sr_stock import (
     CHALLENGE_ID_EXTRA_SR_STOCK,
     CODE_DEF_SR_STOCK,
     ERR_SUMS_NON_SR_ITEMS,
@@ -51,9 +42,21 @@ from engines.extra_sr_stock import (
     SR_STOCK_SLOT_OPTIONS,
     build_extra_sr_stock_engine,
 )
-from engines.item_code import ERR_RETURN_INSIDE_LOOP, MENTOR_LIA, MENTOR_YARA
-from engines.loop_sum_engine import SLOT_CONDITION, SLOT_IDS, SLOT_RETURN, LoopSumSession
-from engines.progression import RANK_B, RANK_S
+from engines.core.base import MAX_HINT_TIER
+from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MODE_LOGIC_BLOCKS, STATUS_PASS
+from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
+from engines.data.datasets import (
+    ACTION_KEEP,
+    ACTION_LOCK_SSR,
+    ACTION_SELL,
+    CH00_EVENT_BACKPACK_ITEMS,
+    RARITY_C,
+    RARITY_R,
+    RARITY_SR,
+    RARITY_SSR,
+)
+from engines.progression.service import RANK_B, RANK_S
+from engines.progression.training import ENTRY_MENTOR_ID
 from engines.registry import (
     DEFAULT_REGISTRY,
     DEFAULT_TRAINING,
@@ -62,7 +65,6 @@ from engines.registry import (
     TRAINING_CHALLENGE_IDS,
     screen_for_challenge,
 )
-from engines.training import ENTRY_MENTOR_ID
 
 SR_STOCK_EXPECTED_TOTAL = sum(item["sell_gold"] for item in CH00_EVENT_BACKPACK_ITEMS if item["rarity"] == RARITY_SR)
 EXTRA_RULE_COUNT = 3

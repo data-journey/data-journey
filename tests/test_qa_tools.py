@@ -36,10 +36,11 @@ class TestRepoRules(unittest.TestCase):
         self.assertEqual(repo_rules.find_hex_colors(text), [1, 3])
 
     def test_engine_is_tested(self):
-        sources = ["from engines.glossary import X", "import engines.progression"]
-        self.assertTrue(repo_rules.engine_is_tested("glossary", sources))
-        self.assertTrue(repo_rules.engine_is_tested("progression", sources))
-        self.assertFalse(repo_rules.engine_is_tested("gloss", sources))
+        sources = ["from engines.data.glossary import X", "import engines.progression.service"]
+        self.assertTrue(repo_rules.engine_is_tested("data.glossary", sources))
+        self.assertTrue(repo_rules.engine_is_tested("progression.service", sources))
+        self.assertFalse(repo_rules.engine_is_tested("data.gloss", sources))
+        self.assertFalse(repo_rules.engine_is_tested("glossary", sources))
 
     def test_real_repository_follows_the_rules(self):
         self.assertEqual(repo_rules.check(REPO_ROOT).errors, [])

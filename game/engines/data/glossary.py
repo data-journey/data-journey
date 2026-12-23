@@ -6,7 +6,7 @@ Pure Python (zero renpy.* dependencies), localized in PT-BR, EN, and JA.
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from engines.contracts import resolve_localized
+from engines.core.contracts import resolve_localized
 
 
 @dataclass(frozen=True)

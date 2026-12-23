@@ -1,14 +1,15 @@
 ## Tela do Notebook do Estagiário (Desafios Interativos — Cap. 0: Blocos Visuais)
 ## Modo IDE Escuro (#161B26 / #1E2636) com hierarquia clara de CTAs, cores semânticas,
 ## sinalização de estado `_dirty`, faixas de status por linha e acessibilidade `alt`.
-## 100% delegada ao controller `BackpackFilterSession` em game/engines/backpack_filter_engine.py.
+## 100% delegada ao controller `BackpackFilterSession` em game/engines/challenges/backpack_filter/session.py.
 ## Barra superior e card da mentora vêm de dj_challenge_header / dj_mentor_card (via `use`).
 ## Usa zorder fixo 115 (acima de HUD 50 e chapter_end_card 105; abaixo de Caderno 120 e Guia Mangá 130).
 ## Spec: openspec/changes/bootstrap-chapter-0-prototype/specs/ch00-ui-screens/spec.md
 
 init python:
-    from engines.backpack_filter_engine import BackpackFilterSession, KEYWORD_ELSE
-    from engines.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL, RARITY_SSR
+    from engines.challenges.backpack_filter.rules import KEYWORD_ELSE
+    from engines.challenges.backpack_filter.session import BackpackFilterSession
+    from engines.data.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL, RARITY_SSR
 
     def resolve_row_background(row, is_stale):
         """Moldura por status; a SSR vendida ganha o destaque vermelho forte (G1)."""

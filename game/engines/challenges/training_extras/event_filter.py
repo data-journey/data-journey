@@ -7,22 +7,20 @@ and R joins C in the sell pile. The starter draft still carries the old rule
 Teaches (review + twist): when the request changes, the rule must change with it.
 """
 
-from engines.backpack_filter_engine import (
-    ARC_INDEX_CH00,
-    CH00_FILTER_VARIANT,
+from engines.challenges.backpack_filter.content import ARC_INDEX_CH00, CH00_FILTER_VARIANT
+from engines.challenges.backpack_filter.engine import BackpackFilterEngine
+from engines.challenges.backpack_filter.rules import (
     COND_ELSE,
     COND_R_OR_SR,
     COND_SR,
     COND_SSR,
     ERR_UNMATCHED_ITEM,
     ERR_WRONG_ACTION,
-    FEEDBACK_PASS_B,
-    FEEDBACK_PASS_HIGH,
-    BackpackFilterEngine,
-    FilterVariant,
 )
-from engines.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MODE_LOGIC_BLOCKS, ChallengeDefinition
-from engines.datasets import (
+from engines.challenges.backpack_filter.variant import FilterVariant
+from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, MODE_LOGIC_BLOCKS, ChallengeDefinition
+from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_YARA
+from engines.data.datasets import (
     ACTION_KEEP,
     ACTION_LOCK_SSR,
     ACTION_SELL,
@@ -33,7 +31,6 @@ from engines.datasets import (
     RARITY_SSR,
     TABLE_ITEMS,
 )
-from engines.item_code import MENTOR_YARA
 
 CHALLENGE_ID_EXTRA_EVENT_FILTER = "extra_event_filter"
 EXTRA_MAX_FAILED_TESTS_FOR_S = 5
@@ -46,29 +43,43 @@ EVENT_EXPECTED_BY_RARITY: dict[str, str] = {
 }
 
 WALKTHROUGH_STEPS: tuple[tuple[str | None, dict[str, str]], ...] = (
-    (None, {
-        LANG_PT_BR: "Lia: Passo 1 — antes de mexer, relê o pedido novo: só o SR fica. O R agora vai pra venda.",
-        LANG_EN: "Lia: Step 1 — before touching anything, reread the new request: only SR stays. R is now for sale.",
-        LANG_JA: "リア：ステップ1、まず新しい依頼を読み直して。残すのはSRだけ。Rも売る側になったよ。",
-    }),
-    (None, {
-        LANG_PT_BR: "Lia: Passo 2 — o SSR continua intocável: `IF rarity == \"SSR\"` → LOCK_SSR, no topo.",
-        LANG_EN: "Lia: Step 2 — the SSR is still untouchable: `IF rarity == \"SSR\"` → LOCK_SSR, at the top.",
-        LANG_JA: "リア：ステップ2、SSRは今も守る：一番上に `IF rarity == \"SSR\"` → LOCK_SSR。",
-    }),
-    (None, {
-        LANG_PT_BR: (
-            "Lia: Passo 3 — a regra velha `in (\"R\", \"SR\")` "
-            "guarda o R. Troca por `rarity == \"SR\"` → KEEP."
-        ),
-        LANG_EN: "Lia: Step 3 — the old rule `in (\"R\", \"SR\")` keeps the R. Swap it for `rarity == \"SR\"` → KEEP.",
-        LANG_JA: "リア：ステップ3、古い `in (\"R\", \"SR\")` だとRも残る。`rarity == \"SR\"` → KEEP に変えて。",
-    }),
-    (None, {
-        LANG_PT_BR: "Lia: Passo 4 — R e C sobraram juntos: o `ELSE` → SELL pega os dois. Testa!",
-        LANG_EN: "Lia: Step 4 — R and C are what's left: `ELSE` → SELL catches both. Test it!",
-        LANG_JA: "リア：ステップ4、残りはRとC。`ELSE` → SELL で両方拾える。テストして！",
-    }),
+    (
+        None,
+        {
+            LANG_PT_BR: "Lia: Passo 1 — antes de mexer, relê o pedido novo: só o SR fica. O R agora vai pra venda.",
+            LANG_EN: (
+                "Lia: Step 1 — before touching anything, reread "
+                "the new request: only SR stays. R is now for sale."
+            ),
+            LANG_JA: "リア：ステップ1、まず新しい依頼を読み直して。残すのはSRだけ。Rも売る側になったよ。",
+        },
+    ),
+    (
+        None,
+        {
+            LANG_PT_BR: 'Lia: Passo 2 — o SSR continua intocável: `IF rarity == "SSR"` → LOCK_SSR, no topo.',
+            LANG_EN: 'Lia: Step 2 — the SSR is still untouchable: `IF rarity == "SSR"` → LOCK_SSR, at the top.',
+            LANG_JA: 'リア：ステップ2、SSRは今も守る：一番上に `IF rarity == "SSR"` → LOCK_SSR。',
+        },
+    ),
+    (
+        None,
+        {
+            LANG_PT_BR: (
+                'Lia: Passo 3 — a regra velha `in ("R", "SR")` guarda o R. Troca por `rarity == "SR"` → KEEP.'
+            ),
+            LANG_EN: 'Lia: Step 3 — the old rule `in ("R", "SR")` keeps the R. Swap it for `rarity == "SR"` → KEEP.',
+            LANG_JA: 'リア：ステップ3、古い `in ("R", "SR")` だとRも残る。`rarity == "SR"` → KEEP に変えて。',
+        },
+    ),
+    (
+        None,
+        {
+            LANG_PT_BR: "Lia: Passo 4 — R e C sobraram juntos: o `ELSE` → SELL pega os dois. Testa!",
+            LANG_EN: "Lia: Step 4 — R and C are what's left: `ELSE` → SELL catches both. Test it!",
+            LANG_JA: "リア：ステップ4、残りはRとC。`ELSE` → SELL で両方拾える。テストして！",
+        },
+    ),
 )
 
 EXTRA_EVENT_FILTER_DEFINITION = ChallengeDefinition(
@@ -95,12 +106,10 @@ EXTRA_EVENT_FILTER_DEFINITION = ChallengeDefinition(
     hints={
         1: {
             LANG_PT_BR: (
-                "Lia: O pedido mudou, então a regra muda junto. "
-                "Compara o que o código guarda com o que a Yara pediu."
+                "Lia: O pedido mudou, então a regra muda junto. Compara o que o código guarda com o que a Yara pediu."
             ),
             LANG_EN: (
-                "Lia: The request changed, so the rule changes too. "
-                "Compare what the code keeps with what Yara asked."
+                "Lia: The request changed, so the rule changes too. Compare what the code keeps with what Yara asked."
             ),
             LANG_JA: "リア：依頼が変わったらルールも変わる。コードが残すものとヤラの依頼を比べてみて。",
         },
@@ -153,7 +162,7 @@ _FEEDBACK_OVERRIDES: dict[str, dict[str, str]] = {
     },
 }
 
-_PRETEST_MESSAGE: dict[str, str] = {
+PRETEST_MESSAGE: dict[str, str] = {
     LANG_PT_BR: "Lia: Deixei o filtro de ontem carregado. Testa primeiro e vê o que não bate com o pedido novo!",
     LANG_EN: "Lia: I loaded yesterday's filter. Test it first and see what doesn't match the new request!",
     LANG_JA: "リア：昨日のフィルターを入れておいたよ。まずテストして、新しい依頼と合わないところを探そう！",
@@ -164,7 +173,7 @@ EXTRA_EVENT_FILTER_VARIANT = FilterVariant(
     items=tuple(CH00_EVENT_BACKPACK_ITEMS),
     starter_rules=((COND_R_OR_SR, ACTION_KEEP), (COND_SSR, ACTION_LOCK_SSR), (COND_ELSE, ACTION_SELL)),
     feedback_messages={**CH00_FILTER_VARIANT.feedback_messages, **_FEEDBACK_OVERRIDES},
-    pretest_message=_PRETEST_MESSAGE,
+    pretest_message=PRETEST_MESSAGE,
     expected_by_rarity=EVENT_EXPECTED_BY_RARITY,
 )
 

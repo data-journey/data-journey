@@ -8,7 +8,7 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.glossary import DEFAULT_GLOSSARY, MangaDeckSession
+from engines.data.glossary import DEFAULT_GLOSSARY, MangaDeckSession
 
 
 class TestGlossaryAndMangaDeck(unittest.TestCase):

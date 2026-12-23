@@ -12,6 +12,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] 1.1 `TrainingService` (lista, registro, entrega por save) + testes **[eng]** — `game/engines/training.py`, `tests/test_training.py`
 - [x] 1.2 Estado e entrega dos pontos **[state]** — `persistent.dj_training_*`, `training_delivered`, `record_training_completion`, `sync_training_points`
 - [x] 1.3 Tela `dj_training_menu` + botão "Desafios" + "Sair do treino" + traduções **[screen]**
+- [x] 1.5 Reorganização de `game/engines/` em pastas (`core`, `data`, `progression`, `challenges/<desafio>/rules·content·variant·engine·session`) + `Walkthrough` fora da `ChallengeSessionBase` + `repo_rules` recursivo **[eng]** — `tests/test_engine_core_pieces.py`
 - [x] 1.4 2 desafios extras (Yara `IF/ELSE`, Lia `for`) **[eng][screen]** — `FilterVariant`/`LoopVariant`, `extra_event_filter.py`, `extra_sr_stock.py`, `CH00_EVENT_BACKPACK_ITEMS`, linhas compactas nas tabelas com 6+ itens, `tests/test_training_extras.py`
 
 ## Fechamento

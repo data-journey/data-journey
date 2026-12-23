@@ -8,20 +8,17 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.backpack_filter_engine import (
+from engines.challenges.backpack_filter.engine import BackpackFilterEngine
+from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.core.base import ChallengeRegistry
+from engines.core.contracts import ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH
+from engines.core.session_base import (
     PANEL_TONE_ERROR,
     PANEL_TONE_HINT,
     PANEL_TONE_NEUTRAL,
     PANEL_TONE_PASS,
     PANEL_TONE_STALE,
-    ROW_ANIM_FAIL,
-    ROW_ANIM_NONE,
-    ROW_ANIM_PASS,
-    ROW_ANIM_SSR_TRASH,
-    BackpackFilterEngine,
-    BackpackFilterSession,
 )
-from engines.base import ChallengeRegistry
 from engines.registry import DEFAULT_REGISTRY
 
 

@@ -8,8 +8,8 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.contracts import normalize_language
-from engines.progression import (
+from engines.core.contracts import normalize_language
+from engines.progression.service import (
     DEFAULT_PROGRESSION,
     MASTERY_AFFINITY_CAP,
     apply_challenge_mastery,

@@ -47,6 +47,7 @@ game/
 ### Pure Python Engine Isolation (`game/engines/`)
 - Keep complex logic (mini-games, puzzle evaluators, parsers, state machines, mocks, simulators) in **pure Python `.py` modules** with zero direct dependency on `renpy.*` runtime whenever possible.
 - Import and invoke them from `init python:` or thin `.rpy` bridge wrappers.
+- Organize `engines/` as packages by responsibility (each subfolder with an `__init__.py`; Ren'Py imports packages under `game/` normally), one package per mini-game split into small single-purpose modules (rules, content, engine, session). Never let one module hold the evaluator, the UI ViewModel and the texts together.
 - **Payoff:** All core logic can be verified in milliseconds using standard `unittest` / `pytest` outside the Ren'Py launcher.
 
 ---

@@ -23,7 +23,7 @@ init -1 python:
             renpy.restart_interaction()
             return None
 
-    from engines.contracts import read_failed_attempts, read_max_hint_tier
+    from engines.core.contracts import read_failed_attempts, read_max_hint_tier
 
     def complete_replay_challenge(session):
         """Aplica pontuação anti-farm no replay de qualquer desafio e fecha só a sobreposição (nunca Return)."""

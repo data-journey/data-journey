@@ -1,12 +1,12 @@
 ## Tela do Notebook — Desafio 2 do Cap. 0: laço `for` com acumulador (`sell_total(items)`).
 ## Esquerda: código de 8 linhas fixas (só leitura) + 4 ajustes ◀ ▶ (S1–S4) + Testar.
 ## Direita: rastro item por item (Entrou? / Obtido / Esperado) + total devolvido; card da mentora.
-## 100% delegada ao `LoopSumSession` (game/engines/loop_sum_engine.py).
+## 100% delegada ao `LoopSumSession` (game/engines/challenges/loop_sum/session.py).
 ## Spec: openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/ui-wireframes.md (seção 3)
 
 init python:
-    from engines.loop_sum_engine import LoopSumSession
-    from engines.datasets import RARITY_SSR
+    from engines.challenges.loop_sum.session import LoopSumSession
+    from engines.data.datasets import RARITY_SSR
 
     def resolve_loop_code_line_background(session, line, focus_slot):
         """Fundo da linha de código: erro marcado > alvo da dica 3 > foco do ajuste > nenhum."""

@@ -22,7 +22,7 @@ Todo desafio DEVE responder, no spec da mudança em `openspec/changes/<change>/`
 2. **O que o jogador já sabe ao entrar** (desafios anteriores) e **o que sai sabendo**.
 3. **Qual erro típico do mundo real o rascunho inicial mostra** no 1º Testar (o rascunho sempre vem quebrado de um jeito que ensina).
 4. **Dicas em 3 níveis** (conceito → andaime → quase a resposta) e **falas de erro diagnósticas**, uma por código de erro, em `pt_br`, `en` e `ja`.
-5. **Dados:** só as 5 tabelas canônicas (`items`, `players`, `banners`, `summons`, `server_events`) via `game/engines/datasets.py`. Nunca crie um dataset paralelo; se faltar coluna ou linha, estenda o canônico e ajuste os testes dele.
+5. **Dados:** só as 5 tabelas canônicas (`items`, `players`, `banners`, `summons`, `server_events`) via `game/engines/data/datasets.py`. Nunca crie um dataset paralelo; se faltar coluna ou linha, estenda o canônico e ajuste os testes dele.
 
 Sem esses 5 itens aprovados pelo criador, não implemente.
 
@@ -32,35 +32,62 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 
 | Precisa de… | Use | Onde |
 |---|---|---|
-| Interface do motor | `BaseChallengeEngine` (`definition`, `default_submission`, `evaluate`, `get_title/prompt/hint`) | `game/engines/base.py` |
-| Metadados e resultado | `ChallengeDefinition`, `ChallengeResult` | `game/engines/contracts.py` |
-| Texto em 3 idiomas | dicts `{LANG_PT_BR, LANG_EN, LANG_JA}` + `resolve_localized`, `normalize_language` | `game/engines/contracts.py` |
-| Ler o payload de conclusão | `read_max_hint_tier`, `read_failed_attempts` e as chaves `PAYLOAD_*` | `game/engines/contracts.py` |
-| Fluxo da tela (Testar → Entregar, dicas, edição pendente, painel da mentora, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa o que é dele | `game/engines/session_base.py` |
+| Interface do motor | `BaseChallengeEngine` (`definition`, `default_submission`, `evaluate`, `get_title/prompt/hint`) | `game/engines/core/base.py` |
+| Metadados e resultado | `ChallengeDefinition`, `ChallengeResult` | `game/engines/core/contracts.py` |
+| Texto em 3 idiomas | dicts `{LANG_PT_BR, LANG_EN, LANG_JA}` + `resolve_localized`, `normalize_language` | `game/engines/core/contracts.py` |
+| Ler o payload de conclusão | `read_max_hint_tier`, `read_failed_attempts` e as chaves `PAYLOAD_*` | `game/engines/core/contracts.py` |
+| Fluxo da tela (Testar → Entregar, dicas, edição pendente, painel da mentora, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa o que é dele | `game/engines/core/session_base.py` |
 | Registrar o desafio | 1 linha em `build_default_registry()` | `game/engines/registry.py` |
 | Qual tela abre o desafio | mapa `mode → screen` + `screen_for_challenge(challenge_id)` | `game/engines/registry.py` |
-| Maestria S/A/B e afinidade anti-farm | `ProgressionService` (`compute_mastery_rank`, `apply_challenge_mastery`, `distribute_challenge_affinity`, `combine_mastery_ranks`) | `game/engines/progression.py` |
-| Desafio que não dá afinidade | `ChallengeDefinition(awards_affinity=False)` | `game/engines/contracts.py` |
-| Rank S contra força bruta | `ChallengeDefinition(max_failed_tests_for_s=N)` (a Session e `record_challenge_completion` já aplicam) | `game/engines/contracts.py`, `game/engines/progression.py` |
-| Passo a passo da Lia para quem não conseguiu | `ChallengeDefinition(walkthrough=...)` (4 passos com foco); a Session e o `dj_mentor_card` já fazem o resto | `game/engines/session_base.py`, `game/screens/dj_mentor_card.rpy` |
-| Outro desafio do mesmo tipo (filtro ou laço) | 1 `FilterVariant` ou `LoopVariant` novo em arquivo próprio (conteúdo só), registrado com `BackpackFilterEngine(variant=...)` / `LoopSumEngine(variant=...)` | `game/engines/backpack_filter_engine.py`, `game/engines/loop_sum_engine.py` |
-| Desafio no menu "Desafios" (treino) | 1 id em `TRAINING_CHALLENGE_IDS`; `TrainingService` grava em persistent e entrega 1 vez por save | `game/engines/registry.py`, `game/engines/training.py` |
-| Desafio em sequência no capítulo | `ChallengeDefinition(sequence_index, sequence_total)` → chip "DESAFIO n DE m" | `game/engines/contracts.py` |
-| Simular código sobre `items` | tokens de condição, posições no laço, `matches`, `items_by_ids`, erros/mentoras comuns | `game/engines/item_code.py` |
-| Mostrar código ou fala com `[`/`{` | `escape_renpy_text`, `highlight_code_line`, `inline_code_markup` (na tela: `dj_code_markup`, `dj_message_markup`) | `game/engines/code_display.py`, `game/screens/dj_challenge_helpers.rpy` |
+| Maestria S/A/B e afinidade anti-farm | `ProgressionService` (`compute_mastery_rank`, `apply_challenge_mastery`, `distribute_challenge_affinity`, `combine_mastery_ranks`) | `game/engines/progression/service.py` |
+| Desafio que não dá afinidade | `ChallengeDefinition(awards_affinity=False)` | `game/engines/core/contracts.py` |
+| Rank S contra força bruta | `ChallengeDefinition(max_failed_tests_for_s=N)` (a Session e `record_challenge_completion` já aplicam) | `game/engines/core/contracts.py`, `game/engines/progression/service.py` |
+| Passo a passo da Lia para quem não conseguiu | `ChallengeDefinition(walkthrough=...)` (4 passos com foco); o `Walkthrough` (em `session.walkthrough`) e o `dj_mentor_card` já fazem o resto | `game/engines/core/walkthrough.py`, `game/screens/dj_mentor_card.rpy` |
+| Outro desafio do mesmo tipo (filtro ou laço) | 1 `FilterVariant` ou `LoopVariant` novo em arquivo próprio (conteúdo só), registrado com `BackpackFilterEngine(variant=...)` / `LoopSumEngine(variant=...)` | `game/engines/challenges/backpack_filter/variant.py`, `game/engines/challenges/loop_sum/variant.py`; exemplos em `game/engines/challenges/training_extras/` |
+| Desafio no menu "Desafios" (treino) | 1 id em `TRAINING_CHALLENGE_IDS`; `TrainingService` grava em persistent e entrega 1 vez por save | `game/engines/registry.py`, `game/engines/progression/training.py` |
+| Mentoras, expressões, chaves de acerto e quem entrega cada dica | `MENTOR_*`, `EXPR_*`, `FEEDBACK_PASS_*`, `HINT_MENTOR_DISPATCH` | `game/engines/core/mentors.py` |
+| Desafio em sequência no capítulo | `ChallengeDefinition(sequence_index, sequence_total)` → chip "DESAFIO n DE m" | `game/engines/core/contracts.py` |
+| Simular código sobre `items` | tokens de condição, posições no laço, `matches`, `items_by_ids`, erros comuns | `game/engines/challenges/shared/item_code.py` |
+| Mostrar código ou fala com `[`/`{` | `escape_renpy_text`, `highlight_code_line`, `inline_code_markup` (na tela: `dj_code_markup`, `dj_message_markup`) | `game/engines/challenges/shared/code_display.py`, `game/screens/dj_challenge_helpers.rpy` |
 | Chamar o desafio no roteiro | `call dj_run_challenge(challenge_id)` | `game/screens/dj_screen_bridge.rpy` |
 | Botão que chama método da Session | `DJInvoke(session.metodo, ...)` (nunca `Function`) | `game/screens/dj_screen_bridge.rpy` |
 | Registrar conclusão / replay | `record_challenge_completion` | `game/state/player_state.rpy` |
 | Visual da tela | `use dj_challenge_header(...)` + `use dj_mentor_card(...)`; helpers de status/moldura/ATL; estilos `dj_btn_*`, `DJ_*` | `game/screens/dj_challenge_header.rpy`, `dj_mentor_card.rpy`, `dj_challenge_helpers.rpy`, `game/gui.rpy` |
-| Teoria antes do desafio | `call dj_run_manga_panel(note_id)` + `GlossaryCatalog` | `game/screens/dj_screen_bridge.rpy`, `game/engines/glossary.py` |
+| Teoria antes do desafio | `call dj_run_manga_panel(note_id)` + `GlossaryCatalog` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py` |
+
+## 2.1 Onde cada coisa mora (organização de `game/engines/`)
+
+```
+game/engines/
+  core/          contratos, BaseChallengeEngine, ChallengeSessionBase, Walkthrough, mentoras
+  data/          datasets canônicos e glossário
+  progression/   Maestria/afinidade (service.py) e modo treino (training.py)
+  challenges/
+    shared/        tokens de código sobre `items` e destaque de sintaxe
+    <desafio>/     1 pasta por tipo de desafio (ex.: backpack_filter, loop_sum, fix_functions)
+    training_extras/  variantes só de conteúdo para o modo treino
+  registry.py    só monta o catálogo (composição) e o mapa modo → tela
+```
+
+Cada pasta de desafio separa as responsabilidades em módulos pequenos, nesta ordem de dependência (nunca ao contrário):
+
+| Módulo | Responsabilidade única |
+|---|---|
+| `rules.py` | vocabulário: ids de opção/slot/linha, códigos `ERR_*`, prioridade de erros, mentora por erro, funções puras de simulação |
+| `content.py` | conteúdo do capítulo: `ChallengeDefinition`, dicas, passo a passo, falas, rascunho inicial, variante padrão |
+| `variant.py` | (se o tipo aceita variantes) o dataclass de conteúdo que o motor recebe |
+| `engine.py` | `XxxEngine(BaseChallengeEngine)`: só avaliação e diagnóstico |
+| `session.py` | `XxxSession(ChallengeSessionBase)`: só as ações de edição da tela e o rascunho |
+
+Regras: arquivo novo de desafio nunca vai solto na raiz de `game/engines/`; um módulo com motor **e** sessão **e** textos é uma god class em formação, então divida. Estado que tem regras próprias (ex.: o passo a passo) vira uma classe pequena em `core/` composta na Session, não mais métodos na base. O `tools/repo_rules.py` exige um teste importando cada módulo (caminho com pontos, ex.: `engines.core.walkthrough`).
 
 ## 3. Receita para um desafio novo
 
 1. Spec aprovado (seção 1) na mudança ativa.
-2. Constantes nomeadas no topo do motor: `CHALLENGE_ID_*`, `MODE_*`, `ERR_*`, opções. Zero string ou número mágico.
-3. Motor `XxxEngine(BaseChallengeEngine)` 100% Python puro em `game/engines/`: avaliação determinística, um código de erro por modo de falha, prioridade de erros em tupla, mentora/expressão por erro em dict de despacho.
-4. Session `XxxSession(ChallengeSessionBase)`: só as ações de edição do desafio (ciclar, mover, escolher linha…) e o rascunho; marque edição com `self._mark_dirty()`.
-5. Registro + modo → tela em `registry.py`.
+2. Pasta `game/engines/challenges/<desafio>/` (seção 2.1). Constantes nomeadas em `rules.py` (`ERR_*`, opções) e `content.py` (`CHALLENGE_ID_*`, textos). Zero string ou número mágico.
+3. Motor `XxxEngine(BaseChallengeEngine)` 100% Python puro em `engine.py`: avaliação determinística, um código de erro por modo de falha, prioridade de erros em tupla, mentora/expressão por erro em dict de despacho.
+4. Session `XxxSession(ChallengeSessionBase)` em `session.py`: só as ações de edição do desafio (ciclar, mover, escolher linha…) e o rascunho; marque edição com `self._mark_dirty()`.
+5. Registro + modo → tela em `game/engines/registry.py`.
 6. Tela `game/screens/laptop_<modo>_challenge.rpy` (1 tela por arquivo), irmã visual da tela do desafio 1, recebendo `challenge_id` e `is_replay`.
 7. Testes em `tests/` para motor e Session: caminho feliz, cada código de erro, entrada inválida, edição pendente bloqueia Entregar, Maestria por dica, payload.
 8. `_()` em todo texto de tela + entradas em `game/tl/english/` e `game/tl/japanese/`.
@@ -68,7 +95,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 
 ## 4. Melhorar a engine em vez de copiar
 
-- Se um desafio precisa de algo que **dois desafios** vão usar, isso vai para a peça compartilhada (`ChallengeSessionBase`, `contracts`, `progression`, `registry`, ponte `.rpy`), com teste, no mesmo commit. Nunca uma cópia local "só desta vez".
+- Se um desafio precisa de algo que **dois desafios** vão usar, isso vai para a peça compartilhada (`core/`, `progression/`, `challenges/shared/`, `registry.py`, ponte `.rpy`), com teste, no mesmo commit. Nunca uma cópia local "só desta vez".
 - Antes de escrever um helper, procure (`Grep`) por um equivalente em `game/engines/` e `game/screens/`.
 - Mudou a engine compartilhada? Rode os testes de **todos** os desafios e registre a mudança em `openspec/specs/in-game-tech-engines/spec.md`.
 - Atualize a tabela da seção 2 desta skill (e rode `python tools/sync_agent_mirrors.py`) sempre que uma peça nova entrar na engine.

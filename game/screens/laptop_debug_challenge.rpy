@@ -1,11 +1,11 @@
 ## Tela do Notebook — Desafio 3 do Cap. 0: consertar `count_ssr` e `sell_total` (clicar e escolher).
 ## Esquerda: código real de 2 funções; linhas ✎ abrem um seletor inline (popover, sem modal).
 ## Direita: 6 testes agrupados por função (Entrada / Esperado / Obtido / Status); card da mentora.
-## 100% delegada ao `FixFunctionsSession` (game/engines/fix_functions_engine.py).
+## 100% delegada ao `FixFunctionsSession` (game/engines/challenges/fix_functions/session.py).
 ## Spec: openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/ui-wireframes.md (seção 4)
 
 init python:
-    from engines.fix_functions_engine import FixFunctionsSession
+    from engines.challenges.fix_functions.session import FixFunctionsSession
 
     DJ_CODE_LINE_HEIGHT = 44
     DJ_CODE_PANEL_HEIGHT = 596

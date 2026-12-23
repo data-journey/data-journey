@@ -13,9 +13,9 @@ earned and what that save already received, so every challenge pays at most its 
 from collections.abc import Iterable
 from typing import Any
 
-from engines.base import ChallengeRegistry
-from engines.contracts import DEFAULT_LANGUAGE
-from engines.progression import KEY_AFFINITY_AWARDED, KEY_RANK, ProgressionService
+from engines.core.base import ChallengeRegistry
+from engines.core.contracts import DEFAULT_LANGUAGE
+from engines.progression.service import KEY_AFFINITY_AWARDED, KEY_RANK, ProgressionService
 
 ENTRY_CHALLENGE_ID = "challenge_id"
 ENTRY_TITLE = "title"
