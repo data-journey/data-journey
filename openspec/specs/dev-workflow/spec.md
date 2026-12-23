@@ -39,10 +39,12 @@ Uma mudança PODE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da skill `
 - **Hooks de git** pelo framework pre-commit (`.pre-commit-config.yaml`, ativar com `pre-commit install`): no commit, `no-commit-to-branch` (main/develop), checagem de YAML/JSON/TOML e conflitos, `ruff-check`, nome da branch e `qa_gate --fast`; no `commit-msg`, `conventional-pre-commit`; no `pre-push`, bloqueio de `main`/`develop`.
 - **CI é obrigatório** para as regras de git: hook local pode ser pulado com `--no-verify` ou nem estar instalado; o CI roda os mesmos hooks, valida branch, origem/destino e título do PR e cada mensagem de commit, e a proteção de branch do GitHub exige o CI verde.
 - **Hook do Claude Code** em `.claude/settings.json` (`tools/claude_commit_gate.py`): antes de commit feito por agentes roda o `qa_gate` (completo se `RENPY_SDK` estiver em `.claude/settings.local.json`) e bloqueia envio para branches protegidas.
-- **CI** em `.github/workflows/ci.yml`: hooks do pre-commit em todos os arquivos + política de git (branch, origem/destino do PR, título e commits) → QA Gate completo com `renpy lint` (SDK baixado e em cache) → bundle.
+- **CI** em `.github/workflows/ci.yml`: hooks do pre-commit em todos os arquivos + política de git (branch, origem/destino do PR, título e commits) → QA Gate completo com `renpy lint` (SDK baixado e em cache) → bundle → release (só em tag `v*`).
 
 ### Requirement: Bundle distribuível
-`python tools/build_bundle.py [--package pc|win|linux|mac|market]` DEVE rodar o QA Gate completo e então `renpy launcher distribute` para `dist/`. No CI, o bundle (`pc` e `mac`) é gerado em push para `main`/`develop`, tags `v*` ou disparo manual, e publicado como artefato por 14 dias. Arquivos de desenvolvimento (`openspec/`, `.agents/`, `.claude/`, `tests/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `dist/`) ficam fora do bundle via `build.classify` em `game/options.rpy`.
+`python tools/build_bundle.py [--package pc|win|linux|mac|market]` DEVE rodar o QA Gate completo e então `renpy launcher distribute` para `dist/`. No CI, o bundle (`pc` e `mac`) é gerado em push para `main`/`develop`, tags `v*` ou disparo manual, e publicado como artefato por 14 dias.
+
+**Release por tag:** uma tag `v<config.version>` (ex.: `v0.1.0-alpha`) num commit da `main` gera os pacotes `pc` (Windows + Linux, com o `.exe`) e `mac` e publica uma *GitHub Release* com os zips e notas geradas a partir dos PRs. O CI recusa a tag se ela não estiver na `main` ou se for diferente de `config.version` em `game/options.rpy`; versões com sufixo (`-alpha`, `-beta`, `-rc`) saem como pré-release. Arquivos de desenvolvimento (`openspec/`, `.agents/`, `.claude/`, `tests/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `dist/`) ficam fora do bundle via `build.classify` em `game/options.rpy`.
 
 #### Scenario: Bundle local
 - **GIVEN** `RENPY_SDK` aponta para o Ren'Py 8.6.2 SDK
