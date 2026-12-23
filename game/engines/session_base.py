@@ -33,9 +33,14 @@ from engines.contracts import (
     ChallengeResult,
     resolve_localized,
 )
+from engines.item_code import EXPR_EXPLAINING, MENTOR_LIA
 from engines.progression import compute_mastery_rank
 
 NO_HINT = 0
+
+NO_WALKTHROUGH = -1
+WALKTHROUGH_UNLOCK_FAILED_TESTS = 1
+WALKTHROUGH_MENTOR = (MENTOR_LIA, EXPR_EXPLAINING)
 
 PANEL_TONE_NEUTRAL = "neutral"
 PANEL_TONE_HINT = "hint"
@@ -70,6 +75,7 @@ class ChallengeSessionBase(ABC):
     - `can_complete` is True only after a passing test with no edit since (no stale submission).
     - Testing never changes Mastery: the rank comes only from `max_hint_tier`.
     - `max_hint_tier` never decreases, not even after `reset_draft()`.
+    - Lia's walkthrough unlocks only after hint 3 plus a failed test; it never changes the rank.
     """
 
     def __init__(self, engine: BaseChallengeEngine, is_replay: bool = False) -> None:
@@ -81,6 +87,8 @@ class ChallengeSessionBase(ABC):
         self.attempts: int = 0
         self.failed_attempts: int = 0
         self._dirty: bool = True
+        self.failed_after_final_hint: int = 0
+        self.walkthrough_step: int = NO_WALKTHROUGH
 
     # Hooks each challenge implements -------------------------------------------------
     @abstractmethod
@@ -109,12 +117,14 @@ class ChallengeSessionBase(ABC):
         self._restore_starter_draft()
         self.last_result = None
         self.showing_hint = False
+        self.walkthrough_step = NO_WALKTHROUGH
         self._mark_dirty()
 
     def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
         """Evaluate the current draft, record the attempt and clear the dirty flag."""
         self.attempts += 1
         self.showing_hint = False
+        self.walkthrough_step = NO_WALKTHROUGH
         self.last_result = self.engine.evaluate(
             self.current_submission(),
             language=language,
@@ -123,6 +133,8 @@ class ChallengeSessionBase(ABC):
         self._dirty = False
         if not self.last_result.passed:
             self.failed_attempts += 1
+            if self.max_hint_tier == MAX_HINT_TIER:
+                self.failed_after_final_hint += 1
             return self.last_result
         self.last_result.mastery_rank = compute_mastery_rank(
             self.max_hint_tier,
@@ -136,7 +148,56 @@ class ChallengeSessionBase(ABC):
         if self.max_hint_tier < MAX_HINT_TIER:
             self.max_hint_tier += 1
         self.showing_hint = True
+        self.walkthrough_step = NO_WALKTHROUGH
         return self.engine.get_hint(self.max_hint_tier, language)
+
+    # Lia's step-by-step walkthrough ---------------------------------------------------
+    @property
+    def can_open_walkthrough(self) -> bool:
+        """True once the cheat sheet (hint 3) was not enough: a test failed after it."""
+        return bool(self.engine.definition.walkthrough) and (
+            self.failed_after_final_hint >= WALKTHROUGH_UNLOCK_FAILED_TESTS
+        )
+
+    @property
+    def showing_walkthrough(self) -> bool:
+        return self.walkthrough_step != NO_WALKTHROUGH
+
+    @property
+    def walkthrough_total(self) -> int:
+        return len(self.engine.definition.walkthrough)
+
+    def open_walkthrough(self) -> None:
+        """Show step 1 of Lia's reasoning (ignored while it is still locked)."""
+        if not self.can_open_walkthrough:
+            return
+        self.showing_hint = False
+        self.walkthrough_step = 0
+
+    def close_walkthrough(self) -> None:
+        self.walkthrough_step = NO_WALKTHROUGH
+
+    def next_walkthrough_step(self) -> None:
+        """Advance one step; past the last step the walkthrough closes."""
+        if not self.showing_walkthrough:
+            return
+        self.walkthrough_step += 1
+        if self.walkthrough_step >= self.walkthrough_total:
+            self.close_walkthrough()
+
+    def previous_walkthrough_step(self) -> None:
+        if self.walkthrough_step > 0:
+            self.walkthrough_step -= 1
+
+    @property
+    def walkthrough_focus_id(self) -> str | None:
+        """Slot/line id the current walkthrough step points at (None: no highlight)."""
+        if not self.showing_walkthrough:
+            return None
+        return self.engine.definition.walkthrough[self.walkthrough_step][0]
+
+    def walkthrough_text(self, language: str | None = DEFAULT_LANGUAGE) -> str:
+        return resolve_localized(self.engine.definition.walkthrough[self.walkthrough_step][1], language)
 
     def get_active_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str | None:
         """Resolve the current unlocked hint in the active language."""
@@ -146,6 +207,9 @@ class ChallengeSessionBase(ABC):
 
     def active_mentor_panel(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, str, str]:
         """Return synchronized (mentor_id, expression, message) for the reactive portrait box."""
+        if self.showing_walkthrough:
+            mentor_id, expression = WALKTHROUGH_MENTOR
+            return mentor_id, expression, self.walkthrough_text(language)
         if self.showing_hint and self.max_hint_tier > NO_HINT:
             mentor_id, expression = self.hint_mentor(self.max_hint_tier)
             return mentor_id, expression, self.engine.get_hint(self.max_hint_tier, language)
@@ -175,7 +239,7 @@ class ChallengeSessionBase(ABC):
     @property
     def mentor_panel_tone(self) -> str:
         """Semantic visual tone for the mentor feedback panel (neutral/hint/stale/error/pass)."""
-        if self.showing_hint and self.max_hint_tier > NO_HINT:
+        if self.showing_walkthrough or (self.showing_hint and self.max_hint_tier > NO_HINT):
             return PANEL_TONE_HINT
         if self.has_untested_edits:
             return PANEL_TONE_STALE
@@ -212,6 +276,7 @@ class ChallengeSessionBase(ABC):
         """True while a shake-worthy error from the latest test is on screen (no hint, no edit)."""
         return bool(
             not self.showing_hint
+            and not self.showing_walkthrough
             and not self._dirty
             and self.last_result is not None
             and self.last_result.error_code in self._shake_error_codes()

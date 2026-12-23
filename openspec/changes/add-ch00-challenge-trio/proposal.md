@@ -20,6 +20,7 @@ Decisões do criador (2026-12-23):
 
 - Dois motores novos em `game/engines/` (laço e conserto de funções), no mesmo contrato `BaseChallengeEngine` + `*Session`, registrados no `ChallengeRegistry`, com testes.
 - Notebook passa a encadear 3 desafios; cada um tem dicas em 3 níveis, feedback diagnóstico e Maestria própria; o Rank do capítulo combina os 3.
+- Quem usou a Dica 3 e ainda errou um teste pode abrir o passo a passo da Lia (4 passos com a linha de pensamento), nos 3 desafios.
 - Roteiro do Cap. 0 ganha 2 pontes curtas de diálogo entre os desafios (revisão pelo `narrative-designer`).
 - Specs vivos atualizados na implementação: `learning-curriculum`, `game-concept` (duração e critério do *Fun Risk*), beat sheet, QA-07 e `playtest-log.md` do bootstrap, `ch00-m1-demo-release`.
 

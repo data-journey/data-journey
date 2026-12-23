@@ -178,6 +178,51 @@ CODE_FOR = INDENT + "for item in items:"
 CODE_INIT = "total = 0"
 CODE_RETURN = "return total"
 
+# Lia's step-by-step reasoning (unlocked after hint 3 + a failed test). Step: (focus slot or None, text).
+WALKTHROUGH_STEPS: tuple[tuple[str | None, dict[str, str]], ...] = (
+    (SLOT_TOTAL_INIT, {
+        LANG_PT_BR: (
+            "Lia: Passo 1 — a função devolve UMA soma. Ela nasce "
+            "com `total = 0` ANTES do laço, senão zera a cada volta."
+        ),
+        LANG_EN: (
+            "Lia: Step 1 — the function returns ONE sum. It starts "
+            "as `total = 0` BEFORE the loop, or it resets every lap."
+        ),
+        LANG_JA: "リア：ステップ1、返すのは合計ひとつ。`total = 0` はループの前！中だと毎回リセット。",
+    }),
+    (SLOT_CONDITION, {
+        LANG_PT_BR: (
+            'Lia: Passo 2 — em cada volta pergunta: esse item '
+            'vai ser vendido? Só o C: `item["rarity"] == "C"`.'
+        ),
+        LANG_EN: 'Lia: Step 2 — each lap, ask: is this item sold? Only C is: `item["rarity"] == "C"`.',
+        LANG_JA: 'リア：ステップ2、毎回「これは売る？」と聞く。売るのはCだけ：`item["rarity"] == "C"`',
+    }),
+    (SLOT_OPERATION, {
+        LANG_PT_BR: (
+            'Lia: Passo 3 — vendeu? O ouro ENTRA na soma: `total '
+            '+= item["sell_gold"]`. Com `=` só sobra o último.'
+        ),
+        LANG_EN: (
+            'Lia: Step 3 — sold? Its gold JOINS the sum: `total += '
+            'item["sell_gold"]`. With `=` only the last one stays.'
+        ),
+        LANG_JA: 'リア：ステップ3、売るなら金貨を足す：`total += item["sell_gold"]`。`=` だと最後だけ残る。',
+    }),
+    (SLOT_RETURN, {
+        LANG_PT_BR: (
+            "Lia: Passo 4 — `return` só DEPOIS do laço, quando todos "
+            "os itens passaram. Dentro, a função sai na 1ª volta."
+        ),
+        LANG_EN: (
+            "Lia: Step 4 — `return` only AFTER the loop, once every "
+            "item went by. Inside, the function quits on lap 1."
+        ),
+        LANG_JA: "リア：ステップ4、`return` はループのあと。中に置くと1周目で終わっちゃう。",
+    }),
+)
+
 LOOP_SUM_DEFINITION = ChallengeDefinition(
     challenge_id=CHALLENGE_ID_LOOP_SUM,
     arc=ARC_INDEX_CH00,
@@ -252,6 +297,7 @@ LOOP_SUM_DEFINITION = ChallengeDefinition(
     sequence_index=SEQUENCE_INDEX_LOOP_SUM,
     sequence_total=CH00_SEQUENCE_TOTAL,
     max_failed_tests_for_s=CH00_MAX_FAILED_TESTS_FOR_S,
+    walkthrough=WALKTHROUGH_STEPS,
 )
 
 _PRETEST_MESSAGE: dict[str, str] = {
@@ -598,7 +644,9 @@ class LoopSumSession(ChallengeSessionBase):
 
     @property
     def hint_target_slot_id(self) -> str | None:
-        """Slot the cheat sheet points at: the highest-priority wrong slot while hint 3 is shown."""
+        """Slot to highlight: Lia's walkthrough focus, or the top wrong slot while hint 3 is shown."""
+        if self.showing_walkthrough:
+            return self.walkthrough_focus_id
         if not (self.showing_hint and self.max_hint_tier == MAX_HINT_TIER):
             return None
         error_code = self.engine.first_error(self.draft)

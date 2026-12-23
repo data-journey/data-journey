@@ -346,6 +346,12 @@ Orçamento de tempo para iniciante (os 3 desafios ≤ ~10 min; pontes contam nos
 
 Vigiar no playtest: tempo até o 1º Testar em cada desafio (meta < 30 s), quantos jogadores pedem a dica 3 no desafio 3 (se > 50%, rever a fala de `WRONG_RARITY_SR`), e se alguém trava na leitura de `None`.
 
+### Requirement: Passo a passo da Lia para quem não conseguiu
+- Nos 3 desafios, depois da **Dica 3** e de **1 teste reprovado** com ela já liberada, o card da mentora DEVE mostrar o botão "Lia, me explica o raciocínio". Antes disso o botão não aparece (não vira atalho para pular a escada de dicas).
+- O passo a passo fica no próprio card (sem sair do Notebook): 4 passos curtos da Lia (`explaining`), rótulo "PASSO n/4", botões "◀ Voltar" e "Próximo ▶" / "Entendi ✓". Ensina a **linha de pensamento** (o que a função promete → o que roda em cada volta/regra → onde está o erro), não só a resposta.
+- Cada passo pode apontar um slot/linha (`ChallengeDefinition.walkthrough`: `(focus_id ou None, texto pt_br/en/ja)`), realçado pelo mesmo destaque da Dica 3 (`hint_target_slot_id` no desafio 2, `hint_line_ids` no desafio 3).
+- Pedir dica, Testar ou Resetar fecha o passo a passo; ele pode ser reaberto. Não muda a Maestria (já é B pela Dica 3) nem o rascunho.
+
 ### Requirement: Maestria e afinidade do capítulo com 3 desafios
 - O Rank do Cap. 0 (`ch00_rank`) é o **mais fraco** dos 3 (`combine_mastery_ranks`, desafio sem registro conta como B), calculado depois do desafio 3 por `combine_chapter_mastery`.
 - Só o desafio 1 paga afinidade (`awards_affinity=True`, +1 Yara / +1 Lia, `GAP-D1`); os desafios 2 e 3 têm `awards_affinity=False` e só gravam Maestria.

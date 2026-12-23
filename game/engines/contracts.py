@@ -81,6 +81,7 @@ class ChallengeDefinition:
     sequence_index: int = NOT_IN_SEQUENCE
     sequence_total: int = NOT_IN_SEQUENCE
     max_failed_tests_for_s: int | None = None
+    walkthrough: tuple[tuple[str | None, dict[str, str]], ...] = ()
 
     @property
     def effective_reward_mentors(self) -> tuple[str, ...]:

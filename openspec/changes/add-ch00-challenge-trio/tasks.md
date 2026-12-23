@@ -16,6 +16,8 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] 1.4 Telas dos desafios 2 e 3 (1 tela por arquivo) + traduções de UI **[screen]** — `laptop_loop_challenge.rpy`, `laptop_debug_challenge.rpy`; cabeçalho e card extraídos (`dj_challenge_header`, `dj_mentor_card`, `dj_challenge_helpers`)
 - [ ] 1.5 Pontes de diálogo entre desafios, revisadas pelo `narrative-designer` **[script]** — pontes do rascunho já no `ch00_prologue.rpy` (Lia sem sprite `blush`: usa `neutral`); falta a revisão do `narrative-designer`
 - [x] 1.6 Doc-Sync da duração (~20 min) e do Arco 1 com POO nos specs vivos **[docs]**
+- [x] 1.7 Passo a passo da Lia (depois da Dica 3 + 1 teste reprovado) nos 3 desafios **[eng][screen]** — `ChallengeSessionBase` (`can_open_walkthrough`, `open/next/previous/close_walkthrough`), `ChallengeDefinition.walkthrough`, botões no `dj_mentor_card`, testes em `TestLiaWalkthrough`
+- [ ] 1.8 Tela do desafio 3 trava no primeiro desenho (achado na sonda de screenshots) **[screen]** — investigar `laptop_debug_challenge.rpy`
 
 ## Fechamento
 - [ ] 2.1 QA Gate completo + Save/Load e rollback entre os 3 desafios — QA Gate APROVADO (com `renpy lint`); falta o teste manual de Save/Load e rollback

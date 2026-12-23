@@ -192,6 +192,45 @@ _ERROR_MENTOR_DISPATCH: dict[str, tuple[str, str]] = {
     FEEDBACK_PASS_B: (MENTOR_LIA, EXPR_GRIN),
 }
 
+# Lia's step-by-step reasoning (unlocked after hint 3 + a failed test). Step: (focus line or None, text).
+WALKTHROUGH_STEPS: tuple[tuple[str | None, dict[str, str]], ...] = (
+    (None, {
+        LANG_PT_BR: (
+            "Lia: Passo 1 — o nome é uma promessa: `count_ssr` "
+            "conta SSR, `sell_total` soma o ouro do que vende."
+        ),
+        LANG_EN: (
+            "Lia: Step 1 — a name is a promise: `count_ssr` counts "
+            "SSR, `sell_total` sums the gold of what is sold."
+        ),
+        LANG_JA: "リア：ステップ1、名前は約束。`count_ssr` はSSRを数え、`sell_total` は売る金貨を足す。",
+    }),
+    (LINE_COUNT_CONDITION, {
+        LANG_PT_BR: 'Lia: Passo 2 — em `count_ssr`, o `if` compara com qual raridade? Tem que ser `"SSR"`.',
+        LANG_EN: 'Lia: Step 2 — in `count_ssr`, which rarity does the `if` check? It has to be `"SSR"`.',
+        LANG_JA: 'リア：ステップ2、`count_ssr` の `if` はどのレア？`"SSR"` じゃないとダメ。',
+    }),
+    (LINE_SELL_RETURN, {
+        LANG_PT_BR: (
+            "Lia: Passo 3 — em `sell_total`, o `return` está dentro "
+            "do `for`: para no 1º item. Joga ele pra depois."
+        ),
+        LANG_EN: "Lia: Step 3 — in `sell_total`, `return` sits inside the `for`: it stops at item 1. Move it after.",
+        LANG_JA: "リア：ステップ3、`sell_total` の `return` が `for` の中。1個目で止まるから外へ。",
+    }),
+    (None, {
+        LANG_PT_BR: (
+            "Lia: Passo 4 — o resto já cumpre a promessa. Roda "
+            "os testes: cada caso verde é uma promessa mantida!"
+        ),
+        LANG_EN: (
+            "Lia: Step 4 — the other lines already keep their promise. "
+            "Run the tests: every green case is a promise kept!"
+        ),
+        LANG_JA: "リア：ステップ4、残りはもう大丈夫。テストして！緑は守られた約束だよ！",
+    }),
+)
+
 FIX_FUNCTIONS_DEFINITION = ChallengeDefinition(
     challenge_id=CHALLENGE_ID_FIX_FUNCTIONS,
     arc=ARC_INDEX_CH00,
@@ -265,7 +304,9 @@ FIX_FUNCTIONS_DEFINITION = ChallengeDefinition(
     sequence_index=SEQUENCE_INDEX_FIX_FUNCTIONS,
     sequence_total=CH00_SEQUENCE_TOTAL,
     max_failed_tests_for_s=CH00_MAX_FAILED_TESTS_FOR_S,
+    walkthrough=WALKTHROUGH_STEPS,
 )
+
 
 _PRETEST_MESSAGE: dict[str, str] = {
     LANG_PT_BR: (
@@ -582,7 +623,10 @@ class FixFunctionsSession(ChallengeSessionBase):
 
     @property
     def hint_line_ids(self) -> tuple[str, ...]:
-        """Bug lines highlighted in the gutter once hint 2 (or 3) has been unlocked."""
+        """Lines highlighted in the gutter: Lia's walkthrough focus, or the bug lines after hint 2."""
+        if self.showing_walkthrough:
+            focus_id = self.walkthrough_focus_id
+            return (focus_id,) if focus_id else ()
         if self.max_hint_tier < HINT_TIER_SHOWS_BUG_LINES:
             return ()
         return BUG_LINES

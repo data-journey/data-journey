@@ -15,7 +15,7 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.backpack_filter_engine import CH00_DEFINITION
+from engines.backpack_filter_engine import CH00_DEFINITION, BackpackFilterSession
 from engines.base import MAX_HINT_TIER
 from engines.code_display import escape_renpy_text, highlight_code_line, inline_code_markup
 from engines.contracts import (
@@ -495,3 +495,74 @@ class TestTrioRegistration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLiaWalkthrough(unittest.TestCase):
+    """Lia's step-by-step reasoning: unlocked only after hint 3 plus a failed test, in all 3 challenges."""
+
+    def _sessions(self):
+        return (BackpackFilterSession(), LoopSumSession(), FixFunctionsSession())
+
+    def _unlock(self, session):
+        for _ in range(MAX_HINT_TIER):
+            session.request_hint()
+        session.reset_draft()
+        session.run_tests()
+
+    def test_locked_until_final_hint_and_a_failed_test(self):
+        for session in self._sessions():
+            session.run_tests()
+            self.assertFalse(session.can_open_walkthrough)
+            for _ in range(MAX_HINT_TIER):
+                session.request_hint()
+            self.assertFalse(session.can_open_walkthrough)
+            session.open_walkthrough()
+            self.assertFalse(session.showing_walkthrough)
+            session.run_tests()
+            self.assertTrue(session.can_open_walkthrough)
+
+    def test_steps_are_localized_and_lia_explains(self):
+        for definition in (CH00_DEFINITION, LOOP_SUM_DEFINITION, FIX_FUNCTIONS_DEFINITION):
+            self.assertGreaterEqual(len(definition.walkthrough), MAX_HINT_TIER)
+            for _focus, text in definition.walkthrough:
+                self.assertEqual(set(text), {LANG_PT_BR, LANG_EN, LANG_JA})
+        for session in self._sessions():
+            self._unlock(session)
+            session.open_walkthrough()
+            mentor_id, _expression, message = session.active_mentor_panel(LANG_EN)
+            self.assertEqual(mentor_id, MENTOR_LIA)
+            self.assertTrue(message.startswith("Lia: Step 1"))
+
+    def test_navigation_closes_after_last_step_and_keeps_rank(self):
+        for session in self._sessions():
+            self._unlock(session)
+            hint_tier = session.max_hint_tier
+            session.open_walkthrough()
+            session.previous_walkthrough_step()
+            self.assertEqual(session.walkthrough_step, 0)
+            for _ in range(session.walkthrough_total):
+                session.next_walkthrough_step()
+            self.assertFalse(session.showing_walkthrough)
+            self.assertEqual(session.max_hint_tier, hint_tier)
+
+    def test_focus_drives_the_existing_highlights(self):
+        loop_session = LoopSumSession()
+        self._unlock(loop_session)
+        loop_session.open_walkthrough()
+        self.assertEqual(loop_session.hint_target_slot_id, LOOP_SUM_DEFINITION.walkthrough[0][0])
+        fix_session = FixFunctionsSession()
+        self._unlock(fix_session)
+        fix_session.open_walkthrough()
+        self.assertEqual(fix_session.hint_line_ids, ())
+        fix_session.next_walkthrough_step()
+        self.assertEqual(fix_session.hint_line_ids, (LINE_COUNT_CONDITION,))
+
+    def test_hint_or_new_test_closes_walkthrough(self):
+        session = LoopSumSession()
+        self._unlock(session)
+        session.open_walkthrough()
+        session.request_hint()
+        self.assertFalse(session.showing_walkthrough)
+        session.open_walkthrough()
+        session.run_tests()
+        self.assertFalse(session.showing_walkthrough)

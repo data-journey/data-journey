@@ -548,3 +548,23 @@ translate japanese strings:
 
     old "TOTAL DEVOLVIDO"
     new "返した合計"
+
+    # Passo a passo da Lia (depois da Dica 3 + 1 teste errado)
+    old "PASSO [walkthrough_no]/[walkthrough_total]"
+    new "ステップ [walkthrough_no]/[walkthrough_total]"
+
+    old "◀ Voltar"
+    new "◀ 戻る"
+
+    old "Próximo ▶"
+    new "次へ ▶"
+
+    old "Entendi ✓"
+    new "わかった ✓"
+
+    old "Lia, me explica o raciocínio"
+    new "リア、考え方を教えて"
+
+    old "Lia explica passo a passo como pensar para acertar"
+    new "リアが正解への考え方を一歩ずつ説明する"
+

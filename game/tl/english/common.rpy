@@ -548,3 +548,23 @@ translate english strings:
 
     old "TOTAL DEVOLVIDO"
     new "RETURNED TOTAL"
+
+    # Passo a passo da Lia (depois da Dica 3 + 1 teste errado)
+    old "PASSO [walkthrough_no]/[walkthrough_total]"
+    new "STEP [walkthrough_no]/[walkthrough_total]"
+
+    old "◀ Voltar"
+    new "◀ Back"
+
+    old "Próximo ▶"
+    new "Next ▶"
+
+    old "Entendi ✓"
+    new "Got it ✓"
+
+    old "Lia, me explica o raciocínio"
+    new "Lia, walk me through it"
+
+    old "Lia explica passo a passo como pensar para acertar"
+    new "Lia explains, step by step, how to think it through"
+

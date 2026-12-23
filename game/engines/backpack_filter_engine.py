@@ -146,6 +146,30 @@ _STRUCTURAL_BLOCKERS: tuple[str, ...] = (ERR_EMPTY_RULES, ERR_INVALID_RULE)
 SEQUENCE_INDEX_BACKPACK_FILTER = 1
 CH00_SEQUENCE_TOTAL = 3
 
+# Lia's step-by-step reasoning (unlocked after hint 3 + a failed test). Step: (focus id or None, text).
+WALKTHROUGH_STEPS: tuple[tuple[str | None, dict[str, str]], ...] = (
+    (None, {
+        LANG_PT_BR: "Lia: Passo 1 — pergunta o que NUNCA pode acontecer. Vender o SSR! Então ele é a Regra 1.",
+        LANG_EN: "Lia: Step 1 — ask what must NEVER happen. Selling the SSR! So it becomes Rule 1.",
+        LANG_JA: "リア：ステップ1、絶対ダメなことは？SSRを売ること！だからルール1にする。",
+    }),
+    (None, {
+        LANG_PT_BR: "Lia: Passo 2 — o código lê de cima pra baixo e para na primeira regra que bate. Proteção no topo!",
+        LANG_EN: "Lia: Step 2 — code reads top to bottom and stops at the first rule that matches. Guard goes on top!",
+        LANG_JA: "リア：ステップ2、コードは上から読んで最初に合うルールで止まる。守りは一番上！",
+    }),
+    (None, {
+        LANG_PT_BR: 'Lia: Passo 3 — R e SR têm o mesmo destino, KEEP. Cabem numa condição só: `rarity in ("R", "SR")`.',
+        LANG_EN: 'Lia: Step 3 — R and SR share one fate, KEEP. One condition fits both: `rarity in ("R", "SR")`.',
+        LANG_JA: 'リア：ステップ3、RとSRは同じKEEP。条件ひとつでOK：`rarity in ("R", "SR")`',
+    }),
+    (None, {
+        LANG_PT_BR: "Lia: Passo 4 — quem não bateu em nada é o C: cai no `ELSE` e vira SELL. Monta e testa!",
+        LANG_EN: "Lia: Step 4 — whatever matched nothing is C: it falls to `ELSE` and becomes SELL. Build it and test!",
+        LANG_JA: "リア：ステップ4、どれにも合わないのはC。`ELSE` でSELLにする。組んでテスト！",
+    }),
+)
+
 CH00_DEFINITION = ChallengeDefinition(
     challenge_id=CHALLENGE_ID_CH00,
     arc=ARC_INDEX_CH00,
@@ -223,7 +247,9 @@ CH00_DEFINITION = ChallengeDefinition(
     reward_mentors=(MENTOR_YARA, MENTOR_LIA),
     sequence_index=SEQUENCE_INDEX_BACKPACK_FILTER,
     sequence_total=CH00_SEQUENCE_TOTAL,
+    walkthrough=WALKTHROUGH_STEPS,
 )
+
 
 _FEEDBACK_MESSAGES: dict[str, dict[str, str]] = {
     ERR_EMPTY_RULES: {
