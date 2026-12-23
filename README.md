@@ -1,5 +1,7 @@
 # Data Journey
 
+![Data Journey — Cover Art](art/promo/cover.png)
+
 > **Visual Novel educativa de comédia e romance *slice-of-life* inspirada na série *Guia Mangá*** — aprenda Engenharia de Dados na prática dentro da **PixelNeko Studios**, usando datasets do RPG Gacha **Starlight Chronicles** (Algoritmos → Python → SQL → DuckDB → APIs → Workflows/DAGs → PySpark).
 
 - **Engine:** Ren'Py 8.x (Python 3 embutido + Screen Language)
