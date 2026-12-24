@@ -12,6 +12,7 @@ from engines.core.walkthrough import WALKTHROUGH_MENTOR
 from engines.screenplay.ui_labels import BLOCKER_FAILING, BLOCKER_NOT_TESTED, BLOCKER_UNTESTED_EDITS
 
 if TYPE_CHECKING:
+    from engines.core.contracts import ChallengeResult
     from engines.core.session_base import ChallengeSessionBase
 
 PANEL_TONE_NEUTRAL = "neutral"
@@ -53,10 +54,17 @@ class MentorPanel:
             return mentor_id, expression, session.engine.get_hint(session.max_hint_tier, language)
         if session.last_result is not None:
             result = session.last_result
-            return result.mentor_id, result.mentor_expression, result.feedback_message
+            return result.mentor_id, result.mentor_expression, self._reaction_text(result, language)
         definition = session.engine.definition
         mentor_id, expression = definition.pretest_mentor
         return mentor_id, expression, resolve_localized(definition.pretest_message, language)
+
+    @staticmethod
+    def _reaction_text(result: "ChallengeResult", language: str | None) -> str:
+        """The test reaction in the current language (old results carry only the resolved line)."""
+        if result.feedback_texts is None:
+            return result.feedback_message
+        return resolve_localized(result.feedback_texts, language)
 
     @property
     def tone(self) -> str:

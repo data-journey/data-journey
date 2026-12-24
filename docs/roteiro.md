@@ -30,7 +30,17 @@ Não escreva o nome de quem fala nem "Passo 2 —" no texto: as peças geram iss
 ```python
 LOOP_SUM = ChallengeLines(
     title=line(pt_br="Quanto Rende a Venda?", en="How Much Does It Sell For?", ja="売ればいくら？"),
-    prompt=line(pt_br="Monte `sell_total(items)` …", en="…", ja="…"),
+    # Enunciado: sempre 3 linhas (\n) — a situação, "Resultado certo: …" e o que fazer na tela.
+    prompt=line(pt_br="O financeiro quer…\nResultado certo: `sell_total(items)` devolve 35.\nTroque os ajustes…", en="…", ja="…"),
+    # Cartão de Missão (abre sozinho na 1ª entrada; botão "Missão" reabre). A tabela da mochila
+    # e o resultado esperado vêm do motor (`briefing_column` / `expected_lines`), nunca daqui.
+    briefing=briefing(
+        situation=line(pt_br="Ninguém soma 200 mil mochilas na mão!…", en="…", ja="…"),
+        concept=line(pt_br="O `for item in items:` roda o bloco…", en="…", ja="…"),  # 2–3 linhas
+        example="total = 0\nfor coin in [3, 4]:\n    total += coin",  # mini-exemplo que não entrega a resposta
+        controls=line(pt_br="◀ ▶ troca a opção…", en="…", ja="…"),
+        note_id=NOTE_LOOP_ACCUMULATOR,  # nota do Caderno ("Ver no Caderno")
+    ),
     pretest=say(MENTOR_LIA, pt_br="Já deixei a função montada…", en="…", ja="…"),  # antes do 1º teste
     hints={
         1: say(MENTOR_LIA, …),   # dica 1: o conceito
@@ -94,6 +104,7 @@ Cuidados:
        pretest_mentor=(MENTOR_LIA, EXPR_EXPLAINING),
        pretest_message=MEU_DESAFIO.pretest,
        walkthrough=MEU_DESAFIO.walkthrough,
+       briefing=MEU_DESAFIO.briefing,
    )
    # e na variante (ou no atributo do motor): feedback_messages=MEU_DESAFIO.feedback
    ```

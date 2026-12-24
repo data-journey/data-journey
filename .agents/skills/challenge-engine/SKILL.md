@@ -59,7 +59,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Registrar conclusão / replay | `record_challenge_completion` | `game/state/player_state.rpy` |
 | Visual da tela | `use dj_challenge_header(...)` + `use dj_mentor_card(...)`; helpers de status/moldura/ATL; estilos `dj_btn_*`, `DJ_*` | `game/screens/dj_challenge_header.rpy`, `dj_mentor_card.rpy`, `dj_challenge_helpers.rpy`, `game/gui.rpy` |
 | Fatos comuns do Cap. 0 (arco, tamanho da sequência, limite do S) | `ARC_INDEX_CH00`, `CH00_SEQUENCE_TOTAL`, `CH00_MAX_FAILED_TESTS_FOR_S` | `game/engines/challenges/shared/chapter_00.py` |
-| Teoria antes do desafio | `call dj_run_manga_panel(note_id)` + `GlossaryCatalog`; a tela usa `MangaDeckSession` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py`, `game/engines/manga_guide/deck_session.py` |
+| Teoria antes do desafio | `call dj_run_manga_panel(note_id)` + `GlossaryCatalog`; a tela usa `MangaDeckSession` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py` (catálogo), `glossary_model.py` (ids + tipos), `glossary_ch00.py` (verbetes do capítulo), `game/engines/manga_guide/deck_session.py` |
 
 ## 2.1 Onde cada coisa mora (organização de `game/engines/`)
 

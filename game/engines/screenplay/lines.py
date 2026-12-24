@@ -12,7 +12,7 @@ They all return the plain `{lang: text}` dicts (and `(focus, text)` tuples) the 
 
 from dataclasses import dataclass, field
 
-from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, LocalizedText, WalkthroughSteps
+from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, ChallengeBriefing, LocalizedText, WalkthroughSteps
 from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
 from engines.core.walkthrough import WALKTHROUGH_MENTOR
 
@@ -66,6 +66,13 @@ def walkthrough(*steps: Step) -> WalkthroughSteps:
     )
 
 
+def briefing(
+    *, situation: LocalizedText, concept: LocalizedText, example: str, controls: LocalizedText, note_id: str | None
+) -> ChallengeBriefing:
+    """The fixed texts of a challenge's Mission Card (the engine adds the backpack table and the answer)."""
+    return ChallengeBriefing(situation=situation, concept=concept, example=example, controls=controls, note_id=note_id)
+
+
 @dataclass(frozen=True)
 class ChallengeLines:
     """Every text of one challenge, in screen order: the challenge's `content.py` only plugs these in."""
@@ -76,3 +83,4 @@ class ChallengeLines:
     hints: dict[int, LocalizedText]
     walkthrough: WalkthroughSteps
     feedback: dict[str, LocalizedText] = field(default_factory=dict)
+    briefing: ChallengeBriefing | None = None

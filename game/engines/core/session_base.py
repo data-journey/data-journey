@@ -29,6 +29,7 @@ from engines.core.contracts import (
 )
 from engines.core.mentor_panel import MentorPanel
 from engines.core.mentors import HINT_MENTOR_DISPATCH
+from engines.core.mission_briefing import MissionBriefing, build_mission_briefing
 from engines.core.result_table import ResultTable
 from engines.core.run_state import RESULT_ON_SCREEN_STATES, RunState
 from engines.core.walkthrough import Walkthrough
@@ -60,6 +61,20 @@ class ChallengeSessionBase(ABC):
         self.walkthrough = Walkthrough(engine.definition.walkthrough)
         self.mentor_panel = MentorPanel(self)
         self.results = ResultTable(self)
+
+    # Class default, so sessions restored from older saves start with no cache.
+    _mission_briefings: dict[str | None, MissionBriefing] | None = None
+
+    def mission_briefing(self, language: str | None = DEFAULT_LANGUAGE) -> MissionBriefing:
+        """The Mission Card (read-only: opening it never touches attempts, hints or Mastery).
+
+        Built once per language: the screen reads it on every redraw.
+        """
+        if self._mission_briefings is None:
+            self._mission_briefings = {}
+        if language not in self._mission_briefings:
+            self._mission_briefings[language] = build_mission_briefing(self.engine, language)
+        return self._mission_briefings[language]
 
     # Hooks each challenge implements -------------------------------------------------
     @abstractmethod

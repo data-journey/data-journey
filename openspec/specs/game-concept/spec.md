@@ -73,6 +73,13 @@ O planejamento DEVE respeitar as restrições reais de produção para manter o 
 - **Estratégia de arte:** Placeholders padronizados na Pré-Produção e Vertical Slice; assets definitivos estilo mangá produzidos com ferramentas acessíveis sem exigir desenho manual (VRoid Studio / Mannequin / Krita / Figma / packs licenciados / IA consistente).
 - **Estratégia de localização e vozes:**
   - Arquitetura multi-idioma (`_("...")`, `game/tl/english/`, `game/tl/japanese/`, fonte CJK+Latin e `config.auto_voice`) configurada desde o Dia 1 para evitar retrabalho;
+  - **Regras de padronização de idioma (2026-12-23):**
+    - O PT-BR é o idioma base (`None`), e `game/tl/None/renpy_common.rpy` traduz para PT-BR as janelas internas do Ren'Py que o jogador vê (confirmações, save/load, acessibilidade, avisos). O mesmo vale para JA em `game/tl/japanese/renpy_common.rpy`. Console e ferramentas de dev ficam em inglês.
+    - `_("...")` só marca texto exibido inteiro. Texto formatado em Python (`%`, `.format`) usa `__("...")`. Um `[var]` que guarda um `_()` usa `[var!t]`. Uma tela com `substitute False` recebe o texto já traduzido (ex.: `get_mentor_display_name`). O `tools/translation_check.py` barra `_("...") %`.
+    - Os motores guardam o texto nos 3 idiomas e só escolhem o idioma na hora de exibir (ex.: `ChallengeResult.feedback_texts`).
+    - **Em inglês em todos os idiomas, de propósito:** os tokens de código, os rótulos de status de teste (`PASS`, `FAIL`, `SKIPPED`, `PENDING`) e os nomes dos itens do dataset canônico (`item_name`, ex.: "Astral Dragon Blade"). Os contadores ("3/5 passaram") são traduzidos.
+    - **Nomes das mentoras:** em katakana no JA (ヤラ, リア) em todas as telas e falas, iguais aos `SPEAKER_TAGS`. A regra é coberta por `tests/test_localization_coverage.py`.
+    - Termos de bastidor ("Toast", "Vertical Slice") não aparecem para o jogador.
   - Nos protótipos e Vertical Slice, utilizar clipes curtos de reação ou vozes sintéticas japonesas gratuitas/licenciadas (ex.: **VOICEVOX** com créditos), deixando gravação/dublagem integral final apenas **após o congelamento do roteiro** na Fase 4 (regra de estúdio para não desperdiçar gravações com falas alteradas).
 - **Estratégia técnica:** Zero dependências pesadas para o jogador (sem Java/JVM, Docker ou banco externo); tudo roda embutido no Python 3 do Ren'Py (`sqlite3`/camada DuckDB, mock HTTP offline, simuladores didáticos de DAG e PySpark).
 - **Modelo de distribuição e licenciamento dual:**
@@ -164,6 +171,8 @@ Critérios validados:
 - **2026-12-22:** Incorporadas as **4 Camadas de Profundidade Macro (Arcos 1–6 — meta de 10–15+ horas)** no OpenSpec: Rotina de Escritório (`office-life-hub`: NekoSlack + Calendário 6 Semanas + Mapa da PixelNeko), Estação de Trabalho em 4 Abas com dados sujos reais e Medidor de Saúde do Servidor, Trama do Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles*, e arcos emocionais profundos para Yara e Lia — preservando o Capítulo 0 enxuto como Prólogo / Vertical Slice.
 - **2026-12-22:** Auditoria final da Fase 1 concluída e sincronizada: definidos **Licenciamento Dual** (código/motores Apache 2.0 vs. roteiro/arte/áudio original Todos os Direitos Reservados), **3 Marcos Públicos** (`M1` Demo Cap. 0 gratuita no itch.io → `M2` Temporada 1 / Early Access Arcos 0–2 → `M3` v1.0), **USP vs. concorrentes**, **#1 Fun Risk com métricas de playtest**, **conformidade legal de lojas (IA/VOICEVOX)** e **requisitos base de acessibilidade e controles**.
 - **2026-12-23:** Aprovado o **trio de desafios do Notebook no Cap. 0** (`IF/ELSE` → laço `for` → consertar 1–2 funções Python reais por clique, sem digitação), com o prólogo passando para **~20 min**; orientação a objetos fica para o Arco 1. Implementação liberada pelo criador no mesmo dia (antes do Gate 3A), na mudança `add-ch00-challenge-trio`; Rank S dos desafios 2 e 3 exige ≤ 5 testes reprovados.
+
+- **2026-12-23:** Padronização de idioma aprovada: janelas internas do Ren'Py traduzidas antes do *script freeze* (é UI, não roteiro), nomes de item e status de teste mantidos em inglês, nomes das mentoras em katakana no JA, contador de testes traduzido e jargão de bastidor removido da UI.
 
 #### Scenario: Aprovação do Gate 1 para iniciar a Pré-Produção Técnica
 - **GIVEN** que todos os 3 critérios de saída da Fase 1 estão preenchidos e sincronizados no OpenSpec

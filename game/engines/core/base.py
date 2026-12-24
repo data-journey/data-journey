@@ -6,7 +6,7 @@ screens thin and avoiding monolithic if/elif dispatch scripts.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from engines.core.contracts import (
     DEFAULT_LANGUAGE,
@@ -21,6 +21,9 @@ from engines.core.contracts import (
     resolve_localized,
 )
 from engines.progression.services.mastery import compute_mastery_rank, pass_feedback_key
+
+if TYPE_CHECKING:
+    from engines.core.mission_briefing import BriefingColumn
 
 
 class BaseChallengeEngine(ABC):
@@ -65,6 +68,15 @@ class BaseChallengeEngine(ABC):
         """Return the localized challenge instructions."""
         return resolve_localized(self.definition.prompt, language)
 
+    # Mission Card hooks: what the backpack table shows before the first test ------------
+    def briefing_column(self, language: str | None = DEFAULT_LANGUAGE) -> "BriefingColumn | None":
+        """The card's "expected" column (header + one value per item), or None when it has none."""
+        return None
+
+    def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+        """Right answer in words, one line each (ex.: "sell_total(items) → 35")."""
+        return ()
+
     def get_hint(self, tier: int, language: str | None = DEFAULT_LANGUAGE) -> str:
         """Return the localized progressive hint clamped to [MIN_HINT_TIER, MAX_HINT_TIER]."""
         clamped_tier = min(MAX_HINT_TIER, max(MIN_HINT_TIER, int(tier)))
@@ -81,6 +93,7 @@ class BaseChallengeEngine(ABC):
             mentor_id=mentor_id,
             mentor_expression=expression,
             feedback_message=resolve_localized(self.feedback_messages[error_code], language),
+            feedback_texts=self.feedback_messages[error_code],
         )
 
     def _success(self, rows: list[ResultRow], max_hint_tier: int, language: str) -> ChallengeResult:
@@ -99,6 +112,7 @@ class BaseChallengeEngine(ABC):
             mentor_expression=expression,
             feedback_message=resolve_localized(self.feedback_messages[feedback_key], language),
             mastery_rank=mastery_rank,
+            feedback_texts=self.feedback_messages[feedback_key],
         )
 
 

@@ -100,8 +100,8 @@ translate english strings:
     old "Slot vazio"
     new "Empty slot"
 
-    old "EDIÇÃO VERTICAL SLICE • CAPÍTULO 0"
-    new "VERTICAL SLICE EDITION • CHAPTER 0"
+    old "VERSÃO DE DEMONSTRAÇÃO • CAPÍTULO 0"
+    new "DEMO EDITION • CHAPTER 0"
 
     old "Nunca Venda Seu SSR!"
     new "Never Sell Your SSR!"
@@ -305,11 +305,11 @@ translate english strings:
     old "Desligado"
     new "Off"
 
-    old "Toast de Afinidade (+N ♪): [toast_state]"
-    new "Affinity Toast (+N ♪): [toast_state]"
+    old "Aviso de Afinidade (+N ♪): [toast_state!t]"
+    new "Affinity Pop-up (+N ♪): [toast_state!t]"
 
-    old "Reduzir Movimento: [motion_state]"
-    new "Reduce Motion: [motion_state]"
+    old "Reduzir Movimento: [motion_state!t]"
+    new "Reduce Motion: [motion_state!t]"
 
     old "FIM DO CAPÍTULO 0"
     new "END OF CHAPTER 0"
@@ -608,3 +608,53 @@ translate english strings:
     old "Treino"
     new "Training"
 
+    # game/state/player_state.rpy — nomes das mentoras (iguais aos SPEAKER_TAGS do roteiro)
+    old "Yara"
+    new "Yara"
+
+    old "Lia"
+    new "Lia"
+
+    old "DBA"
+    new "DBA"
+
+    old "Analytics"
+    new "Analytics"
+
+    # game/screens/laptop_*_challenge.rpy — contador de testes
+    old "[session.results.passed_count]/[total_rows] passaram"
+    new "[session.results.passed_count]/[total_rows] passed"
+
+    old "[session.results.passed_count]/[session.results.case_count] passaram"
+    new "[session.results.passed_count]/[session.results.case_count] passed"
+
+    # game/screens/dj_mission_card.rpy + botão Missão do dj_challenge_header
+    old "Missão"
+    new "Mission"
+
+    old "Reabrir o Cartão de Missão"
+    new "Reopen the Mission Card"
+
+    old "NekoSlack"
+    new "NekoSlack"
+
+    old "DM com [mentor_name]"
+    new "DM with [mentor_name]"
+
+    old "Anexo: mochila.csv"
+    new "Attachment: mochila.csv"
+
+    old "Conceito"
+    new "Concept"
+
+    old "Ver no Caderno"
+    new "See in the Notebook"
+
+    old "Resultado esperado"
+    new "Expected result"
+
+    old "Controles"
+    new "Controls"
+
+    old "Entendi, abrir o código ▶"
+    new "Got it, open the code ▶"

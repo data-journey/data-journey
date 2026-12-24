@@ -69,7 +69,7 @@ screen vn_hud():
                         spacing 12
 
                         for mentor_id in known_mentors:
-                            $ mentor_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
+                            $ mentor_name = get_mentor_display_name(mentor_id)
                             $ mentor_rank = get_mentor_rank(mentor_id)
                             frame:
                                 background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=1)

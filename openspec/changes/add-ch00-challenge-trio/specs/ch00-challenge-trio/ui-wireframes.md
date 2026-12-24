@@ -24,7 +24,7 @@ As telas 2 e 3 copiam o **esqueleto exato** da tela 1, para que trocar de desafi
 | Esc | fecha só no replay | igual (tela 3: antes fecha o seletor, seção 4.4) |
 | Rollback | `key "rollback"`/`"rollforward"` → `NullAction()` | igual |
 
-**Orçamento vertical do corpo:** barra superior = 16 + 47 (linha de botões) + 10 + enunciado (32 por linha) + 16 = **121 px (1 linha) / 153 px (2 linhas)**. Corpo = 1032 − 16 − barra = **895 / 863 px**. Miolo da coluna esquerda (menos padding 18+18) = **859 / 827 px**. Todas as contas abaixo cabem em **827 px** (pior caso, enunciado com 2 linhas em PT-BR). Enunciado com 3 linhas é proibido (limite de texto na seção 7).
+**Orçamento vertical do corpo:** barra superior = 16 + 47 (linha de botões) + 10 + enunciado (32 por linha) + 16 = **121 px (1 linha) / 153 px (2 linhas)**. Corpo = 1032 − 16 − barra = **895 / 863 px**. Miolo da coluna esquerda (menos padding 18+18) = **859 / 827 px**. Todas as contas abaixo cabem em **827 px** (pior caso, enunciado com 2 linhas em PT-BR). ~~Enunciado com 3 linhas é proibido~~ **Revisto em 2026-12-23 (`add-challenge-mission-briefing`):** o enunciado passa a ter sempre 3 linhas (barra 185 px, miolo 795 px). O orçamento definitivo das colunas será refeito na moldura PixelNeko OS (`add-notebook-os-frame`, tarefa 1.1).
 
 ### 1.1 Peças compartilhadas (extrair na implementação)
 Para não triplicar ~150 linhas de `.rpy`, as partes iguais viram sub-telas usadas com `use`, cada uma no seu arquivo:

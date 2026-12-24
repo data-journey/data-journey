@@ -156,7 +156,7 @@ class TotalSummary:
     status: str
 
 
-CODE_DEF = "def sell_total(items):"
+FUNCTION_SIGNATURE = "sell_total(items)"
 CODE_FOR = code_line(1, "for item in items:")
 CODE_INIT = "total = 0"
 CODE_RETURN = "return total"
