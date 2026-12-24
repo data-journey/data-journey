@@ -100,8 +100,8 @@ translate japanese strings:
     old "Slot vazio"
     new "空きスロット"
 
-    old "EDIÇÃO VERTICAL SLICE • CAPÍTULO 0"
-    new "バーティカルスライス版 • 第0章"
+    old "VERSÃO DE DEMONSTRAÇÃO • CAPÍTULO 0"
+    new "体験版 • 第0章"
 
     old "Nunca Venda Seu SSR!"
     new "SSRは絶対売るな！"
@@ -224,7 +224,7 @@ translate japanese strings:
     new "この課題で獲得済みの好感度：+[c_awarded] / [c_cap]（重複獲得防止）"
 
     old "RANK [c_rank]"
-    new "RANK [c_rank]"
+    new "ランク [c_rank]"
 
     old "Rejogar"
     new "リプレイ"
@@ -236,7 +236,7 @@ translate japanese strings:
     new "ヒント 2/3"
 
     old "Dica 3/3 (Rank B)"
-    new "ヒント 3/3 (Rank B)"
+    new "ヒント 3/3（ランクB）"
 
     old "Rever Dica 3/3"
     new "ヒント 3/3 を再確認"
@@ -284,7 +284,7 @@ translate japanese strings:
     new "ヒント [session.max_hint_tier]/3"
 
     old "Maestria atual: RANK [session.last_result.mastery_rank]"
-    new "現在のマスタリー：RANK [session.last_result.mastery_rank]"
+    new "現在のマスタリー：ランク [session.last_result.mastery_rank]"
 
     old "Concluir Replay ✓"
     new "リプレイ完了 ✓"
@@ -305,11 +305,11 @@ translate japanese strings:
     old "Desligado"
     new "オフ"
 
-    old "Toast de Afinidade (+N ♪): [toast_state]"
-    new "好感度トースト（+N ♪）：[toast_state]"
+    old "Aviso de Afinidade (+N ♪): [toast_state!t]"
+    new "好感度の通知（+N ♪）：[toast_state!t]"
 
-    old "Reduzir Movimento: [motion_state]"
-    new "モーション軽減：[motion_state]"
+    old "Reduzir Movimento: [motion_state!t]"
+    new "モーション軽減：[motion_state!t]"
 
     old "FIM DO CAPÍTULO 0"
     new "第0章 完"
@@ -380,7 +380,7 @@ translate japanese strings:
     new "体験版クリア • 第0章 完"
 
     old "MAESTRIA TÉCNICA"
-    new "テクニカルマスタリー"
+    new "SSRは絶対売るな！"
 
     old "RANK [live_rank]"
     new "ランク [live_rank]"
@@ -608,3 +608,53 @@ translate japanese strings:
     old "Treino"
     new "トレーニング"
 
+    # game/state/player_state.rpy — nomes das mentoras (iguais aos SPEAKER_TAGS do roteiro)
+    old "Yara"
+    new "ヤラ"
+
+    old "Lia"
+    new "リア"
+
+    old "DBA"
+    new "DBA"
+
+    old "Analytics"
+    new "アナリティクス"
+
+    # game/screens/laptop_*_challenge.rpy — contador de testes
+    old "[session.results.passed_count]/[total_rows] passaram"
+    new "[session.results.passed_count]/[total_rows] 合格"
+
+    old "[session.results.passed_count]/[session.results.case_count] passaram"
+    new "[session.results.passed_count]/[session.results.case_count] 合格"
+
+    # game/screens/dj_mission_card.rpy + botão Missão do dj_challenge_header
+    old "Missão"
+    new "ミッション"
+
+    old "Reabrir o Cartão de Missão"
+    new "ミッションカードをもう一度開く"
+
+    old "NekoSlack"
+    new "NekoSlack"
+
+    old "DM com [mentor_name]"
+    new "[mentor_name]とのDM"
+
+    old "Anexo: mochila.csv"
+    new "添付：mochila.csv"
+
+    old "Conceito"
+    new "コンセプト"
+
+    old "Ver no Caderno"
+    new "ノートで見る"
+
+    old "Resultado esperado"
+    new "期待する結果"
+
+    old "Controles"
+    new "操作"
+
+    old "Entendi, abrir o código ▶"
+    new "わかった、コードを開く ▶"

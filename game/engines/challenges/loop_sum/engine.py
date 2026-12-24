@@ -4,6 +4,8 @@ from typing import Any
 
 from engines.challenges.loop_sum.content import LOOP_SUM_VARIANT
 from engines.challenges.loop_sum.rules import (
+    ENTERED_NO,
+    ENTERED_YES,
     ERR_INVALID_DRAFT,
     LoopRow,
     TraceStep,
@@ -23,8 +25,9 @@ from engines.core.contracts import (
     normalize_language,
     resolve_localized,
 )
+from engines.core.mission_briefing import BriefingColumn
 from engines.data.datasets import KEY_ITEM_NAME, KEY_RARITY
-from engines.screenplay.ui_labels import ENTERED_LABELS
+from engines.screenplay.ui_labels import BRIEFING_HEADER_ENTERS, ENTERED_LABELS, LOOP_EXPECTED_TOTAL
 
 NOT_RUN_YET = ""
 
@@ -40,6 +43,20 @@ class LoopSumEngine(BaseChallengeEngine):
         self.pass_mentors = variant.pass_mentors
         self.items: tuple[dict[str, Any], ...] = tuple(items) if items is not None else variant.items
         self._expected_trace, self.expected_total = simulate_sell_total(variant.correct_draft, self.items)
+
+    def briefing_column(self, language: str | None = DEFAULT_LANGUAGE) -> BriefingColumn:
+        """Whether the correct loop adds each item to the total ("yes" / "no")."""
+        return BriefingColumn(
+            header=BRIEFING_HEADER_ENTERS,
+            values=tuple(
+                resolve_localized(ENTERED_LABELS[ENTERED_YES if step.matched else ENTERED_NO], language)
+                for step in self._expected_trace
+            ),
+        )
+
+    def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+        template = resolve_localized(LOOP_EXPECTED_TOTAL, language)
+        return (template.format(function=self.variant.function_signature, total=self.expected_total),)
 
     def default_submission(self) -> dict[str, str]:
         """Starter draft: condition sums kept items and `total = 0` sits inside the loop."""

@@ -35,6 +35,7 @@ CH00_DEFINITION = ChallengeDefinition(
     sequence_index=SEQUENCE_INDEX_BACKPACK_FILTER,
     sequence_total=CH00_SEQUENCE_TOTAL,
     walkthrough=BACKPACK_FILTER.walkthrough,
+    briefing=BACKPACK_FILTER.briefing,
 )
 
 

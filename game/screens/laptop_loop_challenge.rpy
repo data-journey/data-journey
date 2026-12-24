@@ -44,6 +44,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
     default focus_slot = None
 
     $ active_lang = get_active_language()
+    on "show" action If(should_open_mission(challenge_id), true=Show("dj_mission_card", session=session, active_lang=active_lang))
     $ is_stale = session.has_untested_edits
     $ trace_rows = session.results.rows()
     $ summary = session.total_summary()
@@ -220,7 +221,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                     padding (12, 4)
                                     text _("• CÓDIGO ALTERADO — RETESTE") font gui.name_text_font size 19 color DJ_GOLD
                             else:
-                                text "[session.results.passed_count]/[session.results.case_count] PASS" font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
+                                text _("[session.results.passed_count]/[session.results.case_count] passaram") font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
 
                         ## Cabeçalho (240 | 80 | 130 | 130 | 130 | 140)
                         frame:

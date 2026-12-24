@@ -26,6 +26,7 @@ Uma mudança PODE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da skill `
 - Branches protegidas: `main` e `develop`, sem commit nem push direto.
 - Branches de trabalho: `feat/<descricao>`, `fix/<descricao>`, `chore/<descricao>`, `docs/<descricao>` (minúsculas, kebab-case), criadas a partir de `develop`.
 - PR de trabalho mira `develop`; `main` só recebe PR de `develop` (release) ou de `fix/*` (hotfix).
+- Limpeza automática: ao fazer merge de um PR em `develop`, `.github/workflows/delete-merged-branch.yml` apaga automaticamente a branch de origem do repositório (ignora PR fechado sem merge, forks e branches protegidas).
 - Commits e títulos de PR: Conventional Commits só com `feat`, `fix`, `chore`, `docs` (escopo opcional, `!` para quebra), checados pelo hook pronto `conventional-pre-commit`.
 - Fonte única: `.pre-commit-config.yaml` (tipos de commit e hooks) + `tools/git_policy.py` (nome de branch, origem/destino do PR, push protegido: regras sem hook pronto). Um teste garante que os tipos dos dois são iguais.
 

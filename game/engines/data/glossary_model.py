@@ -1,0 +1,48 @@
+"""Types of the Intern Notebook (Glossary) and the ids of its notes.
+
+Pure Python (zero renpy.* dependencies). The entries of each chapter live in
+`engines.data.glossary_<chapter>`; the catalog that serves them is `engines.data.glossary`.
+"""
+
+from dataclasses import dataclass
+
+from engines.core.contracts import LocalizedText
+
+NOTE_ALGO_IF_ELSE = "algo_if_else"
+NOTE_LOOP_ACCUMULATOR = "loop_accumulator"
+NOTE_TESTING = "testing_debugging"
+
+
+@dataclass(frozen=True)
+class MangaPanelSlide:
+    """One page of a Manga Guide lesson: art, the mentor who explains it and her words."""
+
+    image_tag: str
+    mentor_id: str
+    mentor_expression: str
+    heading: LocalizedText
+    caption: LocalizedText
+
+
+@dataclass(frozen=True)
+class GlossaryEntry:
+    """One Notebook note and the Manga Guide slides that teach it."""
+
+    note_id: str
+    arc: int
+    title: LocalizedText
+    summary: LocalizedText
+    key_syntax: str
+    slides: tuple[MangaPanelSlide, ...]
+
+
+@dataclass(frozen=True)
+class GlossaryEntryView:
+    """A note resolved in one language, as the Notebook screen shows it."""
+
+    note_id: str
+    arc: int
+    title: str
+    summary: str
+    key_syntax: str
+    slide_count: int

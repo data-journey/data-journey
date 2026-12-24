@@ -82,7 +82,7 @@ Para cada desafio:
 
 ## 4. Teoria: painel Guia Mangá e Caderno
 
-O conceito do capítulo entra no glossário (`game/engines/data/glossary.py`) com um `note_id`.
+O conceito do capítulo entra no glossário com um `note_id`: o id vai em `game/engines/data/glossary_model.py`, o verbete (com os 4 painéis do Guia Mangá) num arquivo por capítulo, `game/engines/data/glossary_ch<NN>.py`, e a tupla `CH<NN>_ENTRIES` entra no catálogo padrão de `game/engines/data/glossary.py`.
 `call dj_run_manga_panel(note_id)` mostra o painel e libera a nota no Caderno do jogador.
 
 ## 5. Textos e idiomas

@@ -59,7 +59,7 @@ screen dj_training_menu():
             for row in training_rows:
                 $ row_rank = row[ENTRY_BEST_RANK]
                 $ row_mentor = row[ENTRY_MENTOR_ID]
-                $ row_mentor_name = MENTOR_DISPLAY_NAMES.get(row_mentor, row_mentor.title())
+                $ row_mentor_name = get_mentor_display_name(row_mentor)
                 $ row_points = "+{}/+{}".format(row[ENTRY_POINTS_EARNED], row[ENTRY_MAX_POINTS])
                 frame:
                     xfill True

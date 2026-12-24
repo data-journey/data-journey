@@ -5,7 +5,7 @@
 
 screen dj_mentor_card(session, active_lang):
     $ mentor_id, mentor_expr, mentor_msg = session.mentor_panel.content(active_lang)
-    $ mentor_name = MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title())
+    $ mentor_name = get_mentor_display_name(mentor_id)
     $ portrait_tag = "{} {}".format(mentor_id, mentor_expr)
     $ should_shake = session.mentor_panel.should_shake and (not persistent.reduce_motion)
     $ blocker_text = session.mentor_panel.completion_blocker(active_lang)

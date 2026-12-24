@@ -49,7 +49,7 @@ from engines.screenplay.training import SR_STOCK
 
 CHALLENGE_ID_EXTRA_SR_STOCK = "extra_sr_stock"
 FILE_LABEL_SR_STOCK = "sr_stock.py"
-CODE_DEF_SR_STOCK = "def sr_stock_value(items):"
+FUNCTION_SIGNATURE_SR_STOCK = "sr_stock_value(items)"
 
 SR_STOCK_SLOT_OPTIONS: dict[str, tuple[str, ...]] = {
     SLOT_TOTAL_INIT: (POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP),
@@ -103,6 +103,7 @@ EXTRA_SR_STOCK_DEFINITION = ChallengeDefinition(
     awards_affinity=False,
     max_failed_tests_for_s=CH00_MAX_FAILED_TESTS_FOR_S,
     walkthrough=SR_STOCK.walkthrough,
+    briefing=SR_STOCK.briefing,
 )
 
 
@@ -116,7 +117,7 @@ EXTRA_SR_STOCK_VARIANT = LoopVariant(
     error_mentors=SR_STOCK_ERROR_MENTORS,
     feedback_messages=SR_STOCK.feedback,
     file_label=FILE_LABEL_SR_STOCK,
-    code_def=CODE_DEF_SR_STOCK,
+    function_signature=FUNCTION_SIGNATURE_SR_STOCK,
     pass_mentors=PASS_MENTORS_LIA,
 )
 

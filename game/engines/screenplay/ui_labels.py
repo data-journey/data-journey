@@ -63,3 +63,22 @@ CASE_LABELS: dict[str, LocalizedText] = {
     CASE_RARE_ONLY: line(pt_br="só itens raros", en="rare items only", ja="レアアイテムだけ"),
     CASE_EMPTY: line(pt_br="mochila vazia", en="empty backpack", ja="空のバッグ"),
 }
+
+# Mission Card: the "expected" column and the right answer in words ----------------------
+BRIEFING_HEADER_ACTION = line(pt_br="Ação certa", en="Right action", ja="正しいアクション")
+BRIEFING_HEADER_ENTERS = line(pt_br="Entra na soma?", en="Counted?", ja="合計に入る？")
+FILTER_EXPECTED_SUMMARY = line(
+    pt_br="Cada item sai com a ação da coluna da direita, e a espada SSR fica trancada.",
+    en="Every item ends with the action in the right-hand column, and the SSR sword stays locked.",
+    ja="すべてのアイテムが右の列のアクションになり、SSRの剣はロックされたまま。",
+)
+LOOP_EXPECTED_TOTAL = line(
+    pt_br="`{function}` devolve {total}.",
+    en="`{function}` returns {total}.",
+    ja="`{function}` は {total} を返す。",
+)
+FIX_EXPECTED_CASE = line(
+    pt_br="`{function}` · {case} → {expected}",
+    en="`{function}` · {case} → {expected}",
+    ja="`{function}` ・{case} → {expected}",
+)

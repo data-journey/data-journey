@@ -292,7 +292,7 @@ screen main_menu():
 
             vbox:
                 spacing 8
-                text _("EDIÇÃO VERTICAL SLICE • CAPÍTULO 0") font gui.name_text_font size 17 color DJ_PINK_DEEP
+                text _("VERSÃO DE DEMONSTRAÇÃO • CAPÍTULO 0") font gui.name_text_font size 17 color DJ_PINK_DEEP
                 text _("Nunca Venda Seu SSR!") font gui.name_text_font size 32 color DJ_INK
                 text _("Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda.") size 19 color DJ_INK_MUTED
                 text ("v" + config.version) font gui.name_text_font size 17 color DJ_CYAN_DEEP
@@ -490,8 +490,8 @@ screen preferences():
                 $ motion_state = _("Ligado") if persistent.reduce_motion else _("Desligado")
                 hbox:
                     spacing 16
-                    textbutton _("Toast de Afinidade (+N ♪): [toast_state]") style "dj_btn_dark" action ToggleField(persistent, "show_affinity_toast")
-                    textbutton _("Reduzir Movimento: [motion_state]") style "dj_btn_dark" action ToggleField(persistent, "reduce_motion")
+                    textbutton _("Aviso de Afinidade (+N ♪): [toast_state!t]") style "dj_btn_dark" action ToggleField(persistent, "show_affinity_toast")
+                    textbutton _("Reduzir Movimento: [motion_state!t]") style "dj_btn_dark" action ToggleField(persistent, "reduce_motion")
 
             vbox:
                 spacing 14

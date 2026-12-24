@@ -32,12 +32,12 @@ from engines.challenges.training_extras.event_filter import (
 )
 from engines.challenges.training_extras.sr_stock import (
     CHALLENGE_ID_EXTRA_SR_STOCK,
-    CODE_DEF_SR_STOCK,
     ERR_SUMS_NON_SR_ITEMS,
     ERR_SUMS_SOLD_ITEMS,
     EXTRA_SR_STOCK_DEFINITION,
     EXTRA_SR_STOCK_VARIANT,
     FILE_LABEL_SR_STOCK,
+    FUNCTION_SIGNATURE_SR_STOCK,
     SR_STOCK_CORRECT_DRAFT,
     SR_STOCK_SLOT_OPTIONS,
     build_extra_sr_stock_engine,
@@ -167,7 +167,7 @@ class TestSrStockExtra(unittest.TestCase):
     def test_session_shows_the_new_function(self):
         session = LoopSumSession(self.engine)
         self.assertEqual(session.file_label, FILE_LABEL_SR_STOCK)
-        self.assertEqual(session.code_lines()[0].code, CODE_DEF_SR_STOCK)
+        self.assertEqual(session.code_lines()[0].code, f"def {FUNCTION_SIGNATURE_SR_STOCK}:")
         session.cycle_slot(SLOT_CONDITION)
         self.assertEqual(session.draft[SLOT_CONDITION], SR_STOCK_SLOT_OPTIONS[SLOT_CONDITION][1])
         session.run_tests()

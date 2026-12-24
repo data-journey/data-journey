@@ -54,6 +54,13 @@ screen dj_challenge_header(session, active_lang, screen_name, is_replay, reset_l
                     yalign 0.5
                     spacing 10
 
+                    textbutton _("Missão"):
+                        style "dj_btn_dark"
+                        padding (14, 9)
+                        text_size 20
+                        alt _("Reabrir o Cartão de Missão")
+                        action Show("dj_mission_card", session=session, active_lang=active_lang)
+
                     textbutton _("Caderno"):
                         style "dj_btn_dark"
                         padding (14, 9)
