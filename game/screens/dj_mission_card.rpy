@@ -9,7 +9,7 @@ init python:
     from engines.data.datasets import KEY_ITEM_NAME, KEY_RARITY, KEY_SELL_GOLD
 
 define DJ_ZORDER_MISSION_CARD = 118
-define DJ_MISSION_CARD_SIZE = (1180, 860)
+define DJ_MISSION_CARD_SIZE = (1180, 1040)
 define DJ_MISSION_TABLE_NAME_WIDTH = 380
 define DJ_MISSION_TABLE_COLUMN_WIDTH = 170
 define DJ_MISSION_PORTRAIT_SIZE = (96, 120)
@@ -52,6 +52,7 @@ screen dj_mission_card(session, active_lang):
                 scrollbars "vertical"
                 mousewheel True
                 draggable True
+                arrowkeys True
 
                 frame:
                     xfill True
@@ -137,18 +138,18 @@ screen dj_mission_card(session, active_lang):
                                     text_size 19
                                     action Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=True, initial_note_id=mission.note_id)
 
+                        ## Controles da tela
+                        vbox:
+                            spacing 6
+                            text _("Controles") font gui.name_text_font size 21 color DJ_GOLD
+                            text mission.controls size 20 color DJ_SOFT_ON_DARK substitute False
+
                         ## Resultado esperado (calculado pelo motor)
                         vbox:
                             spacing 6
                             text _("Resultado esperado") font gui.name_text_font size 21 color DJ_GOLD
                             for expected_line in mission.expected_lines:
                                 text dj_message_markup(expected_line) size 21 color DJ_LIGHT_TEXT substitute False
-
-                        ## Controles da tela
-                        vbox:
-                            spacing 6
-                            text _("Controles") font gui.name_text_font size 21 color DJ_GOLD
-                            text mission.controls size 20 color DJ_SOFT_ON_DARK substitute False
 
             frame:
                 xfill True

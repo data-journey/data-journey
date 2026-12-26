@@ -37,7 +37,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] Q3 `G3A-Q3` Kit de playtest no `playtest-log.md` + log de tempo em debug **[eng][docs]**
 
 ## Grupo A — Assets
-- [ ] A1 `G3A-A1` Versionar p5–p12; prompts em `prompts.md` e ferramenta coerente em `CREDITS.md` **[art][docs]** — textos prontos; fecha quando os 8 PNGs entrarem no commit
+- [x] A1 `G3A-A1` Versionar p5–p12; prompts em `prompts.md` e ferramenta coerente em `CREDITS.md` **[art][docs]**
 - [x] A2 `G3A-A2` Comprimir painéis para ≤ 700 KB e registrar o orçamento **[art][docs]**
 
 ## Achado durante a correção

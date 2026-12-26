@@ -12,8 +12,8 @@ Regras deste arquivo (validadas por `tools/openspec_check.py`):
 ## Critérios de saída do Gate 3B (de `specs/ch00-m1-demo-release/spec.md`)
 - [ ] Gate 3A fechado em `fix-ch00-gate-3a` — evidência:
 - [ ] Playtest cego com 2–5 iniciantes registrado no `playtest-log.md` — evidência:
-- [ ] Conclusão: ≥ 80% terminam o Capítulo 0 sem desistir — evidência:
-- [ ] Duração em torno de ~20 minutos (trio até ~10 min) — evidência:
+- [ ] Conclusão: 4 de 5 terminam o Capítulo 0 sem desistir (cortes completos em `playtest-log.md`) — evidência:
+- [ ] Duração mediana de 15 a 25 minutos (trio até 12 min) — evidência:
 - [ ] Riso ou reação positiva em pelo menos 1 cena de Yara/Lia — evidência:
 - [ ] Interesse explícito em jogar o Capítulo 1 — evidência:
 - [ ] *Script freeze* declarado, com EN/JA e vozes JP integradas — evidência:

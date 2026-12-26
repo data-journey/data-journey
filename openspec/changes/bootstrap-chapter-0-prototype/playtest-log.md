@@ -6,42 +6,56 @@
 ---
 
 ## Critérios de Aprovação do *Fun Risk* (Gate 3B)
-- [ ] **Taxa de conclusão:** ≥ 80% concluem o Capítulo 0 sem desistir
-- [ ] **Duração alvo:** em torno de **~20 minutos** (com **até ~10 min** no trio de desafios do Notebook)
-- [ ] **Engajamento / Humor:** risada ou reação positiva explícita em pelo menos 1 cena de Yara/Lia
-- [ ] **Retenção / Gancho:** interesse explícito em jogar o Capítulo 1 ("Café, Gambiarras e Seu Primeiro Script Python")
+Cortes fixados antes da 1ª sessão, para 5 pessoas. São uma proposta do Game Design Review de 2026-12-25; **falta o criador confirmar**.
+
+- [ ] **Conclusão:** 4 de 5 terminam o Capítulo 0 sem desistir
+- [ ] **Duração:** mediana entre 15 e 25 min, com o trio de desafios em até 12 min
+- [ ] **Humor:** 3 de 5 riem ou reagem bem a pelo menos 1 cena de Yara/Lia, sem ninguém perguntar
+- [ ] **Gancho:** 3 de 5 respondem "sim" ao Capítulo 1
+- [ ] **Compreensão:** 3 de 5 acertam pelo menos 2 das 3 perguntas de compreensão (6a, 6b, 6c)
+- [ ] **Clareza:** mediana ≥ 4 em cada desafio
+- [ ] **Clima:** no máximo 1 de 5 diz que o notebook quebrou a história
+
+Com menos de 5 pessoas, o resultado é indício, não aprovação.
 
 ---
 
 ## Kit do Facilitador
 
-**Quem recrutar:** 2 a 5 pessoas que nunca programaram (nem planilha com fórmula avançada), de preferência que joguem ou gostem de anime. Quem já viu o jogo ou o roteiro não conta.
+**Quem recrutar:** 5 pessoas (mínimo 2) que nunca programaram (nem planilha com fórmula avançada), de preferência que joguem ou gostem de anime. Quem já viu o jogo ou o roteiro não conta. Anote se a pessoa conhece jogos gacha: isso separa trava de vocabulário de trava de lógica.
 
 **Antes:**
 1. Abra o projeto pelo Ren'Py Launcher. O log de tempo só existe em modo desenvolvedor, nunca no build empacotado.
-2. Preferências no padrão, som ligado, **Novo Jogo**. Peça licença para anotar.
-3. Diga só: "Jogue como se estivesse em casa e fale o que pensar. Não vou ajudar, mas nada do que você fizer está errado."
+2. Faça 1 ensaio completo com alguém do projeto e confira se o arquivo apareceu em `playtest-logs/`.
+3. A cada pessoa, no Launcher: **Apagar dados persistentes**. Sem isso, o treino e os pontos de quem jogou antes passam para a próxima.
+4. Preferências no padrão, **Novo Jogo**. O build ainda não tem áudio: avise. Peça licença para anotar.
+5. Jogue numa sessão só: fechar e carregar um save interrompe o log de tempo.
+6. Diga só: "Jogue como se estivesse em casa e fale o que pensar. Não vou ajudar, mas nada do que você fizer está errado."
 
-**Durante:** não explique nem aponte. Anote travas de mais de 10 s, risos, frases ditas e o que a pessoa tentou clicar. Se pedir ajuda: "O que você faria se eu não estivesse aqui?". Encerre se a pessoa quiser parar e registre onde foi.
+**Durante:** não explique nem aponte. Anote travas de mais de 10 s, risos, frases ditas e o que a pessoa tentou clicar. Se pedir ajuda: "O que você faria se eu não estivesse aqui?". Anote à mão quanto tempo passa entre fechar o Cartão de Missão e o 1º clique em Testar (alvo: menos de 30 s). Encerre se a pessoa quiser parar e registre onde foi.
 
 **Depois:**
 1. Copie os tempos de `playtest-logs/sessao-<data>-<hora>.md`: batidas, desafios, maior dica e testes reprovados. Desafio abandonado aparece como "não concluído".
-2. Faça as perguntas abaixo antes de comentar o jogo.
+2. Faça as perguntas abaixo, nesta ordem, antes de comentar o jogo. O tempo de cada desafio no log inclui a leitura do Cartão de Missão.
 
 | # | Pergunta | Resposta |
 | :--- | :--- | :--- |
-| 1 | De 1 a 5, quanto você se divertiu? Em que momento mais? | aberta |
-| 2 | Em que momento quis parar ou pular? | aberta |
-| 3 | O que o `ELSE` faz? E por que o total começa antes do laço? | certo / quase / não |
-| 4 | De 1 a 5, quão claro estava o que fazer em cada desafio? | nota por desafio |
-| 5 | Como você descreveria a Yara e a Lia para um amigo? | aberta |
-| 6 | Jogaria o Capítulo 1 hoje? Por quê? | sim / talvez / não |
+| 1 | Como foi jogar isso? Conta do seu jeito. Depois: de 1 a 5, que nota você dá? | aberta + nota |
+| 2 | Quando a história parou e o notebook abriu, o que você sentiu? E na volta? | aberta |
+| 3 | Teve algum momento em que sua atenção caiu? Qual? ("não" vale) | aberta |
+| 4 | Como você descreveria a Yara e a Lia para um amigo? | aberta |
+| 5 | De 1 a 5, quão fácil foi saber o que fazer em cada desafio? | nota por desafio |
+| 6a | O que acontece com um item que não bate em nenhuma regra de cima? | certo / quase / não |
+| 6b | Se o `total = 0` ficasse dentro do `for`, o que mudaria? | certo / quase / não |
+| 6c | Um teste ficou verde. O que dá para concluir? | certo / quase / não |
+| 7 | O capítulo acabou. O que você faria agora, se estivesse em casa? Só depois: jogaria o Capítulo 1? | sim / talvez / não |
+
 
 ---
 
 ## Sessões Registradas
 
-| Testador | Perfil (Zero-Exp / Estudante / Dev) | Build (Alpha Placeholders / MVP Arte) | Concluiu? | Tempo Total | Tempo no Desafio | Rank Final (`S/A/B`) | Dicas Usadas | Quer jogar Cap. 1? |
+| Testador | Perfil (Zero-Exp / Estudante / Dev) | Build (Alpha Placeholders / MVP Arte) | Concluiu? | Tempo Total | Tempo D1 / D2 / D3 | Rank Final (`S/A/B`) | Dicas D1 / D2 / D3 | Quer jogar Cap. 1? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | P01 | — | — | — | — | — | — | — | — |
 | P02 | — | — | — | — | — | — | — | — |
@@ -54,7 +68,7 @@
 ### P01 *(preencher após sessão)*
 - **Onde travou ou hesitou (> 10s):**
 - **Onde riu ou comentou positivamente:**
-- **Entendeu o papel de `IF / ELIF / ELSE` e `rarity` sem explicação externa?**
+- **Entendeu sem explicação externa: `IF / ELIF / ELSE` e `rarity`? O laço e o total? O que um teste prova?**
 - **Bugs ou incômodos visuais/áudio:**
 - **Ação corretiva decidida antes do *script freeze*:**
 
