@@ -5,20 +5,16 @@ from engines.challenges.loop_sum.rules import (
     CODE_FOR,
     CODE_INIT,
     CODE_RETURN,
-    POSITION_SLOTS,
     SLOT_CONDITION,
-    SLOT_IDS,
     SLOT_OPERATION,
     SLOT_RETURN,
-    SLOT_TAGS,
     SLOT_TOTAL_INIT,
-    LoopCodeLine,
-    SlotDisplay,
     TotalSummary,
     is_valid_draft,
     simulate_sell_total,
 )
-from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, code_line, if_line
+from engines.challenges.shared.item_code import POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP, code_line, if_line
+from engines.core.code_editor import FIRST_LINE_NO, CodeEditorSession, EditorLine, LineOption
 from engines.core.contracts import (
     DEFAULT_LANGUAGE,
     STATUS_FAIL,
@@ -27,16 +23,15 @@ from engines.core.contracts import (
     ChallengeResult,
     resolve_localized,
 )
-from engines.core.session_base import ChallengeSessionBase
-from engines.screenplay.ui_labels import POSITION_LABELS, SLOT_LABELS
+from engines.screenplay.ui_labels import POSITION_LABELS
 
-FIRST_LINE_NO = 1
+OUTSIDE_LOOP_DEPTH = 1
+INSIDE_LOOP_DEPTH = 2
+INSIDE_IF_DEPTH = 3
 
 
-class LoopSumSession(ChallengeSessionBase):
-    """Testable ViewModel for the `laptop_loop_challenge` screen (4 cyclable slots + trace)."""
-
-    slot_ids: tuple[str, ...] = SLOT_IDS
+class LoopSumSession(CodeEditorSession):
+    """Testable ViewModel for the `laptop_loop_challenge` screen (4 editable lines + trace)."""
 
     def __init__(self, engine: LoopSumEngine | None = None, is_replay: bool = False) -> None:
         super().__init__(engine or LoopSumEngine(), is_replay=is_replay)
@@ -59,48 +54,55 @@ class LoopSumSession(ChallengeSessionBase):
         self.last_total = simulate_sell_total(self.draft, self.engine.items)[1] if is_valid else None
         return result
 
-    # Slots
-    def slot_tag(self, slot_id: str) -> str:
-        return SLOT_TAGS.get(slot_id, "")
+    # Code view
+    def _slot_code(self, slot_id: str, value: str) -> str:
+        """The Python line that `value` writes for a slot; position slots only change the indentation."""
+        depth = INSIDE_LOOP_DEPTH if value == POSITION_INSIDE_LOOP else OUTSIDE_LOOP_DEPTH
+        codes = {
+            SLOT_TOTAL_INIT: code_line(depth, CODE_INIT),
+            SLOT_CONDITION: if_line(INSIDE_LOOP_DEPTH, value),
+            SLOT_OPERATION: code_line(INSIDE_IF_DEPTH, value),
+            SLOT_RETURN: code_line(depth, CODE_RETURN),
+        }
+        return codes[slot_id]
 
-    def slot_label(self, slot_id: str, language: str | None = DEFAULT_LANGUAGE) -> str:
-        return resolve_localized(SLOT_LABELS.get(slot_id, {}), language)
-
-    def slot_display(self, slot_id: str, language: str | None = DEFAULT_LANGUAGE) -> SlotDisplay:
-        """Current slot value: positions are localized words, condition/operation are code."""
-        value = self.draft.get(slot_id, "")
-        if slot_id in POSITION_SLOTS:
-            return SlotDisplay(text=resolve_localized(POSITION_LABELS.get(value, {}), language), is_code=False)
-        return SlotDisplay(text=value, is_code=True)
-
-    def cycle_slot(self, slot_id: str, step: int = 1) -> None:
-        """Move a slot to the next/previous option (wraps around); unknown slots are ignored."""
-        options = self.engine.variant.slot_options.get(slot_id)
-        if not options:
-            return
-        current = self.draft.get(slot_id)
-        position = options.index(current) if current in options else 0
-        self.draft[slot_id] = options[(position + step) % len(options)]
-        self._mark_dirty()
-
-    def code_lines(self) -> list[LoopCodeLine]:
-        """Always 8 code lines; the unused position of S1/S4 is a ghost line (no code)."""
-        init_before = self.draft[SLOT_TOTAL_INIT] == POSITION_BEFORE_LOOP
-        return_after = self.draft[SLOT_RETURN] == POSITION_AFTER_LOOP
-        layout = (
-            (self.engine.variant.code_def, None, False),
-            (code_line(1, CODE_INIT), SLOT_TOTAL_INIT, not init_before),
-            (CODE_FOR, None, False),
-            (code_line(2, CODE_INIT), SLOT_TOTAL_INIT, init_before),
-            (if_line(2, self.draft[SLOT_CONDITION]), SLOT_CONDITION, False),
-            (code_line(3, self.draft[SLOT_OPERATION]), SLOT_OPERATION, False),
-            (code_line(2, CODE_RETURN), SLOT_RETURN, return_after),
-            (code_line(1, CODE_RETURN), SLOT_RETURN, not return_after),
+    def _slot_line(self, line_no: int, slot_id: str) -> EditorLine:
+        value = self.draft[slot_id]
+        return EditorLine(
+            line_no=line_no,
+            code=self._slot_code(slot_id, value),
+            line_id=slot_id,
+            is_edited=value != self.engine.default_submission()[slot_id],
+            is_flagged=self.is_flagged_slot(slot_id),
+            is_focused=self.hint_target_slot_id == slot_id,
         )
+
+    def code_lines(self) -> list[EditorLine]:
+        """Always 6 lines; `total = 0` sits before or after the `for` line, as the draft says."""
+        starts_before_loop = self.draft[SLOT_TOTAL_INIT] == POSITION_BEFORE_LOOP
+        head = (SLOT_TOTAL_INIT, None) if starts_before_loop else (None, SLOT_TOTAL_INIT)
+        lines = [EditorLine(FIRST_LINE_NO, self.engine.variant.code_def)]
+        for slot_id in (*head, SLOT_CONDITION, SLOT_OPERATION, SLOT_RETURN):
+            line_no = FIRST_LINE_NO + len(lines)
+            lines.append(EditorLine(line_no, CODE_FOR) if slot_id is None else self._slot_line(line_no, slot_id))
+        return lines
+
+    def line_options(self, line_id: str, language: str | None = DEFAULT_LANGUAGE) -> list[LineOption]:
+        """Options of a slot; positions also carry a localized label ("before the for")."""
+        original = self.engine.default_submission().get(line_id)
         return [
-            LoopCodeLine(line_no=number, code="" if is_ghost else code, slot_id=slot_id, is_ghost=is_ghost)
-            for number, (code, slot_id, is_ghost) in enumerate(layout, start=FIRST_LINE_NO)
+            LineOption(
+                token=value,
+                code=self._slot_code(line_id, value),
+                label=resolve_localized(POSITION_LABELS[value], language) if value in POSITION_LABELS else None,
+                is_current=self.draft.get(line_id) == value,
+                is_original=original == value,
+            )
+            for value in self.engine.variant.slot_options.get(line_id, ())
         ]
+
+    def _apply_option(self, line_id: str, token: str) -> None:
+        self.draft[line_id] = token
 
     # Feedback
     def is_flagged_slot(self, slot_id: str) -> bool:

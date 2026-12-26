@@ -68,6 +68,14 @@ def take_snapshots(sdk_dir, folder_name, output_root):
     return folder_name, len(list(output_dir.glob("*.png"))), error
 
 
+def count_problems(counts):
+    """Problemas nas quantidades por idioma: pasta vazia ou idioma com menos imagens que outro."""
+    expected = max(counts.values(), default=0)
+    if not expected:
+        return ["nenhuma imagem gerada"]
+    return [f"{folder}: {count} imagens, esperadas {expected}" for folder, count in counts.items() if count < expected]
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Capturas das telas do Cap. 0 (tela x estado x idioma)")
     parser.add_argument("--language", choices=LANGUAGES, action="append", help="só este idioma (pode repetir)")
@@ -83,7 +91,10 @@ def main(arguments=None):
         print(f"{folder}: {count} imagens em {OUTPUT_DIR / folder}")
         if error:
             print(f"  ERRO: {error}")
-    return EXIT_FAILED if any(error for _, _, error in results) else EXIT_OK
+    problems = count_problems({folder: count for folder, count, _ in results})
+    for problem in problems:
+        print(f"ERRO: {problem}")
+    return EXIT_FAILED if problems or any(error for _, _, error in results) else EXIT_OK
 
 
 if __name__ == "__main__":

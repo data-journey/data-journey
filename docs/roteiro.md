@@ -17,13 +17,13 @@ game/engines/screenplay/
 
 | Peça | Para quê | Exemplo |
 |---|---|---|
-| `say(MENTOR_X, pt_br=…, en=…, ja=…)` | Fala com dono. Põe "Lia: " / "リア：" sozinho nos 3 idiomas | dicas, fala antes do 1º teste |
+| `say(MENTOR_X, pt_br=…, en=…, ja=…)` | Fala com dono. O nome não entra no texto: o painel já mostra a mentora | dicas, fala antes do 1º teste |
 | `line(pt_br=…, en=…, ja=…)` | Texto sem dono | título, enunciado, reações a erro |
 | `step(foco, pt_br=…, en=…, ja=…)` | Um passo do passo a passo, só a ideia | `step(SLOT_RETURN, pt_br="…")` |
-| `walkthrough(step(…), step(…))` | Numera os passos e põe "Lia: Passo N — " | campo `walkthrough=` |
+| `walkthrough(step(…), step(…))` | Junta os passos na ordem; o painel mostra "PASSO N/M" | campo `walkthrough=` |
 | `ChallengeLines(…)` | Junta todas as falas de um desafio | `LOOP_SUM = ChallengeLines(...)` |
 
-Não escreva o nome de quem fala nem "Passo 2 —" no texto: as peças geram isso.
+Não escreva o nome de quem fala nem "Passo 2 —" no texto: a tela já mostra os dois.
 
 ## Anatomia de um desafio no roteiro
 
@@ -35,10 +35,10 @@ LOOP_SUM = ChallengeLines(
     # Cartão de Missão (abre sozinho na 1ª entrada; botão "Missão" reabre). A tabela da mochila
     # e o resultado esperado vêm do motor (`briefing_column` / `expected_lines`), nunca daqui.
     briefing=briefing(
-        situation=line(pt_br="Ninguém soma 200 mil mochilas na mão!…", en="…", ja="…"),
+        situation=line(pt_br="O financeiro quer o ouro dos itens C…", en="…", ja="…"),
         concept=line(pt_br="O `for item in items:` roda o bloco…", en="…", ja="…"),  # 2–3 linhas
         example="total = 0\nfor coin in [3, 4]:\n    total += coin",  # mini-exemplo que não entrega a resposta
-        controls=line(pt_br="◄ ► troca a opção…", en="…", ja="…"),
+        controls=line(pt_br="Clique numa linha ► para trocar o código…", en="…", ja="…"),
         note_id=NOTE_LOOP_ACCUMULATOR,  # nota do Caderno ("Ver no Caderno")
     ),
     pretest=say(MENTOR_LIA, pt_br="Já deixei a função montada…", en="…", ja="…"),  # antes do 1º teste
@@ -48,11 +48,11 @@ LOOP_SUM = ChallengeLines(
         3: say(MENTOR_LIA, …),   # dica 3: a cola
     },
     walkthrough=walkthrough(      # destrava depois da dica 3 + 1 teste errado
-        step(SLOT_TOTAL_INIT, pt_br="a função devolve UMA soma…", en="…", ja="…"),
+        step(SLOT_TOTAL_INIT, pt_br="A função devolve UMA soma…", en="…", ja="…"),
         step(SLOT_CONDITION, …),
     ),
     feedback={                    # 1 reação por código de erro + 2 de aprovação
-        ERR_ACCUMULATOR_RESET: line(pt_br="Olha a coluna do total…", en="…", ja="…"),
+        ERR_ACCUMULATOR_RESET: line(pt_br="Olha a coluna Obtido…", en="…", ja="…"),
         FEEDBACK_PASS_HIGH: line(…),  # passou com S ou A
         FEEDBACK_PASS_B: line(…),     # passou usando a cola
     },
@@ -114,7 +114,7 @@ Cuidados:
 ## Rótulos curtos da tela (`screenplay/ui_labels.py`)
 
 O que não é fala de mentora, mas o jogador lê, também é roteiro: por que "Entregar" está travado
-(`BLOCKER_*`), "antes/dentro/depois do for" (`POSITION_LABELS`), o nome de cada ajuste (`SLOT_LABELS`),
+(`BLOCKER_*`), "antes/dentro/depois do for" (`POSITION_LABELS`),
 a coluna "Entrou?" (`ENTERED_LABELS`) e o nome de cada caso de teste (`CASE_LABELS`). Cada tabela é
 chaveada pelo id que vem de `rules.py`; o `tests/test_review_invariants.py` confere os 3 idiomas e que
 todo id tem rótulo.
@@ -132,6 +132,6 @@ do Filtro de Mochila (`{**CH00_FILTER_VARIANT.feedback_messages, **EVENT_FILTER.
 
 ## Mentora nova
 
-Para uma mentora nova falar no roteiro, adicione a tag dela em `SPEAKER_TAGS` (`screenplay/lines.py`),
+Para uma mentora nova falar no roteiro, adicione o nome dela em `SPEAKER_NAMES` (`screenplay/lines.py`),
 com a constante `MENTOR_*` declarada em `core/mentors.py`. Um `say()` com mentora desconhecida falha na hora
-(`KeyError`), em vez de mostrar fala sem nome.
+(`KeyError`), em vez de aceitar um nome errado.

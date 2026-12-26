@@ -21,6 +21,11 @@ BYTES_PER_KB = 1024
 ## Orçamento por painel do Guia Mangá (G3A-A2); como comprimir: openspec/specs/manga-assets-pipeline/spec.md
 MAX_MANGA_PANEL_KB = 700
 
+## Todo áudio do jogo precisa de origem e licença registradas (regra obrigatória do CREDITS.md)
+AUDIO_DIR = "game/audio"
+AUDIO_SUFFIXES = (".ogg", ".opus", ".mp3", ".wav", ".flac")
+CREDITS_FILE = "CREDITS.md"
+
 ## `default` na coluna 0 é variável de store; `default` indentado dentro de `screen` é local da tela.
 STORE_DEFAULT_PATTERN = re.compile(r"^default\s+\S")
 RENPY_IMPORT_PATTERN = re.compile(r"^\s*(import\s+renpy\b|from\s+renpy\b)")
@@ -107,6 +112,20 @@ def oversized_panels(sizes_by_path):
     return [path for path, size in sizes_by_path.items() if size > limit]
 
 
+def uncredited_audio(audio_paths, credits_text):
+    """Caminhos de áudio (ex.: `game/audio/sfx/click.ogg`) que o CREDITS.md não cita por inteiro."""
+    return [path for path in audio_paths if f"`{path}`" not in credits_text]
+
+
+def _check_audio_credits(repo_root, errors):
+    root = Path(repo_root)
+    files = sorted(path for path in (root / AUDIO_DIR).rglob("*") if path.suffix.lower() in AUDIO_SUFFIXES)
+    if not files:
+        return
+    missing = uncredited_audio([relative(path, repo_root) for path in files], read_text(root / CREDITS_FILE))
+    errors += [f"{path}: áudio sem origem e licença no {CREDITS_FILE}" for path in missing]
+
+
 def _check_manga_panels(repo_root, errors):
     panels = sorted((Path(repo_root) / MANGA_PANELS_DIR).glob("*.png"))
     sizes = {relative(panel, repo_root): panel.stat().st_size for panel in panels}
@@ -165,4 +184,5 @@ def check(repo_root):
     _check_scripts(repo_root, errors)
     _check_engines(repo_root, errors)
     _check_manga_panels(repo_root, errors)
+    _check_audio_credits(repo_root, errors)
     return CheckResult(errors, [])

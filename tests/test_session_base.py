@@ -14,6 +14,7 @@ if GAME_DIR not in sys.path:
 
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
+from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
 from engines.core.base import BaseChallengeEngine, ChallengeRegistry
 from engines.core.contracts import (
     LANG_EN,
@@ -40,10 +41,14 @@ from engines.core.run_state import RunState
 from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.mastery import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
 from engines.registry import (
+    FILE_DONE,
+    FILE_OPEN,
+    FILE_UPCOMING,
     SCREEN_CODE_FIX,
     SCREEN_LOGIC_BLOCKS,
     SCREEN_LOOP_BLOCKS,
     create_challenge_session,
+    list_project_files,
     resume_or_create_session,
     screen_for_challenge,
 )
@@ -235,17 +240,67 @@ class TestResumeSession(unittest.TestCase):
         self.assertEqual(resume_or_create_session(None, CHALLENGE_ID_CH00).max_hint_tier, NO_HINT)
 
 
-class TestFilterCodeLines(unittest.TestCase):
-    """O desafio 1 aparece como código Python no editor."""
+class TestFilterEditor(unittest.TestCase):
+    """O desafio 1 aparece como um arquivo Python editado linha a linha."""
 
-    def test_rules_read_as_python(self):
-        session = create_challenge_session(CHALLENGE_ID_CH00)
-        last = len(session.rules) - 1
-        self.assertEqual(session.file_label, "bag_filter.py")
-        self.assertEqual(session.condition_code(0), 'rarity == "C"')
-        self.assertEqual(session.action_code(0), '"SELL"')
-        self.assertTrue(session.is_else_rule(last))
-        self.assertEqual(session.condition_code(last), "else")
+    def setUp(self):
+        self.session = create_challenge_session(CHALLENGE_ID_CH00)
+
+    def test_rules_read_as_valid_python(self):
+        lines = self.session.code_lines()
+        self.assertEqual(self.session.test_command, "> python test_bag_filter.py")
+        self.assertEqual([line.line_no for line in lines], list(range(1, 8)))
+        self.assertEqual(lines[1].code, '    if rarity == "C":')
+        self.assertEqual(lines[2].code, '        return "SELL"')
+        self.assertEqual(lines[5].code, "    else:")
+        compile("\n".join(line.code for line in lines), "bag_filter.py", "exec")
+
+    def test_picker_edits_the_line_and_moves_the_cursor(self):
+        self.session.run_tests()
+        self.session.toggle_line_picker("condition_1")
+        self.assertEqual((self.session.open_line_index, self.session.cursor_line_no), (3, 4))
+        codes = [option.code.strip() for option in self.session.line_options("condition_1")]
+        self.assertIn('elif rarity in ("R", "SR"):', codes)
+        self.assertIn("else:", codes)
+        self.session.choose_line_option("condition_1", 'rarity == "SR"')
+        self.assertIsNone(self.session.open_line_id)
+        self.assertTrue(self.session.has_untested_edits)
+        self.assertEqual(self.session.edited_count, 1)
+        self.session.reset_draft()
+        self.assertEqual((self.session.edited_count, self.session.cursor_line_no), (0, 1))
+
+    def test_only_condition_lines_move_and_moving_closes_the_picker(self):
+        moves = [line.move for line in self.session.code_lines() if line.move]
+        free_directions = [(move.can_move_up, move.can_move_down) for move in moves]
+        self.assertEqual(free_directions, [(False, True), (True, True), (True, False)])
+        self.session.toggle_line_picker("condition_0")
+        self.session.move_down(0)
+        self.assertIsNone(self.session.open_line_id)
+
+    def test_unknown_line_is_ignored(self):
+        self.session.toggle_line_picker("condition_9")
+        self.assertIsNone(self.session.open_line_id)
+        self.assertEqual(self.session.line_options("condition_9"), [])
+
+
+class TestProjectFiles(unittest.TestCase):
+    """O painel do projeto mostra os arquivos reais do capítulo e o progresso neles."""
+
+    def test_chapter_files_show_done_open_and_upcoming(self):
+        files = list_project_files(create_challenge_session(CHALLENGE_ID_LOOP_SUM))
+        self.assertEqual([file.name for file in files], ["bag_filter.py", "sell_total.py", "report.py"])
+        self.assertEqual([file.state for file in files], [FILE_DONE, FILE_OPEN, FILE_UPCOMING])
+        self.assertEqual([file.is_open for file in files], [False, True, False])
+
+    def test_training_shows_only_its_own_file(self):
+        files = list_project_files(create_challenge_session(CHALLENGE_ID_EXTRA_SR_STOCK))
+        self.assertEqual([(file.name, file.state) for file in files], [("sr_stock.py", FILE_OPEN)])
+
+    def test_outside_the_story_the_panel_claims_no_progress(self):
+        in_training = list_project_files(create_challenge_session(CHALLENGE_ID_LOOP_SUM), is_training=True)
+        in_replay = list_project_files(create_challenge_session(CHALLENGE_ID_LOOP_SUM, is_replay=True))
+        for files in (in_training, in_replay):
+            self.assertEqual([(file.name, file.state) for file in files], [("sell_total.py", FILE_OPEN)])
 
 
 if __name__ == "__main__":

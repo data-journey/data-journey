@@ -220,9 +220,6 @@ translate japanese strings:
     old "Conclua ou feche o desafio atual antes de iniciar um replay."
     new "リプレイを始める前に現在の課題を終了してください。"
 
-    old "Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)"
-    new "この課題で獲得済みの好感度：+[c_awarded] / [c_cap]（重複獲得防止）"
-
     old "RANK [c_rank]"
     new "ランク [c_rank]"
 
@@ -241,15 +238,6 @@ translate japanese strings:
     old "Rever Dica 3/3"
     new "ヒント 3/3 を再確認"
 
-    old "Resetar"
-    new "リセット"
-
-    old "Fechar Replay ✕"
-    new "リプレイを閉じる ✕"
-
-    old "REGRAS DO FILTRO (DE CIMA PARA BAIXO)"
-    new "フィルタールール（上から順に評価）"
-
     old "Tentativas: [session.attempts]"
     new "試行回数：[session.attempts]"
 
@@ -262,9 +250,6 @@ translate japanese strings:
     old "Esperado"
     new "期待値"
 
-    old "Status"
-    new "判定"
-
     old "DICA [session.max_hint_tier]/3"
     new "ヒント [session.max_hint_tier]/3"
 
@@ -273,9 +258,6 @@ translate japanese strings:
 
     old "Concluir Replay ✓"
     new "リプレイ完了 ✓"
-
-    old "Concluir ✓"
-    new "完了 ✓"
 
     ## Sessão 1 — correções de UI (openspec/changes/fix-ch00-session1-gaps)
     old "Visual Novel educativa estilo Guia Mangá sobre Engenharia de Dados na PixelNeko Studios.\n\nAprenda Algoritmos, Python, SQL, DuckDB, APIs, Workflows e Spark na prática com dados de Starlight Chronicles."
@@ -295,18 +277,6 @@ translate japanese strings:
 
     old "Reduzir Movimento: [motion_state!t]"
     new "モーション軽減：[motion_state!t]"
-
-    old "FIM DO CAPÍTULO 0"
-    new "第0章 完"
-
-    old "RANK [mastery_rank]"
-    new "ランク [mastery_rank]"
-
-    old "Abra o Caderno no topo para rever os painéis, conferir vínculos, rejogar o desafio por Rank S ou salvar."
-    new "上の「ノート」からパネルの復習、好感度の確認、Sランクを目指した再挑戦、セーブができます。"
-
-    old "Apagar regras?"
-    new "ルールを消去？"
 
     old "Cancelar"
     new "キャンセル"
@@ -388,11 +358,8 @@ translate japanese strings:
     old "✗ Mova para o final"
     new "✗ 一番下に移動"
 
-    old "• REGRAS ALTERADAS — RETESTE"
-    new "• ルール変更あり — 再テスト"
-
-    old "✗ ORDEM INVÁLIDA (ELSE NO TOPO)"
-    new "✗ 順序エラー（ELSEが上位）"
+    old "✗ ORDEM INVÁLIDA (ELSE VAI NO FIM)"
+    new "✗ 順序エラー（ELSEは最後）"
 
     old "RETESTE PARA CONCLUIR"
     new "完了するには再テスト"
@@ -411,9 +378,6 @@ translate japanese strings:
 
     ## Trio de desafios do Cap. 0 (openspec/changes/add-ch00-challenge-trio)
 
-    old "Desafio %(seq_index)d de %(seq_total)d"
-    new "チャレンジ %(seq_index)d／%(seq_total)d"
-
     old "DESAFIO [seq_index] DE [seq_total]"
     new "チャレンジ [seq_index]／[seq_total]"
 
@@ -422,9 +386,6 @@ translate japanese strings:
 
     old "Entregar o desafio"
     new "チャレンジを提出"
-
-    old "Resetar regras do filtro"
-    new "フィルタールールをリセット"
 
     old "Restaurar"
     new "元に戻す"
@@ -438,23 +399,11 @@ translate japanese strings:
     old "Clique numa linha com ► para trocar o código."
     new "► の行をクリックしてコードを変えよう。"
 
-    old "Linha %(line_no)d: ver correções"
-    new "%(line_no)d行目：修正案を見る"
-
     old "editada"
     new "編集済み"
 
-    old "Linha [picker_line_no] • escolha a correção"
-    new "[picker_line_no]行目 • 修正を選ぶ"
-
-    old "Fechar correções"
-    new "修正案を閉じる"
-
     old "original"
     new "元のコード"
-
-    old "• Linhas editadas: [edited_count]"
-    new "• 編集した行：[edited_count]"
 
     old "▶ RODAR TESTES"
     new "▶ テストを実行"
@@ -474,38 +423,11 @@ translate japanese strings:
     old "• chat"
     new "• チャット"
 
-    old "Regra %(rule_no)d: condição anterior. Atual: %(condition)s"
-    new "ルール%(rule_no)d：前の条件。現在：%(condition)s"
-
-    old "Regra %(rule_no)d: próxima condição. Atual: %(condition)s"
-    new "ルール%(rule_no)d：次の条件。現在：%(condition)s"
-
-    old "Regra %(rule_no)d: ação anterior. Atual: %(action)s"
-    new "ルール%(rule_no)d：前のアクション。現在：%(action)s"
-
-    old "Regra %(rule_no)d: próxima ação. Atual: %(action)s"
-    new "ルール%(rule_no)d：次のアクション。現在：%(action)s"
-
     old "Mover a regra %(rule_no)d para cima"
     new "ルール%(rule_no)dを上に移動"
 
     old "Mover a regra %(rule_no)d para baixo"
     new "ルール%(rule_no)dを下に移動"
-
-    old "Apagar ajustes?"
-    new "設定を消す？"
-
-    old "Resetar ajustes do laço"
-    new "ループの設定をリセット"
-
-    old "MONTE O LAÇO"
-    new "ループを組み立てよう"
-
-    old "Opção anterior: %(slot_label)s"
-    new "前の選択肢：%(slot_label)s"
-
-    old "Próxima opção: %(slot_label)s"
-    new "次の選択肢：%(slot_label)s"
 
     old "▶ TESTAR LAÇO"
     new "▶ ループをテスト"
@@ -563,9 +485,6 @@ translate japanese strings:
     old "Jogar ►"
     new "プレイ ►"
 
-    old "Jogar este desafio de treino"
-    new "このトレーニングをプレイ"
-
     old "Último treino: RANK [dj_training_last_rank]"
     new "前回のトレーニング：ランク [dj_training_last_rank]"
 
@@ -586,9 +505,6 @@ translate japanese strings:
     new "アナリティクス"
 
     # game/screens/laptop_*_challenge.rpy — contador de testes
-    old "[session.results.passed_count]/[total_rows] passaram"
-    new "[session.results.passed_count]/[total_rows] 合格"
-
     old "[session.results.passed_count]/[session.results.case_count] passaram"
     new "[session.results.passed_count]/[session.results.case_count] 合格"
 
@@ -626,3 +542,42 @@ translate japanese strings:
     # game/screens/notebook_glossary.rpy — desafios sem afinidade no capítulo
     old "Desafio de prática do capítulo • vale para Maestria e ★ SELO SSR"
     new "チャプター練習チャレンジ • マスタリーと ★ SSRスタンプ対象"
+
+    old "Linha [cursor_line_no]"
+    new "[cursor_line_no]行目"
+
+    old "Linhas editadas: [edited_count]"
+    new "編集した行：[edited_count]"
+
+    old "Linha %(line_no)d: %(code)s. Ver outras versões"
+    new "%(line_no)d行目：%(code)s。別のバージョンを見る"
+
+    old "Linha [line_no] • escolha a versão"
+    new "[line_no]行目 • バージョンを選ぶ"
+
+    old "Fechar versões"
+    new "バージョン一覧を閉じる"
+
+    old "TREINO"
+    new "トレーニング"
+
+    old "REPLAY"
+    new "リプレイ"
+
+    old "Afinidade recebida neste desafio: +[c_awarded] de [c_cap]"
+    new "この課題でもらった親密度：+[c_awarded]（最大 [c_cap]）"
+
+    old "Jogar o treino %(title)s, com %(mentor)s. Melhor Rank: %(rank)s"
+    new "トレーニング「%(title)s」を%(mentor)sとプレイ。最高ランク：%(rank)s"
+
+    old "nenhum"
+    new "なし"
+
+    old "Rejogar %(title)s. Rank atual: %(rank)s"
+    new "%(title)sに再挑戦。現在のランク：%(rank)s"
+
+    old "Linha %(line_no)d com erro: %(code)s. Ver outras versões"
+    new "%(line_no)d行目、エラーあり：%(code)s。別のバージョンを見る"
+
+    old "Linha %(line_no)d editada: %(code)s. Ver outras versões"
+    new "%(line_no)d行目、編集済み：%(code)s。別のバージョンを見る"

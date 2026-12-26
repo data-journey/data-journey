@@ -34,12 +34,6 @@ SLOT_CONDITION = "condition"
 SLOT_OPERATION = "operation"
 SLOT_RETURN = "return_position"
 SLOT_IDS: tuple[str, ...] = (SLOT_TOTAL_INIT, SLOT_CONDITION, SLOT_OPERATION, SLOT_RETURN)
-SLOT_TAGS: dict[str, str] = {
-    SLOT_TOTAL_INIT: "S1",
-    SLOT_CONDITION: "S2",
-    SLOT_OPERATION: "S3",
-    SLOT_RETURN: "S4",
-}
 
 OP_ADD_GOLD = 'total += item["sell_gold"]'
 OP_ADD_ONE = "total += 1"
@@ -51,7 +45,6 @@ SLOT_OPTIONS: dict[str, tuple[str, ...]] = {
     SLOT_OPERATION: (OP_ADD_GOLD, OP_ADD_ONE, OP_ASSIGN_GOLD),
     SLOT_RETURN: (POSITION_AFTER_LOOP, POSITION_INSIDE_LOOP),
 }
-POSITION_SLOTS: tuple[str, ...] = (SLOT_TOTAL_INIT, SLOT_RETURN)
 
 CORRECT_DRAFT: dict[str, str] = {
     SLOT_TOTAL_INIT: POSITION_BEFORE_LOOP,
@@ -129,9 +122,10 @@ class LoopRow(ResultRow):
     expected_total: int
 
 
+# Kept only so saves made before the NekoCode editor still load (they pickled these rows). Nothing builds them.
 @dataclass(frozen=True)
 class LoopCodeLine:
-    """One line of the code view; a ghost line marks where S1/S4 could move to (no code)."""
+    """Old code line of the loop challenge; replaced by `EditorLine`."""
 
     line_no: int
     code: str
@@ -141,7 +135,7 @@ class LoopCodeLine:
 
 @dataclass(frozen=True)
 class SlotDisplay:
-    """Value shown on a slot button: localized words for positions, code for the rest."""
+    """Old value of a slot button; replaced by `LineOption` of the editor."""
 
     text: str
     is_code: bool

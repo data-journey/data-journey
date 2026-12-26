@@ -75,8 +75,14 @@ Todo asset necessário para o Capítulo 0 DEVE obedecer aos caminhos definitivos
 | **Painéis Guia Mangá · Laço `for` (4)** | `images/manga_panels/ch00_p5_loop.png`<br>`images/manga_panels/ch00_p6_accumulator.png`<br>`images/manga_panels/ch00_p7_loop_trap.png`<br>`images/manga_panels/ch00_p8_filter_sum.png` | `1280x720` estilo página de mangá | Must Have (Placeholder -> Final) |
 | **Painéis Guia Mangá · Testes (4)** | `images/manga_panels/ch00_p9_test_case.png`<br>`images/manga_panels/ch00_p10_edge_cases.png`<br>`images/manga_panels/ch00_p11_read_failure.png`<br>`images/manga_panels/ch00_p12_minimal_fix.png` | `1280x720` estilo página de mangá | Must Have (Placeholder -> Final) |
 | **Tipografia (1)** | `fonts/MPLUS1p-Regular.ttf` (+ `Bold.ttf`) | Google Fonts (OFL) | Must Have |
-| **BGM / SFX** | `audio/bgm/office_slice_of_life.ogg`, `challenge_focus.ogg`<br>`audio/sfx/alert.ogg`, `click.ogg`, `pass.ogg`, `fail.ogg`, `affinity.ogg` | OGG Vorbis (DOVA-SYNDROME / Freesound / Pixabay) | Should Have |
+| **BGM / SFX** | `audio/bgm/office_slice_of_life.ogg`, `challenge_focus.ogg`<br>`audio/sfx/alert.ogg`, `click.ogg`, `pass.ogg`, `fail.ogg`, `affinity.ogg` | OGG Vorbis. SFX: prontos, sintetizados por `tools/make_sfx.py`. BGM: faltam as 2 faixas, escolhidas pelo criador (DOVA-SYNDROME / Freesound / Pixabay) | Should Have |
 | **Vozes JP (Clipes)** | `audio/voice/yara_<tag>.ogg` (10 tags)<br>`audio/voice/lia_<tag>.ogg` (10 tags) | OGG Vorbis (VOICEVOX no protótipo, com créditos em `CREDITS.md`) | Should Have |
+
+**Uso do som (`game/sound.rpy`):**
+- `dj_play_bgm(DJ_BGM_OFFICE)` no início do capítulo e no menu principal; `dj_run_challenge` e o treino trocam para `DJ_BGM_CHALLENGE` com fade e voltam depois. O replay não troca a música.
+- Sem o `.ogg` da música, o jogo DEVE seguir sem erro: basta colocar o arquivo no caminho da tabela para ele tocar.
+- `click` toca em todo botão pelos estilos (`activate_sound`); Testar toca `pass` ou `fail` no lugar do clique; `affinity` toca junto com o aviso `+N ♪`; `alert` toca no incidente da sala de dados.
+- Todo arquivo em `game/audio/` DEVE ter o caminho citado no `CREDITS.md` (checado por `tools/repo_rules.py`).
 
 **Orçamento dos painéis (`G3A-A2`):** cada painel `1280x720` DEVE ter ≤ 700 KB (checado por `tools/repo_rules.py`). Depois do `process_assets.py`, quantizar para PNG de 256 cores com o `ffmpeg`:
 

@@ -1,5 +1,6 @@
 """Unit tests for the Chapter 0 Backpack Filter Engine."""
 
+import itertools
 import os
 import sys
 import unittest
@@ -9,6 +10,8 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.challenges.backpack_filter.engine import DEFAULT_ENGINE
+from engines.challenges.backpack_filter.rules import VALID_ACTIONS, VALID_CONDITIONS
+from engines.core.contracts import STATUS_PASS
 
 
 def evaluate_backpack_rules(rules, language="pt_br", max_hint_tier=0):
@@ -43,7 +46,7 @@ class TestBackpackFilterEngine(unittest.TestCase):
 
         self.assertTrue(result.passed)
         self.assertEqual(result.mastery_rank, "A")
-        self.assertIn("All 5 rows passed", result.feedback_message)
+        self.assertIn("All 5 items passed", result.feedback_message)
 
     def test_valid_solution_with_tier_3_hint_gives_rank_b(self):
         rules = [
@@ -56,7 +59,7 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertTrue(result.passed)
         self.assertEqual(result.mastery_rank, "B")
         self.assertEqual(result.mentor_expression, "happy")
-        self.assertIn("クリア", result.feedback_message)
+        self.assertIn("合格", result.feedback_message)
 
     def test_default_starter_rules_sell_ssr_triggering_comedy_error(self):
         result = evaluate_backpack_rules(DEFAULT_ENGINE.default_submission(), language=None)
@@ -80,6 +83,17 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertEqual(result.mentor_id, "yara")
         self.assertEqual(result.mentor_expression, "smug")
         self.assertIsNone(result.mastery_rank)
+
+    def test_row_status_never_contradicts_expected_vs_got(self):
+        """Any draft (a misplaced ELSE included): FAIL only where the action differs, and at least one FAIL."""
+        rules = [
+            {"condition": condition, "action": action} for condition in VALID_CONDITIONS for action in VALID_ACTIONS
+        ]
+        for draft in itertools.product(rules, repeat=3):
+            result = DEFAULT_ENGINE.evaluate(draft)
+            matches = [row.expected_action == row.actual_action for row in result.rows_preview]
+            self.assertEqual([row.status == STATUS_PASS for row in result.rows_preview], matches)
+            self.assertEqual(result.passed, all(matches))
 
     def test_ssr_kept_instead_of_locked(self):
         rules = [

@@ -8,12 +8,13 @@ label main_menu:
 
 init 999 python:
     import os
-    from engines.challenges.backpack_filter.rules import COND_ELSE, COND_R_OR_SR, COND_SSR, RULE_ACTION, RULE_CONDITION
+    from engines.challenges.backpack_filter.rules import COND_ELSE, COND_R_OR_SR, COND_SR, COND_SSR, RULE_ACTION, RULE_CONDITION
     from engines.challenges.backpack_filter.session import BackpackFilterSession
     from engines.challenges.fix_functions.rules import CORRECT_CHOICES
     from engines.challenges.fix_functions.session import FixFunctionsSession
     from engines.challenges.loop_sum.session import LoopSumSession
-    from engines.challenges.loop_sum.content import LOOP_SUM_VARIANT
+    from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
+    from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
     from engines.data.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL
 
     DJ_SNAPSHOT_DIR = os.environ["DJ_SNAPSHOT_DIR"]
@@ -21,16 +22,19 @@ init 999 python:
     ## Tempo para a tela terminar de entrar (dj_toast_fade leva 0,22 s)
     DJ_SNAPSHOT_SETTLE_SECONDS = 0.5
 
-    DJ_CORRECT_FILTER_RULES = ((COND_SSR, ACTION_LOCK_SSR), (COND_R_OR_SR, ACTION_KEEP), (COND_ELSE, ACTION_SELL))
+    ## Condição da regra 2 em cada filtro: a única parte que muda entre a história e o treino
+    DJ_KEEP_CONDITIONS = {CH00_CHALLENGE_ID: COND_R_OR_SR, CHALLENGE_ID_EXTRA_EVENT_FILTER: COND_SR}
 
     def dj_solve(session):
         """Deixa o rascunho da Session na resposta certa."""
         if isinstance(session, BackpackFilterSession):
-            for rule, (condition, action) in zip(session.rules, DJ_CORRECT_FILTER_RULES):
+            keep_condition = DJ_KEEP_CONDITIONS[session.engine.definition.challenge_id]
+            correct_rules = ((COND_SSR, ACTION_LOCK_SSR), (keep_condition, ACTION_KEEP), (COND_ELSE, ACTION_SELL))
+            for rule, (condition, action) in zip(session.rules, correct_rules):
                 rule[RULE_CONDITION] = condition
                 rule[RULE_ACTION] = action
         elif isinstance(session, LoopSumSession):
-            session.draft = dict(LOOP_SUM_VARIANT.correct_draft)
+            session.draft = dict(session.engine.variant.correct_draft)
         else:
             session.choices = dict(CORRECT_CHOICES)
 
@@ -46,7 +50,7 @@ init 999 python:
         renpy.hide_screen(screen_name)
 
     def dj_shoot_challenge(prefix, challenge_id):
-        """Pendente, erro (rascunho inicial testado), dica 3 e sucesso; no desafio 3, também o seletor aberto."""
+        """Pendente, erro (rascunho inicial testado), dica 3 e sucesso, com o seletor de versões aberto no erro."""
         screen_name = screen_for_challenge(challenge_id)
         language = get_active_language()
         renpy.show_screen(screen_name, challenge_id=challenge_id)
@@ -54,18 +58,40 @@ init 999 python:
         session = renpy.get_screen(screen_name).scope["session"]
         session.run_tests(language)
         dj_shot(prefix + "_2_erro")
-        if isinstance(session, FixFunctionsSession):
-            session.toggle_line_picker(next(line.line_id for line in session.code_lines() if line.is_editable))
-            dj_shot(prefix + "_2_erro_seletor")
-            session.close_line_picker()
+        session.toggle_line_picker(next(line.line_id for line in session.code_lines() if line.is_editable))
+        dj_shot(prefix + "_2_erro_seletor")
+        session.choose_line_option(session.open_line_id, session.line_options(session.open_line_id)[0].token)
+        dj_shot(prefix + "_2_reteste")
+        session.reset_draft()
+        session.run_tests(language)
         for _tier in range(SCAFFOLD_HINT_TIER + 1):
             session.request_hint(language)
         dj_shot(prefix + "_3_dica")
+        session.run_tests(language)
+        session.open_walkthrough()
+        dj_shot(prefix + "_3_passo_a_passo")
         dj_solve(session)
         session.run_tests(language)
         if not session.can_complete:
             raise Exception("A resposta certa não passou em " + challenge_id)
         dj_shot(prefix + "_4_sucesso")
+        renpy.hide_screen(screen_name)
+
+    def dj_shoot_training(prefix, challenge_id):
+        """Treino usa as mesmas telas da história: basta o erro com o último seletor aberto e o sucesso."""
+        screen_name = screen_for_challenge(challenge_id)
+        renpy.show_screen(screen_name, challenge_id=challenge_id)
+        ui.timer(0.01, action=Return(True))
+        ui.interact()
+        renpy.hide_screen("dj_mission_card")
+        session = renpy.get_screen(screen_name).scope["session"]
+        session.run_tests(get_active_language())
+        tallest_line = max(session.code_lines(), key=lambda line: (len(session.line_options(line.line_id)), line.line_no))
+        session.toggle_line_picker(tallest_line.line_id)
+        dj_shot(prefix + "_1_erro_seletor")
+        dj_solve(session)
+        session.run_tests(get_active_language())
+        dj_shot(prefix + "_2_sucesso")
         renpy.hide_screen(screen_name)
 
     def dj_shoot_mission(prefix, challenge_id):
@@ -94,6 +120,11 @@ label dj_snapshots:
     scene bg pixelneko_data_room
 
     $ dj_shoot_screen("00_cracha", "name_badge")
+    python:
+        dj_training_active = True
+        for dj_number, dj_challenge_id in enumerate((CHALLENGE_ID_EXTRA_EVENT_FILTER, CHALLENGE_ID_EXTRA_SR_STOCK), 1):
+            dj_shoot_training("7{}_treino".format(dj_number), dj_challenge_id)
+        dj_training_active = False
     python:
         for dj_number, dj_challenge_id in enumerate(CH00_TRIO_CHALLENGE_IDS, 1):
             dj_shoot_mission("1{}_cartao_missao".format(dj_number), dj_challenge_id)

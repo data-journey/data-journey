@@ -36,27 +36,32 @@ from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA
 from engines.data.glossary_model import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR, NOTE_TESTING
 from engines.screenplay.lines import ChallengeLines, briefing, line, say, step, walkthrough
 
+# Exemplo do Cartão de Missão dos filtros, no mesmo formato que o editor mostra.
+IF_ELSE_EXAMPLE = (
+    'if hp == 0:\n    return "GAME_OVER"\nelif hp < 20:\n    return "WARNING"\nelse:\n    return "OK"'
+)
+
 # Desafio 1 — Filtro de Mochila (IF/ELIF/ELSE). Mentora: Yara.
 BACKPACK_FILTER = ChallengeLines(
     title=line(
-        pt_br="Cap. 0: Filtro de Mochila (Nunca Venda Seu SSR!)",
-        en="Ch. 0: Backpack Filter (Never Sell Your SSR!)",
-        ja="第0章：バックパックフィルター（SSRは絶対売るな！）",
+        pt_br="Filtro de Mochila",
+        en="Backpack Filter",
+        ja="バックパックフィルター",
     ),
     prompt=line(
         pt_br=(
             "A mochila tem 4 raridades, mas você só tem 3 regras, e o SSR nunca pode ser vendido.\nResultado certo: "
-            "SSR → LOCK_SSR · R e SR → KEEP · C → SELL.\nEscolha a condição e a ação de cada regra (◄ ►), ajuste a "
+            "SSR → LOCK_SSR · R e SR → KEEP · C → SELL.\nClique nas linhas com ► para trocar o código, ajuste a "
             "ordem (▲ ▼) e teste."
         ),
         en=(
             "The backpack has 4 rarities but you only get 3 rules, and the SSR must never be sold.\nRight result: "
-            "SSR → LOCK_SSR · R and SR → KEEP · C → SELL.\nPick each rule's condition and action (◄ ►), set their "
+            "SSR → LOCK_SSR · R and SR → KEEP · C → SELL.\nClick the ► lines to swap their code, set the rules' "
             "order (▲ ▼) and test."
         ),
         ja=(
             "レアリティは4種類、ルールは3つだけ。そしてSSRは絶対に売っちゃダメ。\n正解：SSR → LOCK_SSR ・ R と SR → "
-            "KEEP ・ C → SELL。\n各ルールの条件とアクションを選んで（◄ ►）、順番を整えて（▲ ▼）、テストしよう。"
+            "KEEP ・ C → SELL。\n► の行をクリックしてコードを変えて、順番を整えて（▲ ▼）、テストしよう。"
         ),
     ),
     briefing=briefing(
@@ -73,30 +78,32 @@ BACKPACK_FILTER = ChallengeLines(
         ),
         concept=line(
             pt_br=(
-                "O IF / ELIF / ELSE testa as regras de cima para baixo, e a primeira verdadeira decide. O ELSE pega "
-                "tudo que sobrou, por isso fica no fim."
+                "O `if` / `elif` / `else` testa as regras de cima para baixo, e a primeira verdadeira decide. O "
+                "`return` "
+                "embaixo dela diz o que fazer com o item. O `else` pega tudo que sobrou, por isso fica no fim."
             ),
             en=(
-                "IF / ELIF / ELSE checks the rules top to bottom, and the first true one decides. ELSE catches "
-                "everything left over, so it goes last."
+                "`if` / `elif` / `else` checks the rules top to bottom, and the first true one decides. The `return` "
+                "under it says what to do with the item. `else` catches everything left over, so it goes last."
             ),
             ja=(
-                "IF / ELIF / ELSE は上から順にルールを調べて、最初に当てはまったものが決まり。ELSE "
-                "は残り全部を受け取るから、一番下に置く。"
+                "`if` / `elif` / `else` は上から順にルールを調べて、最初に当てはまったものが決まり。その下の `return` "
+                "が"
+                "アイテムをどうするかを決める。`else` は残り全部を受け取るから、一番下に置く。"
             ),
         ),
-        example='IF hp == 0     -> "GAME_OVER"\nELIF hp < 20   -> "WARNING"\nELSE           -> "OK"',
+        example=IF_ELSE_EXAMPLE,
         controls=line(
             pt_br=(
-                "◄ ► troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · Dica, "
-                "se travar."
+                "Clique numa linha ► para trocar o código · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila "
+                "inteira · Dica, se travar."
             ),
             en=(
-                "◄ ► changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
+                "Click a ► line to swap its code · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
                 "· Hint, if you get stuck."
             ),
             ja=(
-                "◄ ► で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
+                "► の行をクリックしてコードを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
                 "困ったらヒント。"
             ),
         ),
@@ -105,71 +112,89 @@ BACKPACK_FILTER = ChallengeLines(
     pretest=say(
         MENTOR_LIA,
         pt_br=(
-            "Já deixei um rascunho rodando aí! Clica em ▶ TESTAR REGRAS primeiro pra ver o que quebra — depois usa ◄ ► "
-            "e ▲ ▼ pra consertar!"
+            "Já deixei um rascunho rodando aí! Clica em ▶ TESTAR REGRAS primeiro pra ver o que quebra — depois clica "
+            "nas linhas com ► pra consertar!"
         ),
-        en="I loaded the starter draft! Click ▶ TEST RULES first to see what breaks — then use ◄ ► and ▲ ▼ to fix it!",
+        en=(
+            "I loaded the starter draft! Click ▶ TEST RULES first to see what breaks — then click the ► lines to fix "
+            "it!"
+        ),
         ja=(
-            "初期ルールを入れておいたよ！まずは ▶ ルールをテスト を押して何が壊れるか見てみて。それから ◄ ► と ▲ ▼ "
-            "で直そう！"
+            "初期ルールを入れておいたよ！まずは ▶ ルールをテスト を押して何が壊れるか見てみて。それから ► の行を"
+            "クリックして直そう！"
         ),
     ),
     hints={
         1: say(
             MENTOR_LIA,
             pt_br=(
-                "Olha o truque — você só tem 3 slots para 4 raridades! Protege o item mais raro no topo, junta as duas "
-                "raridades intermediárias em 1 única condição e deixa o resto pro ELSE no fundo."
+                "Olha o truque: você só tem 3 regras pra 4 raridades! Protege o item mais raro no topo, junta as duas "
+                "raridades do meio numa condição só e deixa o resto pro `else` no fundo."
             ),
             en=(
-                "Here is the trick — you only have 3 slots for 4 rarities! Guard the rarest tier at the top, group the "
-                "two mid-tier rarities into 1 condition, and let ELSE catch the rest at the bottom."
+                "Here is the trick: you only have 3 rules for 4 rarities! Guard the rarest one at the top, group the "
+                "two middle rarities into 1 condition, and let `else` catch the rest at the bottom."
             ),
             ja=(
-                "コツはね、4つのレアリティを3つの枠でさばくこと！一番レアなのを一番上で守って、"
-                "真ん中2つは1つの条件にまとめて、残りを一番下の ELSE に任せよう！"
+                "コツはね、4つのレアリティを3つのルールでさばくこと！一番レアなのを一番上で守って、"
+                "真ん中2つは1つの条件にまとめて、残りを一番下の `else` に任せよう！"
             ),
         ),
         2: say(
             MENTOR_YARA,
             pt_br=(
-                'Regra 1: IF rarity == "SSR" -> "LOCK_SSR". Agora decide na Regra 2 o que fazer com "R" e "SR", e '
-                "fecha a Regra 3 com ELSE."
+                'Linhas 2 e 3: `if rarity == "SSR":` e `return "LOCK_SSR"`. Nas linhas 4 e 5, decide o destino de "R" '
+                'e "SR". O `else` fecha.'
             ),
             en=(
-                'Rule 1: IF rarity == "SSR" -> "LOCK_SSR". Now decide Rule 2 for "R" and "SR", and finish Rule 3 with '
-                "ELSE."
+                'Lines 2 and 3: `if rarity == "SSR":` and `return "LOCK_SSR"`. On lines 4 and 5, decide what happens '
+                'to "R" and "SR". `else` closes it.'
             ),
             ja=(
-                'ルール1は IF rarity == "SSR" -> "LOCK_SSR"。ルール2で "R" と "SR" を処理して、ルール3を ELSE '
-                "で締めなさい。"
+                '2行目と3行目は `if rarity == "SSR":` と `return "LOCK_SSR"`。4行目と5行目で "R" と "SR" '
+                "の行き先を決めなさい。最後は `else` で締める。"
             ),
         ),
         3: say(
             MENTOR_LIA,
             pt_br=(
-                'Cola estratégica! Regra 1: IF rarity == "SSR" -> "LOCK_SSR" | Regra 2: ELIF rarity in ("R", "SR") -> '
-                '"KEEP" | Regra 3: ELSE -> "SELL". Agora testa!'
+                "Cola! Deixa as linhas assim e testa:\n"
+                '`if rarity == "SSR":`\n'
+                '`    return "LOCK_SSR"`\n'
+                '`elif rarity in ("R", "SR"):`\n'
+                '`    return "KEEP"`\n'
+                '`else:`\n'
+                '`    return "SELL"`'
             ),
             en=(
-                'Almost-ready blueprint! Rule 1: IF rarity == "SSR" -> "LOCK_SSR" | Rule 2: ELIF rarity in ("R", "SR") '
-                '-> "KEEP" | Rule 3: ELSE -> "SELL". Hit Test Rules!'
+                "Cheat sheet! Set the lines like this and test:\n"
+                '`if rarity == "SSR":`\n'
+                '`    return "LOCK_SSR"`\n'
+                '`elif rarity in ("R", "SR"):`\n'
+                '`    return "KEEP"`\n'
+                '`else:`\n'
+                '`    return "SELL"`'
             ),
             ja=(
-                'ほぼ完成ヒント！ルール1: IF rarity == "SSR" -> "LOCK_SSR" | ルール2: ELIF rarity in ("R", "SR") -> '
-                '"KEEP" | ルール3: ELSE -> "SELL"。あとはテストを押すだけ！'
+                "カンペ！この形にしてテストして：\n"
+                '`if rarity == "SSR":`\n'
+                '`    return "LOCK_SSR"`\n'
+                '`elif rarity in ("R", "SR"):`\n'
+                '`    return "KEEP"`\n'
+                '`else:`\n'
+                '`    return "SELL"`'
             ),
         ),
     },
     walkthrough=walkthrough(
         step(
-            pt_br="pergunta o que NUNCA pode acontecer. Vender o SSR! Então ele é a Regra 1.",
-            en="ask what must NEVER happen. Selling the SSR! So it becomes Rule 1.",
-            ja="絶対ダメなことは？SSRを売ること！だからルール1にする。",
+            pt_br="Pergunta o que NUNCA pode acontecer. Vender o SSR! Então ele vem primeiro.",
+            en="Ask what must NEVER happen. Selling the SSR! So it comes first.",
+            ja="絶対ダメなことは？SSRを売ること！だから一番最初に書く。",
         ),
         step(
-            pt_br="o código lê de cima pra baixo e para na primeira regra que bate. Proteção no topo!",
-            en="code reads top to bottom and stops at the first rule that matches. Guard goes on top!",
+            pt_br="O código lê de cima pra baixo e para na primeira regra que bate. Proteção no topo!",
+            en="Code reads top to bottom and stops at the first rule that matches. Guard goes on top!",
             ja="コードは上から読んで最初に合うルールで止まる。守りは一番上！",
         ),
         step(
@@ -178,9 +203,9 @@ BACKPACK_FILTER = ChallengeLines(
             ja='RとSRは同じKEEP。条件ひとつでOK：`rarity in ("R", "SR")`',
         ),
         step(
-            pt_br="quem não bateu em nada é o C: cai no `ELSE` e vira SELL. Monta e testa!",
-            en="whatever matched nothing is C: it falls to `ELSE` and becomes SELL. Build it and test!",
-            ja="どれにも合わないのはC。`ELSE` でSELLにする。組んでテスト！",
+            pt_br="Quem não bateu em nada é o C: cai no `else` e vira SELL. Ajusta e testa!",
+            en="Whatever matched nothing is C: it falls to `else` and becomes SELL. Fix it and test!",
+            ja="どれにも合わないのはC。`else` でSELLにする。直してテスト！",
         ),
     ),
     feedback={
@@ -195,18 +220,9 @@ BACKPACK_FILTER = ChallengeLines(
             ja="ちょっと待って、条件かアクションが未設定・無効なルールがあるよ。有効なブロックを選んでね。",
         ),
         ERR_ELSE_BEFORE_IF: line(
-            pt_br=(
-                "Se você colocar o ELSE no topo (ou antes de outras regras), ele engole tudo antes mesmo de checar o "
-                "resto. Pensa de cima pra baixo."
-            ),
-            en=(
-                "If you place ELSE above other rules, it swallows every item before the lower rules ever run. Think "
-                "top-to-bottom."
-            ),
-            ja=(
-                "ELSE を他のルールより上に置くと、下の条件を見る前に全部吸い込んじゃうよ。"
-                "上から下に評価されるのを意識して。"
-            ),
+            pt_br="Tem regra embaixo do `else`. Ele engole tudo que chega nele, e o que vem depois nem roda.",
+            en="There's a rule below your `else`. It swallows whatever reaches it, and what comes after never runs.",
+            ja="`else` の下にルールがあるわね。来たものは全部そこで吸い込まれて、その下は動きもしないわよ。",
         ),
         ERR_SSR_SOLD: line(
             pt_br="VOCÊ VENDEU A ASTRAL DRAGON BLADE?! O suporte vai receber 40 mil tickets em 3 segundos!",
@@ -214,50 +230,44 @@ BACKPACK_FILTER = ChallengeLines(
             ja="アストラルドラゴンブレードを売ったの！？3秒でサポートに4万件の問い合わせが来るわよ！！",
         ),
         ERR_SSR_NOT_LOCKED: line(
-            pt_br='Quase — o SSR não foi vendido, mas precisa receber "LOCK_SSR" para ficar trancado na mochila.',
-            en='Close — the SSR survived, but it must receive "LOCK_SSR" so players can never sell it by mistake.',
-            ja='惜しい！SSRは売られなかったけど、誤売却を防ぐために "LOCK_SSR" でロックする必要があるよ。',
+            pt_br='Não vendeu. Também não trancou. Falta o "LOCK_SSR".',
+            en='Not sold. Not locked either. It still needs "LOCK_SSR".',
+            ja='売ってはいない。でもロックもされてない。"LOCK_SSR" が足りないわ。',
         ),
         ERR_UNMATCHED_ITEM: line(
             pt_br=(
                 "Alguns itens ficaram sem nenhuma ação! Confere se você cobriu todas as raridades ou fechou com um "
-                "ELSE no final."
+                "`else` no final."
             ),
             en=(
-                "Some items did not match any rule! Make sure all rarities are covered or finish with an ELSE at the "
+                "Some items did not match any rule! Make sure all rarities are covered or finish with an `else` at the "
                 "bottom."
             ),
-            ja="どのルールにも当てはまらないアイテムがあるよ！全レアリティをカバーするか、最後に ELSE を入れてみて。",
+            ja="どのルールにも当てはまらないアイテムがあるよ！全レアリティをカバーするか、最後に `else` を入れてみて。",
         ),
         ERR_WRONG_ACTION: line(
-            pt_br="Quase lá! Checa a linha marcada com ✗ FAIL na tabela à direita — algum item caiu na ação errada.",
+            pt_br="Quase lá! Checa a linha marcada com ✗ FAIL no terminal — algum item caiu na ação errada.",
             en=(
-                "Almost there! Check the row marked ✗ FAIL in the table on the right — at least one item got the wrong "
+                "Almost there! Check the row marked ✗ FAIL in the terminal — at least one item got the wrong "
                 "action."
             ),
-            ja="あと少し！右の表で ✗ FAIL になっている行を確認して。違うアクションになったアイテムがあるよ。",
+            ja="あと少し！ターミナルで ✗ FAIL になっている行を確認して。違うアクションになったアイテムがあるよ。",
         ),
         FEEDBACK_PASS_HIGH: line(
             pt_br=(
-                "Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Todas as 5 linhas passaram sem "
+                "Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Os 5 itens passaram sem "
                 "arranhar nenhum SSR."
             ),
             en=(
-                "Hmph... Not bad for someone who walked in without knowing what an algorithm was. All 5 rows passed "
+                "Hmph... Not bad for someone who walked in without knowing what an algorithm was. All 5 items passed "
                 "with zero SSR casualties."
             ),
             ja="ふぅん…アルゴリズムも知らずに来た割には悪くないじゃない。5件すべて通過、SSRも無傷ね。",
         ),
         FEEDBACK_PASS_B: line(
-            pt_br=(
-                "Passou! Você não desistiu quando quebrou — e em Engenharia de Dados, sobreviver ao primeiro bug já te "
-                "coloca na frente de muita gente."
-            ),
-            en=(
-                "Passed! You didn't quit when it broke — and in Data Engineering, surviving your first bug already "
-                "puts you ahead of the pack."
-            ),
-            ja="クリア！壊れても諦めなかったわね。データエンジニアリングでは最初のバグを乗り越えることが何より大事よ。",
+            pt_br="Passou. O SSR tá trancado. A cola eu finjo que não vi.",
+            en="Passed. The SSR is locked. I'll pretend I didn't see the cheat sheet.",
+            ja="合格。SSRはロックされたわ。カンペは見なかったことにしてあげる。",
         ),
     },
 )
@@ -272,35 +282,28 @@ LOOP_SUM = ChallengeLines(
     ),
     prompt=line(
         pt_br=(
-            "O financeiro quer saber quanto ouro entra vendendo só os itens C da mochila.\nResultado certo: "
-            "`sell_total(items)` devolve 35 (10 + 25).\nA função já vem pronta, mas soma errado: confira os 4 "
-            "ajustes, troque só os errados (◄ ►) e teste."
+            "O financeiro quer saber quanto ouro o jogador ganha vendendo só os itens C da mochila.\nResultado certo: "
+            "`sell_total(items)` devolve 35 (10 + 25).\nA função já vem pronta, mas soma errado: clique nas "
+            "linhas com ►, troque só as erradas e teste."
         ),
         en=(
-            "Finance wants to know how much gold comes in from selling only the backpack's C items.\nRight result: "
-            "`sell_total(items)` returns 35 (10 + 25).\nThe function is already written but adds up wrong: check "
-            "the 4 settings, change only the wrong ones (◄ ►) and test."
+            "Finance wants to know how much gold a player gets from selling only the backpack's C items.\nRight "
+            "result: "
+            "`sell_total(items)` returns 35 (10 + 25).\nThe function is already written but adds up wrong: click "
+            "the ► lines, change only the wrong ones and test."
         ),
         ja=(
-            "経理が知りたいのは、バッグのCアイテムだけを売ったときのゴールド。\n正解：`sell_total(items)` が 35（10 "
-            "+ 25）を返す。\n関数はもうあるけど計算がおかしい。4つの設定を確認して、"
-            "間違っているものだけ直して（◄ ►）テストしよう。"
+            "経理が知りたいのは、バッグのCアイテムだけを売ったとき、プレイヤーがもらうゴールド。"
+            "\n正解：`sell_total(items)` が 35（10 "
+            "+ 25）を返す。\n関数はもうあるけど計算がおかしい。► の行をクリックして、"
+            "間違っている行だけ直してテストしよう。"
         ),
     ),
     briefing=briefing(
         situation=line(
-            pt_br=(
-                "Ninguém soma 200 mil mochilas na mão! A função faz a conta uma vez e o `for` repete. Só que a "
-                "minha... repete errado."
-            ),
-            en=(
-                "Nobody adds up 200,000 backpacks by hand! The function does the math once and the `for` repeats it. "
-                "Mine just... repeats it wrong."
-            ),
-            ja=(
-                "20万個のバッグを手で足す人なんていない！一回書けば `for` が繰り返してくれる。"
-                "ただ私のは…繰り返し方がおかしいの。"
-            ),
+            pt_br="O financeiro quer o ouro dos itens C, e a função já tá pronta! Só que a minha... repete errado.",
+            en="Finance wants the gold from the C items, and the function is ready! Mine just... repeats it wrong.",
+            ja="経理が知りたいのはCアイテムのゴールド。関数はもうあるよ！ただ私のは…繰り返し方がおかしいの。",
         ),
         concept=line(
             pt_br=(
@@ -320,13 +323,16 @@ LOOP_SUM = ChallengeLines(
         example="total = 0\nfor coin in [3, 4]:\n    total += coin\n# total: 0 → 3 → 7\nreturn total",
         controls=line(
             pt_br=(
-                "◄ ► troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
+                "Clique numa linha ► para trocar o código · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
                 "travar."
             ),
             en=(
-                "◄ ► changes each setting (S1–S4) · ▶ TEST LOOP shows the total item by item · Hint, if you get stuck."
+                "Click a ► line to swap its code · ▶ TEST LOOP shows the total item by item · Hint, if you get stuck."
             ),
-            ja=("◄ ► で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"),
+            ja=(
+                "► の行をクリックしてコードを変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ "
+                "困ったらヒント。"
+            ),
         ),
         note_id=NOTE_LOOP_ACCUMULATOR,
     ),
@@ -395,20 +401,20 @@ LOOP_SUM = ChallengeLines(
     walkthrough=walkthrough(
         step(
             SLOT_TOTAL_INIT,
-            pt_br="a função devolve UMA soma. Ela nasce com `total = 0` ANTES do laço, senão zera a cada volta.",
-            en="the function returns ONE sum. It starts as `total = 0` BEFORE the loop, or it resets every lap.",
+            pt_br="A função devolve UMA soma. Ela nasce com `total = 0` ANTES do laço, senão zera a cada volta.",
+            en="The function returns ONE sum. It starts as `total = 0` BEFORE the loop, or it resets every lap.",
             ja="返すのは合計ひとつ。`total = 0` はループの前！中だと毎回リセット。",
         ),
         step(
             SLOT_CONDITION,
-            pt_br='em cada volta pergunta: esse item vai ser vendido? Só o C: `item["rarity"] == "C"`.',
-            en='each lap, ask: is this item sold? Only C is: `item["rarity"] == "C"`.',
+            pt_br='Em cada volta pergunta: esse item vai ser vendido? Só o C: `item["rarity"] == "C"`.',
+            en='Each lap, ask: is this item sold? Only C is: `item["rarity"] == "C"`.',
             ja='毎回「これは売る？」と聞く。売るのはCだけ：`item["rarity"] == "C"`',
         ),
         step(
             SLOT_OPERATION,
-            pt_br='vendeu? O ouro ENTRA na soma: `total += item["sell_gold"]`. Com `=` só sobra o último.',
-            en='sold? Its gold JOINS the sum: `total += item["sell_gold"]`. With `=` only the last one stays.',
+            pt_br='Vendeu? O ouro ENTRA na soma: `total += item["sell_gold"]`. Com `=` só sobra o último.',
+            en='Sold? Its gold JOINS the sum: `total += item["sell_gold"]`. With `=` only the last one stays.',
             ja='売るなら金貨を足す：`total += item["sell_gold"]`。`=` だと最後だけ残る。',
         ),
         step(
@@ -465,15 +471,15 @@ LOOP_SUM = ChallengeLines(
         ),
         ERR_ACCUMULATOR_RESET: line(
             pt_br=(
-                "Olha a coluna do total: ela nunca acumula, cada item começa do zero! O `total = 0` tá dentro do "
+                "Olha a coluna Obtido: nunca acumula, cada item começa do zero! O `total = 0` tá dentro do "
                 "`for`, então o placar reseta toda rodada. Tipo perder o combo a cada golpe!"
             ),
             en=(
-                "Look at the total column: it never adds up, every item starts from zero! `total = 0` is inside the "
+                "Look at the Got column: it never adds up, every item starts from zero! `total = 0` is inside the "
                 "`for`, so the score resets every round. Like losing your combo on every hit!"
             ),
             ja=(
-                "total の列を見て！全然たまってない、毎回ゼロからだよ！`total = 0` が `for` の中にあるから、"
+                "「結果」の列を見て！全然たまってない、毎回ゼロからだよ！`total = 0` が `for` の中にあるから、"
                 "毎ラウンドスコアがリセットされてるの。一撃ごとにコンボが切れてるみたい！"
             ),
         ),
@@ -571,7 +577,11 @@ FIX_FUNCTIONS = ChallengeLines(
                 "バグは別のケース（バッグ全部・SSRなし・空）で出てくる。期待値と実際の値を比べて、犯人の行を探そう。"
             ),
         ),
-        example="assert double(2) == 4\nassert double(0) == 0\nassert double(-1) == -2",
+        example=(
+            "double(2)   # expected 4, got 4   -> PASS\n"
+            "double(0)   # expected 0, got 0   -> PASS\n"
+            "double(-1)  # expected -2, got 2  -> FAIL"
+        ),
         controls=line(
             pt_br=(
                 "Clique numa linha ► para escolher outra versão · ▶ RODAR TESTES roda os 6 testes · Dica, se travar."
@@ -609,56 +619,56 @@ FIX_FUNCTIONS = ChallengeLines(
         2: say(
             MENTOR_YARA,
             pt_br=(
-                "Só duas linhas estão erradas: a 4 da `count_ssr` e a 6 da `sell_total`. As outras com ► já estão "
-                "certas. Não mexe nelas."
+                "Só duas linhas vieram erradas: a 4 na `count_ssr` e a 13 na `sell_total`. As outras com ► ficam na "
+                "versão original. Mexeu? Volta."
             ),
             en=(
-                "Only two lines are wrong: line 4 of `count_ssr` and line 6 of `sell_total`. The other ► lines are "
-                "already right. Leave them alone."
+                "Only two lines came wrong: line 4 in `count_ssr` and line 13 in `sell_total`. The other ► lines stay "
+                "on the original version. Changed one? Put it back."
             ),
             ja=(
-                "間違ってるのは2行だけ。`count_ssr` の4行目と `sell_total` の6行目。ほかの ► "
-                "の行は正しいから触らないで。"
+                "最初から間違ってるのは2行だけ。`count_ssr` の4行目と `sell_total` の13行目。ほかの ► "
+                "の行は元のままで正しい。変えたなら戻しなさい。"
             ),
         ),
         3: say(
             MENTOR_LIA,
             pt_br=(
                 'Cola! Na `count_ssr`, linha 4 vira `if item["rarity"] == "SSR":`. Na `sell_total`, o `return total` '
-                'da linha 6 vai pra "depois do `for`". Testa!'
+                'da linha 13 vai pra "depois do `for`". As outras com ► ficam na original. Testa!'
             ),
             en=(
                 'Cheat sheet! In `count_ssr`, line 4 becomes `if item["rarity"] == "SSR":`. In `sell_total`, the '
-                '`return total` on line 6 moves "after the `for`". Test it!'
+                '`return total` on line 13 moves "after the `for`". The other ► lines stay original. Test it!'
             ),
             ja=(
-                'カンペ！`count_ssr` の4行目は `if item["rarity"] == "SSR":`。`sell_total` の6行目の `return total` '
-                "は「`for` のあと」へ。テストして！"
+                'カンペ！`count_ssr` の4行目は `if item["rarity"] == "SSR":`。`sell_total` の13行目の `return total` '
+                "は「`for` のあと」へ。ほかの ► の行は元のまま。テストして！"
             ),
         ),
     },
     walkthrough=walkthrough(
         step(
-            pt_br="o nome é uma promessa: `count_ssr` conta SSR, `sell_total` soma o ouro do que vende.",
-            en="a name is a promise: `count_ssr` counts SSR, `sell_total` sums the gold of what is sold.",
+            pt_br="O nome é uma promessa: `count_ssr` conta SSR, `sell_total` soma o ouro do que vende.",
+            en="A name is a promise: `count_ssr` counts SSR, `sell_total` sums the gold of what is sold.",
             ja="名前は約束。`count_ssr` はSSRを数え、`sell_total` は売る金貨を足す。",
         ),
         step(
             LINE_COUNT_CONDITION,
-            pt_br='em `count_ssr`, o `if` compara com qual raridade? Tem que ser `"SSR"`.',
-            en='in `count_ssr`, which rarity does the `if` check? It has to be `"SSR"`.',
+            pt_br='Em `count_ssr`, o `if` compara com qual raridade? Tem que ser `"SSR"`.',
+            en='In `count_ssr`, which rarity does the `if` check? It has to be `"SSR"`.',
             ja='`count_ssr` の `if` はどのレア？`"SSR"` じゃないとダメ。',
         ),
         step(
             LINE_SELL_RETURN,
-            pt_br="em `sell_total`, o `return` está dentro do `for`: para no 1º item. Joga ele pra depois.",
-            en="in `sell_total`, `return` sits inside the `for`: it stops at item 1. Move it after.",
+            pt_br="Em `sell_total`, o `return` está dentro do `for`: para no 1º item. Joga ele pra depois.",
+            en="In `sell_total`, `return` sits inside the `for`: it stops at item 1. Move it after.",
             ja="`sell_total` の `return` が `for` の中。1個目で止まるから外へ。",
         ),
         step(
-            pt_br="o resto já cumpre a promessa. Roda os testes: cada caso verde é uma promessa mantida!",
-            en="the other lines already keep their promise. Run the tests: every green case is a promise kept!",
-            ja="残りはもう大丈夫。テストして！緑は守られた約束だよ！",
+            pt_br="As outras vieram certas: se mexeu, volta pra original. Testa: cada verde é uma promessa mantida!",
+            en="The others came right: if you changed one, put it back. Test: every green is a promise kept!",
+            ja="残りは元のままで正解。変えたなら戻してね。テスト！緑は守られた約束だよ！",
         ),
     ),
     feedback={
@@ -732,15 +742,15 @@ FIX_FUNCTIONS = ChallengeLines(
         ),
         ERR_RETURN_INSIDE_LOOP: line(
             pt_br=(
-                "A mochila toda deu 10 e a vazia deu `None`, que é o Python dizendo 'não devolvi nada'. O `return` sai "
+                "A mochila vazia deu `None`, que é o Python dizendo 'não devolvi nada'. O `return` da `sell_total` sai "
                 "da função no primeiro item, e sem item nenhum nunca chega nele!"
             ),
             en=(
-                "The full backpack gave 10 and the empty one gave `None`, which is Python saying 'I returned nothing'. "
-                "The `return` leaves the function on the first item, and with no items it never gets there!"
+                "The empty backpack gave `None`, which is Python saying 'I returned nothing'. The `return` in "
+                "`sell_total` leaves the function on the first item, and with no items it never gets there!"
             ),
             ja=(
-                "バッグ全部で10、空のバッグで `None`。`None` は Python の「何も返してないよ」って意味。`return` "
+                "空のバッグで `None`。これは Python の「何も返してないよ」って意味。`sell_total` の `return` "
                 "が1個目で関数を抜けちゃうし、アイテムがないとそこまで届かないの！"
             ),
         ),

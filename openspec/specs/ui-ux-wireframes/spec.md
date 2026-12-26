@@ -15,8 +15,9 @@ Documentar a arquitetura visual e o fluxo de navegação de todas as telas custo
 Cor, coluna, glifo e atalho têm uma fonte só. A escala tipográfica (`DJ_TEXT_*` / `DJ_SPACE_*`) fica para depois do playtest.
 
 - **Cores:** só constantes `DJ_*` de `game/gui.rpy`. Par texto/fundo ≥ 4,5:1 (≥ 3:1 só para negrito ≥ 24 px, marcado como tal), conferido por `tests/test_contrast.py`; par novo entra na lista do teste.
+- **Telas de desafio (NekoCode):** cores `DJ_IDE_*` (tema One Dark) e botões `dj_btn_ide*`, sem moldura; só Testar e Entregar são cheios. Layout em `openspec/changes/add-notebook-os-frame/proposal.md`.
 - **Tabelas:** célula com `style "dj_cell"` e larguras nas tuplas `DJ_FILTER_TABLE_COLUMNS`, `DJ_LOOP_TABLE_COLUMNS`, `DJ_DEBUG_TABLE_COLUMNS` e `DJ_TRAINING_LIST_COLUMNS`. Cabeçalho, linhas e total leem a mesma tupla; largura total é somada, nunca digitada.
-- **Botões:** tamanho vem do estilo (`dj_btn_step`, `dj_btn_step_compact`, `dj_btn_primary`, `dj_btn_primary_compact`), não de propriedade avulsa.
+- **Botões:** tamanho vem do estilo (`dj_btn_primary`, `dj_btn_primary_compact`, `dj_btn_ide*`), não de propriedade avulsa.
 - **Fechar:** toda tela `modal` declara `key "game_menu"` (Esc e clique direito), nunca `K_ESCAPE`; `tools/repo_rules.py` barra. Tela que o jogador não pode fechar (crachá, desafio e Guia Mangá da história, card final) usa `DJ_OPEN_GAME_MENU`, para Salvar e Preferências continuarem à mão.
 
 | Glifo | Único significado |

@@ -78,7 +78,7 @@ class TestRegistryAndSession(unittest.TestCase):
         self.assertFalse(payload["is_replay"])
 
         # Editing a slot after passing marks session dirty so player cannot cheat
-        session.cycle_action(0)
+        session.choose_line_option("action_0", "KEEP")
         self.assertFalse(session.can_complete)
 
     def test_session_reorder_and_bounds(self):
@@ -105,7 +105,7 @@ class TestRegistryAndSession(unittest.TestCase):
         h1 = session.request_hint("pt_br")
         self.assertEqual(session.max_hint_tier, 1)
         self.assertTrue(session.showing_hint)
-        self.assertIn("ELSE", h1)
+        self.assertIn("`else`", h1)
         self.assertEqual(session.mentor_panel.content("pt_br")[:2], ("lia", "explaining"))
 
         session.request_hint("en")
@@ -183,7 +183,7 @@ class TestRegistryAndSession(unittest.TestCase):
         self.assertEqual(anims_by_rarity["C"], ROW_ANIM_PASS)
 
         # Editing a rule marks session dirty and pauses row animations until retested
-        session.cycle_action(0, 1)
+        session.choose_line_option("action_0", "KEEP")
         for row in session.results.rows():
             self.assertEqual(session.results.row_anim(row), ROW_ANIM_NONE)
 
@@ -219,7 +219,7 @@ class TestRegistryAndSession(unittest.TestCase):
         self.assertEqual(session.mentor_panel.tone, PANEL_TONE_PASS)
         self.assertFalse(session.has_untested_edits)
 
-        session.cycle_action(0, 1)
+        session.choose_line_option("action_0", "KEEP")
         self.assertTrue(session.has_untested_edits)
         self.assertEqual(session.mentor_panel.tone, PANEL_TONE_STALE)
         self.assertFalse(session.mentor_panel.should_shake)

@@ -28,7 +28,7 @@
 ### T2 · Treino: Estoque de SR (Lia)
 > O evento precisa saber quanto vale o estoque de material SR.
 > Resultado certo: `sr_stock_value(items)` devolve 1600 (900 + 700).
-> A função reaproveita o laço do D2 com vícios novos: troque os ajustes (◄ ►) e teste.
+> A função reaproveita o laço do D2 com vícios novos: clique nas linhas com ► para trocar o código e teste.
 
 ## 2. Cartão de Missão (abre na 1ª entrada; botão "Missão" reabre)
 

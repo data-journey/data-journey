@@ -1,6 +1,6 @@
 """Short UI labels of the challenge screens: the screenplay's words that are not a mentor line.
 
-Why the Complete button is locked, slot names, "inside the for", test case names...
+Why the Complete button is locked, "inside the for", test case names...
 Every player-facing word of a challenge lives in `screenplay/`; rules and Sessions only
 hold the ids these tables are keyed by.
 """
@@ -13,10 +13,6 @@ from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
     ENTERED_SKIPPED,
     ENTERED_YES,
-    SLOT_CONDITION,
-    SLOT_OPERATION,
-    SLOT_RETURN,
-    SLOT_TOTAL_INIT,
 )
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.core.contracts import LocalizedText
@@ -46,13 +42,7 @@ POSITION_LABELS: dict[str, LocalizedText] = {
     POSITION_AFTER_LOOP: line(pt_br="depois do for", en="after the for", ja="for のあと"),
 }
 
-# Loop challenge: slot names and the "entered the if?" column ----------------------------
-SLOT_LABELS: dict[str, LocalizedText] = {
-    SLOT_TOTAL_INIT: line(pt_br="Onde zera o total", en="Where total starts", ja="total の初期化"),
-    SLOT_CONDITION: line(pt_br="Condição do if", en="The if condition", ja="if の条件"),
-    SLOT_OPERATION: line(pt_br="Conta no total", en="Total operation", ja="total の計算"),
-    SLOT_RETURN: line(pt_br="Onde devolve", en="Where it returns", ja="return の位置"),
-}
+# Loop challenge: the "entered the if?" column ----------------------------
 ENTERED_LABELS: dict[str, LocalizedText] = {
     ENTERED_YES: line(pt_br="sim", en="yes", ja="はい"),
     ENTERED_NO: line(pt_br="não", en="no", ja="いいえ"),
@@ -80,11 +70,10 @@ LOOP_EXPECTED_TOTAL = line(
     en="`{function}` returns {total}.",
     ja="`{function}` は {total} を返す。",
 )
-FIX_EXPECTED_CASE = line(
-    pt_br="`{function}` · {case} → {expected}",
-    en="`{function}` · {case} → {expected}",
-    ja="`{function}` ・{case} → {expected}",
-)
+# Only code, numbers and labels already localized above: the same in every language.
+FIX_EXPECTED_CASE = "{case}: {expected}"
+FIX_EXPECTED_FUNCTION = "`{function}` → {cases}"
+EXPECTED_CASE_SEPARATOR = " · "
 
 # Chapter end card: short challenge names, replay button and the Mastery tip ------------
 CHALLENGE_SHORT_NAMES: dict[str, LocalizedText] = {

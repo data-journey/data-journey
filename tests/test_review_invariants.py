@@ -44,6 +44,8 @@ from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
+from engines.core.code_editor import EditorLine, LineMove
+from engines.core.code_editor import LineOption as EditorLineOption
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, ROW_ANIM_NONE, STATUS_PENDING
 from engines.core.mentor_panel import PANEL_TONE_NEUTRAL, MentorPanel
 from engines.core.result_table import ResultTable
@@ -51,7 +53,7 @@ from engines.core.run_state import RESULT_ON_SCREEN_STATES, RunState
 from engines.core.walkthrough import Walkthrough
 from engines.manga_guide.deck_session import MangaDeckSession, SlideView
 from engines.progression.chapter_summary import ChallengeLine, ChapterSummary
-from engines.registry import DEFAULT_REGISTRY
+from engines.registry import DEFAULT_REGISTRY, ProjectFile
 from engines.screenplay.ui_labels import (
     BLOCKER_FAILING,
     BLOCKER_NOT_TESTED,
@@ -59,7 +61,6 @@ from engines.screenplay.ui_labels import (
     CASE_LABELS,
     ENTERED_LABELS,
     POSITION_LABELS,
-    SLOT_LABELS,
 )
 
 ALL_LANGUAGES = {LANG_PT_BR, LANG_EN, LANG_JA}
@@ -81,6 +82,10 @@ SAVED_CLASS_MODULES = {
     TraceStep: "engines.challenges.loop_sum.rules",
     LoopCodeLine: "engines.challenges.loop_sum.rules",
     SlotDisplay: "engines.challenges.loop_sum.rules",
+    ProjectFile: "engines.registry",
+    EditorLine: "engines.core.code_editor",
+    LineMove: "engines.core.code_editor",
+    EditorLineOption: "engines.core.code_editor",
     TotalSummary: "engines.challenges.loop_sum.rules",
     CaseRow: "engines.challenges.fix_functions.rules",
     CaseView: "engines.challenges.fix_functions.rules",
@@ -118,7 +123,7 @@ class TestSavedClassPaths(unittest.TestCase):
 
 class TestUiLabels(unittest.TestCase):
     def test_every_label_has_the_three_languages(self):
-        tables = (POSITION_LABELS, SLOT_LABELS, ENTERED_LABELS, CASE_LABELS)
+        tables = (POSITION_LABELS, ENTERED_LABELS, CASE_LABELS)
         labels = [label for table in tables for label in table.values()]
         labels.extend((BLOCKER_NOT_TESTED, BLOCKER_UNTESTED_EDITS, BLOCKER_FAILING))
         for label in labels:
@@ -126,7 +131,6 @@ class TestUiLabels(unittest.TestCase):
             self.assertTrue(all(label.values()))
 
     def test_every_id_has_a_label(self):
-        self.assertEqual(set(SLOT_LABELS), set(SLOT_IDS))
         self.assertEqual(set(POSITION_LABELS), {POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP, POSITION_AFTER_LOOP})
         self.assertEqual(set(ENTERED_LABELS), {ENTERED_YES, ENTERED_NO, ENTERED_SKIPPED})
         self.assertEqual(set(CASE_LABELS), {case_id for _function, case_id, _items in TEST_CASES})

@@ -14,7 +14,7 @@ Regras deste arquivo (validadas por `tools/openspec_check.py`):
 - [ ] Playtest cego com 2–5 iniciantes registrado no `playtest-log.md` — evidência:
 - [ ] Conclusão: 4 de 5 terminam o Capítulo 0 sem desistir (cortes completos em `playtest-log.md`) — evidência:
 - [ ] Duração mediana de 15 a 25 minutos (trio até 12 min) — evidência:
-- [ ] Riso ou reação positiva em pelo menos 1 cena de Yara/Lia — evidência:
+- [ ] Humor: 3 de 5 riem ou reagem bem a pelo menos 1 cena de Yara/Lia — evidência:
 - [ ] Interesse explícito em jogar o Capítulo 1 — evidência:
 - [ ] *Script freeze* declarado, com EN/JA e vozes JP integradas — evidência:
 - [ ] Build empacotado jogado de ponta a ponta numa pasta limpa — evidência:

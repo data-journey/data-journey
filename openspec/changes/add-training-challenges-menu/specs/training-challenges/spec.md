@@ -18,7 +18,7 @@
 ### Requirement: Conteúdo do treino
 - Os 3 desafios do Cap. 0 entram agora (`TRAINING_CHALLENGE_IDS`).
 - Mais 2 extras de revisão (só no treino), aprovados pelo criador em 2026-12-23, sobre a mochila do evento (6 itens, 2 SR):
-  - **Faxina Pré-Evento** (`extra_event_filter`, Yara, filtro `IF/ELIF/ELSE`): o evento precisa de SR como material, então SSR → `LOCK_SSR`, SR → `KEEP`, R e C → `SELL`. O rascunho traz a regra antiga `in ("R", "SR") → KEEP`, e o 1º teste mostra o R guardado (`WRONG_ACTION`). Ensina: quando o pedido muda, a regra muda junto.
+  - **Faxina Pré-Evento** (`extra_event_filter`, Yara, filtro `IF/ELIF/ELSE`): o evento precisa de SR como material, então SSR → `LOCK_SSR`, SR → `KEEP`, R e C → `SELL`. O rascunho é o filtro de ontem (SSR no topo, `in ("R", "SR") → KEEP`, `else`), e o 1º teste mostra o R guardado (`WRONG_ACTION`). Ensina: quando o pedido muda, a regra muda junto.
   - **Quanto Vale o Estoque SR?** (`extra_sr_stock`, Lia, laço `for`): `sr_stock_value` soma `sell_gold` só dos SR (900 + 700 = 1600). O rascunho vem com `== "C"` (do desafio 2) e `return` dentro do laço (1º teste: `RETURN_INSIDE_LOOP`). Erros novos: `SUMS_SOLD_ITEMS` (somou os C) e `SUMS_NON_SR_ITEMS` (`!= "SSR"` deixou C e R entrarem).
   - Os dois têm 3 dicas, passo a passo da Lia, Rank S limitado a 5 testes reprovados e `awards_affinity=False` (só pagam pelo treino).
 - **Exceção de currículo:** desafio que só aparece no menu Desafios PODE revisar um conceito já ensinado, com uma variação (twist). Desafio da história continua com 1 conceito novo.

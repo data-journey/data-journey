@@ -220,9 +220,6 @@ translate english strings:
     old "Conclua ou feche o desafio atual antes de iniciar um replay."
     new "Finish or close the active challenge before starting a replay."
 
-    old "Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)"
-    new "Affinity earned from this challenge: +[c_awarded] / [c_cap] (anti-farm active)"
-
     old "RANK [c_rank]"
     new "RANK [c_rank]"
 
@@ -241,15 +238,6 @@ translate english strings:
     old "Rever Dica 3/3"
     new "Review Hint 3/3"
 
-    old "Resetar"
-    new "Reset"
-
-    old "Fechar Replay ✕"
-    new "Close Replay ✕"
-
-    old "REGRAS DO FILTRO (DE CIMA PARA BAIXO)"
-    new "FILTER RULES (TOP TO BOTTOM)"
-
     old "Tentativas: [session.attempts]"
     new "Attempts: [session.attempts]"
 
@@ -262,9 +250,6 @@ translate english strings:
     old "Esperado"
     new "Expected"
 
-    old "Status"
-    new "Status"
-
     old "DICA [session.max_hint_tier]/3"
     new "HINT [session.max_hint_tier]/3"
 
@@ -273,9 +258,6 @@ translate english strings:
 
     old "Concluir Replay ✓"
     new "Finish Replay ✓"
-
-    old "Concluir ✓"
-    new "Complete ✓"
 
     ## Sessão 1 — correções de UI (openspec/changes/fix-ch00-session1-gaps)
     old "Visual Novel educativa estilo Guia Mangá sobre Engenharia de Dados na PixelNeko Studios.\n\nAprenda Algoritmos, Python, SQL, DuckDB, APIs, Workflows e Spark na prática com dados de Starlight Chronicles."
@@ -295,18 +277,6 @@ translate english strings:
 
     old "Reduzir Movimento: [motion_state!t]"
     new "Reduce Motion: [motion_state!t]"
-
-    old "FIM DO CAPÍTULO 0"
-    new "END OF CHAPTER 0"
-
-    old "RANK [mastery_rank]"
-    new "RANK [mastery_rank]"
-
-    old "Abra o Caderno no topo para rever os painéis, conferir vínculos, rejogar o desafio por Rank S ou salvar."
-    new "Open the Notebook at the top to review panels, check bonds, replay the challenge for Rank S, or save."
-
-    old "Apagar regras?"
-    new "Clear rules?"
 
     old "Cancelar"
     new "Cancel"
@@ -388,11 +358,8 @@ translate english strings:
     old "✗ Mova para o final"
     new "✗ Move to the bottom"
 
-    old "• REGRAS ALTERADAS — RETESTE"
-    new "• RULES EDITED — RETEST"
-
-    old "✗ ORDEM INVÁLIDA (ELSE NO TOPO)"
-    new "✗ INVALID ORDER (ELSE ABOVE)"
+    old "✗ ORDEM INVÁLIDA (ELSE VAI NO FIM)"
+    new "✗ INVALID ORDER (ELSE GOES LAST)"
 
     old "RETESTE PARA CONCLUIR"
     new "RETEST TO COMPLETE"
@@ -411,9 +378,6 @@ translate english strings:
 
     ## Trio de desafios do Cap. 0 (openspec/changes/add-ch00-challenge-trio)
 
-    old "Desafio %(seq_index)d de %(seq_total)d"
-    new "Challenge %(seq_index)d of %(seq_total)d"
-
     old "DESAFIO [seq_index] DE [seq_total]"
     new "CHALLENGE [seq_index] OF [seq_total]"
 
@@ -422,9 +386,6 @@ translate english strings:
 
     old "Entregar o desafio"
     new "Submit the challenge"
-
-    old "Resetar regras do filtro"
-    new "Reset the filter rules"
 
     old "Restaurar"
     new "Restore"
@@ -438,23 +399,11 @@ translate english strings:
     old "Clique numa linha com ► para trocar o código."
     new "Click a ► line to change its code."
 
-    old "Linha %(line_no)d: ver correções"
-    new "Line %(line_no)d: see fixes"
-
     old "editada"
     new "edited"
 
-    old "Linha [picker_line_no] • escolha a correção"
-    new "Line [picker_line_no] • pick a fix"
-
-    old "Fechar correções"
-    new "Close fixes"
-
     old "original"
     new "original"
-
-    old "• Linhas editadas: [edited_count]"
-    new "• Edited lines: [edited_count]"
 
     old "▶ RODAR TESTES"
     new "▶ RUN TESTS"
@@ -474,38 +423,11 @@ translate english strings:
     old "• chat"
     new "• chat"
 
-    old "Regra %(rule_no)d: condição anterior. Atual: %(condition)s"
-    new "Rule %(rule_no)d: previous condition. Current: %(condition)s"
-
-    old "Regra %(rule_no)d: próxima condição. Atual: %(condition)s"
-    new "Rule %(rule_no)d: next condition. Current: %(condition)s"
-
-    old "Regra %(rule_no)d: ação anterior. Atual: %(action)s"
-    new "Rule %(rule_no)d: previous action. Current: %(action)s"
-
-    old "Regra %(rule_no)d: próxima ação. Atual: %(action)s"
-    new "Rule %(rule_no)d: next action. Current: %(action)s"
-
     old "Mover a regra %(rule_no)d para cima"
     new "Move rule %(rule_no)d up"
 
     old "Mover a regra %(rule_no)d para baixo"
     new "Move rule %(rule_no)d down"
-
-    old "Apagar ajustes?"
-    new "Clear settings?"
-
-    old "Resetar ajustes do laço"
-    new "Reset the loop settings"
-
-    old "MONTE O LAÇO"
-    new "BUILD THE LOOP"
-
-    old "Opção anterior: %(slot_label)s"
-    new "Previous option: %(slot_label)s"
-
-    old "Próxima opção: %(slot_label)s"
-    new "Next option: %(slot_label)s"
 
     old "▶ TESTAR LAÇO"
     new "▶ TEST LOOP"
@@ -563,9 +485,6 @@ translate english strings:
     old "Jogar ►"
     new "Play ►"
 
-    old "Jogar este desafio de treino"
-    new "Play this training challenge"
-
     old "Último treino: RANK [dj_training_last_rank]"
     new "Last training: RANK [dj_training_last_rank]"
 
@@ -586,9 +505,6 @@ translate english strings:
     new "Analytics"
 
     # game/screens/laptop_*_challenge.rpy — contador de testes
-    old "[session.results.passed_count]/[total_rows] passaram"
-    new "[session.results.passed_count]/[total_rows] passed"
-
     old "[session.results.passed_count]/[session.results.case_count] passaram"
     new "[session.results.passed_count]/[session.results.case_count] passed"
 
@@ -626,3 +542,42 @@ translate english strings:
     # game/screens/notebook_glossary.rpy — desafios sem afinidade no capítulo
     old "Desafio de prática do capítulo • vale para Maestria e ★ SELO SSR"
     new "Chapter practice challenge • counts toward Mastery and ★ SSR SEAL"
+
+    old "Linha [cursor_line_no]"
+    new "Line [cursor_line_no]"
+
+    old "Linhas editadas: [edited_count]"
+    new "Edited lines: [edited_count]"
+
+    old "Linha %(line_no)d: %(code)s. Ver outras versões"
+    new "Line %(line_no)d: %(code)s. See other versions"
+
+    old "Linha [line_no] • escolha a versão"
+    new "Line [line_no] • pick a version"
+
+    old "Fechar versões"
+    new "Close versions"
+
+    old "TREINO"
+    new "TRAINING"
+
+    old "REPLAY"
+    new "REPLAY"
+
+    old "Afinidade recebida neste desafio: +[c_awarded] de [c_cap]"
+    new "Affinity earned from this challenge: +[c_awarded] of [c_cap]"
+
+    old "Jogar o treino %(title)s, com %(mentor)s. Melhor Rank: %(rank)s"
+    new "Play the training %(title)s, with %(mentor)s. Best Rank: %(rank)s"
+
+    old "nenhum"
+    new "none"
+
+    old "Rejogar %(title)s. Rank atual: %(rank)s"
+    new "Replay %(title)s. Current Rank: %(rank)s"
+
+    old "Linha %(line_no)d com erro: %(code)s. Ver outras versões"
+    new "Line %(line_no)d with an error: %(code)s. See other versions"
+
+    old "Linha %(line_no)d editada: %(code)s. Ver outras versões"
+    new "Line %(line_no)d edited: %(code)s. See other versions"

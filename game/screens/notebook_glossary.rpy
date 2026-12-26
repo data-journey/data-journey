@@ -192,7 +192,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 $ m_remaining = DEFAULT_BOND.points_to_next_rank(m_points)
                                 $ m_bar_value, m_bar_range = DEFAULT_BOND.rank_progress(m_points)
                                 frame:
-                                    xsize 680
+                                    xsize 722
                                     background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
                                     padding (24, 22)
 
@@ -273,7 +273,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                             spacing 6
                                             text c_title font gui.name_text_font size 28 color DJ_INK substitute False
                                             if c_awards_affinity:
-                                                text _("Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)") size 20 color DJ_INK_MUTED
+                                                text _("Afinidade recebida neste desafio: +[c_awarded] de [c_cap]") size 20 color DJ_INK_MUTED
                                             else:
                                                 text _("Desafio de prática do capítulo • vale para Maestria e ★ SELO SSR") size 20 color DJ_INK_MUTED
 
@@ -295,6 +295,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                             if not in_challenge:
                                                 textbutton _("Rejogar"):
                                                     style "dj_btn_primary"
+                                                    alt __("Rejogar %(title)s. Rank atual: %(rank)s") % {"title": c_title, "rank": c_rank}
                                                     action [
                                                         Hide("notebook_glossary"),
                                                         Show(screen_for_challenge(cid), challenge_id=cid, is_replay=True),

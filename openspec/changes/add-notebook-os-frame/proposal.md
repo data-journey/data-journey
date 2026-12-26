@@ -7,6 +7,21 @@ O criador quer que as telas de desafio pareçam de verdade a tela do computador 
 - **Retomada e implementada antes do playtest**, a pedido do criador ("não estou vendo como uma tela de notebook e uma IDE"). Mock: `mock/d1.png`. Substitui o estacionamento de 2026-12-24.
 - **Ajustes sobre o plano:** o desafio 1 virou código Python editável por ◄ ► (`filter_item`, aba `bag_filter.py`, não `.rules`); o título fica na barra da janela; a aba não tem `●` (o glifo já significa "opção atual"); sem badge do NekoSlack; sem transição de entrada.
 
+- **2ª rodada (2026-12-25), aprovada pelo criador** ("aplique as correções"), depois de um autoexame por captura de tela:
+  1. **Um jeito só de editar:** clicar numa linha ► abre as versões dela na própria linha, nos 3 desafios e no treino. O desafio 1 mantém ▲ ▼, porque a ordem das regras é o conceito.
+  2. **Terminal:** `> python test_<arquivo>.py` e resultados em texto, sem caixas, com `✓ PASS` / `✗ FAIL` na 1ª coluna. Só a SSR vendida tem fundo vermelho.
+  3. **Botão de testar** compacto, no topo do editor, ainda o único ciano cheio.
+  4. **Acabamento:** faixa dos números, linha do cursor destacada, barra de status (linha, edições, tentativas). O botão de voltar ao início chama-se "Restaurar" em todos.
+  - Peças: `CodeEditorSession`, `dj_ide_window`, `dj_code_editor`, `dj_code_line_text`, `dj_line_picker`, `dj_terminal_row/cell/header`, `dj_ide_statusbar`. O `dj_code_stepper` da 1ª rodada saiu.
+
+- **3ª rodada (2026-12-25), pedido do criador:** "quero que seja uma IDE que nem a do Zed". Vale sobre as rodadas anteriores:
+  1. **Três colunas** separadas por linhas de 1 px, sem caixas: painel do projeto (270 px), editor com o terminal encaixado embaixo, painel do chat (540 px).
+  2. **Painel do projeto** lista os arquivos reais do capítulo (`✓` feito, `●` aberto, apagado o próximo) e substitui os traços do trio. É só leitura e não tem hover: continua valendo a regra de não haver enfeite clicável.
+  3. **Enunciado** no topo do painel do chat, sempre à vista, no lugar da faixa README.
+  4. **Tema One Dark** nos tokens `DJ_IDE_*` e `DJ_IDE_KEYWORD/STRING/FUNCTION/NUMBER`, só nas telas de desafio; erro e palavra-chave foram clareados para passar em 4,5:1. O resto do jogo mantém a paleta oficial.
+  - Ajuste de 2026-12-26: treino e replay mostram só o arquivo aberto, e a pasta não tem seta (nada ali é clicável).
+  5. O nome continua **NekoCode**: nada de marca, logotipo ou ícones do Zed.
+
 ## Decisões do criador (2026-12-23)
 1. **Moldura "PixelNeko OS" em tela cheia:** o monitor é a tela do jogo. Uma janela maximizada da IDE **NekoCode** tem barra de título, aba do arquivo real (`bag_filter.py`, `sell_total.py`, `report.py`, `sr_stock.py`), barra de ferramentas (Missão, Caderno, Dica, Resetar), editor, painel "Terminal • Testes", chat da mentora e barra de tarefas de 40 px com relógio fixo por cena. Ficam descartados o laptop físico (custa ~300 px de largura) e a IDE completa (adiada para os Arcos 1+).
 2. **Cartão de Missão = DM do NekoSlack**, só com a conversa: a mentora envia a missão e a mochila vai como anexo `mochila.csv`. Pendência narrativa: conferir com o `narrative-designer` se o visitante do Open House tem uma "conta de convidado".

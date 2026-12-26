@@ -1,4 +1,4 @@
-"""Roteiro (`engines.screenplay`): peças de fala, numeração do passo a passo e cobertura das falas por desafio."""
+"""Roteiro (`engines.screenplay`): peças de fala, passo a passo e cobertura das falas por desafio."""
 
 import os
 import sys
@@ -12,9 +12,9 @@ from engines.challenges.loop_sum.rules import ERR_INVALID_DRAFT
 from engines.challenges.loop_sum.rules import ERROR_MENTOR_DISPATCH as LOOP_ERROR_MENTORS
 from engines.challenges.training_extras.sr_stock import SR_STOCK_ERROR_MENTORS
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR
-from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA, MENTOR_YARA
+from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_YARA
 from engines.screenplay.chapter_00 import BACKPACK_FILTER, FIX_FUNCTIONS, LOOP_SUM
-from engines.screenplay.lines import SPEAKER_TAGS, ChallengeLines, line, say, step, walkthrough
+from engines.screenplay.lines import SPEAKER_NAMES, ChallengeLines, line, say, step, walkthrough
 from engines.screenplay.training import EVENT_FILTER, SR_STOCK
 
 ALL_LANGS = (LANG_PT_BR, LANG_EN, LANG_JA)
@@ -36,10 +36,8 @@ def every_text(lines: ChallengeLines) -> list[dict[str, str]]:
 
 
 class TestLinePieces(unittest.TestCase):
-    def test_say_prepends_speaker_tag_per_language(self) -> None:
-        spoken = say(MENTOR_YARA, pt_br="Oi", en="Hi", ja="やあ")
-        self.assertEqual(spoken[LANG_PT_BR], "Yara: Oi")
-        self.assertEqual(spoken[LANG_JA], "ヤラ：やあ")
+    def test_say_leaves_the_name_to_the_panel(self) -> None:
+        self.assertEqual(say(MENTOR_YARA, pt_br="Oi", en="Hi", ja="やあ"), line(pt_br="Oi", en="Hi", ja="やあ"))
 
     def test_line_has_no_tag(self) -> None:
         self.assertEqual(line(pt_br="A", en="B", ja="C"), {LANG_PT_BR: "A", LANG_EN: "B", LANG_JA: "C"})
@@ -48,14 +46,10 @@ class TestLinePieces(unittest.TestCase):
         with self.assertRaises(KeyError):
             say("nobody", pt_br="", en="", ja="")
 
-    def test_walkthrough_numbers_steps_and_keeps_focus(self) -> None:
-        steps = walkthrough(step(pt_br="um", en="one", ja="一"), step(FOCUS_SLOT, pt_br="dois", en="two", ja="二"))
-        self.assertEqual(
-            steps[0],
-            (None, {LANG_PT_BR: "Lia: Passo 1 — um", LANG_EN: "Lia: Step 1 — one", LANG_JA: "リア：ステップ1、一"}),
-        )
-        self.assertEqual(steps[1][0], FOCUS_SLOT)
-        self.assertEqual(steps[1][1][LANG_PT_BR], "Lia: Passo 2 — dois")
+    def test_walkthrough_keeps_order_and_focus(self) -> None:
+        steps = walkthrough(step(pt_br="Um", en="One", ja="一"), step(FOCUS_SLOT, pt_br="Dois", en="Two", ja="二"))
+        self.assertEqual(steps[0], (None, line(pt_br="Um", en="One", ja="一")))
+        self.assertEqual(steps[1], (FOCUS_SLOT, line(pt_br="Dois", en="Two", ja="二")))
 
 
 class TestScreenplayCoverage(unittest.TestCase):
@@ -66,13 +60,18 @@ class TestScreenplayCoverage(unittest.TestCase):
                     self.assertEqual(set(text), set(ALL_LANGS))
                     self.assertTrue(all(text[lang].strip() for lang in ALL_LANGS))
 
-    def test_hints_cover_three_tiers_and_walkthrough_is_lias(self) -> None:
-        lia_tags = SPEAKER_TAGS[MENTOR_LIA]
+    def test_hints_cover_three_tiers_and_there_is_a_walkthrough(self) -> None:
         for lines in (BACKPACK_FILTER, LOOP_SUM, FIX_FUNCTIONS, EVENT_FILTER, SR_STOCK):
             self.assertEqual(tuple(sorted(lines.hints)), HINT_TIERS)
             self.assertTrue(lines.walkthrough)
-            for _focus, text in lines.walkthrough:
-                self.assertTrue(all(text[lang].startswith(lia_tags[lang]) for lang in ALL_LANGS))
+
+    def test_no_text_repeats_the_name_the_panel_already_shows(self) -> None:
+        names = tuple(name for names in SPEAKER_NAMES.values() for name in names.values())
+        prefixes = tuple(name + separator for name in names for separator in (":", "："))
+        for lines in (BACKPACK_FILTER, LOOP_SUM, FIX_FUNCTIONS, EVENT_FILTER, SR_STOCK):
+            for text in every_text(lines):
+                with self.subTest(text=text[LANG_PT_BR][:40]):
+                    self.assertFalse([lang for lang in ALL_LANGS if text[lang].startswith(prefixes)])
 
     def test_every_dispatched_error_and_pass_has_a_line(self) -> None:
         for name, (lines, error_codes) in REQUIRED_FEEDBACK.items():

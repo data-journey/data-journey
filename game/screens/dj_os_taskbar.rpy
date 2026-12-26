@@ -6,7 +6,7 @@ screen dj_os_taskbar():
     frame:
         xfill True
         ysize DJ_IDE_TASKBAR_HEIGHT
-        background Solid(DJ_INK)
+        background Solid(DJ_DARK_BG)
         padding (20, 0)
 
         side "l r":
@@ -14,6 +14,6 @@ screen dj_os_taskbar():
             yalign 0.5
             hbox:
                 spacing 26
-                text "PixelNeko OS" font gui.name_text_font size 19 color DJ_LIGHT_TEXT
-                text "NekoCode" size 19 color DJ_SOFT_ON_DARK
-            text DJ_OS_CLOCK size 19 color DJ_SOFT_ON_DARK
+                text "PixelNeko OS" font gui.name_text_font size 19 color DJ_IDE_TEXT
+                text "NekoCode" size 19 color DJ_IDE_SOFT
+            text DJ_OS_CLOCK size 19 color DJ_IDE_SOFT

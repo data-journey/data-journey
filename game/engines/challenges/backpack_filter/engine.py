@@ -145,14 +145,18 @@ class BackpackFilterEngine(BaseChallengeEngine):
         )
 
     def _run_rules(self, rules: list[Rule], structural_error: str | None) -> tuple[list[FilterRow], set[str]]:
-        """Apply the rules to every item: (result rows, mismatch codes found)."""
+        """Apply the rules to every item: (result rows, mismatch codes found).
+
+        The status only compares expected with got, even with a misplaced ELSE: a row never says
+        FAIL while showing the right action.
+        """
         can_run_rules = structural_error not in STRUCTURAL_BLOCKERS
         rows: list[FilterRow] = []
         mismatches: set[str] = set()
         for item in self.items:
             actual_action = self._find_matching_action(rules, item[KEY_RARITY]) if can_run_rules else None
             expected_action = self.variant.expected_action(item)
-            row_passed = actual_action == expected_action and structural_error is None
+            row_passed = actual_action == expected_action
             rows.append(self._row(item, actual_action or ACTION_NONE, STATUS_PASS if row_passed else STATUS_FAIL))
             mismatch_code = self._classify_item_mismatch(item[KEY_RARITY], actual_action, expected_action)
             if mismatch_code is not None:

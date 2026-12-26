@@ -66,7 +66,7 @@ screen dj_training_menu():
                     xfill True
                     ysize 76
                     ## Branco, não DJ_PAPER_SHADE: o dourado do nome da Lia só passa em AA sobre fundo claro.
-                    background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=1)
+                    background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
                     padding (20, 10)
 
                     hbox:
@@ -100,7 +100,7 @@ screen dj_training_menu():
                             style "dj_btn_primary_compact"
                             yalign 0.5
                             sensitive is_unlocked
-                            alt _("Jogar este desafio de treino")
+                            alt __("Jogar o treino %(title)s, com %(mentor)s. Melhor Rank: %(rank)s") % {"title": row[ENTRY_TITLE], "mentor": row_mentor_name, "rank": row_rank or __("nenhum")}
                             action DJInvoke(renpy.call_in_new_context, "dj_training_run", row[ENTRY_CHALLENGE_ID])
 
             if dj_training_last_rank:

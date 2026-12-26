@@ -7,24 +7,16 @@ define DJ_ZORDER_LAPTOP_CHALLENGE = 115
 define DJ_TRAINING_LEFT = False
 
 init python:
-    from engines.challenges.shared.code_display import highlight_code_line, inline_code_markup
-    from engines.core.contracts import MIN_HINT_TIER, NO_HINT, ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
+    from engines.challenges.shared.code_display import CodeColors, highlight_code_line, inline_code_markup
+    from engines.core.contracts import MIN_HINT_TIER, NO_HINT, PENDING_MARK, ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
     from engines.core.mentor_panel import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
     from engines.core.mentors import MENTOR_YARA, SCAFFOLD_HINT_TIER
 
+    from engines.registry import FILE_DONE, FILE_OPEN, FILE_UPCOMING, list_project_files
+
+    DJ_CODE_COLORS = CodeColors(keyword=DJ_IDE_KEYWORD, string=DJ_IDE_STRING, function=DJ_IDE_FUNCTION, number=DJ_IDE_NUMBER)
     DJ_ROW_ANIM_STAGGER = 0.05
     DJ_TRACE_ANIM_STAGGER = 0.12
-    DJ_TRIO_DASH_SIZE = (28, 8)
-
-    DJ_TABLE_ROW_HEIGHT = 44
-    DJ_TABLE_ROW_HEIGHT_COMPACT = 36
-    DJ_TABLE_COMPACT_FROM_ROWS = 6
-
-    def resolve_table_row_height(row_count):
-        """Altura da linha da tabela de testes: compacta a partir de 6 itens, para caber no painel."""
-        if row_count >= DJ_TABLE_COMPACT_FROM_ROWS:
-            return DJ_TABLE_ROW_HEIGHT_COMPACT
-        return DJ_TABLE_ROW_HEIGHT
 
     def resolve_row_transform(row_anim, row_delay, run_id):
         """Mapeia o tag de feedback do motor para o transform ATL correspondente (G1)."""
@@ -36,26 +28,39 @@ init python:
             return dj_row_fail(row_delay, run_id)
         return dj_row_static
 
-    def resolve_status_row_background(status, is_stale):
-        """Moldura semântica (faixa lateral + tint) de uma linha de teste por status."""
-        if is_stale:
-            return dj_bordered_box(DJ_DARK_BG, DJ_DARK_BORDER, border=1)
-        if status == STATUS_PASS:
-            return dj_accent_box(DJ_ROW_PASS_BG, DJ_DARK_BORDER, DJ_PASS, border=1, accent_width=5)
-        if status == STATUS_FAIL:
-            return dj_accent_box(DJ_ROW_FAIL_BG, DJ_DARK_BORDER, DJ_FAIL, border=1, accent_width=5)
-        return dj_bordered_box(DJ_DARK_BG, DJ_DARK_BORDER, border=1)
+    def resolve_row_anim(session, row):
+        """Tag de animação da linha logo após o teste; nenhuma com "Reduzir movimento"."""
+        return ROW_ANIM_NONE if persistent.reduce_motion else session.results.row_anim(row)
 
-    def resolve_mentor_panel_background(tone):
-        """Retorna moldura do card da mentora com faixa lateral coerente com o estado atual."""
-        tone_accents = {
-            PANEL_TONE_ERROR: DJ_FAIL,
-            PANEL_TONE_HINT: DJ_CYAN,
-            PANEL_TONE_PASS: DJ_PASS,
-            PANEL_TONE_STALE: DJ_GOLD,
-        }
-        accent = tone_accents.get(tone, DJ_DARK_BORDER)
-        return dj_accent_box(DJ_INK, DJ_DARK_BORDER, accent, border=2, accent_width=8)
+    def resolve_terminal_row_background(row, is_stale):
+        """Terminal é texto puro; só a SSR vendida ganha fundo vermelho (G1)."""
+        is_ssr_sold = getattr(row, "fail_anim", ROW_ANIM_NONE) == ROW_ANIM_SSR_TRASH
+        if is_ssr_sold and row.status == STATUS_FAIL and not is_stale:
+            return Solid(DJ_IDE_ERROR_BG)
+        return None
+
+    def resolve_actual_color(row, is_stale):
+        """Cor do valor obtido: apagada sem resultado, vermelha no erro."""
+        if is_stale or row.status == STATUS_SKIPPED:
+            return DJ_IDE_MUTED
+        return DJ_IDE_ERROR if row.status == STATUS_FAIL else DJ_IDE_TEXT
+
+    ## Marca e cor de cada arquivo no painel do projeto (`engines.registry.ProjectFile`)
+    DJ_PROJECT_FILE_LOOKS = {
+        FILE_DONE: ("✓", DJ_IDE_SUCCESS),
+        FILE_OPEN: ("●", DJ_IDE_TEXT),
+        FILE_UPCOMING: ("", DJ_IDE_DISABLED),
+    }
+    DJ_MENTOR_TONE_COLORS = {
+        PANEL_TONE_ERROR: DJ_IDE_ERROR,
+        PANEL_TONE_HINT: DJ_IDE_ACCENT,
+        PANEL_TONE_PASS: DJ_IDE_SUCCESS,
+        PANEL_TONE_STALE: DJ_IDE_WARNING,
+    }
+
+    def resolve_mentor_tone_color(tone):
+        """Cor da moldura do retrato: erro, dica, acerto ou edição pendente."""
+        return DJ_MENTOR_TONE_COLORS.get(tone, DJ_IDE_BORDER)
 
     def resolve_mentor_name_color(mentor_id):
         """Rosa para a Yara, dourado para a Lia (mesma regra da tela 1)."""
@@ -68,6 +73,12 @@ init python:
         if dj_training_active:
             return Return(DJ_TRAINING_LEFT)
         return DJ_OPEN_GAME_MENU
+
+    def resolve_challenge_escape_action(session, screen_name, is_replay):
+        """Esc / clique direito: fecha primeiro o seletor de versões; só depois age sobre a tela."""
+        if session.open_line_id is not None:
+            return DJInvoke(session.close_line_picker)
+        return resolve_challenge_close_action(screen_name, is_replay)
 
     def format_hint_button_label(session):
         """Retorna rótulo honesto indicando próximo nível de dica e impacto no Rank B."""
@@ -82,30 +93,18 @@ init python:
     def format_status_parts(status, is_stale):
         """Retorna tripla (símbolo_MPLUS, token_EN_mono, cor) combinando ícone + cor."""
         if is_stale:
-            return ("•", "PENDING", DJ_MUTED_ON_DARK)
+            return ("•", "PENDING", DJ_IDE_MUTED)
         if status == STATUS_PASS:
-            return ("✓", "PASS", DJ_PASS)
+            return ("✓", "PASS", DJ_IDE_SUCCESS)
         if status == STATUS_FAIL:
-            return ("✗", "FAIL", DJ_FAIL)
+            return ("✗", "FAIL", DJ_IDE_ERROR)
         if status == STATUS_SKIPPED:
-            return ("✗", "SKIPPED", DJ_FAIL)
-        return ("•", "PENDING", DJ_MUTED_ON_DARK)
-
-    def format_trio_dash_colors(sequence_index, sequence_total):
-        """Cores dos traços do indicador do trio: feitos verde, atual ciano, próximos borda."""
-        colors = []
-        for position in range(1, sequence_total + 1):
-            if position < sequence_index:
-                colors.append(DJ_PASS)
-            elif position == sequence_index:
-                colors.append(DJ_CYAN)
-            else:
-                colors.append(DJ_DARK_BORDER)
-        return colors
+            return ("–", "SKIPPED", DJ_IDE_MUTED)
+        return ("•", "PENDING", DJ_IDE_MUTED)
 
     def dj_code_markup(code_line):
-        """Linha de código escapada para Ren'Py, com palavras-chave em rosa e textos em dourado."""
-        return highlight_code_line(code_line, DJ_PINK, DJ_GOLD)
+        """Linha de código escapada para Ren'Py e colorida como no editor."""
+        return highlight_code_line(code_line, DJ_CODE_COLORS)
 
     def dj_message_markup(message):
         """Fala/enunciado escapado para Ren'Py; trechos `assim` viram fonte mono."""

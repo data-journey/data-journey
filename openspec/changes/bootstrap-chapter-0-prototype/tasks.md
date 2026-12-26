@@ -36,5 +36,7 @@
 
 ## Fase 4B — Polimento de Demo Pública M1 (Gate 3B — Spec: `specs/ch00-m1-demo-release/spec.md`)
 - [ ] 4.4a Adicionar BGM/SFX livres de direitos, registrados em `CREDITS.md`.
+  - Feito em 2026-12-26: 5 efeitos (`tools/make_sfx.py`), ligação de efeitos e música (`game/sound.rpy`) e checagem do `CREDITS.md` no QA Gate.
+  - Falta: o criador escolher `office_slice_of_life.ogg` e `challenge_focus.ogg` e aprovar os sons de ouvido.
 - [ ] 4.4b Rodar o playtest cego (2–5 iniciantes) com o kit de `playtest-log.md`, validando as métricas do *Fun Risk* (`game-concept/spec.md`).
 - [ ] 4.5 Após congelamento do roteiro (*script freeze*): traduzir `ch00_prologue.rpy` para EN e JA, adicionar clipes curtos de voz JP (VOICEVOX com créditos em `CREDITS.md`) e testar build empacotado fora do ambiente dev antes de publicar o **M1 no itch.io**.

@@ -42,6 +42,8 @@ Conteúdo fechado pelo `level-design` em 2026-12-23 (proposta a validar no playt
 | **Maestria e replay** | `compute_mastery_rank(max_hint_tier, failed_attempts, 5)`: 0 dicas = S (A se > 5 testes reprovados), dica 1–2 = A, dica 3 = B. Replay usa `is_replay` + `apply_challenge_mastery` (só sobe Rank, sem pagar de novo). |
 
 #### Esqueleto fixo e slots
+> **Atualização 2026-12-25 (vale sobre a interação descrita abaixo; chaves, opções e respostas não mudaram):** as 3 telas e o treino usam a mesma IDE (`dj_ide_window` + `dj_code_editor` + `dj_line_picker` + `dj_terminal_*`). Todo desafio se edita igual: clicar numa linha ► abre as versões dela ali mesmo. Saíram os ajustes S1–S4, as setas ◄ ►, as linhas-fantasma e as tags; o arquivo do desafio 3 é numerado de 1 a 13. Contrato: `CodeEditorSession` (`game/engines/core/code_editor.py`). Detalhes: `openspec/changes/add-notebook-os-frame/proposal.md`.
+
 O código aparece em fonte mono, só leitura, com 4 slots clicáveis. Slots de **posição** (S1, S4) mostram o bloco numa das duas posições; a posição vazia vira uma linha-fantasma tracejada (`· · ·`, sem texto de código) para o código não pular de lugar. Clicar no bloco ou na fantasma alterna a posição. Slots de **opção** (S2, S3) ciclam com `◄ ►`.
 
 ```text
@@ -109,7 +111,7 @@ O motor detecta todos os slots errados e devolve **o primeiro da tupla de priori
 | 5 | `TOTAL_OVERWRITTEN` | `operation == 'total = item["sell_gold"]'` | `lia` + `explaining` |
 | 6 | `COUNTS_INSTEAD_OF_SUM` | `operation == 'total += 1'` | `lia` + `grin` |
 
-Falas (sem prefixo de nome, como no desafio 1; o painel mostra a mentora):
+Falas (nenhum texto dos desafios leva o nome de quem fala; o painel mostra a mentora):
 
 - **`RETURN_INSIDE_LOOP`**
   - pt_br: "O `return` tá dentro do `for`. A função entrega o total no primeiro item e vai embora. Os outros quatro nem foram olhados."
@@ -138,15 +140,15 @@ Falas (sem prefixo de nome, como no desafio 1; o painel mostra a mentora):
 
 #### Título, enunciado e pré-teste
 - **Título** (≤ 28 caracteres, o chip "DESAFIO 2 DE 3" já diz o capítulo) — pt_br: "Quanto Rende a Venda?" · en: "How Much Does It Sell For?" · ja: "売ればいくら？"
-- **Enunciado** (igual a `game/engines/screenplay/chapter_00.py`; `/` = quebra de linha) — pt_br: 'O financeiro quer saber quanto ouro entra vendendo só os itens C da mochila. / Resultado certo: `sell_total(items)` devolve 35 (10 + 25). / A função já vem pronta, mas soma errado: confira os 4 ajustes, troque só os errados (◄ ►) e teste.' · en: 'Finance wants to know how much gold comes in from selling only the backpack's C items. / Right result: `sell_total(items)` returns 35 (10 + 25). / The function is already written but adds up wrong: check the 4 settings, change only the wrong ones (◄ ►) and test.' · ja: '経理が知りたいのは、バッグのCアイテムだけを売ったときのゴールド。 / 正解：`sell_total(items)` が 35（10 + 25）を返す。 / 関数はもうあるけど計算がおかしい。4つの設定を確認して、間違っているものだけ直して（◄ ►）テストしよう。'
-- **Pré-teste** (`lia` + `grin`) — pt_br: "Lia: Já deixei a função montada, do jeito que eu faria às três da manhã. Roda ▶ TESTAR LAÇO e acompanha o total item por item!" · en: "Lia: I already put the function together, the way I'd write it at 3 a.m. Hit ▶ TEST LOOP and follow the total item by item!" · ja: "リア：関数はもう組んでおいたよ、深夜3時の私が書くとこんな感じ。▶ テスト を押して、total をアイテムごとに追ってみて！"
+- **Enunciado** (igual a `game/engines/screenplay/chapter_00.py`; `/` = quebra de linha) — pt_br: 'O financeiro quer saber quanto ouro entra vendendo só os itens C da mochila. / Resultado certo: `sell_total(items)` devolve 35 (10 + 25). / A função já vem pronta, mas soma errado: clique nas linhas com ►, troque só as erradas e teste.' · en: 'Finance wants to know how much gold comes in from selling only the backpack's C items. / Right result: `sell_total(items)` returns 35 (10 + 25). / The function is already written but adds up wrong: click the ► lines, change only the wrong ones and test.' · ja: '経理が知りたいのは、バッグのCアイテムだけを売ったときのゴールド。 / 正解：`sell_total(items)` が 35（10 + 25）を返す。 / 関数はもうあるけど計算がおかしい。► の行をクリックして、間違っている行だけ直してテストしよう。'
+- **Pré-teste** (`lia` + `grin`) — pt_br: "Já deixei a função montada, do jeito que eu faria às três da manhã. Roda ▶ TESTAR LAÇO e acompanha o total item por item!" · en: "I already put the function together, the way I'd write it at 3 a.m. Hit ▶ TEST LOOP and follow the total item by item!" · ja: "リア：関数はもう組んでおいたよ、深夜3時の私が書くとこんな感じ。▶ テスト を押して、total をアイテムごとに追ってみて！"
 
 #### Escada de dicas
 | Nível | Mentora + expressão | pt_br | en | ja |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 (conceito) | `lia` + `explaining` | "Lia: Pensa no auto-battle: tudo que tá dentro do `for` roda de novo pra cada item. O placar começa uma vez só, e você só olha o resultado quando a luta acaba." | "Lia: Think auto-battle: everything inside the `for` runs again for every item. The score starts once, and you only check the result when the fight is over." | "リア：オートバトルで考えて！`for` の中のものはアイテムごとに毎回動くの。スコアを0にするのは最初の1回だけ、結果を見るのはバトルが終わってから！" |
-| 2 (andaime) | `yara` + `explaining` | "Yara: `total = 0` vai antes do `for`. `return total` vai depois. Sobra escolher a condição, só o que o filtro manda vender, e uma operação que some ouro." | "Yara: `total = 0` goes before the `for`. `return total` goes after it. What's left: a condition that only lets through what the filter sells, and an operation that adds gold." | "ヤラ：`total = 0` は `for` の前、`return total` は後。残りは、フィルターが売るものだけを通す条件と、ゴールドを足す処理を選ぶこと。" |
-| 3 (cola) | `lia` + `grin` | 'Lia: Cola! `total = 0` antes do `for` · `if item["rarity"] == "C":` · `total += item["sell_gold"]` · `return total` depois do `for`. Testa!' | 'Lia: Cheat sheet! `total = 0` before the `for` · `if item["rarity"] == "C":` · `total += item["sell_gold"]` · `return total` after the `for`. Test it!' | 'リア：カンニングペーパー！`for` の前に `total = 0` ・ `if item["rarity"] == "C":` ・ `total += item["sell_gold"]` ・ `for` の後に `return total`。テストして！' |
+| 1 (conceito) | `lia` + `explaining` | "Pensa no auto-battle: tudo que tá dentro do `for` roda de novo pra cada item. O placar começa uma vez só, e você só olha o resultado quando a luta acaba." | "Think auto-battle: everything inside the `for` runs again for every item. The score starts once, and you only check the result when the fight is over." | "リア：オートバトルで考えて！`for` の中のものはアイテムごとに毎回動くの。スコアを0にするのは最初の1回だけ、結果を見るのはバトルが終わってから！" |
+| 2 (andaime) | `yara` + `explaining` | "`total = 0` vai antes do `for`. `return total` vai depois. Sobra escolher a condição, só o que o filtro manda vender, e uma operação que some ouro." | "`total = 0` goes before the `for`. `return total` goes after it. What's left: a condition that only lets through what the filter sells, and an operation that adds gold." | "ヤラ：`total = 0` は `for` の前、`return total` は後。残りは、フィルターが売るものだけを通す条件と、ゴールドを足す処理を選ぶこと。" |
+| 3 (cola) | `lia` + `grin` | 'Cola! `total = 0` antes do `for` · `if item["rarity"] == "C":` · `total += item["sell_gold"]` · `return total` depois do `for`. Testa!' | 'Cheat sheet! `total = 0` before the `for` · `if item["rarity"] == "C":` · `total += item["sell_gold"]` · `return total` after the `for`. Test it!' | 'リア：カンニングペーパー！`for` の前に `total = 0` ・ `if item["rarity"] == "C":` ・ `total += item["sell_gold"]` ・ `for` の後に `return total`。テストして！' |
 
 #### Feedback de sucesso
 - **`PASS_HIGH`** (Rank S/A, `yara` + `blush`) — pt_br: "35 de ouro, e o rastro bate linha por linha. ...Hmph. Isso aí roda em duzentas mil mochilas sem ninguém fazer conta na mão." · en: "35 gold, and the trace matches row by row. ...Hmph. That'll run on two hundred thousand backpacks without anyone doing math by hand." · ja: "35ゴールド、トレースも全行一致。…ふぅん。これなら20万個のバッグでも、誰も手で計算しなくて済むわね。"
@@ -232,17 +234,17 @@ Obtidos de referência para as opções erradas (testes, na ordem dos casos acim
 
 `rows_preview` = 1 linha por caso: `function_name`, `case_id`, `input_item_ids`, `expected`, `actual`, `status`. Cada função também mostra um selo `✓`/`✗` no cabeçalho. Antes da dica 2, **nenhuma linha de código é destacada**: achar a linha é a habilidade do desafio; o destaque fica nos casos que falharam.
 
-#### Códigos de erro (prioridade = ordem de leitura do código)
-O motor devolve o erro da **primeira linha errada de cima para baixo** (`LINE_COUNT_CONDITION` → `LINE_COUNT_STEP` → `LINE_SELL_CONDITION` → `LINE_SELL_RETURN`), para ensinar a ler de cima para baixo. Os códigos `SUMS_SSR`, `SUMS_KEPT_ITEMS` e `RETURN_INSIDE_LOOP` têm o mesmo sentido do desafio 2 (constante compartilhada), com fala própria deste desafio.
+#### Códigos de erro (prioridade = ordem de `WRONG_OPTION_ERRORS`)
+O motor devolve o erro da **primeira linha errada nesta ordem**: `LINE_COUNT_CONDITION` → `LINE_COUNT_STEP` → `LINE_SELL_RETURN` → `LINE_SELL_CONDITION`. A `count_ssr` vem antes, de cima para baixo. Na `sell_total`, o `return` dentro do laço vem antes da condição (igual ao desafio 2): enquanto a função para no 1º item, o Obtido não mostra o que a condição deixa passar, e a mentora acusaria algo que a tela não mostra. Os códigos `SUMS_SSR`, `SUMS_KEPT_ITEMS` e `RETURN_INSIDE_LOOP` têm o mesmo sentido do desafio 2 (constante compartilhada), com fala própria deste desafio.
 
 | Prioridade | Código | Dispara quando | Mentora + expressão |
 | :--- | :--- | :--- | :--- |
 | 1 | `WRONG_RARITY_SR` | `LINE_COUNT_CONDITION` = `== "SR"` | `yara` + `smug` |
 | 2 | `COUNTS_NON_SSR` | `LINE_COUNT_CONDITION` = `!= "SSR"` | `yara` + `explaining` |
 | 3 | `COUNT_ADDS_GOLD` | `LINE_COUNT_STEP` = `+= item["sell_gold"]` | `lia` + `panic` |
-| 4 | `SUMS_SSR` | `LINE_SELL_CONDITION` = `== "SSR"` | `yara` + `shock` |
-| 5 | `SUMS_KEPT_ITEMS` | `LINE_SELL_CONDITION` = `!= "SSR"` | `yara` + `explaining` |
-| 6 | `RETURN_INSIDE_LOOP` | `LINE_SELL_RETURN` = dentro do `for` | `lia` + `panic` |
+| 4 | `RETURN_INSIDE_LOOP` | `LINE_SELL_RETURN` = dentro do `for` | `lia` + `panic` |
+| 5 | `SUMS_SSR` | `LINE_SELL_CONDITION` = `== "SSR"` | `yara` + `shock` |
+| 6 | `SUMS_KEPT_ITEMS` | `LINE_SELL_CONDITION` = `!= "SSR"` | `yara` + `explaining` |
 
 - **`WRONG_RARITY_SR`**
   - pt_br: "Na mochila sem SSR, a `count_ssr` ainda achou o que contar. Ela tá contando alguma coisa, só não é SSR. E cuidado com teste verde: às vezes é sorte."
@@ -265,21 +267,21 @@ O motor devolve o erro da **primeira linha errada de cima para baixo** (`LINE_CO
   - en: "`sell_total` let the shield and the bow through. They're KEEP. Only what the filter marked for sale goes in."
   - ja: "`sell_total` が盾と弓を通してる。あれは KEEP よ。売上に入れるのは、フィルターが売ると決めたものだけ。"
 - **`RETURN_INSIDE_LOOP`**
-  - pt_br: "A mochila toda deu 10 e a vazia deu `None`, que é o Python dizendo 'não devolvi nada'. O `return` sai da função no primeiro item, e sem item nenhum nunca chega nele!"
-  - en: "The full backpack gave 10 and the empty one gave `None`, which is Python saying 'I returned nothing'. The `return` leaves the function on the first item, and with no items it never gets there!"
-  - ja: "バッグ全部で10、空のバッグで `None`。`None` は Python の「何も返してないよ」って意味。`return` が1個目で関数を抜けちゃうし、アイテムがないとそこまで届かないの！"
+  - pt_br: "A mochila vazia deu `None`, que é o Python dizendo 'não devolvi nada'. O `return` da `sell_total` sai da função no primeiro item, e sem item nenhum nunca chega nele!"
+  - en: "The empty backpack gave `None`, which is Python saying 'I returned nothing'. The `return` in `sell_total` leaves the function on the first item, and with no items it never gets there!"
+  - ja: "空のバッグで `None`。これは Python の「何も返してないよ」って意味。`sell_total` の `return` が1個目で関数を抜けちゃうし、アイテムがないとそこまで届かないの！"
 
 #### Título, enunciado e pré-teste
 - **Título** (≤ 28 caracteres) — pt_br: "O Código das 3 da Manhã" · en: "The 3 A.M. Code" · ja: "深夜3時のコード"
 - **Enunciado** (igual a `game/engines/screenplay/chapter_00.py`; `/` = quebra de linha) — pt_br: 'As duas funções do relatório da Lia têm bugs, e os testes mostram onde. / Resultado certo: `count_ssr` conta os SSR e `sell_total` soma o `sell_gold` dos C. Os 6 testes ficam verdes. / Clique numa linha ► para trocar o código. Só as linhas culpadas precisam mudar.' · en: 'Both functions in Lia's report have bugs, and the tests show where. / Right result: `count_ssr` counts the SSR items and `sell_total` adds up the `sell_gold` of the C items. All 6 tests go green. / Click a ► line to swap its code. Only the guilty lines need to change.' · ja: 'リアのレポートの関数2つにバグがある。どこかはテストが教えてくれる。 / 正解：`count_ssr` はSSRを数え、`sell_total` はCの `sell_gold` を合計する。6つのテストが全部緑に。 / ► の行をクリックしてコードを差し替えよう。直すのは犯人の行だけ。'
-- **Pré-teste** (`yara` + `smug`) — pt_br: "Yara: Esse é o relatório da Lia, do jeito que ela mandou. Clica em ▶ RODAR TESTES antes de mexer em qualquer linha." · en: "Yara: This is Lia's report, exactly as she sent it. Hit ▶ RUN TESTS before you touch a single line." · ja: "ヤラ：これがリアの送ってきたレポート、そのままよ。どの行を触る前にも、まず ▶ テストを実行。"
+- **Pré-teste** (`yara` + `smug`) — pt_br: "Esse é o relatório da Lia, do jeito que ela mandou. Clica em ▶ RODAR TESTES antes de mexer em qualquer linha." · en: "This is Lia's report, exactly as she sent it. Hit ▶ RUN TESTS before you touch a single line." · ja: "ヤラ：これがリアの送ってきたレポート、そのままよ。どの行を触る前にも、まず ▶ テストを実行。"
 
 #### Escada de dicas
 | Nível | Mentora + expressão | pt_br | en | ja |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 (conceito) | `lia` + `explaining` | "Lia: Teste verde não prova que a função tá certa! Olha os ✗: em qual mochila cada função quebrou, e o que ela devolveu no lugar do esperado." | "Lia: A green test doesn't prove a function is right! Look at the ✗ rows: which backpack broke each function, and what it returned instead." | "リア：テストが緑でも、関数が正しいとは限らないよ！✗ を見て。どのバッグでどの関数が壊れて、代わりに何を返したか。" |
-| 2 (andaime; destaca as 2 linhas com bug na calha) | `yara` + `explaining` | "Yara: Só duas linhas estão erradas: a 4 da `count_ssr` e a 6 da `sell_total`. As outras com ► já estão certas. Não mexe nelas." | "Yara: Only two lines are wrong: line 4 of `count_ssr` and line 6 of `sell_total`. The other ► lines are already right. Leave them alone." | "ヤラ：間違ってるのは2行だけ。`count_ssr` の4行目と `sell_total` の6行目。ほかの ► の行は正しいから触らないで。" |
-| 3 (cola) | `lia` + `grin` | 'Lia: Cola! Na `count_ssr`, linha 4 vira `if item["rarity"] == "SSR":`. Na `sell_total`, o `return total` da linha 6 vai pra "depois do `for`". Testa!' | 'Lia: Cheat sheet! In `count_ssr`, line 4 becomes `if item["rarity"] == "SSR":`. In `sell_total`, the `return total` on line 6 moves "after the `for`". Test it!' | 'リア：カンペ！`count_ssr` の4行目は `if item["rarity"] == "SSR":`。`sell_total` の6行目の `return total` は「`for` のあと」へ。テストして！' |
+| 1 (conceito) | `lia` + `explaining` | "Teste verde não prova que a função tá certa! Olha os ✗: em qual mochila cada função quebrou, e o que ela devolveu no lugar do esperado." | "A green test doesn't prove a function is right! Look at the ✗ rows: which backpack broke each function, and what it returned instead." | "リア：テストが緑でも、関数が正しいとは限らないよ！✗ を見て。どのバッグでどの関数が壊れて、代わりに何を返したか。" |
+| 2 (andaime; destaca as 2 linhas com bug na calha) | `yara` + `explaining` | "Só duas linhas vieram erradas: a 4 na `count_ssr` e a 13 na `sell_total`. As outras com ► ficam na versão original. Mexeu? Volta." | "Only two lines came wrong: line 4 in `count_ssr` and line 13 in `sell_total`. The other ► lines stay on the original version. Changed one? Put it back." | "ヤラ：最初から間違ってるのは2行だけ。`count_ssr` の4行目と `sell_total` の13行目。ほかの ► の行は元のままで正しい。変えたなら戻しなさい。" |
+| 3 (cola) | `lia` + `grin` | 'Cola! Na `count_ssr`, linha 4 vira `if item["rarity"] == "SSR":`. Na `sell_total`, o `return total` da linha 13 vai pra "depois do `for`". As outras com ► ficam na original. Testa!' | 'Cheat sheet! In `count_ssr`, line 4 becomes `if item["rarity"] == "SSR":`. In `sell_total`, the `return total` on line 13 moves "after the `for`". The other ► lines stay original. Test it!' | 'リア：カンペ！`count_ssr` の4行目は `if item["rarity"] == "SSR":`。`sell_total` の13行目の `return total` は「`for` のあと」へ。ほかの ► の行は元のまま。テストして！' |
 
 #### Feedback de sucesso
 - **`PASS_HIGH`** (Rank S/A, `lia` + `happy`) — pt_br: "SEIS DE SEIS!! Meu relatório funciona de verdade agora! Você achou em minutos o que eu nem vi que tava quebrado, sabia?" · en: "SIX OUT OF SIX!! My report actually works now! You found in minutes what I never even noticed was broken, you know?" · ja: "6つ全部クリア！！私のレポート、ちゃんと動いてる！私は壊れてることにも気づいてなかったのに、数分で見つけちゃうなんて…！"
@@ -308,7 +310,7 @@ Rascunho do `level-design` para revisão do `narrative-designer` (tarefa 1.5). C
 
 **Ponte 1 → 2** (do filtro para a soma; subtexto: Yara já está pensando em escala, e a última fala dela antecipa o *Ten* do acumulador)
 ```text
-yara explaining  "Trancou a espada. Ótimo. Agora o financeiro vai perguntar quanto entra no caixa."
+yara explaining  "Trancou a espada. Ótimo. Agora o financeiro vai perguntar quanto ouro esse botão despeja na economia."
 mc               "Dez mais vinte e cinco, trinta e cinco. Pronto, próxima!"
 yara smug        "...Isso numa mochila. A gente tem duzentas mil."            # voice tag: hmph
 lia grin         "Ninguém soma duzentas mil mochilas na mão. Nem com café triplo!"
@@ -333,7 +335,7 @@ lia blush        "E se o bug for muito vergonhoso... fica entre a gente, tá?"  
 - **Replay:** cada desafio grava a própria Maestria via `apply_challenge_mastery`; replay só sobe o Rank (B → A → S) e paga só a diferença, nunca o prêmio inteiro de novo. Rollback depois da tela modal não repete afinidade.
 - **Modal:** abrir o Caderno ou a dica no meio do desafio não apaga o rascunho nem devolve `Return` para a tela.
 
-Orçamento de tempo para iniciante (os 3 desafios ≤ ~10 min; pontes contam nos ~20 min do capítulo):
+Orçamento de tempo para iniciante (os 3 desafios ≤ ~12 min; pontes contam nos ~20 min do capítulo):
 
 | Bloco | Mín. de ações | Alvo |
 | :--- | :--- | :--- |
@@ -358,7 +360,7 @@ Vigiar no playtest: tempo até o 1º Testar em cada desafio (meta < 30 s), quant
 - A afinidade ganha pelos desafios NÃO PODE aumentar no total por haver 3 desafios: mantém o equilíbrio aprovado em `GAP-D1` e o bloqueio de farm por rollback/replay.
 
 ### Requirement: Duração do prólogo
-- O Cap. 0 DEVE durar **~20 min** no total, com os 3 desafios somando no máximo ~10 min para um iniciante.
+- O Cap. 0 DEVE durar **~20 min** no total, com os 3 desafios somando no máximo ~12 min para um iniciante.
 
 ## MODIFIED Requirements
 

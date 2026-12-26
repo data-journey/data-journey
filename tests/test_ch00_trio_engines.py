@@ -45,7 +45,6 @@ from engines.challenges.loop_sum.rules import (
     ERR_COUNTS_INSTEAD_OF_SUM,
     ERR_INVALID_DRAFT,
     ERR_TOTAL_OVERWRITTEN,
-    OP_ADD_GOLD,
     OP_ADD_ONE,
     OP_ASSIGN_GOLD,
     SLOT_CONDITION,
@@ -58,7 +57,12 @@ from engines.challenges.loop_sum.rules import (
 )
 from engines.challenges.loop_sum.rules import ERROR_MENTOR_DISPATCH as LOOP_ERROR_MENTORS
 from engines.challenges.loop_sum.session import LoopSumSession
-from engines.challenges.shared.code_display import escape_renpy_text, highlight_code_line, inline_code_markup
+from engines.challenges.shared.code_display import (
+    CodeColors,
+    escape_renpy_text,
+    highlight_code_line,
+    inline_code_markup,
+)
 from engines.challenges.shared.item_code import (
     COND_NOT_SSR,
     COND_RARITY_C,
@@ -100,12 +104,12 @@ STARTER_TRACE_TOTALS = [10, 25, 250, 900, 0]
 RESET_ONLY_TRACE_TOTALS = [10, 25, 0, 0, 0]
 CORRECT_TRACE_TOTALS = [10, 35, 35, 35, 35]
 CASE_COUNT = 6
-CODE_LINE_COUNT_LOOP = 8
+CODE_LINE_COUNT_LOOP = 6
 CODE_LINE_COUNT_FIX = 13
 MAX_CODE_LINE_CHARS = 44
 MAX_TITLE_CHARS = 28
 S_RANK_FAILED_TESTS_LIMIT = 5
-KEYWORD_COLOR = "#F472B6"
+CODE_COLORS = CodeColors(keyword="#keyword", string="#string", function="#function", number="#number")
 MONO_FONT = "mono.ttf"
 ALL_LANGUAGES = (LANG_PT_BR, LANG_EN, LANG_JA)
 FULL_BACKPACK_ITEM_COUNT = 5
@@ -148,15 +152,22 @@ class TestCodeDisplay(unittest.TestCase):
     def test_escape_brackets_and_braces(self):
         self.assertEqual(escape_renpy_text('item["rarity"] {x}'), 'item[["rarity"] {{x}')
 
-    def test_highlight_keywords_but_not_inside_strings_or_identifiers(self):
-        line = highlight_code_line('for item in items: "if"', KEYWORD_COLOR)
-        self.assertIn("{color=#F472B6}for{/color}", line)
-        self.assertIn("{color=#F472B6}in{/color} items", line)
-        self.assertIn('"if"', line)
-        self.assertNotIn('{color=#F472B6}if{/color}"', line)
+    def test_highlight_paints_each_kind_of_token(self):
+        line = highlight_code_line('def count_ssr(items): return 1 + "if 2"', CODE_COLORS)
+        self.assertIn("{color=#keyword}def{/color} {color=#function}count_ssr{/color}(items)", line)
+        self.assertIn("{color=#keyword}return{/color} {color=#number}1{/color}", line)
+        self.assertIn('{color=#string}"if 2"{/color}', line)
+
+    def test_keyword_before_parenthesis_is_not_a_function(self):
+        self.assertIn("{color=#keyword}in{/color} (", highlight_code_line('rarity in ("R", "SR")', CODE_COLORS))
+        self.assertIn("{color=#keyword}if{/color}(", highlight_code_line("if(items)", CODE_COLORS))
 
     def test_highlight_escapes_subscript(self):
-        self.assertIn('item[["sell_gold"]', highlight_code_line('total += item["sell_gold"]', KEYWORD_COLOR))
+        line = highlight_code_line('item["sell_gold"]', CODE_COLORS)
+        self.assertIn('item[[{color=#string}"sell_gold"{/color}]', line)
+
+    def test_symbols_stay_with_their_neighbours_at_a_line_break(self):
+        self.assertEqual(inline_code_markup("C → SELL (10 + 25)", MONO_FONT), "C\u00a0→\u00a0SELL (10\u00a0+\u00a025)")
 
     def test_inline_code_uses_mono_font_without_backticks(self):
         rendered = inline_code_markup('Use `item["rarity"]` here', MONO_FONT)
@@ -265,14 +276,16 @@ class TestLoopSumSession(unittest.TestCase):
         self.assertEqual(self.session.total_summary().status, STATUS_PENDING)
         self.assertFalse(self.session.can_complete)
 
-    def test_cycle_slot_wraps_and_marks_dirty(self):
-        options = SLOT_OPTIONS[SLOT_CONDITION]
+    def test_choosing_an_option_marks_dirty_and_ignores_unknown(self):
         self.session.run_tests()
-        for _ in options:
-            self.session.cycle_slot(SLOT_CONDITION)
-        self.assertEqual(self.session.draft[SLOT_CONDITION], COND_NOT_SSR)
+        self.session.choose_line_option(SLOT_CONDITION, COND_NOT_SSR)
+        self.assertFalse(self.session.has_untested_edits)
+        self.session.choose_line_option("unknown", COND_RARITY_C)
+        self.session.choose_line_option(SLOT_CONDITION, "not-an-option")
+        self.assertFalse(self.session.has_untested_edits)
+        self.session.choose_line_option(SLOT_CONDITION, COND_RARITY_C)
+        self.assertEqual(self.session.draft[SLOT_CONDITION], COND_RARITY_C)
         self.assertTrue(self.session.has_untested_edits)
-        self.session.cycle_slot("unknown")
 
     def test_fix_and_complete_flow(self):
         self.session.run_tests()
@@ -283,20 +296,26 @@ class TestLoopSumSession(unittest.TestCase):
         self.assertEqual((summary.actual, summary.status), (EXPECTED_SELL_TOTAL, STATUS_PASS))
         self.assertTrue(self.session.can_complete)
 
-    def test_code_lines_always_eight_with_two_ghosts(self):
-        lines = self.session.code_lines()
-        self.assertEqual(len(lines), CODE_LINE_COUNT_LOOP)
-        ghosts = [line for line in lines if line.is_ghost]
-        self.assertEqual({line.slot_id for line in ghosts}, {SLOT_TOTAL_INIT, SLOT_RETURN})
-        self.assertTrue(all(len(line.code) <= MAX_CODE_LINE_CHARS for line in lines))
-        init_line = next(line for line in lines if line.slot_id == SLOT_TOTAL_INIT and not line.is_ghost)
-        self.assertEqual(init_line.line_no, 4)
+    def test_code_lines_follow_the_draft(self):
+        for init_position, init_line_no in ((POSITION_INSIDE_LOOP, 3), (POSITION_BEFORE_LOOP, 2)):
+            self.session.draft[SLOT_TOTAL_INIT] = init_position
+            lines = self.session.code_lines()
+            self.assertEqual([line.line_no for line in lines], list(range(1, CODE_LINE_COUNT_LOOP + 1)))
+            self.assertTrue(all(len(line.code) <= MAX_CODE_LINE_CHARS for line in lines))
+            init_line = next(line for line in lines if line.line_id == SLOT_TOTAL_INIT)
+            self.assertEqual(init_line.line_no, init_line_no)
+            self.assertEqual(init_line.is_edited, init_position == POSITION_BEFORE_LOOP)
+
+    def test_every_draft_is_valid_python(self):
+        for combo in itertools.product(*(SLOT_OPTIONS[slot] for slot in SLOT_IDS)):
+            self.session.draft = dict(zip(SLOT_IDS, combo, strict=True))
+            compile("\n".join(line.code for line in self.session.code_lines()), "sell_total.py", "exec")
 
     def test_flag_only_main_error_slot_until_edit(self):
         self.session.run_tests()
         self.assertTrue(self.session.is_flagged_slot(SLOT_CONDITION))
         self.assertFalse(self.session.is_flagged_slot(SLOT_TOTAL_INIT))
-        self.session.cycle_slot(SLOT_OPERATION)
+        self.session.choose_line_option(SLOT_OPERATION, OP_ADD_ONE)
         self.assertFalse(self.session.is_flagged_slot(SLOT_CONDITION))
 
     def test_hint_target_only_on_cheat_sheet(self):
@@ -305,13 +324,10 @@ class TestLoopSumSession(unittest.TestCase):
             self.session.request_hint()
         self.assertEqual(self.session.hint_target_slot_id, SLOT_CONDITION)
 
-    def test_slot_display_and_labels_localized(self):
-        self.assertFalse(self.session.slot_display(SLOT_TOTAL_INIT, LANG_EN).is_code)
-        self.assertEqual(self.session.slot_display(SLOT_OPERATION).text, OP_ADD_GOLD)
+    def test_position_options_have_localized_labels(self):
         for language in ALL_LANGUAGES:
-            for slot in SLOT_IDS:
-                self.assertTrue(self.session.slot_label(slot, language))
-        self.assertEqual(self.session.slot_tag(SLOT_RETURN), "S4")
+            self.assertTrue(all(option.label for option in self.session.line_options(SLOT_RETURN, language)))
+        self.assertTrue(all(option.label is None for option in self.session.line_options(SLOT_OPERATION)))
 
     def test_more_than_five_failed_tests_caps_rank_at_a(self):
         for _ in range(S_RANK_FAILED_TESTS_LIMIT + 1):
@@ -355,7 +371,21 @@ class TestFixFunctionsEngine(unittest.TestCase):
         self.assertEqual([row.expected for row in result.rows_preview], [1, 0, 0, EXPECTED_SELL_TOTAL, 0, 0])
         self.assertEqual((result.mentor_id, result.mastery_rank), (MENTOR_LIA, RANK_S))
 
-    def test_errors_follow_reading_order(self):
+    def test_reaction_matches_what_the_results_show(self):
+        """The mentor only blames what the Got column shows (e.g. "adding the SSR" needs the sword's gold there)."""
+        sword_gold, kept_gold = 5000, 1150
+        for combo in itertools.product(*(LINE_OPTIONS[line_id] for line_id in LINE_ORDER)):
+            result = self.engine.evaluate(dict(zip(LINE_ORDER, combo, strict=True)))
+            _, _, _, full_total, rare_total, empty_total = (row.actual for row in result.rows_preview)
+            with self.subTest(combo=combo):
+                if result.error_code == ERR_SUMS_SSR:
+                    self.assertEqual((full_total, rare_total), (sword_gold, sword_gold))
+                if result.error_code == ERR_SUMS_KEPT_ITEMS:
+                    self.assertEqual(rare_total, kept_gold)
+                if result.error_code == ERR_RETURN_INSIDE_LOOP:
+                    self.assertIsNone(empty_total)
+
+    def test_errors_follow_priority_order(self):
         cases = {
             ERR_COUNTS_NON_SSR: {LINE_COUNT_CONDITION: COND_NOT_SSR},
             ERR_COUNT_ADDS_GOLD: {LINE_COUNT_STEP: STEP_ADD_GOLD},
@@ -408,7 +438,8 @@ class TestFixFunctionsSession(unittest.TestCase):
     def test_code_lines_layout(self):
         lines = self.session.code_lines()
         self.assertEqual(len(lines), CODE_LINE_COUNT_FIX)
-        self.assertEqual(sum(1 for line in lines if line.is_blank), 1)
+        self.assertEqual(sum(1 for line in lines if not line.code), 1)
+        self.assertEqual([line.line_no for line in lines], list(range(1, CODE_LINE_COUNT_FIX + 1)))
         self.assertEqual(sum(1 for line in lines if line.is_editable), len(LINE_ORDER))
         self.assertTrue(all(len(line.code) <= MAX_CODE_LINE_CHARS for line in lines))
 
@@ -543,7 +574,7 @@ class TestLiaWalkthrough(unittest.TestCase):
             session.open_walkthrough()
             mentor_id, _expression, message = session.mentor_panel.content(LANG_EN)
             self.assertEqual(mentor_id, MENTOR_LIA)
-            self.assertTrue(message.startswith("Lia: Step 1"))
+            self.assertEqual(message, session.engine.definition.walkthrough[0][1][LANG_EN])
 
     def test_navigation_closes_after_last_step_and_keeps_rank(self):
         for session in self._sessions():

@@ -18,10 +18,10 @@ from engines.challenges.loop_sum.rules import (
 from engines.challenges.shared.item_code import ERR_RETURN_INSIDE_LOOP, ERR_SUMS_NON_SR_ITEMS, ERR_SUMS_SOLD_ITEMS
 from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA, MENTOR_YARA
 from engines.data.glossary_model import NOTE_ALGO_IF_ELSE, NOTE_LOOP_ACCUMULATOR
-from engines.screenplay.chapter_00 import LOOP_SUM
+from engines.screenplay.chapter_00 import IF_ELSE_EXAMPLE, LOOP_SUM
 from engines.screenplay.lines import ChallengeLines, briefing, line, say, step, walkthrough
 
-# Extra — Faxina Pré-Evento (revisão de IF/ELIF/ELSE com regra nova). Mentora: Yara.
+# Extra — Faxina Pré-Evento (revisão de IF/ELIF/`else` com regra nova). Mentora: Yara.
 EVENT_FILTER = ChallengeLines(
     title=line(
         pt_br="Treino: Faxina Pré-Evento",
@@ -31,17 +31,17 @@ EVENT_FILTER = ChallengeLines(
     prompt=line(
         pt_br=(
             "O evento vai usar SR como material, então o filtro de ontem ficou velho.\nResultado certo: SSR → "
-            "LOCK_SSR · SR → KEEP · R e C → SELL.\nEscolha a condição e a ação de cada regra (◄ ►), ajuste a ordem "
+            "LOCK_SSR · SR → KEEP · R e C → SELL.\nClique nas linhas com ► para trocar o código, ajuste a ordem "
             "(▲ ▼) e teste."
         ),
         en=(
             "The event will use SR as material, so yesterday's filter is out of date.\nRight result: SSR → LOCK_SSR "
-            "· SR → KEEP · R and C → SELL.\nPick each rule's condition and action (◄ ►), set their order (▲ ▼) and "
+            "· SR → KEEP · R and C → SELL.\nClick the ► lines to swap their code, set the rules' order (▲ ▼) and "
             "test."
         ),
         ja=(
             "イベントでSRを素材に使うから、昨日のフィルターはもう古い。\n正解：SSR → LOCK_SSR ・ SR → KEEP ・ R と C "
-            "→ SELL。\n各ルールの条件とアクションを選んで（◄ ►）、順番を整えて（▲ ▼）、テストしよう。"
+            "→ SELL。\n► の行をクリックしてコードを変えて、順番を整えて（▲ ▼）、テストしよう。"
         ),
     ),
     briefing=briefing(
@@ -52,30 +52,33 @@ EVENT_FILTER = ChallengeLines(
         ),
         concept=line(
             pt_br=(
-                "O mesmo IF / ELIF / ELSE do Filtro de Mochila: a primeira regra verdadeira decide e o ELSE fica no "
+                "O mesmo `if` / `elif` / `else` do Filtro de Mochila: a primeira regra verdadeira decide e o `else` "
+                "fica no "
                 "fim. O que muda é quem entra em cada regra."
             ),
             en=(
-                "The same IF / ELIF / ELSE as the Backpack Filter: the first true rule decides and ELSE goes last. "
+                "The same `if` / `elif` / `else` as the Backpack Filter: the first true rule decides and `else` goes "
+                "last. "
                 "What changes is who falls into each rule."
             ),
             ja=(
-                "バックパックフィルターと同じ IF / ELIF / ELSE。最初に当てはまったルールが決まりで、ELSE は一番下。"
+                "バックパックフィルターと同じ `if` / `elif` / `else`。最初に当てはまったルールが決まりで、`else` "
+                "は一番下。"
                 "変わるのは、どのルールに誰が入るか。"
             ),
         ),
-        example="IF hp == 0     -> \"GAME_OVER\"\nELIF hp < 20   -> \"WARNING\"\nELSE           -> \"OK\"",
+        example=IF_ELSE_EXAMPLE,
         controls=line(
             pt_br=(
-                "◄ ► troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · Dica, "
-                "se travar."
+                "Clique numa linha ► para trocar o código · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila "
+                "inteira · Dica, se travar."
             ),
             en=(
-                "◄ ► changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
+                "Click a ► line to swap its code · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
                 "· Hint, if you get stuck."
             ),
             ja=(
-                "◄ ► で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
+                "► の行をクリックしてコードを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
                 "困ったらヒント。"
             ),
         ),
@@ -96,46 +99,61 @@ EVENT_FILTER = ChallengeLines(
         ),
         2: say(
             MENTOR_YARA,
-            pt_br='Regra 1 continua `IF rarity == "SSR"` → LOCK_SSR. A Regra 2 tem que pegar só o "SR".',
-            en='Rule 1 is still `IF rarity == "SSR"` → LOCK_SSR. Rule 2 must catch only "SR".',
-            ja='ルール1は `IF rarity == "SSR"` → LOCK_SSR のまま。ルール2は "SR" だけを拾うこと。',
+            pt_br='O topo continua `if rarity == "SSR":` → LOCK_SSR. A regra do meio tem que pegar só o "SR".',
+            en='The top is still `if rarity == "SSR":` → LOCK_SSR. The middle rule must catch only "SR".',
+            ja='一番上は `if rarity == "SSR":` → LOCK_SSR のまま。真ん中のルールは "SR" だけを拾うこと。',
         ),
         3: say(
             MENTOR_LIA,
             pt_br=(
-                'Cola! Regra 1: IF rarity == "SSR" → "LOCK_SSR" | Regra 2: ELIF rarity == "SR" → "KEEP" | Regra 3: '
-                'ELSE → "SELL".'
+                "Cola! Deixa as linhas assim:\n"
+                '`if rarity == "SSR":`\n'
+                '`    return "LOCK_SSR"`\n'
+                '`elif rarity == "SR":`\n'
+                '`    return "KEEP"`\n'
+                '`else:`\n'
+                '`    return "SELL"`'
             ),
             en=(
-                'Cheat sheet! Rule 1: IF rarity == "SSR" → "LOCK_SSR" | Rule 2: ELIF rarity == "SR" → "KEEP" | Rule 3: '
-                'ELSE → "SELL".'
+                "Cheat sheet! Set the lines like this:\n"
+                '`if rarity == "SSR":`\n'
+                '`    return "LOCK_SSR"`\n'
+                '`elif rarity == "SR":`\n'
+                '`    return "KEEP"`\n'
+                '`else:`\n'
+                '`    return "SELL"`'
             ),
             ja=(
-                'カンペ！ルール1：IF rarity == "SSR" → "LOCK_SSR" | ルール2：ELIF rarity == "SR" → "KEEP" | ルール3：'
-                'ELSE → "SELL"'
+                "カンペ！この形にして：\n"
+                '`if rarity == "SSR":`\n'
+                '`    return "LOCK_SSR"`\n'
+                '`elif rarity == "SR":`\n'
+                '`    return "KEEP"`\n'
+                '`else:`\n'
+                '`    return "SELL"`'
             ),
         ),
     },
     walkthrough=walkthrough(
         step(
-            pt_br="antes de mexer, relê o pedido novo: só o SR fica. O R agora vai pra venda.",
-            en="before touching anything, reread the new request: only SR stays. R is now for sale.",
+            pt_br="Antes de mexer, relê o pedido novo: só o SR fica. O R agora vai pra venda.",
+            en="Before touching anything, reread the new request: only SR stays. R is now for sale.",
             ja="まず新しい依頼を読み直して。残すのはSRだけ。Rも売る側になったよ。",
         ),
         step(
-            pt_br='o SSR continua intocável: `IF rarity == "SSR"` → LOCK_SSR, no topo.',
-            en='the SSR is still untouchable: `IF rarity == "SSR"` → LOCK_SSR, at the top.',
-            ja='SSRは今も守る：一番上に `IF rarity == "SSR"` → LOCK_SSR。',
+            pt_br='O SSR continua intocável: `if rarity == "SSR":` → LOCK_SSR, no topo.',
+            en='The SSR is still untouchable: `if rarity == "SSR":` → LOCK_SSR, at the top.',
+            ja='SSRは今も守る：一番上に `if rarity == "SSR":` → LOCK_SSR。',
         ),
         step(
-            pt_br='a regra velha `in ("R", "SR")` guarda o R. Troca por `rarity == "SR"` → KEEP.',
-            en='the old rule `in ("R", "SR")` keeps the R. Swap it for `rarity == "SR"` → KEEP.',
+            pt_br='A regra velha `in ("R", "SR")` guarda o R. Troca por `rarity == "SR"` → KEEP.',
+            en='The old rule `in ("R", "SR")` keeps the R. Swap it for `rarity == "SR"` → KEEP.',
             ja='古い `in ("R", "SR")` だとRも残る。`rarity == "SR"` → KEEP に変えて。',
         ),
         step(
-            pt_br="R e C sobraram juntos: o `ELSE` → SELL pega os dois. Testa!",
-            en="R and C are what's left: `ELSE` → SELL catches both. Test it!",
-            ja="残りはRとC。`ELSE` → SELL で両方拾える。テストして！",
+            pt_br="R e C sobraram juntos: o `else` → SELL pega os dois. Testa!",
+            en="R and C are what's left: `else` → SELL catches both. Test it!",
+            ja="残りはRとC。`else` → SELL で両方拾える。テストして！",
         ),
     ),
     feedback={
@@ -145,9 +163,9 @@ EVENT_FILTER = ChallengeLines(
             ja="✗ FAIL の行を見なさい。今日のルールは、残すのはSRだけ。RはCと一緒に売るのよ。",
         ),
         ERR_UNMATCHED_ITEM: line(
-            pt_br="Tem item que não bateu em regra nenhuma. Fecha com um `ELSE` no fundo pra ninguém sobrar.",
-            en="Some item matched no rule at all. Close with an `ELSE` at the bottom so nothing is left over.",
-            ja="どのルールにも合わないアイテムがあるわ。一番下を `ELSE` で締めて、取りこぼしをなくして。",
+            pt_br="Tem item que não bateu em regra nenhuma. Fecha com um `else` no fundo pra ninguém sobrar.",
+            en="Some item matched no rule at all. Close with an `else` at the bottom so nothing is left over.",
+            ja="どのルールにも合わないアイテムがあるわ。一番下を `else` で締めて、取りこぼしをなくして。",
         ),
         FEEDBACK_PASS_HIGH: line(
             pt_br="Dois SR guardados pro evento, o resto virou ouro. ...Hmph. Mudou o pedido e você mudou junto.",
@@ -174,17 +192,17 @@ SR_STOCK = ChallengeLines(
         pt_br=(
             "O evento precisa saber quanto vale o estoque de material SR da mochila.\nResultado certo: "
             "`sr_stock_value(items)` devolve 1600 (900 + 700).\nA função reaproveita o laço do desafio 2, com vícios "
-            "novos: troque os ajustes (◄ ►) e teste."
+            "novos: clique nas linhas com ► para trocar o código e teste."
         ),
         en=(
             "The event needs to know what the backpack's SR material stock is worth.\nRight result: "
             "`sr_stock_value(items)` returns 1600 (900 + 700).\nThe function reuses the loop from challenge 2, with "
-            "new bad habits: change the settings (◄ ►) and test."
+            "new bad habits: click the ► lines to swap their code and test."
         ),
         ja=(
             "イベント用に、バッグのSR素材の在庫がいくらになるか知りたい。\n正解：`sr_stock_value(items)` が "
-            "1600（900 + 700）を返す。\nチャレンジ2のループの使い回しで、新しいクセ付き。設定（◄ ►）"
-            "を直してテストしよう。"
+            "1600（900 + 700）を返す。\nチャレンジ2のループの使い回しで、新しいクセ付き。► の行を"
+            "クリックして直してテストしよう。"
         ),
     ),
     briefing=briefing(
@@ -210,15 +228,15 @@ SR_STOCK = ChallengeLines(
         example="total = 0\nfor coin in [3, 4]:\n    total += coin\n# total: 0 → 3 → 7\nreturn total",
         controls=line(
             pt_br=(
-                "◄ ► troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
+                "Clique numa linha ► para trocar o código · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
                 "travar."
             ),
             en=(
-                "◄ ► changes each setting (S1–S4) · ▶ TEST LOOP shows the total item by item · Hint, if you get "
+                "Click a ► line to swap its code · ▶ TEST LOOP shows the total item by item · Hint, if you get "
                 "stuck."
             ),
             ja=(
-                "◄ ► で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"
+                "► の行をクリックしてコードを変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"
             ),
         ),
         note_id=NOTE_LOOP_ACCUMULATOR,
@@ -261,26 +279,26 @@ SR_STOCK = ChallengeLines(
     walkthrough=walkthrough(
         step(
             SLOT_RETURN,
-            pt_br="a pergunta é sobre a mochila inteira, então o `return` só vem DEPOIS do laço.",
-            en="the question is about the whole backpack, so `return` only comes AFTER the loop.",
+            pt_br="A pergunta é sobre a mochila inteira, então o `return` só vem DEPOIS do laço.",
+            en="The question is about the whole backpack, so `return` only comes AFTER the loop.",
             ja="聞かれてるのはバッグ全体。だから `return` はループのあと。",
         ),
         step(
             SLOT_CONDITION,
-            pt_br='que item entra na conta? Só o material do evento: `item["rarity"] == "SR"`.',
-            en='which item counts? Only the event material: `item["rarity"] == "SR"`.',
+            pt_br='Que item entra na conta? Só o material do evento: `item["rarity"] == "SR"`.',
+            en='Which item counts? Only the event material: `item["rarity"] == "SR"`.',
             ja='どのアイテムを数える？イベント素材だけ：`item["rarity"] == "SR"`',
         ),
         step(
             SLOT_OPERATION,
-            pt_br='cada SR soma o próprio ouro: `total += item["sell_gold"]`. São dois SR!',
-            en='each SR adds its own gold: `total += item["sell_gold"]`. There are two SR!',
+            pt_br='Cada SR soma o próprio ouro: `total += item["sell_gold"]`. São dois SR!',
+            en='Each SR adds its own gold: `total += item["sell_gold"]`. There are two SR!',
             ja='SRごとに金貨を足す：`total += item["sell_gold"]`。SRは2つあるよ！',
         ),
         step(
             SLOT_TOTAL_INIT,
-            pt_br="e o `total = 0` fica antes do `for`, pra soma não zerar a cada volta. Testa!",
-            en="and `total = 0` stays before the `for`, so the sum doesn't reset each lap. Test it!",
+            pt_br="E o `total = 0` fica antes do `for`, pra soma não zerar a cada volta. Testa!",
+            en="And `total = 0` stays before the `for`, so the sum doesn't reset each lap. Test it!",
             ja="`total = 0` は `for` の前。毎回リセットしないようにね。テストして！",
         ),
     ),

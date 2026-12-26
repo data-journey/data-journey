@@ -12,7 +12,7 @@ from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.session import BackpackFilterSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
-from engines.challenges.fix_functions.rules import TEST_CASES
+from engines.challenges.fix_functions.rules import FUNCTION_ORDER, TEST_CASES
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.rules import ENTERED_YES
@@ -103,9 +103,10 @@ class TestMissionBriefing(unittest.TestCase):
         self.assertEqual(engine.expected_total, CH00_C_ITEMS_TOTAL)
         self.assertIn(str(CH00_C_ITEMS_TOTAL), mission.expected_lines[0])
 
-    def test_fix_card_lists_every_test_case(self):
+    def test_fix_card_sums_up_every_test_case_in_one_line_per_function(self):
         mission = build_mission_briefing(DEFAULT_REGISTRY.get(CHALLENGE_ID_FIX_FUNCTIONS), LANG_JA)
-        self.assertEqual(len(mission.expected_lines), len(TEST_CASES))
+        self.assertEqual(len(mission.expected_lines), len(FUNCTION_ORDER))
+        self.assertEqual(sum(line.count(": ") for line in mission.expected_lines), len(TEST_CASES))
 
     def test_card_notes_exist_in_the_notebook(self):
         for engine in _engines():

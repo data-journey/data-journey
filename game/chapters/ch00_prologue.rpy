@@ -39,6 +39,7 @@ label ch00_prologue:
     $ current_chapter_label = DEFAULT_CHAPTER_LABEL
     $ dj_playtest.start_chapter(CH00_BEAT_LOBBY)
 
+    $ dj_play_bgm(DJ_BGM_OFFICE)
     scene bg pixelneko_lobby with dissolve
 
     ## Abertura & Crachá de Visitante ------------------------------------------
@@ -144,7 +145,7 @@ label ch00_prologue:
             narrator "Ela ajeita o fone no pescoço e desvia o olhar pro tablet por meio segundo."
             show yara smug at left
             yara "Então vamos ver se essa confiança sobrevive a cinco minutos na sala de dados."
-            mc "Fechado. Só não vale pedir pra eu programar em assembly logo de cara."
+            mc "Fechado. Só não vale começar pelo chefão final."
 
         "Valeu por me salvar, Lia! E o Dragão Estelar é claramente de elemento Luz.":
             $ add_affinity(CH00_MENTOR_LIA, 2)
@@ -176,6 +177,7 @@ label ch00_prologue:
     scene bg pixelneko_data_room with dissolve
     show yara neutral at left
     show lia panic at right, hop
+    $ dj_play_sfx(DJ_SFX_ALERT)
     $ dj_impact(hpunch)
     $ play_voice_tag(CH00_MENTOR_LIA, "shock")
 
@@ -192,7 +194,7 @@ label ch00_prologue:
     narrator "Ela desliza um notebook escuro pela mesa até ele encostar na ponta dos meus dedos."
 
     show yara smug at left
-    yara "Você pediu uma chance, [player_name]. Esquece sintaxe de Python por hoje."
+    yara "Você pediu uma chance, [player_name]. O código já tá escrito. Errado, mas escrito."
     yara "Antes de abrir o filtro, me responde uma coisa pra eu ver se você pensa como alguém de Dados..."
 
     ## ESCOLHA 3 — Pergunta-Pegadinha da Yara (Aquecimento Pré-Desafio — 0 afinidade, GAP-D1)
@@ -250,7 +252,7 @@ label ch00_prologue:
     ## Ponte 1 → 2: Yara pensa em escala; a última fala antecipa o bug do acumulador.
     show yara explaining at left
     show lia neutral at right
-    yara "Trancou a espada. Ótimo. Agora o financeiro vai perguntar quanto entra no caixa."
+    yara "Trancou a espada. Ótimo. Agora o financeiro vai perguntar quanto ouro esse botão despeja na economia."
     mc "Dez mais vinte e cinco, trinta e cinco. Pronto, próxima!"
     show yara smug at left
     $ play_voice_tag(CH00_MENTOR_YARA, "hmph")
@@ -298,12 +300,12 @@ label ch00_prologue:
 
     lia "Filtro, soma e relatório: tudo verde! A Astral Dragon Blade tá trancada e o fórum tá salvo!"
     if ch00_filter_failed_attempts > 0:
-        mc "CARAMBA, FICOU TUDO VERDE! Meu coração quase saiu pela boca quando o rascunho vendeu a espada!"
+        mc "CARAMBA, FICOU TUDO VERDE! Meu coração quase saiu pela boca quando o terminal ficou vermelho!"
     else:
         mc "FICOU TUDO VERDE! Eu tava suando mais que no pity do banner do Dragão!"
 
     if ch00_rank in (RANK_S, RANK_A):
-        narrator "Yara confere a tabela verde duas vezes, como se ainda procurasse um bug escondido em algum canto."
+        narrator "Yara confere o terminal verde duas vezes, como se ainda procurasse um bug escondido em algum canto."
         show yara blush at left
         $ play_voice_tag(CH00_MENTOR_YARA, "blush")
         yara "...Espera.{w=0.3} Você realmente fechou todos os casos sem precisar da cola final?"
@@ -329,9 +331,9 @@ label ch00_prologue:
     $ set_player_role(CH00_ROLE_PASSED)
     show yara happy at left
     yara "Crachá provisório. Não perde, que o RH cobra."
-    yara "Amanhã às nove em ponto eu quero ver você transformar essas mesmas regras em Python de verdade."
+    yara "Hoje você escolheu linha pronta. Amanhã, nove em ponto, você digita."
 
-    mc "Python de verdade... amanhã?! Espera, eu tenho uma noite inteira pra não passar vergonha!"
+    mc "Digitar? Do zero?! Eu só tenho uma noite pra não passar vergonha!"
 
     show lia grin at right, hop
     lia "{cps=58}Psiu! Amanhã eu chego quinze minutos antes com café duplo pra te ensinar Python antes da chefe — e se ela perguntar das minhas gambiarras, eu nego até o fim!{/cps}"

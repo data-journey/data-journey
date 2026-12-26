@@ -83,6 +83,11 @@ transform hop:
 transform dj_mini_portrait:
     zoom 0.17
 
+## Rosto e ombros, para molduras pequenas (Cartão de Missão)
+transform dj_bust_portrait:
+    crop (145, 0, 360, 460)
+    zoom 0.24
+
 transform dj_toast_slide:
     on show:
         xoffset 80
@@ -190,6 +195,7 @@ init python:
     def _emit_affinity_toast(message):
         if not (message and persistent.show_affinity_toast):
             return
+        dj_play_sfx(DJ_SFX_AFFINITY)
         if renpy.has_screen("affinity_toast"):
             renpy.show_screen("affinity_toast", message=message)
         else:

@@ -4,6 +4,8 @@ Add each future arc's engine here (1 line per arc) so screens resolve challenges
 purely by `challenge_id`. Each challenge `mode` opens exactly one Notebook screen.
 """
 
+from dataclasses import dataclass
+
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.session import BackpackFilterSession
@@ -23,6 +25,10 @@ from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_B
 from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.mastery import DEFAULT_MASTERY
 from engines.progression.services.training import TrainingService
+
+FILE_DONE = "done"
+FILE_OPEN = "open"
+FILE_UPCOMING = "upcoming"
 
 SCREEN_LOGIC_BLOCKS = "laptop_challenge"
 SCREEN_LOOP_BLOCKS = "laptop_loop_challenge"
@@ -90,3 +96,43 @@ def resume_or_create_session(
     if is_replay or active_session is None or active_session.engine.definition.challenge_id != challenge_id:
         return create_challenge_session(challenge_id, is_replay)
     return active_session
+
+
+@dataclass(frozen=True)
+class ProjectFile:
+    """One file of the project panel: its name and where the player is with it."""
+
+    name: str
+    state: str
+
+    @property
+    def is_open(self) -> bool:
+        return self.state == FILE_OPEN
+
+
+def _sequence_state(sequence_index: int, open_index: int) -> str:
+    if sequence_index == open_index:
+        return FILE_OPEN
+    return FILE_DONE if sequence_index < open_index else FILE_UPCOMING
+
+
+def list_project_files(
+    session: ChallengeSessionBase, is_training: bool = False, registry: ChallengeRegistry = DEFAULT_REGISTRY
+) -> tuple[ProjectFile, ...]:
+    """Files of the chapter sequence and the player's progress in them.
+
+    Outside the story (training, replay or a standalone challenge) the order says nothing about
+    what the player has done, so only the open file is listed.
+    """
+    if is_training or session.is_replay or session.sequence_position is None:
+        return (ProjectFile(session.file_label, FILE_OPEN),)
+    open_definition = session.engine.definition
+    siblings = [create_challenge_session(challenge_id, registry=registry) for challenge_id in TRAINING_CHALLENGE_IDS]
+    return tuple(
+        ProjectFile(
+            sibling.file_label,
+            _sequence_state(sibling.engine.definition.sequence_index, open_definition.sequence_index),
+        )
+        for sibling in siblings
+        if sibling.sequence_position is not None and sibling.engine.definition.arc == open_definition.arc
+    )

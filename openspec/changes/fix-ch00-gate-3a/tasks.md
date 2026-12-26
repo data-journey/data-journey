@@ -42,12 +42,17 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 
 ## Achado durante a correção
 - [x] N1 "Sair do treino" usava `Return(None)`, que o Ren'Py transforma em `True`: sair contaria como Rank S. Agora devolve `DJ_TRAINING_LEFT`, com regra em `tools/repo_rules.py` **[screen][ci]**
-- [ ] N2 Título do desafio 1 passa do limite de 28 caracteres (na janela nova já cabe em 1 linha): decidir um título curto **[eng]**
+- [x] N2 Título do desafio 1 encurtado para "Filtro de Mochila" (o antigo quebrava em 2 linhas no painel do chat; "Nunca Venda Seu SSR!" continua sendo o título do capítulo) **[eng]**
 - [x] N3 Salvar no meio do desafio e carregar zerava rascunho e dicas (e permitia Rank S com cola): a Session da história vive em `dj_active_session` **[state][screen]**
 - [x] N4 Rank e pontos do replay no card final e o Cartão de Missão lido sobrevivem ao load (`retain_after_load` logo após um checkpoint). Limite aceito: replay pelo Caderno no meio de uma cena só fica garantido no save depois de avançar a fala **[screen]**
 - [x] N5 Pedir dica depois de passar não rebaixa mais o Rank **[eng]**
 - [x] N6 Textos com erro objetivo achados na revisão de narrativa (enunciado do desafio 2, botões, valores do treino, glosas de raridade, `==`, `return`) **[eng]**
 - [x] N7 "はい/いいえ" virava quadradinhos no Cartão de Missão em japonês **[screen]**
+- [x] N8 Revisão de 2026-12-26 por 5 agentes (código, telas, história, arte, game/level design), corrigida a pedido do criador **[eng][screen][docs]**:
+  - Texto: a história não promete mais "sem Python"; exemplos e dicas do desafio 1 no formato da tela; `assert` trocado por esperado/obtido; "coluna Obtido"; falas sem o nome da mentora repetido; Caderno do laço com exemplo neutro.
+  - Tela: `==`/`!=` sem ligadura; retrato e resultado esperado cabem no Cartão de Missão; moldura de foco nos botões da IDE; `alt` distintos no treino, em "Rejogar" e nas linhas do código; `SKIPPED` neutro; o seletor segura o clique.
+  - Código: treino e replay listam só o arquivo aberto; `editor_layout.py` testado; `ui_snapshots` falha com 0 imagens; `find_change_dir` só aceita o nome exato; estilos, tokens e traduções sem uso removidos.
+- [x] N9 Segunda revisão de level design, com todas as respostas possíveis dos desafios e do treino simuladas **[eng][docs]**: no desafio 3 o `return` dentro do laço é diagnosticado antes da condição; dicas 2 e 3 e passo 4 mandam voltar as linhas certas à versão original; no desafio 1 a linha só mostra FAIL quando Obtido difere de Esperado; fala do `else` vale também para o meio; Faxina Pré-Evento começa com o SSR no topo. Falta: playtest com pessoas.
 
 ## Backlog pós-playtest (Could Have)
 - [ ] B1 Escala `DJ_TEXT_*` / `DJ_SPACE_*` + regra em `repo_rules.py` (se `G3A-D5` = a)

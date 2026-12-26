@@ -102,9 +102,11 @@ O conceito do capítulo entra no glossário com um `note_id`: o id vai em `game/
 Use os caminhos definitivos de `openspec/specs/manga-assets-pipeline/spec.md`, mesmo com placeholder:
 - cenário em `bg <nome>`;
 - sprites `yara <expressão>` / `lia <expressão>`;
-- voz em `game/audio/voice/<personagem>_<tag>.ogg`.
+- voz em `game/audio/voice/<personagem>_<tag>.ogg`;
+- música com `$ dj_play_bgm(DJ_BGM_OFFICE)` e efeito com `$ dj_play_sfx(DJ_SFX_ALERT)`: caminhos em `game/sound.rpy`.
+  Os desafios já trocam a música sozinhos. Som novo: acrescente as notas em `tools/make_sfx.py` e rode o arquivo.
 
-Licença de terceiros vai para o `CREDITS.md`.
+Licença de terceiros vai para o `CREDITS.md`; o QA Gate reprova áudio que não esteja lá.
 
 ## 7. Checklist de entrega
 

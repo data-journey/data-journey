@@ -34,7 +34,6 @@ ERR_WRONG_ACTION = "WRONG_ACTION"
 
 
 FILTER_FUNCTION_SIGNATURE = "def filter_item(rarity):"
-ELSE_CODE = "else"
 DEFAULT_FILTER_FILE_LABEL = "bag_filter.py"
 
 VALID_CONDITIONS: tuple[str, ...] = (
@@ -51,6 +50,12 @@ VALID_ACTIONS: tuple[str, ...] = (
     ACTION_KEEP,
     ACTION_SELL,
 )
+
+# Fields of a rule in the order the editor writes them, with the options of each one.
+RULE_FIELD_OPTIONS: dict[str, tuple[str, ...]] = {
+    RULE_CONDITION: VALID_CONDITIONS,
+    RULE_ACTION: VALID_ACTIONS,
+}
 
 RULE_PREDICATES: dict[str, Callable[[str], bool]] = {
     COND_ELSE: lambda _rarity: True,

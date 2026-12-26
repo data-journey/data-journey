@@ -134,9 +134,10 @@ class CaseRow(ResultRow):
     actual: int | None
 
 
+# Kept only so saves made before the NekoCode editor still load (they pickled these rows). Nothing builds them.
 @dataclass(frozen=True)
 class FixCodeLine:
-    """One line of the code view (a blank line separates the two functions)."""
+    """Old code line of the fix challenge; replaced by `EditorLine`."""
 
     line_id: str | None
     line_no: int
@@ -148,7 +149,7 @@ class FixCodeLine:
 
 @dataclass(frozen=True)
 class LineOption:
-    """One option of an editable line's picker."""
+    """Old picker option; replaced by `engines.core.code_editor.LineOption`."""
 
     token: str
     code: str
@@ -183,15 +184,17 @@ ERR_WRONG_RARITY_SR = "WRONG_RARITY_SR"
 ERR_COUNTS_NON_SSR = "COUNTS_NON_SSR"
 ERR_COUNT_ADDS_GOLD = "COUNT_ADDS_GOLD"
 
-# (line_id, wrong token) -> error code. Priority = LINE_ORDER (reading order, top to bottom).
+# (line_id, wrong token) -> error code, in priority order (the first wrong line found is the reaction).
+# `count_ssr` first, top to bottom. In `sell_total` the early `return` comes before the condition: while the
+# function stops at item 1, the results on screen do not show what the condition lets through.
 # Every option except the correct one needs an entry (`tests/test_ch00_trio_engines.py` checks it).
 WRONG_OPTION_ERRORS: dict[tuple[str, str], str] = {
     (LINE_COUNT_CONDITION, COND_RARITY_SR): ERR_WRONG_RARITY_SR,
     (LINE_COUNT_CONDITION, COND_NOT_SSR): ERR_COUNTS_NON_SSR,
     (LINE_COUNT_STEP, STEP_ADD_GOLD): ERR_COUNT_ADDS_GOLD,
+    (LINE_SELL_RETURN, POSITION_INSIDE_LOOP): ERR_RETURN_INSIDE_LOOP,
     (LINE_SELL_CONDITION, COND_RARITY_SSR): ERR_SUMS_SSR,
     (LINE_SELL_CONDITION, COND_NOT_SSR): ERR_SUMS_KEPT_ITEMS,
-    (LINE_SELL_RETURN, POSITION_INSIDE_LOOP): ERR_RETURN_INSIDE_LOOP,
 }
 
 ERROR_MENTOR_DISPATCH: dict[str, tuple[str, str]] = {

@@ -50,6 +50,8 @@ screen dj_mission_card(session, active_lang):
                 xfill True
                 yfill True
                 scrollbars "vertical"
+                vscrollbar_base_bar Solid(DJ_DARK_SURFACE)
+                vscrollbar_thumb Solid(DJ_DARK_BORDER)
                 mousewheel True
                 draggable True
                 arrowkeys True
@@ -69,7 +71,7 @@ screen dj_mission_card(session, active_lang):
                                 xysize DJ_MISSION_PORTRAIT_SIZE
                                 background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=2)
                                 padding (4, 4)
-                                add "{} {}".format(mission.mentor_id, EXPR_EXPLAINING) at dj_mini_portrait xalign 0.5 yalign 0.5
+                                add "{} {}".format(mission.mentor_id, EXPR_EXPLAINING) at dj_bust_portrait align (0.5, 0.5)
                             vbox:
                                 spacing 6
                                 text mentor_name font gui.name_text_font size 24 color resolve_mentor_name_color(mission.mentor_id) substitute False
@@ -126,11 +128,13 @@ screen dj_mission_card(session, active_lang):
                         vbox:
                             spacing 8
                             text _("Conceito") font gui.name_text_font size 21 color DJ_GOLD
-                            text dj_message_markup(mission.concept) size 21 color DJ_SOFT_ON_DARK substitute False
-                            frame:
-                                background Solid(DJ_DARK_SURFACE)
-                                padding (16, 10)
-                                text mission.example font DJ_MONO_FONT size 19 color DJ_LIGHT_TEXT substitute False
+                            hbox:
+                                spacing 22
+                                frame:
+                                    background Solid(DJ_DARK_SURFACE)
+                                    padding (16, 10)
+                                    text mission.example font DJ_MONO_FONT size 19 color DJ_LIGHT_TEXT substitute False
+                                text dj_message_markup(mission.concept) size 21 color DJ_SOFT_ON_DARK substitute False
                             if mission.note_id is not None and mission.note_id in unlocked_notes:
                                 textbutton _("Ver no Caderno"):
                                     style "dj_btn_dark"
@@ -156,7 +160,7 @@ screen dj_mission_card(session, active_lang):
                 background Solid(DJ_INK)
                 padding (24, 14)
                 textbutton _("Entendi, abrir o código ►"):
-                    style "dj_btn_primary_compact"
+                    style "dj_btn_mission"
                     xalign 1.0
                     action close_action
 

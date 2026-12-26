@@ -117,7 +117,10 @@ def find_change_dir(change_name, repo_root=REPO_ROOT):
     active = changes_root / change_name
     if active.is_dir():
         return active
-    archived = sorted((changes_root / ARCHIVE_DIR_NAME).glob(f"*{change_name}"))
+    archived_name = re.compile(rf"(\d{{4}}-\d{{2}}-\d{{2}}-)?{re.escape(change_name)}")
+    archived = sorted(
+        path for path in (changes_root / ARCHIVE_DIR_NAME).glob("*") if archived_name.fullmatch(path.name)
+    )
     return archived[-1] if archived else active
 
 

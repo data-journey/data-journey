@@ -6,12 +6,29 @@ challenge code is full of `item["rarity"]`. Every engine string that reaches a
 """
 
 import re
+from dataclasses import dataclass
 
 PYTHON_KEYWORDS: tuple[str, ...] = ("def", "for", "in", "if", "elif", "else", "return")
 
 _STRING_LITERAL = re.compile(r'("[^"]*")')
-_KEYWORD = re.compile(r"\b(" + "|".join(PYTHON_KEYWORDS) + r")\b")
+# The group name is the `CodeColors` field that paints it.
+_CODE_TOKEN = re.compile(
+    r"\b(?:(?P<keyword>" + "|".join(PYTHON_KEYWORDS) + r")\b|(?P<function>[A-Za-z_]\w*)(?=\()|(?P<number>\d+)\b)"
+)
+# Symbols that must not be left alone at a line break ("C → SELL", "10 + 25").
+_GLUED_SYMBOL = re.compile(r" ([→+]) (?=\S)")
+_GLUED = "\u00a0\\1\u00a0"
 _INLINE_CODE = re.compile(r"`([^`]+)`")
+
+
+@dataclass(frozen=True)
+class CodeColors:
+    """Syntax theme of the code editor (hex colors)."""
+
+    keyword: str
+    string: str
+    function: str
+    number: str
 
 
 def escape_renpy_text(text: str) -> str:
@@ -19,21 +36,24 @@ def escape_renpy_text(text: str) -> str:
     return str(text).replace("[", "[[").replace("{", "{{")
 
 
-def highlight_code_line(line: str, keyword_color: str, string_color: str | None = None) -> str:
-    """Escape a code line and color its Python keywords and, with `string_color`, its string literals."""
-    parts = _STRING_LITERAL.split(str(line))
+def _paint(text: str, color: str) -> str:
+    return f"{{color={color}}}{text}{{/color}}"
+
+
+def highlight_code_line(line: str, colors: CodeColors) -> str:
+    """Escape a code line and color its keywords, function names, numbers and string literals."""
     rendered: list[str] = []
-    for index, part in enumerate(parts):
+    for index, part in enumerate(_STRING_LITERAL.split(str(line))):
         escaped = escape_renpy_text(part)
         is_string_literal = index % 2 == 1
         if is_string_literal:
-            rendered.append(f"{{color={string_color}}}{escaped}{{/color}}" if string_color else escaped)
+            rendered.append(_paint(escaped, colors.string))
             continue
-        rendered.append(_KEYWORD.sub(lambda match: f"{{color={keyword_color}}}{match.group(1)}{{/color}}", escaped))
+        rendered.append(_CODE_TOKEN.sub(lambda match: _paint(match.group(), getattr(colors, match.lastgroup)), escaped))
     return "".join(rendered)
 
 
 def inline_code_markup(text: str, mono_font: str) -> str:
     """Escape a message and render each `backtick` span in the monospace font, without the backticks."""
-    escaped = escape_renpy_text(text)
+    escaped = _GLUED_SYMBOL.sub(_GLUED, escape_renpy_text(text))
     return _INLINE_CODE.sub(lambda match: f"{{font={mono_font}}}{match.group(1)}{{/font}}", escaped)

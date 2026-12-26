@@ -22,6 +22,7 @@ laptop_*.rpy         a tela: só mostra a Session e chama métodos dela com DJIn
 | `BaseChallengeEngine` | Contrato do motor: atributos `definition`, `feedback_messages`, `error_mentors`, `pass_mentors`; `default_submission()`, `pending_rows()` (a tabela antes do 1º teste), `evaluate(...)`. Os helpers `_failure(error_code, rows, language)` e `_success(rows, max_hint_tier, language)` montam o `ChallengeResult` com a mentora e a fala certas | `base.py` |
 | `ChallengeRegistry` | Catálogo `challenge_id → motor` | `base.py` |
 | `ChallengeSessionBase` | Fluxo comum: Testar → Entregar, dicas 1–3, edição pendente, payload final; `run_state` (`RunState`) diz onde o rascunho está | `session_base.py`, `run_state.py` |
+| `CodeEditorSession` | A Session de todo desafio com código na tela: implemente `code_lines()`, `line_options()` e `_apply_option()`; abrir, escolher e fechar versões já vem pronto | `code_editor.py` |
 | `MentorPanel` (`session.mentor_panel`) | O card da mentora: `content(language)`, `tone`, `should_shake`, `completion_blocker(language)` | `mentor_panel.py` |
 | `ResultTable` (`session.results`) | A tabela de resultado: `rows()`, `passed_count`, `case_count`, `row_anim(row)` | `result_table.py` |
 | `Walkthrough` (`session.walkthrough`) | O passo a passo da Lia: abre depois da dica 3 + 1 teste errado e nunca muda o rank | `walkthrough.py` |
@@ -31,7 +32,7 @@ laptop_*.rpy         a tela: só mostra a Session e chama métodos dela com DJIn
 classe base): cada uma tem uma regra só e lê o estado da Session.
 
 As linhas da tabela, as linhas de código e as opções que a tela mostra são **dataclasses congelados**
-(`FilterRow`, `LoopRow`, `CaseRow`, `LoopCodeLine`, `LineOption`…), lidos na tela como atributo
+(`FilterRow`, `LoopRow`, `CaseRow`, `EditorLine`, `LineOption`…), lidos na tela como atributo
 (`row.status`), nunca como `row["status"]`. Opções são identificadas por **token semântico**
 (ex.: `POSITION_AFTER_LOOP`), nunca pela posição na lista.
 
@@ -39,7 +40,7 @@ As linhas da tabela, as linhas de código e as opções que a tela mostra são *
 
 1. A tela abre e cria a Session do desafio (ex.: `LoopSumSession(engine)`), já com o rascunho inicial
    (`default_submission`).
-2. O jogador mexe nos blocos. Cada edição chama `self._mark_dirty()`, e o botão Entregar trava até testar de novo.
+2. O jogador clica numa linha ► e escolhe outra versão. Cada edição chama `self._mark_dirty()`, e o botão Entregar trava até testar de novo.
 3. **Testar** → `session.run_tests()` → `engine.evaluate(...)` → `ChallengeResult`:
    - falhou: `_failure` usa a mentora de `ERROR_MENTOR_DISPATCH` e a fala do roteiro para aquele `error_code`;
    - passou: `_success` usa `pass_mentors` com a reação `FEEDBACK_PASS_HIGH` (S/A) ou `FEEDBACK_PASS_B` (usou a cola).
@@ -110,14 +111,14 @@ Só quando nenhum tipo existente serve. Antes, a mecânica precisa estar aprovad
 3. `engine.py`: `class MeuEngine(BaseChallengeEngine)` com os atributos `definition`, `feedback_messages`,
    `error_mentors`, `pass_mentors`; `default_submission()`, `pending_rows()` e `evaluate()` (que termina em
    `self._failure(...)` ou `self._success(...)`). Só avaliação, determinística, Python puro.
-4. `session.py`: `class MinhaSession(ChallengeSessionBase)` com `current_submission()`,
+4. `session.py`: `class MinhaSession(CodeEditorSession)` (se o jogador edita linhas de código; senão, `ChallengeSessionBase`) com `current_submission()`,
    `_restore_starter_draft()` e as ações de edição (sempre chamando `_mark_dirty()`). Rótulos curtos da tela
    ("dentro do for", nome do caso de teste) ficam em `screenplay/ui_labels.py`. Se um erro deve tremer o card,
    ponha o código em `shake_error_codes`.
 5. Novo `MODE_*` em `core/contracts.py`, com a tela correspondente em `CHALLENGE_SCREEN_BY_MODE` e a Session em
    `SESSION_BY_MODE` (`registry.py`). A tela abre com `resume_or_create_session(...)`, que preserva o rascunho no load.
 6. Tela `game/screens/laptop_<modo>_challenge.rpy` (1 por arquivo), com o mesmo esqueleto das outras:
-   `use dj_challenge_header(...)` (janela, aba e enunciado), `use dj_mentor_card(...)` (chat), `use dj_os_taskbar`, botões com `DJInvoke(session.metodo)`.
+   `use dj_ide_window(...)` (a janela inteira do NekoCode) com as colunas do terminal no bloco, botões com `DJInvoke(session.metodo)`.
    **Nunca** use `Function(...)`: o retorno fecharia a tela.
 7. Textos de interface em `_()` com tradução em `game/tl/`.
 8. Testes: um arquivo em `tests/` que importe cada módulo novo. O `tools/repo_rules.py` reprova módulo sem teste.

@@ -25,6 +25,10 @@ ON_DARK_ACCENTS = (
     "DJ_FAIL",
 )
 
+# Tema One Dark do NekoCode: texto e cores de sintaxe
+IDE_TEXTS = ("DJ_IDE_TEXT", "DJ_IDE_SOFT", "DJ_IDE_MUTED", "DJ_IDE_ACCENT", "DJ_IDE_WARNING", "DJ_IDE_ERROR")
+IDE_SYNTAX = ("DJ_IDE_KEYWORD", "DJ_IDE_STRING", "DJ_IDE_FUNCTION", "DJ_IDE_NUMBER")
+
 # fundo -> textos usados sobre ele
 TEXT_PAIRS = {
     # Modo Editorial Claro
@@ -37,24 +41,25 @@ TEXT_PAIRS = {
     # Modo IDE Escuro
     "DJ_DARK_BG": ON_DARK_ACCENTS,
     "DJ_DARK_SURFACE": ON_DARK_ACCENTS,
-    "DJ_TERMINAL_BG": ON_DARK_ACCENTS,
     "DJ_INK": (*ON_DARK_ACCENTS, "DJ_PAPER"),
     "DJ_DARK_ELEVATED": ("DJ_LIGHT_TEXT", "DJ_SOFT_ON_DARK", "DJ_MUTED_ON_DARK", "DJ_CYAN", "DJ_PINK", "DJ_GOLD"),
     "DJ_DARK_HOVER": ("DJ_LIGHT_TEXT", "DJ_MUTED_ON_DARK", "DJ_CYAN", "DJ_PINK", "DJ_GOLD"),
     "DJ_DARK_SELECTED": ("DJ_LIGHT_TEXT", "DJ_MUTED_ON_DARK", "DJ_CYAN", "DJ_PINK", "DJ_GOLD"),
-    "DJ_CODE_EDITED_BG": ("DJ_LIGHT_TEXT", "DJ_MUTED_ON_DARK", "DJ_CYAN", "DJ_PINK", "DJ_GOLD"),
-    "DJ_ROW_PASS_BG": ON_DARK_ACCENTS,
-    "DJ_ROW_FAIL_BG": ON_DARK_ACCENTS,
-    "DJ_ROW_SSR_BG": ON_DARK_ACCENTS,
-    "DJ_WARN_BG": ("DJ_GOLD",),
-    "DJ_WARN_HOVER": ("DJ_LIGHT_TEXT",),
     "DJ_DANGER_BG": ("DJ_LIGHT_TEXT",),
     "DJ_DANGER_HOVER": ("DJ_LIGHT_TEXT",),
+    # Janela do NekoCode
+    "DJ_IDE_BG": (*IDE_TEXTS, *IDE_SYNTAX, "DJ_IDE_SUCCESS"),
+    "DJ_IDE_PANEL": (*IDE_TEXTS, *IDE_SYNTAX, "DJ_IDE_SUCCESS", "DJ_PINK", "DJ_GOLD", "DJ_PASS", "DJ_CYAN"),
+    "DJ_IDE_HOVER": (*IDE_TEXTS, *IDE_SYNTAX),
+    "DJ_IDE_SELECTED": (*IDE_TEXTS, *IDE_SYNTAX),
+    "DJ_IDE_ERROR_BG": (*IDE_TEXTS, *IDE_SYNTAX),
+    "DJ_IDE_ACCENT": ("DJ_IDE_BG",),
+    "DJ_IDE_ACCENT_HOVER": ("DJ_IDE_BG",),
+    "DJ_IDE_SUCCESS": ("DJ_IDE_BG",),
+    "DJ_IDE_SUCCESS_HOVER": ("DJ_IDE_BG",),
     # Botões cheios (Testar, Entregar)
     "DJ_CYAN": ("DJ_INK",),
-    "DJ_CYAN_HOVER": ("DJ_INK",),
     "DJ_PASS": ("DJ_INK",),
-    "DJ_PASS_HOVER": ("DJ_INK",),
 }
 
 # Só para texto >= 24 px em negrito: `selected_color` do `dj_btn_primary` (26 px)

@@ -8,6 +8,8 @@
 
 ---
 
+> **Atualização 2026-12-25 (vale sobre o que segue):** as 3 telas e o treino usam a mesma IDE (`dj_ide_window` + `dj_code_editor` + `dj_line_picker` + `dj_terminal_*`). Todo desafio se edita igual: clicar numa linha ► abre as versões dela ali mesmo. Saíram os ajustes S1–S4, as setas ◄ ►, as linhas-fantasma e as tags; o arquivo do desafio 3 é numerado de 1 a 13. Contrato: `CodeEditorSession` (`game/engines/core/code_editor.py`). Detalhes: `openspec/changes/add-notebook-os-frame/proposal.md`.
+
 ## 1. Princípio: as 3 telas são irmãs
 
 As telas 2 e 3 copiam o **esqueleto exato** da tela 1, para que trocar de desafio não mexa em nada além do miolo da coluna esquerda e da tabela da direita (o layout não pula):

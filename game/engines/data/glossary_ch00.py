@@ -46,9 +46,9 @@ CH00_ALGO_ENTRY = GlossaryEntry(
         ),
     ),
     key_syntax=(
-        "IF <priority_condition> -> <action>\n"
-        "ELIF <next_condition>   -> <action>\n"
-        "ELSE                    -> <default_action>"
+        "if <priority_condition>:\n    return <action>\n"
+        "elif <next_condition>:\n    return <action>\n"
+        "else:\n    return <default_action>"
     ),
     slides=(
         MangaPanelSlide(
@@ -86,7 +86,8 @@ CH00_ALGO_ENTRY = GlossaryEntry(
                     "shield and bow, and a bag of coins."
                 ),
                 ja=(
-                    "3コマの図。アイテムがいっぱいのバッグが歯車の機械に入り、3つの出口に分かれる。金の剣は鍵のかかった金庫、"
+                    "3コマの図。アイテムがいっぱいのバッグが歯車の機械に入り、3つの出口に分かれる。"
+                    "金の剣は鍵のかかった金庫、"
                     "盾と弓はバッグ、残りはコインの袋へ。"
                 ),
             ),
@@ -127,7 +128,8 @@ CH00_ALGO_ENTRY = GlossaryEntry(
                     "coins."
                 ),
                 ja=(
-                    "サングラスのネコが、虫めがねで金の剣の星のタグを調べている。道は3つに分かれ、金の道は金庫へ、青い道は盾と弓をバッグへ、"
+                    "サングラスのネコが、虫めがねで金の剣の星のタグを調べている。道は3つに分かれ、金の道は金庫へ、"
+                    "青い道は盾と弓をバッグへ、"
                     "石の道は棒とスライムをコインへ運ぶ。"
                 ),
             ),
@@ -168,7 +170,8 @@ CH00_ALGO_ENTRY = GlossaryEntry(
                     "become coins."
                 ),
                 ja=(
-                    "2コマの比較。赤いバツのコマでは、金の剣まで全部がシュレッダーに落ち、ネコがあわてて飛びつく。緑のチェックのコマでは、"
+                    "2コマの比較。赤いバツのコマでは、金の剣まで全部がシュレッダーに落ち、ネコがあわてて飛びつく。"
+                    "緑のチェックのコマでは、"
                     "機械がまず剣を金庫に入れ、棒とスライムだけがコインになる。"
                 ),
             ),
@@ -241,7 +244,7 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             "ループの中の `if` が、誰を合計に入れるかを決める。"
         ),
     ),
-    key_syntax=('total = 0\nfor item in items:\n    if <condition>:\n        total += item["sell_gold"]\nreturn total'),
+    key_syntax=("total = 0\nfor coin in coins:\n    if <condition>:\n        total += coin\nreturn total"),
     slides=(
         MangaPanelSlide(
             image_tag="manga ch00_p5_loop",
@@ -254,10 +257,17 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "Você escreve a conta uma vez e o `for item in items:` repete para cada item. Tipo auto-battle!"
+                    "`for item in items:` quer dizer 'para cada item da mochila'. O que tá recuado embaixo dele roda "
+                    "de novo, item por item!"
                 ),
-                en=("You write the math once and `for item in items:` repeats it for every item. Like auto-battle!"),
-                ja=("計算は1回書くだけ。`for item in items:` がアイテムごとに繰り返してくれる。オートバトルみたいに！"),
+                en=(
+                    "`for item in items:` means 'for each item in the backpack'. Whatever is indented under it runs "
+                    "again, item by item!"
+                ),
+                ja=(
+                    "`for item in items:` は「バッグのアイテム1つずつに」って意味。下で字下げされた行が、"
+                    "アイテムごとにもう一度動くよ！"
+                ),
             ),
             alt=line(
                 pt_br=(
@@ -269,7 +279,8 @@ CH00_LOOP_ENTRY = GlossaryEntry(
                     "a line of backpacks rides a conveyor belt, and the same machine takes coins out of each one."
                 ),
                 ja=(
-                    "2コマ。1コマ目ではネコが、ぐるぐる矢印の青いボタンを押す。2コマ目ではバッグの列がベルトコンベアを流れ、"
+                    "2コマ。1コマ目ではネコが、ぐるぐる矢印の青いボタンを押す。"
+                    "2コマ目ではバッグの列がベルトコンベアを流れ、"
                     "同じ機械が1つずつコインを取り出す。"
                 ),
             ),
@@ -309,7 +320,8 @@ CH00_LOOP_ENTRY = GlossaryEntry(
                     "the cat celebrates."
                 ),
                 ja=(
-                    "スコアボードつきの3コマ。0では、ネコが空のびんを持つ。10では、棒がコインになってびんに入る。35では、"
+                    "スコアボードつきの3コマ。0では、ネコが空のびんを持つ。10では、棒がコインになってびんに入る。"
+                    "35では、"
                     "スライムの分のコインがさらに加わり、ネコが大喜び。"
                 ),
             ),
@@ -349,7 +361,8 @@ CH00_LOOP_ENTRY = GlossaryEntry(
                     "door with a few coins while the other items wait behind the bars."
                 ),
                 ja=(
-                    "赤いバツのついた2つの失敗例。1つ目は、車輪が回るたびにびんのコインがこぼれ、スコアは0のまま。2つ目は、"
+                    "赤いバツのついた2つの失敗例。1つ目は、車輪が回るたびにびんのコインがこぼれ、スコアは0のまま。"
+                    "2つ目は、"
                     "ネコが少しのコインだけ持ってドアから出てしまい、残りのアイテムは柵の向こうで待っている。"
                 ),
             ),
@@ -387,7 +400,8 @@ CH00_LOOP_ENTRY = GlossaryEntry(
                     "It raises the bar only for the stick and the slime, which move on to the pots of gold."
                 ),
                 ja=(
-                    "ベルトコンベアが剣、弓、盾、棒、スライムを門番のネコのところへ運ぶ。ネコがバーを上げて通すのは棒とスライムだけで、"
+                    "ベルトコンベアが剣、弓、盾、棒、スライムを門番のネコのところへ運ぶ。"
+                    "ネコがバーを上げて通すのは棒とスライムだけで、"
                     "その先には金貨のつぼがある。"
                 ),
             ),
@@ -420,7 +434,11 @@ CH00_TESTING_ENTRY = GlossaryEntry(
             "全部もう一度実行する。"
         ),
     ),
-    key_syntax=("assert count_ssr(full_bag) == 1\nassert count_ssr(no_ssr_bag) == 0\nassert count_ssr([]) == 0"),
+    key_syntax=(
+        "count_ssr(full_bag)    # expected 1, got 1 -> PASS\n"
+        "count_ssr(no_ssr_bag)  # expected 0, got 1 -> FAIL\n"
+        "count_ssr([])          # expected 0, got 0 -> PASS"
+    ),
     slides=(
         MangaPanelSlide(
             image_tag="manga ch00_p9_test_case",
@@ -448,7 +466,8 @@ CH00_TESTING_ENTRY = GlossaryEntry(
                     "next to a green check."
                 ),
                 ja=(
-                    "3コマ。バッグが機械に入る。天びんが、出てきた金の星と、期待する青い星の型を比べる。つり合ったので、"
+                    "3コマ。バッグが機械に入る。天びんが、出てきた金の星と、期待する青い星の型を比べる。"
+                    "つり合ったので、"
                     "ネコが緑のチェックの横で親指を立てる。"
                 ),
             ),
@@ -481,7 +500,8 @@ CH00_TESTING_ENTRY = GlossaryEntry(
                     "upside down, has a green check."
                 ),
                 ja=(
-                    "テスト用のバッグが3つ。中身が全部あるバッグは緑のチェック。金の剣がないバッグは赤いバツで、機械の虫が警報を鳴らし、"
+                    "テスト用のバッグが3つ。中身が全部あるバッグは緑のチェック。金の剣がないバッグは赤いバツで、"
+                    "機械の虫が警報を鳴らし、"
                     "ネコがびっくり。さかさまにした空のバッグは緑のチェック。"
                 ),
             ),
@@ -521,7 +541,8 @@ CH00_TESTING_ENTRY = GlossaryEntry(
                     "and someone leaving through a door in the middle of a cycle."
                 ),
                 ja=(
-                    "2コマ。1コマ目では、探偵ネコが虫めがねで、バツのついたカードからこわれた歯車までの跡をたどる。2コマ目では、"
+                    "2コマ。1コマ目では、探偵ネコが虫めがねで、バツのついたカードからこわれた歯車までの跡をたどる。"
+                    "2コマ目では、"
                     "2つの手がかりを指さす。線で消された弓と、くり返しの途中でドアから出ていく人。"
                 ),
             ),

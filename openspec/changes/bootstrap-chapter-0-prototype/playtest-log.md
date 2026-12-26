@@ -9,12 +9,12 @@
 Cortes fixados antes da 1ª sessão, para 5 pessoas. São uma proposta do Game Design Review de 2026-12-25; **falta o criador confirmar**.
 
 - [ ] **Conclusão:** 4 de 5 terminam o Capítulo 0 sem desistir
-- [ ] **Duração:** mediana entre 15 e 25 min, com o trio de desafios em até 12 min
+- [ ] **Duração:** mediana entre 15 e 25 min, com o trio de desafios em até 12 min (soma dos 3 tempos de desafio do log, que incluem o Cartão de Missão; Guias Mangá e pontes ficam fora)
 - [ ] **Humor:** 3 de 5 riem ou reagem bem a pelo menos 1 cena de Yara/Lia, sem ninguém perguntar
 - [ ] **Gancho:** 3 de 5 respondem "sim" ao Capítulo 1
 - [ ] **Compreensão:** 3 de 5 acertam pelo menos 2 das 3 perguntas de compreensão (6a, 6b, 6c)
 - [ ] **Clareza:** mediana ≥ 4 em cada desafio
-- [ ] **Clima:** no máximo 1 de 5 diz que o notebook quebrou a história
+- [ ] **Clima:** no máximo 1 de 5 diz, na pergunta 2, que o notebook quebrou a história (perdeu o fio ou quis pular para voltar à cena)
 
 Com menos de 5 pessoas, o resultado é indício, não aprovação.
 
@@ -28,11 +28,21 @@ Com menos de 5 pessoas, o resultado é indício, não aprovação.
 1. Abra o projeto pelo Ren'Py Launcher. O log de tempo só existe em modo desenvolvedor, nunca no build empacotado.
 2. Faça 1 ensaio completo com alguém do projeto e confira se o arquivo apareceu em `playtest-logs/`.
 3. A cada pessoa, no Launcher: **Apagar dados persistentes**. Sem isso, o treino e os pontos de quem jogou antes passam para a próxima.
-4. Preferências no padrão, **Novo Jogo**. O build ainda não tem áudio: avise. Peça licença para anotar.
+4. Preferências no padrão, **Novo Jogo**. O build tem efeitos sonoros, mas ainda não tem música nem vozes: avise e confira se o som do computador está ligado. Peça licença para anotar.
 5. Jogue numa sessão só: fechar e carregar um save interrompe o log de tempo.
 6. Diga só: "Jogue como se estivesse em casa e fale o que pensar. Não vou ajudar, mas nada do que você fizer está errado."
 
 **Durante:** não explique nem aponte. Anote travas de mais de 10 s, risos, frases ditas e o que a pessoa tentou clicar. Se pedir ajuda: "O que você faria se eu não estivesse aqui?". Anote à mão quanto tempo passa entre fechar o Cartão de Missão e o 1º clique em Testar (alvo: menos de 30 s). Encerre se a pessoa quiser parar e registre onde foi.
+
+**A tela dos desafios (para anotar com os nomes certos):** arquivos do projeto à esquerda (só leitura), código no centro, terminal dos testes embaixo, enunciado e chat da mentora à direita. As linhas com ► abrem a lista de versões; ▲ ▼ mudam a ordem das regras (só no desafio 1). Print de referência: rode `python tools/ui_snapshots.py --language pt_br` e abra `21_desafio_1_pendente.png`.
+
+| O que observar | Anote |
+| :--- | :--- |
+| Achou as linhas com ► sozinho? | tempo até o 1º clique |
+| Entendeu ▲ ▼ no desafio 1? | sim / tentou outra coisa |
+| Tentou clicar nos arquivos da esquerda? | sim / não |
+| Leu o terminal antes de mexer no código? | sim / não |
+| Leu o chat da mentora depois do erro? | sim / não |
 
 **Depois:**
 1. Copie os tempos de `playtest-logs/sessao-<data>-<hora>.md`: batidas, desafios, maior dica e testes reprovados. Desafio abandonado aparece como "não concluído".
@@ -50,6 +60,15 @@ Com menos de 5 pessoas, o resultado é indício, não aprovação.
 | 6c | Um teste ficou verde. O que dá para concluir? | certo / quase / não |
 | 7 | O capítulo acabou. O que você faria agora, se estivesse em casa? Só depois: jogaria o Capítulo 1? | sim / talvez / não |
 
+**Gabarito da compreensão** (vale a ideia, não as palavras):
+
+| # | Certo | Quase |
+| :--- | :--- | :--- |
+| 6a | Cai no `else` (o que sobra); sem `else`, fica sem ação | "Vai para a última regra", sem saber por quê |
+| 6b | A soma zera a cada item e não acumula | "Dá errado", sem dizer que zera |
+| 6c | Só que aquele caso funciona; precisa testar outros | "Que está certo, mas acho que tem que testar mais" |
+
+"Reagiu bem" conta quando a pessoa ri, comenta a cena ou repete uma fala sem ninguém perguntar.
 
 ---
 

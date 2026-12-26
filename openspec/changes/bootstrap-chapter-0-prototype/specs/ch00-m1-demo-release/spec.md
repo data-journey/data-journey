@@ -30,7 +30,7 @@ Seguindo `game-lifecycle.md` e `openspec/specs/game-concept/spec.md`, a validaç
 - Observar sem intervir ou explicar comandos durante cada sessão e registrar as observações anonimizadas em `openspec/changes/bootstrap-chapter-0-prototype/playtest-log.md` (usando o template de `gdd-templates.md`).
 - **Critérios de aprovação do *Fun Risk*:**
   - ≥ 80% concluem o Capítulo 0 sem desistir;
-  - Duração total em torno de **~20 minutos** (trio de desafios, até ~10 min no Notebook);
+  - Duração total em torno de **~20 minutos** (trio de desafios, até ~12 min no Notebook, pela soma dos 3 tempos do log);
   - Engajamento/risada em pelo menos 1 cena de Yara/Lia e interesse explícito em jogar o Capítulo 1.
 - Ajustar UI, dicas ou ritmo do texto com base nas observações antes de congelar o roteiro.
 

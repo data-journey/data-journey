@@ -32,6 +32,11 @@ class TestRepoRules(unittest.TestCase):
         self.assertEqual(repo_rules.count_screens("screen a():\n    pass\nscreen b():\n"), 2)
         self.assertEqual(repo_rules.count_screens("## screen comentada\n"), 0)
 
+    def test_uncredited_audio(self):
+        credits = "| Efeitos | `game/audio/sfx/click.ogg` | origem |"
+        paths = ["game/audio/sfx/click.ogg", "game/audio/bgm/office.ogg"]
+        self.assertEqual(repo_rules.uncredited_audio(paths, credits), ["game/audio/bgm/office.ogg"])
+
     def test_hex_colors(self):
         text = 'text "a" color "#FAF6EE"\nadd Solid(DJ_INK)\n$ c = \'#abc\'\n'
         self.assertEqual(repo_rules.find_hex_colors(text), [1, 3])
@@ -193,6 +198,11 @@ class TestOpenSpecCheck(unittest.TestCase):
         repo_root, change_dir = self._change("", "openspec/changes/archive/2027-01-10-demo")
         self.assertEqual(openspec_check.find_change_dir("demo", repo_root), change_dir)
 
+    def test_archived_change_with_a_similar_name_is_not_a_match(self):
+        repo_root, change_dir = self._change("", "openspec/changes/archive/2027-01-10-demo")
+        (change_dir.parent / "2027-02-01-outra-demo").mkdir()
+        self.assertEqual(openspec_check.find_change_dir("demo", repo_root), change_dir)
+
     def test_unknown_change_keeps_the_public_release_locked(self):
         self.assertEqual(openspec_check.main(["--gate-closed", "nao-existe"]), openspec_check.EXIT_GATE_OPEN)
 
@@ -243,6 +253,11 @@ class TestSnapshotFailureReport(unittest.TestCase):
     def test_renpy_error_file_wins_even_with_exit_zero(self):
         (self.project_dir / "traceback.txt").write_text("NameError", encoding="utf-8")
         self.assertEqual(ui_snapshots.failure_report(self.project_dir, 0), "NameError")
+
+    def test_empty_or_uneven_folders_are_problems(self):
+        self.assertEqual(ui_snapshots.count_problems({"en": 3, "ja": 3}), [])
+        self.assertEqual(len(ui_snapshots.count_problems({"en": 0, "ja": 0})), 1)
+        self.assertIn("ja", ui_snapshots.count_problems({"en": 3, "ja": 2})[0])
 
 
 class TestSdkResolution(unittest.TestCase):
