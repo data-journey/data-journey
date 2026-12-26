@@ -20,5 +20,5 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] 1.8 Tela do desafio 3 trava no primeiro desenho (achado numa sonda de screenshots) **[screen]** — investigado e corrigido no Ren'Py 8.6.2 (reproduzir: `python tools/ui_snapshots.py`): corrigido crash `NameError` em `alt` com `[var]` local nas telas do trio (`dj_challenge_header`, `laptop_loop_challenge`, `laptop_debug_challenge` + regra estática em `repo_rules.py`), trocados glifos ausentes na `M PLUS 1p` (`✎`/`▾` → `►`/`▼`), alinhadas colunas das tabelas em `frame` e corrigida regressão `DJ_MONO_FONT` em JA (`passaram`)
 
 ## Fechamento
-- [ ] 2.1 QA Gate completo + Save/Load e rollback entre os 3 desafios — QA Gate APROVADO (com `renpy lint`); falta o teste manual de Save/Load e rollback (manual: QA-08 em `fix-ch00-gate-3a/gate.md`)
-- [ ] 2.2 Playtest com tempo medido e aprovação do criador
+- [ ] 2.1 QA Gate completo + Save/Load e rollback entre os 3 desafios — QA Gate APROVADO (com `renpy lint`); falta o teste manual de Save/Load e rollback (manual: QA-08 em `fix-ch00-gate-3a/gate.md`) (dono: agente (QA Gate) + criador (teste manual))
+- [ ] 2.2 Aprovação do criador (o playtest com tempo medido é do Gate 3B, tarefa 4.4b de `bootstrap-chapter-0-prototype`) (dono: criador)

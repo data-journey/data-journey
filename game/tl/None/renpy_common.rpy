@@ -728,7 +728,7 @@ translate None strings:
 
     # renpy/common/00preferences.rpy
     old "mute main"
-    new "silenciar principal"
+    new "silenciar todo o som"
 
     # renpy/common/00preferences.rpy
     old "mute music"

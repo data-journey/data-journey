@@ -34,6 +34,8 @@ O arquivo `game/chapters/ch00_prologue.rpy` DEVE encenar integralmente as 4 bati
      - Ficar 2 min com a **Yara** (`Yara +2` — pista sutil da armadura emocional dela, sem exposição pesada);
      - Tomar um café rápido com a **Lia** (`Lia +2` — lado humano da Lia + prévia de Python);
      - Ficar com **as duas** (`Yara +1`, `Lia +1` — comédia de trio equilibrada).
+   - **Gancho do Cap. 1 (2026-12-26):** no incidente a Yara explica só metade da queda (medo do botão); no lobby final a linha "parou de cair, mas não subiu" e o protagonista se pergunta sobre a outra metade.
+   - **Retornos por escolha:** foco do lobby, primeira impressão, primeira regra e despedida ficam em `ch00_*`. O foco do lobby volta em falas do lobby e da despedida; a primeira regra volta logo depois do desafio 1; a primeira impressão volta na entrega do crachá. A despedida fica guardada para o Cap. 1. A música para na gafe e volta na entrada da Lia.
    - **Tela de Finalização da Demo (`chapter_end_card`):** após o encerramento narrativo da cena, oculta o HUD (`show_vn_hud = False`), grava `renpy.checkpoint()` e invoca `call screen chapter_end_card(...)` (`modal True`, `zorder 105`) exibindo resumo ao vivo (Cargo, Maestria atualizável pós-replay, vínculos Yara/Lia + gancho de Bond Event 1, teaser do Cap. 1) com botões diretos para **Rejogar: <desafio>** (some com tudo em Rank S), **Abrir Caderno**, **Salvar Progresso** e **Voltar ao Menu Principal** (sem saída abrupta).
 
 #### Scenario: Execução completa de ponta a ponta sem vazamento de HUD

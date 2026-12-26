@@ -37,6 +37,38 @@ class TestRepoRules(unittest.TestCase):
         paths = ["game/audio/sfx/click.ogg", "game/audio/bgm/office.ogg"]
         self.assertEqual(repo_rules.uncredited_audio(paths, credits), ["game/audio/bgm/office.ogg"])
 
+    def test_audio_rule_reads_the_disk(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "game/audio/bgm").mkdir(parents=True)
+            (root / "game/audio/bgm/office.ogg").touch()
+            (root / "CREDITS.md").write_text("sem áudio", encoding="utf-8")
+            errors = []
+            repo_rules._check_audio_credits(root, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("game/audio/bgm/office.ogg", errors[0])
+
+    def test_screen_without_snapshot(self):
+        scripts = "screen seen():\n    use piece\nscreen piece():\n    pass\nscreen forgotten():\n    pass\n"
+        self.assertEqual(repo_rules.screens_without_snapshot(scripts, 'shoot("seen")'), ["forgotten"])
+
+    def test_dev_files_must_stay_out_of_the_package(self):
+        options = 'build.classify("docs/**", None)\nbuild.classify("README.md", None)\n'
+        names = ["game", "docs", "README.md", ".git", "ui-snapshots"]
+        self.assertEqual(repo_rules.unclassified_root_entries(names, options), ["ui-snapshots"])
+
+    def test_preference_bars_have_a_visible_style(self):
+        """`bar value Preference(...)` usa o estilo `slider`: sem ele as barras existiam e ninguém via."""
+        self.assertRegex((REPO_ROOT / "game/screens.rpy").read_text(encoding="utf-8"), r"(?m)^style slider\b")
+
+    def test_scene_silence_survives_a_load(self):
+        """O load religava a música no meio do silêncio da gafe: a cena marca o save e o load respeita."""
+        chapter = (REPO_ROOT / "game/chapters/ch00_prologue.rpy").read_text(encoding="utf-8")
+        state = (REPO_ROOT / "game/state/player_state.rpy").read_text(encoding="utf-8")
+        self.assertNotIn("$ dj_stop_bgm()", chapter)
+        resume = state.partition("def resume_bgm_after_load")[2]
+        self.assertLess(resume.index("if dj_bgm_silenced"), resume.index("dj_play_bgm("))
+
     def test_hex_colors(self):
         text = 'text "a" color "#FAF6EE"\nadd Solid(DJ_INK)\n$ c = \'#abc\'\n'
         self.assertEqual(repo_rules.find_hex_colors(text), [1, 3])
@@ -143,6 +175,10 @@ class TestOpenSpecCheck(unittest.TestCase):
         self.assertEqual(openspec_check.premature_closing(openspec_check.parse_tasks(TASKS_SAMPLE)), [])
         closed = TASKS_SAMPLE.replace("- [ ] F1 QA", "- [x] F1 QA")
         self.assertEqual(openspec_check.premature_closing(openspec_check.parse_tasks(closed)), ["A1 aberto"])
+
+    def test_open_task_needs_an_owner(self):
+        tasks = openspec_check.parse_tasks("- [ ] sem dono\n- [ ] ok (dono: criador)\n- [x] feita\n")
+        self.assertEqual(openspec_check.tasks_without_owner(tasks), ["sem dono"])
 
     def test_gate_requires_valid_stage(self):
         problems = openspec_check.gate_problems("sem fase\n", False, lambda path: True)

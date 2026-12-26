@@ -3,7 +3,8 @@
 Only in the main-menu "Desafios" mode. Same engine and screen as Chapter 0's backpack filter,
 new business rule: the anniversary event needs SR as upgrade material, so only SR is kept
 and R joins C in the sell pile. The starter draft still carries the old rule
-(`rarity in ("R", "SR") -> KEEP`), so the first test shows the R being kept.
+(`rarity in ("R", "SR") -> KEEP`) and an `else -> KEEP`, so the first test shows R and C being kept:
+two lines to fix, not one swap.
 Teaches (review + twist): when the request changes, the rule must change with it.
 """
 
@@ -65,7 +66,7 @@ FILE_LABEL_EVENT_FILTER = "event_filter.py"
 EXTRA_EVENT_FILTER_VARIANT = FilterVariant(
     definition=EXTRA_EVENT_FILTER_DEFINITION,
     items=tuple(CH00_EVENT_BACKPACK_ITEMS),
-    starter_rules=((COND_SSR, ACTION_LOCK_SSR), (COND_R_OR_SR, ACTION_KEEP), (COND_ELSE, ACTION_SELL)),
+    starter_rules=((COND_SSR, ACTION_LOCK_SSR), (COND_R_OR_SR, ACTION_KEEP), (COND_ELSE, ACTION_KEEP)),
     feedback_messages={**CH00_FILTER_VARIANT.feedback_messages, **EVENT_FILTER.feedback},
     expected_by_rarity=EVENT_EXPECTED_BY_RARITY,
     file_label=FILE_LABEL_EVENT_FILTER,

@@ -84,7 +84,7 @@ O planejamento DEVE respeitar as restrições reais de produção para manter o 
 - **Estratégia técnica:** Zero dependências pesadas para o jogador (sem Java/JVM, Docker ou banco externo); tudo roda embutido no Python 3 do Ren'Py (`sqlite3`/camada DuckDB, mock HTTP offline, simuladores didáticos de DAG e PySpark).
 - **Modelo de distribuição e licenciamento dual:**
   - **Lançamento comercial gradual:** Demo gratuita do Capítulo 0 no **itch.io** para validação com jogadores reais; jogo completo distribuído como produto pago ou *Pay-What-You-Want (PWYW)* no itch.io / Steam após validação.
-  - **Licenciamento dual:** código-fonte e motores educativos (`game/engines/`, infraestrutura) sob **Apache 2.0**; roteiro, narrativa, personagens originais, arte definitiva e áudio original sob **Todos os Direitos Reservados**; ativos de terceiros (fontes OFL, BGM/SFX, vozes sintéticas/licenciadas) obrigatoriamente catalogados em `CREDITS.md` conforme suas respectivas licenças.
+  - **Licenciamento dual:** código-fonte e motores educativos (`game/engines/`, infraestrutura) sob **Apache 2.0**, exceto as falas e textos didáticos em `game/engines/screenplay/` e `game/engines/data/glossary_ch00.py`; roteiro, narrativa, personagens originais, arte definitiva e áudio original sob **Todos os Direitos Reservados**; ativos de terceiros (fontes OFL, BGM/SFX, vozes sintéticas/licenciadas) obrigatoriamente catalogados em `CREDITS.md` conforme suas respectivas licenças.
 
 ---
 
@@ -115,26 +115,26 @@ Para garantir inclusão e compatibilidade futura com Web/Android, o jogo DEVE re
 
 Para blindar o projeto contra excesso de escopo na entrada da Fase 2/3, os elementos do primeiro marco DEVEM seguir a matriz MoSCoW:
 
-| Feature / Elemento | Prioridade | Notas |
-| :--- | :--- | :--- |
-| Escolha do nome do protagonista + estado `default` (Save/Load) | **Must Have** | Base do Ren'Py |
-| Arquitetura i18n (PT-BR / EN / JA), fonte CJK+Latin e canal `voice` (`auto_voice`) prontos | **Must Have** | Evita retrabalho estrutural futuro |
-| Cena cômica de abertura + introdução de Yara e Lia | **Must Have** | Estabelece tom e contraste cômico |
-| Explicação visual estilo *Guia Mangá*: 12 painéis, em 3 notas de 4 (1 nota antes de cada desafio) | **Must Have** | Pilar 2 |
-| "Notebook do Estagiário" com o trio de desafios (`IF/ELSE` → laço `for` → consertar funções) + dicas em 3 níveis | **Must Have** | Pilar 1; decisão de 2026-12-23 |
-| Cartão de Missão antes de cada desafio | **Should Have** | Entregue. Dá objetivo e resultado esperado antes do 1º Testar |
-| Moldura de IDE (NekoCode / PixelNeko OS) nas telas de desafio | **Should Have** | Entregue em 2026-12-25, antes do playtest, a pedido do criador |
-| Menu "Desafios" (treino) no Menu Principal | **Should Have** | Entregue. Não duplica fluxo como a tela "Capítulos": treina 1 desafio sem rever a história e paga pontos com teto, coisa que Novo Jogo não faz |
-| 2 desafios extras de treino | **Could Have** | Entregues; escopo congelado até o Gate 3B (`G3A-D1`) |
-| "Caderno do Estagiário" (glossário consultável) | **Must Have** | Apoio ao iniciante zero |
-| Sistema básico de afinidade com Yara e Lia | **Must Have** | Base do harém/romance |
-| Tradução completa do Capítulo 0 em EN e JA + amostra de clipes de voz em japonês (ex.: VOICEVOX) | **Should Have** | Valida troca de idioma e game feel anime no playtest |
-| Trilha sonora/SFX temporários livres de direitos | **Should Have** | Aumenta o "game feel" no playtest |
-| Sprites definitivos desenhados/renderizados | **Could Have** | Pode ficar para depois do playtest com placeholders |
-| Dublagem integral definitiva de todas as falas | **Won't Have (no Cap. 0)** | Só gravar/finalizar após congelar o roteiro (Fase 4) |
-| Motores de SQL/DuckDB, Mock de APIs, DAGs e PySpark | **Won't Have (no Cap. 0)** | Entram nos Arcos 2 a 6, um por mudança no OpenSpec |
-| Animação de feedback ao Rodar Testes no Cap. 0 (itens indo para MANTER/VENDER, SSR caindo na lixeira) | **Could Have** (depois das decisões D1–D5) | Feita em ATL, sem CDD, respeitando "Reduzir Movimento"; CDD fica para minigames visuais a partir do Arco 1 (`chapter-gameplay-loop`) |
-| Tela "Capítulos" no Menu Principal (seleção de capítulo) | **Won't Have (no Cap. 0)** / **Should Have (marco do Cap. 1)** | Com 1 só capítulo duplica "Novo Jogo"; rejogo do desafio já existe no Caderno. Ver `ui-ux-wireframes` |
+| Feature / Elemento | Prioridade | Notas | Situação |
+| :--- | :--- | :--- | :--- |
+| Escolha do nome do protagonista + estado `default` (Save/Load) | **Must Have** | Base do Ren'Py | Entregue: `game/screens/name_badge.rpy` |
+| Arquitetura i18n (PT-BR / EN / JA), fonte CJK+Latin e canal `voice` (`auto_voice`) prontos | **Must Have** | Evita retrabalho estrutural futuro | Entregue: `game/tl/japanese/common.rpy` |
+| Cena cômica de abertura + introdução de Yara e Lia | **Must Have** | Estabelece tom e contraste cômico | Entregue: `game/chapters/ch00_prologue.rpy` |
+| Explicação visual estilo *Guia Mangá*: 12 painéis, em 3 notas de 4 (1 nota antes de cada desafio) | **Must Have** | Pilar 2 | Entregue: `game/screens/manga_panel.rpy` |
+| "Notebook do Estagiário" com o trio de desafios (`IF/ELSE` → laço `for` → consertar funções) + dicas em 3 níveis | **Must Have** | Pilar 1; decisão de 2026-12-23 | Entregue: `game/engines/registry.py` |
+| Cartão de Missão antes de cada desafio | **Should Have** | Entregue. Dá objetivo e resultado esperado antes do 1º Testar | Entregue: `game/screens/dj_mission_card.rpy` |
+| Moldura de IDE (NekoCode / PixelNeko OS) nas telas de desafio | **Should Have** | Entregue em 2026-12-25, antes do playtest, a pedido do criador | Entregue: `game/screens/dj_ide_window.rpy` |
+| Menu "Desafios" (treino) no Menu Principal | **Should Have** | Entregue. Não duplica fluxo como a tela "Capítulos": treina 1 desafio sem rever a história e paga pontos com teto, coisa que Novo Jogo não faz | Entregue: `game/screens/dj_training_menu.rpy` |
+| 2 desafios extras de treino | **Could Have** | Entregues; escopo congelado até o Gate 3B (`G3A-D1`) | Entregue: `game/engines/challenges/training_extras/` |
+| "Caderno do Estagiário" (glossário consultável) | **Must Have** | Apoio ao iniciante zero | Entregue: `game/screens/notebook_glossary.rpy` |
+| Sistema básico de afinidade com Yara e Lia | **Must Have** | Base do harém/romance | Entregue: `game/engines/progression/services/` |
+| Tradução completa do Capítulo 0 em EN e JA + amostra de clipes de voz em japonês (ex.: VOICEVOX) | **Should Have** | Valida troca de idioma e game feel anime no playtest | Pendente: UI e desafios prontos nos 3 idiomas; história EN/JA e vozes vêm numa atualização depois do M1 |
+| Trilha sonora/SFX temporários livres de direitos | **Should Have** | Aumenta o "game feel" no playtest | Entregue: `game/audio/sfx/` e `game/audio/bgm/` (músicas provisórias; o criador ainda vai ouvir) |
+| Sprites definitivos desenhados/renderizados | **Could Have** | Pode ficar para depois do playtest com placeholders | Pendente: sprites MVP no jogo; falta `lia_blush` |
+| Dublagem integral definitiva de todas as falas | **Won't Have (no Cap. 0)** | Só gravar/finalizar após congelar o roteiro (Fase 4) | Fora do marco |
+| Motores de SQL/DuckDB, Mock de APIs, DAGs e PySpark | **Won't Have (no Cap. 0)** | Entram nos Arcos 2 a 6, um por mudança no OpenSpec | Fora do marco |
+| Animação de feedback ao Rodar Testes no Cap. 0 (itens indo para MANTER/VENDER, SSR caindo na lixeira) | **Could Have** (depois das decisões D1–D5) | Feita em ATL, sem CDD, respeitando "Reduzir Movimento"; CDD fica para minigames visuais a partir do Arco 1 (`chapter-gameplay-loop`) | Pendente |
+| Tela "Capítulos" no Menu Principal (seleção de capítulo) | **Won't Have (no Cap. 0)** / **Should Have (marco do Cap. 1)** | Com 1 só capítulo duplica "Novo Jogo"; rejogo do desafio já existe no Caderno. Ver `ui-ux-wireframes` | Fora do marco |
 
 ---
 
@@ -142,15 +142,16 @@ Para blindar o projeto contra excesso de escopo na entrada da Fase 2/3, os eleme
 
 O projeto DEVE obedecer às seguintes blindagens estratégicas para evitar colapso de escopo na Fase 4 (Produção):
 
-| Risco Identificado | Severidade | Blindagem Obrigatória |
-| :--- | :--- | :--- |
-| **#1 Risco de Diversão (*Fun Risk*): quebra de clima entre VN e desafio técnico** | Alta | Validar no playtest do **M1 (Cap. 0)** com 2–5 iniciantes sem contexto prévio. **Critérios de aprovação do conceito:** ≥ 80% concluem o Cap. 0 sem desistir, tempo em torno de ~20 min, engajamento/risada em pelo menos 1 cena de Yara/Lia e desejo explícito de jogar o Cap. 1. |
-| **Explosão combinatória de rotas (Harém x 7 Arcos)** | Alta | Estrutura **Tronco Comum + Bond Events + Finais no Encerramento**: todos os 7 arcos técnicos acontecem na linha principal única; afinidade desbloqueia eventos opcionais curtos (almoço/café/pós-expediente), variações de diálogo/ciúmes e o final romântico na efetivação Júnior. |
-| **Imposto dos 3 idiomas + Dublagem JP (burnout solo)** | Alta | Arquitetura i18n (`game/tl/`, `_("...")`, fonte CJK+Latin) e `config.auto_voice` prontas no Dia 1, porém **produção escalonada**: escrever e validar 100% em PT-BR primeiro usando **clipes curtos de voz JP** (10–15 reações por personagem); traduzir para EN/JA e expandir falas dubladas apenas por episódio congelado pós-playtest. |
-| **Desequilíbrio didático (raso demais vs. prova chata)** | Alta | Dividir Arcos 1–6 em **2–3 episódios curtos (10–20 min)** fechando cada arco com um **"Incidente de Sexta-Feira às 17h"** que integra o novo conceito aos anteriores. |
-| **Conformidade legal de lojas (IA na Steam + termos do VOICEVOX/terceiros)** | Alta | Separar licença de código (Apache 2.0) vs. conteúdo original (Todos os Direitos Reservados); registrar todos os assets e termos comerciais em `CREDITS.md`; verificar licença comercial de cada voz VOICEVOX (ou substituir por dublagem indie licenciada antes da venda); declarar transparentemente uso de IA conforme política vigente da Steam/itch.io. |
-| **Efeito "Frankenstein Visual"** | Média | Manter placeholders nas Fases 2–3 e fechar **1 única pipeline de sprites + guia de paleta/estilo** antes de produzir arte definitiva na Fase 4. |
-| **Dependências pesadas / portabilidade** | Média | 100% Python puro + `sqlite3`/camada DuckDB (zero JVM, Docker ou binários C++ obrigatórios). |
+| Risco Identificado | Severidade | Blindagem Obrigatória | Dono | Quando checar | Situação |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **#1 Risco de Diversão (*Fun Risk*): quebra de clima entre VN e desafio técnico** | Alta | Validar no playtest do **M1 (Cap. 0)** com 5 iniciantes sem contexto prévio. **Critérios de aprovação do conceito:** os 7 cortes de `openspec/changes/bootstrap-chapter-0-prototype/playtest-log.md` (fonte única, para 5 pessoas). | Criador | Playtest cego, antes do Gate 3B | Aberto: nenhum jogador real testou ainda |
+| **Explosão combinatória de rotas (Harém x 7 Arcos)** | Alta | Estrutura **Tronco Comum + Bond Events + Finais no Encerramento**: todos os 7 arcos técnicos acontecem na linha principal única; afinidade desbloqueia eventos opcionais curtos (almoço/café/pós-expediente), variações de diálogo/ciúmes e o final romântico na efetivação Júnior. | Criador | Ao planejar cada arco | Controlado: só o Cap. 0 existe |
+| **Imposto dos 3 idiomas + Dublagem JP (burnout solo)** | Alta | Arquitetura i18n (`game/tl/`, `_("...")`, fonte CJK+Latin) e `config.auto_voice` prontas no Dia 1, porém **produção escalonada**: escrever e validar 100% em PT-BR primeiro usando **clipes curtos de voz JP** (10–15 reações por personagem); traduzir para EN/JA e expandir falas dubladas apenas por episódio congelado pós-playtest. | Criador | No *script freeze* de cada capítulo | Controlado: história EN/JA e vozes adiadas para depois do M1 |
+| **Desequilíbrio didático (raso demais vs. prova chata)** | Alta | Dividir Arcos 1–6 em **2–3 episódios curtos (10–20 min)** fechando cada arco com um **"Incidente de Sexta-Feira às 17h"** que integra o novo conceito aos anteriores. | Criador + `level-design` | Playtest de cada capítulo | Aberto: espera o playtest |
+| **Conformidade legal de lojas (IA na Steam + termos do VOICEVOX/terceiros)** | Alta | Separar licença de código (Apache 2.0) vs. conteúdo original (Todos os Direitos Reservados); registrar todos os assets e termos comerciais em `CREDITS.md`; verificar licença comercial de cada voz VOICEVOX (ou substituir por dublagem indie licenciada antes da venda); declarar transparentemente uso de IA conforme política vigente da Steam/itch.io. | Criador | Antes de cada publicação | Aberto: conferir termos comerciais da NovelAI e do Nano Banana |
+| **Efeito "Frankenstein Visual"** | Média | Manter placeholders nas Fases 2–3 e fechar **1 única pipeline de sprites + guia de paleta/estilo** antes de produzir arte definitiva na Fase 4. | Criador + `concept-artist` | Ao trocar qualquer arte | Aberto: 2 ferramentas de imagem em uso |
+| **Dependências pesadas / portabilidade** | Média | 100% Python puro + `sqlite3`/camada DuckDB (zero JVM, Docker ou binários C++ obrigatórios). | Agente de código | QA Gate de cada mudança | Controlado: QA Gate |
+| **Editor de Python digitado do Cap. 1: travar o jogo (laço infinito), rodar código perigoso ou assustar o iniciante** | Alta | Protótipo do runner AST com limite de passos e lista de comandos permitidos **antes** de escrever o roteiro do Cap. 1; testar a digitação com 2 iniciantes. | Agente de código + criador | Critério de entrada do Cap. 1 | Aberto: sem protótipo |
 
 ---
 
@@ -165,6 +166,8 @@ Critérios validados:
 4. [x] Registro de Riscos e Blindagens de Estúdio validado (incluindo *Fun Risk* + critérios de playtest e conformidade legal de lojas/IA/VOICEVOX);
 5. [x] Posicionamento/USP, Licenciamento Dual, 3 Marcos Públicos (`M1` Demo → `M2` Temporada 1 → `M3` v1.0) e requisitos base de controles/acessibilidade definidos.
 
+**Situação atual (2026-12-26):** Fase 3 (Vertical Slice), Gate 3A em jogo (`openspec/changes/fix-ch00-gate-3a/gate.md`).
+
 ## Log de Decisões (Fase 1)
 - **2026-12-22:** Definida startup **PixelNeko Studios** e RPG Gacha **Starlight Chronicles** como fonte temática de todos os datasets do currículo.
 - **2026-12-22:** Definido protagonismo masculino fixo com nome editável para garantir naturalidade de flexões em PT-BR e JA sem multiplicar variantes de texto.
@@ -178,6 +181,9 @@ Critérios validados:
 
 - **2026-12-25:** Auditoria do ciclo de vida (mudança `fix-ch00-gate-3a`). Aprovado pelo criador: **(D1) escopo do Cap. 0 congelado até o Gate 3B** — nenhuma tela, desafio ou mecânica nova, só bugs, QA e Doc-Sync; **(D2) releases antes do Gate 3B** saem como "Alpha Playtest / Protótipo Técnico" e o CI não publica no canal público do itch.io até o Gate 3B fechar; **(D3) dourado SSR oficial `#F5B82E`** sobre escuro e `#A16207` sobre papel.
 - **2026-12-23:** Padronização de idioma aprovada: janelas internas do Ren'Py traduzidas antes do *script freeze* (é UI, não roteiro), nomes de item e status de teste mantidos em inglês, nomes das mentoras em katakana no JA, contador de testes traduzido e jargão de bastidor removido da UI.
+
+- **2026-12-26:** Correções da auditoria de ciclo de vida, pedidas pelo criador: a demo M1 sai em **PT-BR primeiro**, com história EN/JA e vozes numa atualização posterior; no treino, **só os 2 extras pagam pontos** (com o trio pagando, a Yara chegaria ao Rank 3 antes do Cap. 1); falas dos desafios fora da Apache 2.0; gancho do Cap. 1 é a "outra metade" da queda. **Exceções ao congelamento `G3A-D1`:** moldura de IDE (2026-12-25) e botões de menu, aviso ao sair e teste de som (2026-12-26), a pedido do criador.
+- **Critérios de entrada do Capítulo 1:** Gate 3B fechado; decisão escrita sobre cada fricção do playtest; protótipo do editor de Python digitado aprovado (ver riscos); beat sheet do Cap. 1 com 1 conceito novo por desafio.
 
 #### Scenario: Aprovação do Gate 1 para iniciar a Pré-Produção Técnica
 - **GIVEN** que todos os 3 critérios de saída da Fase 1 estão preenchidos e sincronizados no OpenSpec

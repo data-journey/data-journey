@@ -19,7 +19,7 @@ screen laptop_challenge(challenge_id="ch00_backpack_filter", is_replay=False):
     $ col_item, col_rarity, col_expected, col_actual = DJ_FILTER_TABLE_COLUMNS
     $ order_warning = _("✗ ORDEM INVÁLIDA (ELSE VAI NO FIM)") if session.has_structural_order_error else None
 
-    key "game_menu" action resolve_challenge_escape_action(session, "laptop_challenge", is_replay)
+    key "game_menu" activate_sound DJ_SFX_CLICK action resolve_challenge_escape_action(session, "laptop_challenge", is_replay)
 
     use dj_ide_window(session, active_lang, "laptop_challenge", is_replay, _("▶ TESTAR REGRAS"), order_warning):
         vbox:

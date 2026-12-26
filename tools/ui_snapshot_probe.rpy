@@ -25,6 +25,20 @@ init 999 python:
     ## Condição da regra 2 em cada filtro: a única parte que muda entre a história e o treino
     DJ_KEEP_CONDITIONS = {CH00_CHALLENGE_ID: COND_R_OR_SR, CHALLENGE_ID_EXTRA_EVENT_FILTER: COND_SR}
 
+    class DJSnapshotChoice(object):
+        """Uma opção do menu de escolhas, só com o que a tela lê."""
+
+        def __init__(self, caption):
+            self.caption = caption
+            self.action = NullAction()
+
+    class DJSnapshotLine(object):
+        """Uma fala do histórico, só com o que a tela lê."""
+
+        def __init__(self, who, what):
+            self.who = who
+            self.what = what
+
     def dj_solve(session):
         """Deixa o rascunho da Session na resposta certa."""
         if isinstance(session, BackpackFilterSession):
@@ -60,7 +74,7 @@ init 999 python:
         dj_shot(prefix + "_2_erro")
         session.toggle_line_picker(next(line.line_id for line in session.code_lines() if line.is_editable))
         dj_shot(prefix + "_2_erro_seletor")
-        session.choose_line_option(session.open_line_id, session.line_options(session.open_line_id)[0].token)
+        session.choose_line_option(session.open_line_id, next(option.token for option in session.line_options(session.open_line_id) if not option.is_current))
         dj_shot(prefix + "_2_reteste")
         session.reset_draft()
         session.run_tests(language)
@@ -120,6 +134,24 @@ label dj_snapshots:
     scene bg pixelneko_data_room
 
     $ dj_shoot_screen("00_cracha", "name_badge")
+    $ dj_shoot_screen("01_menu_principal", "main_menu")
+    ## Telas do sistema: histórico com falas de verdade, para medir o texto
+    python:
+        _history_list = [DJSnapshotLine(__("Lia"), "EI! Para de assustar os calouros antes do café, Yara!"), DJSnapshotLine(None, "O relógio da sala marca o fim do Open House.")]
+        for dj_number, dj_name in enumerate(("save", "load", "preferences", "history", "about"), 2):
+            dj_shoot_screen("0{}_{}".format(dj_number, dj_name), dj_name)
+        dj_shoot_screen("07_confirmar", "confirm", message=_("Sair sem entregar? O que você fez neste desafio será perdido."), yes_action=NullAction(), no_action=NullAction())
+        quick_menu = True
+        show_vn_hud = True
+        renpy.show_screen("affinity_toast", message="{} +1 • {} +1 ♪".format(get_mentor_display_name(CH00_MENTOR_YARA), get_mentor_display_name(CH00_MENTOR_LIA)))
+        dj_shoot_screen("08_dialogo", "say", who="{color=" + DJ_GOLD + "}" + __("Lia") + "{/color}", what="EI! Para de assustar os calouros antes do café, Yara!")
+        renpy.hide_screen("affinity_toast")
+        dj_shoot_screen("09_escolhas", "choice", items=[DJSnapshotChoice(text) for text in ("Proteger os itens SSR no topo — ninguém perdoa perder lendário!", "Colocar cinco telas perguntando 'Tem certeza mesmo?' antes de vender!")])
+        quick_menu = False
+        show_vn_hud = False
+        dj_training_active = True
+        dj_shoot_screen("40_caderno_no_treino", "notebook_glossary", in_challenge=True)
+        dj_training_active = False
     python:
         dj_training_active = True
         for dj_number, dj_challenge_id in enumerate((CHALLENGE_ID_EXTRA_EVENT_FILTER, CHALLENGE_ID_EXTRA_SR_STOCK), 1):

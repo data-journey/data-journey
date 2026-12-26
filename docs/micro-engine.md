@@ -94,9 +94,10 @@ Os extras do treino (`challenges/training_extras/`) são exatamente isso.
 1. Escreva as falas no roteiro (`screenplay/<capitulo>.py`), como em [roteiro.md](roteiro.md).
 2. Crie a variante (`FilterVariant` ou `LoopVariant`) com a `ChallengeDefinition` e os dados.
 3. Registre em `game/engines/registry.py`: `registry.register(build_meu_engine())`. Se ele entra no modo treino,
-   acrescente o id em `TRAINING_CHALLENGE_IDS`.
-4. Chame no capítulo: `call dj_run_challenge(MEU_ID, MENTOR)`.
+   acrescente o id em `TRAINING_CHALLENGE_IDS`; se também paga pontos (só os extras pagam), em `TRAINING_PAID_CHALLENGE_IDS`.
+4. Chame no capítulo: `call dj_run_challenge(MEU_ID, MENTOR) from after_<meu_id>`.
 5. Testes em `tests/`: caminho certo, cada erro, rascunho inicial falhando pelo motivo certo.
+   `tests/test_challenge_fairness.py` já reprova rascunho que nasce certo e posição fixa de opção que resolve tudo.
 
 ## Receita B: tipo de desafio novo (mecânica nova)
 

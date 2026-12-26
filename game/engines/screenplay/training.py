@@ -86,9 +86,9 @@ EVENT_FILTER = ChallengeLines(
     ),
     pretest=say(
         MENTOR_LIA,
-        pt_br="Deixei o filtro de ontem carregado. Testa primeiro e vê o que não bate com o pedido novo!",
-        en="I loaded yesterday's filter. Test it first and see what doesn't match the new request!",
-        ja="昨日のフィルターを入れておいたよ。まずテストして、新しい依頼と合わないところを探そう！",
+        pt_br="Abri o filtro de ontem e já mexi numa linha pro evento... acho que piorou. Testa primeiro!",
+        en="I opened yesterday's filter and changed a line for the event... I think I made it worse. Test it first!",
+        ja="昨日のフィルターを開いて、イベント用に1行変えたんだけど…悪化したかも。まずテストしてみて！",
     ),
     hints={
         1: say(
@@ -99,9 +99,9 @@ EVENT_FILTER = ChallengeLines(
         ),
         2: say(
             MENTOR_YARA,
-            pt_br='O topo continua `if rarity == "SSR":` → LOCK_SSR. A regra do meio tem que pegar só o "SR".',
-            en='The top is still `if rarity == "SSR":` → LOCK_SSR. The middle rule must catch only "SR".',
-            ja='一番上は `if rarity == "SSR":` → LOCK_SSR のまま。真ん中のルールは "SR" だけを拾うこと。',
+            pt_br='O topo continua `if rarity == "SSR":` → LOCK_SSR. A do meio pega só o "SR". O resto: vende.',
+            en='The top is still `if rarity == "SSR":` → LOCK_SSR. The middle one: only "SR". Sell the rest.',
+            ja='一番上は `if rarity == "SSR":` → LOCK_SSR のまま。真ん中は "SR" だけ。残りは残さず、売りなさい。',
         ),
         3: say(
             MENTOR_LIA,
@@ -151,16 +151,16 @@ EVENT_FILTER = ChallengeLines(
             ja='古い `in ("R", "SR")` だとRも残る。`rarity == "SR"` → KEEP に変えて。',
         ),
         step(
-            pt_br="R e C sobraram juntos: o `else` → SELL pega os dois. Testa!",
-            en="R and C are what's left: `else` → SELL catches both. Test it!",
-            ja="残りはRとC。`else` → SELL で両方拾える。テストして！",
+            pt_br="R e C sobraram juntos, e meu `else` tá guardando os dois! Troca pra SELL e testa.",
+            en="R and C are what's left, and my `else` is keeping both! Switch it to SELL and test.",
+            ja="残りはRとC。私の `else` が両方残しちゃってる！SELL に変えてテスト。",
         ),
     ),
     feedback={
         ERR_WRONG_ACTION: line(
             pt_br="Olha a linha com ✗ FAIL. Regra de hoje: só o SR fica. O R vai pra venda junto com o C.",
             en="Look at the ✗ FAIL row. Today's rule: only SR stays. R gets sold along with C.",
-            ja="✗ FAIL の行を見なさい。今日のルールは、残すのはSRだけ。RはCと一緒に売るのよ。",
+            ja="✗ FAIL の行を見て！今日のルールは、残すのはSRだけ。RはCと一緒に売っちゃおう。",
         ),
         ERR_UNMATCHED_ITEM: line(
             pt_br="Tem item que não bateu em regra nenhuma. Fecha com um `else` no fundo pra ninguém sobrar.",
@@ -168,9 +168,9 @@ EVENT_FILTER = ChallengeLines(
             ja="どのルールにも合わないアイテムがあるわ。一番下を `else` で締めて、取りこぼしをなくして。",
         ),
         FEEDBACK_PASS_HIGH: line(
-            pt_br="Dois SR guardados pro evento, o resto virou ouro. ...Hmph. Mudou o pedido e você mudou junto.",
-            en="Two SR saved for the event, the rest turned into gold. ...Hmph. The request changed and so did you.",
-            ja="イベント用にSRが2つ、残りはゴールドに。…ふぅん。依頼が変わったら、ちゃんと合わせたわね。",
+            pt_br="Dois SR guardados pro evento, o resto virou ouro. Mudou o pedido e você mudou junto.",
+            en="Two SR saved for the event, the rest turned into gold. The request changed and so did you.",
+            ja="イベント用にSRが2つ、残りはゴールドに。依頼が変わったら、ちゃんと合わせたわね。",
         ),
         FEEDBACK_PASS_B: line(
             pt_br="Passou. Com cola. Da próxima, lê o pedido antes de mexer no código.",
@@ -213,19 +213,19 @@ SR_STOCK = ChallengeLines(
         ),
         concept=line(
             pt_br=(
-                "O mesmo laço `for` com total do desafio 2: o total começa antes, cresce dentro e sai depois. Só "
-                "muda a pergunta do `if`: quem entra na soma agora?"
+                "O mesmo laço `for` com acumulador do desafio 2, com vícios novos. A pergunta do `if` também muda: "
+                "quem entra na soma agora?"
             ),
             en=(
-                "The same `for` loop with a total as challenge 2: the total starts before, grows inside and comes "
-                "out after. Only the `if` question changes: who counts now?"
+                "The same `for` loop with an accumulator as challenge 2, with new bad habits. The `if` question "
+                "changes too: who counts now?"
             ),
             ja=(
-                "チャレンジ2と同じ、total を使う `for` ループ。前で始めて、中で増やして、後で返す。変わるのは `if` "
-                "の問いだけ。今回は誰を合計に入れる？"
+                "チャレンジ2と同じ、累積変数を使う `for` ループ。新しいクセ付き。`if` の問いも変わる："
+                "今回は誰を合計に入れる？"
             ),
         ),
-        example="total = 0\nfor coin in [3, 4]:\n    total += coin\n# total: 0 → 3 → 7\nreturn total",
+        example="score = 0\nfor coin in [3, 4]:\n    score += coin\n# score: 0 → 3 → 7",
         controls=line(
             pt_br=(
                 "Clique numa linha ► para trocar o código · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "

@@ -79,4 +79,4 @@ screen dj_line_picker(session, active_lang):
                                 text _("original") size 19 color DJ_IDE_MUTED yalign 0.5
 
     ## Esc fecha primeiro este menu; só depois age sobre a tela do desafio.
-    key "game_menu" action DJInvoke(session.close_line_picker)
+    key "game_menu" activate_sound DJ_SFX_CLICK action DJInvoke(session.close_line_picker)

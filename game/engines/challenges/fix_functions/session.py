@@ -115,12 +115,16 @@ class FixFunctionsSession(CodeEditorSession):
         groups: list[FunctionCaseGroup] = []
         for function_id in FUNCTION_ORDER:
             rows = [row for row in all_rows if row.function_id == function_id]
+            passed = sum(1 for row in rows if row.status == STATUS_PASS)
+            is_stale = self.has_untested_edits
             groups.append(
                 FunctionCaseGroup(
                     function_id=function_id,
                     function_signature=FUNCTION_SIGNATURES[function_id],
-                    passed=sum(1 for row in rows if row.status == STATUS_PASS),
+                    passed=passed,
                     total=len(rows),
+                    passed_text=PENDING_MARK if is_stale else str(passed),
+                    is_done=not is_stale and passed == len(rows),
                     cases=tuple(self._case_view(row, is_pending, language) for row in rows),
                 )
             )

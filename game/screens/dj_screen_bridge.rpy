@@ -67,11 +67,22 @@ init -1 python:
 define DJ_OPEN_GAME_MENU = ShowMenu("save")
 
 ## Labels reutilizáveis da Micro-Engine (Arcos 0..6) ---------------------------
+## Todo `call` destes labels no capítulo leva `from after_<id>`: é o ponto de volta que sobrevive a uma versão nova.
+
+## Saves de versões sem o `from` não acham o ponto de volta: a história segue logo depois do último Guia ou desafio.
+define config.return_not_found_label = "dj_resume_old_save"
+
+label dj_resume_old_save:
+    $ renpy.set_return_stack([])
+    if renpy.has_label("after_" + dj_last_step):
+        jump expression "after_" + dj_last_step
+    return
 
 label dj_run_manga_panel(note_id):
     $ show_vn_hud = False
     call screen manga_panel(note_id=note_id, is_overlay=False)
     $ unlock_note(note_id)
+    $ dj_last_step = note_id
     $ renpy.checkpoint()
     $ show_vn_hud = True
     return
@@ -99,6 +110,7 @@ label dj_run_challenge(challenge_id, mentor_id=None):
     $ renpy.retain_after_load()
     $ _dj_payload = renpy.call_screen(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=False)
     $ dj_active_session = None
+    $ dj_last_step = challenge_id
     $ dj_play_bgm(DJ_BGM_OFFICE)
     $ last_challenge_failed_attempts = read_failed_attempts(_dj_payload)
     $ dj_playtest.finish_challenge(challenge_id, read_max_hint_tier(_dj_payload), last_challenge_failed_attempts)

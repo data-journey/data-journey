@@ -85,6 +85,8 @@ define DJ_LIGHT_TEXT = "#F1F5F9"
 define DJ_MUTED_ON_DARK = "#94A3B8"
 define DJ_SOFT_ON_DARK = "#CBD5E1"
 define DJ_DISABLED_TEXT = "#64748B"
+## Item desativado sobre papel: bem mais claro que o texto normal, para não parecer clicável
+define DJ_QUICK_DISABLED = "#9A9384"
 
 ## Janela do NekoCode: tema One Dark, como no editor Zed. Só as telas de desafio usam estas cores.
 define DJ_IDE_BG = "#282C33"

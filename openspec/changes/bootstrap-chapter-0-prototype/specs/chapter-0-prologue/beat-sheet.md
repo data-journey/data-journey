@@ -1,6 +1,6 @@
 # Ficha de Design (4 Batidas): Capítulo 0 — "Nunca Venda Seu SSR!"
 
-> **Arco:** Arco 0 — Algoritmos e Lógica | **Duração Alvo:** ~10–15 minutos  
+> **Arco:** Arco 0 — Algoritmos e Lógica | **Duração Alvo:** ~20 minutos  
 > **Elenco Presente:** Protagonista (nome editável, padrão `Ren`), **Yara** (Tech Lead de Dados), **Lia** (Dev Python / Backend)  
 > **Conceito Ensinado (1 foco único):** **Algoritmo** = `Entrada (Dados)` -> `Regras de Decisão (IF / ELIF / ELSE)` -> `Saída (Ação)`  
 > **Contexto da Startup:** Dia de Open House / Seleção de Estágio na **PixelNeko Studios** (*Starlight Chronicles*)
@@ -24,7 +24,7 @@
   * Alerta no fórum: o patch novo liberou **"Limpar Mochila Automática"** e os jogadores temem vender **SSR** por acidente.
   * Antes de abrir os painéis do Guia Mangá, **Yara** testa o instinto lógico do protagonista com uma pergunta rápida (*"Se você só pudesse garantir UMA coisa na regra número um do filtro, qual seria?"* — **0 pontos de afinidade**, puramente narrativa para manter simetria exata `Yara máx. 5` / `Lia máx. 5` conforme GAP-D1):
     * *Trancar os SSR primeiro* -> Yara aprova o instinto de priorizar o risco mais caro;
-    * *Vender lixo Comum primeiro* -> gancho cômico antecipando o bug do rascunho inicial;
+    * *Vender lixo Comum primeiro* -> gancho cômico antecipando o rascunho inicial, que vende primeiro;
     * *Colocar 5 pop-ups de "Tem certeza?"* -> Lia ri do caos; Yara suspira sobre queda de retenção.
 
 ---
@@ -53,6 +53,8 @@
 
 ## Batida 3 — Desafio Prático no "Notebook do Estagiário" (3–5 min)
 
+> **Roteiro que vale:** falas, dicas e erros estão em `game/engines/screenplay/chapter_00.py` e `game/chapters/ch00_prologue.rpy`. As falas abaixo são o rascunho de concepção.
+
 ### Mecânica Visual (Zero Digitação de Código no Cap. 0)
 A tela `laptop_challenge` mostra:
 1. **Esquerda:** 3 blocos/slots de regra clicáveis que o jogador configura escolhendo condição (`rarity == "SSR"`, `rarity == "SR"`, `rarity == "R"`, `rarity == "C"`, `rarity in ("R", "SR")`, `ELSE`) e ação (`"LOCK_SSR"`, `"KEEP"`, `"SELL"`), podendo também **reordenar** as regras (para sentir na prática por que a ordem importa!).
@@ -80,6 +82,8 @@ A tela `laptop_challenge` mostra:
 ---
 
 ## Batida 4 — Recompensa, Comédia/Romance & Gancho para o Capítulo 1 (2 min)
+
+> **Roteiro que vale:** falas, dicas e erros estão em `game/engines/screenplay/chapter_00.py` e `game/chapters/ch00_prologue.rpy`. As falas abaixo são o rascunho de concepção.
 
 * **Todos os 5 itens verdes (`PASS`):**
   * **Lia** comemora exageradamente (`lia excited` + `hop`): *"PASSOU DE PRIMEIRA — ou quase! A mochila dos jogadores está salva!"*

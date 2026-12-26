@@ -137,6 +137,12 @@ class ChallengeSessionBase(ABC):
         self.walkthrough.close()
         return self.engine.get_hint(self.max_hint_tier, language)
 
+    def review_hint(self) -> None:
+        """Show again the last hint seen, without unlocking the next one (never changes the rank)."""
+        if self.can_review_hint:
+            self.showing_hint = True
+            self.walkthrough.close()
+
     def open_walkthrough(self) -> None:
         """Show step 1 of Lia's reasoning in place of the hint (ignored while it is still locked)."""
         if self.walkthrough.open():
@@ -170,6 +176,18 @@ class ChallengeSessionBase(ABC):
     def can_request_hint(self) -> bool:
         """Hints close once the draft passes (editing it again reopens them)."""
         return not self.can_complete
+
+    @property
+    def can_review_hint(self) -> bool:
+        """True when a hint already seen is off screen and asking again would unlock the next tier."""
+        return self.can_request_hint and not self.showing_hint and NO_HINT < self.max_hint_tier < MAX_HINT_TIER
+
+    @property
+    def has_progress(self) -> bool:
+        """True when leaving now would throw something away: a test, a hint or an edited draft."""
+        if self.attempts > 0 or self.max_hint_tier > NO_HINT:
+            return True
+        return self.current_submission() != self.engine.default_submission()
 
     @property
     def failed_error_code(self) -> str | None:

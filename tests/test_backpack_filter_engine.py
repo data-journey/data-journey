@@ -61,14 +61,27 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertEqual(result.mentor_expression, "happy")
         self.assertIn("合格", result.feedback_message)
 
-    def test_default_starter_rules_sell_ssr_triggering_comedy_error(self):
+    def test_starter_opens_with_the_order_mistake(self):
+        """The first thing to fix is the `else` in the middle: the lesson of the Manga Guide."""
         result = evaluate_backpack_rules(DEFAULT_ENGINE.default_submission(), language=None)
+        self.assertEqual(result.error_code, "ELSE_BEFORE_IF")
+
+    def test_starter_with_else_moved_down_sells_the_ssr(self):
+        first_rule, else_rule, last_rule = DEFAULT_ENGINE.default_submission()
+        result = evaluate_backpack_rules([first_rule, last_rule, else_rule], language=None)
 
         self.assertFalse(result.passed)
         self.assertEqual(result.error_code, "SSR_SOLD")
         self.assertEqual(result.mentor_id, "yara")
         self.assertEqual(result.mentor_expression, "shock")
         self.assertIn("ASTRAL DRAGON BLADE", result.feedback_message)
+
+    def test_kept_item_sold_has_its_own_reaction(self):
+        """Forgetting the R/SR rule is the most common mistake: the line must say what to do."""
+        rules = [{"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}, {"condition": "ELSE", "action": "SELL"}]
+        self.assertEqual(evaluate_backpack_rules(rules).error_code, "KEPT_ITEM_SOLD")
+        rules[1]["action"] = "KEEP"
+        self.assertEqual(evaluate_backpack_rules(rules).error_code, "WRONG_ACTION")
 
     def test_else_before_other_rules_is_detected(self):
         rules = [

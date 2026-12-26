@@ -14,7 +14,7 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
     $ is_stale = session.has_untested_edits
     $ col_input, col_expected, col_actual = DJ_DEBUG_TABLE_COLUMNS
 
-    key "game_menu" action resolve_challenge_escape_action(session, "laptop_debug_challenge", is_replay)
+    key "game_menu" activate_sound DJ_SFX_CLICK action resolve_challenge_escape_action(session, "laptop_debug_challenge", is_replay)
 
     use dj_ide_window(session, active_lang, "laptop_debug_challenge", is_replay, _("▶ RODAR TESTES")):
         vbox:
@@ -26,12 +26,11 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                 (__("Obtido"), col_actual, False),
             ])
             for group_idx, group in enumerate(session.test_groups(active_lang)):
-                $ group_done = (not is_stale) and session.last_result is not None and group.passed == group.total
                 side "l r":
                     xfill True
                     ysize 32
                     text group.function_signature font DJ_MONO_FONT size 19 color DJ_IDE_ACCENT yalign 0.5 substitute False
-                    text "{}/{}{}".format(group.passed, group.total, " ✓" if group_done else "") font gui.name_text_font size 19 color (DJ_IDE_SUCCESS if group_done else DJ_IDE_SOFT) yalign 0.5 substitute False
+                    text "{}/{}{}".format(group.passed_text, group.total, " ✓" if group.is_done else "") font gui.name_text_font size 19 color (DJ_IDE_SUCCESS if group.is_done else DJ_IDE_SOFT) yalign 0.5 substitute False
 
                 for case_idx, case in enumerate(group.cases):
                     use dj_terminal_row(case, is_stale, (group_idx * group.total + case_idx) * DJ_ROW_ANIM_STAGGER, resolve_row_anim(session, case), session.attempts):

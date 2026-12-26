@@ -17,7 +17,7 @@ Legenda: **[eng]** `game/engines/` + `tests/` · **[state]** `game/state/` · **
 - [x] 1.6 Atualizar `docs/` (receita de desafio: o que vai no `briefing`) **[docs]**
 
 ## Fechamento
-- [ ] 2.1 QA Gate (✓ 2026-12-23, aprovado) + teste manual: 1ª entrada abre o cartão, a 2ª não abre; "Missão" reabre; Save/Load com o cartão aberto; rollback depois do Guia Mangá (manual: QA-09 em `fix-ch00-gate-3a/gate.md`)
+- [ ] 2.1 QA Gate (✓ 2026-12-23, aprovado) + teste manual: 1ª entrada abre o cartão, a 2ª não abre; "Missão" reabre; Save/Load com o cartão aberto; rollback depois do Guia Mangá (manual: QA-09 em `fix-ch00-gate-3a/gate.md`) (dono: agente (QA Gate) + criador (teste manual))
 
 ## Junto nesta branch (aprovado pelo criador em 2026-12-23)
 - [x] 3.1 Padronização de idioma: textos internos do Ren'Py em PT-BR/JA (`tl/None`, `tl/japanese/renpy_common.rpy`), nomes das mentoras numa fonte só (`get_mentor_display_name`), contadores "passaram", reação da mentora no idioma atual (`feedback_texts`) e `tests/test_localization_coverage.py` **[screen][eng]**

@@ -61,6 +61,13 @@ screen manga_panel(note_id=NOTE_ALGO_IF_ELSE, is_overlay=False):
                             text_size 20
                             alt _("Fechar Guia Mangá")
                             action Hide("manga_panel")
+                    else:
+                        textbutton _("Menu"):
+                            style "dj_btn_editorial"
+                            padding (16, 8)
+                            text_size 20
+                            alt _("Abrir o menu do jogo: salvar e preferências")
+                            action DJ_OPEN_GAME_MENU
 
             add Solid(DJ_INK) ysize 4
 
@@ -136,7 +143,7 @@ screen manga_panel(note_id=NOTE_ALGO_IF_ELSE, is_overlay=False):
                                     action Return(True)
 
     ## Na história a leitura não pode ser fechada: Esc / clique direito abrem o menu do jogo.
-    key "game_menu" action (Hide("manga_panel") if is_overlay else DJ_OPEN_GAME_MENU)
+    key "game_menu" activate_sound DJ_SFX_CLICK action (Hide("manga_panel") if is_overlay else DJ_OPEN_GAME_MENU)
 
     ## Roda do mouse/PageUp não pode recriar a sessão e apagar o progresso (GAP-A2).
     key "rollback" action NullAction()

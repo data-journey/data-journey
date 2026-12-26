@@ -43,7 +43,7 @@ Sempre que o jogador ganhar pontos de afinidade durante o diálogo ou após um d
 
 ### Requirement: Rank de Maestria Técnica (`S / A / B`) Sem Punição
 
-Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um **Rank de Maestria** baseado exclusivamente no nível máximo de dica utilizado, recompensando resolução limpa sem nunca punir ou frustrar iniciantes:
+Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um **Rank de Maestria** baseado no nível máximo de dica utilizado e, nos desafios com limite (todos menos o 1º), em até 5 testes reprovados para o Rank S (acima disso, Rank A), recompensando resolução limpa sem nunca punir ou frustrar iniciantes:
 
 | Rank de Maestria | Critério | Bônus de Afinidade com a Mentora do Desafio | Reação Narrativa |
 | :--- | :--- | :--- | :--- |

@@ -12,7 +12,7 @@ Especificar todos os critérios objetivos de polimento audiovisual, playtest ceg
 
 Antes de abrir a Demo M1 para testadores externos:
 - Os arquivos `MPLUS1p-Regular.ttf` e `MPLUS1p-Bold.ttf` (SIL OFL 1.1) DEVEM estar instalados em `game/fonts/`, eliminando 100% dos glifos quebrados (`□□`) no idioma Japonês (`言語`, menus e feedback).
-- Trilhas temporárias/finais de escritório e desafio (`game/audio/bgm/`) e efeitos sonoros (`game/audio/sfx/`) livres de direitos DEVEM ser integrados com volume equilibrado e obrigatoriamente registrados em `CREDITS.md` (origem, autor, licença e termos comerciais).
+- Efeitos sonoros (`game/audio/sfx/`) DEVEM estar integrados antes do playtest. As trilhas de escritório e desafio (`game/audio/bgm/`) entram antes da publicação, não travam o playtest, e as duas coisas DEVEM ficar com volume equilibrado e obrigatoriamente registrados em `CREDITS.md` (origem, autor, licença e termos comerciais).
 
 #### Scenario: Validação visual da fonte M PLUS 1p no idioma Japonês
 - **GIVEN** que `MPLUS1p-Regular.ttf` e `MPLUS1p-Bold.ttf` estão presentes em `game/fonts/`
@@ -25,13 +25,11 @@ Antes de abrir a Demo M1 para testadores externos:
 
 Seguindo `game-lifecycle.md` e `openspec/specs/game-concept/spec.md`, a validação do Capítulo 0 DEVE distinguir claramente o teste estrutural (placeholders) da validação pública do *Fun Risk*:
 - **Playtest Alpha (Placeholders Geométricos):** pode ser feito com amigos/devs para validar fluxo, clareza da UI, dicas e ausência de bugs antes de investir em arte.
-- **Playtest Cego de Demo Pública M1 (2–5 iniciantes com zero contexto):** para medir de verdade humor, empatia por Yara/Lia e *Fun Risk*, a build M1 no **itch.io** DEVE incluir pelo menos **1 set visual mínimo reconhecível** (sprites MVP de Yara e Lia + 2 cenários + 4 diagramas visuais do Guia Mangá), **ou** ser rotulada explicitamente na página como **Protótipo Técnico / Alpha Playtest**.
+- **Playtest Cego de Demo Pública M1 (5 iniciantes com zero contexto):** roda no computador do facilitador, **antes** de qualquer publicação. Para medir de verdade humor, empatia por Yara/Lia e *Fun Risk*, a build testada DEVE incluir pelo menos **1 set visual mínimo reconhecível** (sprites MVP de Yara e Lia + 2 cenários + 4 diagramas visuais do Guia Mangá), **ou** ser apresentada como **Protótipo Técnico / Alpha Playtest**.
 - **Trava de publicação (aprovada em 2026-12-25, `G3A-D2`):** enquanto o Gate 3B estiver aberto, toda build no itch.io DEVE sair rotulada como **Alpha Playtest / Protótipo Técnico**, e o job `itch` do CI NÃO DEVE publicar no canal público (requisito `G3A-P1` de `fix-ch00-gate-3a`).
 - Observar sem intervir ou explicar comandos durante cada sessão e registrar as observações anonimizadas em `openspec/changes/bootstrap-chapter-0-prototype/playtest-log.md` (usando o template de `gdd-templates.md`).
 - **Critérios de aprovação do *Fun Risk*:**
-  - ≥ 80% concluem o Capítulo 0 sem desistir;
-  - Duração total em torno de **~20 minutos** (trio de desafios, até ~12 min no Notebook, pela soma dos 3 tempos do log);
-  - Engajamento/risada em pelo menos 1 cena de Yara/Lia e interesse explícito em jogar o Capítulo 1.
+  - Os 7 cortes de `playtest-log.md` (fonte única: conclusão, duração, humor, gancho, compreensão, clareza e clima).
 - Ajustar UI, dicas ou ritmo do texto com base nas observações antes de congelar o roteiro.
 
 #### Scenario: Correção orientada por evidência no playtest cego
@@ -43,7 +41,7 @@ Seguindo `game-lifecycle.md` e `openspec/specs/game-concept/spec.md`, a validaç
 
 ### Requirement: *Script Freeze*, Localização EN/JA e Clipes Curtos de Voz JP (`4.5`)
 
-Somente **após** o *script freeze* do Capítulo 0 em PT-BR:
+Somente **após** o *script freeze* do Capítulo 0 em PT-BR, numa **atualização depois da demo M1** (decisão de 2026-12-26; não trava o Gate 3B):
 - Gerar e revisar as traduções completas de `ch00_prologue.rpy` em `game/tl/english/` e `game/tl/japanese/`, preservando os identificadores técnicos sempre em Inglês simples (`rarity`, `"LOCK_SSR"`, `"KEEP"`, `"SELL"`).
 - Adicionar a tabela MVP de clipes curtos de voz JP (`game/audio/voice/yara_<tag>.ogg` e `lia_<tag>.ogg` via VOICEVOX ou gravação licenciada), registrando **explicitamente** em `CREDITS.md` o nome de cada voz e seus termos de uso comercial.
 

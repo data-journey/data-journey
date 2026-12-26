@@ -8,6 +8,7 @@ from engines.challenges.backpack_filter.rules import (
     ERR_ELSE_BEFORE_IF,
     ERR_EMPTY_RULES,
     ERR_INVALID_RULE,
+    ERR_KEPT_ITEM_SOLD,
     ERR_SSR_NOT_LOCKED,
     ERR_SSR_SOLD,
     ERR_UNMATCHED_ITEM,
@@ -79,17 +80,18 @@ BACKPACK_FILTER = ChallengeLines(
         concept=line(
             pt_br=(
                 "O `if` / `elif` / `else` testa as regras de cima para baixo, e a primeira verdadeira decide. O "
-                "`return` "
-                "embaixo dela diz o que fazer com o item. O `else` pega tudo que sobrou, por isso fica no fim."
+                "`return` embaixo dela é a resposta. O `else` pega tudo que sobrou, por isso fica no fim.\n"
+                "`def` dá nome à função · `==` pergunta se é igual · `in (...)` pergunta se está na lista."
             ),
             en=(
                 "`if` / `elif` / `else` checks the rules top to bottom, and the first true one decides. The `return` "
-                "under it says what to do with the item. `else` catches everything left over, so it goes last."
+                "under it is the answer. `else` catches everything left over, so it goes last.\n"
+                "`def` names the function · `==` asks if it is equal · `in (...)` asks if it is on the list."
             ),
             ja=(
                 "`if` / `elif` / `else` は上から順にルールを調べて、最初に当てはまったものが決まり。その下の `return` "
-                "が"
-                "アイテムをどうするかを決める。`else` は残り全部を受け取るから、一番下に置く。"
+                "が答え。`else` は残り全部を受け取るから、一番下に置く。\n"
+                "`def` は関数に名前をつける ・ `==` は「等しい？」 ・ `in (...)` は「この中にある？」"
             ),
         ),
         example=IF_ELSE_EXAMPLE,
@@ -245,6 +247,11 @@ BACKPACK_FILTER = ChallengeLines(
             ),
             ja="どのルールにも当てはまらないアイテムがあるよ！全レアリティをカバーするか、最後に `else` を入れてみて。",
         ),
+        ERR_KEPT_ITEM_SOLD: line(
+            pt_br="Ei, esse era de guardar! Quem tem KEEP no Esperado precisa de uma regra própria antes do `else`.",
+            en="Hey, that one was a keeper! Items with KEEP under Expected need their own rule before the `else`.",
+            ja="それ、残すやつだよ！「期待」が KEEP のアイテムには、`else` の前に専用のルールが必要！",
+        ),
         ERR_WRONG_ACTION: line(
             pt_br="Quase lá! Checa a linha marcada com ✗ FAIL no terminal — algum item caiu na ação errada.",
             en=(
@@ -255,14 +262,14 @@ BACKPACK_FILTER = ChallengeLines(
         ),
         FEEDBACK_PASS_HIGH: line(
             pt_br=(
-                "Hmph... Nada mal para quem chegou sem saber o que era um algoritmo. Os 5 itens passaram sem "
+                "...Nada mal para quem chegou sem saber o que era um algoritmo. Os 5 itens passaram sem "
                 "arranhar nenhum SSR."
             ),
             en=(
-                "Hmph... Not bad for someone who walked in without knowing what an algorithm was. All 5 items passed "
+                "...Not bad for someone who walked in without knowing what an algorithm was. All 5 items passed "
                 "with zero SSR casualties."
             ),
-            ja="ふぅん…アルゴリズムも知らずに来た割には悪くないじゃない。5件すべて通過、SSRも無傷ね。",
+            ja="…アルゴリズムも知らずに来た割には悪くないじゃない。5件すべて通過、SSRも無傷ね。",
         ),
         FEEDBACK_PASS_B: line(
             pt_br="Passou. O SSR tá trancado. A cola eu finjo que não vi.",
@@ -307,20 +314,23 @@ LOOP_SUM = ChallengeLines(
         ),
         concept=line(
             pt_br=(
-                "O `for item in items:` roda o bloco de dentro uma vez para cada item. O total começa antes do laço "
-                "(`total = 0`), cresce dentro dele (`total += ...`) e é devolvido depois dele (`return total`)."
+                "O `for item in items:` roda o bloco de dentro uma vez para cada item. Um acumulador guarda a soma: "
+                "`score += coin` junta mais um valor ao que já tinha. O `return` encerra a função e devolve o valor.\n"
+                '`item["rarity"]` lê a etiqueta `rarity` daquele item.'
             ),
             en=(
-                "`for item in items:` runs the block inside it once for every item. The total starts before the loop "
-                "(`total = 0`), grows inside it (`total += ...`) and is returned after it (`return total`)."
+                "`for item in items:` runs the block inside it once for every item. An accumulator keeps the sum: "
+                "`score += coin` adds one more value to what was there. `return` ends the function and hands back the "
+                "value.\n"
+                '`item["rarity"]` reads the `rarity` tag of that item.'
             ),
             ja=(
-                "`for item in items:` は中のブロックをアイテムごとに1回ずつ実行する。total "
-                "はループの前で始まり（`total = 0`）、中で増えて（`total += ...`）、ループの後で返す（`return "
-                "total`）。"
+                "`for item in items:` は中のブロックをアイテムごとに1回ずつ実行する。累積変数は合計を覚えておく："
+                "`score += coin` で今までの値に1つ足す。`return` は関数を終わらせて値を返す。\n"
+                '`item["rarity"]` はそのアイテムの `rarity` タグを読む。'
             ),
         ),
-        example="total = 0\nfor coin in [3, 4]:\n    total += coin\n# total: 0 → 3 → 7\nreturn total",
+        example="score = 0\nfor coin in [3, 4]:\n    score += coin\n# score: 0 → 3 → 7",
         controls=line(
             pt_br=(
                 "Clique numa linha ► para trocar o código · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
@@ -347,7 +357,7 @@ LOOP_SUM = ChallengeLines(
             "item by item!"
         ),
         ja=(
-            "関数はもう組んでおいたよ、深夜3時の私が書くとこんな感じ。▶ テスト を押して、total "
+            "関数はもう組んでおいたよ、深夜3時の私が書くとこんな感じ。▶ ループをテスト を押して、total "
             "をアイテムごとに追ってみて！"
         ),
     ),
@@ -513,14 +523,14 @@ LOOP_SUM = ChallengeLines(
         ),
         FEEDBACK_PASS_HIGH: line(
             pt_br=(
-                "35 de ouro, e o rastro bate linha por linha. ...Hmph. Isso aí roda em duzentas mil mochilas sem "
+                "35 de ouro, e o rastro bate linha por linha. Isso aí roda em duzentas mil mochilas sem "
                 "ninguém fazer conta na mão."
             ),
             en=(
-                "35 gold, and the trace matches row by row. ...Hmph. That'll run on two hundred thousand backpacks "
+                "35 gold, and the trace matches row by row. That'll run on two hundred thousand backpacks "
                 "without anyone doing math by hand."
             ),
-            ja="35ゴールド、トレースも全行一致。…ふぅん。これなら20万個のバッグでも、誰も手で計算しなくて済むわね。",
+            ja="35ゴールド、トレースも全行一致。これなら20万個のバッグでも、誰も手で計算しなくて済むわね。",
         ),
         FEEDBACK_PASS_B: line(
             pt_br="Deu 35. Com cola, mas deu. Da próxima eu quero ver esse rastro fechar sem ela.",
@@ -623,8 +633,8 @@ FIX_FUNCTIONS = ChallengeLines(
                 "versão original. Mexeu? Volta."
             ),
             en=(
-                "Only two lines came wrong: line 4 in `count_ssr` and line 13 in `sell_total`. The other ► lines stay "
-                "on the original version. Changed one? Put it back."
+                "Only two lines were wrong from the start: line 4 in `count_ssr` and line 13 in `sell_total`. The "
+                "other ► lines stay on the original version. Changed one? Put it back."
             ),
             ja=(
                 "最初から間違ってるのは2行だけ。`count_ssr` の4行目と `sell_total` の13行目。ほかの ► "
@@ -667,7 +677,7 @@ FIX_FUNCTIONS = ChallengeLines(
         ),
         step(
             pt_br="As outras vieram certas: se mexeu, volta pra original. Testa: cada verde é uma promessa mantida!",
-            en="The others came right: if you changed one, put it back. Test: every green is a promise kept!",
+            en="The others were already right: if you changed one, put it back. Every green is a promise kept!",
             ja="残りは元のままで正解。変えたなら戻してね。テスト！緑は守られた約束だよ！",
         ),
     ),

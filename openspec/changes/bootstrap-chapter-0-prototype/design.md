@@ -25,7 +25,7 @@ data-journey/
     │   └── notebook_glossary.rpy    # Tela do "Caderno do Estagiário" (glossário)
     ├── engines/
     │   ├── __init__.py
-    │   └── backpack_filter_engine.py # Motor Python puro para o desafio visual de regras (IF/ELSE) do Cap. 0
+    │   └── challenges/backpack_filter/ # Motor Python puro para o desafio visual de regras (IF/ELSE) do Cap. 0
     ├── images/
     │   ├── backgrounds/             # Cenários (1920x1080) — placeholders substituíveis
     │   ├── characters/              # Sprites por personagem e expressão
@@ -48,7 +48,7 @@ data-journey/
 
 - Toda validação de desafios, progressão, glossário e controle de estado de telas interativas vive em classes Python puras dentro de `game/engines/` (zero dependência de `renpy.*`):
   - `base.py` / `registry.py`: contrato abstrato `BaseChallengeEngine(ABC)` + `ChallengeRegistry` central — cada arco (0 a 6) registra seu motor sem criar `if/elif` monolíticos nas telas.
-  - `backpack_filter_engine.py`: `BackpackFilterEngine(BaseChallengeEngine)` + `BackpackFilterSession` (controller/ViewModel testável para todas as ações da tela `laptop_challenge.rpy`).
+  - `game/engines/challenges/backpack_filter/`: `BackpackFilterEngine(BaseChallengeEngine)` + `BackpackFilterSession` (controller/ViewModel testável para todas as ações da tela `laptop_challenge.rpy`).
   - `glossary.py`: `GlossaryCatalog` + `MangaDeckSession` (catálogo localizado PT-BR/EN/JA para `manga_panel.rpy` e `notebook_glossary.rpy`).
   - `progression.py`: `ProgressionService` (Ranks 0–5, cargos localizados, Bond Events, Maestria `S/A/B` e trava anti-farm).
 - **Regra de ouro Save-Safe:** objetos POO vivem em `game/engines/` e em variáveis locais transitórias de telas (`Session`), enquanto o estado persistido em `game/state/player_state.rpy` (`default`) permanece em **tipos simples (`dict`, `list`, `str`, `int`)** para garantir Save/Load e Rollback 100% compatíveis entre atualizações do jogo.
@@ -77,11 +77,11 @@ data-journey/
 ## Riscos e Mitigações
 
 - **Risco:** Jogador iniciante absoluto travar no 1º desafio se precisar digitar Python sem base prévia.
-  - **Mitigação:** O Capítulo 0 usa montador visual de regras clicáveis (`IF / ELIF / ELSE` com setas de ordem) via `backpack_filter_engine.py`, com 3 níveis progressivos de dicas e zero punição; código Python digitado entra apenas no Capítulo 1+.
+  - **Mitigação:** O Capítulo 0 usa montador visual de regras clicáveis (`IF / ELIF / ELSE` com setas de ordem) via `game/engines/challenges/backpack_filter/`, com 3 níveis progressivos de dicas e zero punição; código Python digitado entra apenas no Capítulo 1+.
 - **Risco:** Quebra de caracteres japoneses ou inconsistência de validação entre PT-BR, EN e JA.
   - **Mitigação:** Fonte `M PLUS 1p` desde o Dia 1, strings de UI em `_("...")` + `game/tl/`, identificadores técnicos sempre em Inglês simples (`rarity`, `"LOCK_SSR"`, `"KEEP"`, `"SELL"`).
 - **Risco:** Escopo do Capítulo 0 crescer demais antes de ficar jogável.
-  - **Mitigação:** MoSCoW rígido (~10–15 min, 4 painéis Guia Mangá, 1 desafio visual, placeholders substituíveis).
+  - **Mitigação:** MoSCoW rígido (~20 min, 12 painéis Guia Mangá em 3 notas, trio de desafios por clique — ampliado em 2026-12-23, placeholders substituíveis).
 
 ## Game Design Review (Gate 2A — Aprovado em 2026-12-22)
 

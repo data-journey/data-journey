@@ -24,20 +24,33 @@ SPRITE_SET = {
 }
 
 
-class TestSpriteConsistencyQa(unittest.TestCase):
-    def test_every_character_sprite_passes_pose_qa_against_neutral(self):
-        """Lote de poses dinâmicas: mesma tela do `neutral`, alpha válido e zero resíduo de chroma."""
-        for character, expressions in SPRITE_SET.items():
-            base = os.path.join(CHAR_DIR, f"{character}_neutral.png")
-            for expression in expressions:
-                cand = os.path.join(CHAR_DIR, f"{character}_{expression}.png")
-                with self.subTest(sprite=f"{character} {expression}"):
-                    if not (os.path.exists(base) and os.path.exists(cand)):
-                        self.skipTest(f"{character} sprite PNGs not present.")
-                    report = evaluate_sprite_consistency(base, cand, mode=MODE_POSE)
-                    self.assertTrue(report.passed, report.summary)
-                    self.assertEqual(report.chroma_residue_pixels, 0)
+class CharacterPoseQa:
+    """Lote de poses de uma personagem: 1 classe cada, para rodarem em processos separados."""
 
+    character = ""
+
+    def test_every_sprite_passes_pose_qa_against_neutral(self):
+        """Poses dinâmicas: mesma tela do `neutral`, alpha válido e zero resíduo de chroma."""
+        base = os.path.join(CHAR_DIR, f"{self.character}_neutral.png")
+        for expression in SPRITE_SET[self.character]:
+            cand = os.path.join(CHAR_DIR, f"{self.character}_{expression}.png")
+            with self.subTest(sprite=f"{self.character} {expression}"):
+                if not (os.path.exists(base) and os.path.exists(cand)):
+                    self.skipTest(f"{self.character} sprite PNGs not present.")
+                report = evaluate_sprite_consistency(base, cand, mode=MODE_POSE)
+                self.assertTrue(report.passed, report.summary)
+                self.assertEqual(report.chroma_residue_pixels, 0)
+
+
+class TestYaraPoses(CharacterPoseQa, unittest.TestCase):
+    character = "yara"
+
+
+class TestLiaPoses(CharacterPoseQa, unittest.TestCase):
+    character = "lia"
+
+
+class TestSpriteConsistencyQa(unittest.TestCase):
     def test_identical_image_fails_expression_mode_because_face_did_not_change(self):
         base = os.path.join(CHAR_DIR, "yara_neutral.png")
         if not os.path.exists(base):

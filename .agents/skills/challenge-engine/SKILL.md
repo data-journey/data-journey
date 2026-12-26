@@ -57,12 +57,12 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Desafio em sequência no capítulo | `ChallengeDefinition(sequence_index, sequence_total)` → chip "DESAFIO n DE m" | `game/engines/core/contracts.py` |
 | Simular código sobre `items` | tokens de condição, posições no laço, `matches`, `items_by_ids`, erros comuns | `game/engines/challenges/shared/item_code.py` |
 | Mostrar código ou fala com `[`/`{` | `escape_renpy_text`, `highlight_code_line`, `inline_code_markup` (na tela: `dj_code_markup`, `dj_message_markup`) | `game/engines/challenges/shared/code_display.py`, `game/screens/dj_challenge_helpers.rpy` |
-| Chamar o desafio no roteiro | `call dj_run_challenge(challenge_id)` | `game/screens/dj_screen_bridge.rpy` |
+| Chamar o desafio no roteiro | `call dj_run_challenge(challenge_id) from after_<challenge_id>` | `game/screens/dj_screen_bridge.rpy` |
 | Botão que chama método da Session | `DJInvoke(session.metodo, ...)` (nunca `Function`) | `game/screens/dj_screen_bridge.rpy` |
 | Registrar conclusão / replay | `record_challenge_completion` | `game/state/player_state.rpy` |
 | Visual da tela | `use dj_ide_window(...)` (já traz barra, projeto, editor, chat e rodapés); helpers de status/moldura/ATL; estilos `dj_btn_*`, `DJ_*` | `game/screens/dj_ide_window.rpy`, `dj_challenge_helpers.rpy`, `game/gui.rpy` |
 | Fatos comuns do Cap. 0 (arco, tamanho da sequência, limite do S) | `ARC_INDEX_CH00`, `CH00_SEQUENCE_TOTAL`, `CH00_MAX_FAILED_TESTS_FOR_S` | `game/engines/challenges/shared/chapter_00.py` |
-| Teoria antes do desafio | `call dj_run_manga_panel(note_id)` + `GlossaryCatalog`; a tela usa `MangaDeckSession` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py` (catálogo), `glossary_model.py` (ids + tipos), `glossary_ch00.py` (verbetes do capítulo), `game/engines/manga_guide/deck_session.py` |
+| Teoria antes do desafio | `call dj_run_manga_panel(note_id) from after_<note_id>` + `GlossaryCatalog`; a tela usa `MangaDeckSession` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py` (catálogo), `glossary_model.py` (ids + tipos), `glossary_ch00.py` (verbetes do capítulo), `game/engines/manga_guide/deck_session.py` |
 
 ## 2.1 Onde cada coisa mora (organização de `game/engines/`)
 

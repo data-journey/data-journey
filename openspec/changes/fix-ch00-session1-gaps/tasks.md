@@ -53,5 +53,5 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] G1 Animação ATL de feedback ao Rodar Testes (itens → MANTER/VENDER, SSR na lixeira), com fallback de "Reduzir Movimento" **[eng][state][screen]** — ver `game-concept` (MoSCoW)
 
 ## Fechamento
-- [ ] F1 Rodar QA Gate completo (`unittest` + `renpy lint` + QA-01..07) e marcar a tarefa 4.3 de `bootstrap-chapter-0-prototype`.
-- [ ] F2 Arquivar esta mudança em `openspec/changes/archive/` e sincronizar as decisões D1–D5 nos specs vivos.
+- [ ] F1 Rodar QA Gate completo (`unittest` + `renpy lint` + QA-01..07) e marcar a tarefa 4.3 de `bootstrap-chapter-0-prototype`. (dono: agente (QA Gate) + criador (teste manual))
+- [ ] F2 Arquivar esta mudança em `openspec/changes/archive/` e sincronizar as decisões D1–D5 nos specs vivos. (dono: agente, com OK do criador)

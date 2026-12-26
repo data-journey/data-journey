@@ -109,9 +109,6 @@ translate english strings:
     old "Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda."
     new "Open House at PixelNeko Studios: face Yara's surprise logic test, meet Lia, and save the Starlight Chronicles inventory with zero prior coding experience."
 
-    old "Rápido"
-    new "Quick"
-
     old "Pulando ►►"
     new "Skipping ►►"
 
@@ -467,11 +464,11 @@ translate english strings:
     old "DESAFIOS • TREINO"
     new "CHALLENGES • TRAINING"
 
-    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
-    new "Replay challenges outside the story and earn points with each one's mentor."
+    old "Refaça desafios fora da história e suba de Rank."
+    new "Replay challenges outside the story and raise your Rank."
 
-    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo."
-    new "Each challenge gives up to +2 points, once per save. They are added to saves that have finished the Prologue."
+    old "Cada treino extra dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo."
+    new "Each extra training gives up to +2 points, once per save. They are added to saves that have finished the Prologue."
 
     old "Termine o Prólogo para liberar os desafios de treino."
     new "Finish the Prologue to unlock training challenges."
@@ -581,3 +578,30 @@ translate english strings:
 
     old "Linha %(line_no)d editada: %(code)s. Ver outras versões"
     new "Line %(line_no)d edited: %(code)s. See other versions"
+
+    old "Rever dica [seen_tier]"
+    new "Reread hint [seen_tier]"
+
+    old "Confirmar: apagar suas mudanças e restaurar o código original"
+    new "Confirm: discard your changes and restore the original code"
+
+    old "Menu"
+    new "Menu"
+
+    old "Abrir o menu do jogo: salvar e preferências"
+    new "Open the game menu: save and preferences"
+
+    old "Sair sem entregar? O que você fez neste desafio será perdido."
+    new "Leave without submitting? What you did in this challenge will be lost."
+
+    old "%(passed)d de %(total)d testes passaram."
+    new "%(passed)d of %(total)d tests passed."
+
+    old "Apagar o save do espaço %d"
+    new "Delete the save in slot %d"
+
+    old "Testar som"
+    new "Test sound"
+
+    old "Silenciar tudo: [mute_state!t]"
+    new "Mute all: [mute_state!t]"

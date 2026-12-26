@@ -252,7 +252,9 @@ class TestFilterEditor(unittest.TestCase):
         self.assertEqual([line.line_no for line in lines], list(range(1, 8)))
         self.assertEqual(lines[1].code, '    if rarity == "C":')
         self.assertEqual(lines[2].code, '        return "SELL"')
-        self.assertEqual(lines[5].code, "    else:")
+        self.assertEqual(lines[3].code, "    else:")
+        self.session.move_down(1)
+        lines = self.session.code_lines()
         compile("\n".join(line.code for line in lines), "bag_filter.py", "exec")
 
     def test_picker_edits_the_line_and_moves_the_cursor(self):

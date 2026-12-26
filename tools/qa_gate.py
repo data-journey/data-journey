@@ -5,9 +5,10 @@ Etapas, em ordem:
   2. Regras de arquitetura (`tools/repo_rules.py`)
   3. Cobertura de tradução EN/JA (`tools/translation_check.py`)
   4. Coerência do OpenSpec + Stage Gates (`tools/openspec_check.py`)
-  5. Ruff: lint + complexidade do Python (`pyproject.toml`; instalar com `pip install -r requirements-dev.txt`)
-  6. Testes unitários (`python -m unittest discover -s tests`)
-  7. `renpy lint` — SDK vindo de `--sdk`, da variável `RENPY_SDK` ou do `env.RENPY_SDK` em
+  5. Processo de game dev: MoSCoW, riscos e lista do agente auditor (`tools/process_check.py`)
+  6. Ruff: lint + complexidade do Python (`pyproject.toml`; instalar com `pip install -r requirements-dev.txt`)
+  7. Testes unitários (`python -m unittest discover -s tests`)
+  8. `renpy lint` — SDK vindo de `--sdk`, da variável `RENPY_SDK` ou do `env.RENPY_SDK` em
      `.claude/settings.local.json` (local, fora do git); sem SDK a etapa é "pulada", nunca "aprovada"
 
 Uso:
@@ -28,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import openspec_check
+import process_check
 import repo_rules
 import sync_agent_mirrors
 import translation_check
@@ -152,6 +154,7 @@ def run_gate(repo_root, sdk_dir, fast):
         ("Regras de arquitetura", repo_rules.check),
         ("Tradução EN/JA", translation_check.check),
         ("OpenSpec + Stage Gates", openspec_check.check),
+        ("Processo (MoSCoW, riscos, auditor)", process_check.check),
         ("Ruff (lint + complexidade)", check_ruff),
         ("Testes unitários", check_unit_tests),
     ]

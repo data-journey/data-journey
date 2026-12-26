@@ -8,6 +8,7 @@ Regras:
 4. `gate.md`: declara a fase atual (1–6); todo critério marcado tem evidência,
    e caminhos citados na evidência existem; com Fechamento iniciado ou mudança arquivada,
    todos os critérios estão marcados.
+5. Tarefa aberta de mudança ativa diz quem faz: `(dono: criador)`, `(dono: agente)`...
 
 Uso direto (trava de publicação do CI): `python tools/openspec_check.py --gate-closed <mudança>`
 sai com 0 só se o `gate.md` da mudança (ativa ou arquivada) estiver fechado.
@@ -36,6 +37,7 @@ SECTION_PATTERN = re.compile(r"^##\s+(.+?)\s*$")
 TASK_PATTERN = re.compile(r"^\s*- \[( |x|X)\]\s+(.*)$")
 STAGE_PATTERN = re.compile(r"^\*\*Fase atual:\*\*\s*(\d+)", re.M)
 EVIDENCE_PATTERN = re.compile(r"evid[eê]ncia:\s*(.*)$", re.I)
+OWNER_PATTERN = re.compile(r"\(dono: [^)]+\)")
 PATH_IN_BACKTICKS_PATTERN = re.compile(r"`([^`\s]+/[^`\s]+)`")
 
 
@@ -56,6 +58,11 @@ def parse_tasks(text):
 def is_closing_section(section):
     """Seção de encerramento da mudança (título começa com "Fechamento")."""
     return section.startswith(CLOSING_SECTION)
+
+
+def tasks_without_owner(tasks):
+    """Tarefas abertas sem `(dono: ...)`: o que não é de ninguém fica para trás."""
+    return [text for _, done, text in tasks if not done and not OWNER_PATTERN.search(text)]
 
 
 def closing_started(tasks):
@@ -135,7 +142,9 @@ def _check_change(change_dir, archived, repo_root, errors):
     errors += [
         f"{name}/{TASKS_FILE}: Fechamento marcado com tarefa aberta: {text}" for text in premature_closing(tasks)
     ]
-    if archived:
+    if not archived:
+        errors += [f"{name}/{TASKS_FILE}: tarefa aberta sem dono: {text}" for text in tasks_without_owner(tasks)]
+    else:
         errors += [
             f"{name}/{TASKS_FILE}: mudança arquivada com tarefa aberta: {text}" for _, done, text in tasks if not done
         ]

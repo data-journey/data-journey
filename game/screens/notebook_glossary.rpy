@@ -29,8 +29,9 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
     default selected_note_id = initial_note_id
 
     $ active_lang = get_active_language()
-    $ unlocked_entries = DEFAULT_GLOSSARY.list_unlocked(unlocked_notes)
-    $ current_note_id = selected_note_id if (selected_note_id in unlocked_notes) else (unlocked_entries[0].note_id if unlocked_entries else None)
+    $ visible_notes = get_visible_notes()
+    $ unlocked_entries = DEFAULT_GLOSSARY.list_unlocked(visible_notes)
+    $ current_note_id = selected_note_id if (selected_note_id in visible_notes) else (unlocked_entries[0].note_id if unlocked_entries else None)
 
     add Solid(DJ_SCRIM)
 
@@ -63,15 +64,17 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                         selected (active_tab == DJ_TAB_CONCEPTS)
                         action SetScreenVariable("active_tab", DJ_TAB_CONCEPTS)
 
-                    textbutton _("Vínculos & Perfil"):
-                        style "dj_btn_tab"
-                        selected (active_tab == DJ_TAB_BONDS)
-                        action SetScreenVariable("active_tab", DJ_TAB_BONDS)
+                    ## O treino abre sem save: vínculo e Maestria apareceriam zerados.
+                    if not dj_training_active:
+                        textbutton _("Vínculos & Perfil"):
+                            style "dj_btn_tab"
+                            selected (active_tab == DJ_TAB_BONDS)
+                            action SetScreenVariable("active_tab", DJ_TAB_BONDS)
 
-                    textbutton _("Desafios & Maestria"):
-                        style "dj_btn_tab"
-                        selected (active_tab == DJ_TAB_CHALLENGES)
-                        action SetScreenVariable("active_tab", DJ_TAB_CHALLENGES)
+                        textbutton _("Desafios & Maestria"):
+                            style "dj_btn_tab"
+                            selected (active_tab == DJ_TAB_CHALLENGES)
+                            action SetScreenVariable("active_tab", DJ_TAB_CHALLENGES)
 
                     textbutton _("Fechar ✕"):
                         style "dj_btn_editorial"
@@ -301,4 +304,4 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                                         Show(screen_for_challenge(cid), challenge_id=cid, is_replay=True),
                                                     ]
 
-    key "game_menu" action Hide("notebook_glossary")
+    key "game_menu" activate_sound DJ_SFX_CLICK action Hide("notebook_glossary")

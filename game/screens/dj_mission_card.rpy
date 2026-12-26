@@ -14,6 +14,7 @@ define DJ_MISSION_TABLE_NAME_WIDTH = 380
 define DJ_MISSION_TABLE_COLUMN_WIDTH = 170
 define DJ_MISSION_PORTRAIT_SIZE = (96, 120)
 define DJ_MISSION_MESSAGE_WIDTH = 960
+define DJ_MISSION_RANK_RULE_WIDTH = 700
 
 screen dj_mission_card(session, active_lang):
     modal True
@@ -23,7 +24,7 @@ screen dj_mission_card(session, active_lang):
     $ mentor_name = get_mentor_display_name(mission.mentor_id)
     $ close_action = [DJInvoke(mark_mission_seen, mission.challenge_id), Hide("dj_mission_card")]
 
-    key "game_menu" action close_action
+    key "game_menu" activate_sound DJ_SFX_CLICK action close_action
 
     add Solid(DJ_SCRIM_SOFT)
 
@@ -76,7 +77,7 @@ screen dj_mission_card(session, active_lang):
                                 spacing 6
                                 text mentor_name font gui.name_text_font size 24 color resolve_mentor_name_color(mission.mentor_id) substitute False
                                 text mission.title font gui.name_text_font size 20 color DJ_MUTED_ON_DARK substitute False
-                                text dj_message_markup(mission.situation) size 22 color DJ_LIGHT_TEXT xmaximum DJ_MISSION_MESSAGE_WIDTH substitute False
+                                text dj_message_markup(mission.situation) size 22 color DJ_LIGHT_TEXT xmaximum DJ_MISSION_MESSAGE_WIDTH
 
                         ## Anexo: a mochila antes do 1º teste
                         frame:
@@ -134,8 +135,8 @@ screen dj_mission_card(session, active_lang):
                                     background Solid(DJ_DARK_SURFACE)
                                     padding (16, 10)
                                     text mission.example font DJ_MONO_FONT size 19 color DJ_LIGHT_TEXT substitute False
-                                text dj_message_markup(mission.concept) size 21 color DJ_SOFT_ON_DARK substitute False
-                            if mission.note_id is not None and mission.note_id in unlocked_notes:
+                                text dj_message_markup(mission.concept) size 21 color DJ_SOFT_ON_DARK
+                            if mission.note_id is not None and mission.note_id in get_visible_notes():
                                 textbutton _("Ver no Caderno"):
                                     style "dj_btn_dark"
                                     padding (14, 8)
@@ -153,16 +154,18 @@ screen dj_mission_card(session, active_lang):
                             spacing 6
                             text _("Resultado esperado") font gui.name_text_font size 21 color DJ_GOLD
                             for expected_line in mission.expected_lines:
-                                text dj_message_markup(expected_line) size 21 color DJ_LIGHT_TEXT substitute False
+                                text dj_message_markup(expected_line) size 21 color DJ_LIGHT_TEXT
 
             frame:
                 xfill True
                 background Solid(DJ_INK)
                 padding (24, 14)
-                textbutton _("Entendi, abrir o código ►"):
-                    style "dj_btn_mission"
-                    xalign 1.0
-                    action close_action
+                side "l r":
+                    xfill True
+                    text mission.rank_rule size 19 color DJ_SOFT_ON_DARK yalign 0.5 xmaximum DJ_MISSION_RANK_RULE_WIDTH substitute False
+                    textbutton _("Entendi, abrir o código ►"):
+                        style "dj_btn_mission"
+                        action close_action
 
     key "rollback" action NullAction()
     key "rollforward" action NullAction()

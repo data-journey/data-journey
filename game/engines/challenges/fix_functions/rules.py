@@ -170,12 +170,14 @@ class CaseView(ResultRow):
 
 @dataclass(frozen=True)
 class FunctionCaseGroup:
-    """The cases of one function, with its PASS counter."""
+    """The cases of one function, with its PASS counter (a dash after an untested edit)."""
 
     function_id: str
     function_signature: str
     passed: int
     total: int
+    passed_text: str
+    is_done: bool
     cases: tuple[CaseView, ...]
 
 

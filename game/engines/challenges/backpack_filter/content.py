@@ -42,6 +42,7 @@ CH00_DEFINITION = ChallengeDefinition(
 CH00_FILTER_VARIANT = FilterVariant(
     definition=CH00_DEFINITION,
     items=tuple(CH00_BACKPACK_ITEMS),
-    starter_rules=((COND_C, ACTION_SELL), (COND_R, ACTION_KEEP), (COND_ELSE, ACTION_SELL)),
+    # The ELSE sits in the middle on purpose: the first fix is about order, the lesson of the Manga Guide.
+    starter_rules=((COND_C, ACTION_SELL), (COND_ELSE, ACTION_SELL), (COND_R, ACTION_KEEP)),
     feedback_messages=BACKPACK_FILTER.feedback,
 )

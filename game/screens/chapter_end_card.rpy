@@ -228,10 +228,11 @@ screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None):
                         style "dj_btn_editorial"
                         xsize DJ_END_CARD_HALF_WIDTH
                         text_xalign 0.5
-                        action Return(True)
+                        ## Pergunta e salva sozinho antes de sair, como o Menu Principal do menu do jogo.
+                        action MainMenu()
 
     ## Tela final não fecha com Esc / clique direito: abrem o menu do jogo.
-    key "game_menu" action DJ_OPEN_GAME_MENU
+    key "game_menu" activate_sound DJ_SFX_CLICK action DJ_OPEN_GAME_MENU
 
     ## Impede que o scroll do mouse tire o jogador da tela final por acidente.
     key "rollback" action NullAction()

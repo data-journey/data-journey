@@ -87,11 +87,11 @@ class TestEventFilterExtra(unittest.TestCase):
     def setUp(self):
         self.engine = build_extra_event_filter_engine()
 
-    def test_starter_keeps_the_r_by_the_old_rule(self):
+    def test_starter_has_two_lines_to_fix(self):
         result = self.engine.evaluate(self.engine.default_submission())
         self.assertEqual(result.error_code, ERR_WRONG_ACTION)
         failing = [row.rarity for row in result.rows_preview if row.status != STATUS_PASS]
-        self.assertEqual(failing, [RARITY_R])
+        self.assertEqual(set(failing), {RARITY_R, RARITY_C})
 
     def test_starter_is_yesterdays_filter_with_ssr_on_top(self):
         """Hint 2 says "the top stays SSR": the starter must open with it."""

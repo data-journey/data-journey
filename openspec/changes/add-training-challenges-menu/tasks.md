@@ -19,5 +19,5 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] 1.4 2 desafios extras (Yara `IF/ELSE`, Lia `for`) **[eng][screen]** — `FilterVariant`/`LoopVariant`, `extra_event_filter.py`, `extra_sr_stock.py`, `CH00_EVENT_BACKPACK_ITEMS`, linhas compactas nas tabelas com 6+ itens, `tests/test_training_extras.py`
 
 ## Fechamento
-- [ ] 2.1 QA Gate + teste manual: jogar treino no menu, continuar um save e ver o toast; repetir e confirmar que não paga de novo (manual: QA-10 em `fix-ch00-gate-3a/gate.md`)
-- [ ] 2.2 Nota da release `v0.1.1-alpha` (editar a nota gerada pelo CI): saves da v0.1.0-alpha feitos com uma tela de desafio ou do Guia Mangá aberta não carregam; saves feitos fora dessas telas continuam valendo
+- [ ] 2.1 QA Gate + teste manual: jogar treino no menu, continuar um save e ver o toast; repetir e confirmar que não paga de novo (manual: QA-10 em `fix-ch00-gate-3a/gate.md`) (dono: agente (QA Gate) + criador (teste manual))
+- [ ] 2.2 Nota da próxima release (editar a nota gerada pelo CI): saves da v0.1.0, v0.1.1 e v0.1.2-alpha carregam (testado em 2026-12-26: 4 pontos de save em cada versão, até o cartão final); a história pode voltar ao começo da cena ou do último desafio (dono: agente, com OK do criador)

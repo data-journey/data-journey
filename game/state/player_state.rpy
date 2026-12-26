@@ -39,6 +39,16 @@ default ch00_filter_failed_attempts = 0
 ## Estado do Capítulo 0 (constantes CH00_* em game/chapters/ch00_prologue.rpy)
 default ch00_rank = RANK_B
 default ch00_lobby_focus = CH00_LOBBY_POSTER
+## Escolhas 2, 3 e 4: guardadas no save para os próximos capítulos poderem lembrar delas
+default ch00_first_impression = None
+default ch00_first_rule = None
+default ch00_farewell = None
+
+## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
+default dj_last_step = ""
+
+## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
+default dj_bgm_silenced = False
 
 ## 2. Estado Persistente entre Playthroughs e Acessibilidade
 default persistent.unlocked_endings = set()
@@ -159,6 +169,7 @@ init python:
         DEFAULT_REGISTRY,
         DEFAULT_TRAINING,
         create_challenge_session,
+        list_training_notes,
         resume_or_create_session,
         screen_for_challenge,
     )
@@ -187,10 +198,20 @@ init python:
         return __(MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title()))
 
     def show_affinity_toast_message(char_id, delta):
-        if not (delta > 0 and persistent.show_affinity_toast):
-            return
-        display = get_mentor_display_name(char_id)
-        _emit_affinity_toast("{} +{} ♪".format(display, delta))
+        if delta > 0:
+            show_affinity_gains({char_id: delta})
+
+    def show_affinity_gains(gains, prefix=""):
+        """Um aviso só para todas as mentoras: um segundo aviso apagaria o primeiro. `gains`: {mentora: pontos}."""
+        parts = ["{} +{}".format(get_mentor_display_name(char_id), points) for char_id, points in gains.items()]
+        if parts:
+            _emit_affinity_toast(prefix + " • ".join(parts) + " ♪")
+
+    def add_shared_affinity(char_ids, delta):
+        """Dá os mesmos pontos a várias mentoras, com um aviso único."""
+        for char_id in char_ids:
+            add_affinity(char_id, delta, show_toast=False)
+        show_affinity_gains({char_id: delta for char_id in char_ids})
 
     def _emit_affinity_toast(message):
         if not (message and persistent.show_affinity_toast):
@@ -274,14 +295,9 @@ init python:
         grants = DEFAULT_REWARDS.distribute_challenge_affinity(
             targets, affinity_delta, previous_awarded=previous_awarded
         )
-        toast_parts = []
         for target_id, points in grants.items():
             add_affinity(target_id, points, show_toast=False)
-            display = get_mentor_display_name(target_id)
-            toast_parts.append("{} +{}".format(display, points))
-
-        if toast_parts:
-            _emit_affinity_toast(" • ".join(toast_parts) + " ♪")
+        show_affinity_gains(grants)
 
         return rank, affinity_delta
 
@@ -306,14 +322,19 @@ init python:
             dict(training_delivered or {}),
             prologue_completed=prologue_completed,
         )
-        toast_parts = []
         for mentor_id, points in grants.items():
             add_affinity(mentor_id, points, show_toast=False)
-            toast_parts.append("{} +{}".format(get_mentor_display_name(mentor_id), points))
-        if toast_parts:
-            _emit_affinity_toast(__("Treino") + ": " + " • ".join(toast_parts) + " ♪")
+        show_affinity_gains(grants, prefix=__("Treino") + ": ")
 
     config.after_load_callbacks.append(sync_training_points)
+
+    def resume_bgm_after_load():
+        """Saves feitos antes de a faixa existir não guardam música: sem isto, a história seguiria muda."""
+        if dj_bgm_silenced:
+            return
+        dj_play_bgm(DJ_BGM_OFFICE if dj_active_session is None else DJ_BGM_CHALLENGE)
+
+    config.after_load_callbacks.append(resume_bgm_after_load)
 
     def complete_prologue():
         """Fim do Prólogo: libera o menu Desafios e entrega a este save os pontos de treino pendentes."""
@@ -339,6 +360,10 @@ init python:
             persistent.dj_mission_seen = with_seen(persistent.dj_mission_seen, challenge_id)
         else:
             mission_seen = with_seen(mission_seen, challenge_id)
+
+    def get_visible_notes():
+        """Notas que o Caderno mostra. O treino abre sem save: valem as notas que os desafios dele ensinam."""
+        return list_training_notes() if dj_training_active else unlocked_notes
 
     def unlock_note(note_id):
         if note_id not in unlocked_notes:

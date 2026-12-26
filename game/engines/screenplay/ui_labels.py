@@ -75,6 +75,18 @@ FIX_EXPECTED_CASE = "{case}: {expected}"
 FIX_EXPECTED_FUNCTION = "`{function}` → {cases}"
 EXPECTED_CASE_SEPARATOR = " · "
 
+# Mission Card footer: how the rank is earned ------------------------------------------
+RANK_RULE_NO_LIMIT = line(
+    pt_br="Rank S: sem usar dica. Dica 1 ou 2: Rank A. Dica 3: Rank B.",
+    en="Rank S: no hints. Hint 1 or 2: Rank A. Hint 3: Rank B.",
+    ja="ヒントなしでSランク。ヒント1か2でA、ヒント3でB。",
+)
+RANK_RULE_WITH_LIMIT = line(
+    pt_br="Rank S: sem usar dica e com até {limit} testes reprovados. Dica 1 ou 2: Rank A. Dica 3: Rank B.",
+    en="Rank S: no hints and up to {limit} failed tests. Hint 1 or 2: Rank A. Hint 3: Rank B.",
+    ja="ヒントなし、失敗{limit}回までならSランク。ヒント1か2でA、ヒント3でB。",
+)
+
 # Chapter end card: short challenge names, replay button and the Mastery tip ------------
 CHALLENGE_SHORT_NAMES: dict[str, LocalizedText] = {
     CHALLENGE_ID_CH00: line(pt_br="Filtro de Mochila", en="Backpack Filter", ja="バックパックフィルター"),

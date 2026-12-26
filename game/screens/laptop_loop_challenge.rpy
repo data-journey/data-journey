@@ -31,7 +31,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
     $ summary = session.total_summary()
     $ col_item, col_rarity, col_entered, col_expected, col_actual = DJ_LOOP_TABLE_COLUMNS
 
-    key "game_menu" action resolve_challenge_escape_action(session, "laptop_loop_challenge", is_replay)
+    key "game_menu" activate_sound DJ_SFX_CLICK action resolve_challenge_escape_action(session, "laptop_loop_challenge", is_replay)
 
     use dj_ide_window(session, active_lang, "laptop_loop_challenge", is_replay, _("▶ TESTAR LAÇO")):
         vbox:

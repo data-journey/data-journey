@@ -31,17 +31,17 @@ CH00_ALGO_ENTRY = GlossaryEntry(
     summary=line(
         pt_br=(
             "Um algoritmo é uma sequência exata de regras executadas de cima para baixo. No Filtro de Mochila, cada "
-            "item entra com sua etiqueta rarity, passa pelas condições IF / ELIF / ELSE (a primeira verdadeira "
+            "item entra com sua etiqueta rarity, passa pelas condições `if` / `elif` / `else` (a primeira verdadeira "
             "vence!) e sai com a ação LOCK_SSR, KEEP ou SELL."
         ),
         en=(
             "An algorithm is an exact sequence of rules executed top-to-bottom. In the Backpack Filter, each item "
-            "enters with its rarity label, passes through IF / ELIF / ELSE checks (first match wins!), and exits "
+            "enters with its rarity label, passes through `if` / `elif` / `else` checks (first match wins!), and exits "
             "with LOCK_SSR, KEEP, or SELL."
         ),
         ja=(
             "アルゴリズムとは、上から下へ順番に実行される明確なルールの列です。バックパックフィルターでは、"
-            "各アイテムの rarity を IF / ELIF / ELSE で判定し（最初に一致した条件が優先）、LOCK_SSR・KEEP・SELL "
+            "各アイテムの rarity を `if` / `elif` / `else` で判定し（最初に一致した条件が優先）、LOCK_SSR・KEEP・SELL "
             "のいずれかを出力します。"
         ),
     ),
@@ -104,15 +104,15 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             caption=line(
                 pt_br=(
                     'A etiqueta rarity diz a raridade: "C" comum, "R" raro, "SR" super raro, "SSR" lendário. '
-                    'O IF ("se") testa uma condição. Deu falso? Desce pro ELIF ("senão, se") ou pro ELSE ("senão").'
+                    'O `if` ("se") testa uma condição. Deu falso? Desce pro `elif` ("senão, se") ou `else` ("senão").'
                 ),
                 en=(
-                    'The rarity tag: "C" common, "R" rare, "SR" super rare, "SSR" legendary. IF checks a '
-                    'condition. False? Drop to ELIF ("else, if") or ELSE ("everything else").'
+                    'The rarity tag: "C" common, "R" rare, "SR" super rare, "SSR" legendary. `if` checks a '
+                    'condition. False? Drop to `elif` ("else, if") or `else` ("everything else").'
                 ),
                 ja=(
                     'rarity はレア度よ。"C" は普通、"R" はレア、"SR" はスーパーレア、"SSR" は伝説級。'
-                    "IF（もし）が条件を判定し、合わなければ ELIF（そうでなくて、もし）か ELSE（それ以外）に進むの。"
+                    "`if`（もし）が条件を判定し、違えば `elif`（そうでなくて、もし）か `else`（それ以外）に進むの。"
                 ),
             ),
             alt=line(
@@ -145,16 +145,16 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "História real — um dia eu coloquei ELSE no topo antes de checar SSR e quase apaguei a espada "
-                    "lendária do CEO! A primeira regra que bater vence; ELSE fica sempre no final."
+                    "História real: um dia eu coloquei o `else` antes de checar o SSR e quase apaguei a espada "
+                    "lendária do CEO! A primeira regra que bater vence; o `else` fica sempre no final."
                 ),
                 en=(
-                    "True story — I once put ELSE at the top before checking SSR and almost deleted the CEO's "
-                    "legendary sword! First matching rule wins, so ELSE always goes last."
+                    "True story — I once put `else` before checking SSR and almost deleted the CEO's "
+                    "legendary sword! First matching rule wins, so `else` always goes last."
                 ),
                 ja=(
-                    "実話なんだけど、昔 ELSE を一番上に置いて社長の伝説の剣を消しそうになったの！"
-                    "最初に一致したルールが勝つから、ELSE は必ず一番下に置こうね！"
+                    "実話なんだけど、昔 `else` をSSRのチェックより先に置いて社長の伝説の剣を消しそうになったの！"
+                    "最初に一致したルールが勝つから、`else` は必ず一番下に置こうね！"
                 ),
             ),
             alt=line(
@@ -188,14 +188,14 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             caption=line(
                 pt_br=(
                     'Regras finais: "SSR" recebe "LOCK_SSR" (trancar), "R" e "SR" recebem "KEEP" (guardar), e o '
-                    'resto (ELSE) recebe "SELL" (vender). Sem desculpas. Abre o notebook.'
+                    'resto (`else`) recebe "SELL" (vender). Sem desculpas. Abre o notebook.'
                 ),
                 en=(
                     'Final contract — "SSR" gets "LOCK_SSR", "R" and "SR" get "KEEP", and everything else '
-                    '(ELSE) gets "SELL". No excuses. Open the laptop.'
+                    '(`else`) gets "SELL". No excuses. Open the laptop.'
                 ),
                 ja=(
-                    '最終仕様よ。"SSR" は "LOCK_SSR"（ロック）、"R" と "SR" は "KEEP"（残す）、それ以外（ELSE）は '
+                    '最終仕様よ。"SSR" は "LOCK_SSR"（ロック）、"R" と "SR" は "KEEP"（残す）、それ以外（`else`）は '
                     '"SELL"（売る）。言い訳はなし。ノートPCを開きなさい。'
                 ),
             ),
@@ -229,22 +229,22 @@ CH00_LOOP_ENTRY = GlossaryEntry(
     ),
     summary=line(
         pt_br=(
-            "O `for item in items:` repete o bloco de dentro uma vez para cada item. Para somar, o total começa "
-            "antes do laço (`total = 0`), cresce dentro dele (`total += ...`) e é devolvido depois (`return total`). "
+            "O `for item in items:` repete o bloco de dentro uma vez para cada item. Para somar, um acumulador guarda "
+            "o placar: `score += coin` junta mais um valor ao que já tinha. "
             "Um `if` dentro do laço decide quem entra na soma."
         ),
         en=(
-            "`for item in items:` repeats the block inside it once for every item. To add things up, the total "
-            "starts before the loop (`total = 0`), grows inside it (`total += ...`) and is returned after it "
-            "(`return total`). An `if` inside the loop decides who counts."
+            "`for item in items:` repeats the block inside it once for every item. To add things up, an accumulator "
+            "keeps the score: `score += coin` adds one more value to what was there. "
+            "An `if` inside the loop decides who counts."
         ),
         ja=(
-            "`for item in items:` は中のブロックをアイテムごとに1回ずつ繰り返す。合計するときは、total "
-            "をループの前で始め（`total = 0`）、中で増やし（`total += ...`）、後で返す（`return total`）。"
+            "`for item in items:` は中のブロックをアイテムごとに1回ずつ繰り返す。合計するときは、累積変数がスコアを"
+            "覚えておく：`score += coin` で今までの値に1つ足す。"
             "ループの中の `if` が、誰を合計に入れるかを決める。"
         ),
     ),
-    key_syntax=("total = 0\nfor coin in coins:\n    if <condition>:\n        total += coin\nreturn total"),
+    key_syntax=("score = 0\nfor coin in coins:\n    if <condition>:\n        score += coin\nreturn score"),
     slides=(
         MangaPanelSlide(
             image_tag="manga ch00_p5_loop",
@@ -257,16 +257,16 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "`for item in items:` quer dizer 'para cada item da mochila'. O que tá recuado embaixo dele roda "
-                    "de novo, item por item!"
+                    "`for bag in bags:` quer dizer 'para cada mochila da fila'. O que tá recuado embaixo dele roda "
+                    "de novo, mochila por mochila!"
                 ),
                 en=(
-                    "`for item in items:` means 'for each item in the backpack'. Whatever is indented under it runs "
-                    "again, item by item!"
+                    "`for bag in bags:` means 'for each backpack in line'. Whatever is indented under it runs "
+                    "again, backpack by backpack!"
                 ),
                 ja=(
-                    "`for item in items:` は「バッグのアイテム1つずつに」って意味。下で字下げされた行が、"
-                    "アイテムごとにもう一度動くよ！"
+                    "`for bag in bags:` は「並んだバッグ1つずつに」って意味。下で字下げされた行が、"
+                    "バッグごとにもう一度動くよ！"
                 ),
             ),
             alt=line(
@@ -296,16 +296,16 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    '`total = 0` antes do laço. Dentro, `total += item["sell_gold"]` soma em cima do que já tinha. '
-                    "Rastro: 0 → 10 → 35."
+                    "Uma variável guarda o placar: `score = 0` antes de começar. `score += coin` quer dizer 'soma "
+                    "`coin` ao que já tinha'. Rastro: 0 → 10 → 35."
                 ),
                 en=(
-                    '`total = 0` before the loop. Inside, `total += item["sell_gold"]` adds on top of what was '
-                    "there. Trace: 0 → 10 → 35."
+                    "A variable keeps the score: `score = 0` before it starts. `score += coin` means 'add `coin` to "
+                    "what was there'. Trace: 0 → 10 → 35."
                 ),
                 ja=(
-                    'ループの前に `total = 0`。中で `total += item["sell_gold"]` が今までの値に足していく。流れ：0 '
-                    "→ 10 → 35。"
+                    "変数がスコアを覚えておく。始める前に `score = 0`。`score += coin` は「今までの分に "
+                    "`coin` を足す」。流れ：0 → 10 → 35。"
                 ),
             ),
             alt=line(
@@ -337,16 +337,16 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "Com o `total = 0` dentro do `for`, o placar zera a cada round. O `return` entrega o total e "
-                    "encerra a função: dentro do `for`, a luta acaba no primeiro item."
+                    "Tudo que tá dentro do `for` acontece de novo em cada round. Pergunta sempre: isso é pra repetir "
+                    "ou é uma vez só? E o `return` encerra a função na hora, mesmo no meio da luta!"
                 ),
                 en=(
-                    "Put `total = 0` inside the `for` and the score resets every round. `return` hands back the "
-                    "total and ends the function: inside the `for`, the fight ends on the first item."
+                    "Everything inside the `for` happens again every round. Always ask: should this repeat, or happen "
+                    "just once? And `return` ends the function on the spot, even mid-fight!"
                 ),
                 ja=(
-                    "`total = 0` を `for` の中に置くと、毎ラウンドでスコアがリセット。`return` は total を返して"
-                    "関数を終える命令。中に置くと、最初のアイテムで戦闘終了。"
+                    "`for` の中のことは毎ラウンドくり返される。「これは毎回？それとも1回だけ？」っていつも考えて！"
+                    "それと `return` は、戦闘の途中でもその場で関数を終わらせるよ！"
                 ),
             ),
             alt=line(
@@ -379,15 +379,15 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             caption=line(
                 pt_br=(
                     'Um `if` dentro do `for` decide quem entra na soma. `==` é "igual a", `!=` é "diferente de". '
-                    "Só os C. Abre o notebook."
+                    "Quem entra? Tá no pedido. Abre o notebook."
                 ),
                 en=(
                     'An `if` inside the `for` decides who gets into the sum. `==` means "equal to", `!=` means '
-                    '"different from". Only the C items. Open the notebook.'
+                    '"different from". Who gets in? Read the request. Open the notebook.'
                 ),
                 ja=(
                     "`for` の中の `if` が、誰を合計に入れるかを決める。`==` は「等しい」、`!=` は「等しくない」。"
-                    "Cだけよ。ノートPCを開いて。"
+                    "誰を入れるかは依頼に書いてある。ノートPCを開いて。"
                 ),
             ),
             alt=line(
@@ -435,9 +435,9 @@ CH00_TESTING_ENTRY = GlossaryEntry(
         ),
     ),
     key_syntax=(
-        "count_ssr(full_bag)    # expected 1, got 1 -> PASS\n"
-        "count_ssr(no_ssr_bag)  # expected 0, got 1 -> FAIL\n"
-        "count_ssr([])          # expected 0, got 0 -> PASS"
+        "double(2)   # expected 4, got 4   -> PASS\n"
+        "double(0)   # expected 0, got 0   -> PASS\n"
+        "double(-1)  # expected -2, got 2  -> FAIL"
     ),
     slides=(
         MangaPanelSlide(
@@ -517,16 +517,16 @@ CH00_TESTING_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "Esperava 0 e obteve 1? A condição deixou entrar quem não devia. Somou só o 1º item? Procura o "
-                    "que fez a função parar cedo."
+                    "Compara o Esperado com o Obtido. Veio a mais? Alguém entrou sem poder. Veio a menos? Alguém ficou "
+                    "de fora, ou a função parou antes da hora."
                 ),
                 en=(
-                    "Expected 0 and got 1? The condition let in the wrong item. Only added the 1st item? Look for "
-                    "what made the function stop early."
+                    "Compare Expected with Got. Too much? Something got in that shouldn't. Too little? Something was "
+                    "left out, or the function stopped early."
                 ),
                 ja=(
-                    "0のはずが1？条件が入れちゃいけないものを入れてる。最初のアイテムしか足されてない？"
-                    "関数を早く終わらせたものを探して。"
+                    "期待と結果を比べる。多すぎる？入れちゃいけないものが入ってる。少なすぎる？"
+                    "何かが漏れたか、関数が早く終わったのよ。"
                 ),
             ),
             alt=line(

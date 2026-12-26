@@ -2,7 +2,7 @@
 
 define config.name = _("Data Journey")
 define gui.show_name = True
-define config.version = "0.1.2-alpha"
+define config.version = "0.1.3-alpha"
 define config.window_icon = "gui/window_icon.png"
 
 define gui.about = _p("""
@@ -70,6 +70,13 @@ init python:
     build.classify("README.md", None)
     build.classify("game/fonts/README.md", None)
     build.classify("openspec/**", None)
+    build.classify("docs/**", None)
+    ## Gerados na raiz ao rodar o jogo e as ferramentas de QA
+    build.classify("ui-snapshots/**", None)
+    build.classify("log.txt", None)
+    build.classify("game/log.txt", None)
+    build.classify("errors.txt", None)
+    build.classify("traceback.txt", None)
     build.classify(".agents/**", None)
     build.classify("tests/**", None)
     build.classify("tools/**", None)

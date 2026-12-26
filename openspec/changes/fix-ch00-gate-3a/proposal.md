@@ -27,7 +27,7 @@ Ordem recomendada: D (decidir) → P → U → Q → A → Fechamento. Uma issue
 - **Congelamento de features (se D1 for aprovada):** nenhuma tela, desafio ou mecânica nova no Cap. 0 até o Gate 3B; só bugs, QA e Doc-Sync.
 - Escala tipográfica completa `DJ_TEXT_*`/`DJ_SPACE_*` (vai para o Backlog, depois do playtest, para não mexer em layout sem dados).
 - BGM/SFX, sprite `lia_blush`, tradução EN/JA das falas e voz JP (continuam na Fase 4B de `bootstrap-chapter-0-prototype`).
-- Moldura PixelNeko OS (`add-notebook-os-frame`), que segue estacionada e **não entra no M1**.
+- Moldura PixelNeko OS (`add-notebook-os-frame`), estacionada nesta proposta e **retomada em 2026-12-25 a pedido do criador**: entra no M1.
 
 ## Capacidades impactadas
 

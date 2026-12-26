@@ -1,6 +1,6 @@
 ## Menu "Desafios" (modo treino) — aberto pelo menu principal com Show("dj_training_menu").
-## Refaz desafios fora da história: grava o melhor Rank em persistent e paga até +2 com a mentora
-## do desafio, entregues 1 vez por save, só depois do Prólogo (G3A-D4).
+## Refaz desafios fora da história: grava o melhor Rank em persistent. Só os treinos extras pagam (até +2
+## com a mentora do desafio), entregues 1 vez por save, só depois do Prólogo (G3A-D4).
 ## Lógica 100% em game/engines/progression/services/training.py (TrainingService); esta tela só lista e chama.
 
 define DJ_ZORDER_TRAINING_MENU = 110
@@ -43,10 +43,10 @@ screen dj_training_menu():
                 vbox:
                     spacing 6
                     text _("DESAFIOS • TREINO") font gui.name_text_font size 40 color DJ_INK
-                    text _("Refaça desafios fora da história e ganhe pontos com a mentora de cada um.") size 22 color DJ_INK_MUTED
+                    text _("Refaça desafios fora da história e suba de Rank.") size 22 color DJ_INK_MUTED
                 textbutton _("Voltar") style "dj_btn_editorial" yalign 0.0 action Hide("dj_training_menu")
 
-            text _("Cada desafio dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo.") size 20 color DJ_CYAN_DEEP
+            text _("Cada treino extra dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo.") size 20 color DJ_CYAN_DEEP
 
             add Solid(DJ_PAPER_BORDER) ysize 2
 
@@ -61,7 +61,8 @@ screen dj_training_menu():
                 $ row_rank = row[ENTRY_BEST_RANK]
                 $ row_mentor = row[ENTRY_MENTOR_ID]
                 $ row_mentor_name = get_mentor_display_name(row_mentor)
-                $ row_points = "+{}/+{}".format(row[ENTRY_POINTS_EARNED], row[ENTRY_MAX_POINTS])
+                ## Os desafios da história já pagaram na história: aqui só o Rank muda.
+                $ row_points = "+{}/+{}".format(row[ENTRY_POINTS_EARNED], row[ENTRY_MAX_POINTS]) if row[ENTRY_MAX_POINTS] else "—"
                 frame:
                     xfill True
                     ysize 76
@@ -106,4 +107,4 @@ screen dj_training_menu():
             if dj_training_last_rank:
                 text _("Último treino: RANK [dj_training_last_rank]") font gui.name_text_font size 22 color DJ_CYAN_DEEP
 
-    key "game_menu" action Hide("dj_training_menu")
+    key "game_menu" activate_sound DJ_SFX_CLICK action Hide("dj_training_menu")

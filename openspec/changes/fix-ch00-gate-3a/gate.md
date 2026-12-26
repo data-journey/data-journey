@@ -3,7 +3,7 @@
 **Fase atual:** 3 — Vertical Slice (Cap. 0 jogável de ponta a ponta com placeholders)
 **Gate em jogo:** Gate 3A → playtest cego (Gate 3B) — ver `.agents/skills/game-design-gdd/references/game-lifecycle.md`
 
-Este arquivo é a **definição de pronto única do Gate 3A**. As mudanças `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing` e `add-training-challenges-menu` citam este arquivo como evidência dos aceites manuais.
+Este arquivo é a **definição de pronto única do Gate 3A**. As mudanças `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing`, `add-training-challenges-menu` e `add-notebook-os-frame` citam este arquivo como evidência dos aceites manuais.
 
 Regras deste arquivo (validadas por `tools/openspec_check.py`):
 - Só marque `[x]` com **evidência:** preenchida. Caminhos em crase precisam existir no repositório.

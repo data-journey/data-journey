@@ -11,11 +11,9 @@ Regras deste arquivo (validadas por `tools/openspec_check.py`):
 
 ## Critérios de saída do Gate 3B (de `specs/ch00-m1-demo-release/spec.md`)
 - [ ] Gate 3A fechado em `fix-ch00-gate-3a` — evidência:
-- [ ] Playtest cego com 2–5 iniciantes registrado no `playtest-log.md` — evidência:
-- [ ] Conclusão: 4 de 5 terminam o Capítulo 0 sem desistir (cortes completos em `playtest-log.md`) — evidência:
-- [ ] Duração mediana de 15 a 25 minutos (trio até 12 min) — evidência:
-- [ ] Humor: 3 de 5 riem ou reagem bem a pelo menos 1 cena de Yara/Lia — evidência:
-- [ ] Interesse explícito em jogar o Capítulo 1 — evidência:
-- [ ] *Script freeze* declarado, com EN/JA e vozes JP integradas — evidência:
+- [ ] Playtest cego com 5 iniciantes registrado no `playtest-log.md` (menos de 5 é indício, não aprovação) — evidência:
+- [ ] Os 7 cortes do *Fun Risk* de `playtest-log.md` atingidos (conclusão, duração, humor, gancho, compreensão, clareza, clima) — evidência:
+- [ ] *Script freeze* declarado em PT-BR; a página da demo diz que a história EN/JA e as vozes chegam numa atualização — evidência:
+- [ ] Origem e licença de toda arte confirmadas no `CREDITS.md`, e uso de IA declarado na página — evidência:
 - [ ] Build empacotado jogado de ponta a ponta numa pasta limpa — evidência:
 - [ ] Aprovação do criador para publicar o M1 — evidência:

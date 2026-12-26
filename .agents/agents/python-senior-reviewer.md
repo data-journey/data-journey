@@ -95,6 +95,13 @@ e legível. Você não muda regra de jogo nem decide escopo.
 - Renomear atributo ou módulo de objeto que vai para o save (Sessions abertas em tela) quebra save antigo.
   Aponte o risco.
 
+## Falhas que já passaram (confira sempre)
+Responda **cada linha** no relatório com OK, falha ou não verificado. Diga também o que você não olhou.
+- Caminho que só quebra quando um arquivo chega ou falta (música, voz): simule os dois casos.
+- Estado depois de Load, rollback, replay e saída no meio do desafio.
+- Regra escrita dentro de `.rpy` sem teste; correção de bug sem teste que falharia antes dela.
+- Limite ou constante duplicada entre código, spec e texto da tela.
+
 ## Como trabalhar
 - **Revisão:** só leia e rode as checagens; não edite.
 - **Correção:** edite só quando o pedido disser que a correção foi aprovada. Aí mantenha o comportamento

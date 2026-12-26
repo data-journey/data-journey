@@ -109,9 +109,6 @@ translate japanese strings:
     old "Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda."
     new "PixelNeko Studiosのオープンハウスへようこそ！ヤラの抜き打ちロジックテストに挑み、リアと出会い、プログラミング未経験から『Starlight Chronicles』のインベントリを守り抜け。"
 
-    old "Rápido"
-    new "クイック"
-
     old "Pulando ►►"
     new "スキップ中 ►►"
 
@@ -467,11 +464,11 @@ translate japanese strings:
     old "DESAFIOS • TREINO"
     new "チャレンジ • トレーニング"
 
-    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
-    new "本編の外でチャレンジに再挑戦して、担当メンターとのポイントを稼ごう。"
+    old "Refaça desafios fora da história e suba de Rank."
+    new "本編の外でチャレンジに再挑戦して、ランクを上げよう。"
 
-    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo."
-    new "各チャレンジは最大+2ポイント、セーブごとに1回。プロローグを終えたセーブに反映。"
+    old "Cada treino extra dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo."
+    new "追加トレーニングは各最大+2ポイント、セーブごとに1回。プロローグを終えたセーブに反映。"
 
     old "Termine o Prólogo para liberar os desafios de treino."
     new "プロローグをクリアするとトレーニングが解放されます。"
@@ -581,3 +578,30 @@ translate japanese strings:
 
     old "Linha %(line_no)d editada: %(code)s. Ver outras versões"
     new "%(line_no)d行目、編集済み：%(code)s。別のバージョンを見る"
+
+    old "Rever dica [seen_tier]"
+    new "ヒント[seen_tier]をもう一度"
+
+    old "Confirmar: apagar suas mudanças e restaurar o código original"
+    new "確認：変更を消して元のコードに戻す"
+
+    old "Menu"
+    new "メニュー"
+
+    old "Abrir o menu do jogo: salvar e preferências"
+    new "ゲームメニューを開く：セーブと環境設定"
+
+    old "Sair sem entregar? O que você fez neste desafio será perdido."
+    new "提出せずに出る？このチャレンジで進めた分は消えます。"
+
+    old "%(passed)d de %(total)d testes passaram."
+    new "テスト%(total)d件中%(passed)d件が成功。"
+
+    old "Apagar o save do espaço %d"
+    new "スロット%dのセーブを削除"
+
+    old "Testar som"
+    new "音を試す"
+
+    old "Silenciar tudo: [mute_state!t]"
+    new "すべてミュート：[mute_state!t]"

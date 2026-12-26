@@ -26,6 +26,18 @@ AUDIO_DIR = "game/audio"
 AUDIO_SUFFIXES = (".ogg", ".opus", ".mp3", ".wav", ".flac")
 CREDITS_FILE = "CREDITS.md"
 
+## Telas sem print próprio: aparecem dentro de outra (`use`), são de sistema ou duram um instante.
+SNAPSHOT_PROBE_FILE = "tools/ui_snapshot_probe.rpy"
+SCREENS_WITHOUT_SNAPSHOT = ("notify", "input", "skip_indicator")
+## O probe fotografa estas sem citar o nome: desafios pelo registro (`screen_for_challenge`), HUD com o diálogo.
+SCREENS_SHOT_INDIRECTLY = ("laptop_challenge", "laptop_loop_challenge", "laptop_debug_challenge", "vn_hud")
+SCREEN_NAME_PATTERN = re.compile(r"^screen\s+(\w+)", re.M)
+USED_SCREEN_PATTERN = re.compile(r"^\s+use\s+(\w+)", re.M)
+
+## O que está na raiz e pode ir no pacote do jogador; o resto precisa de `build.classify(..., None)`.
+BUILD_OPTIONS_FILE = "game/options.rpy"
+SHIPPED_ROOT_ENTRIES = ("game", "CREDITS.md", "LICENSE", "icon.ico")
+
 ## `default` na coluna 0 é variável de store; `default` indentado dentro de `screen` é local da tela.
 STORE_DEFAULT_PATTERN = re.compile(r"^default\s+\S")
 RENPY_IMPORT_PATTERN = re.compile(r"^\s*(import\s+renpy\b|from\s+renpy\b)")
@@ -117,6 +129,41 @@ def uncredited_audio(audio_paths, credits_text):
     return [path for path in audio_paths if f"`{path}`" not in credits_text]
 
 
+def screens_without_snapshot(scripts_text, probe_text):
+    """Telas que o jogador vê e nenhum print cobre: defeito visual nelas passaria sem ninguém olhar."""
+    embedded = set(USED_SCREEN_PATTERN.findall(scripts_text)) | {*SCREENS_WITHOUT_SNAPSHOT, *SCREENS_SHOT_INDIRECTLY}
+    return [
+        name
+        for name in SCREEN_NAME_PATTERN.findall(scripts_text)
+        if name not in embedded and f'"{name}"' not in probe_text
+    ]
+
+
+def unclassified_root_entries(names, options_text):
+    """Arquivos e pastas da raiz que iriam no pacote do jogador por esquecimento."""
+    return [
+        name
+        for name in names
+        if name not in SHIPPED_ROOT_ENTRIES
+        and not name.startswith(".")
+        and f'build.classify("{name}", None)' not in options_text
+        and f'build.classify("{name}/**", None)' not in options_text
+    ]
+
+
+def _check_snapshots(repo_root, errors):
+    scripts_text = "\n".join(read_text(script) for script in game_scripts(repo_root))
+    missing = screens_without_snapshot(scripts_text, read_text(Path(repo_root) / SNAPSHOT_PROBE_FILE))
+    errors += [f"tela `{name}` sem print em {SNAPSHOT_PROBE_FILE}" for name in missing]
+
+
+def _check_package(repo_root, errors):
+    root = Path(repo_root)
+    names = sorted(entry.name for entry in root.iterdir())
+    unclassified = unclassified_root_entries(names, read_text(root / BUILD_OPTIONS_FILE))
+    errors += [f"{name}: iria no pacote do jogador; classifique em {BUILD_OPTIONS_FILE}" for name in unclassified]
+
+
 def _check_audio_credits(repo_root, errors):
     root = Path(repo_root)
     files = sorted(path for path in (root / AUDIO_DIR).rglob("*") if path.suffix.lower() in AUDIO_SUFFIXES)
@@ -185,4 +232,6 @@ def check(repo_root):
     _check_engines(repo_root, errors)
     _check_manga_panels(repo_root, errors)
     _check_audio_credits(repo_root, errors)
+    _check_snapshots(repo_root, errors)
+    _check_package(repo_root, errors)
     return CheckResult(errors, [])

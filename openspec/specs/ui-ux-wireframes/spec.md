@@ -206,7 +206,7 @@ Ao concluir o Prólogo (mesmo com os próximos capítulos ainda em desenvolvimen
    - **`► Rejogar: <nome do desafio>`** *(CTA primário; nomeia o desafio de Rank mais fraco e some quando todos estão em Rank S, deixando `Abrir Caderno` como CTA na largura toda)* → `Show(screen_for_challenge(alvo), challenge_id=alvo, is_replay=True)` (`zorder 115`), atualizando a tela final instantaneamente ao concluir (com anti-farm ativo);
    - **`Abrir Caderno`** → `Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=False)` (`zorder 120`);
    - **`Salvar Progresso`** → `ShowMenu("save")`;
-   - **`Voltar ao Menu Principal`** → único botão que executa `Return(True)` encerrando o capítulo (com `rollback` bloqueado na tela final).
+   - **`Voltar ao Menu Principal`** → único botão que encerra o capítulo, com `MainMenu()` (pede confirmação, para ninguém perder o que não salvou) (com `rollback` bloqueado na tela final).
 
 #### Scenario: Replay pela Tela Final atualiza Rank S ao vivo sem farm infinito
 - **GIVEN** que o jogador concluiu o Capítulo 0 com Rank B e está na tela `chapter_end_card`

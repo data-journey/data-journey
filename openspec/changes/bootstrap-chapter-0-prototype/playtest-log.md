@@ -6,7 +6,7 @@
 ---
 
 ## Critérios de Aprovação do *Fun Risk* (Gate 3B)
-Cortes fixados antes da 1ª sessão, para 5 pessoas. São uma proposta do Game Design Review de 2026-12-25; **falta o criador confirmar**.
+Cortes fixados antes da 1ª sessão, para 5 pessoas. Propostos no Game Design Review de 2026-12-25 e adotados em 2026-12-26, quando o criador autorizou aplicar as recomendações. Esta lista é a **fonte única**: `gate.md`, `game-concept` e o spec do M1 só apontam para cá.
 
 - [ ] **Conclusão:** 4 de 5 terminam o Capítulo 0 sem desistir
 - [ ] **Duração:** mediana entre 15 e 25 min, com o trio de desafios em até 12 min (soma dos 3 tempos de desafio do log, que incluem o Cartão de Missão; Guias Mangá e pontes ficam fora)
@@ -22,13 +22,13 @@ Com menos de 5 pessoas, o resultado é indício, não aprovação.
 
 ## Kit do Facilitador
 
-**Quem recrutar:** 5 pessoas (mínimo 2) que nunca programaram (nem planilha com fórmula avançada), de preferência que joguem ou gostem de anime. Quem já viu o jogo ou o roteiro não conta. Anote se a pessoa conhece jogos gacha: isso separa trava de vocabulário de trava de lógica.
+**Quem recrutar:** 5 pessoas (com 2 já dá para achar travas, mas não para aprovar) que nunca programaram (nem planilha com fórmula avançada), de preferência que joguem ou gostem de anime. Quem já viu o jogo ou o roteiro não conta. Anote se a pessoa conhece jogos gacha: isso separa trava de vocabulário de trava de lógica.
 
 **Antes:**
 1. Abra o projeto pelo Ren'Py Launcher. O log de tempo só existe em modo desenvolvedor, nunca no build empacotado.
 2. Faça 1 ensaio completo com alguém do projeto e confira se o arquivo apareceu em `playtest-logs/`.
 3. A cada pessoa, no Launcher: **Apagar dados persistentes**. Sem isso, o treino e os pontos de quem jogou antes passam para a próxima.
-4. Preferências no padrão, **Novo Jogo**. O build tem efeitos sonoros, mas ainda não tem música nem vozes: avise e confira se o som do computador está ligado. Peça licença para anotar.
+4. Preferências no padrão, **Novo Jogo**. O build tem efeitos e música provisória, mas ainda não tem vozes: avise e confira se o som do computador está ligado. Peça licença para anotar.
 5. Jogue numa sessão só: fechar e carregar um save interrompe o log de tempo.
 6. Diga só: "Jogue como se estivesse em casa e fale o que pensar. Não vou ajudar, mas nada do que você fizer está errado."
 
@@ -39,6 +39,7 @@ Com menos de 5 pessoas, o resultado é indício, não aprovação.
 | O que observar | Anote |
 | :--- | :--- |
 | Achou as linhas com ► sozinho? | tempo até o 1º clique |
+| Desafio 1 abre com o `else` no meio: percebeu que a ordem importa? | sozinho / depois do teste / só com dica |
 | Entendeu ▲ ▼ no desafio 1? | sim / tentou outra coisa |
 | Tentou clicar nos arquivos da esquerda? | sim / não |
 | Leu o terminal antes de mexer no código? | sim / não |
@@ -74,17 +75,52 @@ Com menos de 5 pessoas, o resultado é indício, não aprovação.
 
 ## Sessões Registradas
 
-| Testador | Perfil (Zero-Exp / Estudante / Dev) | Build (Alpha Placeholders / MVP Arte) | Concluiu? | Tempo Total | Tempo D1 / D2 / D3 | Rank Final (`S/A/B`) | Dicas D1 / D2 / D3 | Quer jogar Cap. 1? |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P01 | — | — | — | — | — | — | — | — |
-| P02 | — | — | — | — | — | — | — | — |
-| P03 | — | — | — | — | — | — | — | — |
+| Testador | Perfil (Zero-Exp / Estudante / Dev) | Build (Alpha Placeholders / MVP Arte) | Concluiu? | Tempo Total | Tempo D1 / D2 / D3 | Rank Final (`S/A/B`) | Dicas D1 / D2 / D3 | Quer jogar Cap. 1? | Nota geral (1–5) | Clareza D1 / D2 / D3 (1–5) | Compreensão 6a / 6b / 6c | Humor: riu ou reagiu bem? (cena) | Clima: o notebook quebrou a história? |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| P01 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| P02 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| P03 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| P04 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| P05 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ---
 
 ## Diário de Fricções & Reações
 
 ### P01 *(preencher após sessão)*
+- **Respostas abertas (perguntas 1 a 4):**
+- **Onde travou ou hesitou (> 10s):**
+- **Onde riu ou comentou positivamente:**
+- **Entendeu sem explicação externa: `IF / ELIF / ELSE` e `rarity`? O laço e o total? O que um teste prova?**
+- **Bugs ou incômodos visuais/áudio:**
+- **Ação corretiva decidida antes do *script freeze*:**
+
+### P02 *(preencher após sessão)*
+- **Respostas abertas (perguntas 1 a 4):**
+- **Onde travou ou hesitou (> 10s):**
+- **Onde riu ou comentou positivamente:**
+- **Entendeu sem explicação externa: `IF / ELIF / ELSE` e `rarity`? O laço e o total? O que um teste prova?**
+- **Bugs ou incômodos visuais/áudio:**
+- **Ação corretiva decidida antes do *script freeze*:**
+
+### P03 *(preencher após sessão)*
+- **Respostas abertas (perguntas 1 a 4):**
+- **Onde travou ou hesitou (> 10s):**
+- **Onde riu ou comentou positivamente:**
+- **Entendeu sem explicação externa: `IF / ELIF / ELSE` e `rarity`? O laço e o total? O que um teste prova?**
+- **Bugs ou incômodos visuais/áudio:**
+- **Ação corretiva decidida antes do *script freeze*:**
+
+### P04 *(preencher após sessão)*
+- **Respostas abertas (perguntas 1 a 4):**
+- **Onde travou ou hesitou (> 10s):**
+- **Onde riu ou comentou positivamente:**
+- **Entendeu sem explicação externa: `IF / ELIF / ELSE` e `rarity`? O laço e o total? O que um teste prova?**
+- **Bugs ou incômodos visuais/áudio:**
+- **Ação corretiva decidida antes do *script freeze*:**
+
+### P05 *(preencher após sessão)*
+- **Respostas abertas (perguntas 1 a 4):**
 - **Onde travou ou hesitou (> 10s):**
 - **Onde riu ou comentou positivamente:**
 - **Entendeu sem explicação externa: `IF / ELIF / ELSE` e `rarity`? O laço e o total? O que um teste prova?**
@@ -94,6 +130,6 @@ Com menos de 5 pessoas, o resultado é indício, não aprovação.
 ---
 
 ## Decisão de *Script Freeze*
-- **Status:** Pendente de playtest cego (2–5 iniciantes)
+- **Status:** Pendente de playtest cego (5 iniciantes)
 - **Data do freeze:** *(preencher após aplicar ajustes das sessões)*
 - **Próximo passo pós-freeze:** tradução EN/JA de `game/chapters/ch00_prologue.rpy` + clipes curtos de voz JP (VOICEVOX) + build empacotado via `python tools/build_bundle.py`.

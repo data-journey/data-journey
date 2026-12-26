@@ -77,7 +77,7 @@ SOUND_EFFECTS: dict[str, SoundEffect] = {
             Note(0.00, 0.20, 311.13, 293.66, decay=3.0, timbre=REED),
             Note(0.20, 0.45, 277.18, 196.00, decay=4.0, timbre=REED),
         ),
-        peak=0.38,
+        peak=0.25,
     ),
     # Dois bipes duplos, como notificação de monitoramento.
     "alert": SoundEffect(
@@ -96,7 +96,7 @@ SOUND_EFFECTS: dict[str, SoundEffect] = {
             Note(0.07, 0.30, 1661.22, decay=9.0),
             Note(0.14, 0.50, 1975.53, decay=7.0),
         ),
-        peak=0.32,
+        peak=0.40,
     ),
 }
 

@@ -1,5 +1,6 @@
 ## Música e efeitos sonoros: caminhos, volumes e os helpers que tocam cada um.
-## Música: basta colocar o .ogg no caminho abaixo; sem o arquivo, o jogo segue sem ela.
+## Música: trilhas provisórias de `python tools/make_bgm.py`; para trocar, ponha outro .ogg no mesmo caminho.
+## Sem o arquivo, aquele trecho fica em silêncio.
 ## Efeitos: gerados por `python tools/make_sfx.py`. Todo arquivo de áudio precisa estar no CREDITS.md.
 ## Spec: openspec/specs/manga-assets-pipeline/spec.md
 
@@ -25,9 +26,27 @@ define config.main_menu_music_fadein = DJ_BGM_FADE_SECONDS
 
 init python:
     def dj_play_bgm(track):
-        """Troca a música com fade. Se já é a que toca, ou se o arquivo não existe, deixa como está."""
-        if renpy.loadable(track):
-            renpy.music.play(track, if_changed=True, fadeout=DJ_BGM_FADE_SECONDS, fadein=DJ_BGM_FADE_SECONDS)
+        """Troca a música com fade. Sem o arquivo, silêncio: a faixa anterior não vaza para a cena errada."""
+        global dj_bgm_silenced
+        dj_bgm_silenced = False
+        if not renpy.loadable(track):
+            dj_stop_bgm()
+            return
+        renpy.music.play(track, if_changed=True, fadeout=DJ_BGM_FADE_SECONDS, fadein=DJ_BGM_FADE_SECONDS)
+
+    def dj_stop_bgm():
+        renpy.music.stop(fadeout=DJ_BGM_FADE_SECONDS)
+
+    def dj_silence_bgm():
+        """Silêncio de cena: fica no save, para o load não religar a música no meio dele."""
+        global dj_bgm_silenced
+        dj_bgm_silenced = True
+        dj_stop_bgm()
+
+    def dj_has_audio(folder):
+        """True se a pasta de áudio tem algum .ogg: controle de volume sem som por trás não aparece."""
+        prefix = "audio/{}/".format(folder)
+        return any(path.startswith(prefix) and path.endswith(".ogg") for path in renpy.list_files())
 
     def dj_play_sfx(effect):
         """Toca um efeito curto (o clique dos botões vem de `activate_sound`, nos estilos)."""
@@ -35,6 +54,7 @@ init python:
             renpy.sound.play(effect)
 
     def dj_run_challenge_tests(session, language):
-        """Roda os testes do desafio e toca acerto ou erro."""
+        """Roda os testes do desafio e toca acerto ou erro; com o leitor de tela ligado, também fala o placar."""
         result = session.run_tests(language)
         dj_play_sfx(DJ_SFX_PASS if result.passed else DJ_SFX_FAIL)
+        dj_announce_result(session, language)

@@ -6,9 +6,11 @@ Garantir por máquina que o fluxo de game dev (regras do `AGENTS.md`, Doc-Sync, 
 ## Requisitos
 
 ### Requirement: QA Gate num comando só
-`python tools/qa_gate.py` DEVE rodar, em ordem: espelhos `.claude/` x `.agents/`, regras de arquitetura (`tools/repo_rules.py`), tradução EN/JA (`tools/translation_check.py`), OpenSpec + Stage Gates (`tools/openspec_check.py`), **ruff** (lint + complexidade), `unittest` e `renpy lint` (SDK por `--sdk`, pela variável `RENPY_SDK` ou pelo `env.RENPY_SDK` de `.claude/settings.local.json`, nessa ordem; sem SDK o lint é **pulado**, nunca aprovado). `--fast` pula só o lint.
+`python tools/qa_gate.py` DEVE rodar, em ordem: espelhos `.claude/` x `.agents/`, regras de arquitetura (`tools/repo_rules.py`), tradução EN/JA (`tools/translation_check.py`), OpenSpec + Stage Gates (`tools/openspec_check.py`), processo de game dev (`tools/process_check.py`), **ruff** (lint + complexidade), `unittest` e `renpy lint` (SDK por `--sdk`, pela variável `RENPY_SDK` ou pelo `env.RENPY_SDK` de `.claude/settings.local.json`, nessa ordem; sem SDK o lint é **pulado**, nunca aprovado). `--fast` pula só o lint.
 
-Regras de arquitetura verificadas: `default` de store só em `game/state/`; cor hex só em `game/gui.rpy`; no máximo 1 `screen` por arquivo em `game/screens/`; motores sem `import renpy`; todo módulo de `game/engines/` importado por algum teste; tela `modal` com `key "game_menu"` e sem `K_ESCAPE`; painel do Guia Mangá até 700 KB.
+Regras de arquitetura verificadas: `default` de store só em `game/state/`; cor hex só em `game/gui.rpy`; no máximo 1 `screen` por arquivo em `game/screens/`; motores sem `import renpy`; todo módulo de `game/engines/` importado por algum teste; tela `modal` com `key "game_menu"` e sem `K_ESCAPE`; painel do Guia Mangá até 700 KB; tela que o jogador abre com print em `tools/ui_snapshot_probe.rpy`; pasta ou arquivo de desenvolvimento da raiz fora do pacote.
+
+Processo verificado: toda linha do MoSCoW tem situação, e "Entregue" cita um caminho que existe; Must/Should pendente aparece como **aviso** em todo QA Gate; todo risco tem dono e momento de checagem; a lista do agente `game-process-auditor` cobre as 12 áreas. O relatório do agente só vale depois de `python tools/process_check.py --report <arquivo>` responder "completo".
 
 Os testes incluem contraste (`tests/test_contrast.py`) e glifos por fonte (`tests/test_glyph_coverage.py`, com `fonttools`; sem ele, a parte das fontes é pulada e o gate avisa).
 
@@ -51,9 +53,9 @@ Toda mudança ativa DEVE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da 
 
 **Título do PR de release:** num PR `develop` → `main` com título fora do padrão (o GitHub sugere `Develop`), o CI troca o título para `chore(release): v<config.version>` antes de validar.
 
-**Release por tag:** uma tag `v<config.version>` (ex.: `v0.1.0-alpha`) num commit da `main` gera os pacotes `pc` (Windows + Linux, com o `.exe`) e `mac` e publica uma *GitHub Release* com os zips e notas geradas a partir dos PRs. O CI recusa a tag se ela não estiver na `main` ou se for diferente de `config.version` em `game/options.rpy`; versões com sufixo (`-alpha`, `-beta`, `-rc`) saem como pré-release. Arquivos de desenvolvimento (`openspec/`, `.agents/`, `.claude/`, `tests/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `dist/`) ficam fora do bundle via `build.classify` em `game/options.rpy`.
+**Release por tag:** uma tag `v<config.version>` (ex.: `v0.1.0-alpha`) num commit da `main` gera os pacotes `pc` (Windows + Linux, com o `.exe`) e `mac` e publica uma *GitHub Release* com os zips e notas geradas a partir dos PRs. O CI recusa a tag se ela não estiver na `main` ou se for diferente de `config.version` em `game/options.rpy`; versões com sufixo (`-alpha`, `-beta`, `-rc`) saem como pré-release. Arquivos de desenvolvimento (`openspec/`, `.agents/`, `.claude/`, `tests/`, `tools/`, `docs/`, `ui-snapshots/`, logs da raiz, `AGENTS.md`, `CLAUDE.md`, `dist/`) ficam fora do bundle via `build.classify` em `game/options.rpy`.
 
-**Trava do itch.io (`G3A-P1`):** antes de enviar, o job `itch` roda `python tools/openspec_check.py --gate-closed bootstrap-chapter-0-prototype`. Com o Gate 3B aberto (ou `gate.md` ausente/inválido) o envio é pulado com aviso no log e só a GitHub Release sai.
+**Trava do itch.io (`G3A-P1`):** antes de enviar, o job `itch` roda `python tools/openspec_check.py --gate-closed bootstrap-chapter-0-prototype`. Com o Gate 3B aberto (ou `gate.md` ausente/inválido) o envio é pulado com aviso no log e só a GitHub Release sai. Tag com sufixo (`-alpha`, `-beta`, `-rc`) nunca vai ao itch.io, mesmo com o gate fechado.
 
 **Envio ao itch.io:** depois da release, com o gate fechado, o job `itch` envia os mesmos zips com o `butler` para `samuel-aka-viana/data-journey`: `pc` no canal `windows-linux` e `mac` no canal `mac` (o nome do canal faz o itch.io marcar as plataformas), com `--userversion` = `config.version`. Precisa do secret `BUTLER_API_KEY` (chave de API do itch.io) no GitHub; sem ele o job só avisa e não falha. A página do jogo é criada uma vez à mão no itch.io.
 

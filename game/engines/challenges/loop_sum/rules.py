@@ -39,10 +39,11 @@ OP_ADD_GOLD = 'total += item["sell_gold"]'
 OP_ADD_ONE = "total += 1"
 OP_ASSIGN_GOLD = 'total = item["sell_gold"]'
 
+# Picker order: the right option changes place from slot to slot, so no fixed position solves the challenge.
 SLOT_OPTIONS: dict[str, tuple[str, ...]] = {
-    SLOT_TOTAL_INIT: (POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP),
-    SLOT_CONDITION: (COND_RARITY_C, COND_RARITY_SSR, COND_NOT_SSR),
-    SLOT_OPERATION: (OP_ADD_GOLD, OP_ADD_ONE, OP_ASSIGN_GOLD),
+    SLOT_TOTAL_INIT: (POSITION_INSIDE_LOOP, POSITION_BEFORE_LOOP),
+    SLOT_CONDITION: (COND_NOT_SSR, COND_RARITY_SSR, COND_RARITY_C),
+    SLOT_OPERATION: (OP_ADD_ONE, OP_ADD_GOLD, OP_ASSIGN_GOLD),
     SLOT_RETURN: (POSITION_AFTER_LOOP, POSITION_INSIDE_LOOP),
 }
 

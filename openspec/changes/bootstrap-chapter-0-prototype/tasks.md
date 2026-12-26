@@ -30,13 +30,15 @@
 ## Fase 4A — Capítulo 0 Jogável em PT-BR e QA Gate (Gate 3A — Specs: `ch00-prologue-script` + `ch00-qa-gate`)
 - [x] 4.1 Placeholders padronizados criados em `game/images/placeholders.rpy` (2 cenários, 6 expressões Yara, 5 expressões Lia e 4 painéis Guia Mangá).
 - [x] 4.2 Escrever o roteiro completo de `game/chapters/ch00_prologue.rpy` em PT-BR conforme `specs/ch00-prologue-script/spec.md` (4 batidas de `beat-sheet.md` + pausa navegável de encerramento + revisão obrigatória *Anti-AI-Slop* da skill `storytelling-dialogue`).
-- [ ] 4.3 Executar QA Gate completo conforme `specs/ch00-qa-gate/spec.md`: `unittest` + `renpy lint` + checklist manual `QA-01` a `QA-10` no Ren'Py Launcher.
+- [ ] 4.3 Executar QA Gate completo conforme `specs/ch00-qa-gate/spec.md`: `unittest` + `renpy lint` + checklist manual `QA-01` a `QA-10` no Ren'Py Launcher. (dono: agente (QA Gate) + criador (teste manual))
   - *Fix parcial:* `ch00_rank` tem um único `default` (ainda `"B"` em `game/chapters/ch00_prologue.rpy`; mover para `game/state/` com `RANK_B` em GAP-A6). Revalidar Save/Load e rollback em volta do desafio.
   - *Bloqueada por:* `openspec/changes/fix-ch00-session1-gaps/` (issues GAP-A1..E5 da auditoria da Sessão 1) e `openspec/changes/fix-ch00-gate-3a/` (auditoria do ciclo de vida de 2026-12-25: checklist QA-01..10 e `gate.md` único do Gate 3A).
 
 ## Fase 4B — Polimento de Demo Pública M1 (Gate 3B — Spec: `specs/ch00-m1-demo-release/spec.md`)
-- [ ] 4.4a Adicionar BGM/SFX livres de direitos, registrados em `CREDITS.md`.
+- [ ] 4.4a Adicionar BGM/SFX livres de direitos, registrados em `CREDITS.md`. (dono: criador)
   - Feito em 2026-12-26: 5 efeitos (`tools/make_sfx.py`), ligação de efeitos e música (`game/sound.rpy`) e checagem do `CREDITS.md` no QA Gate.
-  - Falta: o criador escolher `office_slice_of_life.ogg` e `challenge_focus.ogg` e aprovar os sons de ouvido.
-- [ ] 4.4b Rodar o playtest cego (2–5 iniciantes) com o kit de `playtest-log.md`, validando as métricas do *Fun Risk* (`game-concept/spec.md`).
-- [ ] 4.5 Após congelamento do roteiro (*script freeze*): traduzir `ch00_prologue.rpy` para EN e JA, adicionar clipes curtos de voz JP (VOICEVOX com créditos em `CREDITS.md`) e testar build empacotado fora do ambiente dev antes de publicar o **M1 no itch.io**.
+  - Músicas provisórias geradas por `tools/make_bgm.py` (loop sem emenda, −17 a −18 LUFS).
+  - Falta: o criador aprovar músicas e efeitos de ouvido, ou trocar as faixas.
+- [ ] 4.4b Rodar o playtest cego (5 iniciantes) com o kit de `playtest-log.md`, validando as métricas do *Fun Risk* (`game-concept/spec.md`). (dono: criador)
+- [ ] 4.5a Depois do playtest: *script freeze* em PT-BR, build empacotado jogado de ponta a ponta numa pasta limpa e **M1 no itch.io**. (dono: agente (QA Gate) + criador (teste manual))
+- [ ] 4.5b Atualização depois do M1: traduzir `ch00_prologue.rpy` para EN e JA e adicionar clipes curtos de voz JP (VOICEVOX com créditos em `CREDITS.md`). (dono: agente, com OK do criador)

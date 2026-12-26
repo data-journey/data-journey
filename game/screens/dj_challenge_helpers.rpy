@@ -7,7 +7,7 @@ define DJ_ZORDER_LAPTOP_CHALLENGE = 115
 define DJ_TRAINING_LEFT = False
 
 init python:
-    from engines.challenges.shared.code_display import CodeColors, highlight_code_line, inline_code_markup
+    from engines.challenges.shared.code_display import CodeColors, escape_renpy_text, highlight_code_line, inline_code_markup
     from engines.core.contracts import MIN_HINT_TIER, NO_HINT, PENDING_MARK, ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
     from engines.core.mentor_panel import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
     from engines.core.mentors import MENTOR_YARA, SCAFFOLD_HINT_TIER
@@ -66,19 +66,23 @@ init python:
         """Rosa para a Yara, dourado para a Lia (mesma regra da tela 1)."""
         return DJ_PINK if mentor_id == MENTOR_YARA else DJ_GOLD
 
-    def resolve_challenge_close_action(screen_name, is_replay):
-        """Esc / clique direito num desafio: fecha o replay, sai do treino ou, na história, abre o menu do jogo."""
+    def resolve_challenge_close_action(session, screen_name, is_replay):
+        """Fecha o replay ou sai do treino (confirma se há algo a perder); na história, abre o menu do jogo."""
         if is_replay:
-            return Hide(screen_name)
-        if dj_training_active:
-            return Return(DJ_TRAINING_LEFT)
-        return DJ_OPEN_GAME_MENU
+            leave_action = Hide(screen_name)
+        elif dj_training_active:
+            leave_action = Return(DJ_TRAINING_LEFT)
+        else:
+            return DJ_OPEN_GAME_MENU
+        if not session.has_progress:
+            return leave_action
+        return Confirm(_("Sair sem entregar? O que você fez neste desafio será perdido."), leave_action)
 
     def resolve_challenge_escape_action(session, screen_name, is_replay):
         """Esc / clique direito: fecha primeiro o seletor de versões; só depois age sobre a tela."""
         if session.open_line_id is not None:
             return DJInvoke(session.close_line_picker)
-        return resolve_challenge_close_action(screen_name, is_replay)
+        return resolve_challenge_close_action(session, screen_name, is_replay)
 
     def format_hint_button_label(session):
         """Retorna rótulo honesto indicando próximo nível de dica e impacto no Rank B."""
@@ -89,6 +93,12 @@ init python:
         if session.max_hint_tier == SCAFFOLD_HINT_TIER:
             return _("Dica 3/3 (Rank B)")
         return _("Rever Dica 3/3")
+
+    def dj_announce_result(session, language):
+        """Leitor de tela: o foco continua em TESTAR, então o placar e a reação precisam ser falados."""
+        score = __("%(passed)d de %(total)d testes passaram.") % {"passed": session.results.passed_count, "total": session.results.case_count}
+        reaction = escape_renpy_text(session.mentor_panel.content(language)[2])
+        renpy.display.tts.speak(score + " " + reaction, translate=False)
 
     def format_status_parts(status, is_stale):
         """Retorna tripla (símbolo_MPLUS, token_EN_mono, cor) combinando ícone + cor."""

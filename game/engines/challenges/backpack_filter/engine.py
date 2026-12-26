@@ -10,6 +10,7 @@ from engines.challenges.backpack_filter.rules import (
     ERR_ELSE_BEFORE_IF,
     ERR_EMPTY_RULES,
     ERR_INVALID_RULE,
+    ERR_KEPT_ITEM_SOLD,
     ERR_SSR_NOT_LOCKED,
     ERR_SSR_SOLD,
     ERR_UNMATCHED_ITEM,
@@ -41,7 +42,7 @@ from engines.core.contracts import (
     resolve_localized,
 )
 from engines.core.mission_briefing import BriefingColumn
-from engines.data.datasets import ACTION_SELL, KEY_ITEM_ID, KEY_ITEM_NAME, KEY_RARITY, RARITY_SSR
+from engines.data.datasets import ACTION_KEEP, ACTION_SELL, KEY_ITEM_ID, KEY_ITEM_NAME, KEY_RARITY, RARITY_SSR
 from engines.screenplay.ui_labels import BRIEFING_HEADER_ACTION, FILTER_EXPECTED_SUMMARY
 
 Rule = dict[str, str]
@@ -64,7 +65,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         self.items: tuple[dict[str, Any], ...] = tuple(items) if items is not None else variant.items
 
     def default_submission(self) -> list[Rule]:
-        """Return the variant's flawed starter rules (Ch. 0: triggers SSR_SOLD, needs (R, SR) grouping)."""
+        """Return the variant's flawed starter rules (Ch. 0: ELSE in the middle, SSR sold, needs (R, SR) grouping)."""
         return [{RULE_CONDITION: condition, RULE_ACTION: action} for condition, action in self.variant.starter_rules]
 
     def briefing_column(self, language: str | None = DEFAULT_LANGUAGE) -> BriefingColumn:
@@ -106,6 +107,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
             return ERR_SSR_SOLD
         if rarity == RARITY_SSR:
             return ERR_SSR_NOT_LOCKED
+        if expected_action == ACTION_KEEP and actual_action == ACTION_SELL:
+            return ERR_KEPT_ITEM_SOLD
         return ERR_WRONG_ACTION
 
     def _normalize_rule(self, raw_rule: Any) -> Rule | None:

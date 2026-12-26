@@ -67,7 +67,21 @@ TRAINING_CHALLENGE_IDS: tuple[str, ...] = (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     CHALLENGE_ID_EXTRA_SR_STOCK,
 )
-DEFAULT_TRAINING = TrainingService(DEFAULT_REGISTRY, DEFAULT_MASTERY, TRAINING_CHALLENGE_IDS)
+# Only the extras pay: with the trio paying too, Yara could reach Rank 3 before Chapter 1.
+TRAINING_PAID_CHALLENGE_IDS: tuple[str, ...] = (CHALLENGE_ID_EXTRA_EVENT_FILTER, CHALLENGE_ID_EXTRA_SR_STOCK)
+DEFAULT_TRAINING = TrainingService(
+    DEFAULT_REGISTRY, DEFAULT_MASTERY, TRAINING_CHALLENGE_IDS, TRAINING_PAID_CHALLENGE_IDS
+)
+
+
+def list_training_notes(registry: ChallengeRegistry = DEFAULT_REGISTRY) -> tuple[str, ...]:
+    """Notebook notes taught by the training challenges, once each, in list order.
+
+    Training has no save open, so the save's unlocked notes are empty; it only opens after the
+    Prologue, when the player has already read all of these.
+    """
+    briefings = (registry.get(challenge_id).definition.briefing for challenge_id in TRAINING_CHALLENGE_IDS)
+    return tuple(dict.fromkeys(briefing.note_id for briefing in briefings if briefing and briefing.note_id))
 
 
 def screen_for_challenge(challenge_id: str, registry: ChallengeRegistry = DEFAULT_REGISTRY) -> str:

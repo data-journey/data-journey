@@ -35,6 +35,13 @@ screen dj_challenge_header(session, active_lang, screen_name, is_replay):
                     style "dj_btn_ide"
                     action Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=True)
 
+                ## A dica já lida sai da tela ao testar: rever não abre a próxima nem muda o Rank.
+                if session.can_review_hint:
+                    $ seen_tier = session.max_hint_tier
+                    textbutton _("Rever dica [seen_tier]"):
+                        style "dj_btn_ide"
+                        action DJInvoke(session.review_hint)
+
                 textbutton format_hint_button_label(session):
                     style hint_btn_style
                     sensitive session.can_request_hint
@@ -44,7 +51,7 @@ screen dj_challenge_header(session, active_lang, screen_name, is_replay):
                 if confirm_reset:
                     textbutton _("Restaurar original?"):
                         style "dj_btn_ide_danger"
-                        alt _("Restaurar código original")
+                        alt _("Confirmar: apagar suas mudanças e restaurar o código original")
                         action [DJInvoke(session.reset_draft), SetScreenVariable("confirm_reset", False)]
                     textbutton _("Cancelar"):
                         style "dj_btn_ide"
@@ -59,9 +66,15 @@ screen dj_challenge_header(session, active_lang, screen_name, is_replay):
                     textbutton _("Fechar ✕"):
                         style "dj_btn_ide"
                         alt _("Fechar replay do desafio")
-                        action resolve_challenge_close_action(screen_name, is_replay)
+                        action resolve_challenge_close_action(session, screen_name, is_replay)
                 elif dj_training_active:
                     textbutton _("Sair do treino ✕"):
                         style "dj_btn_ide"
                         alt _("Sair do desafio de treino sem salvar")
-                        action resolve_challenge_close_action(screen_name, is_replay)
+                        action resolve_challenge_close_action(session, screen_name, is_replay)
+                else:
+                    ## Na história não dá para fechar: o menu leva a Salvar e Preferências sem depender de Esc.
+                    textbutton _("Menu"):
+                        style "dj_btn_ide"
+                        alt _("Abrir o menu do jogo: salvar e preferências")
+                        action DJ_OPEN_GAME_MENU

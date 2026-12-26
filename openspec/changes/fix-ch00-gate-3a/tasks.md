@@ -7,7 +7,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 ## Grupo D — Decisões do criador (D1–D4 aprovadas em 2026-12-25)
 - [x] D1 `G3A-D1` Escopo do Cap. 0 congelado até o Gate 3B — (a), registrado em `game-concept` (Log de Decisões) **[docs]**
 - [x] D2 `G3A-D2` Releases antes do Gate 3B — (a) rótulo Alpha + trava, registrado em `ch00-m1-demo-release`; a trava no CI é a P1 **[docs]**
-- [ ] D2.1 Marcar a página do itch.io como "Alpha Playtest / Protótipo Técnico" (ação manual do criador) **[docs]**
+- [ ] D2.1 Marcar a página do itch.io como "Alpha Playtest / Protótipo Técnico" (ação manual do criador) **[docs]** (dono: criador)
 - [x] D3 `G3A-D3` Dourado SSR `#F5B82E` (escuro) / `#A16207` (papel) — `AGENTS.md`, `openspec/config.yaml`, `.agents/agents/ui-ux-designer.md` + espelhos **[docs]**
 - [x] D4 `G3A-D4` Pontos do treino só em saves que terminaram o Prólogo — decisão registrada em `training-challenges` **[docs]**
 - [x] D4.1 Implementar G3A-D4: `TrainingService` só entrega após o Prólogo + teste "Novo Jogo depois de treinar" **[eng][state]**
@@ -54,9 +54,25 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
   - Código: treino e replay listam só o arquivo aberto; `editor_layout.py` testado; `ui_snapshots` falha com 0 imagens; `find_change_dir` só aceita o nome exato; estilos, tokens e traduções sem uso removidos.
 - [x] N9 Segunda revisão de level design, com todas as respostas possíveis dos desafios e do treino simuladas **[eng][docs]**: no desafio 3 o `return` dentro do laço é diagnosticado antes da condição; dicas 2 e 3 e passo 4 mandam voltar as linhas certas à versão original; no desafio 1 a linha só mostra FAIL quando Obtido difere de Esperado; fala do `else` vale também para o meio; Faxina Pré-Evento começa com o SSR no topo. Falta: playtest com pessoas.
 
+- [x] N10 Auditoria do ciclo de vida de 2026-12-26 (produção, arte/som, história, game/level, UI/UX, código), corrigida a pedido do criador **[eng][screen][docs][ci]**:
+  - Desafios: o 1 abre com o `else` no meio; opções dos desafios 2 e do estoque SR sem posição fixa que resolva; erro próprio para "vendeu o que era para guardar"; Guias 2 e 3 sem a resposta no exemplo; `def`, `==`, `in` e `[]` explicados
+  - Telas: "Menu", "Rever dica" e aviso antes de perder o desafio; barras das Preferências estavam **invisíveis**; "Testar som", "Silenciar tudo"; colchetes duplicados no Cartão de Missão
+  - História: gancho da "outra metade"; retornos só aparecem para quem fez a escolha; música para na gafe
+  - Treino: só os 2 extras pagam; volumes dos efeitos aproximados; sem música, o jogo fica em silêncio
+  - Processo: agente `game-process-auditor` com lista fixa e `tools/process_check.py` no QA Gate
+
+- [x] N11 Primeira auditoria do `game-process-auditor` (42 itens: 27 OK, 12 falhas, 3 não verificados), corrigida **[eng][screen][docs][ci]**: Cartão do desafio 2 não entrega mais a dica 2; placar do desafio 3 some ao editar; silêncio da gafe sobrevive ao load; Lia com a própria voz no treino em japonês; retornos das escolhas 2 e 3; QA-02, donos das tarefas, situação dos riscos e da arte e campos do playtest atualizados. Seguem abertas: músicas e playtest real
+
+- [x] N12 Segunda auditoria (33 OK, 5 falhas, 4 não verificados): Caderno e cartão do extra SR não entregam mais a dica 2; testes para o placar do desafio 3 e o silêncio no load; estado dos assets cobrado pelo QA Gate **[eng][screen][docs][ci]**
+- [x] N13 Falhas que dava para fechar sem o criador **[eng][screen][docs][ci]**:
+  - Música: 2 trilhas provisórias por síntese (`tools/make_bgm.py`, `tests/test_make_bgm.py`)
+  - Saves entre versões: `from after_<id>` em todo Guia/desafio da história + `dj_resume_old_save` para saves antigos (`tests/test_save_labels.py`). Antes, sair do Guia ou do desafio com um save de outra versão quebrava o jogo
+  - Save, fechar e carregar em processos separados: 5 pontos na mesma versão e 4 em cada versão antiga, todos até o cartão final e com os pontos certos
+  - Leitor de tela: 504 controles em 57 telas × 3 idiomas têm nome falado; corrigido "músicabarra" e "silenciar principal". Falta ouvir com a voz real (QA manual)
+
 ## Backlog pós-playtest (Could Have)
-- [ ] B1 Escala `DJ_TEXT_*` / `DJ_SPACE_*` + regra em `repo_rules.py` (se `G3A-D5` = a)
+- [ ] B1 Escala `DJ_TEXT_*` / `DJ_SPACE_*` + regra em `repo_rules.py` (se `G3A-D5` = a) (dono: agente, com OK do criador)
 
 ## Fechamento
-- [ ] F1 Sessão única de QA manual (QA-01..10 + aceites pendentes de gaps, trio, briefing e treino) registrada em `gate.md`; marcar a tarefa 4.3 de `bootstrap-chapter-0-prototype`.
-- [ ] F2 `G3A-P7` Sincronizar as delta specs em `openspec/specs/` e arquivar `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing`, `add-training-challenges-menu` e esta mudança.
+- [ ] F1 Sessão única de QA manual (QA-01..10 + aceites pendentes de gaps, trio, briefing e treino) registrada em `gate.md`; marcar a tarefa 4.3 de `bootstrap-chapter-0-prototype`. (dono: criador)
+- [ ] F2 `G3A-P7` Sincronizar as delta specs em `openspec/specs/` e arquivar `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing`, `add-training-challenges-menu`, `add-notebook-os-frame` e esta mudança. (dono: agente, com OK do criador)

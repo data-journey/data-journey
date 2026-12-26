@@ -42,6 +42,10 @@ Conteúdo fechado pelo `level-design` em 2026-12-23 (proposta a validar no playt
 | **Maestria e replay** | `compute_mastery_rank(max_hint_tier, failed_attempts, 5)`: 0 dicas = S (A se > 5 testes reprovados), dica 1–2 = A, dica 3 = B. Replay usa `is_replay` + `apply_challenge_mastery` (só sobe Rank, sem pagar de novo). |
 
 #### Esqueleto fixo e slots
+> **Textos:** as falas e os enunciados citados aqui são o rascunho original. O texto que vale é o de `game/engines/screenplay/chapter_00.py`; não copie mudanças de fala para cá.
+
+> **Atualização 2026-12-26:** no desafio 1, o rascunho é `C → SELL`, `else → SELL`, `R → KEEP` (o `else` no meio engole o resto) e guardar/vender trocado tem erro próprio (`KEPT_ITEM_SOLD`). A ordem das opções varia por linha: nenhuma posição fixa resolve o desafio (`tests/test_challenge_fairness.py`). O Cartão de Missão mostra a regra do Rank antes de jogar.
+
 > **Atualização 2026-12-25 (vale sobre a interação descrita abaixo; chaves, opções e respostas não mudaram):** as 3 telas e o treino usam a mesma IDE (`dj_ide_window` + `dj_code_editor` + `dj_line_picker` + `dj_terminal_*`). Todo desafio se edita igual: clicar numa linha ► abre as versões dela ali mesmo. Saíram os ajustes S1–S4, as setas ◄ ►, as linhas-fantasma e as tags; o arquivo do desafio 3 é numerado de 1 a 13. Contrato: `CodeEditorSession` (`game/engines/core/code_editor.py`). Detalhes: `openspec/changes/add-notebook-os-frame/proposal.md`.
 
 O código aparece em fonte mono, só leitura, com 4 slots clicáveis. Slots de **posição** (S1, S4) mostram o bloco numa das duas posições; a posição vazia vira uma linha-fantasma tracejada (`· · ·`, sem texto de código) para o código não pular de lugar. Clicar no bloco ou na fantasma alterna a posição. Slots de **opção** (S2, S3) ciclam com `◄ ►`.
@@ -140,7 +144,7 @@ Falas (nenhum texto dos desafios leva o nome de quem fala; o painel mostra a men
 
 #### Título, enunciado e pré-teste
 - **Título** (≤ 28 caracteres, o chip "DESAFIO 2 DE 3" já diz o capítulo) — pt_br: "Quanto Rende a Venda?" · en: "How Much Does It Sell For?" · ja: "売ればいくら？"
-- **Enunciado** (igual a `game/engines/screenplay/chapter_00.py`; `/` = quebra de linha) — pt_br: 'O financeiro quer saber quanto ouro entra vendendo só os itens C da mochila. / Resultado certo: `sell_total(items)` devolve 35 (10 + 25). / A função já vem pronta, mas soma errado: clique nas linhas com ►, troque só as erradas e teste.' · en: 'Finance wants to know how much gold comes in from selling only the backpack's C items. / Right result: `sell_total(items)` returns 35 (10 + 25). / The function is already written but adds up wrong: click the ► lines, change only the wrong ones and test.' · ja: '経理が知りたいのは、バッグのCアイテムだけを売ったときのゴールド。 / 正解：`sell_total(items)` が 35（10 + 25）を返す。 / 関数はもうあるけど計算がおかしい。► の行をクリックして、間違っている行だけ直してテストしよう。'
+- **Enunciado:** ver `prompt` do desafio em `game/engines/screenplay/chapter_00.py` (3 idiomas).
 - **Pré-teste** (`lia` + `grin`) — pt_br: "Já deixei a função montada, do jeito que eu faria às três da manhã. Roda ▶ TESTAR LAÇO e acompanha o total item por item!" · en: "I already put the function together, the way I'd write it at 3 a.m. Hit ▶ TEST LOOP and follow the total item by item!" · ja: "リア：関数はもう組んでおいたよ、深夜3時の私が書くとこんな感じ。▶ テスト を押して、total をアイテムごとに追ってみて！"
 
 #### Escada de dicas
@@ -214,7 +218,7 @@ Opções por linha clicável (ordem de exibição; a 1ª é sempre a original):
 | `LINE_SELL_RETURN` | `        return total` (rótulo "dentro do `for`") · `    return total` (rótulo "depois do `for`") | depois do `for` | dentro do `for` → `RETURN_INSIDE_LOOP` |
 
 - Rótulos de posição: pt_br "dentro do `for`" / "depois do `for`"; en "inside the `for`" / "after the `for`"; ja "`for` の中" / "`for` のあと".
-- `default_submission()` = `{"LINE_COUNT_CONDITION": 0, "LINE_COUNT_STEP": 0, "LINE_SELL_CONDITION": 0, "LINE_SELL_RETURN": 0}` (índice da opção; `dict` de `str → int`, save-safe). Correto = `{1, 0, 0, 1}`.
+- `default_submission()` = `{"LINE_COUNT_CONDITION": 0, "LINE_COUNT_STEP": 0, "LINE_SELL_CONDITION": 0, "LINE_SELL_RETURN": 0}` no desenho original. No código são tokens, não índices (`dict` de `str → str`, save-safe): `STARTER_CHOICES` e `CORRECT_CHOICES` em `game/engines/challenges/fix_functions/rules.py`.
 - Combinação correta única: das 36 combinações, só ela passa nos 6 casos (verificado por simulação).
 - 2 bugs no total (1 de condição, 1 de laço); 2 linhas clicáveis já corretas (`LINE_COUNT_STEP`, `LINE_SELL_CONDITION`). Nenhum bug de sintaxe.
 
@@ -273,7 +277,7 @@ O motor devolve o erro da **primeira linha errada nesta ordem**: `LINE_COUNT_CON
 
 #### Título, enunciado e pré-teste
 - **Título** (≤ 28 caracteres) — pt_br: "O Código das 3 da Manhã" · en: "The 3 A.M. Code" · ja: "深夜3時のコード"
-- **Enunciado** (igual a `game/engines/screenplay/chapter_00.py`; `/` = quebra de linha) — pt_br: 'As duas funções do relatório da Lia têm bugs, e os testes mostram onde. / Resultado certo: `count_ssr` conta os SSR e `sell_total` soma o `sell_gold` dos C. Os 6 testes ficam verdes. / Clique numa linha ► para trocar o código. Só as linhas culpadas precisam mudar.' · en: 'Both functions in Lia's report have bugs, and the tests show where. / Right result: `count_ssr` counts the SSR items and `sell_total` adds up the `sell_gold` of the C items. All 6 tests go green. / Click a ► line to swap its code. Only the guilty lines need to change.' · ja: 'リアのレポートの関数2つにバグがある。どこかはテストが教えてくれる。 / 正解：`count_ssr` はSSRを数え、`sell_total` はCの `sell_gold` を合計する。6つのテストが全部緑に。 / ► の行をクリックしてコードを差し替えよう。直すのは犯人の行だけ。'
+- **Enunciado:** ver `prompt` do desafio em `game/engines/screenplay/chapter_00.py` (3 idiomas).
 - **Pré-teste** (`yara` + `smug`) — pt_br: "Esse é o relatório da Lia, do jeito que ela mandou. Clica em ▶ RODAR TESTES antes de mexer em qualquer linha." · en: "This is Lia's report, exactly as she sent it. Hit ▶ RUN TESTS before you touch a single line." · ja: "ヤラ：これがリアの送ってきたレポート、そのままよ。どの行を触る前にも、まず ▶ テストを実行。"
 
 #### Escada de dicas

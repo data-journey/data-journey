@@ -463,6 +463,14 @@ class TestFixFunctionsSession(unittest.TestCase):
         self.assertEqual(options[1].label, "after the for")
         self.assertIsNone(self.session.line_options(LINE_COUNT_STEP)[0].label)
 
+    def test_group_counter_is_cleared_by_an_untested_edit(self):
+        self.session.run_tests()
+        self.assertTrue(all(group.passed_text.isdigit() for group in self.session.test_groups()))
+        other = next(option for option in self.session.line_options(LINE_SELL_RETURN) if not option.is_current)
+        self.session.choose_line_option(LINE_SELL_RETURN, other.token)
+        for group in self.session.test_groups():
+            self.assertEqual((group.passed_text, group.is_done), (PENDING_MARK, False))
+
     def test_test_groups_pending_then_none_shown(self):
         groups = self.session.test_groups()
         self.assertEqual([group.total for group in groups], [3, 3])
@@ -532,8 +540,8 @@ class TestTrioRegistration(unittest.TestCase):
         self.assertEqual(screens, [SCREEN_LOGIC_BLOCKS, SCREEN_LOOP_BLOCKS, SCREEN_CODE_FIX])
 
     def test_positions_and_conditions_cover_spec(self):
-        self.assertEqual(SLOT_OPTIONS[SLOT_TOTAL_INIT], (POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP))
-        self.assertEqual(SLOT_OPTIONS[SLOT_RETURN], (POSITION_AFTER_LOOP, POSITION_INSIDE_LOOP))
+        self.assertCountEqual(SLOT_OPTIONS[SLOT_TOTAL_INIT], (POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP))
+        self.assertCountEqual(SLOT_OPTIONS[SLOT_RETURN], (POSITION_AFTER_LOOP, POSITION_INSIDE_LOOP))
 
 
 if __name__ == "__main__":

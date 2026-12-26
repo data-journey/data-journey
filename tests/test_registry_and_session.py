@@ -48,11 +48,13 @@ class TestRegistryAndSession(unittest.TestCase):
         with self.assertRaises(ValueError):
             session.build_completion_payload()
 
-        # Initial starter rules fail with SSR_SOLD and also misclassify SR (Twist!)
+        # The starter opens with the ELSE in the middle; moved down, it still sells the SSR and the SR (Twist!)
+        self.assertEqual(session.run_tests("pt_br").error_code, "ELSE_BEFORE_IF")
+        session.move_down(1)
         res = session.run_tests("pt_br")
         self.assertFalse(res.passed)
         self.assertEqual(res.error_code, "SSR_SOLD")
-        self.assertEqual(session.attempts, 1)
+        self.assertEqual(session.attempts, 2)
         self.assertTrue(session.mentor_panel.should_shake)
         sr_row = next(r for r in res.rows_preview if r.rarity == "SR")
         self.assertEqual(sr_row.status, "FAIL")
@@ -174,7 +176,8 @@ class TestRegistryAndSession(unittest.TestCase):
         for row in session.results.rows():
             self.assertEqual(session.results.row_anim(row), ROW_ANIM_NONE)
 
-        # Starter rules sell SSR (ssr_trash), fail SR (fail), and pass C/R (pass)
+        # With the ELSE last, the starter sells SSR (ssr_trash), fails SR (fail), and passes C/R (pass)
+        session.move_down(1)
         session.run_tests("pt_br")
         anims_by_rarity = {row.rarity: session.results.row_anim(row) for row in session.results.rows()}
         self.assertEqual(anims_by_rarity["SSR"], ROW_ANIM_SSR_TRASH)
@@ -192,7 +195,8 @@ class TestRegistryAndSession(unittest.TestCase):
         self.assertFalse(session.has_untested_edits)
         self.assertEqual(session.mentor_panel.tone, PANEL_TONE_NEUTRAL)
 
-        # Running starter rules triggers SSR_SOLD -> error tone
+        # With the ELSE last, the starter rules trigger SSR_SOLD -> error tone
+        session.move_down(1)
         session.run_tests("pt_br")
         self.assertEqual(session.mentor_panel.tone, PANEL_TONE_ERROR)
         self.assertFalse(session.has_structural_order_error)

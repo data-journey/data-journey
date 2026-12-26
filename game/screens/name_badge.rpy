@@ -54,9 +54,15 @@ screen name_badge():
 
                 text _("Cargo inicial: [role_display]") font gui.name_text_font size 22 color DJ_CYAN_DEEP yalign 0.5
 
-                textbutton _("Confirmar Crachá ✓"):
-                    style "dj_btn_primary"
-                    action Return(sanitize_player_name(draft_name))
+                hbox:
+                    spacing 14
+                    textbutton _("Menu"):
+                        style "dj_btn_editorial"
+                        alt _("Abrir o menu do jogo: salvar e preferências")
+                        action DJ_OPEN_GAME_MENU
+                    textbutton _("Confirmar Crachá ✓"):
+                        style "dj_btn_primary"
+                        action Return(sanitize_player_name(draft_name))
 
     ## O crachá é obrigatório: Esc / clique direito abrem o menu do jogo.
-    key "game_menu" action DJ_OPEN_GAME_MENU
+    key "game_menu" activate_sound DJ_SFX_CLICK action DJ_OPEN_GAME_MENU
