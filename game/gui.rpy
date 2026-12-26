@@ -3,7 +3,7 @@
 ##   Papel Mangá:   #FAF6EE / Sombreado #EFE7D8 / Borda #D4C7B2
 ##   Tinta Marinho: #1A233A / Muted #525B70
 ##   Acentos Escuro: Ciano #38BDF8 | Rosa #F472B6 | Ouro Âmbar #F5B82E
-##   Acentos Claro:  Ciano #0369A1 | Rosa #C81E68 | Ouro #A16207 (WCAG AA+)
+##   Acentos Claro:  Ciano #0369A1 | Rosa #C51D66 | Ouro #A16207 (WCAG AA+)
 ##   Notebook Dark: #161B26 / #1E2636 / Botões #273247 / Borda #3B4A66
 ##   Texto Claro:   #F1F5F9 | PASS #4ADE80 | FAIL #F87171
 
@@ -71,19 +71,20 @@ define DJ_FAIL = "#F87171"
 ## Acentos sobre Fundo Claro (Papel #FAF6EE / Branco #FFFFFF — WCAG AA+)
 define DJ_CYAN_DEEP = "#0369A1"
 define DJ_CYAN_PALE = "#E0F2FE"
-define DJ_PINK_DEEP = "#C81E68"
+define DJ_PINK_DEEP = "#C51D66"
 define DJ_PINK_PALE = "#FCE7F3"
 define DJ_GOLD_DEEP = "#A16207"
-define DJ_GOLD_PALE = "#FEF3C7"
+define DJ_GOLD_PALE = "#FEF8DD"
 define DJ_PASS_DEEP = "#15803D"
 define DJ_FAIL_DEEP = "#B91C1C"
 
 ## Superfícies do Modo IDE Escuro (Notebook & Menus de Sistema)
 define DJ_DARK_BG = "#161B26"
 define DJ_DARK_SURFACE = "#1E2636"
+define DJ_TERMINAL_BG = "#11151E"
 define DJ_DARK_ELEVATED = "#273247"
-define DJ_DARK_HOVER = "#32415C"
-define DJ_DARK_SELECTED = "#223A59"
+define DJ_DARK_HOVER = "#2A374E"
+define DJ_DARK_SELECTED = "#203754"
 define DJ_DARK_BORDER = "#3B4A66"
 define DJ_DARK_DISABLED_BG = "#1A2230AA"
 define DJ_LIGHT_TEXT = "#F1F5F9"
@@ -124,6 +125,31 @@ define DJ_PLACEHOLDER_LIA_EXCITED = "#3F3420E6"
 define DJ_PLACEHOLDER_LIA_GRIN = "#223A4AE6"
 define DJ_PLACEHOLDER_LIA_PANIC = "#4B232AE6"
 define DJ_PLACEHOLDER_LIA_EXPLAINING = "#24364BE6"
+
+## Janela do NekoCode nas telas de desafio (px). O corpo ocupa o que sobra entre as barras.
+define DJ_IDE_TITLE_HEIGHT = 44
+define DJ_IDE_TOOLBAR_HEIGHT = 60
+define DJ_IDE_README_HEIGHT = 126
+define DJ_IDE_TASKBAR_HEIGHT = 40
+define DJ_IDE_BODY_HEIGHT = 1080 - DJ_IDE_TITLE_HEIGHT - DJ_IDE_TOOLBAR_HEIGHT - DJ_IDE_README_HEIGHT - DJ_IDE_TASKBAR_HEIGHT
+define DJ_IDE_EDITOR_WIDTH = 942
+define DJ_IDE_TERMINAL_HEIGHT = 494
+define DJ_STEPPER_HEIGHT = 48
+define DJ_OS_CLOCK = "14:20"
+
+## Colunas das tabelas (px). Cabeçalho, linhas e total leem a mesma tupla (G3A-U3).
+define DJ_TABLE_COLUMN_SPACING = 10
+## Desafio 1: item | rarity | esperado | obtido | status
+define DJ_FILTER_TABLE_COLUMNS = (296, 90, 144, 144, 170)
+## Desafio 2: item | rarity | entrou? | esperado | obtido | status
+define DJ_LOOP_TABLE_COLUMNS = (260, 76, 114, 130, 130, 140)
+## O rótulo "Total devolvido" ocupa as colunas antes de "esperado", com os vãos entre elas.
+define DJ_LOOP_TOTAL_LABEL_COLUMNS = 3
+define DJ_LOOP_TOTAL_LABEL_WIDTH = sum(DJ_LOOP_TABLE_COLUMNS[:DJ_LOOP_TOTAL_LABEL_COLUMNS]) + DJ_TABLE_COLUMN_SPACING * (DJ_LOOP_TOTAL_LABEL_COLUMNS - 1)
+## Desafio 3: entrada | esperado | obtido | status
+define DJ_DEBUG_TABLE_COLUMNS = (330, 150, 190, 140)
+## Menu Desafios: título | mentora | rank | pontos
+define DJ_TRAINING_LIST_COLUMNS = (590, 140, 110, 84)
 
 ## Cores padrão da GUI do Ren'Py
 define gui.accent_color = DJ_CYAN

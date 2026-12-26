@@ -8,6 +8,8 @@ Definir a estrutura padrão de cada episódio/capítulo de **Data Journey**, gar
 
 ## Requisitos
 
+> **Limite de painéis:** 3 a 5 telas valem por explicação (1 conceito), não pelo capítulo. O Cap. 0 repete as batidas 2 e 3 três vezes: 4 painéis e 1 desafio por conceito, 12 painéis no total, dentro de ~20 min. O playtest do Gate 3B diz se esse tamanho fica.
+
 ### Requirement: Loop Padrão em 4 Batidas por Capítulo
 
 Cada capítulo do jogo DEVE seguir um ciclo estruturado em 4 etapas claras para manter ritmo narrativo e retenção de aprendizado:

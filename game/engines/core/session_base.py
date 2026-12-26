@@ -125,7 +125,12 @@ class ChallengeSessionBase(ABC):
         return self.last_result
 
     def request_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str:
-        """Unlock the next progressive hint tier (up to MAX_HINT_TIER) and return its text."""
+        """Unlock the next progressive hint tier (up to MAX_HINT_TIER) and return its text.
+
+        Ignored after a passing test: the rank on screen would silently drop.
+        """
+        if not self.can_request_hint:
+            return ""
         if self.max_hint_tier < MAX_HINT_TIER:
             self.max_hint_tier += 1
         self.showing_hint = True
@@ -160,6 +165,11 @@ class ChallengeSessionBase(ABC):
     @property
     def can_complete(self) -> bool:
         return self.run_state is RunState.PASSED
+
+    @property
+    def can_request_hint(self) -> bool:
+        """Hints close once the draft passes (editing it again reopens them)."""
+        return not self.can_complete
 
     @property
     def failed_error_code(self) -> str | None:

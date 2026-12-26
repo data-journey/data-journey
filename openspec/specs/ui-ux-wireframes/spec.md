@@ -8,7 +8,45 @@ Documentar a arquitetura visual e o fluxo de navegação de todas as telas custo
 
 ## Requisitos
 
-> **Glifos:** rótulos de UI usam apenas símbolos cobertos pela `M PLUS 1p` (★ ♪ ▶ ◀ ▲ ▼ ► ◄ ✓ ✕ ✗ •); nada de emoji. `JetBrains Mono` só para identificadores técnicos em inglês (não tem kana/kanji nem ★ ♪).
+> **Glifos:** ver a tabela em "Tokens e Estilos". Só símbolos cobertos pela `M PLUS 1p`; nada de emoji. `JetBrains Mono` só para identificadores técnicos em inglês (não tem kana/kanji nem ★ ♪).
+
+### Requirement: Tokens e Estilos (`G3A-D5`)
+
+Cor, coluna, glifo e atalho têm uma fonte só. A escala tipográfica (`DJ_TEXT_*` / `DJ_SPACE_*`) fica para depois do playtest.
+
+- **Cores:** só constantes `DJ_*` de `game/gui.rpy`. Par texto/fundo ≥ 4,5:1 (≥ 3:1 só para negrito ≥ 24 px, marcado como tal), conferido por `tests/test_contrast.py`; par novo entra na lista do teste.
+- **Tabelas:** célula com `style "dj_cell"` e larguras nas tuplas `DJ_FILTER_TABLE_COLUMNS`, `DJ_LOOP_TABLE_COLUMNS`, `DJ_DEBUG_TABLE_COLUMNS` e `DJ_TRAINING_LIST_COLUMNS`. Cabeçalho, linhas e total leem a mesma tupla; largura total é somada, nunca digitada.
+- **Botões:** tamanho vem do estilo (`dj_btn_step`, `dj_btn_step_compact`, `dj_btn_primary`, `dj_btn_primary_compact`), não de propriedade avulsa.
+- **Fechar:** toda tela `modal` declara `key "game_menu"` (Esc e clique direito), nunca `K_ESCAPE`; `tools/repo_rules.py` barra. Tela que o jogador não pode fechar (crachá, desafio e Guia Mangá da história, card final) usa `DJ_OPEN_GAME_MENU`, para Salvar e Preferências continuarem à mão.
+
+| Glifo | Único significado |
+| :--- | :--- |
+| `►` / `◄` | ação clicável, avançar / voltar |
+| `▶` | executar os testes |
+| `●` | opção atual |
+| `▼` / `▲` | lista aberta; mover regra para baixo / cima |
+| `✓` / `✗` | passou ou confirmado / falhou |
+| `✕` | fechar |
+| `★` / `♪` | Rank e selo SSR / afinidade |
+| `•` | separador, pendente |
+
+`▶` só sai como texto porque `style default` usa `prefer_emoji False`. `tests/test_glyph_coverage.py` confere se cada caractere existe na fonte que o desenha.
+
+| `zorder` | Tela |
+| :--- | :--- |
+| 50 / 100 | HUD / menu rápido |
+| 105 | card final |
+| 110 | crachá, menu Desafios |
+| 115 / 118 | desafio / Cartão de Missão |
+| 120 / 130 | Caderno / Guia Mangá |
+| 140 / 150 / 200 | toast de afinidade / aviso / confirmação |
+
+#### Scenario: Tela modal nova
+- **GIVEN** uma tela nova com `modal True` e sem `key "game_menu"`
+- **WHEN** o QA Gate roda
+- **THEN** ele reprova, apontando o arquivo e a linha.
+
+---
 
 ### Requirement: HUD Estilo "RPG / Persona" Durante a Visual Novel
 
@@ -44,6 +82,8 @@ Durante as cenas normais de diálogo, o jogo DEVE exibir uma barra superior no *
 
 ### Requirement: Tela do "Notebook do Estagiário" (Layout Dividido de Desafios)
 
+> **Moldura em vigor (2026-12-25):** o Notebook é uma janela do NekoCode em tela cheia: barra de título, aba do arquivo + ferramentas, README (enunciado), editor à esquerda, terminal de testes e chat da mentora à direita, barra do PixelNeko OS embaixo. Medidas em `DJ_IDE_*`. O desenho abaixo registra só a divisão de conteúdo. Nada que pareça clicável pode ser enfeite.
+
 A tela modal `laptop_challenge` DEVE seguir um layout dividido padronizado que se adapta do Capítulo 0 (blocos clicáveis) até o Arco 6 (PySpark), preservando sempre o **Mini-Retrato Reativo da Mentora** no quadrante inferior direito:
 
 ```text
@@ -77,7 +117,7 @@ A tela modal `laptop_challenge` DEVE seguir um layout dividido padronizado que s
 
 ### Requirement: Tela de Explicação Estilo *Guia Mangá* (`manga_panel`)
 
-A tela de mentoria visual DEVE exibir os quadros explicativos de 3 a 5 páginas curtas sem sobrecarregar o jogador:
+A tela de mentoria visual DEVE exibir os quadros explicativos de 3 a 5 páginas curtas sem sobrecarregar o jogador. Cada quadro tem uma descrição (`alt`) nos 3 idiomas, lida pelo Self-Voicing:
 
 ```text
 +-------------------------------------------------------------------------+
@@ -158,17 +198,17 @@ O Menu Principal (`main_menu`) DEVE seguir a identidade editorial Mangá Moderno
 Ao concluir o Prólogo (mesmo com os próximos capítulos ainda em desenvolvimento), o jogo DEVE exibir uma tela modal cheia dedicada em estilo página final de volume de mangá (`zorder 105`, ocultando o HUD) sobre `pixelneko_lobby.png` com vinheta suave e `yara happy` + `lia excited` ancoradas à direita (`yalign 1.0`):
 1. **Selo honesto de Demo Concluída:** cabeçalho `FIM DA DEMO • CAPÍTULO 0 CONCLUÍDO`, título `"Nunca Venda Seu SSR!"`, nome do jogador e cargo conquistado (`Pré-Selecionado — Lógica Aprovada`).
 2. **Resumo Ao Vivo (nunca congelado por valor):**
-   - **Maestria Técnica:** lê `challenge_mastery` em tempo real exibindo Rank (`S / A / B`), selo `★ SELO SSR` (no Rank S) e gancho contextual de melhoria (incluindo aviso de `+1` afinidade restante quando o jogador concluiu em Rank B).
+   - **Maestria Técnica:** lê `challenge_mastery` em tempo real pelo `ChapterSummary` (`game/engines/progression/chapter_summary.py`), exibindo o Rank do capítulo (`S / A / B`), 1 linha por desafio (nome curto + Rank), selo `★ SELO SSR` (no Rank S) e uma dica do capítulo inteiro (com a afinidade restante só quando ainda há pontos a ganhar).
    - **Vínculos & Gancho do Cap. 1:** lê `affinity_points` ao vivo exibindo Yara e Lia com Rank `★X / 5`, barra de progresso e badge `♪ Bond Event 1 desbloqueado — disponível no Cap. 1` quando `rank >= 1`.
    - **Teaser do Capítulo 1:** prévia de *"Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"* + orientação para salvar o progresso.
 3. **4 Ações Diretas e Seguras (sem saída abrupta para o Menu Principal):**
-   - **`▶ Rejogar por Rank S`** *(CTA primário quando Rank < S; secundário quando já Rank S)* → `Show("laptop_challenge", challenge_id=..., is_replay=True)` (`zorder 115`), atualizando a tela final instantaneamente ao concluir (com anti-farm ativo);
+   - **`► Rejogar: <nome do desafio>`** *(CTA primário; nomeia o desafio de Rank mais fraco e some quando todos estão em Rank S, deixando `Abrir Caderno` como CTA na largura toda)* → `Show(screen_for_challenge(alvo), challenge_id=alvo, is_replay=True)` (`zorder 115`), atualizando a tela final instantaneamente ao concluir (com anti-farm ativo);
    - **`Abrir Caderno`** → `Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=False)` (`zorder 120`);
    - **`Salvar Progresso`** → `ShowMenu("save")`;
    - **`Voltar ao Menu Principal`** → único botão que executa `Return(True)` encerrando o capítulo (com `rollback` bloqueado na tela final).
 
 #### Scenario: Replay pela Tela Final atualiza Rank S ao vivo sem farm infinito
 - **GIVEN** que o jogador concluiu o Capítulo 0 com Rank B e está na tela `chapter_end_card`
-- **WHEN** clica em **▶ Rejogar por Rank S** e conclui o desafio sem dicas
-- **THEN** o replay fecha via `Hide("laptop_challenge")` mantendo a tela `chapter_end_card` aberta por baixo
+- **WHEN** clica em **► Rejogar: <desafio>** e conclui sem dicas o único desafio abaixo de S
+- **THEN** o replay fecha só a tela do desafio, mantendo a tela `chapter_end_card` aberta por baixo
 - **AND** o resumo da tela final atualiza imediatamente para `RANK S` + `★ SELO SSR` e reflete o `+1` de afinidade restante (respeitando o teto anti-farm `+2`).

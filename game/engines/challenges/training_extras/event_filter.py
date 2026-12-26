@@ -60,12 +60,15 @@ EXTRA_EVENT_FILTER_DEFINITION = ChallengeDefinition(
 )
 
 
+FILE_LABEL_EVENT_FILTER = "event_filter.py"
+
 EXTRA_EVENT_FILTER_VARIANT = FilterVariant(
     definition=EXTRA_EVENT_FILTER_DEFINITION,
     items=tuple(CH00_EVENT_BACKPACK_ITEMS),
     starter_rules=((COND_R_OR_SR, ACTION_KEEP), (COND_SSR, ACTION_LOCK_SSR), (COND_ELSE, ACTION_SELL)),
     feedback_messages={**CH00_FILTER_VARIANT.feedback_messages, **EVENT_FILTER.feedback},
     expected_by_rarity=EVENT_EXPECTED_BY_RARITY,
+    file_label=FILE_LABEL_EVENT_FILTER,
 )
 
 # Correct answer, shared with the tests (any SSR/SR order works; ELSE must close).

@@ -50,6 +50,7 @@ from engines.core.result_table import ResultTable
 from engines.core.run_state import RESULT_ON_SCREEN_STATES, RunState
 from engines.core.walkthrough import Walkthrough
 from engines.manga_guide.deck_session import MangaDeckSession, SlideView
+from engines.progression.chapter_summary import ChallengeLine, ChapterSummary
 from engines.registry import DEFAULT_REGISTRY
 from engines.screenplay.ui_labels import (
     BLOCKER_FAILING,
@@ -69,6 +70,8 @@ SAVED_CLASS_MODULES = {
     LoopSumSession: "engines.challenges.loop_sum.session",
     FixFunctionsSession: "engines.challenges.fix_functions.session",
     MangaDeckSession: "engines.manga_guide.deck_session",
+    ChapterSummary: "engines.progression.chapter_summary",
+    ChallengeLine: "engines.progression.chapter_summary",
     SlideView: "engines.manga_guide.deck_session",
     Walkthrough: "engines.core.walkthrough",
     MentorPanel: "engines.core.mentor_panel",

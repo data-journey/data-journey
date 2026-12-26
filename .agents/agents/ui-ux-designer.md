@@ -19,7 +19,7 @@ Você é a **Direção Sênior de UI/UX** do *Data Journey* (Ren'Py 8.x, PC-firs
    - O código real: `game/gui.rpy`, `game/screens.rpy`, `game/screens/*.rpy`.
 
 ## Sistema visual (não negociável)
-- **Paleta:** papel `#FAF6EE`, tinta `#1A233A`, ciano `#38BDF8` (ação/foco), rosa `#F472B6` (afinidade/marca), dourado SSR `#FACC15` (Rank S, SSR, estrelas), Notebook escuro `#161B26` / `#1E2636`, texto claro `#F1F5F9`, PASS `#4ADE80`, FAIL `#F87171`. Use as constantes `DJ_*` de `game/gui.rpy`, nunca hex solto.
+- **Paleta:** papel `#FAF6EE`, tinta `#1A233A`, ciano `#38BDF8` (ação/foco), rosa `#F472B6` (afinidade/marca), dourado SSR `#F5B82E` sobre escuro / `#A16207` sobre papel (Rank S, SSR, estrelas), Notebook escuro `#161B26` / `#1E2636`, texto claro `#F1F5F9`, PASS `#4ADE80`, FAIL `#F87171`. Use as constantes `DJ_*` de `game/gui.rpy`, nunca hex solto.
 - **Tipografia:** `M PLUS 1p` (Regular/Bold) para tudo, `JetBrains Mono` para código e tabelas (`game/fonts/`). Verifique se kana/kanji renderizam.
 - **Dois modos:** "momento história/mangá" (papel claro, traço de quadrinho) x "momento mão na massa" (Notebook escuro de IDE). A troca deve ser imediata e óbvia.
 

@@ -74,6 +74,22 @@ CH00_ALGO_ENTRY = GlossaryEntry(
                     "→ 出力（アクション）をきっちり渡すんだよ！"
                 ),
             ),
+            alt=line(
+                pt_br=(
+                    "Quadrinho em três partes: uma mochila cheia de itens entra numa máquina de engrenagens, que "
+                    "separa tudo em três saídas: um cofre trancado com a espada dourada, uma mochila com escudo "
+                    "e arco, e um saco de moedas."
+                ),
+                en=(
+                    "Three-part comic: a backpack full of items goes into a machine of gears, which sorts "
+                    "everything into three exits: a locked safe with the golden sword, a backpack with the "
+                    "shield and bow, and a bag of coins."
+                ),
+                ja=(
+                    "3コマの図。アイテムがいっぱいのバッグが歯車の機械に入り、3つの出口に分かれる。金の剣は鍵のかかった金庫、"
+                    "盾と弓はバッグ、残りはコインの袋へ。"
+                ),
+            ),
         ),
         MangaPanelSlide(
             image_tag="manga ch00_p2_if_else",
@@ -86,16 +102,33 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "Cada item chega com a etiqueta rarity: \"C\", \"R\", \"SR\" ou \"SSR\". O IF testa uma "
-                    "condição; se der falso, o fluxo desce para o próximo ELIF ou ELSE."
+                    'A etiqueta rarity diz a raridade: "C" comum, "R" raro, "SR" super raro, "SSR" lendário. '
+                    'O IF ("se") testa uma condição. Deu falso? Desce pro ELIF ("senão, se") ou pro ELSE ("senão").'
                 ),
                 en=(
-                    "Every item carries a rarity tag: \"C\", \"R\", \"SR\", or \"SSR\". IF checks a condition; if it "
-                    "is false, execution falls through to the next ELIF or ELSE."
+                    'The rarity tag: "C" common, "R" rare, "SR" super rare, "SSR" legendary. IF checks a '
+                    'condition. False? Drop to ELIF ("else, if") or ELSE ("everything else").'
                 ),
                 ja=(
-                    "各アイテムには rarity（\"C\"・\"R\"・\"SR\"・\"SSR\"）が付いているわ。IF が条件を判定し、"
-                    "合わなければ次の ELIF や ELSE に進むの。"
+                    'rarity はレア度よ。"C" は普通、"R" はレア、"SR" はスーパーレア、"SSR" は伝説級。'
+                    "IF（もし）が条件を判定し、合わなければ ELIF（そうでなくて、もし）か ELSE（それ以外）に進むの。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Um gato de óculos escuros examina com uma lupa a etiqueta de estrela da espada dourada, "
+                    "numa encruzilhada de três caminhos: o dourado leva ao cofre, o azul leva escudo e arco à "
+                    "mochila, e o de pedra leva o graveto e o slime às moedas."
+                ),
+                en=(
+                    "A cat in sunglasses checks the star tag on the golden sword with a magnifying glass, at a "
+                    "crossroads with three paths: the golden one leads to the safe, the blue one takes the "
+                    "shield and bow to the backpack, and the stone one takes the stick and the slime to the "
+                    "coins."
+                ),
+                ja=(
+                    "サングラスのネコが、虫めがねで金の剣の星のタグを調べている。道は3つに分かれ、金の道は金庫へ、青い道は盾と弓をバッグへ、"
+                    "石の道は棒とスライムをコインへ運ぶ。"
                 ),
             ),
         ),
@@ -122,6 +155,23 @@ CH00_ALGO_ENTRY = GlossaryEntry(
                     "最初に一致したルールが勝つから、ELSE は必ず一番下に置こうね！"
                 ),
             ),
+            alt=line(
+                pt_br=(
+                    "Dois quadros. No errado, marcado com X vermelho, todos os itens caem juntos num triturador, "
+                    "até a espada dourada, e o gato pula em desespero. No certo, com sinal verde, a máquina "
+                    "guarda a espada no cofre primeiro e só o graveto e o slime viram moedas."
+                ),
+                en=(
+                    "Two panels. In the wrong one, marked with a red X, every item falls into a shredder "
+                    "together, even the golden sword, and the cat leaps in despair. In the right one, with a "
+                    "green check, the machine puts the sword in the safe first and only the stick and the slime "
+                    "become coins."
+                ),
+                ja=(
+                    "2コマの比較。赤いバツのコマでは、金の剣まで全部がシュレッダーに落ち、ネコがあわてて飛びつく。緑のチェックのコマでは、"
+                    "機械がまず剣を金庫に入れ、棒とスライムだけがコインになる。"
+                ),
+            ),
         ),
         MangaPanelSlide(
             image_tag="manga ch00_p4_spec",
@@ -134,16 +184,32 @@ CH00_ALGO_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "Regras finais do filtro — \"SSR\" recebe \"LOCK_SSR\", \"R\" e \"SR\" recebem \"KEEP\", e o "
-                    "resto (ELSE) recebe \"SELL\". Sem desculpas. Abre o notebook."
+                    'Regras finais: "SSR" recebe "LOCK_SSR" (trancar), "R" e "SR" recebem "KEEP" (guardar), e o '
+                    'resto (ELSE) recebe "SELL" (vender). Sem desculpas. Abre o notebook.'
                 ),
                 en=(
-                    "Final contract — \"SSR\" gets \"LOCK_SSR\", \"R\" and \"SR\" get \"KEEP\", and everything else "
-                    "(ELSE) gets \"SELL\". No excuses. Open the laptop."
+                    'Final contract — "SSR" gets "LOCK_SSR", "R" and "SR" get "KEEP", and everything else '
+                    '(ELSE) gets "SELL". No excuses. Open the laptop.'
                 ),
                 ja=(
-                    "最終仕様よ。\"SSR\" は \"LOCK_SSR\"、\"R\" と \"SR\" は \"KEEP\"、それ以外（ELSE）は \"SELL\"。"
-                    "言い訳はなし。ノートPCを開きなさい。"
+                    '最終仕様よ。"SSR" は "LOCK_SSR"（ロック）、"R" と "SR" は "KEEP"（残す）、それ以外（ELSE）は '
+                    '"SELL"（売る）。言い訳はなし。ノートPCを開きなさい。'
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Quadro com três faixas, apresentado por um gato com prancheta: a espada dourada vai para um "
+                    "escudo com cadeado, o escudo azul e o arco vão para a mochila, e o graveto e o slime vão "
+                    "para o saco de moedas."
+                ),
+                en=(
+                    "Chart with three rows, presented by a cat with a clipboard: the golden sword goes to a "
+                    "shield with a padlock, the blue shield and the bow go to the backpack, and the stick and "
+                    "the slime go to the bag of coins."
+                ),
+                ja=(
+                    "クリップボードを持ったネコが紹介する3段の表。金の剣は南京錠つきの盾へ、青い盾と弓はバッグへ、"
+                    "棒とスライムはコインの袋へ。"
                 ),
             ),
         ),
@@ -175,13 +241,7 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             "ループの中の `if` が、誰を合計に入れるかを決める。"
         ),
     ),
-    key_syntax=(
-        "total = 0\n"
-        "for item in items:\n"
-        "    if <condition>:\n"
-        "        total += item[\"sell_gold\"]\n"
-        "return total"
-    ),
+    key_syntax=('total = 0\nfor item in items:\n    if <condition>:\n        total += item["sell_gold"]\nreturn total'),
     slides=(
         MangaPanelSlide(
             image_tag="manga ch00_p5_loop",
@@ -196,11 +256,21 @@ CH00_LOOP_ENTRY = GlossaryEntry(
                 pt_br=(
                     "Você escreve a conta uma vez e o `for item in items:` repete para cada item. Tipo auto-battle!"
                 ),
+                en=("You write the math once and `for item in items:` repeats it for every item. Like auto-battle!"),
+                ja=("計算は1回書くだけ。`for item in items:` がアイテムごとに繰り返してくれる。オートバトルみたいに！"),
+            ),
+            alt=line(
+                pt_br=(
+                    "Dois quadros. No primeiro, um gato aperta um botão azul com setas em círculo. No segundo, "
+                    "uma fila de mochilas passa por uma esteira, e a mesma máquina tira moedas de cada uma."
+                ),
                 en=(
-                    "You write the math once and `for item in items:` repeats it for every item. Like auto-battle!"
+                    "Two panels. In the first, a cat presses a blue button with circling arrows. In the second, "
+                    "a line of backpacks rides a conveyor belt, and the same machine takes coins out of each one."
                 ),
                 ja=(
-                    "計算は1回書くだけ。`for item in items:` がアイテムごとに繰り返してくれる。オートバトルみたいに！"
+                    "2コマ。1コマ目ではネコが、ぐるぐる矢印の青いボタンを押す。2コマ目ではバッグの列がベルトコンベアを流れ、"
+                    "同じ機械が1つずつコインを取り出す。"
                 ),
             ),
         ),
@@ -215,16 +285,32 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "`total = 0` antes do laço. Dentro, `total += item[\"sell_gold\"]` soma em cima do que já tinha. "
+                    '`total = 0` antes do laço. Dentro, `total += item["sell_gold"]` soma em cima do que já tinha. '
                     "Rastro: 0 → 10 → 35."
                 ),
                 en=(
-                    "`total = 0` before the loop. Inside, `total += item[\"sell_gold\"]` adds on top of what was "
+                    '`total = 0` before the loop. Inside, `total += item["sell_gold"]` adds on top of what was '
                     "there. Trace: 0 → 10 → 35."
                 ),
                 ja=(
-                    "ループの前に `total = 0`。中で `total += item[\"sell_gold\"]` が今までの値に足していく。流れ：0 "
+                    'ループの前に `total = 0`。中で `total += item["sell_gold"]` が今までの値に足していく。流れ：0 '
                     "→ 10 → 35。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Três quadros com um placar. Placar em 0: o gato segura um pote vazio. Placar em 10: o "
+                    "graveto vira moedas dentro do pote. Placar em 35: o slime soma mais moedas às que já "
+                    "estavam lá, e o gato comemora."
+                ),
+                en=(
+                    "Three panels with a scoreboard. At 0, the cat holds an empty jar. At 10, the stick turns "
+                    "into coins inside the jar. At 35, the slime adds more coins to the ones already there, and "
+                    "the cat celebrates."
+                ),
+                ja=(
+                    "スコアボードつきの3コマ。0では、ネコが空のびんを持つ。10では、棒がコインになってびんに入る。35では、"
+                    "スライムの分のコインがさらに加わり、ネコが大喜び。"
                 ),
             ),
         ),
@@ -239,16 +325,32 @@ CH00_LOOP_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "Com o `total = 0` dentro do `for`, o placar zera a cada round. Com o `return` dentro, a luta "
-                    "acaba no primeiro item."
+                    "Com o `total = 0` dentro do `for`, o placar zera a cada round. O `return` entrega o total e "
+                    "encerra a função: dentro do `for`, a luta acaba no primeiro item."
                 ),
                 en=(
-                    "Put `total = 0` inside the `for` and the score resets every round. Put the `return` inside and "
-                    "the fight ends on the first item."
+                    "Put `total = 0` inside the `for` and the score resets every round. `return` hands back the "
+                    "total and ends the function: inside the `for`, the fight ends on the first item."
                 ),
                 ja=(
-                    "`total = 0` を `for` の中に置くと、毎ラウンドでスコアがリセット。`return` を中に置くと、"
-                    "最初のアイテムで戦闘終了。"
+                    "`total = 0` を `for` の中に置くと、毎ラウンドでスコアがリセット。`return` は total を返して"
+                    "関数を終える命令。中に置くと、最初のアイテムで戦闘終了。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Dois erros, os dois marcados com X vermelho. No primeiro, uma roda gira, derrama o pote de "
+                    "moedas a cada volta e o placar mostra 0. No segundo, o gato sai pela porta com poucas "
+                    "moedas e deixa os outros itens esperando atrás da grade."
+                ),
+                en=(
+                    "Two mistakes, both marked with a red X. In the first, a wheel turns and spills the jar of "
+                    "coins on every lap, and the scoreboard shows 0. In the second, the cat leaves through the "
+                    "door with a few coins while the other items wait behind the bars."
+                ),
+                ja=(
+                    "赤いバツのついた2つの失敗例。1つ目は、車輪が回るたびにびんのコインがこぼれ、スコアは0のまま。2つ目は、"
+                    "ネコが少しのコインだけ持ってドアから出てしまい、残りのアイテムは柵の向こうで待っている。"
                 ),
             ),
         ),
@@ -262,11 +364,32 @@ CH00_LOOP_ENTRY = GlossaryEntry(
                 ja="門番",
             ),
             caption=line(
-                pt_br="Um `if` dentro do `for` decide quem entra na soma. Só os C. Abre o notebook.",
-                en=(
-                    "An `if` inside the `for` decides who gets into the sum. Only the C items. Open the notebook."
+                pt_br=(
+                    'Um `if` dentro do `for` decide quem entra na soma. `==` é "igual a", `!=` é "diferente de". '
+                    "Só os C. Abre o notebook."
                 ),
-                ja="`for` の中の `if` が、誰を合計に入れるかを決める。Cだけよ。ノートPCを開いて。",
+                en=(
+                    'An `if` inside the `for` decides who gets into the sum. `==` means "equal to", `!=` means '
+                    '"different from". Only the C items. Open the notebook.'
+                ),
+                ja=(
+                    "`for` の中の `if` が、誰を合計に入れるかを決める。`==` は「等しい」、`!=` は「等しくない」。"
+                    "Cだけよ。ノートPCを開いて。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Uma esteira leva espada, arco, escudo, graveto e slime até um gato porteiro. Ele levanta a "
+                    "cancela só para o graveto e o slime, que seguem até os potes de ouro."
+                ),
+                en=(
+                    "A conveyor belt carries the sword, bow, shield, stick and slime to a cat working the gate. "
+                    "It raises the bar only for the stick and the slime, which move on to the pots of gold."
+                ),
+                ja=(
+                    "ベルトコンベアが剣、弓、盾、棒、スライムを門番のネコのところへ運ぶ。ネコがバーを上げて通すのは棒とスライムだけで、"
+                    "その先には金貨のつぼがある。"
+                ),
             ),
         ),
     ),
@@ -297,25 +420,37 @@ CH00_TESTING_ENTRY = GlossaryEntry(
             "全部もう一度実行する。"
         ),
     ),
-    key_syntax=(
-        "assert count_ssr(full_bag) == 1\n"
-        "assert count_ssr(no_ssr_bag) == 0\n"
-        "assert count_ssr([]) == 0"
-    ),
+    key_syntax=("assert count_ssr(full_bag) == 1\nassert count_ssr(no_ssr_bag) == 0\nassert count_ssr([]) == 0"),
     slides=(
         MangaPanelSlide(
             image_tag="manga ch00_p9_test_case",
             mentor_id=MENTOR_YARA,
             mentor_expression=EXPR_SMUG,
             heading=line(
-                pt_br="\"Funcionou na minha máquina\"",
-                en="\"It worked on my machine\"",
+                pt_br='"Funcionou na minha máquina"',
+                en='"It worked on my machine"',
                 ja="「私のPCでは動いた」",
             ),
             caption=line(
                 pt_br="Um teste é a entrada conhecida mais o resultado esperado. Se o obtido bater, ✓.",
                 en="A test is a known input plus the expected result. If what you get matches, ✓.",
                 ja="テストとは、決まった入力と期待する結果。実際の値が一致したら ✓。",
+            ),
+            alt=line(
+                pt_br=(
+                    "Três quadros. A mochila entra numa máquina. Uma balança compara a estrela dourada que saiu "
+                    "com o molde azul da estrela esperada. As duas se equilibram, e o gato faz joinha ao lado de "
+                    "um sinal verde."
+                ),
+                en=(
+                    "Three panels. The backpack goes into a machine. A scale compares the golden star that came "
+                    "out with the blue outline of the expected star. They balance, and the cat gives a thumbs up "
+                    "next to a green check."
+                ),
+                ja=(
+                    "3コマ。バッグが機械に入る。天びんが、出てきた金の星と、期待する青い星の型を比べる。つり合ったので、"
+                    "ネコが緑のチェックの横で親指を立てる。"
+                ),
             ),
         ),
         MangaPanelSlide(
@@ -331,10 +466,24 @@ CH00_TESTING_ENTRY = GlossaryEntry(
                 pt_br=(
                     "Tem que testar casos diferentes (cheia, sem SSR, vazia), porque cada bug só aparece em alguns."
                 ),
-                en=(
-                    "You have to test different cases (full, no SSR, empty), because each bug only shows up in some."
-                ),
+                en=("You have to test different cases (full, no SSR, empty), because each bug only shows up in some."),
                 ja="別のケース（全部・SSRなし・空）も試さなきゃ。バグは一部のケースでしか出てこないから。",
+            ),
+            alt=line(
+                pt_br=(
+                    "Três mochilas de teste. A cheia tem sinal verde. A que veio sem a espada dourada tem X "
+                    "vermelho: um inseto mecânico dispara o alarme e o gato se assusta. A vazia, virada de "
+                    "cabeça para baixo, tem sinal verde."
+                ),
+                en=(
+                    "Three test backpacks. The full one has a green check. The one without the golden sword has "
+                    "a red X: a mechanical bug sets off the alarm and startles the cat. The empty one, turned "
+                    "upside down, has a green check."
+                ),
+                ja=(
+                    "テスト用のバッグが3つ。中身が全部あるバッグは緑のチェック。金の剣がないバッグは赤いバツで、機械の虫が警報を鳴らし、"
+                    "ネコがびっくり。さかさまにした空のバッグは緑のチェック。"
+                ),
             ),
         ),
         MangaPanelSlide(
@@ -348,15 +497,32 @@ CH00_TESTING_ENTRY = GlossaryEntry(
             ),
             caption=line(
                 pt_br=(
-                    "Obteve 0 quando esperava 1? A condição está errada. Somou só o 1º item? O `return` está dentro "
-                    "do `for`."
+                    "Esperava 0 e obteve 1? A condição deixou entrar quem não devia. Somou só o 1º item? Procura o "
+                    "que fez a função parar cedo."
                 ),
                 en=(
-                    "Got 0 when you expected 1? The condition is wrong. Only added the 1st item? The `return` is "
-                    "inside the `for`."
+                    "Expected 0 and got 1? The condition let in the wrong item. Only added the 1st item? Look for "
+                    "what made the function stop early."
                 ),
                 ja=(
-                    "1のはずが0？条件が間違ってる。最初のアイテムしか足されてない？`return` が `for` の中にある。"
+                    "0のはずが1？条件が入れちゃいけないものを入れてる。最初のアイテムしか足されてない？"
+                    "関数を早く終わらせたものを探して。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Dois quadros. No primeiro, um gato detetive segue com a lupa o rastro que sai de um cartão "
+                    "com X e chega a uma engrenagem quebrada. No segundo, ele aponta duas pistas: um arco "
+                    "riscado e alguém saindo por uma porta no meio de um ciclo."
+                ),
+                en=(
+                    "Two panels. In the first, a detective cat follows with a magnifying glass the trail from a "
+                    "card marked X to a broken gear. In the second, it points at two clues: a crossed-out bow "
+                    "and someone leaving through a door in the middle of a cycle."
+                ),
+                ja=(
+                    "2コマ。1コマ目では、探偵ネコが虫めがねで、バツのついたカードからこわれた歯車までの跡をたどる。2コマ目では、"
+                    "2つの手がかりを指さす。線で消された弓と、くり返しの途中でドアから出ていく人。"
                 ),
             ),
         ),
@@ -373,6 +539,22 @@ CH00_TESTING_ENTRY = GlossaryEntry(
                 pt_br="Muda só a linha culpada e roda tudo de novo. 6 verdes = pronto.",
                 en="Change only the guilty line and run everything again. 6 greens = done.",
                 ja="犯人の行だけ直して、全部もう一度実行。緑が6つで完成。",
+            ),
+            alt=line(
+                pt_br=(
+                    "Dois quadros. No primeiro, o gato troca com uma chave só a engrenagem vermelha da máquina; "
+                    "o resto fica como estava. No segundo, seis luzes verdes acendem no painel, e ele comemora "
+                    "com confete."
+                ),
+                en=(
+                    "Two panels. In the first, the cat uses a wrench to replace only the machine's red gear; "
+                    "everything else stays as it was. In the second, six green lights turn on across the panel, "
+                    "and it celebrates with confetti."
+                ),
+                ja=(
+                    "2コマ。1コマ目では、ネコがレンチで機械の赤い歯車だけを交換し、ほかはそのまま。2コマ目では、"
+                    "パネルの緑のランプが6つともり、紙ふぶきの中で大喜び。"
+                ),
             ),
         ),
     ),

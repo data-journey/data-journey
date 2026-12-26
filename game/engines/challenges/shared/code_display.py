@@ -7,7 +7,7 @@ challenge code is full of `item["rarity"]`. Every engine string that reaches a
 
 import re
 
-PYTHON_KEYWORDS: tuple[str, ...] = ("def", "for", "in", "if", "return")
+PYTHON_KEYWORDS: tuple[str, ...] = ("def", "for", "in", "if", "elif", "else", "return")
 
 _STRING_LITERAL = re.compile(r'("[^"]*")')
 _KEYWORD = re.compile(r"\b(" + "|".join(PYTHON_KEYWORDS) + r")\b")
@@ -19,15 +19,15 @@ def escape_renpy_text(text: str) -> str:
     return str(text).replace("[", "[[").replace("{", "{{")
 
 
-def highlight_code_line(line: str, keyword_color: str) -> str:
-    """Escape a code line and color its Python keywords (never inside string literals)."""
+def highlight_code_line(line: str, keyword_color: str, string_color: str | None = None) -> str:
+    """Escape a code line and color its Python keywords and, with `string_color`, its string literals."""
     parts = _STRING_LITERAL.split(str(line))
     rendered: list[str] = []
     for index, part in enumerate(parts):
         escaped = escape_renpy_text(part)
         is_string_literal = index % 2 == 1
         if is_string_literal:
-            rendered.append(escaped)
+            rendered.append(f"{{color={string_color}}}{escaped}{{/color}}" if string_color else escaped)
             continue
         rendered.append(_KEYWORD.sub(lambda match: f"{{color={keyword_color}}}{match.group(1)}{{/color}}", escaped))
     return "".join(rendered)

@@ -16,12 +16,25 @@ ENGINES_DIR = "game/engines"
 TESTS_DIR = "tests"
 PACKAGE_INIT = "__init__"
 MAX_SCREENS_PER_FILE = 1
+MANGA_PANELS_DIR = "game/images/manga_panels"
+BYTES_PER_KB = 1024
+## Orçamento por painel do Guia Mangá (G3A-A2); como comprimir: openspec/specs/manga-assets-pipeline/spec.md
+MAX_MANGA_PANEL_KB = 700
 
 ## `default` na coluna 0 é variável de store; `default` indentado dentro de `screen` é local da tela.
 STORE_DEFAULT_PATTERN = re.compile(r"^default\s+\S")
 RENPY_IMPORT_PATTERN = re.compile(r"^\s*(import\s+renpy\b|from\s+renpy\b)")
 SCREEN_PATTERN = re.compile(r"^screen\s+\w+")
 HEX_COLOR_PATTERN = re.compile(r"[\"']#[0-9A-Fa-f]{3,8}[\"']")
+## `alt` interpola via `substitute` fora do escopo da tela: `[var]` local dá NameError em Self-Voicing/testes.
+ALT_LOCAL_INTERP_PATTERN = re.compile(r"\balt\s+_\([^)]*\[[^\]]+\]")
+MODAL_PATTERN = re.compile(r"^    modal True\b")
+CLOSE_KEY = 'key "game_menu"'
+## `K_ESCAPE` ignora o clique direito e a remapeação do jogador (G3A-U5).
+RETURN_NONE = "Return(None)"
+FIXED_ESCAPE_KEY = '"K_ESCAPE"'
+## `DJ_MONO_FONT` (JetBrains Mono) não tem kana/kanji: texto traduzível `_()` precisa da fonte principal (GAP-A3).
+MONO_TRANSLATABLE_PATTERN = re.compile(r"\btext\s+_\([^)]*\).*\bfont\s+DJ_MONO_FONT\b")
 
 
 def find_store_defaults(text):
@@ -44,10 +57,68 @@ def find_hex_colors(text):
     return [number for number, line in enumerate(text.splitlines(), 1) if HEX_COLOR_PATTERN.search(line)]
 
 
+def find_unsafe_alt_interpolations(text):
+    """Linhas com `alt _("...[var]...")`, que quebram Self-Voicing/testes quando `var` é local da tela."""
+    return [number for number, line in enumerate(text.splitlines(), 1) if ALT_LOCAL_INTERP_PATTERN.search(line)]
+
+
+def find_mono_translatable_texts(text):
+    """Linhas com `text _("...") font DJ_MONO_FONT`, que viram `□□` em japonês (GAP-A3)."""
+    return [number for number, line in enumerate(text.splitlines(), 1) if MONO_TRANSLATABLE_PATTERN.search(line)]
+
+
+def find_modals_without_close_key(text):
+    """Linhas de `modal True` cuja tela não declara `key "game_menu"` (Esc e clique direito)."""
+    missing, modal_line = [], None
+    for number, line in enumerate(text.splitlines(), 1):
+        if SCREEN_PATTERN.match(line):
+            missing += [modal_line] if modal_line else []
+            modal_line = None
+        elif MODAL_PATTERN.match(line):
+            modal_line = number
+        elif CLOSE_KEY in line:
+            modal_line = None
+    return missing + ([modal_line] if modal_line else [])
+
+
+def find_fixed_escape_keys(text):
+    """Linhas que usam a tecla fixa `K_ESCAPE` em vez do atalho `game_menu`."""
+    return [number for number, line in enumerate(text.splitlines(), 1) if FIXED_ESCAPE_KEY in line]
+
+
+def find_return_none(text):
+    """Linhas com `Return(None)`: o Ren'Py devolve `True`, e quem chamou lê como sucesso (G3A, N1)."""
+    return [
+        number
+        for number, line in enumerate(text.splitlines(), 1)
+        if RETURN_NONE in line and not line.lstrip().startswith("#")
+    ]
+
+
 def engine_is_tested(module_name, test_sources):
     """True se algum arquivo de teste importa `engines.<module_name>` (caminho com pontos, ex.: `core.base`)."""
     import_pattern = re.compile(rf"\bengines\.{re.escape(module_name)}\b")
     return any(import_pattern.search(source) for source in test_sources)
+
+
+def oversized_panels(sizes_by_path):
+    """Caminhos de painéis acima do orçamento, a partir de {caminho: tamanho em bytes}."""
+    limit = MAX_MANGA_PANEL_KB * BYTES_PER_KB
+    return [path for path, size in sizes_by_path.items() if size > limit]
+
+
+def _check_manga_panels(repo_root, errors):
+    panels = sorted((Path(repo_root) / MANGA_PANELS_DIR).glob("*.png"))
+    sizes = {relative(panel, repo_root): panel.stat().st_size for panel in panels}
+    errors += [f"{path}: painel acima de {MAX_MANGA_PANEL_KB} KB (G3A-A2)" for path in oversized_panels(sizes)]
+
+
+def _check_modal_keys(path, text, errors):
+    errors += [
+        f'{path}:{line}: tela modal sem `key "game_menu"` (G3A-U5)' for line in find_modals_without_close_key(text)
+    ]
+    errors += [f'{path}:{line}: use `key "game_menu"`, não `K_ESCAPE`' for line in find_fixed_escape_keys(text)]
+    errors += [f"{path}:{line}: `Return(None)` devolve True; use um valor explícito" for line in find_return_none(text)]
 
 
 def _check_scripts(repo_root, errors):
@@ -62,6 +133,15 @@ def _check_scripts(repo_root, errors):
             ]
         if path.startswith(SCREENS_DIR + "/") and count_screens(text) > MAX_SCREENS_PER_FILE:
             errors.append(f"{path}: {count_screens(text)} telas no arquivo (máximo {MAX_SCREENS_PER_FILE})")
+        _check_modal_keys(path, text, errors)
+        errors += [
+            f"{path}:{line}: `alt` com `[var]` local quebra Self-Voicing/testes; use `__(...) % {{...}}`"
+            for line in find_unsafe_alt_interpolations(text)
+        ]
+        errors += [
+            f"{path}:{line}: texto traduzível `_()` com `DJ_MONO_FONT` quebra em japonês (GAP-A3)"
+            for line in find_mono_translatable_texts(text)
+        ]
 
 
 def _check_engines(repo_root, errors):
@@ -84,4 +164,5 @@ def check(repo_root):
     errors = []
     _check_scripts(repo_root, errors)
     _check_engines(repo_root, errors)
+    _check_manga_panels(repo_root, errors)
     return CheckResult(errors, [])

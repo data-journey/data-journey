@@ -71,10 +71,20 @@ Modern colored Japanese anime/manga Visual Novel illustration style inspired by 
 2. **`ch00_p2_if_else.png`:** Diagrama estilo quadrinho mangá de um pequeno guarda-costas chibi/gato pixelado numa encruzilhada com placas de raridade (`C`, `R`, `SR`, `SSR`) inspecionando uma etiqueta brilhante e apontando caminhos de bifurcação.
 3. **`ch00_p3_order.png`:** Quadrinho cômico estilo mangá em 2 painéis mostrando a ordem de cima para baixo: no topo, uma seta gigante de "lixo/venda" engolindo acidentalmente uma espada dourada lendária brilhante (alerta vermelho cômico `X`) vs. no painel correto a espada dourada sendo protegida primeiro no topo (selo verde `✓`).
 4. **`ch00_p4_spec.png`:** Infográfico limpo estilo página de Guia Mangá em 3 faixas organizadas de cima para baixo: (1) Espada Dourada Brilhante (`SSR`) → Cadeado Dourado (`LOCK_SSR`), (2) Escudo Azul + Arco Roxo (`R` / `SR`) → Mochila Segura (`KEEP`), (3) Graveto + Geleia Slime (`C` / `ELSE`) → Moedas de Ouro (`SELL`).
+5. **`ch00_p5_loop.png`:** Dois painéis horizontais: gato calico apertando botão circular ciano de loop/auto-battle (esq.) + esteira levando fileira de mochilas RPG por um arco mecânico que carimba moedas de ouro automaticamente (dir.), zero texto.
+6. **`ch00_p6_accumulator.png`:** Tira horizontal em 3 quadros com setas ciano e placar mecânico (`0` → `10` → `35`): pote vazio → graveto virando moedas (`10`) → geleia slime somando em cima (`35`) com o gato comemorando.
+7. **`ch00_p7_loop_trap.png`:** Dois painéis de alerta com selo vermelho `X`: roda de loop virando o pote de moedas a cada volta (`0`) vs. gato saindo pela porta com só 1 pilha enquanto os outros 4 itens ficam atrás da grade com `?`.
+8. **`ch00_p8_filter_sum.png`:** Gato calico de óculos escuros como porteiro da esteira levantando cancela `✓` deixando graveto e slime irem para o ouro, com cordão dourado de proteção para escudo, arco e espada SSR.
+9. **`ch00_p9_test_case.png`:** Fluxo em 3 quadros: mochila entrando na máquina de testes → balança comparando estrela obtida com molde esperado → selo verde `✓` com o gato dando joinha.
+10. **`ch00_p10_edge_cases.png`:** 3 mochilas lado a lado: mochila completa (`✓`), mochila sem SSR disparando inseto mecânico/alarme vermelho com o gato assustado (`✗`), e mochila vazia virada de ponta-cabeça (`✓`).
+11. **`ch00_p11_read_failure.png`:** Gato detetive com lupa seguindo rastro do `✗` até engrenagem quebrada (esq.) e apontando as duas pistas visuais — arco riscado (condição errada) e porta dentro da engrenagem de loop (`return` cedo) (dir.).
+12. **`ch00_p12_minimal_fix.png`:** Gato trocando com chave inglesa apenas 1 engrenagem vermelha rachada na máquina intacta (esq.) + painel comemorativo 2×3 com 6 luzes verdes `✓` e confete (dir.).
 
 ---
 
 ## 5. Adaptação Pronta para NovelAI (V3 / V4 Anime — Formato de Tags)
+
+> **Só alternativa:** os 12 painéis do Cap. 0 que estão no jogo vieram do Nano Banana, com as descrições da seção 4 (ver `CREDITS.md`). As tags abaixo ficam prontas caso a ferramenta mude.
 
 > **Consistência de Personagens no NovelAI:** anexar `tools/masters/yara_master.jpg` ou `tools/masters/lia_master.jpg` em **Character Reference** (NAI V4.5) ou **Vibe Transfer** (`Strength 0.55–0.65`, `Info Extracted 0.85`).
 > **Resoluções sugeridas:** Sprites `832x1216` (Portrait) · Cenários & Guia Mangá `1344x768` ou `1216x832` (Landscape 16:9).

@@ -57,3 +57,6 @@ screen name_badge():
                 textbutton _("Confirmar Crachá ✓"):
                     style "dj_btn_primary"
                     action Return(sanitize_player_name(draft_name))
+
+    ## O crachá é obrigatório: Esc / clique direito abrem o menu do jogo.
+    key "game_menu" action DJ_OPEN_GAME_MENU

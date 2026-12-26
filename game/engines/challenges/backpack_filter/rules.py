@@ -33,6 +33,10 @@ ERR_UNMATCHED_ITEM = "UNMATCHED_ITEM"
 ERR_WRONG_ACTION = "WRONG_ACTION"
 
 
+FILTER_FUNCTION_SIGNATURE = "def filter_item(rarity):"
+ELSE_CODE = "else"
+DEFAULT_FILTER_FILE_LABEL = "bag_filter.py"
+
 VALID_CONDITIONS: tuple[str, ...] = (
     COND_SSR,
     COND_SR,

@@ -26,10 +26,11 @@ Antes de abrir a Demo M1 para testadores externos:
 Seguindo `game-lifecycle.md` e `openspec/specs/game-concept/spec.md`, a validação do Capítulo 0 DEVE distinguir claramente o teste estrutural (placeholders) da validação pública do *Fun Risk*:
 - **Playtest Alpha (Placeholders Geométricos):** pode ser feito com amigos/devs para validar fluxo, clareza da UI, dicas e ausência de bugs antes de investir em arte.
 - **Playtest Cego de Demo Pública M1 (2–5 iniciantes com zero contexto):** para medir de verdade humor, empatia por Yara/Lia e *Fun Risk*, a build M1 no **itch.io** DEVE incluir pelo menos **1 set visual mínimo reconhecível** (sprites MVP de Yara e Lia + 2 cenários + 4 diagramas visuais do Guia Mangá), **ou** ser rotulada explicitamente na página como **Protótipo Técnico / Alpha Playtest**.
+- **Trava de publicação (aprovada em 2026-12-25, `G3A-D2`):** enquanto o Gate 3B estiver aberto, toda build no itch.io DEVE sair rotulada como **Alpha Playtest / Protótipo Técnico**, e o job `itch` do CI NÃO DEVE publicar no canal público (requisito `G3A-P1` de `fix-ch00-gate-3a`).
 - Observar sem intervir ou explicar comandos durante cada sessão e registrar as observações anonimizadas em `openspec/changes/bootstrap-chapter-0-prototype/playtest-log.md` (usando o template de `gdd-templates.md`).
 - **Critérios de aprovação do *Fun Risk*:**
   - ≥ 80% concluem o Capítulo 0 sem desistir;
-  - Duração total entre **10 e 15 minutos**;
+  - Duração total em torno de **~20 minutos** (trio de desafios, até ~10 min no Notebook);
   - Engajamento/risada em pelo menos 1 cena de Yara/Lia e interesse explícito em jogar o Capítulo 1.
 - Ajustar UI, dicas ou ritmo do texto com base nas observações antes de congelar o roteiro.
 

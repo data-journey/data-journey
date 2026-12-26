@@ -71,6 +71,8 @@ screen manga_panel(note_id=NOTE_ALGO_IF_ELSE, is_overlay=False):
                 ysize 592
                 background dj_bordered_box(DJ_PAPER, DJ_INK, border=4)
                 padding (8, 8)
+                ## Self-Voicing (tecla `v`) lê a descrição do quadro no idioma ativo (G3A-U7).
+                alt slide.alt_text
                 add slide.image_tag xalign 0.5 yalign 0.5 zoom 0.80
 
             ## Balão / Faixa de comentário da mentora em estilo mangá + navegação
@@ -108,7 +110,7 @@ screen manga_panel(note_id=NOTE_ALGO_IF_ELSE, is_overlay=False):
                                 xfill True
                                 spacing 6
                                 text mentor_display font gui.name_text_font size 25 color mentor_accent substitute False
-                                text slide.caption size 24 color DJ_INK substitute False
+                                text dj_message_markup(slide.caption) size 24 color DJ_INK
 
                         side "l r":
                             xfill True
@@ -122,25 +124,19 @@ screen manga_panel(note_id=NOTE_ALGO_IF_ELSE, is_overlay=False):
 
                             if not deck.is_last:
                                 textbutton _("Próximo ►"):
-                                    style "dj_btn_primary"
-                                    padding (22, 10)
-                                    text_size 22
+                                    style "dj_btn_primary_compact"
                                     action DJInvoke(deck.next_page)
                             elif is_overlay:
                                 textbutton _("Fechar Painel ✓"):
-                                    style "dj_btn_primary"
-                                    padding (22, 10)
-                                    text_size 22
+                                    style "dj_btn_primary_compact"
                                     action Hide("manga_panel")
                             else:
                                 textbutton _("Concluir Leitura ✓"):
-                                    style "dj_btn_primary"
-                                    padding (22, 10)
-                                    text_size 22
+                                    style "dj_btn_primary_compact"
                                     action Return(True)
 
-    if is_overlay:
-        key "K_ESCAPE" action Hide("manga_panel")
+    ## Na história a leitura não pode ser fechada: Esc / clique direito abrem o menu do jogo.
+    key "game_menu" action (Hide("manga_panel") if is_overlay else DJ_OPEN_GAME_MENU)
 
     ## Roda do mouse/PageUp não pode recriar a sessão e apagar o progresso (GAP-A2).
     key "rollback" action NullAction()

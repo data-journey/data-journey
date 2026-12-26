@@ -57,6 +57,37 @@ class MasteryService:
         """Highest affinity a single challenge can ever award (anti-farm cap shown in the UI)."""
         return max(MASTERY_AFFINITY_CAP.values())
 
+    def next_replay_target(
+        self,
+        challenge_mastery: dict[str, dict[str, object]],
+        challenge_ids: Iterable[str],
+    ) -> str | None:
+        """Pick the challenge holding back a chapter's Rank S (weakest rank first, chapter order on ties).
+
+        None when nothing holds it back (every challenge is Rank S, or there is none). A challenge
+        with no record, or with an unknown rank, counts as B: same rule as `combine_mastery_ranks`.
+        """
+        rank_orders = {
+            challenge_id: MASTERY_ORDER.get(
+                str(challenge_mastery.get(challenge_id, {}).get(KEY_RANK, RANK_B)), MASTERY_ORDER[RANK_B]
+            )
+            for challenge_id in challenge_ids
+        }
+        below_s = [challenge_id for challenge_id, order in rank_orders.items() if order < MASTERY_ORDER[RANK_S]]
+        return min(below_s, key=rank_orders.__getitem__, default=None)
+
+    def remaining_chapter_affinity(
+        self,
+        challenge_mastery: dict[str, dict[str, object]],
+        affinity_challenge_ids: Iterable[str],
+    ) -> int:
+        """Total remaining affinity points still claimable across a chapter's affinity-bearing challenges."""
+        cap = self.max_challenge_affinity()
+        return sum(
+            max(0, cap - int(challenge_mastery.get(cid, {}).get(KEY_AFFINITY_AWARDED, 0)))
+            for cid in affinity_challenge_ids
+        )
+
     def apply_challenge_mastery(
         self,
         challenge_mastery: dict[str, dict[str, object]],

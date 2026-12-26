@@ -1,5 +1,7 @@
 # Wireframes de UI: Trio de Desafios do Notebook (Cap. 0)
 
+> **Moldura (2026-12-25):** as telas agora são a janela do NekoCode descrita em `openspec/changes/add-notebook-os-frame/proposal.md`. Medidas da moldura, cabeçalho e card da mentora valem de lá e das constantes `DJ_IDE_*` (`game/gui.rpy`). As tabelas dos 3 desafios mostram Esperado e depois Obtido; "Entrou?" mostra sim/não.
+
 > Desenho de UI das telas novas `laptop_loop_challenge` (desafio 2) e `laptop_debug_challenge` (desafio 3), e do indicador de progresso que também entra na tela 1 (`laptop_challenge`). Conteúdo (textos, opções, bugs, falas) vive em `spec.md`, do Level Designer. Este arquivo trata só de layout, estados e contrato tela ↔ Session.
 >
 > Base: resolução `1920x1080` (`gui.init(1920, 1080)` em `game/gui.rpy`). Medidas em px. Referência viva: `game/screens/laptop_challenge.rpy`.
@@ -21,7 +23,7 @@ As telas 2 e 3 copiam o **esqueleto exato** da tela 1, para que trocar de desafi
 | Tabela da direita | `frame` `ysize 494` `padding (24,20)` → miolo 930 de largura | **mesmos 494 px**, colunas próprias |
 | Card da mentora | preenche o resto da coluna direita (~305–340 px); retrato 140x210; `viewport` na fala; linha final com Maestria + botão de entrega | **igual, sem mudança** |
 | zorder | `DJ_ZORDER_LAPTOP_CHALLENGE = 115` | **o mesmo constante** (nunca há 2 telas de desafio abertas) |
-| Esc | fecha só no replay | igual (tela 3: antes fecha o seletor, seção 4.4) |
+| Esc / clique direito | fecha o replay, sai do treino; na história abre o menu do jogo | igual (tela 3: antes fecha o seletor, seção 4.4) |
 | Rollback | `key "rollback"`/`"rollforward"` → `NullAction()` | igual |
 
 **Orçamento vertical do corpo:** barra superior = 16 + 47 (linha de botões) + 10 + enunciado (32 por linha) + 16 = **121 px (1 linha) / 153 px (2 linhas)**. Corpo = 1032 − 16 − barra = **895 / 863 px**. Miolo da coluna esquerda (menos padding 18+18) = **859 / 827 px**. Todas as contas abaixo cabem em **827 px** (pior caso, enunciado com 2 linhas em PT-BR). ~~Enunciado com 3 linhas é proibido~~ **Revisto em 2026-12-23 (`add-challenge-mission-briefing`):** o enunciado passa a ter sempre 3 linhas (barra 185 px, miolo 795 px). O orçamento definitivo das colunas será refeito na moldura PixelNeko OS (`add-notebook-os-frame`, tarefa 1.1).
@@ -83,10 +85,10 @@ x=36                                                                            
 | |  8      return total                (S4)  | |  +--------------------------------------------+ |
 | +-------------------------------------------+ +--------------------------------------------------+
 | AJUSTES                                       | [retrato]  Yara                                   |
-| [S1] Onde nasce o total ◀ [dentro do laço] ▶  | [140x210]  "O total volta pra zero a cada     |
-| [S2] Condição           ◀ [item[..]=="SELL"] ▶|            item. Sobrou só o último."             |
-| [S3] Operação           ◀ [total += item[..]]▶|                                                   |
-| [S4] Saída do total     ◀ [depois do laço]  ▶ | Faltam testes passando          [ Entregar ✓ ]    |
+| [S1] Onde nasce o total ◄ [dentro do laço] ►  | [140x210]  "O total volta pra zero a cada     |
+| [S2] Condição           ◄ [item[..]=="SELL"] ►|            item. Sobrou só o último."             |
+| [S3] Operação           ◄ [total += item[..]] ►|                                                   |
+| [S4] Saída do total     ◄ [depois do laço]  ► | Faltam testes passando          [ Entregar ✓ ]    |
 | [            ▶ TESTAR LAÇO            ]       |                                  (desabilitado)   |
 +-----------------------------------------------+--------------------------------------------------+ y=1056
 ```
@@ -120,11 +122,11 @@ x=36                                                                            
 | :--- | :--- | :--- |
 | Tag `S1` | 56 | igual à tag do código |
 | Rótulo do slot | 200 | `session.slot_label(slot_id, lang)`, M PLUS 20, `DJ_MUTED_ON_DARK` |
-| `◀` | 48 | `dj_btn_step`, `alt _("Opção anterior: [slot_label]")` |
+| `◄` | 48 | `dj_btn_step_compact`, `alt _("Opção anterior: [slot_label]")` |
 | Valor | 414 (preenche) | `frame` `dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, 1)` `padding (14, 10)`; código em mono 22 ou texto localizado em M PLUS 21 (`is_code` decide a fonte) — `xalign 0.5` |
-| `▶` | 48 | `dj_btn_step`, `alt _("Próxima opção: [slot_label]")` |
+| `►` | 48 | `dj_btn_step_compact`, `alt _("Próxima opção: [slot_label]")` |
 
-Alvos `◀ ▶`: 48x50 (≥ 44). Ciclar dá a volta (como na tela 1); com 2 opções, `◀` e `▶` fazem o mesmo, e isso é aceitável.
+Alvos `◄ ►`: 48x50 (≥ 44). Ciclar dá a volta (como na tela 1); com 2 opções, `◀` e `▶` fazem o mesmo, e isso é aceitável.
 
 ### 3.3 Coluna direita: rastro por item (miolo 930)
 
@@ -138,20 +140,20 @@ Mesmo `frame` de 494 px da tela 1.
 | 5 linhas de item | 5 x 44 (+8 entre) | `frame at row_tf`, fundo por status (`resolve_row_background` adaptado) |
 | Linha de total | 56 | `frame` `dj_accent_box(DJ_INK, DJ_DARK_BORDER, <cor do status>, 2, 6)` |
 
-Colunas (`hbox spacing 10`, `padding (18, 10, 12, 10)` como a tela 1):
+Colunas (`style "dj_cell"`, larguras em `DJ_LOOP_TABLE_COLUMNS` de `game/gui.rpy`; `hbox spacing 10`, `padding (18, 4, 12, 4)`):
 
 | Coluna | `xsize` | Fonte | Conteúdo |
 | :--- | :--- | :--- | :--- |
-| `_("Item")` | 250 | mono 20 | `item_name` |
-| `rarity` | 80 | mono 20 | `DJ_GOLD` se SSR, senão `DJ_CYAN` (igual tela 1) |
-| `_("Entrou?")` | 130 | M PLUS 20 | `✓` em `DJ_CYAN` (entrou no `if`) · `—` em `DJ_MUTED_ON_DARK` (não entrou) · vazio se não rodou |
+| `_("Item")` | 260 | mono 20 | `item_name` |
+| `rarity` | 76 | mono 20 | `DJ_GOLD` se SSR, senão `DJ_CYAN` (igual tela 1) |
+| `_("Entrou?")` | 114 | M PLUS 20 | `✓` em `DJ_CYAN` (entrou no `if`) · `—` em `DJ_MUTED_ON_DARK` (não entrou) · vazio se não rodou |
 | `_("Obtido")` | 130 | mono 20 | total **depois** desta volta do laço; `—` se não rodou |
 | `_("Esperado")` | 130 | mono 20 | total certo depois desta volta, `DJ_SOFT_ON_DARK` |
 | `_("Status")` | 140 | M PLUS + mono 20 | `✓ PASS` / `✗ FAIL` / `✗ SKIPPED` / `• PENDING` |
 
 - `✓` em "Entrou?" usa **ciano**, não verde: "entrou no if" não é "passou no teste".
 - **Laço que parou cedo** (`return` dentro do `for`): as linhas que não rodaram ficam com fundo `dj_bordered_box(DJ_DARK_BG, DJ_DARK_BORDER, 1)`, nome em `DJ_MUTED_ON_DARK`, "Obtido" = `—` e status `✗ SKIPPED` (cor `DJ_FAIL`). O jogador vê o laço "morrer" na 1ª linha.
-- **Linha de total** (o teste que decide): `_("TOTAL DEVOLVIDO")` ocupa as 3 primeiras colunas (250+80+130+20 = 480), e "obtido", "esperado" e status ficam **alinhados com as colunas** de cima. É a linha "Total obtido x Esperado" do pedido.
+- **Linha de total** (o teste que decide): `_("TOTAL DEVOLVIDO")` ocupa as 3 primeiras colunas (`DJ_LOOP_TOTAL_LABEL_WIDTH`, somado da tupla: 470 hoje), e "obtido", "esperado" e status ficam **alinhados com as colunas** de cima. É a linha "Total obtido x Esperado" do pedido.
 - **Animação:** reaproveita `dj_row_pass` / `dj_row_fail` com escalonamento maior, `DJ_TRACE_ANIM_STAGGER = 0.12` s por linha, para parecer o laço passando item por item. Com `persistent.reduce_motion`, `dj_row_static` (como a tela 1).
 
 ### 3.4 Estados da tela 2
@@ -184,10 +186,10 @@ Arquivo: `game/screens/laptop_debug_challenge.rpy`.
 | | 1  def count_ssr(items):                  | |  count_ssr(items)                       1/2 ✓    |
 | |░2      total = 0                          | |   items (5 itens)            1        0  ✗ FAIL  |
 | |░3      for item in items:                 | |   []                         0        0  ✓ PASS  |
-| |▌4      ► if item["rarity"] == "SR":     ▾ | |  sell_total(items)                      1/2 ✓    |
+| |▌4      ► if item["rarity"] == "SR":     ▼ | |  sell_total(items)                      1/2 ✓    |
 | | +---------------------------------------+ | |   items (5 itens)           35       35  ✓ PASS  |
 | | | Linha 4 • escolha a correção       [✕]| | |   [Slime Jelly]             25       10  ✗ FAIL  |
-| | | ► if item["rarity"] == "SR":  original| | +--------------------------------------------------+
+| | | ● if item["rarity"] == "SR":  original| | +--------------------------------------------------+
 | | |   if item["rarity"] == "SSR":         | | | [retrato]  Lia                                  |
 | | |   if item["rarity"] != "SSR":         | | | [140x210]  "count_ssr contou zero. Ela tá       |
 | | +---------------------------------------+ | |            procurando a raridade certa?"         |
@@ -206,7 +208,7 @@ Arquivo: `game/screens/laptop_debug_challenge.rpy`.
 | Bloco | Altura | Detalhe |
 | :--- | :--- | :--- |
 | Cabeçalho | 30 | `_("CONSERTE AS FUNÇÕES")` + `session.file_label` (mono 20, muted) · `Tentativas` à direita |
-| Instrução | 28 | `_("Clique numa linha marcada para trocar o código.")`, M PLUS 19, `DJ_MUTED_ON_DARK` |
+| Instrução | 28 | `_("Clique numa linha com ► para trocar o código.")`, M PLUS 19, `DJ_MUTED_ON_DARK` |
 | Painel de código | 596 | `fixed` `xfill` `ysize 596` com `frame` `dj_bordered_box(DJ_DARK_BG, DJ_DARK_BORDER, 1)` `padding (0, 12)`; até **13 linhas de 44 px** (572) |
 | Resumo de edição | 30 | `• [n] linha(s) editada(s)` em `DJ_GOLD` (só quando `edited_count > 0`, senão `null height 30`) |
 | CTA Testar | 62 | `_("▶ RODAR TESTES")`, mesmo botão |
@@ -219,7 +221,7 @@ Arquivo: `game/screens/laptop_debug_challenge.rpy`.
 - **Só leitura:** linha comum = `frame` sem fundo.
 - **Clicável** (`is_editable`): `button` `xfill` `ysize 44` com:
   - idle: faixa de 4 px `DJ_DARK_ELEVATED` atrás do número (o `░` do desenho). Discreta e **igual em todas as linhas clicáveis**, com bug ou sem bug;
-  - hover: `dj_accent_box(DJ_DARK_HOVER, DJ_DARK_HOVER, DJ_CYAN, 0, 4)` + `▾` (M PLUS 18, `DJ_CYAN`) à direita;
+  - hover: `dj_accent_box(DJ_DARK_HOVER, DJ_DARK_HOVER, DJ_CYAN, 0, 4)` ; `►` à direita em toda linha clicável (`▼` com o seletor aberto);
   - selecionada (seletor aberto nela): `dj_accent_box(DJ_DARK_SELECTED, DJ_CYAN, DJ_CYAN, 1, 4)`;
   - `alt _("Linha [line_no]: ver correções")`;
   - ação `DJInvoke(session.toggle_line_picker, line_id)`.
@@ -236,7 +238,7 @@ Arquivo: `game/screens/laptop_debug_challenge.rpy`.
 - Conteúdo:
   - cabeçalho 36 px: `_("Linha [line_no] • escolha a correção")` (name font 19, `DJ_SOFT_ON_DARK`) + `✕` (`dj_btn_step`, 44x44, `alt _("Fechar correções")`, `DJInvoke(session.close_line_picker)`);
   - 2–3 opções, cada uma `textbutton` `style "dj_btn_dark"` `xfill` `ysize DJ_PICKER_OPTION_HEIGHT = 48`, `spacing 6`, código em mono 20 (`text_font DJ_MONO_FONT`), `selected option["is_current"]`, ação `DJInvoke(session.choose_line_option, line_id, option_index)`;
-  - opção atual: prefixo `►` + `selected_background` do `dj_btn_dark` (borda ciano);
+  - opção atual: prefixo `●` (largura reservada em todas as opções) + `selected_background` do `dj_btn_dark` (borda ciano);
   - opção original: tag `_("original")` (M PLUS 16, `DJ_MUTED_ON_DARK`) à direita. Deixa o jogador desfazer só uma linha sem restaurar tudo.
 - Altura com 3 opções: 20 + 36 + 3x48 + 2x6 = **212 px**.
 - **Posição:** abre **abaixo** da linha (`ypos 12 + (index + 1) * 44 + 4`); se passar do fim do painel (596), abre **acima** (`ypos 12 + index * 44 − altura − 4`, mínimo 0). Função `resolve_picker_ypos(line_index, option_count)` no `init python` da tela, usando as constantes `DJ_CODE_LINE_HEIGHT`, `DJ_PICKER_OPTION_HEIGHT`.
@@ -244,7 +246,7 @@ Arquivo: `game/screens/laptop_debug_challenge.rpy`.
 - Com `reduce_motion` desligado: aparece com `dj_toast_fade` (0,22 s). Com `reduce_motion`: sem transição.
 
 ### 4.4 Teclado
-- Cap. 0 é 100% mouse. Esc: se o seletor está aberto, fecha o seletor (`DJInvoke(session.close_line_picker)`); senão, no replay, fecha a tela. Implementar com 2 `key "K_ESCAPE"` sob `if session.open_line_id is not None:` / `elif is_replay:`.
+- Cap. 0 é 100% mouse. Esc: se o seletor está aberto, fecha o seletor (`DJInvoke(session.close_line_picker)`); senão, fecha o replay, sai do treino ou, na história, abre o menu do jogo. `key "game_menu"` (Esc e clique direito): com o seletor aberto, `session.close_line_picker`; senão, `resolve_challenge_close_action`.
 
 ### 4.5 Coluna direita: testes por função (miolo 930)
 
@@ -258,7 +260,7 @@ Mesmo `frame` de 494 px.
 | Cabeçalho de função | 34 cada | `function_signature` (mono 20, `DJ_CYAN`) · à direita `"[passed]/[total] ✓"` (mono + M PLUS 20, `DJ_PASS` se tudo passou, senão `DJ_SOFT_ON_DARK`) |
 | Caso | 44 cada (+8) | `frame at row_tf`, fundo por status |
 
-Colunas (`padding (34, 10, 12, 10)`: recuo de 16 px extra sob o cabeçalho da função):
+Colunas (`style "dj_cell"`, larguras em `DJ_DEBUG_TABLE_COLUMNS` de `game/gui.rpy`; `padding (34, 6, 12, 6)`: recuo de 16 px extra sob o cabeçalho da função):
 
 | Coluna | `xsize` | Conteúdo |
 | :--- | :--- | :--- |
@@ -396,11 +398,11 @@ Nenhuma cor nova além de `DJ_CODE_EDITED_BG`. Contrastes usados: `DJ_MUTED_ON_D
 ## 8. Checklist de acessibilidade e segurança (as 2 telas)
 - [ ] Todo texto de UI em `_()`; código, tokens (`PASS`, `FAIL`, `SKIPPED`, `PENDING`) e identificadores em inglês com `substitute False`.
 - [ ] Mono só em código/tokens (a JetBrains Mono não tem kana/kanji); rótulos em M PLUS 1p.
-- [ ] `✓ ✗ • ► ▾ ◀ ▶ ✕ —` sempre junto da cor; nada é só cor.
+- [ ] `✓ ✗ • ● ▼ ◄ ► ▶ ✕ —` sempre junto da cor; nada é só cor.
 - [ ] Alvos clicáveis ≥ 44 px (passo 48x50, linha 44, opção 48, `✕` 44x44).
-- [ ] `alt` em `◀ ▶`, linhas clicáveis, `✕`, chip do trio e Fechar.
+- [ ] `alt` em `◄ ►`, linhas clicáveis, `✕`, chip do trio e Fechar.
 - [ ] `persistent.reduce_motion` desliga rastro animado, shake e fade do seletor.
 - [ ] Caderno abre por `Show("notebook_glossary", ..., in_challenge=True)` e o rascunho fica intacto (Session é `default` da tela).
 - [ ] Todas as ações por `DJInvoke`; só o botão de entrega usa `Return(...)`.
-- [ ] `key "rollback"` / `"rollforward"` → `NullAction()`; Esc só fecha no replay (tela 3: antes fecha o seletor).
+- [ ] `key "rollback"` / `"rollforward"` → `NullAction()`; `key "game_menu"` declarado (tela 3: antes fecha o seletor).
 - [ ] Nada pesado no render: `code_lines()`, `trace_rows()`, `test_groups()` só leem o último resultado já calculado em `run_tests`.

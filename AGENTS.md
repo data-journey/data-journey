@@ -70,7 +70,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 - **Tipografia:** usar **`M PLUS 1p`** (OFL, cobertura completa PT-BR + EN + Hiragana/Katakana/Kanji) e fonte monoespaçada para código/tabelas.
 - **i18n desde o Dia 1:** envolver textos de UI em `_("...")`, manter traduções em `game/tl/english/` e `game/tl/japanese/` e localizar enunciados/dicas/feedback nos motores em `pt_br`, `en` e `ja`.
 - **Produção escalonada:** escrever e validar primeiro em **PT-BR** com placeholders padronizados e clipes curtos de voz JP (`game/audio/voice/<personagem>_<tag>.ogg`); traduzir EN/JA e finalizar arte/dublagem integral apenas após *script freeze*.
-- **Paleta oficial (Mangá Moderno Colorido):** papel `#FAF6EE`, tinta `#1A233A`, ciano `#38BDF8`, rosa `#F472B6`, dourado SSR `#FACC15`, Notebook escuro `#161B26`.
+- **Paleta oficial (Mangá Moderno Colorido):** papel `#FAF6EE`, tinta `#1A233A`, ciano `#38BDF8`, rosa `#F472B6`, dourado SSR `#F5B82E` sobre escuro / `#A16207` sobre papel, Notebook escuro `#161B26`.
 - **Placeholders substituíveis:** usar sempre os caminhos definitivos definidos em `openspec/specs/manga-assets-pipeline/spec.md` e registrar licenças de terceiros em `CREDITS.md`.
 
 ### Narrativa & Didática

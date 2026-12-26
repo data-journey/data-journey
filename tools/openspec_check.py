@@ -1,29 +1,36 @@
 """Coerência do fluxo OpenSpec + Stage Gates (camada 3, piloto em `fix-ch00-session1-gaps`).
 
 Regras:
-1. Toda mudança ativa em `openspec/changes/<c>/` tem `proposal.md` e `tasks.md`.
+1. Toda mudança ativa em `openspec/changes/<c>/` tem `proposal.md`, `tasks.md` e `gate.md`.
 2. Em `tasks.md`, nada da seção cujo título começa com "Fechamento" é marcado enquanto houver tarefa aberta antes dela
    (seções com "Backlog" no título ficam de fora).
 3. Mudança arquivada não tem tarefa aberta.
-4. `gate.md` (quando existe): declara a fase atual (1–6); todo critério marcado tem evidência,
+4. `gate.md`: declara a fase atual (1–6); todo critério marcado tem evidência,
    e caminhos citados na evidência existem; com Fechamento iniciado ou mudança arquivada,
    todos os critérios estão marcados.
+
+Uso direto (trava de publicação do CI): `python tools/openspec_check.py --gate-closed <mudança>`
+sai com 0 só se o `gate.md` da mudança (ativa ou arquivada) estiver fechado.
 """
 
+import argparse
 import re
+import sys
 from pathlib import Path
 
-from qa_common import CheckResult, read_text, relative
+from qa_common import REPO_ROOT, CheckResult, read_text, relative
 
 CHANGES_DIR = "openspec/changes"
 ARCHIVE_DIR_NAME = "archive"
-REQUIRED_CHANGE_FILES = ("proposal.md", "tasks.md")
 TASKS_FILE = "tasks.md"
 GATE_FILE = "gate.md"
+REQUIRED_CHANGE_FILES = ("proposal.md", TASKS_FILE, GATE_FILE)
 CLOSING_SECTION = "Fechamento"
 EXEMPT_SECTION_MARKER = "Backlog"
 FIRST_STAGE = 1
 LAST_STAGE = 6
+EXIT_GATE_CLOSED = 0
+EXIT_GATE_OPEN = 1
 
 SECTION_PATTERN = re.compile(r"^##\s+(.+?)\s*$")
 TASK_PATTERN = re.compile(r"^\s*- \[( |x|X)\]\s+(.*)$")
@@ -88,6 +95,32 @@ def gate_problems(text, closing, path_exists):
     return problems
 
 
+def open_gate_reasons(change_dir, repo_root):
+    """Por que o gate da mudança ainda não está fechado (lista vazia = fechado). Na dúvida, está aberto."""
+    gate_path = Path(change_dir) / GATE_FILE
+    if not gate_path.is_file():
+        return [f"{GATE_FILE} não encontrado em {Path(change_dir).name}"]
+    text = read_text(gate_path)
+    if not parse_tasks(text):
+        return [f"{GATE_FILE} sem nenhum critério"]
+    return gate_problems(text, True, lambda path: (Path(repo_root) / path).exists())
+
+
+def gate_closed(change_dir, repo_root=REPO_ROOT):
+    """True se o `gate.md` existe e todos os critérios estão marcados com evidência válida."""
+    return not open_gate_reasons(change_dir, repo_root)
+
+
+def find_change_dir(change_name, repo_root=REPO_ROOT):
+    """Pasta da mudança: a ativa ou, se já foi arquivada, a do arquivo (com ou sem data na frente)."""
+    changes_root = Path(repo_root) / CHANGES_DIR
+    active = changes_root / change_name
+    if active.is_dir():
+        return active
+    archived = sorted((changes_root / ARCHIVE_DIR_NAME).glob(f"*{change_name}"))
+    return archived[-1] if archived else active
+
+
 def _check_change(change_dir, archived, repo_root, errors):
     name = relative(change_dir, repo_root)
     if not archived:
@@ -124,3 +157,24 @@ def check(repo_root):
             continue
         _check_change(change_dir, False, repo_root, errors)
     return CheckResult(errors, [])
+
+
+def main(arguments=None):
+    """Diz se o Stage Gate de uma mudança está fechado (código de saída 0) ou aberto (1)."""
+    parser = argparse.ArgumentParser(description="Consulta o Stage Gate de uma mudança do OpenSpec.")
+    parser.add_argument("--gate-closed", metavar="MUDANÇA", required=True, help="nome da pasta em openspec/changes/")
+    change_name = parser.parse_args(arguments).gate_closed
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    reasons = open_gate_reasons(find_change_dir(change_name), REPO_ROOT)
+    if not reasons:
+        print(f"Gate fechado: {change_name}")
+        return EXIT_GATE_CLOSED
+    print(f"Gate aberto: {change_name}")
+    for reason in reasons:
+        print(f"  - {reason}")
+    return EXIT_GATE_OPEN
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,57 @@
+# Tasks: Fechamento do Gate 3A do Capítulo 0
+
+Uma tarefa = uma issue = um commit. Critério de aceite e âncoras em `specs/ch00-gate-3a/spec.md`. Toda tarefa segue a "QA obrigatória por issue" do spec.
+
+Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/state/` · **[screen]** `game/screens*` · **[ci]** `.github/` + `tools/` · **[art]** `game/images/` · **[docs]** `openspec/` / `docs/` / `AGENTS.md`
+
+## Grupo D — Decisões do criador (D1–D4 aprovadas em 2026-12-25)
+- [x] D1 `G3A-D1` Escopo do Cap. 0 congelado até o Gate 3B — (a), registrado em `game-concept` (Log de Decisões) **[docs]**
+- [x] D2 `G3A-D2` Releases antes do Gate 3B — (a) rótulo Alpha + trava, registrado em `ch00-m1-demo-release`; a trava no CI é a P1 **[docs]**
+- [ ] D2.1 Marcar a página do itch.io como "Alpha Playtest / Protótipo Técnico" (ação manual do criador) **[docs]**
+- [x] D3 `G3A-D3` Dourado SSR `#F5B82E` (escuro) / `#A16207` (papel) — `AGENTS.md`, `openspec/config.yaml`, `.agents/agents/ui-ux-designer.md` + espelhos **[docs]**
+- [x] D4 `G3A-D4` Pontos do treino só em saves que terminaram o Prólogo — decisão registrada em `training-challenges` **[docs]**
+- [x] D4.1 Implementar G3A-D4: `TrainingService` só entrega após o Prólogo + teste "Novo Jogo depois de treinar" **[eng][state]**
+- [x] D5 `G3A-D5` Requisito "Tokens e Estilos" agora, escala tipográfica depois — aplicada a opção recomendada (a) **[docs]**
+
+## Grupo P — Processo e Stage Gate
+- [x] P1 `G3A-P1` Trava do job `itch` pelo Stage Gate (`gate_closed` em `tools/openspec_check.py` + teste) **[ci]**
+- [x] P2 `G3A-P2` Checklist QA-01..10 (novos QA-08 trio, QA-09 cartão, QA-10 treino; JA no QA-07) em `ch00-qa-gate/spec.md` **[docs]**
+- [x] P3 `G3A-P3` Gate 3A unificado neste `gate.md` + regra "toda mudança ativa tem `gate.md`" no `openspec_check` **[ci][docs]**
+- [x] P4 `G3A-P4` MoSCoW (`game-concept`) e loop padrão (`chapter-gameplay-loop`) com o escopo real **[docs]**
+- [x] P5 `G3A-P5` Spec + testes de borda de `next_replay_target` e `remaining_chapter_affinity` **[eng][docs]**
+- [x] P6 `G3A-P6` Dividir a tarefa 4.4 do bootstrap; trocar evidência `rpytest` por algo reproduzível **[docs]**
+
+## Grupo U — UI/UX
+- [x] U1 `G3A-U1` `ChapterSummary` testado + card final com 3 Ranks e botão de replay nomeado **[eng][screen][docs]**
+- [x] U2 `G3A-U2` Spec/wireframe do trio e `ui-ux-wireframes` sincronizados (glifos, colunas, enunciado, tela final) **[docs]**
+- [x] U3 `G3A-U3` `style dj_cell` + `DJ_*_TABLE_COLUMNS` com total derivado **[screen]**
+- [x] U4 `G3A-U4` Glifo distinto para "opção atual" + tabela de glifos **[screen][docs]**
+- [x] U5 `G3A-U5` `key "game_menu"` em todas as modais fecháveis **[screen]**
+- [x] U6 `G3A-U6` Corrigir os 3 pares de contraste + teste de contraste dos tokens **[screen][eng]**
+- [x] U7 `G3A-U7` `alt` por slide do Guia Mangá em PT-BR/EN/JA **[eng][screen]**
+- [x] U8 `G3A-U8` Botões sem sobrescrita solta (`dj_btn_step_compact`, `dj_btn_primary`) **[screen]**
+
+## Grupo Q — Ferramentas de QA
+- [x] Q1 `G3A-Q1` Teste de cobertura de glifos com `fonttools` (dev) **[eng][ci]**
+- [x] Q2 `G3A-Q2` `tools/ui_snapshots.py` manual (telas × estados × 3 idiomas) **[ci]**
+- [x] Q3 `G3A-Q3` Kit de playtest no `playtest-log.md` + log de tempo em debug **[eng][docs]**
+
+## Grupo A — Assets
+- [ ] A1 `G3A-A1` Versionar p5–p12; prompts em `prompts.md` e ferramenta coerente em `CREDITS.md` **[art][docs]** — textos prontos; fecha quando os 8 PNGs entrarem no commit
+- [x] A2 `G3A-A2` Comprimir painéis para ≤ 700 KB e registrar o orçamento **[art][docs]**
+
+## Achado durante a correção
+- [x] N1 "Sair do treino" usava `Return(None)`, que o Ren'Py transforma em `True`: sair contaria como Rank S. Agora devolve `DJ_TRAINING_LEFT`, com regra em `tools/repo_rules.py` **[screen][ci]**
+- [ ] N2 Título do desafio 1 passa do limite de 28 caracteres (na janela nova já cabe em 1 linha): decidir um título curto **[eng]**
+- [x] N3 Salvar no meio do desafio e carregar zerava rascunho e dicas (e permitia Rank S com cola): a Session da história vive em `dj_active_session` **[state][screen]**
+- [x] N4 Rank e pontos do replay no card final e o Cartão de Missão lido sobrevivem ao load (`retain_after_load` logo após um checkpoint). Limite aceito: replay pelo Caderno no meio de uma cena só fica garantido no save depois de avançar a fala **[screen]**
+- [x] N5 Pedir dica depois de passar não rebaixa mais o Rank **[eng]**
+- [x] N6 Textos com erro objetivo achados na revisão de narrativa (enunciado do desafio 2, botões, valores do treino, glosas de raridade, `==`, `return`) **[eng]**
+- [x] N7 "はい/いいえ" virava quadradinhos no Cartão de Missão em japonês **[screen]**
+
+## Backlog pós-playtest (Could Have)
+- [ ] B1 Escala `DJ_TEXT_*` / `DJ_SPACE_*` + regra em `repo_rules.py` (se `G3A-D5` = a)
+
+## Fechamento
+- [ ] F1 Sessão única de QA manual (QA-01..10 + aceites pendentes de gaps, trio, briefing e treino) registrada em `gate.md`; marcar a tarefa 4.3 de `bootstrap-chapter-0-prototype`.
+- [ ] F2 `G3A-P7` Sincronizar as delta specs em `openspec/specs/` e arquivar `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing`, `add-training-challenges-menu` e esta mudança.

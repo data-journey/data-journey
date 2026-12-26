@@ -3,6 +3,8 @@
 ## Spec: openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/ui-wireframes.md (seção 1.1)
 
 define DJ_ZORDER_LAPTOP_CHALLENGE = 115
+## Sair do treino sem concluir. Não use Return(None): o Ren'Py devolve True, e o treino contaria como Rank S.
+define DJ_TRAINING_LEFT = False
 
 init python:
     from engines.challenges.shared.code_display import highlight_code_line, inline_code_markup
@@ -59,6 +61,14 @@ init python:
         """Rosa para a Yara, dourado para a Lia (mesma regra da tela 1)."""
         return DJ_PINK if mentor_id == MENTOR_YARA else DJ_GOLD
 
+    def resolve_challenge_close_action(screen_name, is_replay):
+        """Esc / clique direito num desafio: fecha o replay, sai do treino ou, na história, abre o menu do jogo."""
+        if is_replay:
+            return Hide(screen_name)
+        if dj_training_active:
+            return Return(DJ_TRAINING_LEFT)
+        return DJ_OPEN_GAME_MENU
+
     def format_hint_button_label(session):
         """Retorna rótulo honesto indicando próximo nível de dica e impacto no Rank B."""
         if session.max_hint_tier == NO_HINT:
@@ -94,8 +104,8 @@ init python:
         return colors
 
     def dj_code_markup(code_line):
-        """Linha de código escapada para Ren'Py, com palavras-chave em rosa."""
-        return highlight_code_line(code_line, DJ_PINK)
+        """Linha de código escapada para Ren'Py, com palavras-chave em rosa e textos em dourado."""
+        return highlight_code_line(code_line, DJ_PINK, DJ_GOLD)
 
     def dj_message_markup(message):
         """Fala/enunciado escapado para Ren'Py; trechos `assim` viram fonte mono."""

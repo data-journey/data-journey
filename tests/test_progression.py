@@ -123,6 +123,42 @@ class TestProgressBarAndCaps(unittest.TestCase):
     def test_max_challenge_affinity_matches_cap_table(self):
         self.assertEqual(DEFAULT_MASTERY.max_challenge_affinity(), max(MASTERY_AFFINITY_CAP.values()))
 
+    def test_next_replay_target_picks_weakest_challenge_in_chapter_order(self):
+        trio = ("ch00_backpack_filter", "ch00_loop_sum", "ch00_fix_functions")
+        mastery = {
+            "ch00_backpack_filter": {"rank": "S", "affinity_awarded": 2},
+            "ch00_loop_sum": {"rank": "A", "affinity_awarded": 0},
+            "ch00_fix_functions": {"rank": "B", "affinity_awarded": 0},
+        }
+        self.assertEqual(DEFAULT_MASTERY.next_replay_target(mastery, trio), "ch00_fix_functions")
+
+        self.assertEqual(DEFAULT_MASTERY.next_replay_target({}, trio), "ch00_backpack_filter")
+        self.assertIsNone(DEFAULT_MASTERY.next_replay_target(mastery, ()))
+
+    def test_next_replay_target_is_none_when_nothing_holds_back_rank_s(self):
+        trio = ("ch00_backpack_filter", "ch00_loop_sum", "ch00_fix_functions")
+        all_s = {cid: {"rank": "S", "affinity_awarded": 0} for cid in trio}
+        self.assertIsNone(DEFAULT_MASTERY.next_replay_target(all_s, trio))
+
+    def test_next_replay_target_counts_missing_or_unknown_rank_as_b(self):
+        mastery = {"done": {"rank": "S"}, "almost": {"rank": "A"}, "odd": {"rank": "Z"}}
+        self.assertEqual(DEFAULT_MASTERY.next_replay_target(mastery, ("done", "almost", "odd")), "odd")
+        self.assertEqual(DEFAULT_MASTERY.next_replay_target(mastery, ("done", "almost", "ghost")), "ghost")
+
+    def test_remaining_chapter_affinity_of_unknown_challenge_is_the_full_cap(self):
+        cap = DEFAULT_MASTERY.max_challenge_affinity()
+        self.assertEqual(DEFAULT_MASTERY.remaining_chapter_affinity({}, ("ghost",)), cap)
+
+    def test_remaining_chapter_affinity_counts_only_affinity_challenges(self):
+        mastery = {
+            "ch00_backpack_filter": {"rank": "B", "affinity_awarded": 1},
+            "ch00_loop_sum": {"rank": "B", "affinity_awarded": 0},
+        }
+        self.assertEqual(DEFAULT_MASTERY.remaining_chapter_affinity(mastery, ("ch00_backpack_filter",)), 1)
+        self.assertEqual(DEFAULT_MASTERY.remaining_chapter_affinity(mastery, ()), 0)
+        full = {"ch00_backpack_filter": {"rank": "S", "affinity_awarded": 2}}
+        self.assertEqual(DEFAULT_MASTERY.remaining_chapter_affinity(full, ("ch00_backpack_filter",)), 0)
+
     def test_distribute_challenge_affinity_splits_fairly_and_matches_replay_upgrade(self):
         first_try_s = DEFAULT_REWARDS.distribute_challenge_affinity(("yara", "lia"), 2, previous_awarded=0)
         self.assertEqual(first_try_s, {"yara": 1, "lia": 1})

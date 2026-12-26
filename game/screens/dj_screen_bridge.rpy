@@ -23,6 +23,26 @@ init -1 python:
             renpy.restart_interaction()
             return None
 
+    class DJNoPlaytestLog(object):
+        """Log de playtest mudo: é o que o bundle usa. Em desenvolvimento, playtest_log.rpy o substitui."""
+
+        def start_chapter(self, first_beat):
+            pass
+
+        def start_beat(self, beat):
+            pass
+
+        def finish_chapter(self):
+            pass
+
+        def start_challenge(self, challenge_id):
+            pass
+
+        def finish_challenge(self, challenge_id, max_hint_tier, failed_attempts):
+            pass
+
+    dj_playtest = DJNoPlaytestLog()
+
     from engines.core.contracts import read_failed_attempts, read_max_hint_tier
 
     def complete_replay_challenge(session):
@@ -36,7 +56,15 @@ init -1 python:
             read_max_hint_tier(payload),
             read_failed_attempts(payload),
         )
+        ## Sem isto, salvar no card final e carregar desfaria o Rank e os pontos do replay. Só no card final: ele
+        ## vem logo depois de um checkpoint. Com o Caderno aberto no meio de uma cena, o load repetiria os
+        ## statements desde a última fala com os dados mantidos, e um `add_affinity` pagaria duas vezes.
+        if renpy.get_screen("chapter_end_card"):
+            renpy.retain_after_load()
         renpy.hide_screen(screen_for_challenge(payload["challenge_id"]))
+
+## Esc / clique direito nas telas que o jogador não pode fechar: Salvar e Preferências continuam à mão (G3A-U5).
+define DJ_OPEN_GAME_MENU = ShowMenu("save")
 
 ## Labels reutilizáveis da Micro-Engine (Arcos 0..6) ---------------------------
 
@@ -60,8 +88,16 @@ label dj_training_run(challenge_id):
 
 label dj_run_challenge(challenge_id, mentor_id=None):
     $ show_vn_hud = False
+    $ dj_playtest.start_challenge(challenge_id)
+    $ dj_active_session = create_challenge_session(challenge_id)
+    ## O load recomeça no último checkpoint com os dados mantidos (rascunho, dicas, cartão lido).
+    ## O checkpoint tem que ficar aqui: antes disso, o load repetiria o label sem os argumentos.
+    $ renpy.checkpoint()
+    $ renpy.retain_after_load()
     $ _dj_payload = renpy.call_screen(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=False)
+    $ dj_active_session = None
     $ last_challenge_failed_attempts = read_failed_attempts(_dj_payload)
+    $ dj_playtest.finish_challenge(challenge_id, read_max_hint_tier(_dj_payload), last_challenge_failed_attempts)
     $ _dj_targets = DEFAULT_REGISTRY.get(challenge_id).definition.effective_reward_mentors if DEFAULT_REGISTRY.has(challenge_id) else mentor_id
     $ last_challenge_rank, last_challenge_delta = record_challenge_completion(challenge_id, _dj_targets, read_max_hint_tier(_dj_payload), last_challenge_failed_attempts)
     $ renpy.checkpoint()

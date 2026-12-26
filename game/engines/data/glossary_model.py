@@ -22,6 +22,8 @@ class MangaPanelSlide:
     mentor_expression: str
     heading: LocalizedText
     caption: LocalizedText
+    # What the art shows, read by Self-Voicing. Slides inside saves older than this field have none.
+    alt: LocalizedText | None = None
 
 
 @dataclass(frozen=True)

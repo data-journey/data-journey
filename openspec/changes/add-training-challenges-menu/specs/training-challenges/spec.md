@@ -11,7 +11,8 @@
 ### Requirement: Pontos de treino sem farm
 - O resultado do treino DEVE ser gravado em `persistent.dj_training_mastery` por `apply_challenge_mastery` (melhor Rank, nunca rebaixa; teto B=+1, A/S=+2; limite do Rank S vale também no treino).
 - Os pontos vão para a mentora do desafio (`definition.mentor_id`).
-- Cada save DEVE receber, no início do jogo e a cada load, só a diferença entre o que o treino ganhou e o que aquele save já recebeu (`training_delivered`). Total por desafio e por save ≤ +2, qualquer que seja o número de repetições.
+- **Aprovado pelo criador em 2026-12-25 (`G3A-D4` de `fix-ch00-gate-3a`):** um save só recebe pontos de treino depois de terminar o Prólogo. Novo Jogo começa com afinidade 0 com Yara e Lia, preservando o equilíbrio de `GAP-D1`; os pontos pendentes entram ao fim do Prólogo e depois a cada load.
+- Cada save que já passou do Prólogo DEVE receber, a cada load, só a diferença entre o que o treino ganhou e o que aquele save já recebeu (`training_delivered`). Total por desafio e por save ≤ +2, qualquer que seja o número de repetições.
 - O toast mostra "Treino: Yara +2 ♪".
 
 ### Requirement: Conteúdo do treino

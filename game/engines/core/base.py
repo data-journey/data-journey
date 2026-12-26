@@ -138,6 +138,10 @@ class ChallengeRegistry:
     def has(self, challenge_id: str) -> bool:
         return challenge_id in self._engines
 
+    def awards_affinity(self, challenge_id: str) -> bool:
+        """Whether the story pays affinity for this challenge (unknown ids, e.g. from old saves, count as paying)."""
+        return not self.has(challenge_id) or self.get(challenge_id).definition.awards_affinity
+
     def list_ids(self) -> list[str]:
         return list(self._engines.keys())
 

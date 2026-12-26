@@ -46,17 +46,17 @@ BACKPACK_FILTER = ChallengeLines(
     prompt=line(
         pt_br=(
             "A mochila tem 4 raridades, mas você só tem 3 regras, e o SSR nunca pode ser vendido.\nResultado certo: "
-            "SSR → LOCK_SSR · R e SR → KEEP · C → SELL.\nEscolha a condição e a ação de cada regra (◀ ▶), ajuste a "
+            "SSR → LOCK_SSR · R e SR → KEEP · C → SELL.\nEscolha a condição e a ação de cada regra (◄ ►), ajuste a "
             "ordem (▲ ▼) e teste."
         ),
         en=(
             "The backpack has 4 rarities but you only get 3 rules, and the SSR must never be sold.\nRight result: "
-            "SSR → LOCK_SSR · R and SR → KEEP · C → SELL.\nPick each rule's condition and action (◀ ▶), set their "
+            "SSR → LOCK_SSR · R and SR → KEEP · C → SELL.\nPick each rule's condition and action (◄ ►), set their "
             "order (▲ ▼) and test."
         ),
         ja=(
             "レアリティは4種類、ルールは3つだけ。そしてSSRは絶対に売っちゃダメ。\n正解：SSR → LOCK_SSR ・ R と SR → "
-            "KEEP ・ C → SELL。\n各ルールの条件とアクションを選んで（◀ ▶）、順番を整えて（▲ ▼）、テストしよう。"
+            "KEEP ・ C → SELL。\n各ルールの条件とアクションを選んで（◄ ►）、順番を整えて（▲ ▼）、テストしよう。"
         ),
     ),
     briefing=briefing(
@@ -69,9 +69,7 @@ BACKPACK_FILTER = ChallengeLines(
                 "One wrong filter and the Astral Dragon Blade turns into 5000 gold and a furious forum post. Build "
                 "the rules."
             ),
-            ja=(
-                "フィルターを間違えたら、Astral Dragon Blade は5000ゴールドと炎上スレに化けるわ。ルールを組みなさい。"
-            ),
+            ja=("フィルターを間違えたら、Astral Dragon Blade は5000ゴールドと炎上スレに化けるわ。ルールを組みなさい。"),
         ),
         concept=line(
             pt_br=(
@@ -87,18 +85,18 @@ BACKPACK_FILTER = ChallengeLines(
                 "は残り全部を受け取るから、一番下に置く。"
             ),
         ),
-        example="IF hp == 0     -> \"GAME_OVER\"\nELIF hp < 20   -> \"WARNING\"\nELSE           -> \"OK\"",
+        example='IF hp == 0     -> "GAME_OVER"\nELIF hp < 20   -> "WARNING"\nELSE           -> "OK"',
         controls=line(
             pt_br=(
-                "◀ ▶ troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · Dica, "
+                "◄ ► troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · Dica, "
                 "se travar."
             ),
             en=(
-                "◀ ▶ changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
+                "◄ ► changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
                 "· Hint, if you get stuck."
             ),
             ja=(
-                "◀ ▶ で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
+                "◄ ► で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
                 "困ったらヒント。"
             ),
         ),
@@ -107,12 +105,12 @@ BACKPACK_FILTER = ChallengeLines(
     pretest=say(
         MENTOR_LIA,
         pt_br=(
-            "Já deixei um rascunho rodando aí! Clica em ▶ TESTAR REGRAS primeiro pra ver o que quebra — depois usa ◀ ▶ "
+            "Já deixei um rascunho rodando aí! Clica em ▶ TESTAR REGRAS primeiro pra ver o que quebra — depois usa ◄ ► "
             "e ▲ ▼ pra consertar!"
         ),
-        en="I loaded the starter draft! Click ▶ TEST RULES first to see what breaks — then use ◀ ▶ and ▲ ▼ to fix it!",
+        en="I loaded the starter draft! Click ▶ TEST RULES first to see what breaks — then use ◄ ► and ▲ ▼ to fix it!",
         ja=(
-            "初期ルールを入れておいたよ！まずは ▶ ルールをテスト を押して何が壊れるか見てみて。それから ◀ ▶ と ▲ ▼ "
+            "初期ルールを入れておいたよ！まずは ▶ ルールをテスト を押して何が壊れるか見てみて。それから ◄ ► と ▲ ▼ "
             "で直そう！"
         ),
     ),
@@ -275,17 +273,18 @@ LOOP_SUM = ChallengeLines(
     prompt=line(
         pt_br=(
             "O financeiro quer saber quanto ouro entra vendendo só os itens C da mochila.\nResultado certo: "
-            "`sell_total(items)` devolve 35 (10 + 25).\nA função já vem pronta, mas soma errado: troque os 4 ajustes "
-            "(◀ ▶) e teste."
+            "`sell_total(items)` devolve 35 (10 + 25).\nA função já vem pronta, mas soma errado: confira os 4 "
+            "ajustes, troque só os errados (◄ ►) e teste."
         ),
         en=(
             "Finance wants to know how much gold comes in from selling only the backpack's C items.\nRight result: "
-            "`sell_total(items)` returns 35 (10 + 25).\nThe function is already written but adds up wrong: change "
-            "the 4 settings (◀ ▶) and test."
+            "`sell_total(items)` returns 35 (10 + 25).\nThe function is already written but adds up wrong: check "
+            "the 4 settings, change only the wrong ones (◄ ►) and test."
         ),
         ja=(
             "経理が知りたいのは、バッグのCアイテムだけを売ったときのゴールド。\n正解：`sell_total(items)` が 35（10 "
-            "+ 25）を返す。\n関数はもうあるけど計算がおかしい。4つの設定（◀ ▶）を直してテストしよう。"
+            "+ 25）を返す。\n関数はもうあるけど計算がおかしい。4つの設定を確認して、"
+            "間違っているものだけ直して（◄ ►）テストしよう。"
         ),
     ),
     briefing=briefing(
@@ -321,28 +320,25 @@ LOOP_SUM = ChallengeLines(
         example="total = 0\nfor coin in [3, 4]:\n    total += coin\n# total: 0 → 3 → 7\nreturn total",
         controls=line(
             pt_br=(
-                "◀ ▶ troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
+                "◄ ► troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
                 "travar."
             ),
             en=(
-                "◀ ▶ changes each setting (S1–S4) · ▶ TEST LOOP shows the total item by item · Hint, if you get "
-                "stuck."
+                "◄ ► changes each setting (S1–S4) · ▶ TEST LOOP shows the total item by item · Hint, if you get stuck."
             ),
-            ja=(
-                "◀ ▶ で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"
-            ),
+            ja=("◄ ► で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"),
         ),
         note_id=NOTE_LOOP_ACCUMULATOR,
     ),
     pretest=say(
         MENTOR_LIA,
         pt_br=(
-            "Já deixei a função montada, do jeito que eu faria às três da manhã. Roda ▶ TESTAR e acompanha o total "
-            "item por item!"
+            "Já deixei a função montada, do jeito que eu faria às três da manhã. Roda ▶ TESTAR LAÇO e acompanha o "
+            "total item por item!"
         ),
         en=(
-            "I already put the function together, the way I'd write it at 3 a.m. Hit ▶ TEST and follow the total item "
-            "by item!"
+            "I already put the function together, the way I'd write it at 3 a.m. Hit ▶ TEST LOOP and follow the total "
+            "item by item!"
         ),
         ja=(
             "関数はもう組んでおいたよ、深夜3時の私が書くとこんな感じ。▶ テスト を押して、total "
@@ -497,15 +493,15 @@ LOOP_SUM = ChallengeLines(
         ),
         ERR_COUNTS_INSTEAD_OF_SUM: line(
             pt_br=(
-                "Deu 2! Dois itens vendidos, certinho. Só que a Yara pediu ouro, não quantidade. Cada item tem que "
-                "somar o próprio `sell_gold`."
+                "Deu 2! Dois itens vendidos, certinho. Só que o financeiro pediu ouro, não quantidade. Cada item "
+                "tem que somar o próprio `sell_gold`."
             ),
             en=(
-                "You got 2! Two items sold, spot on. Except Yara asked for gold, not a head count. Each item has to "
+                "You got 2! Two items sold, spot on. Except finance asked for gold, not a head count. Each item has to "
                 "add its own `sell_gold`."
             ),
             ja=(
-                "2になった！売るのは2個、そこは正解。でもヤラが聞いてるのは個数じゃなくてゴールドだよ。"
+                "2になった！売るのは2個、そこは正解。でも経理が聞いてるのは個数じゃなくてゴールドだよ。"
                 "アイテムごとに自分の `sell_gold` を足さなきゃ。"
             ),
         ),
@@ -539,17 +535,17 @@ FIX_FUNCTIONS = ChallengeLines(
     prompt=line(
         pt_br=(
             "As duas funções do relatório da Lia têm bugs, e os testes mostram onde.\nResultado certo: `count_ssr` "
-            "conta os SSR e `sell_total` soma o `sell_gold` dos C. Os 6 testes ficam verdes.\nClique numa linha ✎ "
+            "conta os SSR e `sell_total` soma o `sell_gold` dos C. Os 6 testes ficam verdes.\nClique numa linha ► "
             "para trocar o código. Só as linhas culpadas precisam mudar."
         ),
         en=(
             "Both functions in Lia's report have bugs, and the tests show where.\nRight result: `count_ssr` counts "
-            "the SSR items and `sell_total` adds up the `sell_gold` of the C items. All 6 tests go green.\nClick a ✎ "
+            "the SSR items and `sell_total` adds up the `sell_gold` of the C items. All 6 tests go green.\nClick a ► "
             "line to swap its code. Only the guilty lines need to change."
         ),
         ja=(
             "リアのレポートの関数2つにバグがある。どこかはテストが教えてくれる。\n正解：`count_ssr` はSSRを数え、"
-            "`sell_total` はCの `sell_gold` を合計する。6つのテストが全部緑に。\n✎ "
+            "`sell_total` はCの `sell_gold` を合計する。6つのテストが全部緑に。\n► "
             "の行をクリックしてコードを差し替えよう。直すのは犯人の行だけ。"
         ),
     ),
@@ -578,22 +574,21 @@ FIX_FUNCTIONS = ChallengeLines(
         example="assert double(2) == 4\nassert double(0) == 0\nassert double(-1) == -2",
         controls=line(
             pt_br=(
-                "Clique numa linha ✎ para escolher outra versão · ▶ RODAR TESTES roda os 6 testes · Dica, se travar."
+                "Clique numa linha ► para escolher outra versão · ▶ RODAR TESTES roda os 6 testes · Dica, se travar."
             ),
-            en=(
-                "Click a ✎ line to pick another version · ▶ RUN TESTS runs all 6 tests · Hint, if you get stuck."
-            ),
-            ja=(
-                "✎ の行をクリックして別のバージョンを選ぶ ・ ▶ テストを実行 で6つのテストを実行 ・ 困ったらヒント。"
-            ),
+            en=("Click a ► line to pick another version · ▶ RUN TESTS runs all 6 tests · Hint, if you get stuck."),
+            ja=("► の行をクリックして別のバージョンを選ぶ ・ ▶ テストを実行 で6つのテストを実行 ・ 困ったらヒント。"),
         ),
         note_id=NOTE_TESTING,
     ),
     pretest=say(
         MENTOR_YARA,
-        pt_br="Esse é o relatório da Lia, do jeito que ela mandou. Roda ▶ TESTAR antes de mexer em qualquer linha.",
-        en="This is Lia's report, exactly as she sent it. Hit ▶ TEST before you touch a single line.",
-        ja="これがリアの送ってきたレポート、そのままよ。どの行を触る前にも、まず ▶ テスト。",
+        pt_br=(
+            "Esse é o relatório da Lia, do jeito que ela mandou. Clica em ▶ RODAR TESTES antes de mexer em qualquer "
+            "linha."
+        ),
+        en="This is Lia's report, exactly as she sent it. Hit ▶ RUN TESTS before you touch a single line.",
+        ja="これがリアの送ってきたレポート、そのままよ。どの行を触る前にも、まず ▶ テストを実行。",
     ),
     hints={
         1: say(
@@ -614,15 +609,15 @@ FIX_FUNCTIONS = ChallengeLines(
         2: say(
             MENTOR_YARA,
             pt_br=(
-                "Só duas linhas estão erradas: a 4 da `count_ssr` e a 6 da `sell_total`. As outras com ✎ já estão "
+                "Só duas linhas estão erradas: a 4 da `count_ssr` e a 6 da `sell_total`. As outras com ► já estão "
                 "certas. Não mexe nelas."
             ),
             en=(
-                "Only two lines are wrong: line 4 of `count_ssr` and line 6 of `sell_total`. The other ✎ lines are "
+                "Only two lines are wrong: line 4 of `count_ssr` and line 6 of `sell_total`. The other ► lines are "
                 "already right. Leave them alone."
             ),
             ja=(
-                "間違ってるのは2行だけ。`count_ssr` の4行目と `sell_total` の6行目。ほかの ✎ "
+                "間違ってるのは2行だけ。`count_ssr` の4行目と `sell_total` の6行目。ほかの ► "
                 "の行は正しいから触らないで。"
             ),
         ),
@@ -751,15 +746,15 @@ FIX_FUNCTIONS = ChallengeLines(
         ),
         FEEDBACK_PASS_HIGH: line(
             pt_br=(
-                "SEIS DE SEIS!! Meu relatório funciona de verdade agora! Você achou em minutos o que eu não achei em "
-                "três dias, sabia?"
+                "SEIS DE SEIS!! Meu relatório funciona de verdade agora! Você achou em minutos o que eu nem vi que "
+                "tava quebrado, sabia?"
             ),
             en=(
-                "SIX OUT OF SIX!! My report actually works now! You found in minutes what I couldn't find in three "
-                "days, you know?"
+                "SIX OUT OF SIX!! My report actually works now! You found in minutes what I never even "
+                "noticed was broken, you know?"
             ),
             ja=(
-                "6つ全部クリア！！私のレポート、ちゃんと動いてる！3日かけても見つけられなかったのに、"
+                "6つ全部クリア！！私のレポート、ちゃんと動いてる！私は壊れてることにも気づいてなかったのに、"
                 "数分で見つけちゃうなんて…！"
             ),
         ),

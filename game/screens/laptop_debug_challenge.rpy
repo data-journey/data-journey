@@ -1,14 +1,14 @@
 ## Tela do Notebook — Desafio 3 do Cap. 0: consertar `count_ssr` e `sell_total` (clicar e escolher).
-## Esquerda: código real de 2 funções; linhas ✎ abrem um seletor inline (popover, sem modal).
+## Esquerda: código real de 2 funções; linhas ► abrem um seletor inline (popover, sem modal).
 ## Direita: 6 testes agrupados por função (Entrada / Esperado / Obtido / Status); card da mentora.
 ## 100% delegada ao `FixFunctionsSession` (game/engines/challenges/fix_functions/session.py).
 ## Spec: openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/ui-wireframes.md (seção 4)
 
 init python:
-    from engines.challenges.fix_functions.session import FixFunctionsSession
     from engines.core.contracts import PENDING_MARK
 
     DJ_CODE_LINE_HEIGHT = 44
+    DJ_CODE_LINE_NO_WIDTH = 52
     DJ_CODE_PANEL_HEIGHT = 596
     DJ_CODE_PANEL_PADDING_Y = 12
     DJ_PICKER_WIDTH = 680
@@ -17,6 +17,8 @@ init python:
     DJ_PICKER_OPTION_SPACING = 6
     DJ_PICKER_CHROME_HEIGHT = 56
     DJ_PICKER_GAP = 4
+    ## Largura do `●` da opção atual, reservada em todas para o código ficar alinhado
+    DJ_PICKER_MARK_WIDTH = 22
 
     def resolve_picker_ypos(line_index, option_count):
         """Abre o seletor abaixo da linha; se passar do fim do painel, abre acima (mínimo 0)."""
@@ -45,7 +47,7 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
     modal True
     zorder DJ_ZORDER_LAPTOP_CHALLENGE
 
-    default session = FixFunctionsSession(DEFAULT_REGISTRY.get(challenge_id), is_replay=is_replay)
+    default session = resume_or_create_session(None if dj_training_active else dj_active_session, challenge_id, is_replay)
 
     $ active_lang = get_active_language()
     on "show" action If(should_open_mission(challenge_id), true=Show("dj_mission_card", session=session, active_lang=active_lang))
@@ -53,29 +55,28 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
     $ code_lines = session.code_lines()
     $ test_groups = session.test_groups(active_lang)
     $ hinted_line_ids = session.hint_line_ids
+    $ col_input, col_expected, col_actual, col_status = DJ_DEBUG_TABLE_COLUMNS
 
     add Solid(DJ_DARK_BG)
 
     vbox:
-        xpos 36
-        ypos 24
-        xsize 1848
-        ysize 1032
-        spacing 16
+        xfill True
+        yfill True
+        spacing 0
 
         use dj_challenge_header(session, active_lang, "laptop_debug_challenge", is_replay, _("Restaurar"), _("Restaurar original?"), _("Restaurar código original"))
 
         hbox:
             xfill True
-            yfill True
-            spacing 20
+            ysize DJ_IDE_BODY_HEIGHT
+            spacing 0
 
             ## COLUNA ESQUERDA — Código das 2 funções + seletor inline
             frame:
-                xsize 850
+                xsize DJ_IDE_EDITOR_WIDTH
                 yfill True
-                background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=2)
-                padding (22, 18)
+                background Solid(DJ_DARK_BG)
+                padding (22, 16)
 
                 vbox:
                     xfill True
@@ -84,13 +85,8 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
 
                     side "l r":
                         xfill True
-                        hbox:
-                            spacing 12
-                            text _("CONSERTE AS FUNÇÕES") font gui.name_text_font size 21 color DJ_SOFT_ON_DARK
-                            text session.file_label font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK yalign 0.5 substitute False
+                        text _("Clique numa linha com ► para trocar o código.") size 20 color DJ_SOFT_ON_DARK
                         text _("Tentativas: [session.attempts]") size 20 color DJ_MUTED_ON_DARK
-
-                    text _("Clique numa linha com ✎ para trocar o código.") size 19 color DJ_MUTED_ON_DARK
 
                     fixed:
                         xfill True
@@ -99,7 +95,7 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                         frame:
                             xfill True
                             yfill True
-                            background dj_bordered_box(DJ_DARK_BG, DJ_DARK_BORDER, border=1)
+                            background None
                             padding (0, DJ_CODE_PANEL_PADDING_Y)
 
                             vbox:
@@ -117,7 +113,7 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                             padding (0, 6, 12, 6)
                                             background resolve_code_line_background(line, is_open, is_hinted)
                                             hover_background dj_accent_box(DJ_DARK_HOVER, DJ_DARK_HOVER, DJ_CYAN, border=0, accent_width=4)
-                                            alt _("Linha [line_no]: ver correções")
+                                            alt __("Linha %(line_no)d: ver correções") % {"line_no": line_no}
                                             action DJInvoke(session.toggle_line_picker, line.line_id)
 
                                             side "l r":
@@ -126,14 +122,17 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                                 hbox:
                                                     spacing 14
                                                     yalign 0.5
-                                                    text str(line_no) font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK xsize 52 text_align 1.0
+                                                    frame:
+                                                        style "dj_cell"
+                                                        xsize DJ_CODE_LINE_NO_WIDTH
+                                                        text str(line_no) font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK xalign 1.0
                                                     text dj_code_markup(line.code) font DJ_MONO_FONT size 21 color DJ_LIGHT_TEXT
                                                 hbox:
                                                     spacing 8
                                                     yalign 0.5
                                                     if line.is_edited:
                                                         text _("editada") font gui.name_text_font size 16 color DJ_GOLD yalign 0.5
-                                                    text ("▾" if is_open else "✎") font gui.name_text_font size 18 color DJ_CYAN yalign 0.5
+                                                    text ("▼" if is_open else "►") font gui.name_text_font size 18 color DJ_CYAN yalign 0.5
                                     else:
                                         frame:
                                             xfill True
@@ -144,9 +143,12 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                                 spacing 14
                                                 yalign 0.5
                                                 if line.is_blank:
-                                                    null width 52
+                                                    null width DJ_CODE_LINE_NO_WIDTH
                                                 else:
-                                                    text str(line.line_no) font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK xsize 52 text_align 1.0
+                                                    frame:
+                                                        style "dj_cell"
+                                                        xsize DJ_CODE_LINE_NO_WIDTH
+                                                        text str(line.line_no) font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK xalign 1.0
                                                 text dj_code_markup(line.code) font DJ_MONO_FONT size 21 color DJ_LIGHT_TEXT
 
                         ## Seletor inline: ancorado na linha aberta, por cima das linhas de baixo.
@@ -171,8 +173,7 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                         ysize 40
                                         text _("Linha [picker_line_no] • escolha a correção") font gui.name_text_font size 19 color DJ_SOFT_ON_DARK yalign 0.5
                                         textbutton "✕":
-                                            style "dj_btn_step"
-                                            xsize 44
+                                            style "dj_btn_step_compact"
                                             alt _("Fechar correções")
                                             action DJInvoke(session.close_line_picker)
 
@@ -191,7 +192,14 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                                 hbox:
                                                     spacing 8
                                                     yalign 0.5
-                                                    text ("►" if option.is_current else " ") font gui.name_text_font size 18 color DJ_CYAN yalign 0.5
+                                                    frame:
+                                                        style "dj_cell"
+                                                        xsize DJ_PICKER_MARK_WIDTH
+                                                        yalign 0.5
+                                                        if option.is_current:
+                                                            text "●" font gui.name_text_font size 18 color DJ_CYAN
+                                                        else:
+                                                            null
                                                     text dj_code_markup(option.code) font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT yalign 0.5
                                                 hbox:
                                                     spacing 8
@@ -207,28 +215,32 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                     else:
                         null height 30
 
-                    textbutton _("▶ RODAR TESTES"):
-                        xfill True
-                        background (dj_bordered_box(DJ_CYAN, DJ_GOLD, border=3) if is_stale else Solid(DJ_CYAN))
-                        hover_background Solid(DJ_CYAN_HOVER)
-                        padding (24, 14)
-                        text_font gui.name_text_font
-                        text_size 26
-                        text_color DJ_INK
-                        text_xalign 0.5
-                        action DJInvoke(session.run_tests, active_lang)
+                    frame:
+                        style "dj_cell"
+                        yfill True
+                        textbutton _("▶ RODAR TESTES"):
+                            xfill True
+                            background (dj_bordered_box(DJ_CYAN, DJ_GOLD, border=3) if is_stale else Solid(DJ_CYAN))
+                            hover_background Solid(DJ_CYAN_HOVER)
+                            padding (24, 14)
+                            text_font gui.name_text_font
+                            text_size 26
+                            text_color DJ_INK
+                            text_xalign 0.5
+                            action DJInvoke(session.run_tests, active_lang)
+                            yalign 1.0
 
             ## COLUNA DIREITA — Testes por função + Mentora
             vbox:
                 xfill True
                 yfill True
-                spacing 18
+                spacing 0
 
                 frame:
                     xfill True
-                    ysize 494
-                    background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=2)
-                    padding (24, 20)
+                    ysize DJ_IDE_TERMINAL_HEIGHT
+                    background Solid(DJ_TERMINAL_BG)
+                    padding (24, 16)
 
                     vbox:
                         xfill True
@@ -239,8 +251,7 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                             hbox:
                                 spacing 10
                                 yalign 0.5
-                                text _("TESTES •") font gui.name_text_font size 21 color DJ_CYAN
-                                text "assert" font DJ_MONO_FONT size 21 color DJ_MUTED_ON_DARK
+                                text _("TERMINAL • Testes") font gui.name_text_font size 21 color DJ_SOFT_ON_DARK
 
                             if is_stale:
                                 frame:
@@ -248,19 +259,31 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                     padding (12, 4)
                                     text _("• CÓDIGO ALTERADO — RETESTE") font gui.name_text_font size 19 color DJ_GOLD
                             else:
-                                text _("[session.results.passed_count]/[session.results.case_count] passaram") font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
+                                text _("[session.results.passed_count]/[session.results.case_count] passaram") font gui.name_text_font size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
 
-                        ## Cabeçalho (330 | 150 | 190 | 140), recuo de 16 px sob a função
+                        ## Cabeçalho (larguras em DJ_DEBUG_TABLE_COLUMNS), recuo de 16 px sob a função
                         frame:
                             xfill True
                             background None
                             padding (34, 0, 12, 0)
                             hbox:
                                 spacing 10
-                                text _("Entrada") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 330
-                                text _("Esperado") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 150
-                                text _("Obtido") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 190
-                                text _("Status") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 140
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_input
+                                    text _("Entrada") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_expected
+                                    text _("Esperado") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_actual
+                                    text _("Obtido") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_status
+                                    text _("Status") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
 
                         add Solid(DJ_DARK_BORDER) ysize 2
 
@@ -271,7 +294,7 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                 xfill True
                                 ysize 30
                                 text group.function_signature font DJ_MONO_FONT size 20 color DJ_CYAN yalign 0.5 substitute False
-                                text "{}/{} ✓".format(group.passed, group.total) font gui.name_text_font size 20 color (DJ_PASS if group_done else DJ_SOFT_ON_DARK) yalign 0.5 substitute False
+                                text "{}/{}{}".format(group.passed, group.total, " ✓" if group_done else "") font gui.name_text_font size 20 color (DJ_PASS if group_done else DJ_SOFT_ON_DARK) yalign 0.5 substitute False
 
                             for case_idx, case in enumerate(group.cases):
                                 $ badge_icon, badge_token, badge_color = format_status_parts(case.status, is_stale)
@@ -286,23 +309,36 @@ screen laptop_debug_challenge(challenge_id="ch00_fix_functions", is_replay=False
                                     hbox:
                                         spacing 10
                                         yalign 0.5
-                                        text case.input_text font gui.name_text_font size 20 color DJ_LIGHT_TEXT xsize 330 substitute False
-                                        text case.expected_text font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK xsize 150 substitute False
-                                        text (PENDING_MARK if is_stale else case.actual_text) font DJ_MONO_FONT size 20 color actual_color xsize 190 substitute False
-                                        hbox:
-                                            spacing 6
-                                            xsize 140
-                                            text badge_icon font gui.name_text_font size 20 color badge_color substitute False
-                                            text badge_token font DJ_MONO_FONT size 20 color badge_color substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize col_input
+                                            text case.input_text font gui.name_text_font size 20 color DJ_LIGHT_TEXT substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize col_expected
+                                            text case.expected_text font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize col_actual
+                                            text (PENDING_MARK if is_stale else case.actual_text) font DJ_MONO_FONT size 20 color actual_color substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize col_status
+                                            hbox:
+                                                spacing 6
+                                                text badge_icon font gui.name_text_font size 20 color badge_color substitute False
+                                                text badge_token font DJ_MONO_FONT size 20 color badge_color substitute False
                             $ case_offset += len(group.cases)
 
                 use dj_mentor_card(session, active_lang)
 
-    ## Esc fecha primeiro o seletor; só depois (no replay) fecha a tela.
+        use dj_os_taskbar
+
+    ## Esc / clique direito: fecha primeiro o seletor; só depois age sobre a tela.
     if session.open_line_id is not None:
-        key "K_ESCAPE" action DJInvoke(session.close_line_picker)
-    elif is_replay:
-        key "K_ESCAPE" action Hide("laptop_debug_challenge")
+        key "game_menu" action DJInvoke(session.close_line_picker)
+    else:
+        key "game_menu" action resolve_challenge_close_action("laptop_debug_challenge", is_replay)
 
     ## Roda do mouse/PageUp não pode recriar a sessão e apagar o progresso (GAP-A2).
     key "rollback" action NullAction()

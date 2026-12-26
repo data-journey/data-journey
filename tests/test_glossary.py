@@ -1,6 +1,8 @@
 """Unit tests for GlossaryCatalog and MangaDeckSession."""
 
+import dataclasses
 import os
+import pickle
 import sys
 import unittest
 
@@ -33,6 +35,22 @@ class TestGlossaryAndMangaDeck(unittest.TestCase):
         self.assertEqual(DEFAULT_GLOSSARY.list_unlocked([]), [])
         unlocked = DEFAULT_GLOSSARY.list_unlocked(["algo_if_else", "future_note"])
         self.assertEqual([e.note_id for e in unlocked], ["algo_if_else"])
+
+    def test_every_slide_describes_its_art_in_the_three_languages(self):
+        for entry in CH00_ENTRIES:
+            for slide in entry.slides:
+                with self.subTest(slide=slide.image_tag):
+                    self.assertEqual(set(slide.alt), {"pt_br", "en", "ja"})
+                    # Ren'Py would read `[x]` in an `alt` as a variable
+                    self.assertFalse(set("[]{}") & set("".join(slide.alt.values())))
+
+    def test_slide_from_an_old_save_falls_back_to_the_heading(self):
+        deck = MangaDeckSession(DEFAULT_GLOSSARY.get(NOTE_ALGO_IF_ELSE))
+        self.assertNotEqual(deck.current_slide_view("en").alt_text, deck.current_slide_view("en").heading)
+        old_slide = pickle.loads(pickle.dumps(deck.entry.slides[0]))
+        del old_slide.__dict__["alt"]  # what a save made before the field existed restores
+        deck.entry = dataclasses.replace(deck.entry, slides=(old_slide,))
+        self.assertEqual(deck.current_slide_view("en").alt_text, deck.current_slide_view("en").heading)
 
     def test_manga_deck_navigation_boundaries(self):
         entry = DEFAULT_GLOSSARY.get("algo_if_else")

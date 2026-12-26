@@ -24,6 +24,12 @@ define CH00_ROLE_PASSED = "pre_selecionado"
 define CH00_TITLE = _("Nunca Venda Seu SSR!")
 define CH01_TEASER_TITLE = _("Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!")
 
+## Nomes das batidas no log de playtest (só em desenvolvimento)
+define CH00_BEAT_LOBBY = "1 Crachá, lobby e entrevista"
+define CH00_BEAT_GUIDE = "2 Guia Mangá: algoritmos"
+define CH00_BEAT_TRIO = "3 Trio de desafios (com os Guias Mangá 2 e 3)"
+define CH00_BEAT_PROMOTION = "4 Reação, promoção e cena social"
+
 define CH00_LOBBY_POSTER = "poster"
 define CH00_LOBBY_METRICS = "metrics"
 define CH00_LOBBY_COFFEE = "coffee"
@@ -31,6 +37,7 @@ define CH00_LOBBY_COFFEE = "coffee"
 label ch00_prologue:
     $ show_vn_hud = False
     $ current_chapter_label = DEFAULT_CHAPTER_LABEL
+    $ dj_playtest.start_chapter(CH00_BEAT_LOBBY)
 
     scene bg pixelneko_lobby with dissolve
 
@@ -223,6 +230,7 @@ label ch00_prologue:
     lia "Pera, pera — eu desenho! Quatro quadrinhos, mais rápido que o manual da Yara!"
 
     ## BATIDA 2 — Explicação Estilo Guia Mangá (4 Painéis via Micro-Engine) ----
+    $ dj_playtest.start_beat(CH00_BEAT_GUIDE)
     call dj_run_manga_panel(CH00_NOTE_ALGO)
 
     show yara explaining at left
@@ -234,6 +242,7 @@ label ch00_prologue:
     mc "Bora salvar essa espada."
 
     ## BATIDA 3 — Trio de Desafios no Notebook do Estagiário (Micro-Engine) ---
+    $ dj_playtest.start_beat(CH00_BEAT_TRIO)
     ## Desafio 1/3: filtro IF/ELSE (único que paga afinidade, GAP-D1).
     call dj_run_challenge(CH00_CHALLENGE_ID, CH00_MENTOR_YARA)
     $ ch00_filter_failed_attempts = last_challenge_failed_attempts
@@ -269,9 +278,10 @@ label ch00_prologue:
     lia "Escrevi às três da manhã. Funcionava. Na minha máquina. Acho."
     mc "Não é isso que os devs falam logo antes do servidor cair?"
     show yara explaining at left
-    yara "O relatório sai hoje. Conserta o que tá quebrado. Não reescreve o resto."
+    yara "O relatório sai hoje. Antes de mexer, lê como a gente testa aqui — e conserta só o que quebrou."
     show lia neutral at right
-    lia "E se o bug for muito vergonhoso... fica entre a gente, tá?"
+    $ play_voice_tag(CH00_MENTOR_LIA, "blush")
+    lia "{cps=32}E se o bug for muito vergonhoso... fica entre a gente, tá?{/cps}"
 
     ## Guia Mangá 3: testes e depuração (antes do desafio 3).
     call dj_run_manga_panel(CH00_NOTE_TESTING)
@@ -281,6 +291,7 @@ label ch00_prologue:
     $ ch00_rank = combine_chapter_mastery(CH00_TRIO_CHALLENGE_IDS)
 
     ## BATIDA 4 — Reação Dinâmica (Zero Exploit!) + Promoção -------------------
+    $ dj_playtest.start_beat(CH00_BEAT_PROMOTION)
     show yara neutral at left
     show lia excited at right, hop
     $ play_voice_tag(CH00_MENTOR_LIA, "approve")
@@ -300,7 +311,7 @@ label ch00_prologue:
         if ch00_rank == RANK_S:
             yara "{cps=24}Três desafios, zero dicas... Hmph. Vou até carimbar selo SSR no seu caderno antes que eu mude de ideia.{/cps}"
         else:
-            yara "{cps=24}Espiou a dica, mas a cola final não. Hmph... aceitável.{/cps}"
+            yara "{cps=24}Não foi perfeito. Mas foi você que fechou. Hmph... aceitável.{/cps}"
         show yara smug at left
         yara "Viu? Nenhum giro grátis."
         mc "Tá bom, tá bom — você ganhou essa, Tech Lead!"
@@ -361,7 +372,7 @@ label ch00_prologue:
             lia "Eu? Eu sou a da fita isolante. Ela é a da arquitetura."
             show lia neutral at center
             lia "...Funciona, tá? Quase sempre."
-            mc "Se você não tivesse aparecido lá no lobby, eu ainda tava congelado na frente do pôster. Obrigado mesmo, Lia."
+            mc "Se você não tivesse aparecido lá no lobby, eu ainda tava congelado na frente daquele telão. Obrigado mesmo, Lia."
             show lia excited at center, hop
             lia "Tamo junto, parceiro! Amanhã a gente vai fazer seu primeiro 'print' brilhar mais que um SSR!"
 
@@ -384,7 +395,8 @@ label ch00_prologue:
     narrator "Amanhã às nove. Café, gambiarras e o meu primeiro script em Python."
 
     $ show_vn_hud = False
-    $ persistent.dj_training_unlocked = True
+    $ complete_prologue()
+    $ dj_playtest.finish_chapter()
     $ renpy.checkpoint()
-    call screen chapter_end_card(CH00_TITLE, CH00_CHALLENGE_ID, CH01_TEASER_TITLE)
+    call screen chapter_end_card(CH00_TITLE, CH00_TRIO_CHALLENGE_IDS, CH01_TEASER_TITLE)
     return

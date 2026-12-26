@@ -10,7 +10,7 @@ Especificar os requisitos narrativos, estruturais, de ritmo (*pacing*), de estad
 
 ### Requirement: Fluxo Completo em 4 Batidas + Encerramento em `ch00_prologue.rpy`
 
-O arquivo `game/chapters/ch00_prologue.rpy` DEVE encenar integralmente as 4 batidas aprovadas em `specs/chapter-0-prologue/beat-sheet.md` (duração alvo: **10–15 minutos**), com controle rigoroso do HUD (`show_vn_hud`) e pontos de restauração (`renpy.checkpoint()`):
+O arquivo `game/chapters/ch00_prologue.rpy` DEVE encenar integralmente as 4 batidas aprovadas em `specs/chapter-0-prologue/beat-sheet.md` (duração alvo: **~20 minutos** com o trio de desafios), com controle rigoroso do HUD (`show_vn_hud`) e pontos de restauração (`renpy.checkpoint()`):
 
 1. **Abertura, Crachá & Escolha 1 (Quebra-gelo no Lobby):**
    - Exibe `call screen name_badge` com `show_vn_hud = False`, grava `player_name`, executa `renpy.checkpoint()` e ativa `show_vn_hud = True`.
@@ -34,7 +34,7 @@ O arquivo `game/chapters/ch00_prologue.rpy` DEVE encenar integralmente as 4 bati
      - Ficar 2 min com a **Yara** (`Yara +2` — pista sutil da armadura emocional dela, sem exposição pesada);
      - Tomar um café rápido com a **Lia** (`Lia +2` — lado humano da Lia + prévia de Python);
      - Ficar com **as duas** (`Yara +1`, `Lia +1` — comédia de trio equilibrada).
-   - **Tela de Finalização da Demo (`chapter_end_card`):** após o encerramento narrativo da cena, oculta o HUD (`show_vn_hud = False`), grava `renpy.checkpoint()` e invoca `call screen chapter_end_card(...)` (`modal True`, `zorder 105`) exibindo resumo ao vivo (Cargo, Maestria atualizável pós-replay, vínculos Yara/Lia + gancho de Bond Event 1, teaser do Cap. 1) com botões diretos para **Rejogar por Rank S**, **Abrir Caderno**, **Salvar Progresso** e **Voltar ao Menu Principal** (sem saída abrupta).
+   - **Tela de Finalização da Demo (`chapter_end_card`):** após o encerramento narrativo da cena, oculta o HUD (`show_vn_hud = False`), grava `renpy.checkpoint()` e invoca `call screen chapter_end_card(...)` (`modal True`, `zorder 105`) exibindo resumo ao vivo (Cargo, Maestria atualizável pós-replay, vínculos Yara/Lia + gancho de Bond Event 1, teaser do Cap. 1) com botões diretos para **Rejogar: <desafio>** (some com tudo em Rank S), **Abrir Caderno**, **Salvar Progresso** e **Voltar ao Menu Principal** (sem saída abrupta).
 
 #### Scenario: Execução completa de ponta a ponta sem vazamento de HUD
 - **GIVEN** que o jogador inicia um Novo Jogo no Capítulo 0

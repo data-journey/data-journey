@@ -38,7 +38,7 @@ LOOP_SUM = ChallengeLines(
         situation=line(pt_br="Ninguém soma 200 mil mochilas na mão!…", en="…", ja="…"),
         concept=line(pt_br="O `for item in items:` roda o bloco…", en="…", ja="…"),  # 2–3 linhas
         example="total = 0\nfor coin in [3, 4]:\n    total += coin",  # mini-exemplo que não entrega a resposta
-        controls=line(pt_br="◀ ▶ troca a opção…", en="…", ja="…"),
+        controls=line(pt_br="◄ ► troca a opção…", en="…", ja="…"),
         note_id=NOTE_LOOP_ACCUMULATOR,  # nota do Caderno ("Ver no Caderno")
     ),
     pretest=say(MENTOR_LIA, pt_br="Já deixei a função montada…", en="…", ja="…"),  # antes do 1º teste

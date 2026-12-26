@@ -6,7 +6,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 
 ## Desenho
 - [x] 0.1 Decisões do criador registradas (menu principal, teto por desafio, mentora por desafio, Cap. 0 + 2 extras) **[docs]**
-- [ ] 0.2 Criador confirma o destino dos pontos (aplicado: persistent → 1 vez por save) **[docs]**
+- [x] 0.2 Criador confirma o destino dos pontos (aprovado em 2026-12-24: persistent → entra 1 vez por save via toast ao continuar/iniciar jogo) **[docs]**
 
 ## Implementação
 - [x] 1.1 `TrainingService` (lista, registro, entrega por save) + testes **[eng]** — `game/engines/training.py`, `tests/test_training.py`
@@ -19,5 +19,5 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] 1.4 2 desafios extras (Yara `IF/ELSE`, Lia `for`) **[eng][screen]** — `FilterVariant`/`LoopVariant`, `extra_event_filter.py`, `extra_sr_stock.py`, `CH00_EVENT_BACKPACK_ITEMS`, linhas compactas nas tabelas com 6+ itens, `tests/test_training_extras.py`
 
 ## Fechamento
-- [ ] 2.1 QA Gate + teste manual: jogar treino no menu, continuar um save e ver o toast; repetir e confirmar que não paga de novo
+- [ ] 2.1 QA Gate + teste manual: jogar treino no menu, continuar um save e ver o toast; repetir e confirmar que não paga de novo (manual: QA-10 em `fix-ch00-gate-3a/gate.md`)
 - [ ] 2.2 Nota da release `v0.1.1-alpha` (editar a nota gerada pelo CI): saves da v0.1.0-alpha feitos com uma tela de desafio ou do Guia Mangá aberta não carregam; saves feitos fora dessas telas continuam valendo

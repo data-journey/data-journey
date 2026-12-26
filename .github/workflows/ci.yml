@@ -192,25 +192,42 @@ jobs:
     env:
       ITCH_GAME: samuel-aka-viana/data-journey
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      # Mudança cujo gate.md (Gate 3B) libera o canal público (G3A-P1)
+      PUBLIC_RELEASE_GATE: bootstrap-chapter-0-prototype
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Stage Gate da publicação pública
+        id: stage-gate
+        run: |
+          # qualquer falha da checagem conta como gate aberto: na dúvida, não publica
+          if python tools/openspec_check.py --gate-closed "$PUBLIC_RELEASE_GATE"; then
+            echo "closed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "closed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Gate 3B aberto ($PUBLIC_RELEASE_GATE/gate.md); envio ao itch.io pulado. A GitHub Release saiu normalmente."
+          fi
       - uses: actions/download-artifact@v4
+        if: steps.stage-gate.outputs.closed == 'true'
         with:
           pattern: data-journey-*-${{ github.sha }}
           path: dist
           merge-multiple: true
       - name: Instalar butler
-        if: env.BUTLER_API_KEY != ''
+        if: steps.stage-gate.outputs.closed == 'true' && env.BUTLER_API_KEY != ''
         run: |
           curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler
           chmod +x butler/butler
           echo "$PWD/butler" >> "$GITHUB_PATH"
       - name: Enviar pacotes (canal = plataformas que o itch.io marca)
-        if: env.BUTLER_API_KEY != ''
+        if: steps.stage-gate.outputs.closed == 'true' && env.BUTLER_API_KEY != ''
         run: |
           version="${GITHUB_REF_NAME#v}"
           butler push "dist/DataJourney-${version}-pc.zip" "$ITCH_GAME:windows-linux" --userversion "$version"
           butler push "dist/DataJourney-${version}-mac.zip" "$ITCH_GAME:mac" --userversion "$version"
       - name: Sem chave do itch.io
-        if: env.BUTLER_API_KEY == ''
+        if: steps.stage-gate.outputs.closed == 'true' && env.BUTLER_API_KEY == ''
         run: echo "::warning::Secret BUTLER_API_KEY não configurado; envio ao itch.io pulado."

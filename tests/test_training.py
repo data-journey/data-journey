@@ -10,6 +10,7 @@ from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.core.contracts import LANG_EN, MAX_HINT_TIER
 from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
+from engines.progression.roles import ROLE_ASPIRANTE_ZERO, ROLE_PRE_SELECIONADO
 from engines.progression.services.mastery import (
     KEY_AFFINITY_AWARDED,
     KEY_RANK,
@@ -24,6 +25,7 @@ from engines.progression.services.training import (
     ENTRY_MENTOR_ID,
     ENTRY_POINTS_EARNED,
     ENTRY_TITLE,
+    has_finished_prologue,
 )
 from engines.registry import DEFAULT_TRAINING, TRAINING_CHALLENGE_IDS
 
@@ -62,18 +64,18 @@ class TestTrainingRecord(unittest.TestCase):
 class TestTrainingDelivery(unittest.TestCase):
     def test_points_reach_each_save_once_and_only_the_difference(self):
         _rank, mastery = DEFAULT_TRAINING.record({}, CHALLENGE_ID_CH00, MAX_HINT_TIER)
-        grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, {})
+        grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, {}, prologue_completed=True)
         self.assertEqual(grants, {MENTOR_YARA: MASTERY_AFFINITY_CAP[RANK_B]})
-        self.assertEqual(DEFAULT_TRAINING.pending_grants(mastery, delivered)[0], {})
+        self.assertEqual(DEFAULT_TRAINING.pending_grants(mastery, delivered, prologue_completed=True)[0], {})
         _rank, mastery = DEFAULT_TRAINING.record(mastery, CHALLENGE_ID_CH00, NO_HINTS)
-        grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, delivered)
+        grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, delivered, prologue_completed=True)
         self.assertEqual(grants, {MENTOR_YARA: MASTERY_AFFINITY_CAP[RANK_S] - MASTERY_AFFINITY_CAP[RANK_B]})
         self.assertEqual(delivered[CHALLENGE_ID_CH00], MASTERY_AFFINITY_CAP[RANK_S])
 
     def test_each_save_gets_its_own_delivery(self):
         _rank, mastery = DEFAULT_TRAINING.record({}, CHALLENGE_ID_LOOP_SUM, NO_HINTS)
-        first_save = DEFAULT_TRAINING.pending_grants(mastery, {})[0]
-        second_save = DEFAULT_TRAINING.pending_grants(mastery, {})[0]
+        first_save = DEFAULT_TRAINING.pending_grants(mastery, {}, prologue_completed=True)[0]
+        second_save = DEFAULT_TRAINING.pending_grants(mastery, {}, prologue_completed=True)[0]
         self.assertEqual(first_save, second_save)
         self.assertEqual(first_save, {MENTOR_LIA: MASTERY_AFFINITY_CAP[RANK_S]})
 
@@ -83,12 +85,27 @@ class TestTrainingDelivery(unittest.TestCase):
         total = 0
         for _ in range(10):
             _rank, mastery = DEFAULT_TRAINING.record(mastery, CHALLENGE_ID_CH00, NO_HINTS)
-            grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, delivered)
+            grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, delivered, prologue_completed=True)
             total += sum(grants.values())
         self.assertEqual(total, MASTERY_AFFINITY_CAP[RANK_S])
 
+    def test_new_game_after_training_only_receives_at_the_end_of_the_prologue(self):
+        _rank, mastery = DEFAULT_TRAINING.record({}, CHALLENGE_ID_CH00, NO_HINTS)
+        grants, delivered = DEFAULT_TRAINING.pending_grants(mastery, {}, prologue_completed=False)
+        self.assertEqual((grants, delivered), ({}, {}))
+        grants, _delivered = DEFAULT_TRAINING.pending_grants(mastery, delivered, prologue_completed=True)
+        self.assertEqual(grants, {MENTOR_YARA: MASTERY_AFFINITY_CAP[RANK_S]})
+
+    def test_finished_prologue_flag_and_old_end_card_saves(self):
+        self.assertTrue(has_finished_prologue(True, ROLE_ASPIRANTE_ZERO, hud_visible=True))
+        self.assertTrue(has_finished_prologue(False, ROLE_PRE_SELECIONADO, hud_visible=False))
+        self.assertFalse(has_finished_prologue(False, ROLE_PRE_SELECIONADO, hud_visible=True))
+        self.assertFalse(has_finished_prologue(False, ROLE_ASPIRANTE_ZERO, hud_visible=False))
+
     def test_unknown_challenges_are_ignored(self):
-        grants, delivered = DEFAULT_TRAINING.pending_grants({"ghost": {KEY_AFFINITY_AWARDED: 9}}, {})
+        grants, delivered = DEFAULT_TRAINING.pending_grants(
+            {"ghost": {KEY_AFFINITY_AWARDED: 9}}, {}, prologue_completed=True
+        )
         self.assertEqual((grants, delivered), ({}, {}))
 
 

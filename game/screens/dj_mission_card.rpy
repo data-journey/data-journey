@@ -84,18 +84,42 @@ screen dj_mission_card(session, active_lang):
                                 spacing 6
                                 text _("Anexo: mochila.csv") font gui.name_text_font size 19 color DJ_CYAN
                                 hbox:
-                                    text KEY_ITEM_NAME font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK xsize DJ_MISSION_TABLE_NAME_WIDTH
-                                    text KEY_RARITY font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK xsize DJ_MISSION_TABLE_COLUMN_WIDTH
-                                    text KEY_SELL_GOLD font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                    frame:
+                                        style "dj_cell"
+                                        xsize DJ_MISSION_TABLE_NAME_WIDTH
+                                        text KEY_ITEM_NAME font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
+                                    frame:
+                                        style "dj_cell"
+                                        xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                        text KEY_RARITY font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
+                                    frame:
+                                        style "dj_cell"
+                                        xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                        text KEY_SELL_GOLD font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
                                     if mission.has_expected_column:
-                                        text mission.expected_header font gui.name_text_font size 19 color DJ_MUTED_ON_DARK substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                            text mission.expected_header font gui.name_text_font size 19 color DJ_MUTED_ON_DARK substitute False
                                 for row in mission.rows:
                                     hbox:
-                                        text row.item_name font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT xsize DJ_MISSION_TABLE_NAME_WIDTH substitute False
-                                        text row.rarity font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK xsize DJ_MISSION_TABLE_COLUMN_WIDTH substitute False
-                                        text str(row.sell_gold) font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK xsize DJ_MISSION_TABLE_COLUMN_WIDTH substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize DJ_MISSION_TABLE_NAME_WIDTH
+                                            text row.item_name font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                            text row.rarity font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                        frame:
+                                            style "dj_cell"
+                                            xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                            text str(row.sell_gold) font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
                                         if mission.has_expected_column:
-                                            text row.expected font DJ_MONO_FONT size 20 color DJ_CYAN substitute False
+                                            frame:
+                                                style "dj_cell"
+                                                xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                                text row.expected font gui.name_text_font size 20 color DJ_CYAN substitute False
 
                         ## Conceito novo + mini-exemplo
                         vbox:
@@ -130,9 +154,10 @@ screen dj_mission_card(session, active_lang):
                 xfill True
                 background Solid(DJ_INK)
                 padding (24, 14)
-                textbutton _("Entendi, abrir o código ▶"):
-                    style "dj_btn_primary"
+                textbutton _("Entendi, abrir o código ►"):
+                    style "dj_btn_primary_compact"
                     xalign 1.0
-                    padding (22, 12)
-                    text_size 21
                     action close_action
+
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()

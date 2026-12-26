@@ -38,6 +38,7 @@ LOCAL_SETTINGS_PATH = Path(".claude") / "settings.local.json"
 SETTINGS_ENV_KEY = "env"
 LINT_TIMEOUT_SECONDS = 600
 LINT_HEADER = "lint report"
+SKIPPED_TESTS_PATTERN = re.compile(r"skipped=(\d+)")
 LINT_ISSUE_PATTERN = re.compile(r"^\S+\.rpy:\d+")
 WINDOWS_LAUNCHER = "renpy.exe"
 POSIX_LAUNCHER = "renpy.sh"
@@ -82,7 +83,7 @@ def check_mirrors(_repo_root):
     return CheckResult([f"{path.relative_to(REPO_ROOT).as_posix()} fora de sincronia ({hint})" for path in stale], [])
 
 
-RUFF_INSTALL_HINT = "instale as ferramentas de dev: python -m pip install -r requirements-dev.txt"
+DEV_TOOLS_INSTALL_HINT = "instale as ferramentas de dev: python -m pip install -r requirements-dev.txt"
 RUFF_MISSING_MARKER = "No module named ruff"
 RUFF_SUMMARY_PREFIXES = ("Found ", "[*] ", "No fixes available")
 
@@ -101,9 +102,15 @@ def check_ruff(repo_root):
     if completed.returncode == 0:
         return CheckResult([], [])
     if RUFF_MISSING_MARKER in completed.stderr:
-        return CheckResult([f"ruff não instalado ({RUFF_INSTALL_HINT})"], [])
+        return CheckResult([f"ruff não instalado ({DEV_TOOLS_INSTALL_HINT})"], [])
     issues = [line for line in completed.stdout.splitlines() if line and not line.startswith(RUFF_SUMMARY_PREFIXES)]
     return CheckResult(issues or [completed.stderr.strip()], [])
+
+
+def skipped_tests_warning(unittest_output):
+    """Aviso com o total de testes pulados (hoje, só os glifos sem `fonttools`); lista vazia se não houve."""
+    skipped = SKIPPED_TESTS_PATTERN.search(unittest_output)
+    return [f"{skipped.group(1)} teste(s) pulado(s): {DEV_TOOLS_INSTALL_HINT}"] if skipped else []
 
 
 def check_unit_tests(repo_root):
@@ -117,7 +124,7 @@ def check_unit_tests(repo_root):
         errors="replace",
     )
     if completed.returncode == 0:
-        return CheckResult([], [])
+        return CheckResult([], skipped_tests_warning(completed.stderr))
     return CheckResult([completed.stderr.strip() or completed.stdout.strip()], [])
 
 

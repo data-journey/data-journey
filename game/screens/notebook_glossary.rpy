@@ -109,7 +109,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 add Solid(DJ_PAPER_BORDER) ysize 2
                                 for entry in unlocked_entries:
                                     $ rendered_item = DEFAULT_GLOSSARY.render_entry(entry.note_id, active_lang)
-                                    textbutton rendered_item.title:
+                                    textbutton dj_message_markup(rendered_item.title):
                                         style "dj_btn_tab"
                                         xfill True
                                         text_size 22
@@ -131,8 +131,8 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                     xfill True
 
                                     text _("ARCO [detail_arc]") font gui.name_text_font size 20 color DJ_PINK_DEEP
-                                    text detail.title font gui.name_text_font size 34 color DJ_INK substitute False
-                                    text detail.summary size 26 color DJ_INK_MUTED substitute False
+                                    text dj_message_markup(detail.title) font gui.name_text_font size 34 color DJ_INK
+                                    text dj_message_markup(detail.summary) size 26 color DJ_INK_MUTED
 
                                     ## Bloco de sintaxe/código propositalmente escuro (IDE)
                                     frame:
@@ -252,7 +252,9 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 text _("Conclua ou feche o desafio atual antes de iniciar um replay.") font gui.name_text_font size 22 color DJ_PINK_DEEP
 
                             for cid, record in challenge_mastery.items():
-                                $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if DEFAULT_REGISTRY.has(cid) else cid
+                                $ c_has_engine = DEFAULT_REGISTRY.has(cid)
+                                $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if c_has_engine else cid
+                                $ c_awards_affinity = DEFAULT_REGISTRY.awards_affinity(cid)
                                 $ c_rank = record.get("rank", RANK_B)
                                 $ c_awarded = record.get("affinity_awarded", 0)
                                 $ c_cap = DEFAULT_MASTERY.max_challenge_affinity()
@@ -270,7 +272,10 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                         vbox:
                                             spacing 6
                                             text c_title font gui.name_text_font size 28 color DJ_INK substitute False
-                                            text _("Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)") size 20 color DJ_INK_MUTED
+                                            if c_awards_affinity:
+                                                text _("Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)") size 20 color DJ_INK_MUTED
+                                            else:
+                                                text _("Desafio de prática do capítulo • vale para Maestria e ★ SELO SSR") size 20 color DJ_INK_MUTED
 
                                         hbox:
                                             yalign 0.5
@@ -295,4 +300,4 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                                         Show(screen_for_challenge(cid), challenge_id=cid, is_replay=True),
                                                     ]
 
-    key "K_ESCAPE" action Hide("notebook_glossary")
+    key "game_menu" action Hide("notebook_glossary")

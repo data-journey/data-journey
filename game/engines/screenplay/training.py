@@ -31,17 +31,17 @@ EVENT_FILTER = ChallengeLines(
     prompt=line(
         pt_br=(
             "O evento vai usar SR como material, então o filtro de ontem ficou velho.\nResultado certo: SSR → "
-            "LOCK_SSR · SR → KEEP · R e C → SELL.\nEscolha a condição e a ação de cada regra (◀ ▶), ajuste a ordem "
+            "LOCK_SSR · SR → KEEP · R e C → SELL.\nEscolha a condição e a ação de cada regra (◄ ►), ajuste a ordem "
             "(▲ ▼) e teste."
         ),
         en=(
             "The event will use SR as material, so yesterday's filter is out of date.\nRight result: SSR → LOCK_SSR "
-            "· SR → KEEP · R and C → SELL.\nPick each rule's condition and action (◀ ▶), set their order (▲ ▼) and "
+            "· SR → KEEP · R and C → SELL.\nPick each rule's condition and action (◄ ►), set their order (▲ ▼) and "
             "test."
         ),
         ja=(
             "イベントでSRを素材に使うから、昨日のフィルターはもう古い。\n正解：SSR → LOCK_SSR ・ SR → KEEP ・ R と C "
-            "→ SELL。\n各ルールの条件とアクションを選んで（◀ ▶）、順番を整えて（▲ ▼）、テストしよう。"
+            "→ SELL。\n各ルールの条件とアクションを選んで（◄ ►）、順番を整えて（▲ ▼）、テストしよう。"
         ),
     ),
     briefing=briefing(
@@ -67,15 +67,15 @@ EVENT_FILTER = ChallengeLines(
         example="IF hp == 0     -> \"GAME_OVER\"\nELIF hp < 20   -> \"WARNING\"\nELSE           -> \"OK\"",
         controls=line(
             pt_br=(
-                "◀ ▶ troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · Dica, "
+                "◄ ► troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR REGRAS roda a mochila inteira · Dica, "
                 "se travar."
             ),
             en=(
-                "◀ ▶ changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
+                "◄ ► changes the condition or the action · ▲ ▼ moves the rule · ▶ TEST RULES runs the whole backpack "
                 "· Hint, if you get stuck."
             ),
             ja=(
-                "◀ ▶ で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
+                "◄ ► で条件やアクションを変更 ・ ▲ ▼ でルールを移動 ・ ▶ ルールをテスト でバッグ全体を実行 ・ "
                 "困ったらヒント。"
             ),
         ),
@@ -140,9 +140,9 @@ EVENT_FILTER = ChallengeLines(
     ),
     feedback={
         ERR_WRONG_ACTION: line(
-            pt_br="O Silver Knight Shield ficou na mochila. Era a regra de ontem: hoje o R vai pra venda.",
-            en="The Silver Knight Shield stayed in the backpack. That was yesterday's rule: today R is for sale.",
-            ja="シルバーナイトシールドが残ってる。それは昨日のルール。今日はRも売るのよ。",
+            pt_br="Olha a linha com ✗ FAIL. Regra de hoje: só o SR fica. O R vai pra venda junto com o C.",
+            en="Look at the ✗ FAIL row. Today's rule: only SR stays. R gets sold along with C.",
+            ja="✗ FAIL の行を見なさい。今日のルールは、残すのはSRだけ。RはCと一緒に売るのよ。",
         ),
         ERR_UNMATCHED_ITEM: line(
             pt_br="Tem item que não bateu em regra nenhuma. Fecha com um `ELSE` no fundo pra ninguém sobrar.",
@@ -174,16 +174,16 @@ SR_STOCK = ChallengeLines(
         pt_br=(
             "O evento precisa saber quanto vale o estoque de material SR da mochila.\nResultado certo: "
             "`sr_stock_value(items)` devolve 1600 (900 + 700).\nA função reaproveita o laço do desafio 2, com vícios "
-            "novos: troque os ajustes (◀ ▶) e teste."
+            "novos: troque os ajustes (◄ ►) e teste."
         ),
         en=(
             "The event needs to know what the backpack's SR material stock is worth.\nRight result: "
             "`sr_stock_value(items)` returns 1600 (900 + 700).\nThe function reuses the loop from challenge 2, with "
-            "new bad habits: change the settings (◀ ▶) and test."
+            "new bad habits: change the settings (◄ ►) and test."
         ),
         ja=(
             "イベント用に、バッグのSR素材の在庫がいくらになるか知りたい。\n正解：`sr_stock_value(items)` が "
-            "1600（900 + 700）を返す。\nチャレンジ2のループの使い回しで、新しいクセ付き。設定（◀ ▶）"
+            "1600（900 + 700）を返す。\nチャレンジ2のループの使い回しで、新しいクセ付き。設定（◄ ►）"
             "を直してテストしよう。"
         ),
     ),
@@ -210,15 +210,15 @@ SR_STOCK = ChallengeLines(
         example="total = 0\nfor coin in [3, 4]:\n    total += coin\n# total: 0 → 3 → 7\nreturn total",
         controls=line(
             pt_br=(
-                "◀ ▶ troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
+                "◄ ► troca a opção de cada ajuste (S1–S4) · ▶ TESTAR LAÇO mostra o total item por item · Dica, se "
                 "travar."
             ),
             en=(
-                "◀ ▶ changes each setting (S1–S4) · ▶ TEST LOOP shows the total item by item · Hint, if you get "
+                "◄ ► changes each setting (S1–S4) · ▶ TEST LOOP shows the total item by item · Hint, if you get "
                 "stuck."
             ),
             ja=(
-                "◀ ▶ で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"
+                "◄ ► で各設定（S1〜S4）を変更 ・ ▶ ループをテスト で total をアイテムごとに表示 ・ 困ったらヒント。"
             ),
         ),
         note_id=NOTE_LOOP_ACCUMULATOR,
@@ -287,9 +287,9 @@ SR_STOCK = ChallengeLines(
     feedback={
         ERR_INVALID_DRAFT: LOOP_SUM.feedback[ERR_INVALID_DRAFT],
         ERR_RETURN_INSIDE_LOOP: line(
-            pt_br="Deu 10 e acabou. O `return` dentro do `for` entrega no primeiro item. A mochila tem seis.",
-            en="It returned 10 and quit. `return` inside the `for` hands back after the first item. There are six.",
-            ja="10を返して終わり。`for` の中の `return` は1個目で返すのよ。バッグには6個あるわ。",
+            pt_br="Olhou um item e foi embora. O `return` dentro do `for` entrega no primeiro. A mochila tem seis.",
+            en="It checked one item and left. `return` inside the `for` hands back on the first. There are six.",
+            ja="1個見て終わり。`for` の中の `return` は1個目で返すのよ。バッグには6個あるわ。",
         ),
         ERR_SUMS_SOLD_ITEMS: line(
             pt_br='Ei, isso é o ouro do lixo! O `== "C"` veio do desafio 2. Agora a gente quer o valor dos SR.',
@@ -302,9 +302,9 @@ SR_STOCK = ChallengeLines(
             ja='`!= "SSR"` だとCとRも入っちゃう。合計するのはSRだけ。',
         ),
         ERR_ACCUMULATOR_RESET: line(
-            pt_br="Deu 700, só o último SR! O `total = 0` dentro do `for` apaga o Moonlight Bow na volta seguinte.",
-            en="It's 700, only the last SR! `total = 0` inside the `for` wipes the Moonlight Bow on the next lap.",
-            ja="700、最後のSRだけ！`for` の中の `total = 0` が次の周でムーンライトボウを消してる。",
+            pt_br="Deu 0! O `total = 0` dentro do `for` apaga a soma a cada volta. Nem o Moonlight Bow sobrou!",
+            en="It's 0! `total = 0` inside the `for` wipes the sum on every lap. Not even the Moonlight Bow survived!",
+            ja="0になった！`for` の中の `total = 0` が毎周合計を消してる。ムーンライトボウも残ってないよ！",
         ),
         ERR_TOTAL_OVERWRITTEN: line(
             pt_br="Deu 700 em vez de 1600. O `=` trocou o 900 do arco pelo 700 do grampo. Tem que juntar!",

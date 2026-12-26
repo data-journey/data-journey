@@ -3,6 +3,8 @@
 from engines.challenges.backpack_filter.engine import DEFAULT_ENGINE, BackpackFilterEngine, Rule
 from engines.challenges.backpack_filter.rules import (
     COND_ELSE,
+    DEFAULT_FILTER_FILE_LABEL,
+    ELSE_CODE,
     ERR_ELSE_BEFORE_IF,
     ERR_SSR_SOLD,
     KEYWORD_ELIF,
@@ -22,6 +24,8 @@ class BackpackFilterSession(ChallengeSessionBase):
     """Testable UI ViewModel/Controller for the Chapter 0 `laptop_challenge` screen."""
 
     shake_error_codes = (ERR_SSR_SOLD,)
+    # Class default, so sessions restored from older saves still name their file.
+    file_label: str = DEFAULT_FILTER_FILE_LABEL
 
     def __init__(
         self,
@@ -30,6 +34,7 @@ class BackpackFilterSession(ChallengeSessionBase):
     ) -> None:
         super().__init__(engine or DEFAULT_ENGINE, is_replay=is_replay)
         self.rules: list[Rule] = self.engine.default_submission()
+        self.file_label = self.engine.variant.file_label
 
     def current_submission(self) -> list[Rule]:
         return self.rules
@@ -47,6 +52,17 @@ class BackpackFilterSession(ChallengeSessionBase):
         if self.rules[index][RULE_CONDITION] == COND_ELSE:
             return KEYWORD_ELSE
         return KEYWORD_IF if index == FIRST_RULE_INDEX else KEYWORD_ELIF
+
+    def is_else_rule(self, index: int) -> bool:
+        return self.rule_keyword(index) == KEYWORD_ELSE
+
+    def condition_code(self, index: int) -> str:
+        """The rule's condition as Python code (`else` takes the place of the whole test)."""
+        return ELSE_CODE if self.is_else_rule(index) else self.rules[index][RULE_CONDITION]
+
+    def action_code(self, index: int) -> str:
+        """The rule's action as the string literal the function returns."""
+        return f'"{self.rules[index][RULE_ACTION]}"'
 
     def _cycle(self, index: int, field: str, options: tuple[str, ...], step: int) -> None:
         """Advance `field` of a rule slot to the next/previous allowed option (wraps around)."""

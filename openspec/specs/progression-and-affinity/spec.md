@@ -61,6 +61,18 @@ Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um *
 
 ---
 
+### Requirement: Alvo de Replay e Afinidade Restante do Capítulo
+
+- `MasteryService.next_replay_target` DEVE devolver o desafio de Rank mais fraco do capítulo (empate: ordem do capítulo) e `None` quando todos estão em Rank S ou não há desafio. Desafio sem registro, ou com Rank desconhecido, conta como B.
+- `MasteryService.remaining_chapter_affinity` DEVE somar o que falta até o teto só dos desafios recebidos, que são os que pagam afinidade (`ChallengeRegistry.awards_affinity`; id desconhecido conta como pagante).
+
+#### Scenario: Nada a rejogar
+- **GIVEN** que todos os desafios do capítulo estão em Rank S
+- **WHEN** `next_replay_target` é chamado
+- **THEN** retorna `None` e a tela final não mostra o botão de replay
+
+---
+
 ### Requirement: Regra de Desfecho e Desempate dos Finais (Tronco Comum)
 
 Ao concluir o último arco (Efetivação Júnior), o jogo DEVE selecionar o final com base nos Ranks de Vínculo acumulados:
@@ -83,4 +95,5 @@ Para compatibilidade total com Save/Load e Rollback do Ren'Py, o estado de progr
 - `default completed_bond_events = []`
 - `default challenge_mastery = {}` *(ex.: `{"ch00_backpack_filter": {"rank": "S", "affinity_awarded": 2}}`)*
 - `default unlocked_notes = []`
+- `default prologue_completed = False` *(marcado por `complete_prologue()`; só então o save recebe pontos de treino — `G3A-D4`)*
 - `persistent.unlocked_endings = set()` *(desbloqueios entre playthroughs)*

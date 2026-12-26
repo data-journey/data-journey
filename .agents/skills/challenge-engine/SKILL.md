@@ -43,6 +43,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Registrar o desafio | 1 linha em `build_default_registry()` | `game/engines/registry.py` |
 | Qual tela abre o desafio | mapa `mode → screen` + `screen_for_challenge(challenge_id)` | `game/engines/registry.py` |
 | Maestria S/A/B, teto de pontos por desafio e rank do capítulo | `MasteryService` (`compute_mastery_rank`, `apply_challenge_mastery`, `max_challenge_affinity`, `combine_mastery_ranks`) | `game/engines/progression/services/mastery.py` |
+| Tela final do capítulo (Rank por desafio, alvo do replay, dica) | `build_chapter_summary` + nome curto em `CHALLENGE_SHORT_NAMES` | `game/engines/progression/chapter_summary.py`, `game/engines/screenplay/ui_labels.py` |
 | Repartir os pontos entre as mentoras | `AffinityRewardService.distribute_challenge_affinity` | `game/engines/progression/services/rewards.py` |
 | Rank de vínculo 0–5, barra de progresso, Bond Events liberados | `BondService` | `game/engines/progression/services/bond.py` |
 | Desafio que não dá afinidade | `ChallengeDefinition(awards_affinity=False)` | `game/engines/core/contracts.py` |

@@ -8,27 +8,27 @@
 ### D1 · Filtro de Mochila (Yara)
 > A mochila tem 4 raridades, mas você só tem 3 regras, e o SSR nunca pode ser vendido.
 > Resultado certo: SSR → LOCK_SSR · R e SR → KEEP · C → SELL.
-> Escolha condição e ação de cada regra (◀ ▶), ajuste a ordem (▲ ▼) e teste.
+> Escolha condição e ação de cada regra (◄ ►), ajuste a ordem (▲ ▼) e teste.
 
 ### D2 · Quanto Rende a Venda? (Lia)
 > O financeiro quer saber quanto ouro entra vendendo só os itens C da mochila.
 > Resultado certo: `sell_total(items)` devolve 35 (10 + 25).
-> A função já vem pronta, mas soma errado: troque os 4 ajustes (◀ ▶) e teste.
+> A função já vem pronta, mas soma errado: troque os 4 ajustes (◄ ►) e teste.
 
 ### D3 · O Código das 3 da Manhã (Yara)
 > As duas funções do relatório da Lia têm bugs, e os testes mostram onde.
 > Resultado certo: `count_ssr` conta os SSR; `sell_total` soma o `sell_gold` dos C. Os 6 testes ficam verdes.
-> Clique numa linha ✎ para trocar o código. Só as linhas culpadas precisam mudar.
+> Clique numa linha ► para trocar o código. Só as linhas culpadas precisam mudar.
 
 ### T1 · Treino: Filtro do Evento (Yara)
 > O evento vai usar SR como material, então o filtro de ontem ficou velho.
 > Resultado certo: SSR → LOCK_SSR · SR → KEEP · R e C → SELL.
-> Escolha condição e ação de cada regra (◀ ▶), ajuste a ordem (▲ ▼) e teste.
+> Escolha condição e ação de cada regra (◄ ►), ajuste a ordem (▲ ▼) e teste.
 
 ### T2 · Treino: Estoque de SR (Lia)
 > O evento precisa saber quanto vale o estoque de material SR.
 > Resultado certo: `sr_stock_value(items)` devolve 1600 (900 + 700).
-> A função reaproveita o laço do D2 com vícios novos: troque os ajustes (◀ ▶) e teste.
+> A função reaproveita o laço do D2 com vícios novos: troque os ajustes (◄ ►) e teste.
 
 ## 2. Cartão de Missão (abre na 1ª entrada; botão "Missão" reabre)
 
@@ -47,20 +47,20 @@ A estrutura é a mesma nos 5. Os **dados** e o **resultado esperado** vêm do mo
 - **Conceito:** O `IF/ELIF/ELSE` testa as regras de cima para baixo, e a primeira que for verdadeira decide. O `ELSE` pega tudo que sobrou, então fica no fim.
   Mini-exemplo: `IF rarity == "SSR" -> LOCK_SSR` vem antes de tudo.
 - **Esperado:** a tabela de 5 itens com a ação certa de cada um.
-- **Controles:** ◀ ▶ troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR roda a mochila inteira.
+- **Controles:** ◄ ► troca a condição ou a ação · ▲ ▼ move a regra · ▶ TESTAR roda a mochila inteira.
 
 ### D2
 - **Missão (Lia):** "Ninguém soma 200 mil mochilas na mão! A função faz a conta uma vez e o `for` repete. Só que a minha... repete errado."
 - **Conceito:** O `for item in items:` roda o bloco de dentro uma vez para cada item. O acumulador (`total = 0`) começa **antes** do laço, cresce **dentro** dele (`total += ...`) e é devolvido **depois** dele.
   Mini-exemplo: total 0 → 10 → 35.
 - **Esperado:** 35, com o rastro item por item (entra na soma? sim/não).
-- **Controles:** ◀ ▶ em cada ajuste (S1–S4) · ▶ TESTAR mostra o total passo a passo.
+- **Controles:** ◄ ► em cada ajuste (S1–S4) · ▶ TESTAR mostra o total passo a passo.
 
 ### D3
 - **Missão (Yara):** "Relatório da Lia, escrito às 3 da manhã. Ela jura que funciona. Os testes vão dizer."
 - **Conceito:** Um teste é uma entrada conhecida mais o resultado esperado. Ver 1 teste verde não prova nada: o bug aparece em casos diferentes (mochila cheia, sem SSR, vazia). Compare o **Esperado** com o **Obtido** para achar a linha culpada.
 - **Esperado:** os 6 casos (função · mochila · esperado).
-- **Controles:** clique numa linha ✎ para escolher outra versão · ▶ TESTAR roda os 6 testes.
+- **Controles:** clique numa linha ► para escolher outra versão · ▶ TESTAR roda os 6 testes.
 
 ### T1 / T2
 Usam o mesmo conceito de D1 / D2 (é treino, não tem conceito novo), com a missão do evento e a mochila do evento (6 itens, inclui o Starlit Hairpin).

@@ -114,9 +114,10 @@ Só quando nenhum tipo existente serve. Antes, a mecânica precisa estar aprovad
    `_restore_starter_draft()` e as ações de edição (sempre chamando `_mark_dirty()`). Rótulos curtos da tela
    ("dentro do for", nome do caso de teste) ficam em `screenplay/ui_labels.py`. Se um erro deve tremer o card,
    ponha o código em `shake_error_codes`.
-5. Novo `MODE_*` em `core/contracts.py`, com a tela correspondente em `CHALLENGE_SCREEN_BY_MODE` (`registry.py`).
+5. Novo `MODE_*` em `core/contracts.py`, com a tela correspondente em `CHALLENGE_SCREEN_BY_MODE` e a Session em
+   `SESSION_BY_MODE` (`registry.py`). A tela abre com `resume_or_create_session(...)`, que preserva o rascunho no load.
 6. Tela `game/screens/laptop_<modo>_challenge.rpy` (1 por arquivo), com o mesmo esqueleto das outras:
-   `use dj_challenge_header(...)`, `use dj_mentor_card(...)`, botões com `DJInvoke(session.metodo)`.
+   `use dj_challenge_header(...)` (janela, aba e enunciado), `use dj_mentor_card(...)` (chat), `use dj_os_taskbar`, botões com `DJInvoke(session.metodo)`.
    **Nunca** use `Function(...)`: o retorno fecharia a tela.
 7. Textos de interface em `_()` com tradução em `game/tl/`.
 8. Testes: um arquivo em `tests/` que importe cada módulo novo. O `tools/repo_rules.py` reprova módulo sem teste.

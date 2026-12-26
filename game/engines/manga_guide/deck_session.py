@@ -21,6 +21,7 @@ class SlideView:
     heading: str
     caption: str
     entry_title: str
+    alt_text: str = ""
 
 
 class MangaDeckSession:
@@ -64,4 +65,5 @@ class MangaDeckSession:
             heading=resolve_localized(slide.heading, language),
             caption=resolve_localized(slide.caption, language),
             entry_title=resolve_localized(self.entry.title, language),
+            alt_text=resolve_localized(slide.alt or slide.heading, language),
         )

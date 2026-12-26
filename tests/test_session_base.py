@@ -12,6 +12,8 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
+from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.core.base import BaseChallengeEngine, ChallengeRegistry
 from engines.core.contracts import (
     LANG_EN,
@@ -20,6 +22,7 @@ from engines.core.contracts import (
     MODE_CODE_FIX,
     MODE_LOGIC_BLOCKS,
     MODE_LOOP_BLOCKS,
+    NO_HINT,
     PAYLOAD_CHALLENGE_ID,
     PAYLOAD_FAILED_ATTEMPTS,
     PAYLOAD_MAX_HINT_TIER,
@@ -40,6 +43,8 @@ from engines.registry import (
     SCREEN_CODE_FIX,
     SCREEN_LOGIC_BLOCKS,
     SCREEN_LOOP_BLOCKS,
+    create_challenge_session,
+    resume_or_create_session,
     screen_for_challenge,
 )
 
@@ -159,6 +164,16 @@ class TestChallengeSessionBase(unittest.TestCase):
         self.assertEqual(session.max_hint_tier, MAX_HINT_TIER)
         self.assertIsNone(session.last_result)
 
+    def test_hint_after_pass_does_not_lower_the_rank(self):
+        session = FakeAnswerSession()
+        session.set_answer(CORRECT_ANSWER)
+        session.run_tests()
+        self.assertFalse(session.can_request_hint)
+        session.request_hint()
+        self.assertEqual(session.max_hint_tier, NO_HINT)
+        session.set_answer(WRONG_ANSWER)
+        self.assertTrue(session.can_request_hint)
+
     def test_payload_after_pass(self):
         session = FakeAnswerSession()
         session.request_hint()
@@ -201,6 +216,36 @@ class TestAwardsAffinity(unittest.TestCase):
     def test_no_affinity_means_no_reward_mentors(self):
         self.assertEqual(_definition(awards_affinity=False).effective_reward_mentors, ())
         self.assertEqual(_definition().effective_reward_mentors, (MENTOR,))
+
+
+class TestResumeSession(unittest.TestCase):
+    """O load reabre a tela: a Session da história continua, com rascunho e dicas."""
+
+    def test_story_session_is_resumed(self):
+        active = create_challenge_session(CHALLENGE_ID_CH00)
+        active.request_hint()
+        self.assertIs(resume_or_create_session(active, CHALLENGE_ID_CH00), active)
+
+    def test_replay_other_challenge_or_nothing_active_start_fresh(self):
+        active = create_challenge_session(CHALLENGE_ID_CH00)
+        replay = resume_or_create_session(active, CHALLENGE_ID_CH00, is_replay=True)
+        self.assertIsNot(replay, active)
+        self.assertTrue(replay.is_replay)
+        self.assertIsNot(resume_or_create_session(active, CHALLENGE_ID_LOOP_SUM), active)
+        self.assertEqual(resume_or_create_session(None, CHALLENGE_ID_CH00).max_hint_tier, NO_HINT)
+
+
+class TestFilterCodeLines(unittest.TestCase):
+    """O desafio 1 aparece como código Python no editor."""
+
+    def test_rules_read_as_python(self):
+        session = create_challenge_session(CHALLENGE_ID_CH00)
+        last = len(session.rules) - 1
+        self.assertEqual(session.file_label, "bag_filter.py")
+        self.assertEqual(session.condition_code(0), 'rarity == "C"')
+        self.assertEqual(session.action_code(0), '"SELL"')
+        self.assertTrue(session.is_else_rule(last))
+        self.assertEqual(session.condition_code(last), "else")
 
 
 if __name__ == "__main__":

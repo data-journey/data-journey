@@ -52,7 +52,12 @@ default persistent.reduce_motion = False
 default persistent.dj_training_unlocked = False
 default persistent.dj_training_mastery = {}
 default training_delivered = {}
+## Este save já terminou o Prólogo? Só então recebe pontos de treino (G3A-D4). Marcado por complete_prologue.
+default prologue_completed = False
 default dj_training_active = False
+## Session do desafio da história em andamento: fica no save para o load não perder rascunho nem zerar dicas.
+## Exceção à regra de tipos primitivos; as classes estão fixadas em SAVED_CLASS_MODULES (tests).
+default dj_active_session = None
 default dj_training_last_rank = None
 
 ## 3. Definições Imutáveis de Personagens (define)
@@ -143,7 +148,15 @@ init python:
     from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
     from engines.progression.services.rewards import DEFAULT_REWARDS
     from engines.progression.roles import get_role_title
-    from engines.registry import CHALLENGE_SCREENS, DEFAULT_REGISTRY, DEFAULT_TRAINING, screen_for_challenge
+    from engines.progression.services.training import has_finished_prologue
+    from engines.registry import (
+        CHALLENGE_SCREENS,
+        DEFAULT_REGISTRY,
+        DEFAULT_TRAINING,
+        create_challenge_session,
+        resume_or_create_session,
+        screen_for_challenge,
+    )
 
     if persistent.unlocked_endings is None:
         persistent.unlocked_endings = set()
@@ -279,10 +292,13 @@ init python:
         return rank
 
     def sync_training_points():
-        """Entrega ao save atual os pontos de treino que ele ainda não recebeu (no máximo 1 vez por desafio)."""
-        global training_delivered
+        """Entrega ao save atual os pontos de treino pendentes (1 vez por desafio, só depois do Prólogo)."""
+        global training_delivered, prologue_completed
+        prologue_completed = has_finished_prologue(prologue_completed, player_role_id, show_vn_hud)
         grants, training_delivered = DEFAULT_TRAINING.pending_grants(
-            dict(persistent.dj_training_mastery or {}), dict(training_delivered or {})
+            dict(persistent.dj_training_mastery or {}),
+            dict(training_delivered or {}),
+            prologue_completed=prologue_completed,
         )
         toast_parts = []
         for mentor_id, points in grants.items():
@@ -292,6 +308,13 @@ init python:
             _emit_affinity_toast(__("Treino") + ": " + " • ".join(toast_parts) + " ♪")
 
     config.after_load_callbacks.append(sync_training_points)
+
+    def complete_prologue():
+        """Fim do Prólogo: libera o menu Desafios e entrega a este save os pontos de treino pendentes."""
+        global prologue_completed
+        prologue_completed = True
+        persistent.dj_training_unlocked = True
+        sync_training_points()
 
     from engines.core.mission_briefing import should_auto_open, with_seen
 

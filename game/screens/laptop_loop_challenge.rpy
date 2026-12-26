@@ -1,12 +1,14 @@
 ## Tela do Notebook — Desafio 2 do Cap. 0: laço `for` com acumulador (`sell_total(items)`).
-## Esquerda: código de 8 linhas fixas (só leitura) + 4 ajustes ◀ ▶ (S1–S4) + Testar.
-## Direita: rastro item por item (Entrou? / Obtido / Esperado) + total devolvido; card da mentora.
+## Esquerda: código de 8 linhas fixas (só leitura) + 4 ajustes ◄ ► (S1–S4) + Testar.
+## Direita: rastro item por item (Entrou? / Esperado / Obtido) + total devolvido; card da mentora.
 ## 100% delegada ao `LoopSumSession` (game/engines/challenges/loop_sum/session.py).
 ## Spec: openspec/changes/add-ch00-challenge-trio/specs/ch00-challenge-trio/ui-wireframes.md (seção 3)
 
+define DJ_LOOP_SLOT_LABEL_WIDTH = 200
+
 init python:
-    from engines.challenges.loop_sum.session import LoopSumSession
     from engines.data.datasets import RARITY_SSR
+    from engines.screenplay.ui_labels import ENTERED_LABELS, ENTERED_NO, ENTERED_YES
 
     def resolve_loop_code_line_background(session, line, focus_slot):
         """Fundo da linha de código: erro marcado > alvo da dica 3 > foco do ajuste > nenhum."""
@@ -22,13 +24,11 @@ init python:
             return Solid(DJ_DARK_SELECTED)
         return None
 
-    def format_entered_parts(matched, is_stale):
-        """Coluna "Entrou?": ✓ ciano (entrou no if), — (não entrou), vazio (não rodou)."""
+    def format_entered_label(matched, is_stale, language):
+        """Coluna "Entrou?": sim / não; vazio enquanto não rodou."""
         if is_stale or matched is None:
-            return ("", DJ_MUTED_ON_DARK)
-        if matched:
-            return ("✓", DJ_CYAN)
-        return ("—", DJ_MUTED_ON_DARK)
+            return ""
+        return ENTERED_LABELS[ENTERED_YES if matched else ENTERED_NO][language]
 
     def format_total_value(value, is_stale):
         """Total exibido no rastro; `—` quando a volta não rodou ou o código mudou."""
@@ -40,7 +40,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
     modal True
     zorder DJ_ZORDER_LAPTOP_CHALLENGE
 
-    default session = LoopSumSession(DEFAULT_REGISTRY.get(challenge_id), is_replay=is_replay)
+    default session = resume_or_create_session(None if dj_training_active else dj_active_session, challenge_id, is_replay)
     default focus_slot = None
 
     $ active_lang = get_active_language()
@@ -48,29 +48,28 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
     $ is_stale = session.has_untested_edits
     $ trace_rows = session.results.rows()
     $ summary = session.total_summary()
+    $ col_item, col_rarity, col_entered, col_expected, col_actual, col_status = DJ_LOOP_TABLE_COLUMNS
 
     add Solid(DJ_DARK_BG)
 
     vbox:
-        xpos 36
-        ypos 24
-        xsize 1848
-        ysize 1032
-        spacing 16
+        xfill True
+        yfill True
+        spacing 0
 
         use dj_challenge_header(session, active_lang, "laptop_loop_challenge", is_replay, _("Resetar"), _("Apagar ajustes?"), _("Resetar ajustes do laço"))
 
         hbox:
             xfill True
-            yfill True
-            spacing 20
+            ysize DJ_IDE_BODY_HEIGHT
+            spacing 0
 
             ## COLUNA ESQUERDA — Código (só leitura) + Ajustes S1–S4
             frame:
-                xsize 850
+                xsize DJ_IDE_EDITOR_WIDTH
                 yfill True
-                background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=2)
-                padding (22, 18)
+                background Solid(DJ_DARK_BG)
+                padding (22, 16)
 
                 vbox:
                     xfill True
@@ -85,13 +84,12 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                     ## Painel de código: 8 linhas fixas; S1/S4 mudam de linha sem mexer no layout.
                     frame:
                         xfill True
-                        background dj_bordered_box(DJ_DARK_BG, DJ_DARK_BORDER, border=1)
-                        padding (16, 14)
+                        background None
+                        padding (0, 0)
 
                         vbox:
                             xfill True
                             spacing 0
-                            text session.file_label font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK ysize 28 substitute False
 
                             for line in session.code_lines():
                                 $ line_bg = resolve_loop_code_line_background(session, line, focus_slot)
@@ -100,7 +98,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                     xfill True
                                     ysize 40
                                     background line_bg
-                                    padding (0, 6, 8, 6)
+                                    padding (10, 6, 8, 6)
 
                                     side "l r":
                                         xfill True
@@ -125,7 +123,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                         else:
                                             null
 
-                    ## Painel de ajustes: uma linha por slot, ◀ [valor] ▶ (clicar no valor também avança)
+                    ## Painel de ajustes: uma linha por slot, ◄ [valor] ► (clicar no valor também avança)
                     vbox:
                         xfill True
                         spacing 10
@@ -144,16 +142,13 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                     padding (8, 4)
                                     text session.slot_tag(slot_id) font gui.name_text_font size 16 color DJ_CYAN xalign 0.5 substitute False
                                 frame:
-                                    xsize 200
+                                    style "dj_cell"
+                                    xsize DJ_LOOP_SLOT_LABEL_WIDTH
                                     yalign 0.5
-                                    background None
-                                    padding (0, 0)
                                     text slot_label size 20 color DJ_MUTED_ON_DARK substitute False
-                                textbutton "◀":
-                                    style "dj_btn_step"
-                                    xsize 48
-                                    yalign 0.5
-                                    alt _("Opção anterior: [slot_label]")
+                                textbutton "◄":
+                                    style "dj_btn_step_compact"
+                                    alt __("Opção anterior: %(slot_label)s") % {"slot_label": slot_label}
                                     hovered SetScreenVariable("focus_slot", slot_id)
                                     unhovered SetScreenVariable("focus_slot", None)
                                     action DJInvoke(session.cycle_slot, slot_id, -1)
@@ -163,7 +158,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                     background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=1)
                                     hover_background dj_bordered_box(DJ_DARK_HOVER, DJ_CYAN, border=1)
                                     padding (14, 10)
-                                    alt _("Próxima opção: [slot_label]")
+                                    alt __("Próxima opção: %(slot_label)s") % {"slot_label": slot_label}
                                     hovered SetScreenVariable("focus_slot", slot_id)
                                     unhovered SetScreenVariable("focus_slot", None)
                                     action DJInvoke(session.cycle_slot, slot_id, 1)
@@ -171,37 +166,39 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                         text dj_code_markup(slot_value.text) font DJ_MONO_FONT size 22 color DJ_LIGHT_TEXT xalign 0.5
                                     else:
                                         text slot_value.text size 21 color DJ_LIGHT_TEXT xalign 0.5 substitute False
-                                textbutton "▶":
-                                    style "dj_btn_step"
-                                    xsize 48
-                                    yalign 0.5
-                                    alt _("Próxima opção: [slot_label]")
+                                textbutton "►":
+                                    style "dj_btn_step_compact"
+                                    alt __("Próxima opção: %(slot_label)s") % {"slot_label": slot_label}
                                     hovered SetScreenVariable("focus_slot", slot_id)
                                     unhovered SetScreenVariable("focus_slot", None)
                                     action DJInvoke(session.cycle_slot, slot_id, 1)
 
-                    textbutton _("▶ TESTAR LAÇO"):
-                        xfill True
-                        background (dj_bordered_box(DJ_CYAN, DJ_GOLD, border=3) if is_stale else Solid(DJ_CYAN))
-                        hover_background Solid(DJ_CYAN_HOVER)
-                        padding (24, 14)
-                        text_font gui.name_text_font
-                        text_size 26
-                        text_color DJ_INK
-                        text_xalign 0.5
-                        action DJInvoke(session.run_tests, active_lang)
+                    frame:
+                        style "dj_cell"
+                        yfill True
+                        textbutton _("▶ TESTAR LAÇO"):
+                            xfill True
+                            background (dj_bordered_box(DJ_CYAN, DJ_GOLD, border=3) if is_stale else Solid(DJ_CYAN))
+                            hover_background Solid(DJ_CYAN_HOVER)
+                            padding (24, 14)
+                            text_font gui.name_text_font
+                            text_size 26
+                            text_color DJ_INK
+                            text_xalign 0.5
+                            action DJInvoke(session.run_tests, active_lang)
+                            yalign 1.0
 
             ## COLUNA DIREITA — Rastro por item + Mentora
             vbox:
                 xfill True
                 yfill True
-                spacing 18
+                spacing 0
 
                 frame:
                     xfill True
-                    ysize 494
-                    background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=2)
-                    padding (24, 20)
+                    ysize DJ_IDE_TERMINAL_HEIGHT
+                    background Solid(DJ_TERMINAL_BG)
+                    padding (24, 16)
 
                     vbox:
                         xfill True
@@ -212,8 +209,7 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                             hbox:
                                 spacing 10
                                 yalign 0.5
-                                text _("TESTE EM TEMPO REAL •") font gui.name_text_font size 21 color DJ_CYAN
-                                text "TABLE: items" font DJ_MONO_FONT size 21 color DJ_MUTED_ON_DARK
+                                text _("TERMINAL • Testes") font gui.name_text_font size 21 color DJ_SOFT_ON_DARK
 
                             if is_stale:
                                 frame:
@@ -221,27 +217,44 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                     padding (12, 4)
                                     text _("• CÓDIGO ALTERADO — RETESTE") font gui.name_text_font size 19 color DJ_GOLD
                             else:
-                                text _("[session.results.passed_count]/[session.results.case_count] passaram") font DJ_MONO_FONT size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
+                                text _("[session.results.passed_count]/[session.results.case_count] passaram") font gui.name_text_font size 21 color (DJ_PASS if session.can_complete else DJ_SOFT_ON_DARK)
 
-                        ## Cabeçalho (240 | 80 | 130 | 130 | 130 | 140)
+                        ## Cabeçalho (larguras em DJ_LOOP_TABLE_COLUMNS)
                         frame:
                             xfill True
                             background None
                             padding (18, 0, 12, 0)
                             hbox:
                                 spacing 10
-                                text _("Item") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 240
-                                text "rarity" font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK xsize 80
-                                text _("Entrou?") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 130
-                                text _("Obtido") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 130
-                                text _("Esperado") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 130
-                                text _("Status") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK xsize 140
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_item
+                                    text _("Item") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_rarity
+                                    text "rarity" font DJ_MONO_FONT size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_entered
+                                    text _("Entrou?") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_expected
+                                    text _("Esperado") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_actual
+                                    text _("Obtido") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_status
+                                    text _("Status") font gui.name_text_font size 20 color DJ_MUTED_ON_DARK
 
                         add Solid(DJ_DARK_BORDER) ysize 2
 
                         for row_idx, row in enumerate(trace_rows):
                             $ badge_icon, badge_token, badge_color = format_status_parts(row.status, is_stale)
-                            $ entered_icon, entered_color = format_entered_parts(row.matched, is_stale)
                             $ row_anim = session.results.row_anim(row) if (not persistent.reduce_motion) else ROW_ANIM_NONE
                             $ row_tf = resolve_row_transform(row_anim, row_idx * DJ_TRACE_ANIM_STAGGER, session.attempts)
                             $ is_skipped = (not is_stale) and row.status == STATUS_SKIPPED
@@ -255,16 +268,33 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                                 hbox:
                                     spacing 10
                                     yalign 0.5
-                                    text row.item_name font DJ_MONO_FONT size 20 color name_color xsize 240 substitute False
-                                    text row.rarity font DJ_MONO_FONT size 20 color (DJ_GOLD if row.rarity == RARITY_SSR else DJ_CYAN) xsize 80 substitute False
-                                    text entered_icon font gui.name_text_font size 20 color entered_color xsize 130 substitute False
-                                    text format_total_value(row.actual_total, is_stale) font DJ_MONO_FONT size 20 color actual_color xsize 130 substitute False
-                                    text format_total_value(row.expected_total, False) font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK xsize 130 substitute False
-                                    hbox:
-                                        spacing 6
-                                        xsize 140
-                                        text badge_icon font gui.name_text_font size 20 color badge_color substitute False
-                                        text badge_token font DJ_MONO_FONT size 20 color badge_color substitute False
+                                    frame:
+                                        style "dj_cell"
+                                        xsize col_item
+                                        text row.item_name font DJ_MONO_FONT size 20 color name_color substitute False
+                                    frame:
+                                        style "dj_cell"
+                                        xsize col_rarity
+                                        text row.rarity font DJ_MONO_FONT size 20 color (DJ_GOLD if row.rarity == RARITY_SSR else DJ_CYAN) substitute False
+                                    frame:
+                                        style "dj_cell"
+                                        xsize col_entered
+                                        text format_entered_label(row.matched, is_stale, active_lang) font gui.name_text_font size 20 color DJ_SOFT_ON_DARK substitute False
+                                    frame:
+                                        style "dj_cell"
+                                        xsize col_expected
+                                        text format_total_value(row.expected_total, False) font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                    frame:
+                                        style "dj_cell"
+                                        xsize col_actual
+                                        text format_total_value(row.actual_total, is_stale) font DJ_MONO_FONT size 20 color actual_color substitute False
+                                    frame:
+                                        style "dj_cell"
+                                        xsize col_status
+                                        hbox:
+                                            spacing 6
+                                            text badge_icon font gui.name_text_font size 20 color badge_color substitute False
+                                            text badge_token font DJ_MONO_FONT size 20 color badge_color substitute False
 
                         ## Linha de total: o teste que decide (Total obtido x Esperado)
                         $ total_icon, total_token, total_color = format_status_parts(summary.status, is_stale)
@@ -276,19 +306,31 @@ screen laptop_loop_challenge(challenge_id="ch00_loop_sum", is_replay=False):
                             hbox:
                                 spacing 10
                                 yalign 0.5
-                                text _("TOTAL DEVOLVIDO") font gui.name_text_font size 20 color DJ_SOFT_ON_DARK xsize 470
-                                text format_total_value(summary.actual, is_stale) font DJ_MONO_FONT size 22 color (DJ_MUTED_ON_DARK if is_stale else total_color) xsize 130 substitute False
-                                text format_total_value(summary.expected, False) font DJ_MONO_FONT size 22 color DJ_SOFT_ON_DARK xsize 130 substitute False
-                                hbox:
-                                    spacing 6
-                                    xsize 140
-                                    text total_icon font gui.name_text_font size 20 color total_color substitute False
-                                    text total_token font DJ_MONO_FONT size 20 color total_color substitute False
+                                frame:
+                                    style "dj_cell"
+                                    xsize DJ_LOOP_TOTAL_LABEL_WIDTH
+                                    text _("TOTAL DEVOLVIDO") font gui.name_text_font size 20 color DJ_SOFT_ON_DARK
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_expected
+                                    text format_total_value(summary.expected, False) font DJ_MONO_FONT size 22 color DJ_SOFT_ON_DARK substitute False
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_actual
+                                    text format_total_value(summary.actual, is_stale) font DJ_MONO_FONT size 22 color (DJ_MUTED_ON_DARK if is_stale else total_color) substitute False
+                                frame:
+                                    style "dj_cell"
+                                    xsize col_status
+                                    hbox:
+                                        spacing 6
+                                        text total_icon font gui.name_text_font size 20 color total_color substitute False
+                                        text total_token font DJ_MONO_FONT size 20 color total_color substitute False
 
                 use dj_mentor_card(session, active_lang)
 
-    if is_replay:
-        key "K_ESCAPE" action Hide("laptop_loop_challenge")
+        use dj_os_taskbar
+
+    key "game_menu" action resolve_challenge_close_action("laptop_loop_challenge", is_replay)
 
     ## Roda do mouse/PageUp não pode recriar a sessão e apagar o progresso (GAP-A2).
     key "rollback" action NullAction()

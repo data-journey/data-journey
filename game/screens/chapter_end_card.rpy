@@ -6,31 +6,27 @@
 
 define DJ_ZORDER_CHAPTER_END_CARD = 105
 
+## Largura útil da página (1000 - padding) dividida em 2 botões, com o vão entre eles.
+define DJ_END_CARD_CONTENT_WIDTH = 922
+define DJ_END_CARD_GAP = 14
+define DJ_END_CARD_HALF_WIDTH = (DJ_END_CARD_CONTENT_WIDTH - DJ_END_CARD_GAP) // 2
+## O replay leva o nome do desafio: precisa de mais largura que o Caderno para caber em 1 linha nos 3 idiomas.
+define DJ_END_CARD_REPLAY_WIDTH = 590
+define DJ_END_CARD_NOTEBOOK_WIDTH = DJ_END_CARD_CONTENT_WIDTH - DJ_END_CARD_GAP - DJ_END_CARD_REPLAY_WIDTH
+define DJ_END_CARD_COLUMN_HEIGHT = 390
+
 init python:
+    from engines.progression.chapter_summary import build_chapter_summary
     from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
-    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S
+    from engines.progression.services.mastery import RANK_S
 
-    def format_end_card_mastery_tip(live_rank, remaining_affinity):
-        """Retorna feedback contextual de Maestria e gancho honesto de replay para Rank S."""
-        if live_rank == RANK_S:
-            return __("Resolvido sem dicas! Selo SSR garantido no Caderno.")
-        if live_rank == RANK_A:
-            return __("Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR).")
-        if remaining_affinity > 0:
-            return __("Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante.") % {"pts": remaining_affinity}
-        return __("Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S.")
-
-screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next_chapter_title=None):
+screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None):
     modal True
     zorder DJ_ZORDER_CHAPTER_END_CARD
 
     $ role_display = get_player_role_display()
-    $ live_record = challenge_mastery.get(challenge_id, {})
-    $ live_rank = live_record.get("rank", RANK_B)
-    $ live_awarded = int(live_record.get("affinity_awarded", 0))
-    $ max_cap = DEFAULT_MASTERY.max_challenge_affinity()
-    $ remaining_affinity = max(0, max_cap - live_awarded)
-    $ mastery_tip = format_end_card_mastery_tip(live_rank, remaining_affinity)
+    $ summary = build_chapter_summary(DEFAULT_REGISTRY, challenge_ids, challenge_mastery, get_active_language())
+    $ live_rank = summary.rank
     $ rank_color = get_rank_badge_color(live_rank)
     $ unlocked_count = len(unlocked_notes)
     $ next_title_display = next_chapter_title or _("Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!")
@@ -88,7 +84,7 @@ screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next
                 ## Coluna Esquerda — Maestria & Caderno (ao vivo)
                 frame:
                     xsize 450
-                    ysize 314
+                    ysize DJ_END_CARD_COLUMN_HEIGHT
                     background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
                     padding (20, 16)
 
@@ -112,7 +108,17 @@ screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next
                                     padding (12, 7)
                                     text _("★ SELO SSR") font gui.name_text_font size 20 color DJ_GOLD_DEEP
 
-                        text mastery_tip size 19 color DJ_INK substitute False
+                        ## Rank de cada desafio, na ordem do capítulo
+                        for entry in summary.lines:
+                            side "l r":
+                                xfill True
+                                text entry.name size 19 color DJ_INK yalign 0.5 substitute False
+                                frame:
+                                    background Solid(DJ_INK)
+                                    padding (12, 2)
+                                    text entry.rank font gui.name_text_font size 18 color get_rank_badge_color(entry.rank) substitute False
+
+                        text summary.tip size 18 color DJ_INK_MUTED substitute False
 
                         add Solid(DJ_PAPER_BORDER) ysize 2
 
@@ -121,7 +127,7 @@ screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next
                 ## Coluna Direita — Vínculos & Gancho dos Bond Events (ao vivo com scroll para futuros arcos)
                 frame:
                     xfill True
-                    ysize 314
+                    ysize DJ_END_CARD_COLUMN_HEIGHT
                     background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
                     padding (20, 16)
 
@@ -189,41 +195,43 @@ screen chapter_end_card(chapter_title, challenge_id="ch00_backpack_filter", next
                     text "[next_title_display!t]" font gui.name_text_font size 22 color DJ_INK
                     text _("Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios.") size 18 color DJ_INK_MUTED
 
-            ## Ações Diretas (grid 2x2 simétrico — legíveis em PT-BR / EN / JA, sem saída abrupta)
-            grid 2 2:
-                xfill True
-                spacing 14
+            ## Ações Diretas (2 linhas; sem replay a fazer, o Caderno ocupa a 1ª linha inteira)
+            vbox:
+                spacing DJ_END_CARD_GAP
 
-                if live_rank != RANK_S:
-                    textbutton _("▶ Rejogar por Rank S"):
-                        style "dj_btn_primary"
-                        xfill True
+                hbox:
+                    spacing DJ_END_CARD_GAP
+
+                    if summary.replay_target:
+                        textbutton summary.replay_label:
+                            style "dj_btn_primary"
+                            xsize DJ_END_CARD_REPLAY_WIDTH
+                            text_xalign 0.5
+                            action Show(screen_for_challenge(summary.replay_target), challenge_id=summary.replay_target, is_replay=True)
+
+                    textbutton _("Abrir Caderno"):
+                        style ("dj_btn_editorial" if summary.replay_target else "dj_btn_primary")
+                        xsize (DJ_END_CARD_NOTEBOOK_WIDTH if summary.replay_target else DJ_END_CARD_CONTENT_WIDTH)
                         text_xalign 0.5
-                        action Show(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=True)
-                else:
-                    textbutton _("Rejogar Desafio"):
+                        action Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=False)
+
+                hbox:
+                    spacing DJ_END_CARD_GAP
+
+                    textbutton _("Salvar Progresso"):
                         style "dj_btn_editorial"
-                        xfill True
+                        xsize DJ_END_CARD_HALF_WIDTH
                         text_xalign 0.5
-                        action Show(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=True)
+                        action ShowMenu("save")
 
-                textbutton _("Abrir Caderno"):
-                    style ("dj_btn_primary" if live_rank == RANK_S else "dj_btn_editorial")
-                    xfill True
-                    text_xalign 0.5
-                    action Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=False)
+                    textbutton _("Voltar ao Menu Principal"):
+                        style "dj_btn_editorial"
+                        xsize DJ_END_CARD_HALF_WIDTH
+                        text_xalign 0.5
+                        action Return(True)
 
-                textbutton _("Salvar Progresso"):
-                    style "dj_btn_editorial"
-                    xfill True
-                    text_xalign 0.5
-                    action ShowMenu("save")
-
-                textbutton _("Voltar ao Menu Principal"):
-                    style "dj_btn_editorial"
-                    xfill True
-                    text_xalign 0.5
-                    action Return(True)
+    ## Tela final não fecha com Esc / clique direito: abrem o menu do jogo.
+    key "game_menu" action DJ_OPEN_GAME_MENU
 
     ## Impede que o scroll do mouse tire o jogador da tela final por acidente.
     key "rollback" action NullAction()

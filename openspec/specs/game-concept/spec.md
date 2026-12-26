@@ -120,8 +120,12 @@ Para blindar o projeto contra excesso de escopo na entrada da Fase 2/3, os eleme
 | Escolha do nome do protagonista + estado `default` (Save/Load) | **Must Have** | Base do Ren'Py |
 | Arquitetura i18n (PT-BR / EN / JA), fonte CJK+Latin e canal `voice` (`auto_voice`) prontos | **Must Have** | Evita retrabalho estrutural futuro |
 | Cena cômica de abertura + introdução de Yara e Lia | **Must Have** | Estabelece tom e contraste cômico |
-| Tela de explicação visual estilo *Guia Mangá* (3–5 painéis) | **Must Have** | Pilar 2 |
-| "Notebook do Estagiário" com 1 desafio prático real (Filtro de Mochila/Raridade) + dicas em 3 níveis | **Must Have** | Pilar 1 |
+| Explicação visual estilo *Guia Mangá*: 12 painéis, em 3 notas de 4 (1 nota antes de cada desafio) | **Must Have** | Pilar 2 |
+| "Notebook do Estagiário" com o trio de desafios (`IF/ELSE` → laço `for` → consertar funções) + dicas em 3 níveis | **Must Have** | Pilar 1; decisão de 2026-12-23 |
+| Cartão de Missão antes de cada desafio | **Should Have** | Entregue. Dá objetivo e resultado esperado antes do 1º Testar |
+| Moldura de IDE (NekoCode / PixelNeko OS) nas telas de desafio | **Should Have** | Entregue em 2026-12-25, antes do playtest, a pedido do criador |
+| Menu "Desafios" (treino) no Menu Principal | **Should Have** | Entregue. Não duplica fluxo como a tela "Capítulos": treina 1 desafio sem rever a história e paga pontos com teto, coisa que Novo Jogo não faz |
+| 2 desafios extras de treino | **Could Have** | Entregues; escopo congelado até o Gate 3B (`G3A-D1`) |
 | "Caderno do Estagiário" (glossário consultável) | **Must Have** | Apoio ao iniciante zero |
 | Sistema básico de afinidade com Yara e Lia | **Must Have** | Base do harém/romance |
 | Tradução completa do Capítulo 0 em EN e JA + amostra de clipes de voz em japonês (ex.: VOICEVOX) | **Should Have** | Valida troca de idioma e game feel anime no playtest |
@@ -172,6 +176,7 @@ Critérios validados:
 - **2026-12-22:** Auditoria final da Fase 1 concluída e sincronizada: definidos **Licenciamento Dual** (código/motores Apache 2.0 vs. roteiro/arte/áudio original Todos os Direitos Reservados), **3 Marcos Públicos** (`M1` Demo Cap. 0 gratuita no itch.io → `M2` Temporada 1 / Early Access Arcos 0–2 → `M3` v1.0), **USP vs. concorrentes**, **#1 Fun Risk com métricas de playtest**, **conformidade legal de lojas (IA/VOICEVOX)** e **requisitos base de acessibilidade e controles**.
 - **2026-12-23:** Aprovado o **trio de desafios do Notebook no Cap. 0** (`IF/ELSE` → laço `for` → consertar 1–2 funções Python reais por clique, sem digitação), com o prólogo passando para **~20 min**; orientação a objetos fica para o Arco 1. Implementação liberada pelo criador no mesmo dia (antes do Gate 3A), na mudança `add-ch00-challenge-trio`; Rank S dos desafios 2 e 3 exige ≤ 5 testes reprovados.
 
+- **2026-12-25:** Auditoria do ciclo de vida (mudança `fix-ch00-gate-3a`). Aprovado pelo criador: **(D1) escopo do Cap. 0 congelado até o Gate 3B** — nenhuma tela, desafio ou mecânica nova, só bugs, QA e Doc-Sync; **(D2) releases antes do Gate 3B** saem como "Alpha Playtest / Protótipo Técnico" e o CI não publica no canal público do itch.io até o Gate 3B fechar; **(D3) dourado SSR oficial `#F5B82E`** sobre escuro e `#A16207` sobre papel.
 - **2026-12-23:** Padronização de idioma aprovada: janelas internas do Ren'Py traduzidas antes do *script freeze* (é UI, não roteiro), nomes de item e status de teste mantidos em inglês, nomes das mentoras em katakana no JA, contador de testes traduzido e jargão de bastidor removido da UI.
 
 #### Scenario: Aprovação do Gate 1 para iniciar a Pré-Produção Técnica

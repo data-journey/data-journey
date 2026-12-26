@@ -5,7 +5,10 @@ Every player-facing word of a challenge lives in `screenplay/`; rules and Sessio
 hold the ids these tables are keyed by.
 """
 
+from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPACK, CASE_NO_SSR, CASE_RARE_ONLY
+from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
     ENTERED_SKIPPED,
@@ -81,4 +84,32 @@ FIX_EXPECTED_CASE = line(
     pt_br="`{function}` · {case} → {expected}",
     en="`{function}` · {case} → {expected}",
     ja="`{function}` ・{case} → {expected}",
+)
+
+# Chapter end card: short challenge names, replay button and the Mastery tip ------------
+CHALLENGE_SHORT_NAMES: dict[str, LocalizedText] = {
+    CHALLENGE_ID_CH00: line(pt_br="Filtro de Mochila", en="Backpack Filter", ja="バックパックフィルター"),
+    CHALLENGE_ID_LOOP_SUM: line(pt_br="Quanto Rende a Venda?", en="How Much Does It Sell For?", ja="売ればいくら？"),
+    CHALLENGE_ID_FIX_FUNCTIONS: line(pt_br="O Código das 3 da Manhã", en="The 3 A.M. Code", ja="深夜3時のコード"),
+}
+REPLAY_CHALLENGE = line(pt_br="► Rejogar: {name}", en="► Replay: {name}", ja="► 再挑戦：{name}")
+CHAPTER_TIP_ALL_S = line(
+    pt_br="Capítulo inteiro em Rank S! Selo SSR garantido no Caderno.",
+    en="The whole chapter at Rank S! SSR Seal unlocked in your Notebook.",
+    ja="チャプター全部がSランク！ノートにSSRスタンプを獲得しました。",
+)
+CHAPTER_TIP_ALMOST_S = line(
+    pt_br="Ótima lógica no capítulo! Leve os desafios que faltam ao Rank S para ganhar o ★ SELO SSR.",
+    en="Great logic this chapter! Bring the remaining challenges to Rank S to earn the ★ SSR SEAL.",
+    ja="ナイスロジック！残りの課題もSランクにすると ★ SSRスタンプを獲得できます。",
+)
+CHAPTER_TIP_WITH_AFFINITY = line(
+    pt_br="Capítulo concluído! Rejogue sem a cola final para subir de Rank e ganhar +{points} de afinidade.",
+    en="Chapter complete! Replay without the final hint to raise your Rank and earn +{points} affinity.",
+    ja="チャプタークリア！最終ヒントなしで再挑戦するとランクアップ＆好感度 +{points}。",
+)
+CHAPTER_TIP_RANK_ONLY = line(
+    pt_br="Capítulo concluído! Rejogue sem a cola final para subir de Rank.",
+    en="Chapter complete! Replay without the final hint to raise your Rank.",
+    ja="チャプタークリア！最終ヒントなしで再挑戦するとランクアップします。",
 )

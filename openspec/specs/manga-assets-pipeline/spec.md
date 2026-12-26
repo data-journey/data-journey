@@ -50,10 +50,10 @@ Para evitar o efeito "Frankenstein Visual", todas as telas, cenários, painéis 
   - Papel mangá claro/creme: `#FAF6EE` (fundo de painéis, caderno, HUD e caixas editoriais) + sombreado quente `#EFE7D8` e borda suave `#D4C7B2`
   - Tinta azul-marinho escuro: `#1A233A` (contornos de quadrinho 3px, texto principal em papel claro, cabeçalhos) + texto secundário `#525B70`
   - Acento Ciano PixelNeko: `#38BDF8` sobre fundo escuro / **`#0369A1`** sobre papel claro (WCAG AA+)
-  - Acento Rosa Neon PixelNeko: `#F472B6` sobre fundo escuro / **`#C81E68`** sobre papel claro (WCAG AA+, afinidade e marca PixelNeko)
+  - Acento Rosa Neon PixelNeko: `#F472B6` sobre fundo escuro / **`#C51D66`** sobre papel claro (WCAG AA+, afinidade e marca PixelNeko)
   - Dourado SSR (*Starlight Chronicles*): **`#F5B82E`** (âmbar quente harmônico com a arte real) sobre fundo escuro / **`#A16207`** sobre papel claro (WCAG AA+, tags `SSR`, `LOCK_SSR`, Rank `S` e estrelas de vínculo)
 - **Contraste do "Notebook do Estagiário" (Modo IDE Escuro — Tela de Desafio & Menus de Sistema):**
-  - Superfície IDE/Terminal escura (`#161B26` / `#1E2636` / botões elevados `#273247` com contorno `#3B4A66`, seleção `#223A59` — proibido azul royal `#1D4ED8`) com texto claro (`#F1F5F9`), verde `PASS` (`#4ADE80`) e vermelho `FAIL` (`#F87171`), criando separação imediata entre "momento história/mangá" e "momento mão na massa".
+  - Superfície IDE/Terminal escura (`#161B26` / `#1E2636` / botões elevados `#273247` com contorno `#3B4A66`, seleção `#203754` — proibido azul royal `#1D4ED8`) com texto claro (`#F1F5F9`), verde `PASS` (`#4ADE80`) e vermelho `FAIL` (`#F87171`), criando separação imediata entre "momento história/mangá" e "momento mão na massa".
 - **Tipografia Oficial:**
   - **Fonte principal (UI, diálogos, PT-BR + EN + JA):** **`M PLUS 1p`** (Google Fonts, licença OFL gratuita — traço levemente arredondado com estética *slice-of-life* e cobertura completa Latin + Hiragana/Katakana/Kanji).
   - **Fonte monoespaçada (código, identificadores e tabelas técnicas em inglês):** `DejaVu Sans Mono` (nativa no Ren'Py) ou `JetBrains Mono` (OFL).
@@ -77,6 +77,12 @@ Todo asset necessário para o Capítulo 0 DEVE obedecer aos caminhos definitivos
 | **Tipografia (1)** | `fonts/MPLUS1p-Regular.ttf` (+ `Bold.ttf`) | Google Fonts (OFL) | Must Have |
 | **BGM / SFX** | `audio/bgm/office_slice_of_life.ogg`, `challenge_focus.ogg`<br>`audio/sfx/alert.ogg`, `click.ogg`, `pass.ogg`, `fail.ogg`, `affinity.ogg` | OGG Vorbis (DOVA-SYNDROME / Freesound / Pixabay) | Should Have |
 | **Vozes JP (Clipes)** | `audio/voice/yara_<tag>.ogg` (10 tags)<br>`audio/voice/lia_<tag>.ogg` (10 tags) | OGG Vorbis (VOICEVOX no protótipo, com créditos em `CREDITS.md`) | Should Have |
+
+**Orçamento dos painéis (`G3A-A2`):** cada painel `1280x720` DEVE ter ≤ 700 KB (checado por `tools/repo_rules.py`). Depois do `process_assets.py`, quantizar para PNG de 256 cores com o `ffmpeg`:
+
+`ffmpeg -i <painel>.png -filter_complex "[0:v]format=rgb24,split[a][b];[a]palettegen=max_colors=256:reserve_transparent=0[p];[b][p]paletteuse=dither=sierra2_4a" -compression_level 100 -pred mixed <saida>.png`
+
+Os PNGs sem compressão ficam só na máquina do criador, em `art/raw/manga_panels/` (ignorado pelo git).
 
 **Originais brutos e processamento (23/12/2026):** os PNGs gerados (NovelAI, `832x1216`) ficam em `art/raw/characters/` (versionados como fonte, fora do bundle) e só entram em `game/images/characters/` pelo `python tools/process_assets.py --mode sprite --target-height 950|920`, seguido do QA `tools/verify_sprite_consistency.py --mode pose`.
 

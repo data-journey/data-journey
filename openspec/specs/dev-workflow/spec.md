@@ -8,7 +8,11 @@ Garantir por máquina que o fluxo de game dev (regras do `AGENTS.md`, Doc-Sync, 
 ### Requirement: QA Gate num comando só
 `python tools/qa_gate.py` DEVE rodar, em ordem: espelhos `.claude/` x `.agents/`, regras de arquitetura (`tools/repo_rules.py`), tradução EN/JA (`tools/translation_check.py`), OpenSpec + Stage Gates (`tools/openspec_check.py`), **ruff** (lint + complexidade), `unittest` e `renpy lint` (SDK por `--sdk`, pela variável `RENPY_SDK` ou pelo `env.RENPY_SDK` de `.claude/settings.local.json`, nessa ordem; sem SDK o lint é **pulado**, nunca aprovado). `--fast` pula só o lint.
 
-Regras de arquitetura verificadas: `default` de store só em `game/state/`; cor hex só em `game/gui.rpy`; no máximo 1 `screen` por arquivo em `game/screens/`; motores sem `import renpy`; todo módulo de `game/engines/` importado por algum teste.
+Regras de arquitetura verificadas: `default` de store só em `game/state/`; cor hex só em `game/gui.rpy`; no máximo 1 `screen` por arquivo em `game/screens/`; motores sem `import renpy`; todo módulo de `game/engines/` importado por algum teste; tela `modal` com `key "game_menu"` e sem `K_ESCAPE`; painel do Guia Mangá até 700 KB.
+
+Os testes incluem contraste (`tests/test_contrast.py`) e glifos por fonte (`tests/test_glyph_coverage.py`, com `fonttools`; sem ele, a parte das fontes é pulada e o gate avisa).
+
+**Revisão visual:** `python tools/ui_snapshots.py` roda à mão antes de cada Stage Gate (fora do CI): fotografa as telas do Cap. 0 por estado, nos 3 idiomas, em `ui-snapshots/` (fora do git), sem tocar nos saves do jogador. Não rodar junto com o QA Gate: em 2026-12-25 as duas execuções simultâneas estouraram o tempo das capturas.
 
 Ruff (`pyproject.toml`, versão fixada em `requirements-dev.txt`, alvo Python 3.12 do Ren'Py 8.6) cobre `game/engines/`, `tools/` e `tests/` com: pycodestyle, pyflakes, ordem de imports, bugbear, nomes PEP 8, pyupgrade, simplificações, **complexidade ciclomática ≤ 8** (mccabe) e limites pylint (≤ 5 argumentos, ≤ 10 ramos, ≤ 6 retornos, ≤ 40 instruções por função) e **números mágicos em comparações** (`PLR2004`, liberado só em `tests/`). Linhas até 120 colunas; ruff sem instalação reprova o gate.
 
@@ -19,8 +23,8 @@ Tradução: texto de UI (`_()` fora de `game/chapters/`) sem EN/JA = **erro**; t
 - **WHEN** roda o QA Gate (ou tenta commitar)
 - **THEN** o gate reprova apontando arquivo e linha, pedindo uma constante `DJ_*`.
 
-### Requirement: Stage Gate com evidência (piloto)
-Uma mudança PODE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da skill `game-design-gdd`) e critérios em checkbox. Critério marcado exige "evidência:" preenchida, e caminhos citados em crase precisam existir. Com o Fechamento do `tasks.md` iniciado ou a mudança arquivada, todos os critérios precisam estar marcados. Nenhuma tarefa de "Fechamento" é marcada com tarefa aberta antes dela (seções "Backlog" ficam de fora). Piloto: `openspec/changes/fix-ch00-session1-gaps/gate.md`.
+### Requirement: Stage Gate com evidência
+Toda mudança ativa DEVE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da skill `game-design-gdd`) e critérios em checkbox. Critério marcado exige "evidência:" preenchida, e caminhos citados em crase precisam existir. Com o Fechamento do `tasks.md` iniciado ou a mudança arquivada, todos os critérios precisam estar marcados. Nenhuma tarefa de "Fechamento" é marcada com tarefa aberta antes dela (seções "Backlog" ficam de fora). Sem `gate.md`, o QA Gate reprova. O Gate 3A inteiro é registrado em `openspec/changes/fix-ch00-gate-3a/gate.md`; as outras mudanças do Cap. 0 apontam para ele.
 
 ### Requirement: Política de git
 - Branches protegidas: `main` e `develop`, sem commit nem push direto.
@@ -49,7 +53,9 @@ Uma mudança PODE ter `gate.md` com `**Fase atual:** N` (1–6, ciclo da skill `
 
 **Release por tag:** uma tag `v<config.version>` (ex.: `v0.1.0-alpha`) num commit da `main` gera os pacotes `pc` (Windows + Linux, com o `.exe`) e `mac` e publica uma *GitHub Release* com os zips e notas geradas a partir dos PRs. O CI recusa a tag se ela não estiver na `main` ou se for diferente de `config.version` em `game/options.rpy`; versões com sufixo (`-alpha`, `-beta`, `-rc`) saem como pré-release. Arquivos de desenvolvimento (`openspec/`, `.agents/`, `.claude/`, `tests/`, `tools/`, `AGENTS.md`, `CLAUDE.md`, `dist/`) ficam fora do bundle via `build.classify` em `game/options.rpy`.
 
-**Envio ao itch.io:** depois da release, o job `itch` envia os mesmos zips com o `butler` para `samuel-aka-viana/data-journey`: `pc` no canal `windows-linux` e `mac` no canal `mac` (o nome do canal faz o itch.io marcar as plataformas), com `--userversion` = `config.version`. Precisa do secret `BUTLER_API_KEY` (chave de API do itch.io) no GitHub; sem ele o job só avisa e não falha. A página do jogo é criada uma vez à mão no itch.io.
+**Trava do itch.io (`G3A-P1`):** antes de enviar, o job `itch` roda `python tools/openspec_check.py --gate-closed bootstrap-chapter-0-prototype`. Com o Gate 3B aberto (ou `gate.md` ausente/inválido) o envio é pulado com aviso no log e só a GitHub Release sai.
+
+**Envio ao itch.io:** depois da release, com o gate fechado, o job `itch` envia os mesmos zips com o `butler` para `samuel-aka-viana/data-journey`: `pc` no canal `windows-linux` e `mac` no canal `mac` (o nome do canal faz o itch.io marcar as plataformas), com `--userversion` = `config.version`. Precisa do secret `BUTLER_API_KEY` (chave de API do itch.io) no GitHub; sem ele o job só avisa e não falha. A página do jogo é criada uma vez à mão no itch.io.
 
 #### Scenario: Bundle local
 - **GIVEN** `RENPY_SDK` aponta para o Ren'Py 8.6.2 SDK

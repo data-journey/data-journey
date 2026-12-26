@@ -10,6 +10,13 @@ style default:
     font gui.text_font
     size gui.text_size
     color gui.text_color
+    ## Sem isto o Ren'Py troca `▶` pelo emoji azul da fonte Twemoji (G3A-U4).
+    prefer_emoji False
+
+## Célula de tabela: só reserva a largura da coluna, sem fundo nem margem (G3A-U3).
+style dj_cell is frame:
+    background None
+    padding (0, 0)
 
 style button_text:
     font gui.interface_text_font
@@ -51,6 +58,13 @@ style dj_btn_primary_text:
     hover_color DJ_PAPER
     selected_color DJ_GOLD
     insensitive_color DJ_INK_MUTED
+
+## Variante para linhas de lista e rodapés de modal
+style dj_btn_primary_compact is dj_btn_primary:
+    padding (22, 10)
+
+style dj_btn_primary_compact_text is dj_btn_primary_text:
+    size 22
 
 ## Família 2 — Botão Editorial Claro (Ações secundárias sobre #FAF6EE)
 style dj_btn_editorial:
@@ -104,7 +118,7 @@ style dj_btn_dark_text:
 style dj_action_button is dj_btn_dark
 style dj_action_button_text is dj_btn_dark_text
 
-## Botão compacto de passo (▲ ▼ ◀ ▶ no Notebook — largura fixa para alinhamento perfeito)
+## Botão compacto de passo (▲ ▼ ◄ ► no Notebook — largura fixa para alinhamento perfeito)
 style dj_btn_step is dj_btn_dark:
     xsize 52
     padding (0, 10)
@@ -112,6 +126,13 @@ style dj_btn_step is dj_btn_dark:
 style dj_btn_step_text is dj_btn_dark_text:
     size 20
     xalign 0.5
+
+## Variante estreita para linhas com 5 peças (ajustes do desafio 2) e para o ✕ do seletor
+style dj_btn_step_compact is dj_btn_step:
+    xsize 48
+    yalign 0.5
+
+style dj_btn_step_compact_text is dj_btn_step_text
 
 ## Família 4 — Atenção (Dica Rank B) e Destrutivo (Resetar / Apagar Save)
 style dj_btn_warning:
@@ -260,7 +281,7 @@ screen choice(items):
 
                 hbox:
                     spacing 16
-                    text "▶" font gui.name_text_font size 28 color DJ_PINK_DEEP yalign 0.5
+                    text "►" font gui.name_text_font size 28 color DJ_PINK_DEEP yalign 0.5
                     text i.caption font gui.text_font size 31 color DJ_INK yalign 0.5
 
 ## Menu Principal (Lobby Real + Coluna Editorial Clara + Mentoras na base) -----
@@ -284,15 +305,15 @@ screen main_menu():
 
         ## Card editorial compacto no canto esquerdo sem cobrir o tronco da Yara
         frame:
-            xpos 28
+            xpos 24
             yalign 0.96
-            xsize 410
+            xsize 428
             background dj_accent_box(DJ_PAPER_GLASS, DJ_INK, DJ_PINK_DEEP, border=3, accent_width=8)
-            padding (32, 20, 22, 20)
+            padding (30, 20, 20, 20)
 
             vbox:
                 spacing 8
-                text _("VERSÃO DE DEMONSTRAÇÃO • CAPÍTULO 0") font gui.name_text_font size 17 color DJ_PINK_DEEP
+                text _("VERSÃO DE DEMONSTRAÇÃO • CAPÍTULO 0") font gui.name_text_font size 16 color DJ_PINK_DEEP
                 text _("Nunca Venda Seu SSR!") font gui.name_text_font size 32 color DJ_INK
                 text _("Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda.") size 19 color DJ_INK_MUTED
                 text ("v" + config.version) font gui.name_text_font size 17 color DJ_CYAN_DEEP
@@ -594,6 +615,8 @@ screen confirm(message, yes_action, no_action):
                 textbutton _("Sim") style "dj_btn_primary" action yes_action
                 textbutton _("Não") style "dj_btn_editorial" action no_action
 
+    key "game_menu" action no_action
+
 screen notify(message):
     zorder 150
 
@@ -626,4 +649,4 @@ screen skip_indicator():
         ypos 84
         background dj_bordered_box(DJ_INK, DJ_GOLD, border=2)
         padding (18, 10)
-        text _("Pulando ▶▶") size 24 color DJ_GOLD
+        text _("Pulando ►►") size 24 color DJ_GOLD

@@ -50,7 +50,7 @@ label chNN_nome:
 
     ## BATIDA 4 — Reação + fechamento
     $ renpy.checkpoint()
-    call screen chapter_end_card(CHNN_TITLE, CHNN_CHALLENGE_ID, _("Teaser do próximo"))
+    call screen chapter_end_card(CHNN_TITLE, (CHNN_CHALLENGE_ID,), _("Teaser do próximo"))
 ```
 
 Regras do `.rpy` de capítulo:
@@ -60,6 +60,12 @@ Regras do `.rpy` de capítulo:
 - Expressões: `show yara smug at left`. Voz curta: `$ play_voice_tag(CHNN_MENTOR_LIA, "explain")`.
 - Para reagir ao desempenho, use o que o desafio deixou: `last_challenge_rank`, `last_challenge_failed_attempts`
   ou `combine_chapter_mastery((ID1, ID2, ID3))` para o rank do capítulo.
+
+- O card final mostra 1 linha por desafio: dê um nome curto a cada um em `CHALLENGE_SHORT_NAMES`
+  (`game/engines/screenplay/ui_labels.py`); sem ele, aparece o título completo.
+
+- Para o log de tempo do playtest, abra o capítulo com `$ dj_playtest.start_chapter(CHNN_BEAT_...)`, marque cada
+  batida com `start_beat(...)` e termine com `finish_chapter()`. No build empacotado essas chamadas não fazem nada.
 
 ## 2. Ligar ao fluxo
 
@@ -82,7 +88,7 @@ Para cada desafio:
 
 ## 4. Teoria: painel Guia Mangá e Caderno
 
-O conceito do capítulo entra no glossário com um `note_id`: o id vai em `game/engines/data/glossary_model.py`, o verbete (com os 4 painéis do Guia Mangá) num arquivo por capítulo, `game/engines/data/glossary_ch<NN>.py`, e a tupla `CH<NN>_ENTRIES` entra no catálogo padrão de `game/engines/data/glossary.py`.
+O conceito do capítulo entra no glossário com um `note_id`: o id vai em `game/engines/data/glossary_model.py`, o verbete (com os 4 painéis do Guia Mangá, cada um com um `alt` que descreve o desenho nos 3 idiomas) num arquivo por capítulo, `game/engines/data/glossary_ch<NN>.py`, e a tupla `CH<NN>_ENTRIES` entra no catálogo padrão de `game/engines/data/glossary.py`.
 `call dj_run_manga_panel(note_id)` mostra o painel e libera a nota no Caderno do jogador.
 
 ## 5. Textos e idiomas
