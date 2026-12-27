@@ -29,8 +29,9 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
     default selected_note_id = initial_note_id
 
     $ active_lang = get_active_language()
-    $ unlocked_entries = DEFAULT_GLOSSARY.list_unlocked(unlocked_notes)
-    $ current_note_id = selected_note_id if (selected_note_id in unlocked_notes) else (unlocked_entries[0].note_id if unlocked_entries else None)
+    $ visible_notes = get_visible_notes()
+    $ unlocked_entries = DEFAULT_GLOSSARY.list_unlocked(visible_notes)
+    $ current_note_id = selected_note_id if (selected_note_id in visible_notes) else (unlocked_entries[0].note_id if unlocked_entries else None)
 
     add Solid(DJ_SCRIM)
 
@@ -63,15 +64,17 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                         selected (active_tab == DJ_TAB_CONCEPTS)
                         action SetScreenVariable("active_tab", DJ_TAB_CONCEPTS)
 
-                    textbutton _("Vínculos & Perfil"):
-                        style "dj_btn_tab"
-                        selected (active_tab == DJ_TAB_BONDS)
-                        action SetScreenVariable("active_tab", DJ_TAB_BONDS)
+                    ## O treino abre sem save: vínculo e Maestria apareceriam zerados.
+                    if not dj_training_active:
+                        textbutton _("Vínculos & Perfil"):
+                            style "dj_btn_tab"
+                            selected (active_tab == DJ_TAB_BONDS)
+                            action SetScreenVariable("active_tab", DJ_TAB_BONDS)
 
-                    textbutton _("Desafios & Maestria"):
-                        style "dj_btn_tab"
-                        selected (active_tab == DJ_TAB_CHALLENGES)
-                        action SetScreenVariable("active_tab", DJ_TAB_CHALLENGES)
+                        textbutton _("Desafios & Maestria"):
+                            style "dj_btn_tab"
+                            selected (active_tab == DJ_TAB_CHALLENGES)
+                            action SetScreenVariable("active_tab", DJ_TAB_CHALLENGES)
 
                     textbutton _("Fechar ✕"):
                         style "dj_btn_editorial"
@@ -109,7 +112,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 add Solid(DJ_PAPER_BORDER) ysize 2
                                 for entry in unlocked_entries:
                                     $ rendered_item = DEFAULT_GLOSSARY.render_entry(entry.note_id, active_lang)
-                                    textbutton rendered_item.title:
+                                    textbutton dj_message_markup(rendered_item.title):
                                         style "dj_btn_tab"
                                         xfill True
                                         text_size 22
@@ -131,8 +134,8 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                     xfill True
 
                                     text _("ARCO [detail_arc]") font gui.name_text_font size 20 color DJ_PINK_DEEP
-                                    text detail.title font gui.name_text_font size 34 color DJ_INK substitute False
-                                    text detail.summary size 26 color DJ_INK_MUTED substitute False
+                                    text dj_message_markup(detail.title) font gui.name_text_font size 34 color DJ_INK
+                                    text dj_message_markup(detail.summary) size 26 color DJ_INK_MUTED
 
                                     ## Bloco de sintaxe/código propositalmente escuro (IDE)
                                     frame:
@@ -192,7 +195,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 $ m_remaining = DEFAULT_BOND.points_to_next_rank(m_points)
                                 $ m_bar_value, m_bar_range = DEFAULT_BOND.rank_progress(m_points)
                                 frame:
-                                    xsize 680
+                                    xsize 722
                                     background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
                                     padding (24, 22)
 
@@ -222,7 +225,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
 
                                         add Solid(DJ_PAPER_BORDER) ysize 2
 
-                                        if m_rank >= 1:
+                                        if m_rank >= FIRST_UNLOCKABLE_BOND_RANK:
                                             text _("Bond Event Rank 1 desbloqueado • disponível no Cap. 1") font gui.name_text_font size 20 color DJ_CYAN_DEEP
                                         else:
                                             text _("Interaja nos capítulos para desbloquear Bond Events") size 20 color DJ_INK_MUTED
@@ -252,9 +255,11 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 text _("Conclua ou feche o desafio atual antes de iniciar um replay.") font gui.name_text_font size 22 color DJ_PINK_DEEP
 
                             for cid, record in challenge_mastery.items():
-                                $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if DEFAULT_REGISTRY.has(cid) else cid
-                                $ c_rank = record.get("rank", RANK_B)
-                                $ c_awarded = record.get("affinity_awarded", 0)
+                                $ c_has_engine = DEFAULT_REGISTRY.has(cid)
+                                $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if c_has_engine else cid
+                                $ c_awards_affinity = DEFAULT_REGISTRY.awards_affinity(cid)
+                                $ c_rank = record.get(KEY_RANK, RANK_B)
+                                $ c_awarded = record.get(KEY_AFFINITY_AWARDED, 0)
                                 $ c_cap = DEFAULT_MASTERY.max_challenge_affinity()
                                 $ c_color = get_rank_badge_color(c_rank)
 
@@ -270,7 +275,10 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                         vbox:
                                             spacing 6
                                             text c_title font gui.name_text_font size 28 color DJ_INK substitute False
-                                            text _("Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)") size 20 color DJ_INK_MUTED
+                                            if c_awards_affinity:
+                                                text _("Afinidade recebida neste desafio: +[c_awarded] de [c_cap]") size 20 color DJ_INK_MUTED
+                                            else:
+                                                text _("Desafio de prática do capítulo • vale para Maestria e ★ SELO SSR") size 20 color DJ_INK_MUTED
 
                                         hbox:
                                             yalign 0.5
@@ -290,9 +298,14 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                             if not in_challenge:
                                                 textbutton _("Rejogar"):
                                                     style "dj_btn_primary"
+                                                    alt __("Rejogar %(title)s. Rank atual: %(rank)s") % {"title": c_title, "rank": c_rank}
                                                     action [
                                                         Hide("notebook_glossary"),
                                                         Show(screen_for_challenge(cid), challenge_id=cid, is_replay=True),
                                                     ]
 
-    key "K_ESCAPE" action Hide("notebook_glossary")
+    key "game_menu" activate_sound DJ_SFX_CLICK action Hide("notebook_glossary")
+
+    ## Roda do mouse/PageUp não pode voltar a história por baixo desta tela (GAP-A2).
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()

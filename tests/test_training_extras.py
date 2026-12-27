@@ -87,11 +87,15 @@ class TestEventFilterExtra(unittest.TestCase):
     def setUp(self):
         self.engine = build_extra_event_filter_engine()
 
-    def test_starter_keeps_the_r_by_the_old_rule(self):
+    def test_starter_has_two_lines_to_fix(self):
         result = self.engine.evaluate(self.engine.default_submission())
         self.assertEqual(result.error_code, ERR_WRONG_ACTION)
         failing = [row.rarity for row in result.rows_preview if row.status != STATUS_PASS]
-        self.assertEqual(failing, [RARITY_R])
+        self.assertEqual(set(failing), {RARITY_R, RARITY_C})
+
+    def test_starter_is_yesterdays_filter_with_ssr_on_top(self):
+        """Hint 2 says "the top stays SSR": the starter must open with it."""
+        self.assertEqual(self.engine.default_submission()[0], _rules(EXTRA_EVENT_FILTER_SOLUTION)[0])
 
     def test_solution_passes_with_rank_s_and_yara(self):
         result = self.engine.evaluate(_rules(EXTRA_EVENT_FILTER_SOLUTION))
@@ -168,7 +172,7 @@ class TestSrStockExtra(unittest.TestCase):
         session = LoopSumSession(self.engine)
         self.assertEqual(session.file_label, FILE_LABEL_SR_STOCK)
         self.assertEqual(session.code_lines()[0].code, f"def {FUNCTION_SIGNATURE_SR_STOCK}:")
-        session.cycle_slot(SLOT_CONDITION)
+        session.choose_line_option(SLOT_CONDITION, SR_STOCK_SLOT_OPTIONS[SLOT_CONDITION][1])
         self.assertEqual(session.draft[SLOT_CONDITION], SR_STOCK_SLOT_OPTIONS[SLOT_CONDITION][1])
         session.run_tests()
         self.assertTrue(session.is_flagged_slot(SLOT_RETURN))

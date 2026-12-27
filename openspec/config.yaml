@@ -22,7 +22,7 @@ context: |
       (ex.: players, rarity, "LOCK_SSR", "KEEP", "SELL") para refletir o mercado real e manter validação única entre idiomas
     * Documentação do repositório: Português do Brasil (PT-BR)
   - Tipografia: M PLUS 1p (gratuita OFL — suporte completo Latin PT-BR/EN + CJK JA) + monoespaçada para código
-  - Identidade Visual: Mangá Moderno Colorido (papel #FAF6EE + tinta #1A233A + acentos ciano #38BDF8 / rosa #F472B6 / ouro SSR #FACC15; Notebook em tema escuro #161B26)
+  - Identidade Visual: Mangá Moderno Colorido (papel #FAF6EE + tinta #1A233A + acentos ciano #38BDF8 / rosa #F472B6 / ouro SSR #F5B82E sobre escuro / #A16207 sobre papel; Notebook em tema escuro #161B26)
   - Pipeline alvo de sprites (Fase 4): IA com consistência de personagem (referência + inpainting facial), começando com placeholders padronizados nas Fases 2B–3
   - Execução prática in-game (100% Python puro, zero binários externos):
     * Arco 0 (Algoritmos): montador visual de regras clicáveis SE/SENÃO (zero trauma para iniciante absoluto)

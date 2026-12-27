@@ -4,7 +4,7 @@
 
 Garantir que **Data Journey** (a partir do **Arco 1 / Capítulo 1**) seja um jogo rico e imersivo de *slice-of-life* com autonomia real — e não apenas uma sequência linear de slides e quizzes curtos — através de rotina semanal, chat interno (**NekoSlack**) e exploração do escritório nos intervalos.
 
-> **Escopo por Marco:** O Capítulo 0 (Prólogo de Open House) permanece linear e enxuto (~20 min) para acolher iniciantes. O Hub de Escritório, Calendário e NekoSlack entram oficialmente a partir do **Arco 1 (1º Dia de Estágio)**.
+> **Escopo por Marco:** O Capítulo 0 (Prólogo de Open House) permanece linear e enxuto (~20 min) para acolher iniciantes. O Hub de Escritório, Calendário e NekoSlack entram oficialmente a partir do **Arco 1 (1º Dia de Estágio)**. **Exceção aprovada em 2026-12-27:** no Prólogo, o NekoSlack aparece só como DM de leitura no Cartão de Missão, numa sessão de visitante já aberta no notebook emprestado pela Yara. A conta própria chega no Arco 1.
 
 ---
 

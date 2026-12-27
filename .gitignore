@@ -237,3 +237,10 @@ tmp/
 
 # Configuração local do Claude Code (caminho do SDK etc.)
 .claude/settings.local.json
+
+# Painéis do Guia Mangá sem compressão (o jogo usa a versão de até 700 KB)
+art/raw/manga_panels/
+
+# Log de tempo do playtest e capturas da sonda visual (gerados em desenvolvimento)
+playtest-logs/
+ui-snapshots/

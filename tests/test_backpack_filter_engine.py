@@ -1,5 +1,6 @@
 """Unit tests for the Chapter 0 Backpack Filter Engine."""
 
+import itertools
 import os
 import sys
 import unittest
@@ -9,6 +10,8 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.challenges.backpack_filter.engine import DEFAULT_ENGINE
+from engines.challenges.backpack_filter.rules import VALID_ACTIONS, VALID_CONDITIONS
+from engines.core.contracts import STATUS_PASS
 
 
 def evaluate_backpack_rules(rules, language="pt_br", max_hint_tier=0):
@@ -43,7 +46,7 @@ class TestBackpackFilterEngine(unittest.TestCase):
 
         self.assertTrue(result.passed)
         self.assertEqual(result.mastery_rank, "A")
-        self.assertIn("All 5 rows passed", result.feedback_message)
+        self.assertIn("All 5 items passed", result.feedback_message)
 
     def test_valid_solution_with_tier_3_hint_gives_rank_b(self):
         rules = [
@@ -56,16 +59,29 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertTrue(result.passed)
         self.assertEqual(result.mastery_rank, "B")
         self.assertEqual(result.mentor_expression, "happy")
-        self.assertIn("クリア", result.feedback_message)
+        self.assertIn("合格", result.feedback_message)
 
-    def test_default_starter_rules_sell_ssr_triggering_comedy_error(self):
+    def test_starter_opens_with_the_order_mistake(self):
+        """The first thing to fix is the `else` in the middle: the lesson of the Manga Guide."""
         result = evaluate_backpack_rules(DEFAULT_ENGINE.default_submission(), language=None)
+        self.assertEqual(result.error_code, "ELSE_BEFORE_IF")
+
+    def test_starter_with_else_moved_down_sells_the_ssr(self):
+        first_rule, else_rule, last_rule = DEFAULT_ENGINE.default_submission()
+        result = evaluate_backpack_rules([first_rule, last_rule, else_rule], language=None)
 
         self.assertFalse(result.passed)
         self.assertEqual(result.error_code, "SSR_SOLD")
         self.assertEqual(result.mentor_id, "yara")
         self.assertEqual(result.mentor_expression, "shock")
         self.assertIn("ASTRAL DRAGON BLADE", result.feedback_message)
+
+    def test_kept_item_sold_has_its_own_reaction(self):
+        """Forgetting the R/SR rule is the most common mistake: the line must say what to do."""
+        rules = [{"condition": 'rarity == "SSR"', "action": "LOCK_SSR"}, {"condition": "ELSE", "action": "SELL"}]
+        self.assertEqual(evaluate_backpack_rules(rules).error_code, "KEPT_ITEM_SOLD")
+        rules[1]["action"] = "KEEP"
+        self.assertEqual(evaluate_backpack_rules(rules).error_code, "WRONG_ACTION")
 
     def test_else_before_other_rules_is_detected(self):
         rules = [
@@ -80,6 +96,17 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertEqual(result.mentor_id, "yara")
         self.assertEqual(result.mentor_expression, "smug")
         self.assertIsNone(result.mastery_rank)
+
+    def test_row_status_never_contradicts_expected_vs_got(self):
+        """Any draft (a misplaced ELSE included): FAIL only where the action differs, and at least one FAIL."""
+        rules = [
+            {"condition": condition, "action": action} for condition in VALID_CONDITIONS for action in VALID_ACTIONS
+        ]
+        for draft in itertools.product(rules, repeat=3):
+            result = DEFAULT_ENGINE.evaluate(draft)
+            matches = [row.expected_action == row.actual_action for row in result.rows_preview]
+            self.assertEqual([row.status == STATUS_PASS for row in result.rows_preview], matches)
+            self.assertEqual(result.passed, all(matches))
 
     def test_ssr_kept_instead_of_locked(self):
         rules = [
@@ -130,6 +157,11 @@ class TestBackpackFilterEngine(unittest.TestCase):
         )
         self.assertFalse(invalid_res.passed)
         self.assertEqual(invalid_res.error_code, "INVALID_RULE")
+
+    def test_submission_that_is_not_a_list_is_diagnosed(self):
+        for submission in (5, "IF", {"condition": "else"}):
+            with self.subTest(submission=submission):
+                self.assertEqual(evaluate_backpack_rules(submission).error_code, "INVALID_RULE")
 
     def test_definition_and_hints_exist_for_all_languages(self):
         definition = DEFAULT_ENGINE.definition

@@ -4,12 +4,17 @@ Add each future arc's engine here (1 line per arc) so screens resolve challenges
 purely by `challenge_id`. Each challenge `mode` opens exactly one Notebook screen.
 """
 
+from dataclasses import dataclass
+
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
+from engines.challenges.backpack_filter.session import BackpackFilterSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
+from engines.challenges.fix_functions.session import FixFunctionsSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
+from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.training_extras.event_filter import (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     build_extra_event_filter_engine,
@@ -17,8 +22,15 @@ from engines.challenges.training_extras.event_filter import (
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
 from engines.core.base import ChallengeRegistry
 from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS
+from engines.core.session_base import ChallengeSessionBase
+from engines.progression.services.completion import ChallengeCompletionService
 from engines.progression.services.mastery import DEFAULT_MASTERY
+from engines.progression.services.rewards import DEFAULT_REWARDS
 from engines.progression.services.training import TrainingService
+
+FILE_DONE = "done"
+FILE_OPEN = "open"
+FILE_UPCOMING = "upcoming"
 
 SCREEN_LOGIC_BLOCKS = "laptop_challenge"
 SCREEN_LOOP_BLOCKS = "laptop_loop_challenge"
@@ -28,6 +40,11 @@ CHALLENGE_SCREEN_BY_MODE: dict[str, str] = {
     MODE_LOGIC_BLOCKS: SCREEN_LOGIC_BLOCKS,
     MODE_LOOP_BLOCKS: SCREEN_LOOP_BLOCKS,
     MODE_CODE_FIX: SCREEN_CODE_FIX,
+}
+SESSION_BY_MODE: dict[str, type[ChallengeSessionBase]] = {
+    MODE_LOGIC_BLOCKS: BackpackFilterSession,
+    MODE_LOOP_BLOCKS: LoopSumSession,
+    MODE_CODE_FIX: FixFunctionsSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -43,6 +60,7 @@ def build_default_registry() -> ChallengeRegistry:
 
 
 DEFAULT_REGISTRY = build_default_registry()
+DEFAULT_COMPLETION = ChallengeCompletionService(DEFAULT_REGISTRY, DEFAULT_MASTERY, DEFAULT_REWARDS)
 
 # Challenges listed in the main-menu training mode ("Desafios"), in display order.
 TRAINING_CHALLENGE_IDS: tuple[str, ...] = (
@@ -52,7 +70,21 @@ TRAINING_CHALLENGE_IDS: tuple[str, ...] = (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     CHALLENGE_ID_EXTRA_SR_STOCK,
 )
-DEFAULT_TRAINING = TrainingService(DEFAULT_REGISTRY, DEFAULT_MASTERY, TRAINING_CHALLENGE_IDS)
+# Only the extras pay: with the trio paying too, Yara could reach Rank 3 before Chapter 1.
+TRAINING_PAID_CHALLENGE_IDS: tuple[str, ...] = (CHALLENGE_ID_EXTRA_EVENT_FILTER, CHALLENGE_ID_EXTRA_SR_STOCK)
+DEFAULT_TRAINING = TrainingService(
+    DEFAULT_REGISTRY, DEFAULT_MASTERY, TRAINING_CHALLENGE_IDS, TRAINING_PAID_CHALLENGE_IDS
+)
+
+
+def list_training_notes(registry: ChallengeRegistry = DEFAULT_REGISTRY) -> tuple[str, ...]:
+    """Notebook notes taught by the training challenges, once each, in list order.
+
+    Training has no save open, so the save's unlocked notes are empty; it only opens after the
+    Prologue, when the player has already read all of these.
+    """
+    briefings = (registry.get(challenge_id).definition.briefing for challenge_id in TRAINING_CHALLENGE_IDS)
+    return tuple(dict.fromkeys(briefing.note_id for briefing in briefings if briefing and briefing.note_id))
 
 
 def screen_for_challenge(challenge_id: str, registry: ChallengeRegistry = DEFAULT_REGISTRY) -> str:
@@ -60,3 +92,66 @@ def screen_for_challenge(challenge_id: str, registry: ChallengeRegistry = DEFAUL
     if not registry.has(challenge_id):
         return SCREEN_LOGIC_BLOCKS
     return CHALLENGE_SCREEN_BY_MODE.get(registry.get(challenge_id).definition.mode, SCREEN_LOGIC_BLOCKS)
+
+
+def create_challenge_session(
+    challenge_id: str, is_replay: bool = False, registry: ChallengeRegistry = DEFAULT_REGISTRY
+) -> ChallengeSessionBase:
+    """Fresh Session (starter draft, no hints) of the class that the challenge's screen expects."""
+    engine = registry.get(challenge_id)
+    return SESSION_BY_MODE[engine.definition.mode](engine, is_replay=is_replay)
+
+
+def resume_or_create_session(
+    active_session: ChallengeSessionBase | None, challenge_id: str, is_replay: bool = False
+) -> ChallengeSessionBase:
+    """The story session kept in the save, if it is of this challenge; otherwise a fresh one.
+
+    Ren'Py restarts the `call screen` statement after a load, so a Session created by the screen would
+    lose the draft and zero the hints already seen. Replays never resume. The save carries its own copy
+    of the engine, so the session is bound again to this version's texts and answers.
+    """
+    if is_replay or active_session is None or active_session.engine.definition.challenge_id != challenge_id:
+        return create_challenge_session(challenge_id, is_replay)
+    active_session.rebind_engine(DEFAULT_REGISTRY.get(challenge_id))
+    return active_session
+
+
+@dataclass(frozen=True)
+class ProjectFile:
+    """One file of the project panel: its name and where the player is with it."""
+
+    name: str
+    state: str
+
+    @property
+    def is_open(self) -> bool:
+        return self.state == FILE_OPEN
+
+
+def _sequence_state(sequence_index: int, open_index: int) -> str:
+    if sequence_index == open_index:
+        return FILE_OPEN
+    return FILE_DONE if sequence_index < open_index else FILE_UPCOMING
+
+
+def list_project_files(
+    session: ChallengeSessionBase, is_training: bool = False, registry: ChallengeRegistry = DEFAULT_REGISTRY
+) -> tuple[ProjectFile, ...]:
+    """Files of the chapter sequence and the player's progress in them.
+
+    Outside the story (training, replay or a standalone challenge) the order says nothing about
+    what the player has done, so only the open file is listed.
+    """
+    if is_training or session.is_replay or session.sequence_position is None:
+        return (ProjectFile(session.file_label, FILE_OPEN),)
+    open_definition = session.engine.definition
+    siblings = [create_challenge_session(challenge_id, registry=registry) for challenge_id in TRAINING_CHALLENGE_IDS]
+    return tuple(
+        ProjectFile(
+            sibling.file_label,
+            _sequence_state(sibling.engine.definition.sequence_index, open_definition.sequence_index),
+        )
+        for sibling in siblings
+        if sibling.sequence_position is not None and sibling.engine.definition.arc == open_definition.arc
+    )

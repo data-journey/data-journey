@@ -46,6 +46,10 @@ class BondService:
         is_known_rank = MIN_BOND_RANK <= rank <= MAX_BOND_RANK
         return resolve_localized(BOND_RANK_TITLES[rank if is_known_rank else MIN_BOND_RANK], language)
 
+    def add_points(self, points: int, delta: int) -> int:
+        """Affinity after a gain or loss; it never drops below zero."""
+        return _safe_points(points + delta)
+
     def points_to_next_rank(self, points: int) -> int | None:
         """Return points remaining to the next Bond Rank, or None if already at MAX_BOND_RANK."""
         safe_points = _safe_points(points)

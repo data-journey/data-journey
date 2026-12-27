@@ -5,9 +5,10 @@ Etapas, em ordem:
   2. Regras de arquitetura (`tools/repo_rules.py`)
   3. Cobertura de tradução EN/JA (`tools/translation_check.py`)
   4. Coerência do OpenSpec + Stage Gates (`tools/openspec_check.py`)
-  5. Ruff: lint + complexidade do Python (`pyproject.toml`; instalar com `pip install -r requirements-dev.txt`)
-  6. Testes unitários (`python -m unittest discover -s tests`)
-  7. `renpy lint` — SDK vindo de `--sdk`, da variável `RENPY_SDK` ou do `env.RENPY_SDK` em
+  5. Processo de game dev: MoSCoW, riscos e lista do agente auditor (`tools/process_check.py`)
+  6. Ruff: lint + complexidade do Python (`pyproject.toml`; instalar com `pip install -r requirements-dev.txt`)
+  7. Testes unitários (`python -m unittest discover -s tests`)
+  8. `renpy lint` — SDK vindo de `--sdk`, da variável `RENPY_SDK` ou do `env.RENPY_SDK` em
      `.claude/settings.local.json` (local, fora do git); sem SDK a etapa é "pulada", nunca "aprovada"
 
 Uso:
@@ -28,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import openspec_check
+import process_check
 import repo_rules
 import sync_agent_mirrors
 import translation_check
@@ -38,6 +40,7 @@ LOCAL_SETTINGS_PATH = Path(".claude") / "settings.local.json"
 SETTINGS_ENV_KEY = "env"
 LINT_TIMEOUT_SECONDS = 600
 LINT_HEADER = "lint report"
+SKIPPED_TESTS_PATTERN = re.compile(r"skipped=(\d+)")
 LINT_ISSUE_PATTERN = re.compile(r"^\S+\.rpy:\d+")
 WINDOWS_LAUNCHER = "renpy.exe"
 POSIX_LAUNCHER = "renpy.sh"
@@ -82,7 +85,7 @@ def check_mirrors(_repo_root):
     return CheckResult([f"{path.relative_to(REPO_ROOT).as_posix()} fora de sincronia ({hint})" for path in stale], [])
 
 
-RUFF_INSTALL_HINT = "instale as ferramentas de dev: python -m pip install -r requirements-dev.txt"
+DEV_TOOLS_INSTALL_HINT = "instale as ferramentas de dev: python -m pip install -r requirements-dev.txt"
 RUFF_MISSING_MARKER = "No module named ruff"
 RUFF_SUMMARY_PREFIXES = ("Found ", "[*] ", "No fixes available")
 
@@ -101,9 +104,15 @@ def check_ruff(repo_root):
     if completed.returncode == 0:
         return CheckResult([], [])
     if RUFF_MISSING_MARKER in completed.stderr:
-        return CheckResult([f"ruff não instalado ({RUFF_INSTALL_HINT})"], [])
+        return CheckResult([f"ruff não instalado ({DEV_TOOLS_INSTALL_HINT})"], [])
     issues = [line for line in completed.stdout.splitlines() if line and not line.startswith(RUFF_SUMMARY_PREFIXES)]
     return CheckResult(issues or [completed.stderr.strip()], [])
+
+
+def skipped_tests_warning(unittest_output):
+    """Aviso com o total de testes pulados (hoje, só os glifos sem `fonttools`); lista vazia se não houve."""
+    skipped = SKIPPED_TESTS_PATTERN.search(unittest_output)
+    return [f"{skipped.group(1)} teste(s) pulado(s): {DEV_TOOLS_INSTALL_HINT}"] if skipped else []
 
 
 def check_unit_tests(repo_root):
@@ -117,7 +126,7 @@ def check_unit_tests(repo_root):
         errors="replace",
     )
     if completed.returncode == 0:
-        return CheckResult([], [])
+        return CheckResult([], skipped_tests_warning(completed.stderr))
     return CheckResult([completed.stderr.strip() or completed.stdout.strip()], [])
 
 
@@ -145,6 +154,7 @@ def run_gate(repo_root, sdk_dir, fast):
         ("Regras de arquitetura", repo_rules.check),
         ("Tradução EN/JA", translation_check.check),
         ("OpenSpec + Stage Gates", openspec_check.check),
+        ("Processo (MoSCoW, riscos, auditor)", process_check.check),
         ("Ruff (lint + complexidade)", check_ruff),
         ("Testes unitários", check_unit_tests),
     ]

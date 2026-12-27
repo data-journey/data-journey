@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Any
 
+from engines.challenges.backpack_filter.rules import DEFAULT_FILTER_FILE_LABEL
 from engines.core.contracts import ChallengeDefinition, LocalizedText, MentorPose
 from engines.core.mentors import PASS_MENTORS_YARA
 from engines.data.datasets import KEY_EXPECTED_ACTION, KEY_RARITY
@@ -21,6 +22,7 @@ class FilterVariant:
     starter_rules: tuple[tuple[str, str], ...]
     feedback_messages: dict[str, LocalizedText]
     expected_by_rarity: dict[str, str] | None = None
+    file_label: str = DEFAULT_FILTER_FILE_LABEL
     pass_mentors: dict[str, MentorPose] = field(default_factory=lambda: PASS_MENTORS_YARA)
 
     def expected_action(self, item: dict[str, Any]) -> str:

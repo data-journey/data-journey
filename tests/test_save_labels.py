@@ -1,0 +1,38 @@
+"""Pontos de volta dos saves: todo Guia e desafio chamado na história precisa de `from after_<id>`."""
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+GAME_DIR = REPO_ROOT / "game"
+if str(GAME_DIR) not in sys.path:
+    sys.path.insert(0, str(GAME_DIR))
+
+from engines.data.glossary_ch00 import CH00_ENTRIES
+from engines.registry import CHALLENGE_ID_CH00, CHALLENGE_ID_FIX_FUNCTIONS, CHALLENGE_ID_LOOP_SUM
+
+CALL = re.compile(r"^\s*call dj_run_\w+\(.*?\)(.*)$", re.MULTILINE)
+RETURN_LABEL = re.compile(r"^ from after_(\w+)$")
+
+
+class TestSaveLabels(unittest.TestCase):
+    def test_every_call_has_a_stable_return_label(self):
+        """Sem o `from`, o Ren'Py dá um nome novo ao ponto de volta em cada build e o save antigo quebra."""
+        for chapter in (GAME_DIR / "chapters").glob("*.rpy"):
+            for clause in CALL.findall(chapter.read_text(encoding="utf-8")):
+                with self.subTest(chapter=chapter.name, clause=clause):
+                    self.assertRegex(clause, RETURN_LABEL)
+
+    def test_prologue_labels_match_the_ids(self):
+        text = (GAME_DIR / "chapters" / "ch00_prologue.rpy").read_text(encoding="utf-8")
+        labels = [RETURN_LABEL.match(clause).group(1) for clause in CALL.findall(text)]
+        notes = [entry.note_id for entry in CH00_ENTRIES]
+        challenges = (CHALLENGE_ID_CH00, CHALLENGE_ID_LOOP_SUM, CHALLENGE_ID_FIX_FUNCTIONS)
+        expected = [step for pair in zip(notes, challenges, strict=True) for step in pair]
+        self.assertEqual(labels, expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

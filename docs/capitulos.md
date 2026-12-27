@@ -43,14 +43,14 @@ label chNN_nome:
             $ add_affinity(CHNN_MENTOR_LIA, 2)
 
     ## BATIDA 2 — Teoria
-    call dj_run_manga_panel(CHNN_NOTE)
+    call dj_run_manga_panel(CHNN_NOTE) from after_<id_da_nota>
 
     ## BATIDA 3 — Desafio
-    call dj_run_challenge(CHNN_CHALLENGE_ID, CHNN_MENTOR_YARA)
+    call dj_run_challenge(CHNN_CHALLENGE_ID, CHNN_MENTOR_YARA) from after_<id_do_desafio>
 
     ## BATIDA 4 — Reação + fechamento
     $ renpy.checkpoint()
-    call screen chapter_end_card(CHNN_TITLE, CHNN_CHALLENGE_ID, _("Teaser do próximo"))
+    call screen chapter_end_card(CHNN_TITLE, (CHNN_CHALLENGE_ID,), _("Teaser do próximo"))
 ```
 
 Regras do `.rpy` de capítulo:
@@ -60,6 +60,12 @@ Regras do `.rpy` de capítulo:
 - Expressões: `show yara smug at left`. Voz curta: `$ play_voice_tag(CHNN_MENTOR_LIA, "explain")`.
 - Para reagir ao desempenho, use o que o desafio deixou: `last_challenge_rank`, `last_challenge_failed_attempts`
   ou `combine_chapter_mastery((ID1, ID2, ID3))` para o rank do capítulo.
+
+- O card final mostra 1 linha por desafio: dê um nome curto a cada um em `CHALLENGE_SHORT_NAMES`
+  (`game/engines/screenplay/ui_labels.py`); sem ele, aparece o título completo.
+
+- Para o log de tempo do playtest, abra o capítulo com `$ dj_playtest.start_chapter(CHNN_BEAT_...)`, marque cada
+  batida com `start_beat(...)` e termine com `finish_chapter()`. No build empacotado essas chamadas não fazem nada.
 
 ## 2. Ligar ao fluxo
 
@@ -82,7 +88,9 @@ Para cada desafio:
 
 ## 4. Teoria: painel Guia Mangá e Caderno
 
-O conceito do capítulo entra no glossário com um `note_id`: o id vai em `game/engines/data/glossary_model.py`, o verbete (com os 4 painéis do Guia Mangá) num arquivo por capítulo, `game/engines/data/glossary_ch<NN>.py`, e a tupla `CH<NN>_ENTRIES` entra no catálogo padrão de `game/engines/data/glossary.py`.
+O conceito do capítulo entra no glossário com um `note_id`: o id vai em `game/engines/data/glossary_model.py`, o verbete (com os 4 painéis do Guia Mangá, cada um com um `alt` que descreve o desenho nos 3 idiomas) num arquivo por capítulo, `game/engines/data/glossary_ch<NN>.py`, e a tupla `CH<NN>_ENTRIES` entra no catálogo padrão de `game/engines/data/glossary.py`.
+O `from after_<id>` é obrigatório: sem ele, saves de uma versão quebram na seguinte (`tests/test_save_labels.py`).
+
 `call dj_run_manga_panel(note_id)` mostra o painel e libera a nota no Caderno do jogador.
 
 ## 5. Textos e idiomas
@@ -96,9 +104,12 @@ O conceito do capítulo entra no glossário com um `note_id`: o id vai em `game/
 Use os caminhos definitivos de `openspec/specs/manga-assets-pipeline/spec.md`, mesmo com placeholder:
 - cenário em `bg <nome>`;
 - sprites `yara <expressão>` / `lia <expressão>`;
-- voz em `game/audio/voice/<personagem>_<tag>.ogg`.
+- voz em `game/audio/voice/<personagem>_<tag>.ogg`;
+- música com `$ dj_play_bgm(DJ_BGM_OFFICE)` e efeito com `$ dj_play_sfx(DJ_SFX_ALERT)`: caminhos em `game/sound.rpy`.
+  Os desafios já trocam a música sozinhos. Som novo: acrescente as notas em `tools/make_sfx.py` e rode o arquivo.
+  As músicas são provisórias (`tools/make_bgm.py`): para trocar, ponha outro `.ogg` no mesmo caminho e atualize o `CREDITS.md`.
 
-Licença de terceiros vai para o `CREDITS.md`.
+Licença de terceiros vai para o `CREDITS.md`; o QA Gate reprova áudio que não esteja lá.
 
 ## 7. Checklist de entrega
 

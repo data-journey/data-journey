@@ -1,6 +1,6 @@
 # Ficha de Design (4 Batidas): Capítulo 0 — "Nunca Venda Seu SSR!"
 
-> **Arco:** Arco 0 — Algoritmos e Lógica | **Duração Alvo:** ~10–15 minutos  
+> **Arco:** Arco 0 — Algoritmos e Lógica | **Duração Alvo:** ~20 minutos  
 > **Elenco Presente:** Protagonista (nome editável, padrão `Ren`), **Yara** (Tech Lead de Dados), **Lia** (Dev Python / Backend)  
 > **Conceito Ensinado (1 foco único):** **Algoritmo** = `Entrada (Dados)` -> `Regras de Decisão (IF / ELIF / ELSE)` -> `Saída (Ação)`  
 > **Contexto da Startup:** Dia de Open House / Seleção de Estágio na **PixelNeko Studios** (*Starlight Chronicles*)
@@ -24,7 +24,7 @@
   * Alerta no fórum: o patch novo liberou **"Limpar Mochila Automática"** e os jogadores temem vender **SSR** por acidente.
   * Antes de abrir os painéis do Guia Mangá, **Yara** testa o instinto lógico do protagonista com uma pergunta rápida (*"Se você só pudesse garantir UMA coisa na regra número um do filtro, qual seria?"* — **0 pontos de afinidade**, puramente narrativa para manter simetria exata `Yara máx. 5` / `Lia máx. 5` conforme GAP-D1):
     * *Trancar os SSR primeiro* -> Yara aprova o instinto de priorizar o risco mais caro;
-    * *Vender lixo Comum primeiro* -> gancho cômico antecipando o bug do rascunho inicial;
+    * *Vender lixo Comum primeiro* -> gancho cômico antecipando o rascunho inicial, que vende primeiro;
     * *Colocar 5 pop-ups de "Tem certeza?"* -> Lia ri do caos; Yara suspira sobre queda de retenção.
 
 ---
@@ -52,6 +52,8 @@
 ---
 
 ## Batida 3 — Desafio Prático no "Notebook do Estagiário" (3–5 min)
+
+> **Roteiro que vale:** falas, dicas e erros estão em `game/engines/screenplay/chapter_00.py` e `game/chapters/ch00_prologue.rpy`. As falas abaixo são o rascunho de concepção.
 
 ### Mecânica Visual (Zero Digitação de Código no Cap. 0)
 A tela `laptop_challenge` mostra:
@@ -81,11 +83,14 @@ A tela `laptop_challenge` mostra:
 
 ## Batida 4 — Recompensa, Comédia/Romance & Gancho para o Capítulo 1 (2 min)
 
+> **Roteiro que vale:** falas, dicas e erros estão em `game/engines/screenplay/chapter_00.py` e `game/chapters/ch00_prologue.rpy`. As falas abaixo são o rascunho de concepção.
+
 * **Todos os 5 itens verdes (`PASS`):**
   * **Lia** comemora exageradamente (`lia excited` + `hop`): *"PASSOU DE PRIMEIRA — ou quase! A mochila dos jogadores está salva!"*
   * **Reação dinâmica da Yara** (varia conforme desempenho!):
     * *Passou com Rank S ou A (sem Dica Nível 3):* `+2` distribuídos via `record_challenge_completion` (`Yara +1 / Lia +1`). Ela cruza os braços, olha pro lado levemente corada (`yara blush`); em Rank S concede reconhecimento exclusivo + **`★ SELO SSR`** no Caderno.
     * *Passou com Rank B (usou Dica Nível 3):* `+1` via `record_challenge_completion` (`Yara +1`, com `+1` restante para `Lia` ao melhorar no replay — teto `+2`, zero exploit). Yara: *"Quebrou, pediu ajuda, consertou. Metade dos candidatos para no 'quebrou'."*
+* **Escolha da Lia (antes do desafio 3, 0 pts):** responder se o bug dela "fica entre a gente" (cúmplice / curioso / acolhedor), com retorno depois do desafio.
 * **Recompensa, Promoção & Escolha 4 — Cena Social de Encerramento (2–3 min, Fator Replay!):**
   * Yara entrega o crachá de pré-selecionado (`Pré-Selecionado (Lógica Aprovada)`) e marca o teste de Python para amanhã às 9h.
   * **Escolha 4 (Quem abordar antes de ir embora? — cada opção concede +2 pts totais balanceados):**

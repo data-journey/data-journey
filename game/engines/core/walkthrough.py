@@ -25,6 +25,13 @@ class Walkthrough:
         self.failed_after_final_hint: int = 0
         self.step: int = CLOSED
 
+    def replace_steps(self, steps: WalkthroughSteps) -> None:
+        """Use the current version's steps in a session that came from a save (keeps the unlock)."""
+        self.steps = steps
+        self.total = len(steps)
+        if self.step >= self.total:
+            self.close()
+
     def record_failed_test(self, saw_final_hint: bool) -> None:
         """Count a failed test; only failures after the cheat sheet unlock the walkthrough."""
         if saw_final_hint:
