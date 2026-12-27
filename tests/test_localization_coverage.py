@@ -2,7 +2,7 @@
 
 - Todo texto localizado dos motores (`{pt_br, en, ja}` em qualquer módulo de `engines/`) tem os 3 idiomas
   preenchidos, JA escrito em japonês, EN sem acentos do português e PT diferente do EN.
-- Os nomes das mentoras nas telas (tradução do `_("Yara")`) batem com o crachá das falas (`SPEAKER_TAGS`).
+- Os nomes das mentoras nas telas (tradução do `_("Yara")`) batem com o nome nas falas (`SPEAKER_NAMES`).
 - As janelas internas do Ren'Py que o jogador vê (sair, sobrescrever, carregar) têm PT-BR e JA.
 - A reação da mentora depois do Testar troca de idioma junto com o jogo.
 """
@@ -22,7 +22,7 @@ import engines
 from engines.challenges.backpack_filter.session import BackpackFilterSession
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR
 from engines.core.mentors import MENTOR_LIA, MENTOR_YARA
-from engines.screenplay.lines import SPEAKER_TAGS
+from engines.screenplay.lines import SPEAKER_NAMES
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TL_DIR = REPO_ROOT / "game" / "tl"
@@ -30,7 +30,6 @@ GAME_LANGUAGES = {LANG_PT_BR, LANG_EN, LANG_JA}
 JAPANESE_SCRIPT = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 PORTUGUESE_ONLY_LETTERS = re.compile(r"[ãõçêâÃÕÇÊÂ]")
 TRANSLATION_PAIR = re.compile(r'^\s*old\s+"((?:[^"\\]|\\.)*)"\s*\n\s*new\s+"((?:[^"\\]|\\.)*)"', re.M)
-SPEAKER_SEPARATORS = ": ："
 CRITICAL_RENPY_STRINGS = (
     "Are you sure you want to quit?",
     "Are you sure you want to overwrite your save?",
@@ -38,10 +37,10 @@ CRITICAL_RENPY_STRINGS = (
     "Loading will lose unsaved progress.\\nAre you sure you want to do this?",
     "Self-Voicing",
 )
-# The speaker tags are the one place where PT and EN are the same on purpose ("Lia: ").
+# The mentor names are the one place where PT and EN are the same on purpose ("Lia").
 # Sanity floor: the walk must reach the screenplay, not stop at an empty package.
 MIN_EXPECTED_ENGINE_TEXTS = 100
-SAME_IN_PT_AND_EN = {tag[LANG_PT_BR] for tag in SPEAKER_TAGS.values()}
+SAME_IN_PT_AND_EN = {tag[LANG_PT_BR] for tag in SPEAKER_NAMES.values()}
 # Modelo só com {campos}, `código` e símbolos (ex.: "`{function}` · {case} → {expected}"): nada a traduzir.
 PLACEHOLDERS_AND_CODE = re.compile(r"\{[^}]*\}|`[^`]*`")
 ANY_WORD_LETTER = re.compile(r"[^\W\d_]")
@@ -131,9 +130,9 @@ class TestMentorNamesMatchSpeakerTags(unittest.TestCase):
         for language, tl_folder in ((LANG_EN, "english"), (LANG_JA, "japanese")):
             translated = _translations(tl_folder)
             for mentor_id in (MENTOR_YARA, MENTOR_LIA):
-                base_name = SPEAKER_TAGS[mentor_id][LANG_PT_BR].rstrip(SPEAKER_SEPARATORS)
+                base_name = SPEAKER_NAMES[mentor_id][LANG_PT_BR]
                 with self.subTest(mentor=mentor_id, language=language):
-                    expected = SPEAKER_TAGS[mentor_id][language].rstrip(SPEAKER_SEPARATORS)
+                    expected = SPEAKER_NAMES[mentor_id][language]
                     self.assertEqual(translated.get(base_name), expected)
 
 

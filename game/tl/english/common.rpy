@@ -109,11 +109,8 @@ translate english strings:
     old "Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda."
     new "Open House at PixelNeko Studios: face Yara's surprise logic test, meet Lia, and save the Starlight Chronicles inventory with zero prior coding experience."
 
-    old "Rápido"
-    new "Quick"
-
-    old "Pulando ▶▶"
-    new "Skipping ▶▶"
+    old "Pulando ►►"
+    new "Skipping ►►"
 
     old "Versão [config.version!t]"
     new "Version [config.version!t]"
@@ -133,8 +130,8 @@ translate english strings:
     old "CRACHÁ DE VISITANTE"
     new "VISITOR BADGE"
 
-    old "Como devemos chamar você no estágio?"
-    new "What should we call you at the internship?"
+    old "Que nome vai no crachá?"
+    new "What name goes on the badge?"
 
     old "Digite o nome do protagonista (máx. 16 caracteres). Deixe em branco para usar o padrão."
     new "Enter the protagonist's name (max 16 characters). Leave blank to use the default."
@@ -220,53 +217,26 @@ translate english strings:
     old "Conclua ou feche o desafio atual antes de iniciar um replay."
     new "Finish or close the active challenge before starting a replay."
 
-    old "Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)"
-    new "Affinity earned from this challenge: +[c_awarded] / [c_cap] (anti-farm active)"
-
     old "RANK [c_rank]"
     new "RANK [c_rank]"
 
     old "Rejogar"
     new "Replay"
 
-    old "Dica 1/3"
-    new "Hint 1/3"
+    old "Dica %(tier)d/%(total)d"
+    new "Hint %(tier)d/%(total)d"
 
-    old "Dica 2/3"
-    new "Hint 2/3"
+    old "Dica %(tier)d/%(total)d (Rank B)"
+    new "Hint %(tier)d/%(total)d (Rank B)"
 
-    old "Dica 3/3 (Rank B)"
-    new "Hint 3/3 (Rank B)"
-
-    old "Rever Dica 3/3"
-    new "Review Hint 3/3"
-
-    old "NOTEBOOK"
-    new "LAPTOP"
-
-    old "Resetar"
-    new "Reset"
-
-    old "Fechar Replay ✕"
-    new "Close Replay ✕"
-
-    old "REGRAS DO FILTRO (DE CIMA PARA BAIXO)"
-    new "FILTER RULES (TOP TO BOTTOM)"
+    old "Rever Dica %(tier)d/%(total)d"
+    new "Review Hint %(tier)d/%(total)d"
 
     old "Tentativas: [session.attempts]"
     new "Attempts: [session.attempts]"
 
-    old "Condição:"
-    new "Condition:"
-
-    old "Ação:"
-    new "Action:"
-
     old "▶ TESTAR REGRAS"
     new "▶ TEST RULES"
-
-    old "TESTE EM TEMPO REAL •"
-    new "LIVE PREVIEW •"
 
     old "Item"
     new "Item"
@@ -274,23 +244,14 @@ translate english strings:
     old "Esperado"
     new "Expected"
 
-    old "Saída"
-    new "Output"
-
-    old "Status"
-    new "Status"
-
-    old "DICA [session.max_hint_tier]/3"
-    new "HINT [session.max_hint_tier]/3"
+    old "DICA [session.max_hint_tier]/[MAX_HINT_TIER]"
+    new "HINT [session.max_hint_tier]/[MAX_HINT_TIER]"
 
     old "Maestria atual: RANK [session.last_result.mastery_rank]"
     new "Current mastery: RANK [session.last_result.mastery_rank]"
 
     old "Concluir Replay ✓"
     new "Finish Replay ✓"
-
-    old "Concluir ✓"
-    new "Complete ✓"
 
     ## Sessão 1 — correções de UI (openspec/changes/fix-ch00-session1-gaps)
     old "Visual Novel educativa estilo Guia Mangá sobre Engenharia de Dados na PixelNeko Studios.\n\nAprenda Algoritmos, Python, SQL, DuckDB, APIs, Workflows e Spark na prática com dados de Starlight Chronicles."
@@ -310,18 +271,6 @@ translate english strings:
 
     old "Reduzir Movimento: [motion_state!t]"
     new "Reduce Motion: [motion_state!t]"
-
-    old "FIM DO CAPÍTULO 0"
-    new "END OF CHAPTER 0"
-
-    old "RANK [mastery_rank]"
-    new "RANK [mastery_rank]"
-
-    old "Abra o Caderno no topo para rever os painéis, conferir vínculos, rejogar o desafio por Rank S ou salvar."
-    new "Open the Notebook at the top to review panels, check bonds, replay the challenge for Rank S, or save."
-
-    old "Apagar regras?"
-    new "Clear rules?"
 
     old "Cancelar"
     new "Cancel"
@@ -361,18 +310,6 @@ translate english strings:
     new "日本語"
 
     ## Refino UI/UX + Tela de Finalização da Demo Cap. 0
-    old "Resolvido sem dicas! Selo SSR garantido no Caderno."
-    new "Solved with zero hints! SSR Seal unlocked in your Notebook."
-
-    old "Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR)."
-    new "Great logic! Replay without hints to earn Rank S (★ SSR SEAL)."
-
-    old "Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante."
-    new "First bug squashed! Replay without the final blueprint to raise your Rank and claim +%(pts)d remaining affinity."
-
-    old "Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S."
-    new "First bug squashed! Replay without the final blueprint to earn Rank S."
-
     old "Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"
     new "Chapter 1: Coffee, Quick Hacks, and Your First Python Script!"
 
@@ -400,12 +337,6 @@ translate english strings:
     old "Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios."
     new "Thanks for playing the Demo! Save your progress to continue tomorrow at 9 AM at PixelNeko Studios."
 
-    old "▶ Rejogar por Rank S"
-    new "▶ Replay for Rank S"
-
-    old "Rejogar Desafio"
-    new "Replay Challenge"
-
     old "Abrir Caderno"
     new "Open Notebook"
 
@@ -421,29 +352,8 @@ translate english strings:
     old "✗ Mova para o final"
     new "✗ Move to the bottom"
 
-    old "Mover regra para cima"
-    new "Move rule up"
-
-    old "Mover regra para baixo"
-    new "Move rule down"
-
-    old "Condição anterior"
-    new "Previous condition"
-
-    old "Próxima condição"
-    new "Next condition"
-
-    old "Ação anterior"
-    new "Previous action"
-
-    old "Próxima ação"
-    new "Next action"
-
-    old "• REGRAS ALTERADAS — RETESTE"
-    new "• RULES EDITED — RETEST"
-
-    old "✗ ORDEM INVÁLIDA (ELSE NO TOPO)"
-    new "✗ INVALID ORDER (ELSE ABOVE)"
+    old "✗ ORDEM INVÁLIDA (ELSE VAI NO FIM)"
+    new "✗ INVALID ORDER (ELSE GOES LAST)"
 
     old "RETESTE PARA CONCLUIR"
     new "RETEST TO COMPLETE"
@@ -462,9 +372,6 @@ translate english strings:
 
     ## Trio de desafios do Cap. 0 (openspec/changes/add-ch00-challenge-trio)
 
-    old "Desafio [seq_index] de [seq_total]"
-    new "Challenge [seq_index] of [seq_total]"
-
     old "DESAFIO [seq_index] DE [seq_total]"
     new "CHALLENGE [seq_index] OF [seq_total]"
 
@@ -473,9 +380,6 @@ translate english strings:
 
     old "Entregar o desafio"
     new "Submit the challenge"
-
-    old "Resetar regras do filtro"
-    new "Reset the filter rules"
 
     old "Restaurar"
     new "Restore"
@@ -486,35 +390,17 @@ translate english strings:
     old "Restaurar código original"
     new "Restore the original code"
 
-    old "CONSERTE AS FUNÇÕES"
-    new "FIX THE FUNCTIONS"
-
-    old "Clique numa linha com ✎ para trocar o código."
-    new "Click a ✎ line to change its code."
-
-    old "Linha [line_no]: ver correções"
-    new "Line [line_no]: see fixes"
+    old "Clique numa linha com ► para trocar o código."
+    new "Click a ► line to change its code."
 
     old "editada"
     new "edited"
 
-    old "Linha [picker_line_no] • escolha a correção"
-    new "Line [picker_line_no] • pick a fix"
-
-    old "Fechar correções"
-    new "Close fixes"
-
     old "original"
     new "original"
 
-    old "• Linhas editadas: [edited_count]"
-    new "• Edited lines: [edited_count]"
-
     old "▶ RODAR TESTES"
     new "▶ RUN TESTS"
-
-    old "TESTES •"
-    new "TESTS •"
 
     old "• CÓDIGO ALTERADO — RETESTE"
     new "• CODE CHANGED — RETEST"
@@ -525,20 +411,17 @@ translate english strings:
     old "Obtido"
     new "Got"
 
-    old "Apagar ajustes?"
-    new "Clear settings?"
+    old "TERMINAL • Testes"
+    new "TERMINAL • Tests"
 
-    old "Resetar ajustes do laço"
-    new "Reset the loop settings"
+    old "• chat"
+    new "• chat"
 
-    old "MONTE O LAÇO"
-    new "BUILD THE LOOP"
+    old "Mover a regra %(rule_no)d para cima"
+    new "Move rule %(rule_no)d up"
 
-    old "Opção anterior: [slot_label]"
-    new "Previous option: [slot_label]"
-
-    old "Próxima opção: [slot_label]"
-    new "Next option: [slot_label]"
+    old "Mover a regra %(rule_no)d para baixo"
+    new "Move rule %(rule_no)d down"
 
     old "▶ TESTAR LAÇO"
     new "▶ TEST LOOP"
@@ -553,11 +436,8 @@ translate english strings:
     old "PASSO [walkthrough_no]/[walkthrough_total]"
     new "STEP [walkthrough_no]/[walkthrough_total]"
 
-    old "◀ Voltar"
-    new "◀ Back"
-
-    old "Próximo ▶"
-    new "Next ▶"
+    old "◄ Voltar"
+    new "◄ Back"
 
     old "Entendi ✓"
     new "Got it ✓"
@@ -581,11 +461,11 @@ translate english strings:
     old "DESAFIOS • TREINO"
     new "CHALLENGES • TRAINING"
 
-    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
-    new "Replay challenges outside the story and earn points with each one's mentor."
+    old "Refaça desafios fora da história e suba de Rank."
+    new "Replay challenges outside the story and raise your Rank."
 
-    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram quando você continua ou começa um jogo."
-    new "Each challenge gives up to +2 points, once per save. They arrive when you continue or start a game."
+    old "Cada treino extra dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo."
+    new "Each extra training gives up to +2 points, once per save. They are added to saves that have finished the Prologue."
 
     old "Termine o Prólogo para liberar os desafios de treino."
     new "Finish the Prologue to unlock training challenges."
@@ -596,11 +476,8 @@ translate english strings:
     old "RANK [row_rank]"
     new "RANK [row_rank]"
 
-    old "Jogar ▶"
-    new "Play ▶"
-
-    old "Jogar este desafio de treino"
-    new "Play this training challenge"
+    old "Jogar ►"
+    new "Play ►"
 
     old "Último treino: RANK [dj_training_last_rank]"
     new "Last training: RANK [dj_training_last_rank]"
@@ -622,9 +499,6 @@ translate english strings:
     new "Analytics"
 
     # game/screens/laptop_*_challenge.rpy — contador de testes
-    old "[session.results.passed_count]/[total_rows] passaram"
-    new "[session.results.passed_count]/[total_rows] passed"
-
     old "[session.results.passed_count]/[session.results.case_count] passaram"
     new "[session.results.passed_count]/[session.results.case_count] passed"
 
@@ -642,7 +516,7 @@ translate english strings:
     new "DM with [mentor_name]"
 
     old "Anexo: mochila.csv"
-    new "Attachment: mochila.csv"
+    new "Attachment: backpack.csv"
 
     old "Conceito"
     new "Concept"
@@ -656,5 +530,75 @@ translate english strings:
     old "Controles"
     new "Controls"
 
-    old "Entendi, abrir o código ▶"
-    new "Got it, open the code ▶"
+    old "Entendi, abrir o código ►"
+    new "Got it, open the code ►"
+
+    # game/screens/notebook_glossary.rpy — desafios sem afinidade no capítulo
+    old "Desafio de prática do capítulo • vale para Maestria e ★ SELO SSR"
+    new "Chapter practice challenge • counts toward Mastery and ★ SSR SEAL"
+
+    old "Linha [cursor_line_no]"
+    new "Line [cursor_line_no]"
+
+    old "Linhas editadas: [edited_count]"
+    new "Edited lines: [edited_count]"
+
+    old "Linha %(line_no)d: %(code)s. Ver outras versões"
+    new "Line %(line_no)d: %(code)s. See other versions"
+
+    old "Linha [line_no] • escolha a versão"
+    new "Line [line_no] • pick a version"
+
+    old "Fechar versões"
+    new "Close versions"
+
+    old "TREINO"
+    new "TRAINING"
+
+    old "REPLAY"
+    new "REPLAY"
+
+    old "Afinidade recebida neste desafio: +[c_awarded] de [c_cap]"
+    new "Affinity earned from this challenge: +[c_awarded] of [c_cap]"
+
+    old "Jogar o treino %(title)s, com %(mentor)s. Melhor Rank: %(rank)s"
+    new "Play the training %(title)s, with %(mentor)s. Best Rank: %(rank)s"
+
+    old "nenhum"
+    new "none"
+
+    old "Rejogar %(title)s. Rank atual: %(rank)s"
+    new "Replay %(title)s. Current Rank: %(rank)s"
+
+    old "Linha %(line_no)d com erro: %(code)s. Ver outras versões"
+    new "Line %(line_no)d with an error: %(code)s. See other versions"
+
+    old "Linha %(line_no)d editada: %(code)s. Ver outras versões"
+    new "Line %(line_no)d edited: %(code)s. See other versions"
+
+    old "Rever dica [seen_tier]"
+    new "Reread hint [seen_tier]"
+
+    old "Confirmar: apagar suas mudanças e restaurar o código original"
+    new "Confirm: discard your changes and restore the original code"
+
+    old "Menu"
+    new "Menu"
+
+    old "Abrir o menu do jogo: salvar e preferências"
+    new "Open the game menu: save and preferences"
+
+    old "Sair sem entregar? O que você fez neste desafio será perdido."
+    new "Leave without submitting? What you did in this challenge will be lost."
+
+    old "%(passed)d de %(total)d testes passaram."
+    new "%(passed)d of %(total)d tests passed."
+
+    old "Apagar o save do espaço %d"
+    new "Delete the save in slot %d"
+
+    old "Testar som"
+    new "Test sound"
+
+    old "Silenciar tudo: [mute_state!t]"
+    new "Mute all: [mute_state!t]"

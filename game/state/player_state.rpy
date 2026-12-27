@@ -2,8 +2,9 @@
 ## Contrato oficial: openspec/specs/progression-and-affinity/spec.md
 
 ## 0. Constantes de Estado (Zero Magic Strings / Magic Numbers)
-define DEFAULT_PLAYER_NAME = "Ren"
-define MAX_PLAYER_NAME_LENGTH = 16
+init -1 python:
+    from engines.progression.player_name import DEFAULT_PLAYER_NAME, MAX_PLAYER_NAME_LENGTH, sanitize_player_name
+
 define DEFAULT_ROLE_ID = "aspirante_zero"
 define DEFAULT_CHAPTER_LABEL = _("CAP. 0 • OPEN HOUSE")
 
@@ -39,6 +40,17 @@ default ch00_filter_failed_attempts = 0
 ## Estado do Capítulo 0 (constantes CH00_* em game/chapters/ch00_prologue.rpy)
 default ch00_rank = RANK_B
 default ch00_lobby_focus = CH00_LOBBY_POSTER
+## Escolhas 2, 3, da Lia e 4: guardadas no save para os próximos capítulos poderem lembrar delas
+default ch00_first_impression = None
+default ch00_first_rule = None
+default ch00_lia_reply = None
+default ch00_farewell = None
+
+## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
+default dj_last_step = ""
+
+## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
+default dj_bgm_silenced = False
 
 ## 2. Estado Persistente entre Playthroughs e Acessibilidade
 default persistent.unlocked_endings = set()
@@ -52,7 +64,12 @@ default persistent.reduce_motion = False
 default persistent.dj_training_unlocked = False
 default persistent.dj_training_mastery = {}
 default training_delivered = {}
+## Este save já terminou o Prólogo? Só então recebe pontos de treino (G3A-D4). Marcado por complete_prologue.
+default prologue_completed = False
 default dj_training_active = False
+## Session do desafio da história em andamento: fica no save para o load não perder rascunho nem zerar dicas.
+## Exceção à regra de tipos primitivos; as classes estão fixadas em SAVED_CLASS_MODULES (tests).
+default dj_active_session = None
 default dj_training_last_rank = None
 
 ## 3. Definições Imutáveis de Personagens (define)
@@ -77,6 +94,11 @@ transform hop:
 
 transform dj_mini_portrait:
     zoom 0.17
+
+## Rosto e ombros, para molduras pequenas (Cartão de Missão)
+transform dj_bust_portrait:
+    crop (145, 0, 360, 460)
+    zoom 0.24
 
 transform dj_toast_slide:
     on show:
@@ -139,11 +161,20 @@ init python:
     from engines.data.glossary import DEFAULT_GLOSSARY
     from engines.data.glossary_model import NOTE_ALGO_IF_ELSE
     from engines.manga_guide.deck_session import MangaDeckSession
-    from engines.progression.services.bond import DEFAULT_BOND
-    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
-    from engines.progression.services.rewards import DEFAULT_REWARDS
+    from engines.progression.services.bond import DEFAULT_BOND, FIRST_UNLOCKABLE_BOND_RANK
+    from engines.progression.services.mastery import DEFAULT_MASTERY, KEY_AFFINITY_AWARDED, KEY_RANK, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
     from engines.progression.roles import get_role_title
-    from engines.registry import CHALLENGE_SCREENS, DEFAULT_REGISTRY, DEFAULT_TRAINING, screen_for_challenge
+    from engines.progression.services.training import has_finished_prologue
+    from engines.registry import (
+        CHALLENGE_SCREENS,
+        DEFAULT_COMPLETION,
+        DEFAULT_REGISTRY,
+        DEFAULT_TRAINING,
+        create_challenge_session,
+        list_training_notes,
+        resume_or_create_session,
+        screen_for_challenge,
+    )
 
     if persistent.unlocked_endings is None:
         persistent.unlocked_endings = set()
@@ -169,25 +200,29 @@ init python:
         return __(MENTOR_DISPLAY_NAMES.get(mentor_id, mentor_id.title()))
 
     def show_affinity_toast_message(char_id, delta):
-        if not (delta > 0 and persistent.show_affinity_toast):
-            return
-        display = get_mentor_display_name(char_id)
-        _emit_affinity_toast("{} +{} ♪".format(display, delta))
+        if delta > 0:
+            show_affinity_gains({char_id: delta})
+
+    def show_affinity_gains(gains, prefix=""):
+        """Um aviso só para todas as mentoras: um segundo aviso apagaria o primeiro. `gains`: {mentora: pontos}."""
+        parts = ["{} +{}".format(get_mentor_display_name(char_id), points) for char_id, points in gains.items()]
+        if parts:
+            _emit_affinity_toast(prefix + " • ".join(parts) + " ♪")
+
+    def add_shared_affinity(char_ids, delta):
+        """Dá os mesmos pontos a várias mentoras, com um aviso único."""
+        for char_id in char_ids:
+            add_affinity(char_id, delta, show_toast=False)
+        show_affinity_gains({char_id: delta for char_id in char_ids})
 
     def _emit_affinity_toast(message):
         if not (message and persistent.show_affinity_toast):
             return
+        dj_play_sfx(DJ_SFX_AFFINITY)
         if renpy.has_screen("affinity_toast"):
             renpy.show_screen("affinity_toast", message=message)
         else:
             renpy.notify(message)
-
-    def sanitize_player_name(raw_name, fallback=DEFAULT_PLAYER_NAME):
-        """Remove espaços extras e limita o nome do crachá ao tamanho máximo permitido."""
-        cleaned = (raw_name or "").strip()
-        if not cleaned:
-            return fallback
-        return cleaned[:MAX_PLAYER_NAME_LENGTH]
 
     def introduce_mentor(char_id):
         if char_id not in known_mentors:
@@ -201,7 +236,7 @@ init python:
             return 0
 
         old_points = affinity_points.get(char_id, 0)
-        new_points = max(0, old_points + delta)
+        new_points = DEFAULT_BOND.add_points(old_points, delta)
         affinity_points[char_id] = new_points
 
         unlocked = DEFAULT_BOND.newly_unlocked_bond_events(
@@ -223,48 +258,19 @@ init python:
     def combine_chapter_mastery(challenge_ids):
         """Rank do capítulo = o mais fraco entre os desafios dele (sem registro conta como B)."""
         return combine_mastery_ranks(
-            [challenge_mastery.get(challenge_id, {}).get("rank") for challenge_id in challenge_ids]
+            [challenge_mastery.get(challenge_id, {}).get(KEY_RANK) for challenge_id in challenge_ids]
         )
 
     def record_challenge_completion(challenge_id, mentor_ids, max_hint_tier, failed_attempts=0):
         """Registra Maestria anti-farm e distribui a afinidade entre uma ou mais mentoras."""
-        previous_awarded = int(
-            challenge_mastery.get(challenge_id, {}).get("affinity_awarded", 0)
+        outcome = DEFAULT_COMPLETION.settle(
+            challenge_mastery, challenge_id, max_hint_tier, failed_attempts, mentor_ids
         )
-        s_rank_limit = None
-        if DEFAULT_REGISTRY.has(challenge_id):
-            s_rank_limit = DEFAULT_REGISTRY.get(challenge_id).definition.max_failed_tests_for_s
-        rank, affinity_delta, updated = DEFAULT_MASTERY.apply_challenge_mastery(
-            challenge_mastery=challenge_mastery,
-            challenge_id=challenge_id,
-            max_hint_tier=max_hint_tier,
-            failed_attempts=failed_attempts,
-            max_failed_tests_for_s=s_rank_limit,
-        )
-        challenge_mastery[challenge_id] = updated
-
-        if isinstance(mentor_ids, str):
-            targets = (mentor_ids,) if mentor_ids else ()
-        elif mentor_ids:
-            targets = tuple(mentor_ids)
-        elif DEFAULT_REGISTRY.has(challenge_id):
-            targets = DEFAULT_REGISTRY.get(challenge_id).definition.effective_reward_mentors
-        else:
-            targets = ()
-
-        grants = DEFAULT_REWARDS.distribute_challenge_affinity(
-            targets, affinity_delta, previous_awarded=previous_awarded
-        )
-        toast_parts = []
-        for target_id, points in grants.items():
+        challenge_mastery[challenge_id] = outcome.record
+        for target_id, points in outcome.grants.items():
             add_affinity(target_id, points, show_toast=False)
-            display = get_mentor_display_name(target_id)
-            toast_parts.append("{} +{}".format(display, points))
-
-        if toast_parts:
-            _emit_affinity_toast(" • ".join(toast_parts) + " ♪")
-
-        return rank, affinity_delta
+        show_affinity_gains(outcome.grants)
+        return outcome.rank, outcome.affinity_delta
 
     def record_training_completion(challenge_id, payload):
         """Grava o resultado do treino em persistent (melhor Rank, pontos com teto) e devolve o Rank."""
@@ -279,19 +285,34 @@ init python:
         return rank
 
     def sync_training_points():
-        """Entrega ao save atual os pontos de treino que ele ainda não recebeu (no máximo 1 vez por desafio)."""
-        global training_delivered
+        """Entrega ao save atual os pontos de treino pendentes (1 vez por desafio, só depois do Prólogo)."""
+        global training_delivered, prologue_completed
+        prologue_completed = has_finished_prologue(prologue_completed, player_role_id, show_vn_hud)
         grants, training_delivered = DEFAULT_TRAINING.pending_grants(
-            dict(persistent.dj_training_mastery or {}), dict(training_delivered or {})
+            dict(persistent.dj_training_mastery or {}),
+            dict(training_delivered or {}),
+            prologue_completed=prologue_completed,
         )
-        toast_parts = []
         for mentor_id, points in grants.items():
             add_affinity(mentor_id, points, show_toast=False)
-            toast_parts.append("{} +{}".format(get_mentor_display_name(mentor_id), points))
-        if toast_parts:
-            _emit_affinity_toast(__("Treino") + ": " + " • ".join(toast_parts) + " ♪")
+        show_affinity_gains(grants, prefix=__("Treino") + ": ")
 
     config.after_load_callbacks.append(sync_training_points)
+
+    def resume_bgm_after_load():
+        """Saves feitos antes de a faixa existir não guardam música: sem isto, a história seguiria muda."""
+        if dj_bgm_silenced:
+            return
+        dj_play_bgm(DJ_BGM_OFFICE if dj_active_session is None else DJ_BGM_CHALLENGE)
+
+    config.after_load_callbacks.append(resume_bgm_after_load)
+
+    def complete_prologue():
+        """Fim do Prólogo: libera o menu Desafios e entrega a este save os pontos de treino pendentes."""
+        global prologue_completed
+        prologue_completed = True
+        persistent.dj_training_unlocked = True
+        sync_training_points()
 
     from engines.core.mission_briefing import should_auto_open, with_seen
 
@@ -310,6 +331,10 @@ init python:
             persistent.dj_mission_seen = with_seen(persistent.dj_mission_seen, challenge_id)
         else:
             mission_seen = with_seen(mission_seen, challenge_id)
+
+    def get_visible_notes():
+        """Notas que o Caderno mostra. O treino abre sem save: valem as notas que os desafios dele ensinam."""
+        return list_training_notes() if dj_training_active else unlocked_notes
 
     def unlock_note(note_id):
         if note_id not in unlocked_notes:

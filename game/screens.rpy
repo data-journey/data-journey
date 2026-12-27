@@ -10,6 +10,19 @@ style default:
     font gui.text_font
     size gui.text_size
     color gui.text_color
+    ## Sem isto o Ren'Py troca `▶` pelo emoji azul da fonte Twemoji (G3A-U4).
+    prefer_emoji False
+    ## Sem ligaduras: no código, `==` e `!=` precisam aparecer como se digita, não como um símbolo só.
+    font_features {"calt": False, "liga": False, "clig": False}
+
+## Célula de tabela: só reserva a largura da coluna, sem fundo nem margem (G3A-U3).
+style dj_cell is frame:
+    background None
+    padding (0, 0)
+
+## Som de clique em todo botão; as famílias abaixo não herdam deste estilo, então repetem a linha.
+style button:
+    activate_sound DJ_SFX_CLICK
 
 style button_text:
     font gui.interface_text_font
@@ -29,18 +42,31 @@ style bar:
     yalign 0.5
     left_bar Solid(DJ_CYAN)
     right_bar Solid(DJ_DARK_BORDER)
+    ## Moldura clara no mouse e no foco do teclado: sem ela não dá para saber em qual barra se está.
+    hover_left_bar dj_bordered_box(DJ_CYAN, DJ_LIGHT_TEXT, border=2)
+    hover_right_bar dj_bordered_box(DJ_DARK_BORDER, DJ_LIGHT_TEXT, border=2)
+
+## Barra que o jogador arrasta (volume, velocidade do texto). O Ren'Py usa `slider`, não `bar`, para as
+## Preferências: sem este estilo a barra existe, mas não aparece.
+style slider is bar:
+    ysize 24
+    thumb Solid(DJ_LIGHT_TEXT, xsize=10)
+    hover_thumb Solid(DJ_GOLD, xsize=10)
 
 style vscrollbar:
     xsize 12
     base_bar Solid(DJ_INK)
     thumb Solid(DJ_CYAN)
+    hover_thumb Solid(DJ_GOLD)
     unscrollable "hide"
 
 ## Família 1 — CTA Primário (Modo Editorial Claro & Menu Principal)
 style dj_btn_primary:
+    activate_sound DJ_SFX_CLICK
     background dj_accent_box(DJ_INK, DJ_INK, DJ_CYAN, border=2, accent_width=6)
     hover_background dj_accent_box(DJ_CYAN_DEEP, DJ_INK, DJ_GOLD, border=2, accent_width=6)
     selected_background dj_accent_box(DJ_CYAN_DEEP, DJ_INK, DJ_GOLD, border=2, accent_width=6)
+    selected_hover_background dj_accent_box(DJ_CYAN_DEEP, DJ_CYAN, DJ_GOLD, border=4, accent_width=6)
     insensitive_background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=2)
     padding (24, 14)
 
@@ -52,11 +78,20 @@ style dj_btn_primary_text:
     selected_color DJ_GOLD
     insensitive_color DJ_INK_MUTED
 
+## Variante para linhas de lista e rodapés de modal
+style dj_btn_primary_compact is dj_btn_primary:
+    padding (22, 10)
+
+style dj_btn_primary_compact_text is dj_btn_primary_text:
+    size 22
+
 ## Família 2 — Botão Editorial Claro (Ações secundárias sobre #FAF6EE)
 style dj_btn_editorial:
+    activate_sound DJ_SFX_CLICK
     background dj_bordered_box(DJ_CARD, DJ_INK, border=2)
     hover_background dj_bordered_box(DJ_CYAN_PALE, DJ_CYAN_DEEP, border=2)
     selected_background dj_bordered_box(DJ_INK, DJ_INK, border=2)
+    selected_hover_background dj_bordered_box(DJ_INK, DJ_CYAN, border=4)
     insensitive_background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=2)
     padding (22, 13)
 
@@ -70,9 +105,11 @@ style dj_btn_editorial_text:
 
 ## Abas Editoriais (Caderno e seletor de idioma no Menu Principal)
 style dj_btn_tab:
+    activate_sound DJ_SFX_CLICK
     background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=2)
     hover_background dj_bordered_box(DJ_CYAN_PALE, DJ_CYAN_DEEP, border=2)
     selected_background dj_bordered_box(DJ_INK, DJ_INK, border=2)
+    selected_hover_background dj_bordered_box(DJ_INK, DJ_CYAN, border=4)
     insensitive_background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=2)
     padding (20, 12)
 
@@ -86,9 +123,11 @@ style dj_btn_tab_text:
 
 ## Família 3 — Botão Escuro / IDE (Notebook, Preferências e Saves)
 style dj_btn_dark:
+    activate_sound DJ_SFX_CLICK
     background dj_bordered_box(DJ_DARK_ELEVATED, DJ_DARK_BORDER, border=2)
     hover_background dj_bordered_box(DJ_DARK_HOVER, DJ_CYAN, border=2)
     selected_background dj_bordered_box(DJ_DARK_SELECTED, DJ_CYAN, border=2)
+    selected_hover_background dj_bordered_box(DJ_DARK_SELECTED, DJ_LIGHT_TEXT, border=4)
     insensitive_background dj_bordered_box(DJ_DARK_DISABLED_BG, DJ_DARK_BORDER, border=2)
     padding (22, 13)
 
@@ -100,34 +139,100 @@ style dj_btn_dark_text:
     selected_color DJ_GOLD
     insensitive_color DJ_DISABLED_TEXT
 
-## Alias mantido para compatibilidade com estilos escuros existentes
-style dj_action_button is dj_btn_dark
-style dj_action_button_text is dj_btn_dark_text
+## Família IDE — botões sem moldura do NekoCode, como na barra do Zed
+style dj_btn_ide:
+    activate_sound DJ_SFX_CLICK
+    background None
+    ## Moldura azul no hover e no foco do teclado: só o fundo muda pouco demais para notar.
+    hover_background dj_bordered_box(DJ_IDE_HOVER, DJ_IDE_ACCENT, border=2)
+    padding (14, 8)
+    yalign 0.5
 
-## Botão compacto de passo (▲ ▼ ◀ ▶ no Notebook — largura fixa para alinhamento perfeito)
-style dj_btn_step is dj_btn_dark:
-    xsize 52
-    padding (0, 10)
+style dj_btn_ide_text:
+    font gui.text_font
+    size 19
+    idle_color DJ_IDE_SOFT
+    hover_color DJ_IDE_TEXT
+    insensitive_color DJ_IDE_DISABLED
 
-style dj_btn_step_text is dj_btn_dark_text:
-    size 20
+style dj_btn_ide_warning is dj_btn_ide
+
+style dj_btn_ide_warning_text is dj_btn_ide_text:
+    idle_color DJ_IDE_WARNING
+
+style dj_btn_ide_danger is dj_btn_ide:
+    background Solid(DJ_DANGER_BG)
+    hover_background dj_bordered_box(DJ_DANGER_HOVER, DJ_LIGHT_TEXT, border=2)
+
+style dj_btn_ide_danger_text is dj_btn_ide_text:
+    idle_color DJ_LIGHT_TEXT
+
+style dj_btn_ide_step is dj_btn_ide:
+    xysize (46, 46)
+    padding (0, 0)
+
+style dj_btn_ide_step_text is dj_btn_ide_text:
+    font gui.name_text_font
+    size 18
+    align (0.5, 0.5)
+
+style dj_btn_ide_outline is dj_btn_ide:
+    background dj_bordered_box(DJ_IDE_PANEL, DJ_IDE_BORDER, border=1)
+    hover_background dj_bordered_box(DJ_IDE_HOVER, DJ_IDE_ACCENT, border=2)
+    padding (18, 10)
+
+style dj_btn_ide_outline_text is dj_btn_ide_text:
     xalign 0.5
 
-## Família 4 — Atenção (Dica Rank B) e Destrutivo (Resetar / Apagar Save)
-style dj_btn_warning:
-    background dj_bordered_box(DJ_WARN_BG, DJ_GOLD, border=2)
-    hover_background dj_bordered_box(DJ_WARN_HOVER, DJ_GOLD, border=2)
-    insensitive_background dj_bordered_box(DJ_DARK_DISABLED_BG, DJ_DARK_BORDER, border=2)
-    padding (22, 13)
+style dj_btn_ide_option is dj_btn_ide:
+    selected_background Solid(DJ_IDE_SELECTED)
+    selected_hover_background dj_bordered_box(DJ_IDE_SELECTED, DJ_IDE_ACCENT, border=2)
+    padding (12, 0)
 
-style dj_btn_warning_text:
+## Os dois botões cheios da janela: testar e entregar
+style dj_btn_ide_run is dj_btn_ide:
+    ## Testar toca acerto ou erro (`dj_run_challenge_tests`), não o clique
+    activate_sound None
+    background Solid(DJ_IDE_ACCENT)
+    hover_background dj_bordered_box(DJ_IDE_ACCENT_HOVER, DJ_IDE_TEXT, border=3)
+    padding (20, 8)
+
+style dj_btn_ide_run_text is dj_btn_ide_text:
     font gui.name_text_font
-    size 22
-    idle_color DJ_GOLD
-    hover_color DJ_LIGHT_TEXT
-    insensitive_color DJ_DISABLED_TEXT
+    size 20
+    idle_color DJ_IDE_BG
+    hover_color DJ_IDE_BG
 
+style dj_btn_ide_submit is dj_btn_ide_run:
+    activate_sound DJ_SFX_CLICK
+    background Solid(DJ_IDE_SUCCESS)
+    hover_background dj_bordered_box(DJ_IDE_SUCCESS_HOVER, DJ_IDE_TEXT, border=3)
+    insensitive_background dj_bordered_box(DJ_IDE_PANEL, DJ_IDE_BORDER, border=1)
+    xfill True
+    padding (20, 13)
+
+style dj_btn_ide_submit_text is dj_btn_ide_run_text:
+    size 23
+    xalign 0.5
+
+## Testar com edição pendente: moldura amarela
+style dj_btn_ide_run_pending is dj_btn_ide_run:
+    background dj_bordered_box(DJ_IDE_ACCENT, DJ_IDE_WARNING, border=3)
+
+style dj_btn_ide_run_pending_text is dj_btn_ide_run_text
+
+## "Entendi, abrir o código" do Cartão de Missão: botão cheio sobre o rodapé escuro
+style dj_btn_mission is dj_btn_primary_compact:
+    background Solid(DJ_CYAN)
+    hover_background dj_bordered_box(DJ_CYAN_PALE, DJ_LIGHT_TEXT, border=2)
+
+style dj_btn_mission_text is dj_btn_primary_compact_text:
+    idle_color DJ_INK
+    hover_color DJ_INK
+
+## Família 4 — Destrutivo (Resetar / Apagar Save)
 style dj_btn_danger:
+    activate_sound DJ_SFX_CLICK
     background dj_bordered_box(DJ_DANGER_BG, DJ_FAIL, border=2)
     hover_background dj_bordered_box(DJ_DANGER_HOVER, DJ_FAIL, border=2)
     insensitive_background dj_bordered_box(DJ_DARK_DISABLED_BG, DJ_DARK_BORDER, border=2)
@@ -142,6 +247,7 @@ style dj_btn_danger_text:
 
 ## Menu rápido: alvo de clique >= 44 px + contraste WCAG AA+ (GAP-B3)
 style dj_quick_button:
+    activate_sound DJ_SFX_CLICK
     padding (11, 9)
     hover_background Solid(DJ_CYAN_PALE)
 
@@ -151,6 +257,7 @@ style dj_quick_button_text:
     idle_color DJ_INK_MUTED
     hover_color DJ_PINK_DEEP
     selected_color DJ_PINK_DEEP
+    insensitive_color DJ_QUICK_DISABLED
 
 style dj_quick_caderno_button is dj_btn_primary:
     padding (20, 8, 16, 8)
@@ -260,7 +367,7 @@ screen choice(items):
 
                 hbox:
                     spacing 16
-                    text "▶" font gui.name_text_font size 28 color DJ_PINK_DEEP yalign 0.5
+                    text "►" font gui.name_text_font size 28 color DJ_PINK_DEEP yalign 0.5
                     text i.caption font gui.text_font size 31 color DJ_INK yalign 0.5
 
 ## Menu Principal (Lobby Real + Coluna Editorial Clara + Mentoras na base) -----
@@ -284,15 +391,15 @@ screen main_menu():
 
         ## Card editorial compacto no canto esquerdo sem cobrir o tronco da Yara
         frame:
-            xpos 28
+            xpos 24
             yalign 0.96
-            xsize 410
+            xsize 428
             background dj_accent_box(DJ_PAPER_GLASS, DJ_INK, DJ_PINK_DEEP, border=3, accent_width=8)
-            padding (32, 20, 22, 20)
+            padding (30, 20, 20, 20)
 
             vbox:
                 spacing 8
-                text _("VERSÃO DE DEMONSTRAÇÃO • CAPÍTULO 0") font gui.name_text_font size 17 color DJ_PINK_DEEP
+                text _("VERSÃO DE DEMONSTRAÇÃO • CAPÍTULO 0") font gui.name_text_font size 16 color DJ_PINK_DEEP
                 text _("Nunca Venda Seu SSR!") font gui.name_text_font size 32 color DJ_INK
                 text _("Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda.") size 19 color DJ_INK_MUTED
                 text ("v" + config.version) font gui.name_text_font size 17 color DJ_CYAN_DEEP
@@ -412,7 +519,6 @@ screen file_slots(title):
                 spacing 12
                 textbutton _("<") style "dj_btn_dark" alt _("Página anterior de saves") action FilePagePrevious()
                 textbutton _("Auto") style "dj_btn_dark" action FilePage("auto")
-                textbutton _("Rápido") style "dj_btn_dark" action FilePage("quick")
                 for page in range(1, 6):
                     textbutton "[page]" style "dj_btn_dark" action FilePage(page)
                 textbutton _(">") style "dj_btn_dark" alt _("Próxima página de saves") action FilePageNext()
@@ -435,7 +541,8 @@ screen file_slots(title):
                             padding (12, 12)
                             action FileAction(slot)
                             ## Tecla Delete sobre o slot também apaga (com a mesma confirmação)
-                            key "save_delete" action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
+                            if FileLoadable(slot):
+                                key "save_delete" activate_sound DJ_SFX_CLICK action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
 
                             vbox:
                                 spacing 8
@@ -447,6 +554,7 @@ screen file_slots(title):
                         if FileLoadable(slot):
                             textbutton _("Apagar"):
                                 style "dj_slot_delete_button"
+                                alt __("Apagar o save do espaço %d") % slot
                                 xalign 1.0
                                 yalign 1.0
                                 xoffset -10
@@ -488,6 +596,7 @@ screen preferences():
                 ## Estado escrito por extenso, não só por cor (GAP-B3)
                 $ toast_state = _("Ligado") if persistent.show_affinity_toast else _("Desligado")
                 $ motion_state = _("Ligado") if persistent.reduce_motion else _("Desligado")
+                $ mute_state = _("Ligado") if preferences.get_mute("main") else _("Desligado")
                 hbox:
                     spacing 16
                     textbutton _("Aviso de Afinidade (+N ♪): [toast_state!t]") style "dj_btn_dark" action ToggleField(persistent, "show_affinity_toast")
@@ -497,45 +606,16 @@ screen preferences():
                 spacing 14
                 label _("Velocidade do Texto e Volumes")
 
-                hbox:
-                    spacing 24
-                    frame:
-                        xsize 190
-                        background None
-                        padding (0, 0)
-                        yalign 0.5
-                        text _("Texto") color DJ_LIGHT_TEXT
-                    bar value Preference("text speed") xsize 520
+                use dj_preference_bar(_("Texto"), Preference("text speed"))
+                ## Música e Vozes só aparecem quando há arquivo: um controle que não muda nada parece quebrado.
+                if dj_has_audio("bgm"):
+                    use dj_preference_bar(_("Música"), Preference("music volume"))
+                use dj_preference_bar(_("Efeitos"), Preference("sound volume")):
+                    textbutton _("Testar som") style "dj_btn_dark" yalign 0.5 activate_sound None action Play("sound", DJ_SFX_PASS)
+                if dj_has_audio("voice"):
+                    use dj_preference_bar(_("Vozes (JA)"), Preference("voice volume"))
 
-                hbox:
-                    spacing 24
-                    frame:
-                        xsize 190
-                        background None
-                        padding (0, 0)
-                        yalign 0.5
-                        text _("Música") color DJ_LIGHT_TEXT
-                    bar value Preference("music volume") xsize 520
-
-                hbox:
-                    spacing 24
-                    frame:
-                        xsize 190
-                        background None
-                        padding (0, 0)
-                        yalign 0.5
-                        text _("Efeitos") color DJ_LIGHT_TEXT
-                    bar value Preference("sound volume") xsize 520
-
-                hbox:
-                    spacing 24
-                    frame:
-                        xsize 190
-                        background None
-                        padding (0, 0)
-                        yalign 0.5
-                        text _("Vozes (JA)") color DJ_LIGHT_TEXT
-                    bar value Preference("voice volume") xsize 520
+                textbutton _("Silenciar tudo: [mute_state!t]") style "dj_btn_dark" action Preference("mixer main mute", "toggle")
 
 ## Histórico -------------------------------------------------------------------
 
@@ -594,6 +674,12 @@ screen confirm(message, yes_action, no_action):
                 textbutton _("Sim") style "dj_btn_primary" action yes_action
                 textbutton _("Não") style "dj_btn_editorial" action no_action
 
+    key "game_menu" activate_sound DJ_SFX_CLICK action no_action
+
+    ## Roda do mouse/PageUp não pode voltar a história por baixo desta tela (GAP-A2).
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()
+
 screen notify(message):
     zorder 150
 
@@ -626,4 +712,4 @@ screen skip_indicator():
         ypos 84
         background dj_bordered_box(DJ_INK, DJ_GOLD, border=2)
         padding (18, 10)
-        text _("Pulando ▶▶") size 24 color DJ_GOLD
+        text _("Pulando ►►") size 24 color DJ_GOLD

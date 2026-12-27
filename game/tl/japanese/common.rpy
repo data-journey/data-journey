@@ -27,7 +27,7 @@ translate japanese strings:
     new "設定"
 
     old "Sobre"
-    new "このゲームについて"
+    new "ゲーム情報"
 
     old "Sair"
     new "終了"
@@ -109,11 +109,8 @@ translate japanese strings:
     old "Open House na PixelNeko Studios: enfrente o teste relâmpago de lógica da Yara, conheça a Lia e salve o inventário de Starlight Chronicles sem saber programar ainda."
     new "PixelNeko Studiosのオープンハウスへようこそ！ヤラの抜き打ちロジックテストに挑み、リアと出会い、プログラミング未経験から『Starlight Chronicles』のインベントリを守り抜け。"
 
-    old "Rápido"
-    new "クイック"
-
-    old "Pulando ▶▶"
-    new "スキップ中 ▶▶"
+    old "Pulando ►►"
+    new "スキップ中 ►►"
 
     old "Versão [config.version!t]"
     new "バージョン [config.version!t]"
@@ -133,8 +130,8 @@ translate japanese strings:
     old "CRACHÁ DE VISITANTE"
     new "ビジターパス"
 
-    old "Como devemos chamar você no estágio?"
-    new "インターンでの呼び名を教えてください"
+    old "Que nome vai no crachá?"
+    new "名札に入れる名前は？"
 
     old "Digite o nome do protagonista (máx. 16 caracteres). Deixe em branco para usar o padrão."
     new "主人公の名前を入力してください（最大16文字）。空欄の場合はデフォルト名になります。"
@@ -220,53 +217,26 @@ translate japanese strings:
     old "Conclua ou feche o desafio atual antes de iniciar um replay."
     new "リプレイを始める前に現在の課題を終了してください。"
 
-    old "Afinidade recebida neste desafio: +[c_awarded] / [c_cap] (anti-farm ativo)"
-    new "この課題で獲得済みの好感度：+[c_awarded] / [c_cap]（重複獲得防止）"
-
     old "RANK [c_rank]"
     new "ランク [c_rank]"
 
     old "Rejogar"
     new "リプレイ"
 
-    old "Dica 1/3"
-    new "ヒント 1/3"
+    old "Dica %(tier)d/%(total)d"
+    new "ヒント %(tier)d/%(total)d"
 
-    old "Dica 2/3"
-    new "ヒント 2/3"
+    old "Dica %(tier)d/%(total)d (Rank B)"
+    new "ヒント %(tier)d/%(total)d（ランクB）"
 
-    old "Dica 3/3 (Rank B)"
-    new "ヒント 3/3（ランクB）"
-
-    old "Rever Dica 3/3"
-    new "ヒント 3/3 を再確認"
-
-    old "NOTEBOOK"
-    new "ノートPC"
-
-    old "Resetar"
-    new "リセット"
-
-    old "Fechar Replay ✕"
-    new "リプレイを閉じる ✕"
-
-    old "REGRAS DO FILTRO (DE CIMA PARA BAIXO)"
-    new "フィルタールール（上から順に評価）"
+    old "Rever Dica %(tier)d/%(total)d"
+    new "ヒント %(tier)d/%(total)d を再確認"
 
     old "Tentativas: [session.attempts]"
     new "試行回数：[session.attempts]"
 
-    old "Condição:"
-    new "条件："
-
-    old "Ação:"
-    new "アクション："
-
     old "▶ TESTAR REGRAS"
     new "▶ ルールをテスト"
-
-    old "TESTE EM TEMPO REAL •"
-    new "リアルタイム確認 •"
 
     old "Item"
     new "アイテム"
@@ -274,23 +244,14 @@ translate japanese strings:
     old "Esperado"
     new "期待値"
 
-    old "Saída"
-    new "出力"
-
-    old "Status"
-    new "判定"
-
-    old "DICA [session.max_hint_tier]/3"
-    new "ヒント [session.max_hint_tier]/3"
+    old "DICA [session.max_hint_tier]/[MAX_HINT_TIER]"
+    new "ヒント [session.max_hint_tier]/[MAX_HINT_TIER]"
 
     old "Maestria atual: RANK [session.last_result.mastery_rank]"
     new "現在のマスタリー：ランク [session.last_result.mastery_rank]"
 
     old "Concluir Replay ✓"
     new "リプレイ完了 ✓"
-
-    old "Concluir ✓"
-    new "完了 ✓"
 
     ## Sessão 1 — correções de UI (openspec/changes/fix-ch00-session1-gaps)
     old "Visual Novel educativa estilo Guia Mangá sobre Engenharia de Dados na PixelNeko Studios.\n\nAprenda Algoritmos, Python, SQL, DuckDB, APIs, Workflows e Spark na prática com dados de Starlight Chronicles."
@@ -310,18 +271,6 @@ translate japanese strings:
 
     old "Reduzir Movimento: [motion_state!t]"
     new "モーション軽減：[motion_state!t]"
-
-    old "FIM DO CAPÍTULO 0"
-    new "第0章 完"
-
-    old "RANK [mastery_rank]"
-    new "ランク [mastery_rank]"
-
-    old "Abra o Caderno no topo para rever os painéis, conferir vínculos, rejogar o desafio por Rank S ou salvar."
-    new "上の「ノート」からパネルの復習、好感度の確認、Sランクを目指した再挑戦、セーブができます。"
-
-    old "Apagar regras?"
-    new "ルールを消去？"
 
     old "Cancelar"
     new "キャンセル"
@@ -361,18 +310,6 @@ translate japanese strings:
     new "日本語"
 
     ## Refino UI/UX + Tela de Finalização da Demo Cap. 0
-    old "Resolvido sem dicas! Selo SSR garantido no Caderno."
-    new "ヒントなしでクリア！ノートにSSRスタンプを獲得しました。"
-
-    old "Ótima lógica! Rejogue sem usar dicas para conquistar o Rank S (★ SELO SSR)."
-    new "ナイスロジック！ヒントなしで再挑戦するとSランク（★ SSRスタンプ）を獲得できます。"
-
-    old "Primeiro bug superado! Rejogue sem a cola final para subir de Rank e ganhar +%(pts)d de afinidade restante."
-    new "最初のバグを突破！最終ヒントなしで再挑戦するとランクアップ＆残り好感度 +%(pts)d を獲得できます。"
-
-    old "Primeiro bug superado! Rejogue sem a cola final para conquistar o Rank S."
-    new "最初のバグを突破！最終ヒントなしで再挑戦してSランクを目指しましょう。"
-
     old "Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!"
     new "第1章：コーヒーと応急処置と、はじめてのPythonスクリプト！"
 
@@ -380,7 +317,7 @@ translate japanese strings:
     new "体験版クリア • 第0章 完"
 
     old "MAESTRIA TÉCNICA"
-    new "SSRは絶対売るな！"
+    new "技術マスタリー"
 
     old "RANK [live_rank]"
     new "ランク [live_rank]"
@@ -400,12 +337,6 @@ translate japanese strings:
     old "Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios."
     new "体験版をプレイしてくれてありがとう！明日の朝9時に備えて、進行状況をセーブしておこう。"
 
-    old "▶ Rejogar por Rank S"
-    new "▶ Sランクを目指して再挑戦"
-
-    old "Rejogar Desafio"
-    new "課題に再挑戦"
-
     old "Abrir Caderno"
     new "ノートを開く"
 
@@ -421,29 +352,8 @@ translate japanese strings:
     old "✗ Mova para o final"
     new "✗ 一番下に移動"
 
-    old "Mover regra para cima"
-    new "ルールを上に移動"
-
-    old "Mover regra para baixo"
-    new "ルールを下に移動"
-
-    old "Condição anterior"
-    new "前の条件"
-
-    old "Próxima condição"
-    new "次の条件"
-
-    old "Ação anterior"
-    new "前のアクション"
-
-    old "Próxima ação"
-    new "次のアクション"
-
-    old "• REGRAS ALTERADAS — RETESTE"
-    new "• ルール変更あり — 再テスト"
-
-    old "✗ ORDEM INVÁLIDA (ELSE NO TOPO)"
-    new "✗ 順序エラー（ELSEが上位）"
+    old "✗ ORDEM INVÁLIDA (ELSE VAI NO FIM)"
+    new "✗ 順序エラー（ELSEは最後）"
 
     old "RETESTE PARA CONCLUIR"
     new "完了するには再テスト"
@@ -462,9 +372,6 @@ translate japanese strings:
 
     ## Trio de desafios do Cap. 0 (openspec/changes/add-ch00-challenge-trio)
 
-    old "Desafio [seq_index] de [seq_total]"
-    new "チャレンジ [seq_index]／[seq_total]"
-
     old "DESAFIO [seq_index] DE [seq_total]"
     new "チャレンジ [seq_index]／[seq_total]"
 
@@ -473,9 +380,6 @@ translate japanese strings:
 
     old "Entregar o desafio"
     new "チャレンジを提出"
-
-    old "Resetar regras do filtro"
-    new "フィルタールールをリセット"
 
     old "Restaurar"
     new "元に戻す"
@@ -486,35 +390,17 @@ translate japanese strings:
     old "Restaurar código original"
     new "元のコードに戻す"
 
-    old "CONSERTE AS FUNÇÕES"
-    new "関数を直そう"
-
-    old "Clique numa linha com ✎ para trocar o código."
-    new "✎ の行をクリックしてコードを変えよう。"
-
-    old "Linha [line_no]: ver correções"
-    new "[line_no]行目：修正案を見る"
+    old "Clique numa linha com ► para trocar o código."
+    new "► の行をクリックしてコードを変えよう。"
 
     old "editada"
     new "編集済み"
 
-    old "Linha [picker_line_no] • escolha a correção"
-    new "[picker_line_no]行目 • 修正を選ぶ"
-
-    old "Fechar correções"
-    new "修正案を閉じる"
-
     old "original"
     new "元のコード"
 
-    old "• Linhas editadas: [edited_count]"
-    new "• 編集した行：[edited_count]"
-
     old "▶ RODAR TESTES"
     new "▶ テストを実行"
-
-    old "TESTES •"
-    new "テスト •"
 
     old "• CÓDIGO ALTERADO — RETESTE"
     new "• コード変更あり — 再テスト"
@@ -525,20 +411,17 @@ translate japanese strings:
     old "Obtido"
     new "結果"
 
-    old "Apagar ajustes?"
-    new "設定を消す？"
+    old "TERMINAL • Testes"
+    new "ターミナル • テスト"
 
-    old "Resetar ajustes do laço"
-    new "ループの設定をリセット"
+    old "• chat"
+    new "• チャット"
 
-    old "MONTE O LAÇO"
-    new "ループを組み立てよう"
+    old "Mover a regra %(rule_no)d para cima"
+    new "ルール%(rule_no)dを上に移動"
 
-    old "Opção anterior: [slot_label]"
-    new "前の選択肢：[slot_label]"
-
-    old "Próxima opção: [slot_label]"
-    new "次の選択肢：[slot_label]"
+    old "Mover a regra %(rule_no)d para baixo"
+    new "ルール%(rule_no)dを下に移動"
 
     old "▶ TESTAR LAÇO"
     new "▶ ループをテスト"
@@ -553,11 +436,8 @@ translate japanese strings:
     old "PASSO [walkthrough_no]/[walkthrough_total]"
     new "ステップ [walkthrough_no]/[walkthrough_total]"
 
-    old "◀ Voltar"
-    new "◀ 戻る"
-
-    old "Próximo ▶"
-    new "次へ ▶"
+    old "◄ Voltar"
+    new "◄ 戻る"
 
     old "Entendi ✓"
     new "わかった ✓"
@@ -581,11 +461,11 @@ translate japanese strings:
     old "DESAFIOS • TREINO"
     new "チャレンジ • トレーニング"
 
-    old "Refaça desafios fora da história e ganhe pontos com a mentora de cada um."
-    new "本編の外でチャレンジに再挑戦して、担当メンターとのポイントを稼ごう。"
+    old "Refaça desafios fora da história e suba de Rank."
+    new "本編の外でチャレンジに再挑戦して、ランクを上げよう。"
 
-    old "Cada desafio dá até +2 pontos, 1 vez por save. Eles entram quando você continua ou começa um jogo."
-    new "各チャレンジは最大+2ポイント、セーブごとに1回。続きから/新しく始めた時に反映。"
+    old "Cada treino extra dá até +2 pontos, 1 vez por save. Eles entram nos saves que já terminaram o Prólogo."
+    new "追加トレーニングは各最大+2ポイント、セーブごとに1回。プロローグを終えたセーブに反映。"
 
     old "Termine o Prólogo para liberar os desafios de treino."
     new "プロローグをクリアするとトレーニングが解放されます。"
@@ -596,11 +476,8 @@ translate japanese strings:
     old "RANK [row_rank]"
     new "ランク [row_rank]"
 
-    old "Jogar ▶"
-    new "プレイ ▶"
-
-    old "Jogar este desafio de treino"
-    new "このトレーニングをプレイ"
+    old "Jogar ►"
+    new "プレイ ►"
 
     old "Último treino: RANK [dj_training_last_rank]"
     new "前回のトレーニング：ランク [dj_training_last_rank]"
@@ -622,9 +499,6 @@ translate japanese strings:
     new "アナリティクス"
 
     # game/screens/laptop_*_challenge.rpy — contador de testes
-    old "[session.results.passed_count]/[total_rows] passaram"
-    new "[session.results.passed_count]/[total_rows] 合格"
-
     old "[session.results.passed_count]/[session.results.case_count] passaram"
     new "[session.results.passed_count]/[session.results.case_count] 合格"
 
@@ -642,7 +516,7 @@ translate japanese strings:
     new "[mentor_name]とのDM"
 
     old "Anexo: mochila.csv"
-    new "添付：mochila.csv"
+    new "添付：backpack.csv"
 
     old "Conceito"
     new "コンセプト"
@@ -656,5 +530,75 @@ translate japanese strings:
     old "Controles"
     new "操作"
 
-    old "Entendi, abrir o código ▶"
-    new "わかった、コードを開く ▶"
+    old "Entendi, abrir o código ►"
+    new "わかった、コードを開く ►"
+
+    # game/screens/notebook_glossary.rpy — desafios sem afinidade no capítulo
+    old "Desafio de prática do capítulo • vale para Maestria e ★ SELO SSR"
+    new "チャプター練習チャレンジ • マスタリーと ★ SSRスタンプ対象"
+
+    old "Linha [cursor_line_no]"
+    new "[cursor_line_no]行目"
+
+    old "Linhas editadas: [edited_count]"
+    new "編集した行：[edited_count]"
+
+    old "Linha %(line_no)d: %(code)s. Ver outras versões"
+    new "%(line_no)d行目：%(code)s。別のバージョンを見る"
+
+    old "Linha [line_no] • escolha a versão"
+    new "[line_no]行目 • バージョンを選ぶ"
+
+    old "Fechar versões"
+    new "バージョン一覧を閉じる"
+
+    old "TREINO"
+    new "トレーニング"
+
+    old "REPLAY"
+    new "リプレイ"
+
+    old "Afinidade recebida neste desafio: +[c_awarded] de [c_cap]"
+    new "この課題でもらった親密度：+[c_awarded]（最大 [c_cap]）"
+
+    old "Jogar o treino %(title)s, com %(mentor)s. Melhor Rank: %(rank)s"
+    new "トレーニング「%(title)s」を%(mentor)sとプレイ。最高ランク：%(rank)s"
+
+    old "nenhum"
+    new "なし"
+
+    old "Rejogar %(title)s. Rank atual: %(rank)s"
+    new "%(title)sに再挑戦。現在のランク：%(rank)s"
+
+    old "Linha %(line_no)d com erro: %(code)s. Ver outras versões"
+    new "%(line_no)d行目、エラーあり：%(code)s。別のバージョンを見る"
+
+    old "Linha %(line_no)d editada: %(code)s. Ver outras versões"
+    new "%(line_no)d行目、編集済み：%(code)s。別のバージョンを見る"
+
+    old "Rever dica [seen_tier]"
+    new "ヒント[seen_tier]をもう一度"
+
+    old "Confirmar: apagar suas mudanças e restaurar o código original"
+    new "確認：変更を消して元のコードに戻す"
+
+    old "Menu"
+    new "メニュー"
+
+    old "Abrir o menu do jogo: salvar e preferências"
+    new "ゲームメニューを開く：セーブと環境設定"
+
+    old "Sair sem entregar? O que você fez neste desafio será perdido."
+    new "提出せずに出る？このチャレンジで進めた分は消えます。"
+
+    old "%(passed)d de %(total)d testes passaram."
+    new "テスト%(total)d件中%(passed)d件が成功。"
+
+    old "Apagar o save do espaço %d"
+    new "スロット%dのセーブを削除"
+
+    old "Testar som"
+    new "音を試す"
+
+    old "Silenciar tudo: [mute_state!t]"
+    new "すべてミュート：[mute_state!t]"

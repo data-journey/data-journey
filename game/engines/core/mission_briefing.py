@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from engines.core.contracts import DEFAULT_LANGUAGE, LocalizedText, resolve_localized
 from engines.data.datasets import KEY_ITEM_NAME, KEY_RARITY, KEY_SELL_GOLD
+from engines.screenplay.ui_labels import RANK_RULE_NO_LIMIT, RANK_RULE_WITH_LIMIT
 
 if TYPE_CHECKING:
     from engines.core.base import BaseChallengeEngine
@@ -51,10 +52,19 @@ class MissionBriefing:
     expected_header: str
     rows: tuple[BriefingItemRow, ...]
     expected_lines: tuple[str, ...]
+    # Default so that cards cached inside older saves still load.
+    rank_rule: str = ""
 
     @property
     def has_expected_column(self) -> bool:
         return bool(self.expected_header)
+
+
+def describe_rank_rule(max_failed_tests_for_s: int | None, language: str | None = DEFAULT_LANGUAGE) -> str:
+    """How each Mastery rank is earned, in the player's words (same rule as `MasteryService`)."""
+    if max_failed_tests_for_s is None:
+        return resolve_localized(RANK_RULE_NO_LIMIT, language)
+    return resolve_localized(RANK_RULE_WITH_LIMIT, language).format(limit=max_failed_tests_for_s)
 
 
 def build_mission_briefing(engine: "BaseChallengeEngine", language: str | None = DEFAULT_LANGUAGE) -> MissionBriefing:
@@ -91,6 +101,7 @@ def build_mission_briefing(engine: "BaseChallengeEngine", language: str | None =
         expected_header=header,
         rows=rows,
         expected_lines=engine.expected_lines(language),
+        rank_rule=describe_rank_rule(definition.max_failed_tests_for_s, language),
     )
 
 

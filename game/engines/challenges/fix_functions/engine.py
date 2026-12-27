@@ -7,9 +7,9 @@ from engines.challenges.fix_functions.rules import (
     CORRECT_CHOICES,
     ERR_INVALID_CHOICES,
     ERROR_MENTOR_DISPATCH,
+    FUNCTION_ORDER,
     FUNCTION_RUNNERS,
     FUNCTION_SIGNATURES,
-    LINE_ORDER,
     STARTER_CHOICES,
     TEST_CASES,
     WRONG_OPTION_ERRORS,
@@ -31,7 +31,7 @@ from engines.core.contracts import (
 )
 from engines.core.mentors import PASS_MENTORS_LIA
 from engines.data.datasets import CH00_BACKPACK_ITEMS
-from engines.screenplay.ui_labels import CASE_LABELS, FIX_EXPECTED_CASE
+from engines.screenplay.ui_labels import CASE_LABELS, EXPECTED_CASE_SEPARATOR, FIX_EXPECTED_CASE, FIX_EXPECTED_FUNCTION
 
 
 class FixFunctionsEngine(BaseChallengeEngine):
@@ -54,27 +54,24 @@ class FixFunctionsEngine(BaseChallengeEngine):
         return FUNCTION_RUNNERS[function_id](CORRECT_CHOICES, items_by_ids(self.items, item_ids))
 
     def expected_lines(self, language: str | None = DEFAULT_LANGUAGE) -> tuple[str, ...]:
-        """One line per test case: function · backpack → the value the correct function returns."""
-        template = resolve_localized(FIX_EXPECTED_CASE, language)
-        return tuple(
-            template.format(
-                function=FUNCTION_SIGNATURES[function_id],
+        """One line per function: every backpack it is tested with and the value the right code returns."""
+        return tuple(self._expected_line(function_id, language) for function_id in FUNCTION_ORDER)
+
+    def _expected_line(self, function_id: str, language: str | None) -> str:
+        cases = EXPECTED_CASE_SEPARATOR.join(
+            FIX_EXPECTED_CASE.format(
                 case=resolve_localized(CASE_LABELS[case_id], language),
                 expected=self.expected_value(function_id, item_ids),
             )
-            for function_id, case_id, item_ids in TEST_CASES
+            for case_function_id, case_id, item_ids in TEST_CASES
+            if case_function_id == function_id
         )
+        return FIX_EXPECTED_FUNCTION.format(function=FUNCTION_SIGNATURES[function_id], cases=cases)
 
     def first_error(self, choices: dict[str, str]) -> str | None:
-        """Error of the first wrong line in reading order, or None when every line is right."""
-        return next(
-            (
-                WRONG_OPTION_ERRORS[(line_id, choices[line_id])]
-                for line_id in LINE_ORDER
-                if (line_id, choices[line_id]) in WRONG_OPTION_ERRORS
-            ),
-            None,
-        )
+        """Error of the first wrong line in `WRONG_OPTION_ERRORS` order, or None when every line is right."""
+        wrong_options = WRONG_OPTION_ERRORS.items()
+        return next((code for (line_id, wrong_token), code in wrong_options if choices[line_id] == wrong_token), None)
 
     def pending_rows(self) -> list[CaseRow]:
         """One row per case with the expected value and no result yet."""
@@ -114,7 +111,7 @@ class FixFunctionsEngine(BaseChallengeEngine):
         language: str | None = DEFAULT_LANGUAGE,
         max_hint_tier: int = NO_HINT,
     ) -> ChallengeResult:
-        """Run every case and diagnose the first wrong line from the top."""
+        """Run every case and diagnose the first wrong line by priority."""
         active_language = normalize_language(language)
         if not is_valid_choices(submission):
             return self._failure(ERR_INVALID_CHOICES, [], active_language)

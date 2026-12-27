@@ -15,6 +15,7 @@ import openspec_check
 import qa_gate
 import repo_rules
 import translation_check
+import ui_snapshots
 from qa_common import REPO_ROOT
 
 
@@ -31,9 +32,86 @@ class TestRepoRules(unittest.TestCase):
         self.assertEqual(repo_rules.count_screens("screen a():\n    pass\nscreen b():\n"), 2)
         self.assertEqual(repo_rules.count_screens("## screen comentada\n"), 0)
 
+    def test_uncredited_audio(self):
+        credits = "| Efeitos | `game/audio/sfx/click.ogg` | origem |"
+        paths = ["game/audio/sfx/click.ogg", "game/audio/bgm/office.ogg"]
+        self.assertEqual(repo_rules.uncredited_audio(paths, credits), ["game/audio/bgm/office.ogg"])
+
+    def test_audio_rule_reads_the_disk(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "game/audio/bgm").mkdir(parents=True)
+            (root / "game/audio/bgm/office.ogg").touch()
+            (root / "CREDITS.md").write_text("sem áudio", encoding="utf-8")
+            errors = []
+            repo_rules._check_audio_credits(root, errors)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("game/audio/bgm/office.ogg", errors[0])
+
+    def test_screen_without_snapshot(self):
+        scripts = "screen seen():\n    use piece\nscreen piece():\n    pass\nscreen forgotten():\n    pass\n"
+        self.assertEqual(repo_rules.screens_without_snapshot(scripts, 'shoot("seen")'), ["forgotten"])
+
+    def test_dev_files_must_stay_out_of_the_package(self):
+        options = 'build.classify("docs/**", None)\nbuild.classify("README.md", None)\n'
+        names = ["game", "docs", "README.md", ".git", "ui-snapshots"]
+        self.assertEqual(repo_rules.unclassified_root_entries(names, options), ["ui-snapshots"])
+
+    def test_preference_bars_have_a_visible_style(self):
+        """`bar value Preference(...)` usa o estilo `slider`: sem ele as barras existiam e ninguém via."""
+        self.assertRegex((REPO_ROOT / "game/screens.rpy").read_text(encoding="utf-8"), r"(?m)^style slider\b")
+
+    def test_scene_silence_survives_a_load(self):
+        """O load religava a música no meio do silêncio da gafe: a cena marca o save e o load respeita."""
+        chapter = (REPO_ROOT / "game/chapters/ch00_prologue.rpy").read_text(encoding="utf-8")
+        state = (REPO_ROOT / "game/state/player_state.rpy").read_text(encoding="utf-8")
+        self.assertNotIn("$ dj_stop_bgm()", chapter)
+        resume = state.partition("def resume_bgm_after_load")[2]
+        self.assertLess(resume.index("if dj_bgm_silenced"), resume.index("dj_play_bgm("))
+
     def test_hex_colors(self):
         text = 'text "a" color "#FAF6EE"\nadd Solid(DJ_INK)\n$ c = \'#abc\'\n'
         self.assertEqual(repo_rules.find_hex_colors(text), [1, 3])
+
+    def test_unsafe_alt_interpolations(self):
+        text = (
+            'alt _("Linha [line_no]: ver correções")\n'
+            'alt __("Linha %(line_no)d: ver correções") % {"line_no": line_no}\n'
+            'alt _("Fechar")\n'
+        )
+        self.assertEqual(repo_rules.find_unsafe_alt_interpolations(text), [1])
+
+    def test_mono_translatable_texts(self):
+        text = (
+            'text _("[n]/5 passaram") font DJ_MONO_FONT size 21\n'
+            'text _("[n]/5 passaram") font gui.name_text_font size 21\n'
+            'text "TABLE: items" font DJ_MONO_FONT size 21\n'
+        )
+        self.assertEqual(repo_rules.find_mono_translatable_texts(text), [1])
+
+    def test_modal_screens_declare_the_close_key(self):
+        text = (
+            "screen a():\n    modal True\n    key \"game_menu\" action Hide(\"a\")\n"
+            "screen b():\n    modal True\nscreen c():\n    text \"x\"\n"
+        )
+        self.assertEqual(repo_rules.find_modals_without_close_key(text), [5])
+
+    def test_modal_screens_block_rollback(self):
+        text = (
+            "screen guarded():\n    modal True\n    key \"rollback\" action N()\n    key \"rollforward\" action N()\n"
+            "screen half_guarded():\n    modal True\n    key \"rollback\" action N()\n"
+            "screen challenge():\n    modal True\n    use dj_ide_window(session):\n        text \"x\"\n"
+            "screen open_one(a):\n    modal True\n"
+            "screen not_modal():\n    text \"x\"\n"
+        )
+        self.assertEqual(repo_rules.find_modals_without_rollback_guard(text), ["half_guarded", "open_one"])
+
+    def test_return_none_is_flagged_outside_comments(self):
+        screen = "## Return(None)\naction Return(None)\naction Return(False)\n"
+        self.assertEqual(repo_rules.find_return_none(screen), [2])
+
+    def test_fixed_escape_key(self):
+        self.assertEqual(repo_rules.find_fixed_escape_keys('key "game_menu" action A\nkey "K_ESCAPE" action A\n'), [2])
 
     def test_engine_is_tested(self):
         sources = ["from engines.data.glossary import X", "import engines.progression.service"]
@@ -41,6 +119,10 @@ class TestRepoRules(unittest.TestCase):
         self.assertTrue(repo_rules.engine_is_tested("progression.service", sources))
         self.assertFalse(repo_rules.engine_is_tested("data.gloss", sources))
         self.assertFalse(repo_rules.engine_is_tested("glossary", sources))
+
+    def test_oversized_panels(self):
+        limit = repo_rules.MAX_MANGA_PANEL_KB * repo_rules.BYTES_PER_KB
+        self.assertEqual(repo_rules.oversized_panels({"ok.png": limit, "pesado.png": limit + 1}), ["pesado.png"])
 
     def test_real_repository_follows_the_rules(self):
         self.assertEqual(repo_rules.check(REPO_ROOT).errors, [])
@@ -104,6 +186,10 @@ class TestOpenSpecCheck(unittest.TestCase):
         closed = TASKS_SAMPLE.replace("- [ ] F1 QA", "- [x] F1 QA")
         self.assertEqual(openspec_check.premature_closing(openspec_check.parse_tasks(closed)), ["A1 aberto"])
 
+    def test_open_task_needs_an_owner(self):
+        tasks = openspec_check.parse_tasks("- [ ] sem dono\n- [ ] ok (dono: criador)\n- [x] feita\n")
+        self.assertEqual(openspec_check.tasks_without_owner(tasks), ["sem dono"])
+
     def test_gate_requires_valid_stage(self):
         problems = openspec_check.gate_problems("sem fase\n", False, lambda path: True)
         self.assertEqual(len(problems), 1)
@@ -128,6 +214,52 @@ class TestOpenSpecCheck(unittest.TestCase):
         self.assertEqual(openspec_check.gate_problems(gate, False, lambda path: True), [])
         self.assertEqual(len(openspec_check.gate_problems(gate, True, lambda path: True)), 1)
 
+    def _change(self, gate_text, folder="openspec/changes/demo"):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        change_dir = Path(temp.name) / folder
+        change_dir.mkdir(parents=True)
+        if gate_text is not None:
+            (change_dir / openspec_check.GATE_FILE).write_text(gate_text, encoding="utf-8")
+        return Path(temp.name), change_dir
+
+    def test_gate_closed_needs_every_criterion_with_evidence(self):
+        header = "**Fase atual:** 3\n"
+        approved = "- [x] ok — evidência: Aprovado pelo criador em 2026-12-25\n"
+        cases = {
+            header + approved: True,
+            header + approved + "- [ ] aberto — evidência:\n": False,
+            header + "- [x] sem prova — evidência:\n": False,
+            header + "- [x] caminho sumiu — evidência: `docs/sumiu.md`\n": False,
+            header: False,
+            approved: False,
+            None: False,
+        }
+        for gate_text, expected in cases.items():
+            with self.subTest(gate=gate_text):
+                repo_root, change_dir = self._change(gate_text)
+                self.assertEqual(openspec_check.gate_closed(change_dir, repo_root), expected)
+
+    def test_gate_is_found_after_the_change_is_archived(self):
+        repo_root, change_dir = self._change("", "openspec/changes/archive/2027-01-10-demo")
+        self.assertEqual(openspec_check.find_change_dir("demo", repo_root), change_dir)
+
+    def test_archived_change_with_a_similar_name_is_not_a_match(self):
+        repo_root, change_dir = self._change("", "openspec/changes/archive/2027-01-10-demo")
+        (change_dir.parent / "2027-02-01-outra-demo").mkdir()
+        self.assertEqual(openspec_check.find_change_dir("demo", repo_root), change_dir)
+
+    def test_unknown_change_keeps_the_public_release_locked(self):
+        self.assertEqual(openspec_check.main(["--gate-closed", "nao-existe"]), openspec_check.EXIT_GATE_OPEN)
+
+    def test_active_change_needs_a_gate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            change_dir = Path(folder) / openspec_check.CHANGES_DIR / "fix-x"
+            change_dir.mkdir(parents=True)
+            for name in ("proposal.md", openspec_check.TASKS_FILE):
+                (change_dir / name).write_text("# x\n", encoding="utf-8")
+            self.assertEqual(openspec_check.check(folder).errors, ["openspec/changes/fix-x: falta gate.md"])
+
     def test_real_repository_openspec_is_coherent(self):
         self.assertEqual(openspec_check.check(REPO_ROOT).errors, [])
 
@@ -142,6 +274,36 @@ class TestLintParsing(unittest.TestCase):
 
     def test_missing_report_is_an_error(self):
         self.assertEqual(len(qa_gate.parse_lint_output("Traceback: boom")), 1)
+
+
+class TestSkippedTests(unittest.TestCase):
+    def test_skipped_tests_become_a_warning(self):
+        self.assertEqual(qa_gate.skipped_tests_warning("Ran 9 tests in 0.1s\n\nOK"), [])
+        self.assertIn("1 teste(s)", qa_gate.skipped_tests_warning("OK (skipped=1)")[0])
+
+
+class TestSnapshotFailureReport(unittest.TestCase):
+    """Uma captura só conta como boa sem arquivo de erro e com código de saída 0."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.project_dir = Path(folder.name)
+
+    def test_clean_run_has_no_report(self):
+        self.assertIsNone(ui_snapshots.failure_report(self.project_dir, 0))
+
+    def test_exit_code_is_reported(self):
+        self.assertIn("3", ui_snapshots.failure_report(self.project_dir, 3))
+
+    def test_renpy_error_file_wins_even_with_exit_zero(self):
+        (self.project_dir / "traceback.txt").write_text("NameError", encoding="utf-8")
+        self.assertEqual(ui_snapshots.failure_report(self.project_dir, 0), "NameError")
+
+    def test_empty_or_uneven_folders_are_problems(self):
+        self.assertEqual(ui_snapshots.count_problems({"en": 3, "ja": 3}), [])
+        self.assertEqual(len(ui_snapshots.count_problems({"en": 0, "ja": 0})), 1)
+        self.assertIn("ja", ui_snapshots.count_problems({"en": 3, "ja": 2})[0])
 
 
 class TestSdkResolution(unittest.TestCase):

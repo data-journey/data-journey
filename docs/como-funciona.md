@@ -43,7 +43,7 @@ Detalhes em [micro-engine.md](micro-engine.md) e [roteiro.md](roteiro.md).
 
 ## Uma partida, do começo ao fim
 
-1. `label start` (`game/script.rpy`) entrega pontos do modo treino (`sync_training_points`) e pula para o capítulo.
+1. `label start` (`game/script.rpy`) pula para o capítulo.
 2. O capítulo (`game/chapters/ch00_prologue.rpy`) roda cenas e escolhas. Escolhas dão afinidade com `add_affinity`.
 3. Antes do desafio, `call dj_run_manga_panel(note_id)` mostra a teoria (painel Guia Mangá) e registra a nota no Caderno.
 4. `call dj_run_challenge(challenge_id, mentor_id)` (`game/screens/dj_screen_bridge.rpy`):
@@ -51,10 +51,11 @@ Detalhes em [micro-engine.md](micro-engine.md) e [roteiro.md](roteiro.md).
    - o jogador testa, pede dicas e entrega;
    - o resultado vira Rank S/A/B e pontos de afinidade (`record_challenge_completion`);
    - um checkpoint e `block_rollback` impedem voltar e refazer com dicas zeradas.
-5. Ao fim, `call screen chapter_end_card(...)` mostra o resumo e o teaser do próximo capítulo.
+5. Ao fim, `complete_prologue()` libera o menu Desafios e entrega os pontos de treino pendentes; depois, `call screen chapter_end_card(...)` mostra o resumo e o teaser do próximo capítulo.
 
 **Modo treino:** o menu "Desafios" (`dj_training_menu`) roda qualquer desafio fora da história
-(`dj_training_run`). Ele grava em `persistent`, e os pontos entram em cada save uma vez só.
+(`dj_training_run`). Ele grava em `persistent`, e os pontos entram em cada save uma vez só,
+depois que ele termina o Prólogo (Novo Jogo sempre começa com afinidade 0).
 
 ## Regras do jogo que o código garante
 
@@ -79,6 +80,7 @@ Peça uma revisão ao agente `python-senior-reviewer` (ver [agentes-e-skills.md]
 python tools/qa_gate.py         # completo: OpenSpec, ruff, testes e renpy lint
 python tools/qa_gate.py --fast  # sem o renpy lint
 python -m unittest discover -s tests
+python tools/ui_snapshots.py    # fotografa as telas nos 3 idiomas (à mão, antes de um Stage Gate)
 ```
 
 - Branch `feat|fix|chore|docs/<descricao>` a partir de `develop`, PR para `develop`, nunca commit direto em

@@ -32,7 +32,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 6. **`challenge-engine`** — Micro-engine de desafios do Notebook: cada desafio ensina **1 conceito novo** do currículo e reutiliza `BaseChallengeEngine`, `ChallengeSessionBase`, `ChallengeRegistry`, `MasteryService`, datasets canônicos e `dj_run_challenge`, estendendo a peça compartilhada em vez de recriá-la.
 7. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
 
-**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`, `python-senior-reviewer` (revisão de código Python: KISS, magic, funções, POO, god class, modularização, laços/condicionais legíveis). Guia humano de quando usar cada um: `docs/agentes-e-skills.md`.
+**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`, `python-senior-reviewer` (revisão de código Python: KISS, magic, funções, POO, god class, modularização, laços/condicionais legíveis), `game-process-auditor` (lista fixa de processo antes de gate, playtest ou release; nenhum item pode ficar sem resposta). Guia humano de quando usar cada um: `docs/agentes-e-skills.md`.
 
 > **Fonte única + espelhos:** `.agents/skills/` e `.agents/agents/` são a única fonte da verdade. Pastas de ferramentas específicas (ex.: `.claude/skills/`, `.claude/agents/`) contêm só espelhos gerados por `python tools/sync_agent_mirrors.py` e nunca são editadas à mão; `tests/test_agent_mirrors.py` barra qualquer divergência.
 
@@ -70,7 +70,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 - **Tipografia:** usar **`M PLUS 1p`** (OFL, cobertura completa PT-BR + EN + Hiragana/Katakana/Kanji) e fonte monoespaçada para código/tabelas.
 - **i18n desde o Dia 1:** envolver textos de UI em `_("...")`, manter traduções em `game/tl/english/` e `game/tl/japanese/` e localizar enunciados/dicas/feedback nos motores em `pt_br`, `en` e `ja`.
 - **Produção escalonada:** escrever e validar primeiro em **PT-BR** com placeholders padronizados e clipes curtos de voz JP (`game/audio/voice/<personagem>_<tag>.ogg`); traduzir EN/JA e finalizar arte/dublagem integral apenas após *script freeze*.
-- **Paleta oficial (Mangá Moderno Colorido):** papel `#FAF6EE`, tinta `#1A233A`, ciano `#38BDF8`, rosa `#F472B6`, dourado SSR `#FACC15`, Notebook escuro `#161B26`.
+- **Paleta oficial (Mangá Moderno Colorido):** papel `#FAF6EE`, tinta `#1A233A`, ciano `#38BDF8`, rosa `#F472B6`, dourado SSR `#F5B82E` sobre escuro / `#A16207` sobre papel, Notebook escuro `#161B26`; telas de desafio (IDE NekoCode) no tema One Dark, tokens `DJ_IDE_*`.
 - **Placeholders substituíveis:** usar sempre os caminhos definitivos definidos em `openspec/specs/manga-assets-pipeline/spec.md` e registrar licenças de terceiros em `CREDITS.md`.
 
 ### Narrativa & Didática

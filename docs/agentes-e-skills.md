@@ -18,6 +18,7 @@ Os agentes **não decidem sozinhos**: devolvem achados e perguntas com recomenda
 | `python-senior-reviewer` | Terminou uma mudança em Python e vai commitar; quer uma varredura de qualidade em `game/engines/`, `tools/` ou `tests/` | Veredito + achados 🔴/🟡/⚪ com `arquivo:linha` e correção. Checa KISS, magic numbers/strings, funções, POO, god class, modularização, laços e condicionais legíveis, atributo x property x `Enum`, testes e Save-Safe |
 | `narrative-designer` | Vai escrever ou revisar história, cenas, escolhas, Bond Events, falas do roteiro (`screenplay/`) ou um `.rpy` de capítulo | Revisão contra os Voice Cards e Anti-AI-Slop, ritmo, densidade de escolhas e perguntas de decisão |
 | `ui-ux-designer` | Vai criar ou ajustar uma tela: layout, paleta, legibilidade PT-BR/EN/JA, acessibilidade, feedback de desafio | Propostas por tela, mocks simples e achados por gravidade |
+| `game-process-auditor` | Vai fechar um gate, fazer playtest ou publicar; ou quer saber "o que ainda falta?" | Lista fixa (MoSCoW, gates, level, história, telas, som, riscos, playtest, publicação) respondida item por item: OK, FALHA ou NÃO VERIFICADO, com prova. `tools/process_check.py --report` recusa relatório que pule item |
 | `concept-artist` | Precisa ver algo antes de produzir: ficha de personagem, expressões, cenário, painel Guia Mangá, inventário "existe / placeholder / falta" | Concept sheets (SVG/HTML), inventário visual e briefs/prompts de produção |
 
 ## Skills (`.agents/skills/`)
@@ -40,6 +41,7 @@ Os agentes **não decidem sozinhos**: devolvem achados e perguntas com recomenda
 | Ajustar falas de desafio | Editar `game/engines/screenplay/` ([roteiro.md](roteiro.md)) → `narrative-designer` |
 | Capítulo novo | `narrative-design` + `game-design-gdd` (OpenSpec) → [capitulos.md](capitulos.md) → `narrative-designer` → `python-senior-reviewer` |
 | Tela nova ou redesign | `ui-ux-designer` → `renpy-dev` |
+| Fechar gate, playtest ou release | `game-process-auditor` → especialista de cada falha → `game-process-auditor` de novo |
 | Antes de qualquer commit com Python | `python-senior-reviewer` + `python tools/qa_gate.py` |
 
 ## Criar um agente ou uma skill

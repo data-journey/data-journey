@@ -10,6 +10,7 @@ from engines.challenges.backpack_filter.rules import (
     ERR_ELSE_BEFORE_IF,
     ERR_EMPTY_RULES,
     ERR_INVALID_RULE,
+    ERR_KEPT_ITEM_SOLD,
     ERR_SSR_NOT_LOCKED,
     ERR_SSR_SOLD,
     ERR_UNMATCHED_ITEM,
@@ -41,7 +42,7 @@ from engines.core.contracts import (
     resolve_localized,
 )
 from engines.core.mission_briefing import BriefingColumn
-from engines.data.datasets import ACTION_SELL, KEY_ITEM_ID, KEY_ITEM_NAME, KEY_RARITY, RARITY_SSR
+from engines.data.datasets import ACTION_KEEP, ACTION_SELL, KEY_ITEM_ID, KEY_ITEM_NAME, KEY_RARITY, RARITY_SSR
 from engines.screenplay.ui_labels import BRIEFING_HEADER_ACTION, FILTER_EXPECTED_SUMMARY
 
 Rule = dict[str, str]
@@ -64,7 +65,7 @@ class BackpackFilterEngine(BaseChallengeEngine):
         self.items: tuple[dict[str, Any], ...] = tuple(items) if items is not None else variant.items
 
     def default_submission(self) -> list[Rule]:
-        """Return the variant's flawed starter rules (Ch. 0: triggers SSR_SOLD, needs (R, SR) grouping)."""
+        """Return the variant's flawed starter rules (Ch. 0: ELSE in the middle, SSR sold, needs (R, SR) grouping)."""
         return [{RULE_CONDITION: condition, RULE_ACTION: action} for condition, action in self.variant.starter_rules]
 
     def briefing_column(self, language: str | None = DEFAULT_LANGUAGE) -> BriefingColumn:
@@ -106,6 +107,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
             return ERR_SSR_SOLD
         if rarity == RARITY_SSR:
             return ERR_SSR_NOT_LOCKED
+        if expected_action == ACTION_KEEP and actual_action == ACTION_SELL:
+            return ERR_KEPT_ITEM_SOLD
         return ERR_WRONG_ACTION
 
     def _normalize_rule(self, raw_rule: Any) -> Rule | None:
@@ -122,6 +125,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
         """Validate rule structure and detect an ELSE placed before lower rules."""
         if not rules:
             return ERR_EMPTY_RULES, []
+        if not isinstance(rules, (list, tuple)):
+            return ERR_INVALID_RULE, []
         normalized_rules = [self._normalize_rule(raw_rule) for raw_rule in rules]
         if None in normalized_rules:
             return ERR_INVALID_RULE, []
@@ -145,14 +150,18 @@ class BackpackFilterEngine(BaseChallengeEngine):
         )
 
     def _run_rules(self, rules: list[Rule], structural_error: str | None) -> tuple[list[FilterRow], set[str]]:
-        """Apply the rules to every item: (result rows, mismatch codes found)."""
+        """Apply the rules to every item: (result rows, mismatch codes found).
+
+        The status only compares expected with got, even with a misplaced ELSE: a row never says
+        FAIL while showing the right action.
+        """
         can_run_rules = structural_error not in STRUCTURAL_BLOCKERS
         rows: list[FilterRow] = []
         mismatches: set[str] = set()
         for item in self.items:
             actual_action = self._find_matching_action(rules, item[KEY_RARITY]) if can_run_rules else None
             expected_action = self.variant.expected_action(item)
-            row_passed = actual_action == expected_action and structural_error is None
+            row_passed = actual_action == expected_action
             rows.append(self._row(item, actual_action or ACTION_NONE, STATUS_PASS if row_passed else STATUS_FAIL))
             mismatch_code = self._classify_item_mismatch(item[KEY_RARITY], actual_action, expected_action)
             if mismatch_code is not None:

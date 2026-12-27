@@ -43,7 +43,7 @@ Sempre que o jogador ganhar pontos de afinidade durante o diálogo ou após um d
 
 ### Requirement: Rank de Maestria Técnica (`S / A / B`) Sem Punição
 
-Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um **Rank de Maestria** baseado exclusivamente no nível máximo de dica utilizado, recompensando resolução limpa sem nunca punir ou frustrar iniciantes:
+Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um **Rank de Maestria** baseado no nível máximo de dica utilizado e, nos desafios com limite (todos menos o 1º), em até 5 testes reprovados para o Rank S (acima disso, Rank A), recompensando resolução limpa sem nunca punir ou frustrar iniciantes:
 
 | Rank de Maestria | Critério | Bônus de Afinidade com a Mentora do Desafio | Reação Narrativa |
 | :--- | :--- | :--- | :--- |
@@ -58,6 +58,18 @@ Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um *
 - **WHEN** reabre o desafio pelo Caderno do Estagiário e consegue Rank S
 - **THEN** o Rank salvo DEVE atualizar de `B` para `S`
 - **AND** o sistema DEVE conceder no máximo a diferença pendente de afinidade (`+1`, totalizando o teto de `+2` daquele desafio), impedindo ganho infinito por repetição
+
+---
+
+### Requirement: Alvo de Replay e Afinidade Restante do Capítulo
+
+- `MasteryService.next_replay_target` DEVE devolver o desafio de Rank mais fraco do capítulo (empate: ordem do capítulo) e `None` quando todos estão em Rank S ou não há desafio. Desafio sem registro, ou com Rank desconhecido, conta como B.
+- `MasteryService.remaining_chapter_affinity` DEVE somar o que falta até o teto só dos desafios recebidos, que são os que pagam afinidade (`ChallengeRegistry.awards_affinity`; id desconhecido conta como pagante).
+
+#### Scenario: Nada a rejogar
+- **GIVEN** que todos os desafios do capítulo estão em Rank S
+- **WHEN** `next_replay_target` é chamado
+- **THEN** retorna `None` e a tela final não mostra o botão de replay
 
 ---
 
@@ -83,4 +95,5 @@ Para compatibilidade total com Save/Load e Rollback do Ren'Py, o estado de progr
 - `default completed_bond_events = []`
 - `default challenge_mastery = {}` *(ex.: `{"ch00_backpack_filter": {"rank": "S", "affinity_awarded": 2}}`)*
 - `default unlocked_notes = []`
+- `default prologue_completed = False` *(marcado por `complete_prologue()`; só então o save recebe pontos de treino — `G3A-D4`)*
 - `persistent.unlocked_endings = set()` *(desbloqueios entre playthroughs)*
