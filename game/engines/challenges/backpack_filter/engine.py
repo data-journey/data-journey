@@ -125,6 +125,8 @@ class BackpackFilterEngine(BaseChallengeEngine):
         """Validate rule structure and detect an ELSE placed before lower rules."""
         if not rules:
             return ERR_EMPTY_RULES, []
+        if not isinstance(rules, (list, tuple)):
+            return ERR_INVALID_RULE, []
         normalized_rules = [self._normalize_rule(raw_rule) for raw_rule in rules]
         if None in normalized_rules:
             return ERR_INVALID_RULE, []

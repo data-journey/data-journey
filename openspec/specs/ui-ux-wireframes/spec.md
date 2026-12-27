@@ -19,6 +19,7 @@ Cor, coluna, glifo e atalho têm uma fonte só. A escala tipográfica (`DJ_TEXT_
 - **Tabelas:** célula com `style "dj_cell"` e larguras nas tuplas `DJ_FILTER_TABLE_COLUMNS`, `DJ_LOOP_TABLE_COLUMNS`, `DJ_DEBUG_TABLE_COLUMNS` e `DJ_TRAINING_LIST_COLUMNS`. Cabeçalho, linhas e total leem a mesma tupla; largura total é somada, nunca digitada.
 - **Botões:** tamanho vem do estilo (`dj_btn_primary`, `dj_btn_primary_compact`, `dj_btn_ide*`), não de propriedade avulsa.
 - **Fechar:** toda tela `modal` declara `key "game_menu"` (Esc e clique direito), nunca `K_ESCAPE`; `tools/repo_rules.py` barra. Tela que o jogador não pode fechar (crachá, desafio e Guia Mangá da história, card final) usa `DJ_OPEN_GAME_MENU`, para Salvar e Preferências continuarem à mão.
+- **Roda do mouse / PageUp:** toda tela `modal` declara também `key "rollback"` e `key "rollforward"` com `NullAction()` (as de desafio herdam de `dj_ide_window`). A tela de cima não herda o bloqueio da de baixo: sem isso, rolar no Caderno voltava a história e apagava o desafio. `tools/repo_rules.py` barra.
 
 | Glifo | Único significado |
 | :--- | :--- |
@@ -43,7 +44,7 @@ Cor, coluna, glifo e atalho têm uma fonte só. A escala tipográfica (`DJ_TEXT_
 | 140 / 150 / 200 | toast de afinidade / aviso / confirmação |
 
 #### Scenario: Tela modal nova
-- **GIVEN** uma tela nova com `modal True` e sem `key "game_menu"`
+- **GIVEN** uma tela nova com `modal True` e sem `key "game_menu"`, `key "rollback"` ou `key "rollforward"`
 - **WHEN** o QA Gate roda
 - **THEN** ele reprova, apontando o arquivo e a linha.
 

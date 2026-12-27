@@ -269,7 +269,7 @@ O Cap. 0 não menciona o Mega Evento de 1 Ano; a queda de retenção e o botão 
 A Escolha 4 conta o trauma inteiro no Dia 1 (viola o Iceberg e gasta o Bond Event).
 **Opções:** (a) só uma pista: `yara "...Você apertou 'testar' antes de 'entregar'."` / beat / `yara "Tem sênior que nunca aprendeu isso."`; (b) manter.
 **Recomendado:** (a).
-**Decisão:** **(a) Aprovada em 2026-12-22** — Substituir o desabafo completo pela pista sutil preservando o impacto dos Bond Events futuros.
+**Decisão:** **(a) Aprovada em 2026-12-22** — Substituir o desabafo completo pela pista sutil preservando o impacto dos Bond Events futuros. Texto atual da pista: `yara "Quem promete é quem me dá medo."`.
 
 ### Requirement: GAP-D5 — Requisito do Menu Principal
 O `ui-ux-wireframes` não define o menu principal; o print mostra ~300 px vazios e não há "Continuar".

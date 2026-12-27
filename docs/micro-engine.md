@@ -113,11 +113,12 @@ Só quando nenhum tipo existente serve. Antes, a mecânica precisa estar aprovad
    `error_mentors`, `pass_mentors`; `default_submission()`, `pending_rows()` e `evaluate()` (que termina em
    `self._failure(...)` ou `self._success(...)`). Só avaliação, determinística, Python puro.
 4. `session.py`: `class MinhaSession(CodeEditorSession)` (se o jogador edita linhas de código; senão, `ChallengeSessionBase`) com `current_submission()`,
-   `_restore_starter_draft()` e as ações de edição (sempre chamando `_mark_dirty()`). Rótulos curtos da tela
+   `_restore_starter_draft()`, `_is_draft_valid()` (o rascunho de um save antigo ainda só tem opções que existem?) e as ações de edição (sempre chamando `_mark_dirty()`). Rótulos curtos da tela
    ("dentro do for", nome do caso de teste) ficam em `screenplay/ui_labels.py`. Se um erro deve tremer o card,
    ponha o código em `shake_error_codes`.
 5. Novo `MODE_*` em `core/contracts.py`, com a tela correspondente em `CHALLENGE_SCREEN_BY_MODE` e a Session em
-   `SESSION_BY_MODE` (`registry.py`). A tela abre com `resume_or_create_session(...)`, que preserva o rascunho no load.
+   `SESSION_BY_MODE` (`registry.py`). A tela abre com `resume_or_create_session(...)`, que preserva o rascunho no load
+   e troca o motor gravado no save pelo da versão atual.
 6. Tela `game/screens/laptop_<modo>_challenge.rpy` (1 por arquivo), com o mesmo esqueleto das outras:
    `use dj_ide_window(...)` (a janela inteira do NekoCode) com as colunas do terminal no bloco, botões com `DJInvoke(session.metodo)`.
    **Nunca** use `Function(...)`: o retorno fecharia a tela.

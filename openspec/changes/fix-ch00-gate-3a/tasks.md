@@ -4,14 +4,14 @@ Uma tarefa = uma issue = um commit. Critério de aceite e âncoras em `specs/ch0
 
 Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/state/` · **[screen]** `game/screens*` · **[ci]** `.github/` + `tools/` · **[art]** `game/images/` · **[docs]** `openspec/` / `docs/` / `AGENTS.md`
 
-## Grupo D — Decisões do criador (D1–D4 aprovadas em 2026-12-25)
+## Grupo D — Decisões do criador (D1–D4 aprovadas em 2026-12-25, D5 em 2026-12-27)
 - [x] D1 `G3A-D1` Escopo do Cap. 0 congelado até o Gate 3B — (a), registrado em `game-concept` (Log de Decisões) **[docs]**
 - [x] D2 `G3A-D2` Releases antes do Gate 3B — (a) rótulo Alpha + trava, registrado em `ch00-m1-demo-release`; a trava no CI é a P1 **[docs]**
 - [ ] D2.1 Marcar a página do itch.io como "Alpha Playtest / Protótipo Técnico" (ação manual do criador) **[docs]** (dono: criador)
 - [x] D3 `G3A-D3` Dourado SSR `#F5B82E` (escuro) / `#A16207` (papel) — `AGENTS.md`, `openspec/config.yaml`, `.agents/agents/ui-ux-designer.md` + espelhos **[docs]**
 - [x] D4 `G3A-D4` Pontos do treino só em saves que terminaram o Prólogo — decisão registrada em `training-challenges` **[docs]**
 - [x] D4.1 Implementar G3A-D4: `TrainingService` só entrega após o Prólogo + teste "Novo Jogo depois de treinar" **[eng][state]**
-- [x] D5 `G3A-D5` Requisito "Tokens e Estilos" agora, escala tipográfica depois — aplicada a opção recomendada (a) **[docs]**
+- [x] D5 `G3A-D5` Requisito "Tokens e Estilos" agora, escala tipográfica depois — (a), aprovada pelo criador em 2026-12-27 **[docs]**
 
 ## Grupo P — Processo e Stage Gate
 - [x] P1 `G3A-P1` Trava do job `itch` pelo Stage Gate (`gate_closed` em `tools/openspec_check.py` + teste) **[ci]**
@@ -29,7 +29,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] U5 `G3A-U5` `key "game_menu"` em todas as modais fecháveis **[screen]**
 - [x] U6 `G3A-U6` Corrigir os 3 pares de contraste + teste de contraste dos tokens **[screen][eng]**
 - [x] U7 `G3A-U7` `alt` por slide do Guia Mangá em PT-BR/EN/JA **[eng][screen]**
-- [x] U8 `G3A-U8` Botões sem sobrescrita solta (`dj_btn_step_compact`, `dj_btn_primary`) **[screen]**
+- [x] U8 `G3A-U8` Botões sem sobrescrita solta (`dj_btn_primary_compact`; os botões de passo saíram com a tela do NekoCode) **[screen]**
 
 ## Grupo Q — Ferramentas de QA
 - [x] Q1 `G3A-Q1` Teste de cobertura de glifos com `fonttools` (dev) **[eng][ci]**
@@ -70,8 +70,14 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
   - Save, fechar e carregar em processos separados: 5 pontos na mesma versão e 4 em cada versão antiga, todos até o cartão final e com os pontos certos
   - Leitor de tela: 504 controles em 57 telas × 3 idiomas têm nome falado; corrigido "músicabarra" e "silenciar principal". Falta ouvir com a voz real (QA manual)
 
-## Backlog pós-playtest (Could Have)
-- [ ] B1 Escala `DJ_TEXT_*` / `DJ_SPACE_*` + regra em `repo_rules.py` (se `G3A-D5` = a) (dono: agente, com OK do criador)
+- [x] N14 Auditoria de 2026-12-27 por 4 agentes (processo, código, telas, história), corrigida a pedido do criador **[eng][state][screen][docs][ci]**:
+  - **Bloqueador:** com o Caderno aberto no desafio, a roda do mouse / PageUp voltava a história e zerava rascunho, dicas e tentativas. `rollback` e `rollforward` bloqueados em toda tela modal (Caderno, confirmação, crachá, treino), com regra em `tools/repo_rules.py`
+  - Save no meio do desafio: textos e respostas vêm da versão atual, e rascunho com opção que não existe mais volta ao inicial, sem perder dicas (`rebind_engine`, `tests/test_saved_session_rebind.py`)
+  - Regras que estavam em `.rpy` foram para os motores com teste: nome do crachá, resultado do desafio concluído e saída da tela (`tests/test_completion_and_exit.py`)
+  - Log do playtest continua depois de fechar e carregar; motor do desafio 1 diagnostica envio que não é lista; literais trocados por constantes
+  - História: motivação do protagonista legível, NekoSlack explicado como sessão de visitante, crachá sem "estágio", falas repetidas e incoerências do elevador e do botão
+  - Telas: contraste dos arquivos futuros, título "Sobre" em JA numa linha só
+  - Roteiro QA-01..10 com os nomes atuais dos botões e o que é proposital
 
 ## Fechamento
 - [ ] F1 Sessão única de QA manual (QA-01..10 + aceites pendentes de gaps, trio, briefing e treino) registrada em `gate.md`; marcar a tarefa 4.3 de `bootstrap-chapter-0-prototype`. (dono: criador)

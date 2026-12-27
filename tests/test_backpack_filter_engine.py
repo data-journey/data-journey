@@ -158,6 +158,11 @@ class TestBackpackFilterEngine(unittest.TestCase):
         self.assertFalse(invalid_res.passed)
         self.assertEqual(invalid_res.error_code, "INVALID_RULE")
 
+    def test_submission_that_is_not_a_list_is_diagnosed(self):
+        for submission in (5, "IF", {"condition": "else"}):
+            with self.subTest(submission=submission):
+                self.assertEqual(evaluate_backpack_rules(submission).error_code, "INVALID_RULE")
+
     def test_definition_and_hints_exist_for_all_languages(self):
         definition = DEFAULT_ENGINE.definition
         self.assertEqual(definition.challenge_id, "ch00_backpack_filter")

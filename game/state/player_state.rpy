@@ -2,8 +2,9 @@
 ## Contrato oficial: openspec/specs/progression-and-affinity/spec.md
 
 ## 0. Constantes de Estado (Zero Magic Strings / Magic Numbers)
-define DEFAULT_PLAYER_NAME = "Ren"
-define MAX_PLAYER_NAME_LENGTH = 16
+init -1 python:
+    from engines.progression.player_name import DEFAULT_PLAYER_NAME, MAX_PLAYER_NAME_LENGTH, sanitize_player_name
+
 define DEFAULT_ROLE_ID = "aspirante_zero"
 define DEFAULT_CHAPTER_LABEL = _("CAP. 0 • OPEN HOUSE")
 
@@ -159,13 +160,13 @@ init python:
     from engines.data.glossary import DEFAULT_GLOSSARY
     from engines.data.glossary_model import NOTE_ALGO_IF_ELSE
     from engines.manga_guide.deck_session import MangaDeckSession
-    from engines.progression.services.bond import DEFAULT_BOND
-    from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
-    from engines.progression.services.rewards import DEFAULT_REWARDS
+    from engines.progression.services.bond import DEFAULT_BOND, FIRST_UNLOCKABLE_BOND_RANK
+    from engines.progression.services.mastery import DEFAULT_MASTERY, KEY_AFFINITY_AWARDED, KEY_RANK, RANK_A, RANK_B, RANK_S, combine_mastery_ranks
     from engines.progression.roles import get_role_title
     from engines.progression.services.training import has_finished_prologue
     from engines.registry import (
         CHALLENGE_SCREENS,
+        DEFAULT_COMPLETION,
         DEFAULT_REGISTRY,
         DEFAULT_TRAINING,
         create_challenge_session,
@@ -222,13 +223,6 @@ init python:
         else:
             renpy.notify(message)
 
-    def sanitize_player_name(raw_name, fallback=DEFAULT_PLAYER_NAME):
-        """Remove espaços extras e limita o nome do crachá ao tamanho máximo permitido."""
-        cleaned = (raw_name or "").strip()
-        if not cleaned:
-            return fallback
-        return cleaned[:MAX_PLAYER_NAME_LENGTH]
-
     def introduce_mentor(char_id):
         if char_id not in known_mentors:
             known_mentors.append(char_id)
@@ -241,7 +235,7 @@ init python:
             return 0
 
         old_points = affinity_points.get(char_id, 0)
-        new_points = max(0, old_points + delta)
+        new_points = DEFAULT_BOND.add_points(old_points, delta)
         affinity_points[char_id] = new_points
 
         unlocked = DEFAULT_BOND.newly_unlocked_bond_events(
@@ -263,43 +257,19 @@ init python:
     def combine_chapter_mastery(challenge_ids):
         """Rank do capítulo = o mais fraco entre os desafios dele (sem registro conta como B)."""
         return combine_mastery_ranks(
-            [challenge_mastery.get(challenge_id, {}).get("rank") for challenge_id in challenge_ids]
+            [challenge_mastery.get(challenge_id, {}).get(KEY_RANK) for challenge_id in challenge_ids]
         )
 
     def record_challenge_completion(challenge_id, mentor_ids, max_hint_tier, failed_attempts=0):
         """Registra Maestria anti-farm e distribui a afinidade entre uma ou mais mentoras."""
-        previous_awarded = int(
-            challenge_mastery.get(challenge_id, {}).get("affinity_awarded", 0)
+        outcome = DEFAULT_COMPLETION.settle(
+            challenge_mastery, challenge_id, max_hint_tier, failed_attempts, mentor_ids
         )
-        s_rank_limit = None
-        if DEFAULT_REGISTRY.has(challenge_id):
-            s_rank_limit = DEFAULT_REGISTRY.get(challenge_id).definition.max_failed_tests_for_s
-        rank, affinity_delta, updated = DEFAULT_MASTERY.apply_challenge_mastery(
-            challenge_mastery=challenge_mastery,
-            challenge_id=challenge_id,
-            max_hint_tier=max_hint_tier,
-            failed_attempts=failed_attempts,
-            max_failed_tests_for_s=s_rank_limit,
-        )
-        challenge_mastery[challenge_id] = updated
-
-        if isinstance(mentor_ids, str):
-            targets = (mentor_ids,) if mentor_ids else ()
-        elif mentor_ids:
-            targets = tuple(mentor_ids)
-        elif DEFAULT_REGISTRY.has(challenge_id):
-            targets = DEFAULT_REGISTRY.get(challenge_id).definition.effective_reward_mentors
-        else:
-            targets = ()
-
-        grants = DEFAULT_REWARDS.distribute_challenge_affinity(
-            targets, affinity_delta, previous_awarded=previous_awarded
-        )
-        for target_id, points in grants.items():
+        challenge_mastery[challenge_id] = outcome.record
+        for target_id, points in outcome.grants.items():
             add_affinity(target_id, points, show_toast=False)
-        show_affinity_gains(grants)
-
-        return rank, affinity_delta
+        show_affinity_gains(outcome.grants)
+        return outcome.rank, outcome.affinity_delta
 
     def record_training_completion(challenge_id, payload):
         """Grava o resultado do treino em persistent (melhor Rank, pontos com teto) e devolve o Rank."""

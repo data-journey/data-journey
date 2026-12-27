@@ -48,6 +48,12 @@ class BackpackFilterSession(CodeEditorSession):
     def _restore_starter_draft(self) -> None:
         self.rules = self.engine.default_submission()
 
+    def _is_draft_valid(self) -> bool:
+        """Same number of rules as the starter file, each with known options."""
+        return len(self.rules) == len(self.engine.default_submission()) and all(
+            rule.get(field) in options for rule in self.rules for field, options in RULE_FIELD_OPTIONS.items()
+        )
+
     def _is_valid_index(self, index: int) -> bool:
         return FIRST_RULE_INDEX <= index < len(self.rules)
 

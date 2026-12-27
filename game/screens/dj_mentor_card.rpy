@@ -66,7 +66,7 @@ screen dj_mentor_card(session, active_lang):
                                 if session.walkthrough.is_showing:
                                     text _("PASSO [walkthrough_no]/[walkthrough_total]") font gui.name_text_font size 19 color DJ_IDE_ACCENT
                                 elif session.showing_hint:
-                                    text _("DICA [session.max_hint_tier]/3") font gui.name_text_font size 19 color DJ_IDE_ACCENT
+                                    text _("DICA [session.max_hint_tier]/[MAX_HINT_TIER]") font gui.name_text_font size 19 color DJ_IDE_ACCENT
                                 elif session.has_untested_edits:
                                     text _("RETESTE PARA CONCLUIR") font gui.name_text_font size 18 color DJ_IDE_WARNING
                                 else:

@@ -177,7 +177,7 @@ screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None):
                                                 right_bar Solid(DJ_BAR_TRACK_LIGHT)
                                                 thumb None
 
-                                            if m_rank >= 1:
+                                            if m_rank >= FIRST_UNLOCKABLE_BOND_RANK:
                                                 text _("♪ Bond Event 1 desbloqueado • Cap. 1") font gui.name_text_font size 16 color DJ_CYAN_DEEP
                                             elif m_remaining is not None:
                                                 text _("Faltam [m_remaining] pts para o próximo Rank") size 16 color DJ_INK_MUTED

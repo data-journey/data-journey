@@ -23,7 +23,9 @@ from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_ST
 from engines.core.base import ChallengeRegistry
 from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS
 from engines.core.session_base import ChallengeSessionBase
+from engines.progression.services.completion import ChallengeCompletionService
 from engines.progression.services.mastery import DEFAULT_MASTERY
+from engines.progression.services.rewards import DEFAULT_REWARDS
 from engines.progression.services.training import TrainingService
 
 FILE_DONE = "done"
@@ -58,6 +60,7 @@ def build_default_registry() -> ChallengeRegistry:
 
 
 DEFAULT_REGISTRY = build_default_registry()
+DEFAULT_COMPLETION = ChallengeCompletionService(DEFAULT_REGISTRY, DEFAULT_MASTERY, DEFAULT_REWARDS)
 
 # Challenges listed in the main-menu training mode ("Desafios"), in display order.
 TRAINING_CHALLENGE_IDS: tuple[str, ...] = (
@@ -105,10 +108,12 @@ def resume_or_create_session(
     """The story session kept in the save, if it is of this challenge; otherwise a fresh one.
 
     Ren'Py restarts the `call screen` statement after a load, so a Session created by the screen would
-    lose the draft and zero the hints already seen. Replays never resume.
+    lose the draft and zero the hints already seen. Replays never resume. The save carries its own copy
+    of the engine, so the session is bound again to this version's texts and answers.
     """
     if is_replay or active_session is None or active_session.engine.definition.challenge_id != challenge_id:
         return create_challenge_session(challenge_id, is_replay)
+    active_session.rebind_engine(DEFAULT_REGISTRY.get(challenge_id))
     return active_session
 
 

@@ -27,7 +27,7 @@ translate japanese strings:
     new "設定"
 
     old "Sobre"
-    new "このゲームについて"
+    new "ゲーム情報"
 
     old "Sair"
     new "終了"
@@ -130,8 +130,8 @@ translate japanese strings:
     old "CRACHÁ DE VISITANTE"
     new "ビジターパス"
 
-    old "Como devemos chamar você no estágio?"
-    new "インターンでの呼び名を教えてください"
+    old "Que nome vai no crachá?"
+    new "名札に入れる名前は？"
 
     old "Digite o nome do protagonista (máx. 16 caracteres). Deixe em branco para usar o padrão."
     new "主人公の名前を入力してください（最大16文字）。空欄の場合はデフォルト名になります。"
@@ -223,17 +223,14 @@ translate japanese strings:
     old "Rejogar"
     new "リプレイ"
 
-    old "Dica 1/3"
-    new "ヒント 1/3"
+    old "Dica %(tier)d/%(total)d"
+    new "ヒント %(tier)d/%(total)d"
 
-    old "Dica 2/3"
-    new "ヒント 2/3"
+    old "Dica %(tier)d/%(total)d (Rank B)"
+    new "ヒント %(tier)d/%(total)d（ランクB）"
 
-    old "Dica 3/3 (Rank B)"
-    new "ヒント 3/3（ランクB）"
-
-    old "Rever Dica 3/3"
-    new "ヒント 3/3 を再確認"
+    old "Rever Dica %(tier)d/%(total)d"
+    new "ヒント %(tier)d/%(total)d を再確認"
 
     old "Tentativas: [session.attempts]"
     new "試行回数：[session.attempts]"
@@ -247,8 +244,8 @@ translate japanese strings:
     old "Esperado"
     new "期待値"
 
-    old "DICA [session.max_hint_tier]/3"
-    new "ヒント [session.max_hint_tier]/3"
+    old "DICA [session.max_hint_tier]/[MAX_HINT_TIER]"
+    new "ヒント [session.max_hint_tier]/[MAX_HINT_TIER]"
 
     old "Maestria atual: RANK [session.last_result.mastery_rank]"
     new "現在のマスタリー：ランク [session.last_result.mastery_rank]"

@@ -19,3 +19,9 @@ init python:
             report_file.write(report)
 
     dj_playtest = PlaytestTimeline(time.time, write_playtest_report)
+
+    def resume_playtest_log():
+        """Save aberto depois de fechar o jogo: o log recomeça daqui, num arquivo novo."""
+        dj_playtest.resume_session(dj_active_session.engine.definition.challenge_id if dj_active_session else None)
+
+    config.after_load_callbacks.append(resume_playtest_log)

@@ -225,7 +225,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
 
                                         add Solid(DJ_PAPER_BORDER) ysize 2
 
-                                        if m_rank >= 1:
+                                        if m_rank >= FIRST_UNLOCKABLE_BOND_RANK:
                                             text _("Bond Event Rank 1 desbloqueado • disponível no Cap. 1") font gui.name_text_font size 20 color DJ_CYAN_DEEP
                                         else:
                                             text _("Interaja nos capítulos para desbloquear Bond Events") size 20 color DJ_INK_MUTED
@@ -258,8 +258,8 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 $ c_has_engine = DEFAULT_REGISTRY.has(cid)
                                 $ c_title = DEFAULT_REGISTRY.get(cid).get_title(active_lang) if c_has_engine else cid
                                 $ c_awards_affinity = DEFAULT_REGISTRY.awards_affinity(cid)
-                                $ c_rank = record.get("rank", RANK_B)
-                                $ c_awarded = record.get("affinity_awarded", 0)
+                                $ c_rank = record.get(KEY_RANK, RANK_B)
+                                $ c_awarded = record.get(KEY_AFFINITY_AWARDED, 0)
                                 $ c_cap = DEFAULT_MASTERY.max_challenge_affinity()
                                 $ c_color = get_rank_badge_color(c_rank)
 
@@ -305,3 +305,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                                     ]
 
     key "game_menu" activate_sound DJ_SFX_CLICK action Hide("notebook_glossary")
+
+    ## Roda do mouse/PageUp não pode voltar a história por baixo desta tela (GAP-A2).
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()

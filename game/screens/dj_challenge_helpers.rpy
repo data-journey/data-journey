@@ -8,7 +8,8 @@ define DJ_TRAINING_LEFT = False
 
 init python:
     from engines.challenges.shared.code_display import CodeColors, escape_renpy_text, highlight_code_line, inline_code_markup
-    from engines.core.contracts import MIN_HINT_TIER, NO_HINT, PENDING_MARK, ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
+    from engines.core.contracts import MAX_HINT_TIER, NO_HINT, PENDING_MARK, ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
+    from engines.core.exit_route import ExitRoute, needs_exit_confirmation, resolve_exit_route
     from engines.core.mentor_panel import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
     from engines.core.mentors import MENTOR_YARA, SCAFFOLD_HINT_TIER
 
@@ -49,7 +50,7 @@ init python:
     DJ_PROJECT_FILE_LOOKS = {
         FILE_DONE: ("✓", DJ_IDE_SUCCESS),
         FILE_OPEN: ("●", DJ_IDE_TEXT),
-        FILE_UPCOMING: ("", DJ_IDE_DISABLED),
+        FILE_UPCOMING: ("", DJ_IDE_MUTED),
     }
     DJ_MENTOR_TONE_COLORS = {
         PANEL_TONE_ERROR: DJ_IDE_ERROR,
@@ -68,13 +69,13 @@ init python:
 
     def resolve_challenge_close_action(session, screen_name, is_replay):
         """Fecha o replay ou sai do treino (confirma se há algo a perder); na história, abre o menu do jogo."""
-        if is_replay:
-            leave_action = Hide(screen_name)
-        elif dj_training_active:
-            leave_action = Return(DJ_TRAINING_LEFT)
-        else:
-            return DJ_OPEN_GAME_MENU
-        if not session.has_progress:
+        route = resolve_exit_route(is_replay, dj_training_active)
+        leave_action = {
+            ExitRoute.CLOSE_REPLAY: Hide(screen_name),
+            ExitRoute.LEAVE_TRAINING: Return(DJ_TRAINING_LEFT),
+            ExitRoute.OPEN_GAME_MENU: DJ_OPEN_GAME_MENU,
+        }[route]
+        if not needs_exit_confirmation(route, session.has_progress):
             return leave_action
         return Confirm(_("Sair sem entregar? O que você fez neste desafio será perdido."), leave_action)
 
@@ -86,13 +87,12 @@ init python:
 
     def format_hint_button_label(session):
         """Retorna rótulo honesto indicando próximo nível de dica e impacto no Rank B."""
-        if session.max_hint_tier == NO_HINT:
-            return _("Dica 1/3")
-        if session.max_hint_tier == MIN_HINT_TIER:
-            return _("Dica 2/3")
-        if session.max_hint_tier == SCAFFOLD_HINT_TIER:
-            return _("Dica 3/3 (Rank B)")
-        return _("Rever Dica 3/3")
+        numbers = {"tier": min(session.max_hint_tier + 1, MAX_HINT_TIER), "total": MAX_HINT_TIER}
+        if session.max_hint_tier == MAX_HINT_TIER:
+            return __("Rever Dica %(tier)d/%(total)d") % numbers
+        if numbers["tier"] == MAX_HINT_TIER:
+            return __("Dica %(tier)d/%(total)d (Rank B)") % numbers
+        return __("Dica %(tier)d/%(total)d") % numbers
 
     def dj_announce_result(session, language):
         """Leitor de tela: o foco continua em TESTAR, então o placar e a reação precisam ser falados."""

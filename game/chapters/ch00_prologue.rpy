@@ -84,7 +84,7 @@ label ch00_prologue:
             mc "Melhor não encostar antes de ser contratado... vai que eu quebro o patrimônio da empresa no minuto um."
 
     ## A Gafe no Telão + Entrada da Yara ---------------------------------------
-    narrator "Acabo parando bem em frente ao telão de retenção da última atualização. Um gráfico vermelho despenca sem dó."
+    narrator "O telão de retenção da última atualização ocupa meia parede. A linha vermelha despenca sem dó."
     narrator "A galera de Starlight Chronicles tá reclamando no fórum desde ontem. No impulso de fã raiz, eu penso alto demais."
 
     mc "Ué, esse gráfico de queda aí é moleza de arrumar — é só mandar dez giros grátis no correio de todo mundo!"
@@ -117,7 +117,8 @@ label ch00_prologue:
     else:
         mc "Eu até tava tentando entender aquele gráfico vermelho antes de abrir a boca!"
 
-    mc "Eu jogo Starlight desde o beta fechado e queria muito aprender a trabalhar com os dados do jogo, só que—{nw}"
+    mc "Eu jogo Starlight desde o beta fechado. Queria aprender a trabalhar com os dados do jogo."
+    mc "Só que eu nunca programei, e—{w=0.4}{nw}"
 
     ## Entrada da Lia + Banter de Trio -----------------------------------------
     $ introduce_mentor(CH00_MENTOR_LIA)
@@ -144,7 +145,7 @@ label ch00_prologue:
     mc "Prometer que não vou quebrar nada eu não prometo... mas desistir fácil não é comigo."
 
     show lia grin at right
-    lia "Opa, gostei da postura! Vai encarar a chefe brava ou vai correr pro elevador, [player_name]?"
+    lia "Opa, gostei da postura! Vai encarar a chefe brava ou vai correr pra saída, [player_name]?"
 
     ## ESCOLHA 2 — Reação à Yara e Lia (Primeira Afinidade) --------------------
     menu:
@@ -200,10 +201,10 @@ label ch00_prologue:
     lia "YARA! O fórum de Starlight Chronicles acabou de entrar em combustão!"
     lia "O patch novo liberou o botão 'Limpar Mochila Automática' e os jogadores estão em pânico achando que vai vender item SSR sem querer!"
 
-    mc "Espera — vender um SSR automático?! Se alguém perder uma Astral Dragon Blade assim, vai ter motim no Discord em dez segundos!"
+    mc "Espera — vender um SSR automático?! Se alguém perder uma Astral Dragon Blade assim, vai ter motim no fórum em dez segundos!"
 
     show yara explaining at left
-    yara "Travei o botão. Ninguém perdeu nada ainda. Ele só volta com o filtro certo."
+    yara "Travei o botão hoje cedo. Ninguém perdeu nada. Ele só volta com o filtro certo."
     yara "A queda no gráfico que você viu lá no lobby? Metade daquilo é jogador com medo de clicar nesse botão."
     yara "Faltam seis semanas pro Mega Evento de Aniversário de 1 Ano. Se a economia de Starlight sangrar agora, a gente não chega lá."
     narrator "Ela desliza um notebook escuro pela mesa até ele encostar na ponta dos meus dedos."
@@ -259,6 +260,10 @@ label ch00_prologue:
 
     yara "Anotei no seu Caderno. Colar do caderno pode. Colar da Lia, não."
     lia "Ei!"
+    ## Explica a DM do Cartão de Missão: sessão de visitante, só leitura (office-life-hub).
+    yara "O pedido tá no NekoSlack. Conta de visitante."
+    mc "Você tá do meu lado."
+    yara "Se não tá escrito, ninguém pediu."
     mc "Bora salvar essa espada."
 
     ## BATIDA 3 — Trio de Desafios no Notebook do Estagiário (Micro-Engine) ---
@@ -302,7 +307,7 @@ label ch00_prologue:
     show yara smug at left
     yara "Igualzinha, ou uma que funciona?"
     show lia grin at right
-    lia "Escrevi às três da manhã. Funcionava. Na minha máquina. Acho."
+    lia "Escrevi de madrugada. Funcionava na minha máquina. Acho."
     mc "Não é isso que os devs falam logo antes do servidor cair?"
     show yara explaining at left
     yara "O relatório sai hoje. Antes de mexer, lê como a gente testa aqui — e conserta só o que quebrou."
@@ -328,15 +333,17 @@ label ch00_prologue:
         mc "CARAMBA, FICOU TUDO VERDE! Meu coração quase saiu pela boca quando o terminal ficou vermelho!"
     else:
         mc "FICOU TUDO VERDE! Eu tava suando mais que no pity do banner do Dragão!"
+    ## Retorno do pedido da Lia na ponte 2 → 3 ("fica entre a gente").
+    mc "E bug vergonhoso no relatório? Que bug? Não vi nada."
 
     if ch00_rank in (RANK_S, RANK_A):
         narrator "Yara confere o terminal verde duas vezes, como se ainda procurasse um bug escondido em algum canto."
         show yara blush at left
         $ play_voice_tag(CH00_MENTOR_YARA, "blush")
         yara "...Espera.{w=0.3} Você realmente fechou todos os casos sem precisar da cola final?"
-        narrator "Dois segundos de silêncio. Ela ajeita o fone no pescoço e vira o rosto pro monitor."
+        narrator "Dois segundos de silêncio. Ela aumenta o brilho do monitor, que já estava no máximo."
         if ch00_rank == RANK_S:
-            yara "{cps=24}Três desafios, zero dicas... Vou até carimbar selo SSR no seu caderno antes que eu mude de ideia.{/cps}"
+            yara "{cps=24}Três desafios, zero dicas. ...Toma o selo SSR. Não se acostuma.{/cps}"
         else:
             yara "{cps=24}Não foi perfeito. Mas foi você que fechou. ...Aceitável.{/cps}"
         show yara smug at left
@@ -375,7 +382,7 @@ label ch00_prologue:
     yara "Eu tô literalmente a dois metros de você, Lia."
 
     ## ESCOLHA 4 — Cena Social de Encerramento (Harém / Slice-of-Life + Replay)
-    narrator "O relógio da sala marca o fim do Open House. Antes de descer o elevador com o meu crachá novo na mão, ainda tenho uns minutinhos pra conversar."
+    narrator "O relógio da sala marca o fim do Open House. Antes de pegar o elevador com o meu crachá novo na mão, ainda tenho uns minutinhos pra conversar."
 
     menu:
         "Ficar dois minutos conversando com a Yara perto da saída":

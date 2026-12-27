@@ -29,7 +29,7 @@ Com menos de 5 pessoas, o resultado é indício, não aprovação.
 2. Faça 1 ensaio completo com alguém do projeto e confira se o arquivo apareceu em `playtest-logs/`.
 3. A cada pessoa, no Launcher: **Apagar dados persistentes**. Sem isso, o treino e os pontos de quem jogou antes passam para a próxima.
 4. Preferências no padrão, **Novo Jogo**. O build tem efeitos e música provisória, mas ainda não tem vozes: avise e confira se o som do computador está ligado. Peça licença para anotar.
-5. Jogue numa sessão só: fechar e carregar um save interrompe o log de tempo.
+5. Prefira uma sessão só. Se a pessoa fechar e continuar depois, o log recomeça num arquivo novo em `playtest-logs/`: some os dois. O tempo entre o último evento do 1º arquivo e o fechamento não é contado.
 6. Diga só: "Jogue como se estivesse em casa e fale o que pensar. Não vou ajudar, mas nada do que você fizer está errado."
 
 **Durante:** não explique nem aponte. Anote travas de mais de 10 s, risos, frases ditas e o que a pessoa tentou clicar. Se pedir ajuda: "O que você faria se eu não estivesse aqui?". Anote à mão quanto tempo passa entre fechar o Cartão de Missão e o 1º clique em Testar (alvo: menos de 30 s). Encerre se a pessoa quiser parar e registre onde foi.

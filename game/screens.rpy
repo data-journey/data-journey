@@ -676,6 +676,10 @@ screen confirm(message, yes_action, no_action):
 
     key "game_menu" activate_sound DJ_SFX_CLICK action no_action
 
+    ## Roda do mouse/PageUp não pode voltar a história por baixo desta tela (GAP-A2).
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()
+
 screen notify(message):
     zorder 150
 

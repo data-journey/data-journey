@@ -217,9 +217,9 @@ BACKPACK_FILTER = ChallengeLines(
             ja="テストする前に少なくとも1つは有効なルールを設定して！コンピュータは心を読めないよ！",
         ),
         ERR_INVALID_RULE: line(
-            pt_br="Ei, tem uma regra incompleta ou com bloco inválido aí. Escolhe uma condição e uma ação válidas.",
-            en="Hold on, one of your rule slots has an invalid condition or action. Pick valid blocks first.",
-            ja="ちょっと待って、条件かアクションが未設定・無効なルールがあるよ。有効なブロックを選んでね。",
+            pt_br="Ei, tem uma linha ► sem opção válida aí. Escolhe uma condição e uma ação antes de testar.",
+            en="Hold on, one of your ► lines has no valid option. Pick a condition and an action before testing.",
+            ja="ちょっと待って、有効な選択肢になっていない ► の行があるよ。テストの前に条件とアクションを選んでね。",
         ),
         ERR_ELSE_BEFORE_IF: line(
             pt_br="Tem regra embaixo do `else`. Ele engole tudo que chega nele, e o que vem depois nem roda.",
@@ -349,15 +349,14 @@ LOOP_SUM = ChallengeLines(
     pretest=say(
         MENTOR_LIA,
         pt_br=(
-            "Já deixei a função montada, do jeito que eu faria às três da manhã. Roda ▶ TESTAR LAÇO e acompanha o "
-            "total item por item!"
+            "Já deixei a função montada, do meu jeitinho! Roda ▶ TESTAR LAÇO e acompanha o total item por item!"
         ),
         en=(
-            "I already put the function together, the way I'd write it at 3 a.m. Hit ▶ TEST LOOP and follow the total "
-            "item by item!"
+            "I already put the function together, my own special way! Hit ▶ TEST LOOP and follow the "
+            "total item by item!"
         ),
         ja=(
-            "関数はもう組んでおいたよ、深夜3時の私が書くとこんな感じ。▶ ループをテスト を押して、total "
+            "関数はもう組んでおいたよ、私流でね！▶ ループをテスト を押して、total "
             "をアイテムごとに追ってみて！"
         ),
     ),
@@ -436,9 +435,9 @@ LOOP_SUM = ChallengeLines(
     ),
     feedback={
         ERR_INVALID_DRAFT: line(
-            pt_br="Tem um bloco vazio ou inválido aí. Escolhe uma opção em cada slot antes de testar.",
-            en="One of the slots is empty or invalid. Pick an option in every slot before testing.",
-            ja="空のブロックか無効なブロックがあるよ。テストの前に全部のスロットを選んでね。",
+            pt_br="Tem uma linha ► sem opção válida aí. Escolhe uma antes de testar.",
+            en="One of the ► lines has no valid option. Pick one before testing.",
+            ja="有効な選択肢になっていない ► の行があるよ。テストの前に選んでね。",
         ),
         ERR_RETURN_INSIDE_LOOP: line(
             pt_br=(

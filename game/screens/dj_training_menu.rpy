@@ -108,3 +108,7 @@ screen dj_training_menu():
                 text _("Último treino: RANK [dj_training_last_rank]") font gui.name_text_font size 22 color DJ_CYAN_DEEP
 
     key "game_menu" activate_sound DJ_SFX_CLICK action Hide("dj_training_menu")
+
+    ## Roda do mouse/PageUp não pode voltar a história por baixo desta tela (GAP-A2).
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()

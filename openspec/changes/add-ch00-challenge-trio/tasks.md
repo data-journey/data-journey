@@ -10,8 +10,8 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] 0.3 Criador aprova o conteúdo dos desafios 2 e 3 (Rank S ≤ 5 testes reprovados, ✗ só no desafio 2, realce só de palavras-chave, `None` mantido) **[docs]**
 
 ## Implementação
-- [x] 1.1 Motor do laço `for` + Session + testes **[eng]** — `loop_sum_engine.py`, `tests/test_ch00_trio_engines.py`
-- [x] 1.2 Motor de conserto de funções + Session + testes **[eng]** — `fix_functions_engine.py`; peças comuns em `item_code.py` e `code_display.py`
+- [x] 1.1 Motor do laço `for` + Session + testes **[eng]** — `challenges/loop_sum/`, `tests/test_ch00_trio_engines.py`
+- [x] 1.2 Motor de conserto de funções + Session + testes **[eng]** — `challenges/fix_functions/`; peças comuns em `item_code.py` e `code_display.py`
 - [x] 1.3 Rank do capítulo com 3 Maestrias, sem farm de afinidade **[eng][state]** — `combine_chapter_mastery`, `awards_affinity=False` nos desafios 2 e 3, limite do Rank S passado por `record_challenge_completion`
 - [x] 1.4 Telas dos desafios 2 e 3 (1 tela por arquivo) + traduções de UI **[screen]** — `laptop_loop_challenge.rpy`, `laptop_debug_challenge.rpy`; cabeçalho e card extraídos (`dj_challenge_header`, `dj_mentor_card`, `dj_challenge_helpers`)
 - [x] 1.5 Pontes de diálogo entre desafios, revisadas pelo `narrative-designer` **[script]** — revisadas contra Voice Cards e Anti-AI-Slop em 2026-12-24 (`ch00_prologue.rpy`: transição para `CH00_NOTE_TESTING` na fala da Yara, `play_voice_tag("lia", "blush")` + `{cps=32}` na fala tímida da Lia; segue com `lia neutral` até existir `lia_blush.png`)

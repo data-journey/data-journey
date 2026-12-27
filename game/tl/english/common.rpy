@@ -130,8 +130,8 @@ translate english strings:
     old "CRACHÁ DE VISITANTE"
     new "VISITOR BADGE"
 
-    old "Como devemos chamar você no estágio?"
-    new "What should we call you at the internship?"
+    old "Que nome vai no crachá?"
+    new "What name goes on the badge?"
 
     old "Digite o nome do protagonista (máx. 16 caracteres). Deixe em branco para usar o padrão."
     new "Enter the protagonist's name (max 16 characters). Leave blank to use the default."
@@ -223,17 +223,14 @@ translate english strings:
     old "Rejogar"
     new "Replay"
 
-    old "Dica 1/3"
-    new "Hint 1/3"
+    old "Dica %(tier)d/%(total)d"
+    new "Hint %(tier)d/%(total)d"
 
-    old "Dica 2/3"
-    new "Hint 2/3"
+    old "Dica %(tier)d/%(total)d (Rank B)"
+    new "Hint %(tier)d/%(total)d (Rank B)"
 
-    old "Dica 3/3 (Rank B)"
-    new "Hint 3/3 (Rank B)"
-
-    old "Rever Dica 3/3"
-    new "Review Hint 3/3"
+    old "Rever Dica %(tier)d/%(total)d"
+    new "Review Hint %(tier)d/%(total)d"
 
     old "Tentativas: [session.attempts]"
     new "Attempts: [session.attempts]"
@@ -247,8 +244,8 @@ translate english strings:
     old "Esperado"
     new "Expected"
 
-    old "DICA [session.max_hint_tier]/3"
-    new "HINT [session.max_hint_tier]/3"
+    old "DICA [session.max_hint_tier]/[MAX_HINT_TIER]"
+    new "HINT [session.max_hint_tier]/[MAX_HINT_TIER]"
 
     old "Maestria atual: RANK [session.last_result.mastery_rank]"
     new "Current mastery: RANK [session.last_result.mastery_rank]"

@@ -4,7 +4,7 @@
 
 - [x] 0.1 Decisões do criador registradas (moldura OS, DM do NekoSlack, faixa README, ordem) **[docs]**
 - [x] 0.2 Mock do desafio 1 (`mock/d1.png`) mostrado; o criador pediu a IDE no jogo em 2026-12-25 **[docs]**
-- [ ] 0.3 `narrative-designer`: conta de convidado no NekoSlack faz sentido para o visitante do Open House? **[docs]** (dono: narrative-designer + criador)
+- [x] 0.3 `narrative-designer`: a conta do NekoSlack é uma **sessão de visitante**, explicada em 3 falas antes do desafio 1. Aprovado pelo criador em 2026-12-27; registrado em `openspec/specs/office-life-hub/spec.md` **[docs]**
 - [x] 1.1 Corrigir o orçamento vertical no `ui-wireframes.md` do trio **[docs]**
 - [x] 1.2 Janela, aba e README em `dj_challenge_header`; `dj_os_taskbar` no rodapé **[screen]**
 - [x] 1.3 D1 (código Python), D3 e treino na moldura **[screen]**

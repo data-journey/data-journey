@@ -110,12 +110,12 @@ A tarefa 4.4 DEVE ser dividida em "áudio BGM/SFX" e "playtest cego", sem repeti
 
 **Âncora:** `openspec/changes/archive/` vazio.
 
-Depois do Gate 3A, `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing`, `add-training-challenges-menu` e esta mudança DEVEM ter as delta specs sincronizadas em `openspec/specs/` e ser movidas para `openspec/changes/archive/`. Ficam ativas apenas `bootstrap-chapter-0-prototype` (Fase 4B) e `add-notebook-os-frame` (estacionada, marcada como fora do M1).
+Depois do Gate 3A, `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing`, `add-training-challenges-menu`, `add-notebook-os-frame` e esta mudança DEVEM ter as delta specs sincronizadas em `openspec/specs/` e ser movidas para `openspec/changes/archive/`. Fica ativa apenas `bootstrap-chapter-0-prototype` (Fase 4B), que recebe as tarefas que só fecham depois do playtest ou na release.
 
 #### Scenario: Fonte da verdade consolidada
 - **GIVEN** o Gate 3A aprovado
 - **WHEN** o arquivamento termina
-- **THEN** `openspec/changes/` tem no máximo 2 mudanças ativas e `tools/openspec_check.py` não acusa tarefa aberta em mudança arquivada
+- **THEN** `openspec/changes/` tem só `bootstrap-chapter-0-prototype` ativa e `tools/openspec_check.py` não acusa tarefa aberta em mudança arquivada
 
 ---
 
@@ -186,7 +186,7 @@ Cada glifo de UI DEVE ter um único significado documentado na tabela de glifos 
 
 Todas as telas modais fecháveis DEVEM usar `key "game_menu"` (Esc e clique direito), respeitando a remapeação do jogador. Telas que não podem fechar (desafio em andamento no modo história) DEVEM declarar isso explicitamente com `DJ_OPEN_GAME_MENU`, que abre o menu do jogo.
 
-> **Ajuste em 2026-12-25:** o texto original pedia `NullAction()`. Isso tiraria Salvar, Preferências e Sair do jogador durante o trio inteiro (~10 min). Falta o criador confirmar.
+> **Ajuste em 2026-12-25:** o texto original pedia `NullAction()`. Isso tiraria Salvar, Preferências e Sair do jogador durante o trio inteiro (~10 min). **Confirmado pelo criador em 2026-12-27.**
 
 #### Scenario: Clique direito
 - **GIVEN** o Caderno aberto
@@ -225,7 +225,7 @@ Cada slide do glossário DEVE ter um campo `alt` (PT-BR/EN/JA) e a tela DEVE pas
 
 **Âncora:** `laptop_loop_challenge.rpy` → `xsize 48` sobre `dj_btn_step` (52 em `game/screens.rpy`).
 
-O tamanho DEVE vir do estilo (ajustando `dj_btn_step` ou criando a variante nomeada `dj_btn_step_compact`), não de propriedade avulsa na tela. O mesmo vale para `padding`/`text_size` sobre `dj_btn_primary` em `dj_training_menu.rpy`.
+O tamanho DEVE vir do estilo (uma variante nomeada; os botões de passo saíram com a tela do NekoCode), não de propriedade avulsa na tela. O mesmo vale para `padding`/`text_size` sobre `dj_btn_primary` em `dj_training_menu.rpy`.
 
 #### Scenario: Ajuste global
 - **GIVEN** que o botão de passo precisa crescer para 56
@@ -297,7 +297,7 @@ Cada painel 1280×720 DEVE ter ≤ 700 KB (PNG quantizado ou WebP, sem perda vis
 
 ## Grupo D — Decisões do criador
 
-D1–D4 aprovadas pelo criador em 2026-12-25, todas na opção (a). D5 segue aberta.
+D1–D4 aprovadas pelo criador em 2026-12-25, todas na opção (a). D5 aprovada pelo criador em 2026-12-27, também na opção (a).
 
 ### Requirement: G3A-D1 — Congelar o escopo do Cap. 0 até o Gate 3B
 **Aprovado (a) em 2026-12-25:** nenhuma feature nova no Cap. 0 até o Gate 3B; só bugs, QA e Doc-Sync. Motivo: o escopo já é o triplo do MoSCoW original e o *Fun Risk* não tem nenhum dado. Alternativa (b): permitir features **Should** com aprovação caso a caso.
@@ -317,7 +317,7 @@ D1–D4 aprovadas pelo criador em 2026-12-25, todas na opção (a). D5 segue abe
 - **THEN** a afinidade inicial com Yara e Lia é 0 e os pontos são aplicados só ao terminar o Prólogo
 
 ### Requirement: G3A-D5 — Requisito "Tokens e Estilos" e momento da escala tipográfica
-**Recomendado (a):** criar agora em `ui-ux-wireframes/spec.md` o requisito "Tokens e Estilos" (paleta, tabela de glifos, `dj_cell`, tuplas de colunas, tabela de `zorder`, atalho de fechar) e deixar a escala `DJ_TEXT_{CAPTION,BODY,LABEL,TITLE,DISPLAY}` + `DJ_SPACE_*` com regra em `repo_rules.py` para depois do playtest. Alternativa (b): escala completa já, antes do Gate 3A.
+**Aprovado (a) em 2026-12-27:** criar agora em `ui-ux-wireframes/spec.md` o requisito "Tokens e Estilos" (paleta, tabela de glifos, `dj_cell`, tuplas de colunas, tabela de `zorder`, atalho de fechar) e deixar a escala `DJ_TEXT_{CAPTION,BODY,LABEL,TITLE,DISPLAY}` + `DJ_SPACE_*` com regra em `repo_rules.py` para depois do playtest. Alternativa (b): escala completa já, antes do Gate 3A.
 
 ---
 

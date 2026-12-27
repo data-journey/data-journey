@@ -6,7 +6,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 
 ## Grupo A — Bloqueia o playtest
 - [x] A1 `GAP-A1` Fala de sucesso pelo histórico de tentativas **[eng][state][script]**
-- [x] A2 `GAP-A2` Bloquear rollback no Notebook, no Guia Mangá e após `record_challenge_completion` **[screen]**
+- [x] A2 `GAP-A2` Bloquear rollback no Notebook, no Guia Mangá e após `record_challenge_completion`; Caderno e confirmação completados em 2026-12-27 (`N14` de `fix-ch00-gate-3a`) **[screen]**
 - [x] A3 `GAP-A3` Texto traduzível fora da fonte mono no Notebook **[screen]**
 - [x] A4 `GAP-A4` Enter confirma o nome no Crachá **[screen]** (+ teste do sanitize se mudar)
 - [x] A5 `GAP-A5` `current_chapter_label` com `_()` e `!t` + entradas em `tl/` **[script][screen]**
@@ -34,7 +34,7 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
 - [x] D1 `GAP-D1` Equilíbrio de afinidade Yara x Lia — **(a) Escolha 3 sem afinidade + desafio dividido `+1 Yara / +1 Lia` via `distribute_challenge_affinity`** **[eng][script][docs]**
 - [x] D2 `GAP-D2` Recompensa do Rank S — **(a) Fala exclusiva da Yara + selo dourado `★ SELO SSR` no Caderno** **[script][screen][docs]**
 - [x] D3 `GAP-D3` Mega Evento + união dos incidentes do fórum — **(a) Prazo de 6 semanas + queda do gráfico ligada ao botão + callback `Viu? Nenhum giro grátis.`** **[script][docs]**
-- [x] D4 `GAP-D4` Trauma da Yara reduzido a pista — **(a) Pista sutil `...Você apertou 'testar' antes de 'entregar'. Tem sênior que nunca aprendeu isso.`** **[script][docs]**
+- [x] D4 `GAP-D4` Trauma da Yara reduzido a pista — **(a) Pista sutil `...Você apertou 'testar' antes de 'entregar'. Tem sênior que nunca aprendeu isso.`** (texto atual: "Quem promete é quem me dá medo.") **[script][docs]**
 - [x] D5 `GAP-D5` Requisito e layout do Menu Principal — **(a) Key art real de Yara e Lia à direita + botão `Continuar` + seletor de idioma** **[docs][screen]**
 
 ## Grupo E — Polimento

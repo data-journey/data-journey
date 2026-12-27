@@ -36,7 +36,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Metadados e resultado | `ChallengeDefinition` (com `pretest_mentor` + `pretest_message`), `ChallengeResult`, linha base `ResultRow` (dataclass congelado; cada desafio herda com seus campos) | `game/engines/core/contracts.py` |
 | Texto em 3 idiomas | dicts `{LANG_PT_BR, LANG_EN, LANG_JA}` + `resolve_localized`, `normalize_language` | `game/engines/core/contracts.py` |
 | Ler o payload de conclusão | `read_max_hint_tier`, `read_failed_attempts` e as chaves `PAYLOAD_*` | `game/engines/core/contracts.py` |
-| Fluxo da tela (Testar → Entregar, dicas, edição pendente, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa `current_submission`, `_restore_starter_draft` e as ações de edição | `game/engines/core/session_base.py`, `run_state.py` |
+| Fluxo da tela (Testar → Entregar, dicas, edição pendente, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa `current_submission`, `_restore_starter_draft`, `_is_draft_valid` e as ações de edição | `game/engines/core/session_base.py`, `run_state.py` |
 | Código editado linha a linha (seletor, cursor, linhas editadas) | `CodeEditorSession`: a Session implementa `code_lines`, `line_options` e `_apply_option`; na tela, `use dj_ide_window(...)` com as colunas do terminal no bloco | `game/engines/core/code_editor.py`, `game/screens/dj_ide_window.rpy` |
 | Card da mentora (fala, tom, tremida, motivo do Entregar travado) | `session.mentor_panel` (`MentorPanel`: `content`, `tone`, `should_shake`, `completion_blocker`); erro que treme vai em `shake_error_codes` | `game/engines/core/mentor_panel.py` |
 | Tabela de resultado (linhas, contador, animação) | `session.results` (`ResultTable`: `rows`, `passed_count`, `case_count`, `row_anim`) | `game/engines/core/result_table.py` |
@@ -59,7 +59,8 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Mostrar código ou fala com `[`/`{` | `escape_renpy_text`, `highlight_code_line`, `inline_code_markup` (na tela: `dj_code_markup`, `dj_message_markup`) | `game/engines/challenges/shared/code_display.py`, `game/screens/dj_challenge_helpers.rpy` |
 | Chamar o desafio no roteiro | `call dj_run_challenge(challenge_id) from after_<challenge_id>` | `game/screens/dj_screen_bridge.rpy` |
 | Botão que chama método da Session | `DJInvoke(session.metodo, ...)` (nunca `Function`) | `game/screens/dj_screen_bridge.rpy` |
-| Registrar conclusão / replay | `record_challenge_completion` | `game/state/player_state.rpy` |
+| Registrar conclusão / replay | `record_challenge_completion` (aplica no save o `CompletionOutcome` de `ChallengeCompletionService.settle`) | `game/state/player_state.rpy`, `game/engines/progression/services/completion.py` |
+| Sair da tela (replay, treino, história) e confirmar antes | `resolve_exit_route`, `needs_exit_confirmation` | `game/engines/core/exit_route.py` |
 | Visual da tela | `use dj_ide_window(...)` (já traz barra, projeto, editor, chat e rodapés); helpers de status/moldura/ATL; estilos `dj_btn_*`, `DJ_*` | `game/screens/dj_ide_window.rpy`, `dj_challenge_helpers.rpy`, `game/gui.rpy` |
 | Fatos comuns do Cap. 0 (arco, tamanho da sequência, limite do S) | `ARC_INDEX_CH00`, `CH00_SEQUENCE_TOTAL`, `CH00_MAX_FAILED_TESTS_FOR_S` | `game/engines/challenges/shared/chapter_00.py` |
 | Teoria antes do desafio | `call dj_run_manga_panel(note_id) from after_<note_id>` + `GlossaryCatalog`; a tela usa `MangaDeckSession` | `game/screens/dj_screen_bridge.rpy`, `game/engines/data/glossary.py` (catálogo), `glossary_model.py` (ids + tipos), `glossary_ch00.py` (verbetes do capítulo), `game/engines/manga_guide/deck_session.py` |

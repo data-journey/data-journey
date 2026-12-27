@@ -43,7 +43,7 @@ init -1 python:
 
     dj_playtest = DJNoPlaytestLog()
 
-    from engines.core.contracts import read_failed_attempts, read_max_hint_tier
+    from engines.core.contracts import PAYLOAD_CHALLENGE_ID, read_failed_attempts, read_max_hint_tier
 
     def complete_replay_challenge(session):
         """Aplica pontuação anti-farm no replay de qualquer desafio e fecha só a sobreposição (nunca Return)."""
@@ -51,7 +51,7 @@ init -1 python:
             return
         payload = session.build_completion_payload()
         record_challenge_completion(
-            payload["challenge_id"],
+            payload[PAYLOAD_CHALLENGE_ID],
             session.engine.definition.effective_reward_mentors,
             read_max_hint_tier(payload),
             read_failed_attempts(payload),
@@ -61,7 +61,7 @@ init -1 python:
         ## statements desde a última fala com os dados mantidos, e um `add_affinity` pagaria duas vezes.
         if renpy.get_screen("chapter_end_card"):
             renpy.retain_after_load()
-        renpy.hide_screen(screen_for_challenge(payload["challenge_id"]))
+        renpy.hide_screen(screen_for_challenge(payload[PAYLOAD_CHALLENGE_ID]))
 
 ## Esc / clique direito nas telas que o jogador não pode fechar: Salvar e Preferências continuam à mão (G3A-U5).
 define DJ_OPEN_GAME_MENU = ShowMenu("save")

@@ -114,6 +114,9 @@ class FakeAnswerSession(ChallengeSessionBase):
     def _restore_starter_draft(self):
         self.answer = self.engine.default_submission()
 
+    def _is_draft_valid(self):
+        return True
+
 
 class TestChallengeSessionBase(unittest.TestCase):
     def test_run_state_follows_test_edit_cycle(self):

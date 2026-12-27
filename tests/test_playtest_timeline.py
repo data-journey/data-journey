@@ -9,7 +9,7 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.playtest.timeline import NOT_FINISHED, PlaytestTimeline, format_duration
+from engines.playtest.timeline import NOT_FINISHED, RESUMED_BEAT, PlaytestTimeline, format_duration
 
 LOBBY = "1 Lobby"
 TRIO = "3 Trio"
@@ -73,6 +73,20 @@ class TestPlaytestTimeline(unittest.TestCase):
         self.timeline.finish_challenge(FILTER_ID, 0, 0)
         self.timeline.finish_chapter()
         self.assertEqual(self.published, [])
+
+    def test_save_opened_in_a_new_process_keeps_counting(self):
+        self.timeline.resume_session(FILTER_ID)
+        self._wait(60)
+        self.timeline.finish_challenge(FILTER_ID, 1, 2)
+        self.timeline.finish_chapter()
+        self.assertEqual(self.timeline.beat_seconds, {RESUMED_BEAT: 60})
+        self.assertIn(f"| {FILTER_ID} | 01:00 | 1 | 2 |", self.timeline.report())
+
+    def test_load_during_a_session_changes_nothing(self):
+        self.timeline.start_chapter(LOBBY)
+        self.timeline.resume_session(FILTER_ID)
+        self.assertEqual(self.timeline.beat_seconds, {LOBBY: 0.0})
+        self.assertEqual(self.timeline.challenge_runs, [])
 
     def test_new_game_starts_from_zero(self):
         self.timeline.start_chapter(LOBBY)

@@ -34,7 +34,7 @@ screen name_badge():
 
             add Solid(DJ_INK) ysize 4
 
-            text _("Como devemos chamar você no estágio?") font gui.name_text_font size 40 color DJ_INK
+            text _("Que nome vai no crachá?") font gui.name_text_font size 40 color DJ_INK
             text _("Digite o nome do protagonista (máx. 16 caracteres). Deixe em branco para usar o padrão.") size 24 color DJ_INK_MUTED
 
             ## Campo com contorno tinta nítido para sinalizar área editável
@@ -66,3 +66,7 @@ screen name_badge():
 
     ## O crachá é obrigatório: Esc / clique direito abrem o menu do jogo.
     key "game_menu" activate_sound DJ_SFX_CLICK action DJ_OPEN_GAME_MENU
+
+    ## Roda do mouse/PageUp não pode voltar a história por baixo desta tela (GAP-A2).
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()

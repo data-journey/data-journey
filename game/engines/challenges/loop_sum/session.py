@@ -47,11 +47,13 @@ class LoopSumSession(CodeEditorSession):
         self.draft = self.engine.default_submission()
         self.last_total = None
 
-    def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
-        """Run the shared test flow and keep the value the drafted function returned."""
-        result = super().run_tests(language)
-        is_valid = is_valid_draft(self.draft, self.engine.variant.slot_options)
-        self.last_total = simulate_sell_total(self.draft, self.engine.items)[1] if is_valid else None
+    def _is_draft_valid(self) -> bool:
+        return is_valid_draft(self.draft, self.engine.variant.slot_options)
+
+    def _evaluate_draft(self, language: str | None) -> ChallengeResult:
+        """Evaluate and keep the value the drafted function returned."""
+        result = super()._evaluate_draft(language)
+        self.last_total = simulate_sell_total(self.draft, self.engine.items)[1] if self._is_draft_valid() else None
         return result
 
     # Code view

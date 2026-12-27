@@ -41,6 +41,11 @@ class FixFunctionsSession(CodeEditorSession):
     def _restore_starter_draft(self) -> None:
         self.choices = self.engine.default_submission()
 
+    def _is_draft_valid(self) -> bool:
+        return self.choices.keys() == LINE_OPTIONS.keys() and all(
+            choice in LINE_OPTIONS[line_id] for line_id, choice in self.choices.items()
+        )
+
     # Code view
     def code_lines(self) -> list[EditorLine]:
         """13 lines numbered as one file: count_ssr (6), a blank line, sell_total (6)."""

@@ -118,6 +118,8 @@ x=36                                                                            
 - **Dica 3 ativa:** a linha alvo (`hint_target_slot_id`) ganha `dj_accent_box(DJ_DARK_SELECTED, DJ_DARK_BORDER, DJ_CYAN, 1, 5)`.
 - **Realce de sintaxe:** ver pergunta P4. Sem aprovação, o código fica todo em `DJ_LIGHT_TEXT`.
 
+> Desenho da 1ª versão. Desde `add-notebook-os-frame` (NekoCode) a troca é pelo seletor na linha; os botões `◄ ►` e o estilo `dj_btn_step_compact` não existem mais.
+
 **Linhas de ajuste (painel de ajustes):** `hbox spacing 10`, altura 52:
 
 | Peça | Largura | Estilo |

@@ -96,6 +96,16 @@ class TestRepoRules(unittest.TestCase):
         )
         self.assertEqual(repo_rules.find_modals_without_close_key(text), [5])
 
+    def test_modal_screens_block_rollback(self):
+        text = (
+            "screen guarded():\n    modal True\n    key \"rollback\" action N()\n    key \"rollforward\" action N()\n"
+            "screen half_guarded():\n    modal True\n    key \"rollback\" action N()\n"
+            "screen challenge():\n    modal True\n    use dj_ide_window(session):\n        text \"x\"\n"
+            "screen open_one(a):\n    modal True\n"
+            "screen not_modal():\n    text \"x\"\n"
+        )
+        self.assertEqual(repo_rules.find_modals_without_rollback_guard(text), ["half_guarded", "open_one"])
+
     def test_return_none_is_flagged_outside_comments(self):
         screen = "## Return(None)\naction Return(None)\naction Return(False)\n"
         self.assertEqual(repo_rules.find_return_none(screen), [2])

@@ -85,9 +85,30 @@ class ChallengeSessionBase(ABC):
     def _restore_starter_draft(self) -> None:
         """Replace the draft with the engine's starter submission."""
 
+    @abstractmethod
+    def _is_draft_valid(self) -> bool:
+        """Whether this version still knows every option of the draft (it may come from an older save)."""
+
     def hint_mentor(self, tier: int) -> MentorPose:
         """Mentor delivering hint `tier` (default: the shared concept/scaffold/cheat-sheet ladder)."""
         return HINT_MENTOR_DISPATCH[tier]
+
+    # Save from another version -------------------------------------------------------
+    def rebind_engine(self, engine: BaseChallengeEngine) -> None:
+        """Swap the engine copy that came inside a save for the current one.
+
+        Texts and answers then follow this version. Hints and attempts stay; only a draft whose
+        options no longer exist goes back to the starter one.
+        """
+        if engine is self.engine:
+            return
+        self.engine = engine
+        self._mission_briefings = None
+        self.walkthrough.replace_steps(engine.definition.walkthrough)
+        if not self._is_draft_valid():
+            self.reset_draft()
+        elif self.should_animate_results:
+            self.last_result = self._evaluate_draft(DEFAULT_LANGUAGE)
 
     # Attempt cycle -------------------------------------------------------------------
     def _mark_dirty(self) -> None:
@@ -102,26 +123,27 @@ class ChallengeSessionBase(ABC):
         self.walkthrough.close()
         self._mark_dirty()
 
+    def _evaluate_draft(self, language: str | None) -> ChallengeResult:
+        """Verdict and rank of the current draft, without counting an attempt."""
+        result = self.engine.evaluate(self.current_submission(), language=language, max_hint_tier=self.max_hint_tier)
+        if result.passed:
+            result.mastery_rank = compute_mastery_rank(
+                self.max_hint_tier,
+                self.failed_attempts,
+                self.engine.definition.max_failed_tests_for_s,
+            )
+        return result
+
     def run_tests(self, language: str | None = DEFAULT_LANGUAGE) -> ChallengeResult:
         """Evaluate the current draft, record the attempt and clear the dirty flag."""
         self.attempts += 1
         self.showing_hint = False
         self.walkthrough.close()
-        self.last_result = self.engine.evaluate(
-            self.current_submission(),
-            language=language,
-            max_hint_tier=self.max_hint_tier,
-        )
+        self.last_result = self._evaluate_draft(language)
         self._dirty = False
         if not self.last_result.passed:
             self.failed_attempts += 1
             self.walkthrough.record_failed_test(saw_final_hint=self.max_hint_tier == MAX_HINT_TIER)
-            return self.last_result
-        self.last_result.mastery_rank = compute_mastery_rank(
-            self.max_hint_tier,
-            self.failed_attempts,
-            self.engine.definition.max_failed_tests_for_s,
-        )
         return self.last_result
 
     def request_hint(self, language: str | None = DEFAULT_LANGUAGE) -> str:

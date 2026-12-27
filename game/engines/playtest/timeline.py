@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 SECONDS_PER_MINUTE = 60
 NOT_FINISHED = "não concluído"
+RESUMED_BEAT = "Retomada de save (até a próxima batida)"
 
 
 def format_duration(seconds: float) -> str:
@@ -51,6 +52,17 @@ class PlaytestTimeline:
         self.challenge_runs = []
         self._open_beat = None
         self.start_beat(first_beat)
+
+    def resume_session(self, open_challenge_id: str | None = None) -> None:
+        """Start counting from a save loaded in a freshly opened game; a running session just goes on.
+
+        The time before closing the game is in the previous report: the facilitator adds the two.
+        """
+        if self.started_at is not None:
+            return
+        self.start_chapter(RESUMED_BEAT)
+        if open_challenge_id is not None:
+            self.start_challenge(open_challenge_id)
 
     def start_beat(self, beat: str) -> None:
         """Close the open beat and start `beat`; coming back to a beat adds to its time."""

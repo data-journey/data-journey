@@ -32,6 +32,7 @@ SCREENS_WITHOUT_SNAPSHOT = ("notify", "input", "skip_indicator")
 ## O probe fotografa estas sem citar o nome: desafios pelo registro (`screen_for_challenge`), HUD com o diálogo.
 SCREENS_SHOT_INDIRECTLY = ("laptop_challenge", "laptop_loop_challenge", "laptop_debug_challenge", "vn_hud")
 SCREEN_NAME_PATTERN = re.compile(r"^screen\s+(\w+)", re.M)
+SCREEN_START_PATTERN = re.compile(r"^(?=screen\s)", re.M)
 USED_SCREEN_PATTERN = re.compile(r"^\s+use\s+(\w+)", re.M)
 
 ## O que está na raiz e pode ir no pacote do jogador; o resto precisa de `build.classify(..., None)`.
@@ -47,6 +48,10 @@ HEX_COLOR_PATTERN = re.compile(r"[\"']#[0-9A-Fa-f]{3,8}[\"']")
 ALT_LOCAL_INTERP_PATTERN = re.compile(r"\balt\s+_\([^)]*\[[^\]]+\]")
 MODAL_PATTERN = re.compile(r"^    modal True\b")
 CLOSE_KEY = 'key "game_menu"'
+## Sem isto, a roda do mouse volta a história por baixo da tela e apaga o desafio aberto (GAP-A2).
+ROLLBACK_KEYS = ('key "rollback"', 'key "rollforward"')
+## Moldura dos desafios: já declara as duas teclas para quem a usa.
+ROLLBACK_GUARD_FRAME = "use dj_ide_window("
 ## `K_ESCAPE` ignora o clique direito e a remapeação do jogador (G3A-U5).
 RETURN_NONE = "Return(None)"
 FIXED_ESCAPE_KEY = '"K_ESCAPE"'
@@ -96,6 +101,17 @@ def find_modals_without_close_key(text):
         elif CLOSE_KEY in line:
             modal_line = None
     return missing + ([modal_line] if modal_line else [])
+
+
+def find_modals_without_rollback_guard(text):
+    """Nomes das telas `modal True` que deixam a roda do mouse / PageUp chegar ao rollback do jogo."""
+    missing = []
+    for body in SCREEN_START_PATTERN.split(text)[1:]:
+        is_modal = any(MODAL_PATTERN.match(line) for line in body.splitlines())
+        is_guarded = ROLLBACK_GUARD_FRAME in body or all(key in body for key in ROLLBACK_KEYS)
+        if is_modal and not is_guarded:
+            missing.append(SCREEN_NAME_PATTERN.match(body).group(1))
+    return missing
 
 
 def find_fixed_escape_keys(text):
@@ -182,6 +198,10 @@ def _check_manga_panels(repo_root, errors):
 def _check_modal_keys(path, text, errors):
     errors += [
         f'{path}:{line}: tela modal sem `key "game_menu"` (G3A-U5)' for line in find_modals_without_close_key(text)
+    ]
+    errors += [
+        f'{path}: tela modal `{name}` sem `key "rollback"` e `key "rollforward"` (GAP-A2)'
+        for name in find_modals_without_rollback_guard(text)
     ]
     errors += [f'{path}:{line}: use `key "game_menu"`, não `K_ESCAPE`' for line in find_fixed_escape_keys(text)]
     errors += [f"{path}:{line}: `Return(None)` devolve True; use um valor explícito" for line in find_return_none(text)]

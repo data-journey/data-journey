@@ -40,5 +40,7 @@
   - Músicas provisórias geradas por `tools/make_bgm.py` (loop sem emenda, −17 a −18 LUFS).
   - Falta: o criador aprovar músicas e efeitos de ouvido, ou trocar as faixas.
 - [ ] 4.4b Rodar o playtest cego (5 iniciantes) com o kit de `playtest-log.md`, validando as métricas do *Fun Risk* (`game-concept/spec.md`). (dono: criador)
+- [ ] 4.4c Nota da próxima release (editar a nota gerada pelo CI): saves da v0.1.0, v0.1.1 e v0.1.2-alpha carregam (testado em 2026-12-26: 4 pontos de save em cada versão, até o cartão final); a história pode voltar ao começo da cena ou do último desafio. *(veio de `add-training-challenges-menu`)* (dono: agente, com OK do criador)
+- [ ] 4.4d Depois do playtest: escala `DJ_TEXT_*` / `DJ_SPACE_*` + regra em `repo_rules.py` (`G3A-D5`). *(veio de `fix-ch00-gate-3a`)* (dono: agente, com OK do criador)
 - [ ] 4.5a Depois do playtest: *script freeze* em PT-BR, build empacotado jogado de ponta a ponta numa pasta limpa e **M1 no itch.io**. (dono: agente (QA Gate) + criador (teste manual))
 - [ ] 4.5b Atualização depois do M1: traduzir `ch00_prologue.rpy` para EN e JA e adicionar clipes curtos de voz JP (VOICEVOX com créditos em `CREDITS.md`). (dono: agente, com OK do criador)
