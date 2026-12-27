@@ -39,6 +39,9 @@ define CH00_IMPRESSION_COFFEE = "coffee"
 define CH00_RULE_PROTECT_SSR = "protect_ssr"
 define CH00_RULE_SELL_COMMON = "sell_common"
 define CH00_RULE_POPUPS = "popups"
+define CH00_LIA_REPLY_COVER = "cover"
+define CH00_LIA_REPLY_CURIOUS = "curious"
+define CH00_LIA_REPLY_KIND = "kind"
 define CH00_FAREWELL_YARA = "yara"
 define CH00_FAREWELL_LIA = "lia"
 define CH00_FAREWELL_BOTH = "both"
@@ -315,6 +318,27 @@ label ch00_prologue:
     $ play_voice_tag(CH00_MENTOR_LIA, "blush")
     lia "{cps=32}E se o bug for muito vergonhoso... fica entre a gente, tá?{/cps}"
 
+    ## ESCOLHA DA LIA — responder ao pedido dela (0 afinidade, para manter o equilíbrio Yara/Lia)
+    menu:
+        "Que bug? Não vi bug nenhum.":
+            $ ch00_lia_reply = CH00_LIA_REPLY_COVER
+            show lia grin at right, hop
+            lia "Você nem abriu o arquivo ainda!"
+            mc "Por isso mesmo. Tô treinando."
+
+        "Só se você me contar a história dele.":
+            $ ch00_lia_reply = CH00_LIA_REPLY_CURIOUS
+            show lia panic at right, hop
+            lia "Tem pizza fria, prazo e um Ctrl+V. Não pergunta do Ctrl+V."
+            mc "Agora eu só quero saber do Ctrl+V."
+
+        "Relaxa. Todo mundo tem um código desses.":
+            $ ch00_lia_reply = CH00_LIA_REPLY_KIND
+            lia "...Você nunca escreveu um código."
+            mc "Então imagina o meu."
+            show lia grin at right
+            lia "Tá. Esse eu quero ver."
+
     ## Guia Mangá 3: testes e depuração (antes do desafio 3).
     call dj_run_manga_panel(CH00_NOTE_TESTING) from after_testing_debugging
 
@@ -333,8 +357,15 @@ label ch00_prologue:
         mc "CARAMBA, FICOU TUDO VERDE! Meu coração quase saiu pela boca quando o terminal ficou vermelho!"
     else:
         mc "FICOU TUDO VERDE! Eu tava suando mais que no pity do banner do Dragão!"
-    ## Retorno do pedido da Lia na ponte 2 → 3 ("fica entre a gente").
-    mc "E bug vergonhoso no relatório? Que bug? Não vi nada."
+    ## Retorno da escolha da Lia; o `else` também atende saves feitos antes de ela existir.
+    if ch00_lia_reply == CH00_LIA_REPLY_CURIOUS:
+        mc "Consertei o relatório, Lia. Agora você me deve a história do Ctrl+V."
+        lia "Que Ctrl+V?"
+    elif ch00_lia_reply == CH00_LIA_REPLY_KIND:
+        lia "E você nem riu do meu código."
+        mc "Tô guardando pro meu."
+    else:
+        mc "E bug vergonhoso no relatório? Que bug? Não vi nada."
 
     if ch00_rank in (RANK_S, RANK_A):
         narrator "Yara confere o terminal verde duas vezes, como se ainda procurasse um bug escondido em algum canto."

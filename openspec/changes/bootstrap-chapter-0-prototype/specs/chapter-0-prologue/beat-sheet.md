@@ -90,6 +90,7 @@ A tela `laptop_challenge` mostra:
   * **Reação dinâmica da Yara** (varia conforme desempenho!):
     * *Passou com Rank S ou A (sem Dica Nível 3):* `+2` distribuídos via `record_challenge_completion` (`Yara +1 / Lia +1`). Ela cruza os braços, olha pro lado levemente corada (`yara blush`); em Rank S concede reconhecimento exclusivo + **`★ SELO SSR`** no Caderno.
     * *Passou com Rank B (usou Dica Nível 3):* `+1` via `record_challenge_completion` (`Yara +1`, com `+1` restante para `Lia` ao melhorar no replay — teto `+2`, zero exploit). Yara: *"Quebrou, pediu ajuda, consertou. Metade dos candidatos para no 'quebrou'."*
+* **Escolha da Lia (antes do desafio 3, 0 pts):** responder se o bug dela "fica entre a gente" (cúmplice / curioso / acolhedor), com retorno depois do desafio.
 * **Recompensa, Promoção & Escolha 4 — Cena Social de Encerramento (2–3 min, Fator Replay!):**
   * Yara entrega o crachá de pré-selecionado (`Pré-Selecionado (Lógica Aprovada)`) e marca o teste de Python para amanhã às 9h.
   * **Escolha 4 (Quem abordar antes de ir embora? — cada opção concede +2 pts totais balanceados):**

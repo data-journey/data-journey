@@ -79,6 +79,8 @@ Legenda de domínio: **[eng]** `game/engines/` + `tests/` · **[state]** `game/s
   - Telas: contraste dos arquivos futuros, título "Sobre" em JA numa linha só
   - Roteiro QA-01..10 com os nomes atuais dos botões e o que é proposital
 
+- [x] N15 Escolha da Lia antes do desafio 3 (`ch00_lia_reply`, 3 respostas, 0 afinidade, retorno depois do desafio), exceção ao congelamento pedida pelo criador em 2026-12-27 **[state][script][docs]**
+
 ## Fechamento
 - [ ] F1 Sessão única de QA manual (QA-01..10 + aceites pendentes de gaps, trio, briefing e treino) registrada em `gate.md`; marcar a tarefa 4.3 de `bootstrap-chapter-0-prototype`. (dono: criador)
 - [ ] F2 `G3A-P7` Sincronizar as delta specs em `openspec/specs/` e arquivar `fix-ch00-session1-gaps`, `add-ch00-challenge-trio`, `add-challenge-mission-briefing`, `add-training-challenges-menu`, `add-notebook-os-frame` e esta mudança. (dono: agente, com OK do criador)

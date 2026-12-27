@@ -40,9 +40,10 @@ default ch00_filter_failed_attempts = 0
 ## Estado do Capítulo 0 (constantes CH00_* em game/chapters/ch00_prologue.rpy)
 default ch00_rank = RANK_B
 default ch00_lobby_focus = CH00_LOBBY_POSTER
-## Escolhas 2, 3 e 4: guardadas no save para os próximos capítulos poderem lembrar delas
+## Escolhas 2, 3, da Lia e 4: guardadas no save para os próximos capítulos poderem lembrar delas
 default ch00_first_impression = None
 default ch00_first_rule = None
+default ch00_lia_reply = None
 default ch00_farewell = None
 
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
