@@ -164,7 +164,8 @@ Aprovado em 2026-12-28, para o Cap. 1 em diante.
 ### Requirement: Roda de Perguntas e Histórico Completo
 Aprovado em 2026-12-28, para o Cap. 1 em diante.
 - **Roda:** a lista DEVE voltar depois de cada resposta. Pergunta feita ganha `✓` e pode ser repetida; pergunta nova entra logo abaixo da que a abriu.
-- A saída DEVE ser sempre o último botão, com outra cor. São no máximo 6 botões na tela, contando a saída.
+- A saída DEVE ser sempre o último botão, com outra cor. São no máximo 6 botões na tela, contando a saída. Se não couber tudo, a pergunta já feita cede o lugar, e as últimas da lista esperam uma vaga.
+- A lista fica à direita, e quem responde, à esquerda.
 - As perguntas feitas DEVEM ficar no save.
 - **Histórico:** DEVE guardar também a opção escolhida, a pergunta feita e as mensagens do NekoSlack, na ordem em que apareceram.
 

@@ -49,6 +49,9 @@ default ch00_farewell = None
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
 
+## Perguntas já feitas em cada roda: {nome da roda: [ids]} (game/screens/dj_question_wheel.rpy)
+default dj_questions_asked = {}
+
 ## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
 default dj_bgm_silenced = False
 

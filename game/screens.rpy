@@ -434,6 +434,7 @@ screen main_menu():
             ## Só em desenvolvimento: game/prototype.rpy não vai no pacote do jogador
             if config.developer and renpy.has_label("dj_prototype_greeting"):
                 textbutton "Protótipo 1.1 A" style "dj_btn_editorial" xfill True action Start("dj_prototype_greeting")
+                textbutton "Protótipo da roda" style "dj_btn_editorial" xfill True action Start("dj_prototype_questions")
             textbutton _("Preferências / Idioma") style "dj_btn_editorial" xfill True action ShowMenu("preferences")
             textbutton _("Sobre") style "dj_btn_editorial" xfill True action ShowMenu("about")
             textbutton _("Sair") style "dj_btn_editorial" xfill True action Quit(confirm=not main_menu)
@@ -634,7 +635,10 @@ screen history():
                     spacing 4
                     if h.who:
                         text h.who font gui.name_text_font size 28 color DJ_GOLD substitute False
-                    text h.what size 26 color DJ_LIGHT_TEXT substitute False
+                    if h.kind == DJ_HISTORY_CHOICE:
+                        text "► " + h.what size 26 color DJ_CYAN substitute False
+                    else:
+                        text h.what size 26 color DJ_LIGHT_TEXT substitute False
 
             if not _history_list:
                 text _("Nenhum diálogo registrado ainda.") size 26 color DJ_MUTED_ON_DARK

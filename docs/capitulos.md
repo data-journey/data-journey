@@ -54,6 +54,22 @@ label chNN_nome:
     call screen chapter_end_card(CHNN_TITLE, (CHNN_CHALLENGE_ID,), _("Teaser do próximo"))
 ```
 
+Roda de perguntas (o jogador pergunta quanto quiser e sai quando quiser):
+
+```renpy
+define chNN_lia_wheel = QuestionWheel(
+    Question("python", _("O que é Python?"), "chNN_q_python", opens=("answers",)),
+    Question("answers", _("E ele responde como?"), "chNN_q_answers"),
+)
+
+    show lia neutral at left
+    call dj_ask_questions("chNN_lia_wheel", _("Vamos digitar")) from after_chNN_lia_wheel
+
+label chNN_q_python:
+    lia "É dar ordem pro computador por escrito!"
+    return
+```
+
 Regras do `.rpy` de capítulo:
 - Só narrativa, escolhas, chamadas de tela e atualização de estado. Conta e regra vão para `game/engines/`.
 - Valores fixos viram `define` com nome em MAIÚSCULAS, nunca soltos no meio da cena.

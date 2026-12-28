@@ -552,6 +552,9 @@ translate japanese strings:
     old "Fechar versões"
     new "バージョン一覧を閉じる"
 
+    old "[row.question.caption!t] Já perguntei."
+    new "[row.question.caption!t] 質問済み。"
+
     old "PROJETO"
     new "プロジェクト"
 

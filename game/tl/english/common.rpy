@@ -552,6 +552,9 @@ translate english strings:
     old "Fechar versões"
     new "Close versions"
 
+    old "[row.question.caption!t] Já perguntei."
+    new "[row.question.caption!t] Already asked."
+
     old "PROJETO"
     new "PROJECT"
 

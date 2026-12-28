@@ -193,6 +193,9 @@ label dj_snapshots:
             unlock_note(dj_note_id)
             dj_shoot_guide("3{}_guia_manga".format(dj_number), dj_note_id)
 
+    $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar")
+    $ dj_questions_asked = {"dj_prototype_lia_wheel": ["python"]}
+    $ dj_shoot_screen("82_roda_com_marca", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar", hidden_ids=("ctrl_v",))
     $ dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay
