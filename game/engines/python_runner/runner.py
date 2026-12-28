@@ -44,7 +44,7 @@ def run_code(source: str) -> RunOutcome:
     own_names = frozenset(namespace)
     error = _execute(prepared, namespace)
     variables = {
-        name: value for name, value in namespace.items() if name not in own_names and isinstance(value, SIMPLE_TYPES)
+        name: value for name, value in namespace.items() if name not in own_names and type(value) in SIMPLE_TYPES
     }
     return RunOutcome(printer.lines(), variables, error)
 

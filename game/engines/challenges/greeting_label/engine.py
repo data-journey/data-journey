@@ -58,7 +58,7 @@ class GreetingLabelEngine(TypedPieceEngine):
         self.pass_mentors = PASS_MENTORS_LIA
         self.slots = SLOTS
         # The scene is about the player's name: this challenge reads no game table.
-        self.items: tuple = ()
+        self.items: tuple[object, ...] = ()
 
     # Contract of the editor --------------------------------------------------------------
     def default_submission(self) -> TypedSubmission:

@@ -29,8 +29,10 @@ class StepCounter:
     def tick(self) -> None:
         """Called by the instrumented code at the start of every loop turn and function."""
         self.steps += 1
-        if self.steps > MAX_STEPS or time.monotonic() > self.deadline:
+        if self.steps > MAX_STEPS:
             raise CodeStopped(ErrorKind.ENDLESS)
+        if time.monotonic() > self.deadline:
+            raise CodeStopped(ErrorKind.SLOW)
 
 
 def ensure_size(value: Any) -> Any:

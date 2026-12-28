@@ -26,17 +26,17 @@ GREETING_LABEL = ChallengeLines(
     prompt=line(
         pt_br=(
             "O `greeting.py` chama todo mundo de VISITOR. Faça ele dizer o seu nome.\n"
-            'Troque os dois `"VISITOR"`: na linha 1, o que fica guardado; na linha 2, o que o `print` lê.\n'
+            "Na linha 1, guarde o seu nome em `player_name`. Na linha 2, faça o `print` ler `player_name`.\n"
             "Clique em TESTAR: o código também precisa funcionar com outro nome."
         ),
         en=(
             "`greeting.py` calls everyone VISITOR. Make it say your name.\n"
-            'Change both `"VISITOR"`: on line 1, what gets stored; on line 2, what `print` reads.\n'
+            "On line 1, store your name in `player_name`. On line 2, make `print` read `player_name`.\n"
             "Click TEST: the code also has to work with another name."
         ),
         ja=(
             "`greeting.py` は誰でも VISITOR と呼ぶ。自分の名前を呼ばせよう。\n"
-            '2つの `"VISITOR"` を変える。1行目はしまう中身、2行目は `print` が読むもの。\n'
+            "1行目で自分の名前を `player_name` にしまう。2行目で `print` に `player_name` を読ませる。\n"
             "「テスト」をクリック。別の名前でも動けば合格。"
         ),
     ),
@@ -195,12 +195,18 @@ GREETING_LABEL = ChallengeLines(
             ja="名前に引用符がないよ！Python がラベルだと思ってビンを探しに行って、手ぶらで帰ってきた。",
         ),
         ERR_ONLY_STORED: line(
-            pt_br='Seu nome tá no pote, mas o `print` nem abriu! A linha 2 ainda diz `"VISITOR"`. Põe a etiqueta lá.',
-            en=(
-                "Your name is in the jar, but `print` never opened it! "
-                'Line 2 still says `"VISITOR"`. Put the label there.'
+            pt_br=(
+                "Você já guardou um nome no pote, mas o `print` nem abriu! "
+                'Na linha 2, troca `"VISITOR"` por `player_name`, sem aspas.'
             ),
-            ja='名前はビンに入ってるのに、`print` が開けてない！2行目がまだ `"VISITOR"`。ラベルにしてね。',
+            en=(
+                "You already stored a name in the jar, but `print` never opened it! "
+                'On line 2, swap `"VISITOR"` for `player_name`, no quotes.'
+            ),
+            ja=(
+                "名前はもうビンに入ってるのに、`print` が開けてない！"
+                '2行目の `"VISITOR"` を、引用符なしの `player_name` に変えてね。'
+            ),
         ),
         ERR_HARDCODED_NAME: line(
             pt_br=(
@@ -218,8 +224,7 @@ GREETING_LABEL = ChallengeLines(
         ),
         ERR_QUOTED_LABEL: line(
             pt_br=(
-                "Ele leu a etiqueta em voz alta! Com aspas, `player_name` vira texto. "
-                "Tira as aspas e ele abre o pote."
+                "Ele leu a etiqueta em voz alta! Com aspas, `player_name` vira texto. Tira as aspas e ele abre o pote."
             ),
             en="It read the label out loud! With quotes, `player_name` is just text. Drop them and it opens the jar.",
             ja="ラベルをそのまま読み上げちゃった！引用符つきだとただの文字列。外せばビンを開けてくれるよ。",
@@ -256,8 +261,7 @@ GREETING_LABEL = ChallengeLines(
         ),
         ERR_PYTHON: line(
             pt_br=(
-                "Calma, nada quebrou! O Python só parou. "
-                "Olha a linha no terminal: ele é dramático, mas dá o endereço!"
+                "Calma, nada quebrou! O Python só parou. Olha a linha no terminal: ele é dramático, mas dá o endereço!"
             ),
             en=(
                 "Easy, nothing broke! Python just stopped. Check the line in the terminal: "

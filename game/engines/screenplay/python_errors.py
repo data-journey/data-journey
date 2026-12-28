@@ -38,6 +38,11 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
         en="Python does not know the name {detail}. If it is a text, the quotes are missing.",
         ja="Pythonは {detail} という名前を知らないよ。文字列なら引用符が必要だよ。",
     ),
+    ErrorKind.LOCAL_NAME: line(
+        pt_br="A função usou uma variável antes de guardar algo nela. Guarde um valor primeiro, dentro da função.",
+        en="The function used a variable before storing anything in it. Store a value first, inside the function.",
+        ja="関数の中で、まだ何もしまっていない変数を使ったよ。先に関数の中で値をしまおう。",
+    ),
     ErrorKind.TYPE: line(
         pt_br="Esta conta mistura tipos que não combinam, como texto e número.",
         en="This line mixes types that do not go together, such as text and number.",
@@ -82,6 +87,11 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
         pt_br="Este código não ia parar nunca. O notebook parou por você.",
         en="This code was never going to stop. The notebook stopped it for you.",
         ja="このコードは終わらないところだったよ。ノートが代わりに止めたよ。",
+    ),
+    ErrorKind.SLOW: line(
+        pt_br="Este código demorou demais. O notebook parou por você.",
+        en="This code took too long. The notebook stopped it for you.",
+        ja="このコードは時間がかかりすぎたよ。ノートが代わりに止めたよ。",
     ),
     ErrorKind.TOO_BIG: line(
         pt_br="O resultado ficou grande demais para este notebook.",

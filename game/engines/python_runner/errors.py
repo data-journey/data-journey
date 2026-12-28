@@ -12,7 +12,7 @@ ELLIPSIS = "…"
 
 
 class ErrorKind(StrEnum):
-    """One friendly sentence per kind (see `tests/test_python_runner.py`)."""
+    """One friendly sentence per kind. The values go into saves: never rename them."""
 
     SYNTAX = "syntax"
     SYNTAX_QUOTE = "syntax_quote"
@@ -20,6 +20,7 @@ class ErrorKind(StrEnum):
     SYNTAX_COLON = "syntax_colon"
     SYNTAX_INDENT = "syntax_indent"
     NAME = "name"
+    LOCAL_NAME = "local_name"
     TYPE = "type"
     VALUE = "value"
     INDEX = "index"
@@ -29,6 +30,7 @@ class ErrorKind(StrEnum):
     NOT_YET = "not_yet"
     NOT_ALLOWED = "not_allowed"
     ENDLESS = "endless"
+    SLOW = "slow"
     TOO_BIG = "too_big"
     OTHER = "other"
 
@@ -53,6 +55,7 @@ class CodeStopped(BaseException):
 
 # First match wins: subclasses come before their parents.
 EXCEPTION_KINDS: tuple[tuple[type[BaseException], ErrorKind], ...] = (
+    (UnboundLocalError, ErrorKind.LOCAL_NAME),
     (NameError, ErrorKind.NAME),
     (IndexError, ErrorKind.INDEX),
     (KeyError, ErrorKind.KEY),

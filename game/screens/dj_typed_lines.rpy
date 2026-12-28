@@ -5,6 +5,7 @@
 init python:
     from engines.core.typed_engine import MAX_PIECE_CHARS
 
+
     class DJPieceInputValue(InputValue, FieldEquality):
         """O texto de uma linha, guardado na Session: entra no save junto com ela."""
 
@@ -46,7 +47,8 @@ init python:
 
     def describe_typed_line(line):
         """Leitor de tela: número e código da linha."""
-        return __("Linha %(line_no)d: %(code)s. Escrever nesta linha") % {"line_no": line.line_no, "code": escape_renpy_text(line.code)}
+        code = escape_renpy_text(line.code)
+        return __("Linha %(line_no)d: %(code)s. Escrever nesta linha") % {"line_no": line.line_no, "code": code}
 
 define DJ_FIELD_MIN_WIDTH = 150
 define DJ_FIELD_CARET_WIDTH = 2

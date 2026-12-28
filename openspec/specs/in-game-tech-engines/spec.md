@@ -124,7 +124,7 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 **Executor do código digitado (`engines/python_runner/`, 2026-12-28):** o código roda no Python embutido, depois de passar por uma lista do que é permitido (`syntax_rules.py`).
 - Sem `import`, disco, rede ou nome interno do Python (`__x__`). Fora da lista, o código nem começa a rodar.
-- Laços e funções contam passos, e um relógio de 1 s é a segunda trava. Valor grande demais também para o código.
+- Laços e funções contam passos, e um relógio de 1 s é a segunda trava. Valor grande demais também para o código: tudo o que entra numa chamada ou f-string é medido antes. Passos demais e tempo demais têm frases diferentes, para não acusar de infinito um código só lento.
 - `run_code` nunca levanta erro por culpa do jogador: devolve o que foi impresso, as variáveis simples e o erro com a linha. A frase do erro fica em `screenplay/python_errors.py`, nos 3 idiomas.
 - Comando de capítulo novo entra na lista junto com o teste dele.
 

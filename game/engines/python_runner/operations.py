@@ -59,7 +59,11 @@ def calculate(symbol: str, left: Any, right: Any) -> Any:
 def calculate_in_place(symbol: str, left: Any, right: Any) -> Any:
     """`left <symbol>= right`: a list keeps being the same list, as in Python."""
     if symbol == ADD and isinstance(left, list):
-        return ensure_size(operator.iadd(left, right))
+        operator.iadd(left, right)
+        # Only the length: walking the whole list every turn would make a correct loop slow.
+        if len(left) > MAX_WEIGHT:
+            raise CodeStopped(ErrorKind.TOO_BIG)
+        return left
     return calculate(symbol, left, right)
 
 
@@ -78,7 +82,9 @@ def limited_round(number: Any, ndigits: int | None = None) -> Any:
 
 
 def type_of(value: Any) -> type:
-    """`type(value)`, without the 3-argument form that creates classes."""
+    """`type(value)`, without the ways to create classes: 3 arguments, or `type` of a type."""
+    if isinstance(value, type):
+        raise CodeStopped(ErrorKind.NOT_YET, "type")
     return type(value)
 
 

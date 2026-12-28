@@ -11,8 +11,8 @@ NAME_SIZE = "_dj_size"
 NAME_CALCULATE = "_dj_calculate"
 NAME_CALCULATE_IN_PLACE = "_dj_calculate_in_place"
 
-# Methods that store their argument in a list (the argument must be measured first).
-STORING_METHODS = frozenset({"append"})
+# `len` never walks its argument; measuring it would make `while len(values) < n` slow.
+UNMEASURED_FUNCTIONS = frozenset({"len"})
 
 OPERATOR_SYMBOLS: dict[type[ast.operator], str] = {
     ast.Add: "+",
@@ -55,7 +55,7 @@ class Instrumenter(ast.NodeTransformer):
 
     def visit_FormattedValue(self, node: ast.FormattedValue) -> ast.FormattedValue:
         """Only the value: the format after `:` must stay a plain f-string piece."""
-        node.value = self.visit(node.value)
+        node.value = _sized(self.visit(node.value))
         return node
 
     def visit_BinOp(self, node: ast.BinOp) -> ast.Call:
@@ -82,7 +82,11 @@ class Instrumenter(ast.NodeTransformer):
         return node
 
     def visit_Call(self, node: ast.Call) -> ast.Call:
+        """Measure what goes into a call: a list that grew by `append` was never measured as a whole."""
         self.generic_visit(node)
-        if isinstance(node.func, ast.Attribute) and node.func.attr in STORING_METHODS:
-            node.args = [_sized(argument) for argument in node.args]
+        if isinstance(node.func, ast.Name) and node.func.id in UNMEASURED_FUNCTIONS:
+            return node
+        node.args = [_sized(argument) for argument in node.args]
+        for keyword in node.keywords:
+            keyword.value = _sized(keyword.value)
         return node

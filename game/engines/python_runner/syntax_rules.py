@@ -21,6 +21,9 @@ ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
     }
 )  # fmt: skip
 
+# `bytes`, complex numbers and `...` have no size checks and no lesson (`bool` is an `int`).
+ALLOWED_CONSTANTS = (str, int, float, type(None))
+
 ALLOWED_METHODS: frozenset[str] = frozenset(
     {"append", "get", "items", "keys", "lower", "strip", "title", "upper", "values"}
 )
@@ -49,13 +52,17 @@ def find_forbidden(tree: ast.AST, source: str) -> RunError | None:
 def _forbidden_kind(node: ast.AST, parent: ast.AST) -> ErrorKind | None:
     if any(_is_forbidden_name(name) for name in _names_in(node)):
         return ErrorKind.NOT_ALLOWED
-    if type(node) not in ALLOWED_NODES:
+    if type(node) not in ALLOWED_NODES or _is_unknown_constant(node):
         return ErrorKind.NOT_YET
     if isinstance(node, ast.Attribute) and not _is_known_method_call(node, parent):
         return ErrorKind.NOT_YET
     if isinstance(node, ast.FormattedValue) and not _has_simple_format(node):
         return ErrorKind.NOT_YET
     return None
+
+
+def _is_unknown_constant(node: ast.AST) -> bool:
+    return isinstance(node, ast.Constant) and not isinstance(node.value, ALLOWED_CONSTANTS)
 
 
 def _names_in(node: ast.AST) -> tuple[str, ...]:

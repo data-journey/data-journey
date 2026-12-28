@@ -13,6 +13,7 @@
 - [x] 2.4 Botão "Protótipo 1.1 A" no menu principal, só em desenvolvimento (`game/prototype.rpy`)
 
 ## 3. Prova
+- [x] 3.0 Revisão do `python-senior-reviewer` (2026-12-28): PEP 8 aprovada; 3 formas de travar o jogo e 7 ajustes corrigidos, com testes
 - [x] 3.1 Teclado, colar, acentos, salvar e carregar conferidos no jogo com teclas simuladas (2026-12-28)
 - [ ] 3.2 O criador joga o 1.1 A pelo Launcher (dono: criador)
 - [ ] 3.3 2 iniciantes concluem sem ajuda (dono: criador)

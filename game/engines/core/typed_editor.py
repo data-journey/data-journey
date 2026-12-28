@@ -5,15 +5,16 @@ Blocks reuse the inline picker of `CodeEditorSession`; typing changes one text f
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import ClassVar
 
 from engines.core.code_editor import FIRST_LINE_NO, CodeEditorSession, EditorLine, LineOption
-from engines.core.contracts import DEFAULT_LANGUAGE, ResultRow
+from engines.core.contracts import DEFAULT_LANGUAGE, LocalizedText, ResultRow
 from engines.core.typed_engine import MAX_PIECE_CHARS, TypedPieceEngine, TypedSubmission
 from engines.progression.player_name import DEFAULT_PLAYER_NAME
 
 
 class EditMode(StrEnum):
-    """How the player is writing now."""
+    """How the player is writing now. The values go into saves: never rename them."""
 
     TYPE = "type"
     BLOCKS = "blocks"
@@ -42,6 +43,8 @@ class TypedEditorSession(CodeEditorSession):
 
     has_typing = True
     engine: TypedPieceEngine
+    # Name of each test in the terminal, by `case_id`.
+    case_labels: ClassVar[dict[str, LocalizedText]]
 
     def __init__(self, engine: TypedPieceEngine, is_replay: bool = False) -> None:
         super().__init__(engine, is_replay=is_replay)
@@ -92,7 +95,8 @@ class TypedEditorSession(CodeEditorSession):
 
     def set_piece(self, line_id: str, text: str) -> None:
         """Keep what the player typed; only a real change asks for a new test."""
-        piece = text[:MAX_PIECE_CHARS]
+        # One line only: a line break would shift the numbers of the lines below.
+        piece = "".join(text.splitlines())[:MAX_PIECE_CHARS]
         if piece == self.typed_pieces[line_id]:
             return
         self.typed_pieces[line_id] = piece

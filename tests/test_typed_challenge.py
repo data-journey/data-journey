@@ -41,6 +41,7 @@ from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA
 from engines.core.run_state import RunState
 from engines.core.typed_editor import EditMode
 from engines.core.typed_engine import MAX_PIECE_CHARS, show_spaces
+from engines.core.typed_output import first_error, shown_actual, shown_expected
 from engines.registry import SCREEN_TYPED_PIECE, resume_or_create_session, screen_for_challenge
 from engines.screenplay.chapter_01 import GREETING_LABEL
 from engines.screenplay.ui_labels import GREETING_CASE_LABELS
@@ -223,7 +224,44 @@ class TestTyping(unittest.TestCase):
         self.assertEqual([row.expected for row in session.results.rows()], ["Good morning, Ana", "Good morning, Bia"])
 
 
+class TestTerminalOutput(unittest.TestCase):
+    def test_failed_row_marks_its_spaces_until_the_code_changes(self):
+        session = typed('"Ana "', "player_name")
+        session.run_tests()
+        row = session.results.rows()[0]
+        self.assertEqual(
+            (shown_expected(row, False), shown_actual(row, False)), ("Good·morning,·Ana", "Good·morning,·Ana·")
+        )
+        self.assertEqual((shown_expected(row, True), shown_actual(row, True)), ("Good morning, Ana", None))
+
+    def test_passed_row_is_shown_as_printed(self):
+        session = typed(*RIGHT_PIECES)
+        session.run_tests()
+        self.assertEqual(shown_actual(session.results.rows()[0], False), "Good morning, Ana")
+
+    def test_python_error_is_explained_only_for_the_tested_code(self):
+        session = typed('"Ana"', "player_na")
+        session.run_tests()
+        rows = session.results.rows()
+        self.assertEqual(first_error(rows, False).line_no, 2)
+        self.assertIsNone(first_error(rows, True))
+        self.assertIsNone(shown_actual(rows[0], False))
+
+    def test_line_break_never_reaches_the_code(self):
+        session = typed('"Ana"', "\n}")
+        session.run_tests()
+        self.assertEqual(session.typed_pieces[LINE_PRINT], "}")
+        self.assertTrue(session.code_lines()[1].is_flagged)
+
+    def test_every_test_has_a_label(self):
+        session = GreetingLabelSession()
+        self.assertEqual(set(session.case_labels), {row.case_id for row in session.results.rows()})
+
+
 class TestSaveAndRegistry(unittest.TestCase):
+    def test_edit_modes_keep_the_value_written_in_old_saves(self):
+        self.assertEqual([mode.value for mode in EditMode], ["type", "blocks"])
+
     def test_save_and_load_keep_everything_typed(self):
         session = typed('"Ana"', "player_na")
         session.focus_line(LINE_PRINT)

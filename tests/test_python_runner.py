@@ -102,6 +102,9 @@ class FriendlyErrorTests(RunnerTestCase):
         self.assertEqual(self.assert_stops("print(Ana)", ErrorKind.NAME).detail, "Ana")
         self.assertEqual(self.assert_stops('x = {}\nx["level"]', ErrorKind.KEY, 2).detail, "'level'")
 
+    def test_variable_used_before_being_stored_in_the_function(self):
+        self.assert_stops("total = 0\ndef add():\n    total += 1\nadd()", ErrorKind.LOCAL_NAME, 3)
+
     def test_output_before_the_error_is_kept(self):
         outcome = run_code('print("a")\nprint(b)')
         self.assertEqual((outcome.output, outcome.error.line_no), (("a",), 2))
@@ -143,6 +146,15 @@ class SandboxTests(RunnerTestCase):
     def test_type_does_not_create_classes(self):
         self.assert_stops('type("A", (), {})', ErrorKind.TYPE)
 
+    def test_type_of_a_type_does_not_reach_the_metaclass(self):
+        source = 'T = type(type(1))\nN = T("N", (type(1),), {})\nx = N(9)'
+        self.assert_stops(source, ErrorKind.NOT_YET, 1)
+
+    def test_constants_without_brakes_are_refused(self):
+        for source in ('x = b"a" * 10 ** 10', 'x = b"%300000000d" % 1', "x = 1j", "x = ..."):
+            with self.subTest(source=source):
+                self.assert_stops(source, ErrorKind.NOT_YET)
+
     def test_builtins_are_only_the_listed_ones(self):
         expected = {
             "abs", "bool", "dict", "enumerate", "float", "int", "len", "list", "max", "min",
@@ -170,7 +182,7 @@ class BrakeTests(RunnerTestCase):
 
     def test_clock_stops_slow_steps(self):
         with mock.patch("engines.python_runner.limits.MAX_SECONDS", -1.0):
-            self.assert_stops("for x in [1]:\n    pass", ErrorKind.ENDLESS)
+            self.assert_stops("for x in [1]:\n    pass", ErrorKind.SLOW)
 
     def test_huge_values_stop_before_being_built(self):
         for source in ("9 ** 9 ** 9", '"a" * 10 ** 9', "[0] * 10 ** 9", "range(10 ** 12)", "round(5, -(10 ** 9))"):
@@ -190,6 +202,24 @@ class BrakeTests(RunnerTestCase):
             self.assertEqual(error.kind, ErrorKind.TOO_BIG, body)
             self.assertIn(line_no, (None, error.line_no), body)
 
+    def test_list_grown_by_append_is_measured_before_being_walked(self):
+        grow = 'x = "a" * 1000\nvalues = []\nfor i in range(100):\n    values.append(x)\n'
+        for use in ("print(values)", "text = str(values)", 'text = f"{values}"', "print(1, end=values)"):
+            with self.subTest(use=use):
+                self.assert_stops(grow + use, ErrorKind.TOO_BIG, 5)
+        self.assert_stops(
+            "x = [0] * 100\nvalues = []\nfor i in range(20000):\n    values.append(x)\ntotal = sum(values, [])",
+            ErrorKind.TOO_BIG,
+            5,
+        )
+
+    def test_correct_long_loops_are_not_accused(self):
+        self.assert_prints("a = []\nfor i in range(8000):\n    a += [i]\nprint(len(a))", "8000")
+        self.assert_prints("a = []\nwhile len(a) < 8000:\n    a.append(1)\nprint(len(a))", "8000")
+
+    def test_in_place_add_also_stops_growing(self):
+        self.assert_stops("a = [1]\nwhile True:\n    a += a", ErrorKind.TOO_BIG, 3)
+
     def test_old_style_formatting_and_wide_formats_are_refused(self):
         self.assert_stops('"%9999999d" % 1', ErrorKind.NOT_YET)
         self.assert_stops('width = 9\nf"{1:{width}}"', ErrorKind.NOT_YET, 2)
@@ -204,6 +234,17 @@ class BrakeTests(RunnerTestCase):
 
 
 class SaveSafetyTests(unittest.TestCase):
+    def test_kinds_keep_the_value_written_in_old_saves(self):
+        self.assertEqual({kind.name.lower() for kind in ErrorKind}, {kind.value for kind in ErrorKind})
+        self.assertEqual(
+            {kind.value for kind in ErrorKind},
+            {
+                *("syntax", "syntax_quote", "syntax_bracket", "syntax_colon", "syntax_indent", "name", "local_name"),
+                *("type", "value", "index", "key", "zero_division", "assertion", "not_yet", "not_allowed"),
+                *("endless", "slow", "too_big", "other"),
+            },
+        )
+
     def test_outcome_survives_a_save(self):
         outcome = run_code('name = "Ana"\nprint(name)\nprint(other)')
         self.assertEqual(pickle.loads(pickle.dumps(outcome)), outcome)
