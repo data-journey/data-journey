@@ -695,3 +695,21 @@ translate english strings:
 
     old "Responder:"
     new "Reply:"
+
+    old "★ Convite"
+    new "★ Invite"
+
+    old "com [mentor_name]"
+    new "with [mentor_name]"
+
+    old "[place.name!t], com [mentor_name]."
+    new "[place.name!t], with [mentor_name]."
+
+    old "[place.name!t], com [mentor_name]. Tem um convite."
+    new "[place.name!t], with [mentor_name]. There is an invite."
+
+    old "Sala de servidores"
+    new "Server room"
+
+    old "Copa"
+    new "Pantry"

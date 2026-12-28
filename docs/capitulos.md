@@ -81,6 +81,23 @@ Conversa no NekoSlack (a cena continua ao lado da janela, então quem fala em vo
 
 Canais, pessoas e `chat_<nome>` ficam em `game/screens/dj_nekoslack.rpy`. Emoji só ali e só da lista fechada.
 
+Tempo livre (2 cartões, 1 escolha por episódio) e Bond Event:
+
+```renpy
+define ch01_ep4_places = (
+    FreeTimePlace(_("Sala de servidores"), "yara", "ch01_ep4_servers"),
+    FreeTimePlace(_("Copa"), "lia", "ch01_ep4_pantry"),
+)
+
+    call dj_spend_free_time(_("O fim do expediente"), "ch01_ep4_places") from after_ch01_ep4_free_time
+    # ... resto do episódio ...
+    call dj_play_bond_event from after_ch01_ep4_bond    # última linha antes do jump; não faz nada sem convite aceito
+```
+
+A `★` aparece sozinha quando o evento está na fila, o episódio já permite (`BOND_INVITE_EPISODES`, em
+`game/engines/story/free_time.py`) e os 2 labels existem: `lia_bond_1` (a cena) e `lia_bond_1_invite` (o convite, que
+termina em `return True` ou `return False`).
+
 Roda de perguntas (o jogador pergunta quanto quiser e sai quando quiser):
 
 ```renpy

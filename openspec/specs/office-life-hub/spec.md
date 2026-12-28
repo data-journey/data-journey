@@ -52,7 +52,7 @@ Durante as janelas de tempo livre (*Almoço*, *Pausa do Café* ou *Pós-Expedien
 
 Cada cartão DEVE mostrar o nome do lugar, o mini-retrato de quem está lá e uma `★` quando houver um **Bond Event** disponível.
 
-**A `★` é um convite (aprovado em 2026-12-28):** a cena do cartão acontece normalmente e termina com o convite. O Bond Event vem no fim do episódio, no máximo 1 por episódio. Convite não aceito continua na fila; o que sobrar aparece na semana seguinte ao Mega Evento, antes da escolha do final.
+**A `★` é um convite (aprovado em 2026-12-28):** a cena do cartão acontece normalmente e termina com o convite. O Bond Event vem no fim do episódio, no máximo 1 por episódio. Convite não aceito, ou aceito e não tocado, continua na fila; o convite de cada evento só aparece a partir do episódio marcado em `BOND_INVITE_EPISODES` (`game/engines/story/free_time.py`); o que sobrar aparece na semana seguinte ao Mega Evento, antes da escolha do final.
 
 #### Scenario: Escolha de personagem no intervalo
 - **GIVEN** que o jogador tem 1 ação de Tempo Livre no almoço e tanto Yara (Sala de Servidores) quanto Lia (Copa do Café) estão disponíveis

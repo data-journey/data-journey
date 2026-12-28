@@ -68,6 +68,7 @@ from engines.screenplay.ui_labels import (
 )
 from engines.story.chat import ChatMember, ChatRow
 from engines.story.episodes import Episode
+from engines.story.free_time import FreeTimePlace
 from engines.story.question_wheel import Question, WheelRow
 
 ALL_LANGUAGES = {LANG_PT_BR, LANG_EN, LANG_JA}
@@ -77,6 +78,7 @@ SAVED_CLASS_MODULES = {
     ChatMember: "engines.story.chat",
     ChatRow: "engines.story.chat",
     Episode: "engines.story.episodes",
+    FreeTimePlace: "engines.story.free_time",
     Question: "engines.story.question_wheel",
     WheelRow: "engines.story.question_wheel",
     BackpackFilterSession: "engines.challenges.backpack_filter.session",

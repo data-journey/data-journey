@@ -64,6 +64,8 @@ label dj_run_episode_opening(episode_id):
     $ dj_identify_run()
     $ dj_episode_id = episode_id
     $ dj_last_step = episode_id
+    ## Convite aceito que não tocou no episódio anterior volta para a fila
+    $ dj_bond_tonight = ""
     $ current_chapter_label = "EP. " + EPISODES[episode_id].code
     ## O load recomeça neste checkpoint: por isso o save feito no cartão volta para o cartão.
     $ renpy.checkpoint()

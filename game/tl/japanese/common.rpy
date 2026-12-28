@@ -695,3 +695,21 @@ translate japanese strings:
 
     old "Responder:"
     new "返信："
+
+    old "★ Convite"
+    new "★ お誘い"
+
+    old "com [mentor_name]"
+    new "[mentor_name]と"
+
+    old "[place.name!t], com [mentor_name]."
+    new "[place.name!t]、[mentor_name]と。"
+
+    old "[place.name!t], com [mentor_name]. Tem um convite."
+    new "[place.name!t]、[mentor_name]と。お誘いがあります。"
+
+    old "Sala de servidores"
+    new "サーバールーム"
+
+    old "Copa"
+    new "給湯室"

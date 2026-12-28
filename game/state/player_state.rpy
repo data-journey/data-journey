@@ -26,6 +26,8 @@ default affinity_points = {
 
 default completed_bond_events = []
 default available_bond_events = []
+## Bond Event cujo convite foi aceito hoje; toca no fim do episódio
+default dj_bond_tonight = ""
 default challenge_mastery = {}
 default unlocked_notes = []
 ## Desafios cujo Cartão de Missão já foi lido (abre sozinho só na 1ª vez). No treino, vale o persistent.
@@ -111,6 +113,11 @@ transform dj_mini_portrait:
 transform dj_bust_portrait:
     crop (145, 0, 360, 460)
     zoom 0.24
+
+## Do peito para cima, para o cartão do tempo livre
+transform dj_card_portrait:
+    crop (50, 60, 613, 400)
+    zoom 0.75
 
 transform dj_toast_slide:
     on show:

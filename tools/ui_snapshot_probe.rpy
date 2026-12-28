@@ -205,6 +205,12 @@ label dj_snapshots:
         dj_shoot_screen("85_chat_mensagem", "dj_chat_line", who="Bento", what="Temos gente nova!")
         dj_shoot_screen("86_chat_resposta", "dj_chat_reply", items=[DJSnapshotChoice(text) for text in ("Bom dia! O erro foi nosso.", "O sistema exagerou. A gente conversou com ele.", "Eu também recebi. Doeu aqui também.")])
         dj_close_chat()
+    python:
+        dj_episode_id = "ch01_ep4"
+        available_bond_events = ["lia_bond_1"]
+        dj_shoot_screen("87_tempo_livre", "dj_free_time", title="O fim do expediente", places_name="dj_prototype_places")
+        available_bond_events = []
+        dj_episode_id = EPISODE_CH00
     $ dj_shoot_screen("83_abertura_episodio", "dj_episode_opening", episode_id="ch01_ep8")
     $ dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL)
 
