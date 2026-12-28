@@ -55,8 +55,8 @@ O jogo DEVE ser projetado para o seguinte perfil de experiência:
 - **Classificação indicativa e tom do romance:** **Livre / 12+** (*slice-of-life* romântico fofo e comédia leve no estilo *Wotakoi* / *New Game!*, zero conteúdo adulto/NSFW) — garantindo distribuição livre em itch.io, Steam, criadores de conteúdo tech, escolas e faculdades.
 - **Duração alvo:**
   - **Prólogo / Vertical Slice (Capítulo 0):** ~20 minutos (trio de desafios, decisão 2026-12-23) (onboarding acolhedor sem sobrecarga);
-  - **Jogo Completo (Caps. 1 a 7 — 7 Semanas na PixelNeko):** **49 episódios curtos** (15–25 min cada, cerca de 12 a 20 horas) mais os finais; a duração segue o conteúdo e conceito não é cortado para caber em horas. Inclui rotina de escritório (**NekoSlack** + Mapa de Tempo Livre), *Bond Events* (Ranks 1–5) e múltiplos finais.
-- **Estrutura dos capítulos futuros:** Cada capítulo (Caps. 1 a 7) DEVE corresponder a **1 Semana da Contagem Regressiva para o Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles***, dividido em **5 a 9 episódios curtos** (mapa em `story-script/spec.md`, seções 4 e 8), com rotina de escritório (NekoSlack + Mapa do Escritório) e culminando em um **"Incidente de Sexta-Feira às 17h"** (mini-boss integrador com dados sujos reais e Medidor de Saúde do Servidor).
+  - **Jogo Completo (Caps. 1 a 7 — 7 Semanas na PixelNeko):** **49 episódios curtos** (15–25 min cada, cerca de 12 a 20 horas) mais os finais; a duração segue o conteúdo e conceito não é cortado para caber em horas. Inclui rotina de escritório (**NekoSlack** + menu de Tempo Livre), *Bond Events* (Ranks 1–5) e múltiplos finais.
+- **Estrutura dos capítulos futuros:** Cada capítulo (Caps. 1 a 7) DEVE corresponder a **1 Semana da Contagem Regressiva para o Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles***, dividido em **5 a 9 episódios curtos** (mapa em `story-script/spec.md`, seções 4 e 8), com rotina de escritório (NekoSlack + Tempo Livre) e culminando em um **"Incidente de Sexta-Feira às 17h"** (mini-boss integrador com dados sujos reais e Medidor de Saúde do Servidor).
 - **Plataforma primária:** **PC-first (Windows/Linux/macOS)** via **Ren'Py 8.x**, rodando 100% offline e construído com **motores 100% Python puro** para manter portabilidade futura para Web (itch.io) e Android sem retrabalho.
 - **Protagonista:** Masculino fixo (pronomes `ele/dele`, nome editável pelo jogador) para fluidez natural de flexão em PT-BR, EN e JA.
 - **Idiomas e Dublagem:**
@@ -95,7 +95,7 @@ Para evitar *burnout* solo e validar o jogo antes de investir meses na produçã
 | Marco | Conteúdo Entregue | Modelo | Critério para Avançar |
 | :--- | :--- | :--- | :--- |
 | **M1 — Demo Pública (Vertical Slice)** | Capítulo 0 completo (~20 min, PT-BR + EN/JA opcional pós-freeze, placeholders ou arte MVP) | Gratuito (**itch.io**) | Aprovação no playtest de validação do *Fun Risk* (sem travamentos e interesse pelo Cap. 1) |
-| **M2 — Temporada 1 / Early Access** | Arcos 0 a 2 (Algoritmos, Python e SQL) + Hub de Escritório (NekoSlack + Mapa) + primeiros *Bond Events* | Pago / PWYW ou Early Access (**itch.io / Steam**) | Retenção comprovada entre episódios + pipeline de arte/localização sustentável |
+| **M2 — Temporada 1 / Early Access** | Arcos 0 a 2 (Algoritmos, Python e SQL) + Hub de Escritório (NekoSlack + Tempo Livre) + primeiros *Bond Events* | Pago / PWYW ou Early Access (**itch.io / Steam**) | Retenção comprovada entre episódios + pipeline de arte/localização sustentável |
 | **M3 — Versão 1.0 (Jogo Completo)** | Arcos 3 a 6 (DuckDB, APIs, Workflows/DAGs, PySpark) + Mega Evento de 1 Ano + Finais Românticos e de Equipe | Versão Completa (**itch.io / Steam**) | QA Gate completo, build limpo multi-SO e cobertura integral de créditos/licenças |
 
 ---
@@ -192,6 +192,9 @@ Critérios validados:
 - **2026-12-28:** GDD bloco 2 fechado: o protagonista pensa em gacha até o fim; vira estagiário ao assinar no 1.9; conceito visual de Íris e Maya aprovado com ajustes (a primeira imagem de cada uma ainda passa pelo criador); emoji liberado só no NekoSlack, com lista fechada.
 - **2026-12-28:** GDD bloco 3, primeira parte: cada desafio cobra 1 conceito novo; `COUNT(DISTINCT)`, `UPDATE`/`DELETE`, transação e `with open` entram como conceitos de apoio em episódios que já existem.
 - **2026-12-28:** GDD bloco 3 fechado: SQL roda em **interpretador próprio em Python puro**, no lugar de `sqlite3` (substitui essa parte da decisão de 2026-12-22); Python em 9 + 9 episódios; em Estudos, cada assunto abre quando o episódio dele termina, com links oficiais sempre abertos.
+- **2026-12-28:** GDD bloco 4, primeira rodada: digitação em degraus no Cap. 1, um campo por linha, com editor livre só no Cap. 2 (substitui o editor livre desde o Cap. 1); "Montar com blocos" em todo desafio digitado, com o mesmo Rank; "Esperado" e "Saiu" lado a lado, com espaço visível; abas do Notebook só quando servem ao desafio.
+- **2026-12-28:** GDD bloco 4, segunda rodada: roda de perguntas que volta e marca o que já foi feito; NekoSlack em tela própria, aberto pela cena; histórico guarda escolhas, perguntas e chat; tempo livre em menu de 2 cartões (substitui o mapa do escritório da decisão de 2026-12-22, que só volta à conversa depois do Cap. 1).
+- **2026-12-28:** GDD bloco 4, terceira rodada: o mesmo save segue entre capítulos; save automático por episódio, guardando os 10 últimos; cartão de abertura e resumo de 3 linhas ao voltar; Bond Event por convite no tempo livre, no fim do episódio. O criador pediu também um **mapa da cidade** (casa, café com uma pessoa nova e trabalho); os detalhes ainda serão aprovados.
 - **Critérios de entrada do Capítulo 1:** Gate 3B fechado; decisão escrita sobre cada fricção do playtest; protótipo do editor de Python digitado aprovado (ver riscos); beat sheet do Cap. 1 com 1 conceito novo por desafio.
 
 #### Scenario: Aprovação do Gate 1 para iniciar a Pré-Produção Técnica

@@ -3,14 +3,14 @@
 **Atualizado em:** 2026-12-28 · **Branch:** `docs/planejamento-python` · **Fase:** planejamento do jogo inteiro (GDD), antes de produzir o Cap. 1
 
 ## Comece por aqui
-Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o bloco 4 do GDD."**
+Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o bloco 4 do GDD."**
 
 O bloco 4 é **sistemas e telas**. O agente deve ler os specs, trazer de 3 a 4 decisões por vez, em texto e com recomendação, e esperar o OK. Assuntos que já apareceram na auditoria:
-1. **Editor digitado:** o que o iniciante digita e quando pode montar com blocos.
-2. **Saída do programa e tabelas:** mostrar espaços, rolar listas longas.
-3. **Rodas de perguntas e chat:** menu que volta, NekoSlack em tela própria, histórico que guarda a escolha.
-4. **Saves:** retomar entre capítulos, resumo de "onde eu parei" e fila de Bond Events.
-5. **Tempo livre:** menu simples ou mapa do escritório (os specs hoje divergem).
+1. **Editor digitado:** o que o iniciante digita e quando pode montar com blocos. *(aprovado)*
+2. **Saída do programa e tabelas:** mostrar espaços, rolar listas longas. *(aprovado)*
+3. **Rodas de perguntas e chat:** menu que volta, NekoSlack em tela própria, histórico que guarda a escolha. *(aprovado)*
+4. **Saves:** retomar entre capítulos, resumo de "onde eu parei" e fila de Bond Events. *(aprovado)*
+5. **Tempo livre:** menu de 2 cartões. *(aprovado)*
 
 ## Onde estamos
 | Bloco do GDD | Situação | Arquivo |
@@ -18,7 +18,7 @@ O bloco 4 é **sistemas e telas**. O agente deve ler os specs, trazer de 3 a 4 d
 | 1. História e finais | Fechado | `openspec/specs/story-script/` |
 | 2. Personagens e romance | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco2.md` |
 | 3. Currículo | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco3.md` |
-| **4. Sistemas e telas** | **Próximo** | a criar: `gdd-bloco4.md` |
+| **4. Sistemas e telas** | **Aberto:** S1 a S12 aprovadas; falta o S13, mapa da cidade | `openspec/changes/plan-python-chapters/gdd-bloco4.md` |
 | 5. Produção e lançamento | Falta | a criar: `gdd-bloco5.md` |
 
 - **Roteiro:** Caps. 1 a 7 e finais escritos na versão 1, com prompts de arte por capítulo. Falta o criador ler e ajustar.

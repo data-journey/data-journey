@@ -94,4 +94,4 @@ Resto do jogo: SQL 8, DuckDB 5, APIs 5, Workflows 6, Spark 7. **Total com o pró
 | Q4 | A primeira semana é um teste, com contrato na sexta | **Aprovado em 2026-12-27** |
 | Q5 | Quatro finais românticos e 1 de equipe | **Aprovado em 2026-12-27** |
 | Q5b | DBA e Analytics chegando antes (Caps. 3 e 4) | Sim |
-| Q6 | "Montar com blocos" pode dar Rank S | Sim |
+| Q6 | "Montar com blocos" pode dar Rank S | **Aprovado em 2026-12-28** |

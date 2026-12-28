@@ -27,10 +27,11 @@ Cor, coluna, glifo e atalho têm uma fonte só. A escala tipográfica (`DJ_TEXT_
 | `▶` | executar os testes |
 | `●` | opção atual |
 | `▼` / `▲` | lista aberta; mover regra para baixo / cima |
-| `✓` / `✗` | passou ou confirmado / falhou |
+| `✓` / `✗` | passou, confirmado ou pergunta já feita / falhou |
 | `✕` | fechar |
-| `★` / `♪` | Rank e selo SSR / afinidade |
+| `★` / `♪` | Rank, selo SSR e Bond Event disponível / afinidade |
 | `•` | separador, pendente |
+| `·` | espaço, só no resultado de teste que falhou (Cap. 1 em diante; entra no teste de glifos com a tela) |
 
 `▶` só sai como texto porque `style default` usa `prefer_emoji False`. `tests/test_glyph_coverage.py` confere se cada caractere existe na fonte que o desenha.
 
@@ -136,6 +137,42 @@ A tela de mentoria visual DEVE exibir os quadros explicativos de 3 a 5 páginas 
 | [ ◄ Anterior ]                                           [ Próximo ► ]  |
 +-------------------------------------------------------------------------+
 ```
+
+---
+
+### Requirement: Saves entre Capítulos e "Onde eu Parei"
+Aprovado em 2026-12-28, para o Cap. 1 em diante.
+- **Mesmo save:** o card final de cada capítulo DEVE ter "Continuar para o Capítulo N" quando o próximo existir. Save parado no card do Cap. 0 também entra no Cap. 1. Quem não tem save joga o Cap. 0.
+- **Save por episódio:** o jogo DEVE salvar sozinho no começo de cada episódio, em página própria, com os 10 últimos. O nome mostra o episódio e o protagonista.
+- A roda de perguntas NÃO DEVE gerar save automático.
+- **Abertura:** todo episódio DEVE começar com um cartão de semana, dia e título.
+- **Resumo:** ao voltar depois de 3 dias ou mais, o jogo DEVE mostrar 3 linhas: o que aconteceu, o que ele quer agora e se há convite esperando. O mesmo resumo fica no Caderno.
+
+#### Scenario: Volta depois de uma semana
+- **GIVEN** um save do episódio 1.4 feito há 7 dias
+- **WHEN** o jogador clica em Continuar
+- **THEN** o resumo do 1.4 DEVE aparecer antes da cena
+- **AND** fechar o resumo DEVE levar ao ponto exato do save
+
+#### Scenario: Roda com muitas perguntas
+- **GIVEN** que o jogador abre uma roda de perguntas
+- **WHEN** ele faz todas
+- **THEN** nenhum save automático antigo DEVE ser apagado por causa dela
+
+---
+
+### Requirement: Roda de Perguntas e Histórico Completo
+Aprovado em 2026-12-28, para o Cap. 1 em diante.
+- **Roda:** a lista DEVE voltar depois de cada resposta. Pergunta feita ganha `✓` e pode ser repetida; pergunta nova entra logo abaixo da que a abriu.
+- A saída DEVE ser sempre o último botão, com outra cor. São no máximo 6 botões na tela, contando a saída.
+- As perguntas feitas DEVEM ficar no save.
+- **Histórico:** DEVE guardar também a opção escolhida, a pergunta feita e as mensagens do NekoSlack, na ordem em que apareceram.
+
+#### Scenario: Pergunta que abre outra
+- **GIVEN** uma roda com 3 perguntas e a saída
+- **WHEN** o jogador faz a primeira e ela abre uma nova
+- **THEN** a lista DEVE voltar com `✓` na primeira e a nova logo abaixo dela
+- **AND** o histórico DEVE mostrar a pergunta antes da resposta
 
 ---
 

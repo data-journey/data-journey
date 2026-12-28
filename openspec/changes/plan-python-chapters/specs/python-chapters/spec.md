@@ -13,7 +13,7 @@ Mais horas no total, nunca episódios mais pesados:
 - Episódio de 15–25 min, com **2 desafios** (digitar é mais lento que clicar; o Cap. 0 tem 3) e um bom ponto de parada no fim.
 - 1 conceito novo por desafio e até 4 painéis por conceito.
 - No máximo ~6 min seguidos sem história ou escolha.
-- Digitação em degraus: completar um pedaço → completar uma linha → escrever o corpo da função.
+- Digitação em degraus, blocos e resultado do teste: regras em `openspec/specs/in-game-tech-engines/spec.md`, motor de Python.
 - O tipo de tarefa varia: completar, consertar, prever a saída, escrever.
 - O último desafio de cada capítulo não ensina nada novo: junta tudo.
 
@@ -24,7 +24,7 @@ Substituídas em 2026-12-27 pelo roteiro detalhado: `openspec/specs/story-script
 - **Lia (condutora):** medo de não ser boa o bastante. A história do Ctrl+V vira o Bond Event 1. No episódio 2.9, é uma ideia dela que salva o relatório, e a Yara reconhece isso do jeito dela.
 - **Yara (contraponto):** quem promete não quebrar nada dá medo a ela. O Bond Event 1 mostra um pedaço do motivo, sem contar tudo.
 - **Memória:** cada episódio retoma ao menos 1 escolha anterior (`ch00_lia_reply`, `ch00_farewell`, `ch00_lobby_focus`, `ch00_first_impression`).
-- **Tempo livre:** 1 escolha por episódio, entre 2 lugares (menu simples; o mapa clicável vem depois).
+- **Tempo livre:** 1 escolha por episódio, entre 2 lugares; regras em `openspec/specs/office-life-hub/spec.md`.
 - **NekoSlack:** 1 conversa por episódio em que o jogador responde.
 - **O código aparece na história:** o relatório que o jogador consertou é usado em cena por alguém.
 - **Afinidade:** máximo por capítulo em `openspec/specs/story-script/spec.md`, seção 7.
@@ -57,7 +57,8 @@ Validar antes do roteiro:
 - laço infinito para sozinho, com aviso da mentora, sem travar o jogo;
 - só comandos permitidos rodam (sem disco, rede ou `import`);
 - erro de Python vira frase curta no idioma do jogador, com a linha marcada;
-- acentos, `Tab`, `Enter`, copiar e colar funcionam;
+- com um campo por linha, acentos, `Tab`, `Enter`, copiar e colar funcionam;
+- "Montar com blocos" resolve o mesmo desafio e guarda o rascunho dos dois modos;
 - salvar e carregar mantém o texto digitado;
 - 2 iniciantes completam o desafio 1.1A sem ajuda.
 
