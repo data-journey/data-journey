@@ -8,7 +8,7 @@
 ## 1. Prefixo Global de Direção de Arte (Obrigatório em Todos os Prompts)
 
 ```text
-Modern colored Japanese anime/manga Visual Novel illustration style inspired by Wotakoi and New Game!, crisp clean dark-navy ink lineart (#1A233A), vibrant cel-shaded anime coloring with soft studio lighting, warm slice-of-life tech startup atmosphere, accent palette in warm cream (#FAF6EE), sky cyan (#38BDF8), neon pink (#F472B6), and SSR gold (#FACC15), flat 2D anime art, clean professional VN quality, no 3D render, no photorealism, no watermark, no text, no letters.
+Modern colored Japanese anime/manga Visual Novel illustration style inspired by Wotakoi and New Game!, crisp clean dark-navy ink lineart (#1A233A), vibrant cel-shaded anime coloring with soft studio lighting, warm slice-of-life tech startup atmosphere, accent palette in warm cream (#FAF6EE), sky cyan (#38BDF8), neon pink (#F472B6), and SSR gold (#F5B82E), flat 2D anime art, clean professional VN quality, no 3D render, no photorealism, no watermark, no text, no letters.
 ```
 
 ---

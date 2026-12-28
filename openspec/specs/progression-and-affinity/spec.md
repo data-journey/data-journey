@@ -10,7 +10,7 @@ Definir com precisão matemática e de UX as regras de afinidade do harém, o si
 
 ### Requirement: Escala de Vínculo (Ranks 1 a 5 por Personagem)
 
-Cada interesse romântico/mentora do elenco principal (`yara`, `lia`, `dba`, `analytics`) DEVE possuir pontos acumulados de afinidade convertidos automaticamente em **5 Níveis de Vínculo (Rank 1 a Rank 5)**:
+Cada interesse romântico/mentora do elenco principal (`yara`, `lia`, `dba` = Íris, `analytics` = Maya) DEVE possuir pontos acumulados de afinidade convertidos automaticamente em **5 Níveis de Vínculo (Rank 1 a Rank 5)**:
 
 | Rank | Título do Vínculo | Pontos Acumulados Necessários | Desbloqueio Narrativo |
 | :--- | :--- | :--- | :--- |
@@ -73,16 +73,23 @@ Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um *
 
 ---
 
-### Requirement: Regra de Desfecho e Desempate dos Finais (Tronco Comum)
+### Requirement: Regra de Desfecho dos Finais (Tronco Comum)
 
-Ao concluir o último arco (Efetivação Júnior), o jogo DEVE selecionar o final com base nos Ranks de Vínculo acumulados:
-- Se uma personagem tiver o maior Rank (mínimo **Rank 4**) e liderar em pontos, desbloqueia o **Final Romântico** dela (com opção de escolha explícita pelo jogador caso 2+ personagens estejam empatadas no Rank 5!).
-- Se nenhuma personagem atingir Rank 4, exibe o **Final Comédia de Equipe** (efetivado com festa caótica na PixelNeko Studios).
+Ao concluir o último arco (Efetivação Júnior), o **jogador escolhe** o final na cena do segundo café (`story-script/endings.md`). Aprovado pelo criador em 2026-12-27:
+- O menu DEVE mostrar uma opção para **cada mentora com Rank 4 ou mais**, que leva ao **Final Romântico** dela, mais uma opção que leva ao **Final Comédia de Equipe**.
+- Se nenhuma mentora atingir o Rank 4, não há menu: o jogo exibe o **Final Comédia de Equipe**.
+- As opções aparecem em ordem de pontos, sem mostrar números nem indicar "a certa". Liderar em pontos não decide o final.
 
-#### Scenario: Empate no Rank 5 no encerramento do jogo
-- **GIVEN** que Yara e Lia chegam ao final do jogo ambas no Rank 5
-- **WHEN** o evento da festa de efetivação inicia
-- **THEN** o jogo DEVE oferecer uma cena cômica de escolha final onde o protagonista decide com quem celebrar a efetivação
+#### Scenario: Escolha entre mentoras com Rank 4 ou mais
+- **GIVEN** que a Yara está no Rank 5, a Lia no Rank 4 e as outras abaixo do Rank 4
+- **WHEN** a cena do segundo café começa
+- **THEN** o menu DEVE oferecer a Yara, a Lia e o final de equipe
+- **AND** escolher a Lia DEVE levar ao final dela, mesmo com a Yara à frente em pontos
+
+#### Scenario: Nenhuma mentora no Rank 4
+- **GIVEN** que nenhuma mentora chegou ao Rank 4
+- **WHEN** a cena do segundo café começa
+- **THEN** o jogo DEVE seguir direto para o Final Comédia de Equipe, sem menu
 
 ---
 

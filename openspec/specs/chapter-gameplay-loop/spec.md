@@ -54,7 +54,7 @@ Minigames visuais em tempo real (Arco 1 · animação de ordenação/busca, Arco
 ### Requirement: Arquitetura Modular por Episódios e "Incidente de Sexta-Feira às 17h"
 
 O conteúdo do jogo DEVE ser estruturado em episódios independentes (10–20 min) que reutilizam os mesmos sistemas centrais (diálogo, afinidade, painéis de mangá e motores de desafio), permitindo entregar o jogo incrementalmente a partir de um Vertical Slice (Capítulo 0).
-- Nos Arcos 1 a 6, cada arco técnico DEVE ser organizado em **2 a 3 episódios curtos**, culminando em um **"Incidente de Sexta-Feira às 17h"** (mini-boss integrador que combina o conceito novo com conhecimentos dos arcos anteriores para retenção pedagógica real).
+- Nos Caps. 1 a 7, cada capítulo DEVE ser organizado em **5 a 9 episódios curtos**, culminando em um **"Incidente de Sexta-Feira às 17h"** (mini-boss integrador que combina o conceito novo com conhecimentos dos arcos anteriores para retenção pedagógica real).
 
 #### Scenario: Adição de um novo episódio técnico
 - **GIVEN** que o núcleo do jogo (VN + afinidade + telas de desafio) já está implementado

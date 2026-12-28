@@ -14,7 +14,7 @@ O arquivo `game/chapters/ch00_prologue.rpy` DEVE encenar integralmente as 4 bati
 
 1. **Abertura, Crachá & Escolha 1 (Quebra-gelo no Lobby):**
    - Exibe `call screen name_badge` com `show_vn_hud = False`, grava `player_name`, executa `renpy.checkpoint()` e ativa `show_vn_hud = True`.
-   - Abre no `bg pixelneko_lobby` com **1–2 âncoras sensoriais concretas** (o prazo de **6 semanas para o Mega Evento de Aniversário de 1 Ano** é dito pela Yara na sala de dados) e oferece a **Escolha 1** (o que observar no lobby: pôster do Dragão Estelar, telão de métricas ou cafeteira), dando protagonismo ativo ao `mc` e gravando um callback narrativo curto (`ch00_lobby_focus`) retomado na Batida 4.
+   - Abre no `bg pixelneko_lobby` com **1–2 âncoras sensoriais concretas** (o prazo de **7 semanas para o Mega Evento de Aniversário de 1 Ano** é dito pela Yara na sala de dados) e oferece a **Escolha 1** (o que observar no lobby: pôster do Dragão Estelar, telão de métricas ou cafeteira), dando protagonismo ativo ao `mc` e gravando um callback narrativo curto (`ch00_lobby_focus`) retomado na Batida 4.
 2. **Batida 1 — Perrengue Cômico, Escolha 2 & Escolha 3 (3–4 min):**
    - Gafe do protagonista (*"dar 10 giros grátis pra todo mundo"*), entrada da **Yara** (`introduce_mentor("yara")`, `yara smug`, `play_voice_tag("yara", "hmph")`), entrada da **Lia** (`introduce_mentor("lia")`, `lia excited` + `hop`, `dj_impact(vpunch)`, `play_voice_tag("lia", "greet")`) e banter vivo de trio com participação ativa do `mc`.
    - **Escolha 2 (Reação à Yara e Lia — `+2` pts totais balanceados):**

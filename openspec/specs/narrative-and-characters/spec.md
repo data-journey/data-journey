@@ -29,8 +29,8 @@ O elenco principal DEVE associar cada interesse romântico/mentora a um pilar t�
 | :--- | :--- | :--- | :--- | :--- |
 | **A Sênior (Crush Principal)** | **Yara** — Engenheira de Dados Sênior / Tech Lead; descolada, afiada e sarcástica; oscila entre esnobar o novato e, no fundo, gostar muito dele e torcer pelo seu sucesso (*tsundere* slice-of-life) | Rabo de cavalo alto, fone de ouvido no pescoço, jaqueta estilosa de startup sobre look casual tech; expressões MVP: `neutral`, `smug`, `blush`, `shock`, `explaining`, `happy` | Arquitetura de Dados, Boas Práticas, Workflows e Spark | Principal motivação emocional do protagonista; aplica o teste relâmpago no Cap. 0 e define o padrão de excelência da PixelNeko |
 | **A Dev Python / Backend** | **Lia** *(estreia no Cap. 0)* — Energética, engraçada, caótica, gamer raiz, viciada em café e em gambiarras em Python que misteriosamente funcionam | Mecha colorida no cabelo, camisa xadrez aberta, notebook coberto de adesivos; expressões MVP: `neutral`, `excited`, `grin`, `panic`, `explaining` | Algoritmos, Lógica, Python e Consumo de APIs | Faz o contraponto cômico perfeito à perfeccionista Yara no Cap. 0 acolhendo o protagonista e salva ele nos primeiros perrengues de lógica, código, JSON e APIs |
-| **A Especialista em Dados / DBA** | *(Nome a definir — estreia no Arco 2)* — Perfeccionista, organizada, entra em pânico com queries ruins | *(A definir no Arco 2)* | Modelagem, Bancos de Dados, SQL e DuckDB | Garante integridade dos dados de jogadores e economia de gemas; reage com humor a erros clássicos (ex.: `SELECT *`, `DELETE` sem `WHERE`) |
-| **A Engenheira de Analytics / Orquestração** | *(Nome a definir — estreia no Arco 5)* — Calma, criativa e sistêmica | *(A definir no Arco 5)* | Pipelines, Qualidade de Dados e Orquestração (DAGs) | Ajuda o protagonista a conectar todas as peças em fluxos automatizados de telemetria de *Starlight Chronicles* |
+| **A Especialista em Dados / DBA** | **Íris** *(estreia no Cap. 3)* — Perfeccionista, organizada, entra em pânico com queries ruins | *(Ficha visual a aprovar antes de gerar arte; proposta em `story-script/assets.md`)* | Modelagem, Bancos de Dados, SQL e DuckDB | Garante integridade dos dados de jogadores e economia de gemas; reage com humor a erros clássicos (ex.: `SELECT *`, `DELETE` sem `WHERE`) |
+| **A Engenheira de Analytics / Orquestração** | **Maya** *(já era da empresa, em remoto; estreia presencial no Cap. 4)* — Calma, criativa e sistêmica | *(Ficha visual a aprovar antes de gerar arte; proposta em `story-script/assets.md`)* | Análise, Pipelines, Qualidade de Dados e Orquestração (DAGs) | Ajuda o protagonista a conectar todas as peças em fluxos automatizados de telemetria de *Starlight Chronicles* |
 
 #### Scenario: Associação de mentora ao tema do capítulo
 - **GIVEN** que um capítulo introduz um novo pilar técnico (ex.: SQL/DuckDB ou APIs)
@@ -42,13 +42,15 @@ O elenco principal DEVE associar cada interesse romântico/mentora a um pilar t�
 
 ### Requirement: Arco Dramático Principal (O Mistério do Mega Evento de 1 Ano)
 
-Além da comédia *slice-of-life* cotidiana, a campanha principal DEVE ser amarrada por uma trama maior contínua ao longo das **6 Semanas de Estágio**:
+Além da comédia *slice-of-life* cotidiana, a campanha principal DEVE ser amarrada por uma trama maior contínua ao longo das **7 Semanas de Estágio** (1 capítulo por semana):
 - A **PixelNeko Studios** está na contagem regressiva para o **Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles*** — marco decisivo para a sobrevivência/investimento Série A da startup e para a efetivação do protagonista como Engenheiro de Dados Júnior.
 - A partir dos Arcos 1–2, o protagonista e o time descobrem **anomalias reais escondidas nos dados**: contas bot drenando a economia de gemas, divergências misteriosas nas taxas de drop/retenção, APIs de parceiros caindo sob pico de tráfego e o risco de colapso total dos servidores na noite do evento.
+- **A verdade do mistério (aprovada pelo criador em 2026-12-27):** uma rede de fora que revende gemas cria contas em massa, pega o bônus de boas-vindas e some. Muita conta nova que nunca volta derruba a retenção: é a "outra metade" da queda do Cap. 0. A porta aberta é do próprio time: um código colado pela Lia (o Ctrl+V) e aprovado às pressas pela Yara. **Não há vilão dentro do time.**
+- **O que está em jogo para o protagonista:** a primeira semana é um **teste**; o contrato de estágio sai na sexta-feira.
 - Cada arco técnico (Python -> SQL -> DuckDB -> APIs -> Workflows -> Spark) DEVE funcionar como **um passo real da investigação e da construção da plataforma de dados** que salva o Mega Evento.
 
 #### Scenario: Conexão de cada arco técnico à trama principal
-- **GIVEN** que o jogador conclui o "Incidente de Sexta-Feira às 17h" de qualquer arco (1 a 6)
+- **GIVEN** que o jogador conclui o "Incidente de Sexta-Feira às 17h" de qualquer capítulo (1 a 7)
 - **WHEN** o resultado do desafio é analisado pela equipe
 - **THEN** os dados descobertos DEVEM revelar uma nova pista ou marco concreto rumo ao Mega Evento de 1 Ano, mantendo motivação narrativa contínua até o final do jogo
 
@@ -59,7 +61,9 @@ Além da comédia *slice-of-life* cotidiana, a campanha principal DEVE ser amarr
 Para que o romance e a dinâmica de harém tenham peso emocional genuíno, cada mentora DEVE possuir um **conflito pessoal humano** ligado diretamente à sua relação com trabalho e tecnologia, desenvolvido nos *Bond Events* (Ranks 1–5):
 - **Yara (Armadura de Perfeccionismo):** Em uma empresa anterior, confiou em um código mal revisado que derrubou um sistema crítico em produção e quase encerrou sua carreira. Desde então, esnoba novatos e exige excelência rígida para se proteger — seu arco emocional com o protagonista é voltar a confiar em um parceiro e permitir que alguém quebre essa armadura.
 - **Lia (Síndrome do Impostor sob Humor Caótico):** Esconde o medo constante de "não ser boa o bastante perto da genialidade da Yara" por trás de hiperatividade, café e gambiarras rápidas — seu arco emocional é descobrir seu valor único como engenheira criativa e aprender a brilhar em dupla com o protagonista.
-- **DBA (Arco 2+) e Engenheira de Workflows (Arco 5+):** Cada nova mentora introduzida nos arcos posteriores DEVE receber um arco humano equivalente antes de entrar em produção.
+- **Íris (Medo de Ser Esquecida):** Mudou muito de cidade e acha que quem não deixa registro é esquecido; por isso nunca apaga nada — seu arco é confiar que as pessoas ficam mesmo sem recibo.
+- **Maya (Medo de Escolher Errado):** Fez o relatório antigo com o número inflado e pôs a dúvida só em uma nota de rodapé. Responde com um dado quando perguntam o que ela quer — seu arco é dizer "eu quero".
+- Vozes, medos e fatos de Íris e Maya: `story-script/spec.md`, seções 2 e 3.
 
 ---
 
@@ -115,7 +119,7 @@ Cada arquivo segue `game/audio/voice/<personagem>_<tag>.ogg` (produzível no pro
 O sistema DEVE seguir a arquitetura **Tronco Comum + Bond Events + Finais no Encerramento**, mantendo classificação indicativa **Livre / 12+** (*slice-of-life* fofo e comédia corporativa, sem conteúdo NSFW):
 - **Tronco Comum:** todos os 7 arcos técnicos acontecem na mesma narrativa principal para garantir que 100% dos jogadores aprendam todo o currículo e convivam com todas as mentoras.
 - **Bond Events (Eventos de Afinidade):** pontos de afinidade por personagem desbloqueiam cenas extras curtas (3–5 min: almoço, café, estudo pós-expediente) e reações exclusivas (incluindo ciúmes cômicos da Yara).
-- **Finais Múltiplos no Encerramento:** apenas no desfecho do estágio (Efetivação Júnior) o jogo ramifica para o final romântico da personagem de maior afinidade (ou final cômico de equipe).
+- **Finais Múltiplos no Encerramento:** apenas no desfecho do estágio (Efetivação Júnior) o jogo ramifica para o final romântico da personagem de maior afinidade (ou final cômico de equipe). São **5 finais**: 1 para cada uma das 4 mentoras e 1 de equipe (2026-12-27).
 
 #### Scenario: Ganho de afinidade por resolução técnica e escolha social
 - **GIVEN** que o protagonista conclui um desafio técnico de um capítulo no Tronco Comum

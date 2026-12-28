@@ -75,7 +75,7 @@ Durante as cenas normais de diálogo, o jogo DEVE exibir uma barra superior no *
 - O HUD DEVE ser ocultado automaticamente durante telas modais (Painel *Guia Mangá*, Notebook do Estagiário, menus) e quando o jogador pressiona `H` (ocultar interface do Ren'Py).
 
 #### Scenario: Exibição progressiva de mentoras no HUD sem spoiler
-- **GIVEN** que o protagonista acabou de iniciar o Capítulo 0 e ainda não conheceu a DBA (Arco 2) nem a Engenheira de Analytics (Arco 5)
+- **GIVEN** que o protagonista acabou de iniciar o Capítulo 0 e ainda não conheceu a Íris (Cap. 3) nem a Maya (Cap. 4)
 - **WHEN** o HUD superior é renderizado
 - **THEN** o HUD DEVE exibir apenas `Yara` e `Lia` (após cada uma entrar em cena)
 - **AND** não DEVE exibir silhuetas ou nomes de personagens ainda não apresentadas

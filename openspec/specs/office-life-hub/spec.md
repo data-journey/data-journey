@@ -12,7 +12,7 @@ Garantir que **Data Journey** (a partir do **Arco 1 / Capítulo 1**) seja um jog
 
 ### Requirement: Calendário Semanal e Contagem Regressiva do Mega Evento
 
-A partir do Arco 1, a campanha principal DEVE transcorrer ao longo de **6 Semanas de Estágio (Segunda a Sexta)** em contagem regressiva para o **Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles***:
+A partir do Arco 1, a campanha principal DEVE transcorrer ao longo de **7 Semanas de Estágio (Segunda a Sexta)** em contagem regressiva para o **Mega Evento de Aniversário de 1 Ano de *Starlight Chronicles***:
 - **Segunda a Quinta:** ciclos jogáveis com abertura no NekoSlack, investigação/desafio técnico e escolha de tempo livre no escritório;
 - **Sexta-Feira às 17h:** **"Incidente de Sexta-Feira às 17h"** — mini-boss cômico/tenso da semana que combina os conceitos aprendidos e avança o mistério principal da startup.
 
@@ -43,7 +43,8 @@ O jogo DEVE incluir uma interface interativa de chat corporativo fictício (**Ne
 Durante as janelas de tempo livre (*Almoço*, *Pausa do Café* ou *Pós-Expediente*), o jogador DEVE escolher em um mapa estilizado da **PixelNeko Studios** qual local visitar:
 - **Copa do Café:** ponto clássico da Lia e conversas descontraídas;
 - **Sala de Servidores / Ilha de Arquitetura:** onde Yara costuma ficar revisando pipelines e gráficos;
-- **Mesa de Dados / Analytics:** espaço da DBA (Arco 2+) e da Engenheira de Workflows (Arco 5+);
+- **Arquivo do 3º andar:** espaço da Íris (Cap. 3 em diante);
+- **Mesa de Analytics, na sala de dados:** espaço da Maya (Cap. 4 em diante);
 - **Terraço / Varanda da Startup:** palco de *Bond Events* emocionais ao entardecer.
 
 Cada local DEVE indicar o mini-retrato de quem está lá no momento (e um ícone especial `★` quando houver um **Bond Event** disponível).

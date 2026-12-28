@@ -7,7 +7,7 @@ Este arquivo define as regras permanentes de arquitetura, narrativa, processo e 
 ## 1. Sobre o Projeto
 - **Título de trabalho:** Data Journey
 - **Gênero & Tom:** Visual Novel educativa estilo *Guia Mangá* + comédia e romance *slice-of-life* (harém, classificação **Livre / 12+**, zero conteúdo NSFW).
-- **Cenário:** **PixelNeko Studios** (startup de games famosa pelo RPG Gacha **Starlight Chronicles**), em contagem regressiva de 6 semanas para o **Mega Evento de Aniversário de 1 Ano**.
+- **Cenário:** **PixelNeko Studios** (startup de games famosa pelo RPG Gacha **Starlight Chronicles**), em contagem regressiva de 7 semanas para o **Mega Evento de Aniversário de 1 Ano**.
 - **Engine & Plataforma:** **Ren'Py 8.x (Python 3)**, PC-first (Windows/Linux/macOS), 100% offline, projetado em Python puro para portabilidade futura (Web/Android).
 - **Idiomas:** Vozes das personagens em **Japonês (JA)**; UI, diálogos, enunciados e dicas em **PT-BR (base)**, **EN** e **JA**; código, variáveis, tabelas/colunas e tokens de saída sempre em **Inglês simples**.
 
@@ -32,7 +32,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 6. **`challenge-engine`** — Micro-engine de desafios do Notebook: cada desafio ensina **1 conceito novo** do currículo e reutiliza `BaseChallengeEngine`, `ChallengeSessionBase`, `ChallengeRegistry`, `MasteryService`, datasets canônicos e `dj_run_challenge`, estendendo a peça compartilhada em vez de recriá-la.
 7. **`renpy-dev`** — Direção Técnica Sênior de Ren'Py 8.x + **Knowledge Base Oficial anti-alucinação** (`.agents/skills/renpy-dev/references/renpy-official-kb.md`, baseada em `renpy.org/doc/html/` e verificada em Ren'Py 8.6.2).
 
-**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `ui-ux-designer`, `concept-artist`, `python-senior-reviewer` (revisão de código Python: KISS, magic, funções, POO, god class, modularização, laços/condicionais legíveis), `game-process-auditor` (lista fixa de processo antes de gate, playtest ou release; nenhum item pode ficar sem resposta). Guia humano de quando usar cada um: `docs/agentes-e-skills.md`.
+**Agentes especialistas** (subagentes) vivem em `.agents/agents/<nome>.md`: `narrative-designer`, `light-novel-writer` (falas com escola de light novel, mangá e anime), `ui-ux-designer`, `concept-artist`, `python-senior-reviewer` (revisão de código Python: KISS, magic, funções, POO, god class, modularização, laços/condicionais legíveis), `game-process-auditor` (lista fixa de processo antes de gate, playtest ou release; nenhum item pode ficar sem resposta). Guia humano de quando usar cada um: `docs/agentes-e-skills.md`.
 
 > **Fonte única + espelhos:** `.agents/skills/` e `.agents/agents/` são a única fonte da verdade. Pastas de ferramentas específicas (ex.: `.claude/skills/`, `.claude/agents/`) contêm só espelhos gerados por `python tools/sync_agent_mirrors.py` e nunca são editadas à mão; `tests/test_agent_mirrors.py` barra qualquer divergência.
 
