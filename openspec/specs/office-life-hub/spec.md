@@ -64,7 +64,7 @@ Cada cartão DEVE mostrar o nome do lugar, o mini-retrato de quem está lá e um
 
 ### Requirement: Mapa da Cidade
 Pedido do criador, aprovado em 2026-12-28, com o custo de arte e texto. Do Cap. 1 em diante, o jogo DEVE abrir de manhã, uma vez por dia da história, um mapa com 3 lugares:
-- **Casa:** abre a área de Estudos e a "Revisão surpresa".
+- **Casa:** abre a área de Estudos e a "Revisão surpresa". Até elas existirem, abre os Desafios de treino.
 - **Café (padaria da esquina):** 1 cena curta por dia com a **Dalva**, dona do balcão.
 - **Trabalho:** segue a história. É o único lugar que faz o dia avançar.
 

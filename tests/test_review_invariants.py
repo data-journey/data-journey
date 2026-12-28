@@ -67,6 +67,7 @@ from engines.screenplay.ui_labels import (
     POSITION_LABELS,
 )
 from engines.story.chat import ChatMember, ChatRow
+from engines.story.city_map import MapPlace, WalkLeg
 from engines.story.episodes import Episode
 from engines.story.free_time import FreeTimePlace
 from engines.story.question_wheel import Question, WheelRow
@@ -79,6 +80,8 @@ SAVED_CLASS_MODULES = {
     ChatRow: "engines.story.chat",
     Episode: "engines.story.episodes",
     FreeTimePlace: "engines.story.free_time",
+    MapPlace: "engines.story.city_map",
+    WalkLeg: "engines.story.city_map",
     Question: "engines.story.question_wheel",
     WheelRow: "engines.story.question_wheel",
     BackpackFilterSession: "engines.challenges.backpack_filter.session",

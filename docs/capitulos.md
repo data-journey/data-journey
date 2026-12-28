@@ -66,6 +66,16 @@ O número, a semana, o dia e o título ficam em `game/engines/screenplay/episode
 próximo. O card final recebe como último argumento o label do capítulo seguinte: o botão "Continuar" só aparece se esse
 label existir.
 
+Manhã no mapa, antes do cartão de abertura (o 1º argumento só dá o dia que aparece no alto):
+
+```renpy
+label ch01_ep3:
+    call dj_run_city_morning("ch01_ep3", "ch01_cafe_tuesday") from after_ch01_ep3_morning
+    call dj_run_episode_opening("ch01_ep3") from after_ch01_ep3
+```
+
+O label do café mostra a cena e termina em `return`. Texto de celular, papel ou tela na cena usa `on_screen "..."`.
+
 Conversa no NekoSlack (a cena continua ao lado da janela, então quem fala em voz alta fica `at left`):
 
 ```renpy

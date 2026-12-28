@@ -211,6 +211,11 @@ label dj_snapshots:
         dj_shoot_screen("87_tempo_livre", "dj_free_time", title="O fim do expediente", places_name="dj_prototype_places")
         available_bond_events = []
         dj_episode_id = EPISODE_CH00
+    scene bg city_map
+    $ dj_shoot_screen("88_mapa", "dj_city_map", day_episode_id="ch01_ep3", here="cafe", visited=("cafe",))
+    scene bg player_bedroom
+    $ dj_shoot_screen("89_casa", "dj_home")
+    scene bg pixelneko_data_room
     $ dj_shoot_screen("83_abertura_episodio", "dj_episode_opening", episode_id="ch01_ep8")
     $ dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL)
 

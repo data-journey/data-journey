@@ -713,3 +713,30 @@ translate english strings:
 
     old "Copa"
     new "Pantry"
+
+    old "Casa"
+    new "Home"
+
+    old "Padaria da esquina"
+    new "Corner bakery"
+
+    old "Trabalho"
+    new "Work"
+
+    old "Refazer desafios"
+    new "Redo challenges"
+
+    old "Tomar café com a Dalva"
+    new "Have coffee with Dalva"
+
+    old "Começar o dia"
+    new "Start the day"
+
+    old "Já fui hoje"
+    new "Already went today"
+
+    old "Voltar ao mapa"
+    new "Back to the map"
+
+    old "Dalva"
+    new "Dalva"

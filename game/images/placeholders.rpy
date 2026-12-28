@@ -37,6 +37,84 @@ image bg pixelneko_data_room = dj_asset(
     ),
 )
 
+## Cap. 1: mapa, padaria e quarto ------------------------------------------------
+
+image bg city_map = dj_asset(
+    "images/backgrounds/city_map.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_GRASS),
+        (0, 770), Solid(DJ_PAPER_BORDER, ysize=70),
+        (355, 600), Solid(DJ_PAPER_BORDER, xsize=50, ysize=180),
+        (935, 600), Solid(DJ_PAPER_BORDER, xsize=50, ysize=180),
+        (1515, 600), Solid(DJ_PAPER_BORDER, xsize=50, ysize=180),
+    ),
+)
+
+image bg corner_bakery = dj_asset(
+    "images/backgrounds/corner_bakery.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_BAKERY),
+        (120, 120), Text("BG PLACEHOLDER • PADARIA DA ESQUINA", size=44, color=DJ_INK, xsize=1640, substitute=False),
+    ),
+)
+
+image bg player_bedroom = dj_asset(
+    "images/backgrounds/player_bedroom.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_NAVY),
+        (120, 120), Text("BG PLACEHOLDER • QUARTO DO PROTAGONISTA (DE DIA)", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+    ),
+)
+
+## Sprites Dalva (4 expressões) --------------------------------------------------
+
+image dalva neutral = dj_asset(
+    "images/characters/dalva_neutral.png",
+    Composite(
+        (520, 900),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_FAIL),
+        (20, 20), Solid(DJ_PLACEHOLDER_DALVA),
+        (44, 60), Text("DALVA\n(neutral)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+image dalva grin = dj_asset(
+    "images/characters/dalva_grin.png",
+    Composite(
+        (520, 900),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_FAIL),
+        (20, 20), Solid(DJ_PLACEHOLDER_DALVA),
+        (44, 60), Text("DALVA\n(grin)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+image dalva stern = dj_asset(
+    "images/characters/dalva_stern.png",
+    Composite(
+        (520, 900),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_FAIL),
+        (20, 20), Solid(DJ_PLACEHOLDER_DALVA),
+        (44, 60), Text("DALVA\n(stern)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+image dalva quiet = dj_asset(
+    "images/characters/dalva_quiet.png",
+    Composite(
+        (520, 900),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_FAIL),
+        (20, 20), Solid(DJ_PLACEHOLDER_DALVA),
+        (44, 60), Text("DALVA\n(quiet)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
 ## Sprites Yara (6 expressões MVP) ---------------------------------------------
 
 image yara neutral = dj_asset(

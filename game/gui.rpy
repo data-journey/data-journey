@@ -138,6 +138,9 @@ define DJ_PLACEHOLDER_LIA_EXCITED = "#3F3420E6"
 define DJ_PLACEHOLDER_LIA_GRIN = "#223A4AE6"
 define DJ_PLACEHOLDER_LIA_PANIC = "#4B232AE6"
 define DJ_PLACEHOLDER_LIA_EXPLAINING = "#24364BE6"
+define DJ_PLACEHOLDER_DALVA = "#4A2A2AE6"
+define DJ_PLACEHOLDER_GRASS = "#DCE8D2"
+define DJ_PLACEHOLDER_BAKERY = "#E9CFA6"
 
 ## Janela do NekoCode nas telas de desafio (px). O corpo ocupa o que sobra entre as barras.
 define DJ_IDE_DIVIDER = 1

@@ -12,7 +12,7 @@ label dj_prototypes:
             jump dj_prototype_chat
         "Tempo livre e convite":
             jump dj_prototype_free_time
-        "Episódios de teste 1.1 e 1.2":
+        "Mapa, café e episódios de teste 1.1 e 1.2":
             jump ch01_ep1
 
 label dj_prototype_greeting:
@@ -118,6 +118,7 @@ label dj_prototype_q_ctrl_v:
 
 ## Dois episódios de mentira, para testar a passagem do Cap. 0 e os saves. Saem quando o 1.1 entrar em chapters/.
 label ch01_ep1:
+    call dj_run_city_morning("ch01_ep1", "ch01_cafe_monday") from after_ch01_ep1_morning
     call dj_run_episode_opening("ch01_ep1") from after_ch01_ep1
     scene bg pixelneko_lobby
     $ dj_prototype_points = "Yara {}, Lia {}".format(affinity_points["yara"], affinity_points["lia"])

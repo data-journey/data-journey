@@ -713,3 +713,30 @@ translate japanese strings:
 
     old "Copa"
     new "給湯室"
+
+    old "Casa"
+    new "家"
+
+    old "Padaria da esquina"
+    new "角のパン屋"
+
+    old "Trabalho"
+    new "会社"
+
+    old "Refazer desafios"
+    new "チャレンジをやり直す"
+
+    old "Tomar café com a Dalva"
+    new "ダルヴァとコーヒーを飲む"
+
+    old "Começar o dia"
+    new "一日を始める"
+
+    old "Já fui hoje"
+    new "今日はもう行った"
+
+    old "Voltar ao mapa"
+    new "地図に戻る"
+
+    old "Dalva"
+    new "ダルヴァ"

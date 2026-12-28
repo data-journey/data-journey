@@ -49,6 +49,11 @@ default ch00_first_rule = None
 default ch00_lia_reply = None
 default ch00_farewell = None
 
+## Dalva, do café: visitas feitas, a resposta de quarta ("said_yes", "said_no", "dodged") e a página na caderneta
+default dalva_visits = 0
+default ch01_dalva_rule = ""
+default dalva_tab_open = False
+
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
 
@@ -90,7 +95,10 @@ default dj_training_last_rank = None
 define mc = Character("[player_name]", color=DJ_CYAN)
 define yara = Character(_("Yara"), color=DJ_PINK)
 define lia = Character(_("Lia"), color=DJ_GOLD)
+define dalva = Character(_("Dalva"), color=DJ_FAIL)
 define narrator = Character(None)
+## Texto que aparece num celular, num papel ou numa tela da cena
+define on_screen = Character(None, what_font=DJ_MONO_FONT)
 
 ## 4. Metadados Imutáveis das Mentoras (para HUD e Toast)
 define MENTOR_DISPLAY_NAMES = {
