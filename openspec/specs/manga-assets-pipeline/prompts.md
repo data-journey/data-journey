@@ -5,10 +5,12 @@
 
 ---
 
-## 1. Prefixo Global de Direção de Arte (Obrigatório em Todos os Prompts)
+## 1. Prefixo Global de Direção de Arte (registro do Cap. 0)
+
+> **Arte nova usa o núcleo de estilo de `story-script/assets.md`, seção 2,** que não cita obra nem estúdio e deixa a cidade sem nome. Os prompts deste arquivo ficam como registro do que gerou a arte do Cap. 0.
 
 ```text
-Modern colored Japanese anime/manga Visual Novel illustration style inspired by Wotakoi and New Game!, crisp clean dark-navy ink lineart (#1A233A), vibrant cel-shaded anime coloring with soft studio lighting, warm slice-of-life tech startup atmosphere, accent palette in warm cream (#FAF6EE), sky cyan (#38BDF8), neon pink (#F472B6), and SSR gold (#FACC15), flat 2D anime art, clean professional VN quality, no 3D render, no photorealism, no watermark, no text, no letters.
+Modern colored Japanese anime/manga Visual Novel illustration style inspired by Wotakoi and New Game!, crisp clean dark-navy ink lineart (#1A233A), vibrant cel-shaded anime coloring with soft studio lighting, warm slice-of-life tech startup atmosphere, accent palette in warm cream (#FAF6EE), sky cyan (#38BDF8), neon pink (#F472B6), and SSR gold (#F5B82E), flat 2D anime art, clean professional VN quality, no 3D render, no photorealism, no watermark, no text, no letters.
 ```
 
 ---

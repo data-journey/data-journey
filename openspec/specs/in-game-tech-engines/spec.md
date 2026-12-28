@@ -79,15 +79,15 @@ Todo desafio novo DEVE ser montado sobre as peças abaixo (regras de uso na skil
 
 ---
 
-### Requirement: Interface Unificada do "Notebook do Estagiário" (Evolução em 4 Abas do Arco 1 ao 6)
+### Requirement: Interface Unificada do "Notebook do Estagiário" (Abas que Entram Quando Servem)
 
 Todos os desafios práticos DEVEM ser apresentados dentro de uma interface padronizada em Ren'Py Screen Language simulando o ambiente de trabalho do protagonista:
 - **Capítulo 0 (Prólogo):** versão simplificada (Esquerda: Blocos Clicáveis | Direita: 5 itens em tempo real + Mentora reativa) para onboarding sem sobrecarga.
-- **Arcos 1 a 6 (Estação de Trabalho Completa em 4 Abas):** para garantir aprendizado plausível e profundidade real de Engenharia de Dados, o Notebook DEVE evoluir para 4 abas integradas:
-  1. **Aba 1 — Ticket / NekoSlack:** o pedido de negócio (muitas vezes incompleto ou ambíguo, exigindo interpretação do estagiário);
-  2. **Aba 2 — Explorador de Dados & Logs:** inspeção real de amostras de tabelas, schemas, payloads JSON, `NULL`s, registros duplicados e mensagens de erro;
-  3. **Aba 3 — Editor / Console / DAG / PySpark:** área principal de resolução prática;
-  4. **Aba 4 — Monitor de Servidor & Performance:** exibe custo estimado de leitura, linhas escaneadas, *shuffle* (no Spark) e **Medidor de Saúde do Servidor da PixelNeko**.
+- **Caps. 1 a 7 (aprovado em 2026-12-28):** cada aba DEVE existir só quando serve ao desafio. Os Caps. 1 e 2 têm **Editor** e **Dados**; o **Monitor** entra no Cap. 3. O pedido fica no Cartão de Missão, que pode ser reaberto durante o desafio:
+  1. **Cartão de Missão (não é aba):** o pedido de negócio (muitas vezes incompleto ou ambíguo, exigindo interpretação do estagiário);
+  2. **Aba Dados:** inspeção real de amostras de tabelas, schemas, payloads JSON, `NULL`s, registros duplicados e mensagens de erro;
+  3. **Aba Editor (Python, SQL, API, DAG ou PySpark):** área principal de resolução prática;
+  4. **Aba Monitor (Cap. 3 em diante):** exibe custo estimado de leitura, linhas escaneadas, *shuffle* (no Spark) e **Medidor de Saúde do Servidor da PixelNeko**.
 
 #### Scenario: Abertura e retorno do ambiente de desafio
 - **GIVEN** que uma cena de diálogo chama um desafio técnico
@@ -122,6 +122,30 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - **Arco 0 (Algoritmos / Capítulo 0):** montador visual de regras clicáveis (`IF / ELSE` sobre campos como `rarity` -> `"LOCK_SSR"`, `"KEEP"`, `"SELL"`), permitindo que iniciantes absolutos validem lógica passo a passo antes de digitar código.
 - **Arco 1+ (Python):** utilizar o interpretador Python 3 embutido no Ren'Py para executar código digitado pelo jogador contra casos de teste ocultos e visíveis, utilizando validação via AST e ambiente restrito para impedir operações destrutivas no sistema de arquivos do jogador.
 
+**Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
+- **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
+- No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.
+
+**Montar com blocos (aprovado em 2026-12-28):** todo desafio digitado DEVE ter esse botão desde o começo.
+- Os blocos montam o mesmo código, que passa pelo mesmo teste e pode dar Rank S.
+- Entre as peças certas DEVE haver peças erradas.
+- Trocar de modo DEVE guardar o rascunho dos dois.
+
+**Resultado do teste (aprovado em 2026-12-28):** "Esperado" e "Saiu" aparecem lado a lado.
+- Na linha que falhou, cada espaço do texto aparece como `·`. O `·` NÃO DEVE aparecer no editor.
+- Tabela longa DEVE rolar, mostrar as falhas no topo e dizer quantas linhas há.
+
+#### Scenario: Espaço sobrando no resultado
+- **GIVEN** que o teste espera `luna` e o código do jogador devolve `luna` com dois espaços no fim
+- **WHEN** o resultado aparece
+- **THEN** a coluna "Saiu" DEVE mostrar `luna··`
+
+#### Scenario: Troca para blocos no meio da digitação
+- **GIVEN** que o jogador digitou metade da solução
+- **WHEN** ele abre "Montar com blocos" e depois volta a digitar
+- **THEN** o texto digitado DEVE estar como ele deixou
+- **AND** concluir por qualquer um dos modos DEVE seguir a mesma regra de Rank
+
 #### Scenario: Execução de desafio visual de regras no Arco 0
 - **GIVEN** que o jogador monta suas regras clicáveis no Filtro de Mochila / Raridade no Capítulo 0
 - **WHEN** clica em "Testar Regras"
@@ -135,17 +159,24 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 ---
 
-### Requirement: Motor de Banco de Dados (SQLite Nativo + Camada DuckDB em Python Puro)
+### Requirement: Motor de Banco de Dados (Interpretador Próprio de SQL em Python Puro)
 
 O jogo DEVE oferecer execução real de queries SQL sobre datasets fictícios da **PixelNeko Studios** sem exigir binários C++ nativos (garantindo funcionamento liso no PC e portabilidade futura para Web/Android):
-- O motor base DEVE usar `sqlite3` nativo do Python em memória (`:memory:`).
-- Para os módulos de **DuckDB (Arco 3)**, o motor DEVE fornecer uma camada adaptadora em **Python puro** sobre `sqlite3` que permita praticar leitura direta de arquivos simulados (ex.: `FROM 'summons.csv'` / `'events.parquet'`), CTEs, Window Functions e consultas analíticas ensinadas no currículo com a mesma sintaxe didática do DuckDB.
+- O motor DEVE ser um interpretador próprio, só com a biblioteca padrão. `sqlite3` NÃO DEVE ser usado no jogo: o Python do Ren'Py não o traz. Nos testes, ele pode servir para conferir resultados.
+- O motor DEVE aceitar só o SQL ensinado no currículo e responder ao resto com uma mensagem curta no idioma do jogador.
+- Toda consulta DEVE ter limite de passos, para nenhuma congelar a tela.
+- Para os módulos de **DuckDB (Arco 3)**, o mesmo motor DEVE permitir praticar leitura direta de arquivos simulados (ex.: `FROM 'summons.csv'` / `'events.parquet'`), CTEs, Window Functions, `QUALIFY` e consultas analíticas ensinadas no currículo com a mesma sintaxe didática do DuckDB.
 
 #### Scenario: Validação de query SQL contra o banco da empresa
 - **GIVEN** que o desafio carrega tabelas fictícias (ex.: `vendas`, `clientes`, `produtos`) em memória
 - **WHEN** o jogador executa uma query SQL
 - **THEN** o motor DEVE renderizar a tabela resultante na tela do jogo
 - **AND** DEVE comparar o resultado (e opcionalmente boas práticas como ausência de `SELECT *` quando exigido) contra a expectativa do desafio
+
+#### Scenario: Consulta grande demais
+- **GIVEN** que o jogador escreve um `JOIN` que cruza todas as linhas com todas
+- **WHEN** a consulta passa do limite de passos
+- **THEN** o motor DEVE parar e pedir que ele confira o `JOIN`, sem fechar o desafio
 
 ---
 
