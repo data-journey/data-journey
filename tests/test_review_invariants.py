@@ -28,6 +28,7 @@ from engines.challenges.fix_functions.rules import (
     LineOption,
 )
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.loop_sum.content import LOOP_SUM_VARIANT
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
@@ -50,9 +51,12 @@ from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, ROW_ANIM_NONE, 
 from engines.core.mentor_panel import PANEL_TONE_NEUTRAL, MentorPanel
 from engines.core.result_table import ResultTable
 from engines.core.run_state import RESULT_ON_SCREEN_STATES, RunState
+from engines.core.typed_editor import EditMode, TypedLine
+from engines.core.typed_engine import OutputRow
 from engines.core.walkthrough import Walkthrough
 from engines.manga_guide.deck_session import MangaDeckSession, SlideView
 from engines.progression.chapter_summary import ChallengeLine, ChapterSummary
+from engines.python_runner.errors import ErrorKind, RunError
 from engines.registry import DEFAULT_REGISTRY, ProjectFile
 from engines.screenplay.ui_labels import (
     BLOCKER_FAILING,
@@ -92,6 +96,12 @@ SAVED_CLASS_MODULES = {
     FixCodeLine: "engines.challenges.fix_functions.rules",
     LineOption: "engines.challenges.fix_functions.rules",
     FunctionCaseGroup: "engines.challenges.fix_functions.rules",
+    GreetingLabelSession: "engines.challenges.greeting_label.session",
+    EditMode: "engines.core.typed_editor",
+    TypedLine: "engines.core.typed_editor",
+    OutputRow: "engines.core.typed_engine",
+    RunError: "engines.python_runner.errors",
+    ErrorKind: "engines.python_runner.errors",
 }
 
 
@@ -140,8 +150,9 @@ class TestChapterZeroFacts(unittest.TestCase):
     def test_ch00_challenges_share_arc_s_limit_and_sequence_size(self):
         for challenge_id in DEFAULT_REGISTRY.list_ids():
             definition = DEFAULT_REGISTRY.get(challenge_id).definition
+            if definition.arc != ARC_INDEX_CH00:
+                continue
             with self.subTest(challenge=challenge_id):
-                self.assertEqual(definition.arc, ARC_INDEX_CH00)
                 if definition.max_failed_tests_for_s is not None:
                     self.assertEqual(definition.max_failed_tests_for_s, CH00_MAX_FAILED_TESTS_FOR_S)
                 if definition.sequence_total:

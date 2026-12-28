@@ -69,7 +69,7 @@ screen dj_line_picker(session, active_lang):
                                     text "●" font gui.name_text_font size 16 color DJ_IDE_ACCENT
                                 else:
                                     null
-                            text dj_code_markup(option.code) font DJ_MONO_FONT size 20 color DJ_IDE_TEXT yalign 0.5
+                            text dj_code_markup(option.code) font DJ_CODE_FONT size 20 color DJ_IDE_TEXT yalign 0.5
                         hbox:
                             spacing 12
                             yalign 0.5

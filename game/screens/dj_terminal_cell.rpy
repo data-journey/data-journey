@@ -7,6 +7,6 @@ screen dj_terminal_cell(value, width, value_color, is_code=True):
         xsize width
         yalign 0.5
         if is_code:
-            text value font DJ_MONO_FONT size 19 color value_color substitute False
+            text value font DJ_CODE_FONT size 19 color value_color substitute False
         else:
             text value font gui.name_text_font size 19 color value_color substitute False

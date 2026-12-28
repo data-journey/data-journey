@@ -7,11 +7,12 @@
 
 ## 2. Desafio 1.1 A
 - [x] 2.0 Contrato do desafio aprovado pelo criador (2026-12-28)
-- [ ] 2.1 Falas com o `light-novel-writer`, nos 3 idiomas (dono: agente, com OK do criador)
-- [ ] 2.2 Regras, motor e Session com os dois modos, com testes (dono: agente)
-- [ ] 2.3 Tela com campo por linha, "Esperado", "Saiu" e "Montar com blocos" (dono: agente)
+- [x] 2.1 Falas do `light-novel-writer` aprovadas pelo criador (2026-12-28) e no jogo
+- [x] 2.2 Regras, motor e Session com os dois modos, com testes em `tests/test_typed_challenge.py`
+- [x] 2.3 Tela com campo por linha, "Esperado", "Saiu" e "Montar com blocos" (`game/screens/laptop_typed_challenge.rpy`)
+- [x] 2.4 Botão "Protótipo 1.1 A" no menu principal, só em desenvolvimento (`game/prototype.rpy`)
 
 ## 3. Prova
-- [ ] 3.1 Teclado, colar, acentos, salvar e carregar conferidos no jogo (dono: agente)
+- [x] 3.1 Teclado, colar, acentos, salvar e carregar conferidos no jogo com teclas simuladas (2026-12-28)
 - [ ] 3.2 O criador joga o 1.1 A pelo Launcher (dono: criador)
 - [ ] 3.3 2 iniciantes concluem sem ajuda (dono: criador)

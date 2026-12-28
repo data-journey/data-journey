@@ -25,6 +25,7 @@ SUPPORTED_LANGUAGES: tuple[str, ...] = (LANG_PT_BR, LANG_EN, LANG_JA)
 MODE_LOGIC_BLOCKS = "logic_blocks"
 MODE_LOOP_BLOCKS = "loop_blocks"
 MODE_CODE_FIX = "code_fix"
+MODE_TYPED_PIECE = "typed_piece"
 
 # Result row status and row feedback animation tags shared by every challenge screen.
 STATUS_PASS = "PASS"

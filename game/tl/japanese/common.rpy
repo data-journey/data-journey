@@ -552,6 +552,9 @@ translate japanese strings:
     old "Fechar versões"
     new "バージョン一覧を閉じる"
 
+    old "PROJETO"
+    new "プロジェクト"
+
     old "TREINO"
     new "トレーニング"
 
@@ -602,3 +605,28 @@ translate japanese strings:
 
     old "Silenciar tudo: [mute_state!t]"
     new "すべてミュート：[mute_state!t]"
+
+    # game/screens — desafio digitado (Cap. 1)
+    old "Escreva dentro dos campos. Tab muda de linha."
+    new "枠の中に入力しよう。Tabで行を移動。"
+
+    old "Montar com blocos"
+    new "ブロックで組む"
+
+    old "Digitar"
+    new "入力する"
+
+    old "▶ TESTAR"
+    new "▶ テスト"
+
+    old "Teste"
+    new "テスト"
+
+    old "Saiu"
+    new "結果"
+
+    old "Linha %(line_no)d: %(error)s"
+    new "%(line_no)d行目：%(error)s"
+
+    old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
+    new "%(line_no)d行目：%(code)s。この行に入力"

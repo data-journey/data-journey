@@ -1,0 +1,165 @@
+"""`TypedEditorSession`: the code editor with two ways of writing the same lines, typing or blocks.
+
+Blocks reuse the inline picker of `CodeEditorSession`; typing changes one text field per line.
+"""
+
+from dataclasses import dataclass
+from enum import StrEnum
+
+from engines.core.code_editor import FIRST_LINE_NO, CodeEditorSession, EditorLine, LineOption
+from engines.core.contracts import DEFAULT_LANGUAGE, ResultRow
+from engines.core.typed_engine import MAX_PIECE_CHARS, TypedPieceEngine, TypedSubmission
+from engines.progression.player_name import DEFAULT_PLAYER_NAME
+
+
+class EditMode(StrEnum):
+    """How the player is writing now."""
+
+    TYPE = "type"
+    BLOCKS = "blocks"
+
+
+OTHER_MODE: dict[EditMode, EditMode] = {EditMode.TYPE: EditMode.BLOCKS, EditMode.BLOCKS: EditMode.TYPE}
+
+
+@dataclass(frozen=True)
+class TypedLine(EditorLine):
+    """An editor line split around the piece the player writes."""
+
+    prefix: str = ""
+    piece: str = ""
+    suffix: str = ""
+
+
+class TypedEditorSession(CodeEditorSession):
+    """ViewModel of the challenges that fill one piece per line.
+
+    Invariants:
+    - Each mode keeps its own draft; switching never erases the other one.
+    - Both modes go through the same tests and pay the same rank.
+    - Switching to a draft that writes different code asks for a new test.
+    """
+
+    has_typing = True
+    engine: TypedPieceEngine
+
+    def __init__(self, engine: TypedPieceEngine, is_replay: bool = False) -> None:
+        super().__init__(engine, is_replay=is_replay)
+        self.player_name = DEFAULT_PLAYER_NAME
+        self.edit_mode = EditMode.TYPE
+        # The screen rebuilds the text fields when this changes, so the text cursor starts fresh.
+        self.restore_count = 0
+        self._restore_starter_draft()
+
+    def set_player_name(self, player_name: str) -> None:
+        """The name on the badge: the tests and the blocks use it."""
+        self.player_name = player_name
+
+    # ChallengeSessionBase hooks ------------------------------------------------------
+    def _restore_starter_draft(self) -> None:
+        self.typed_pieces = {slot.line_id: slot.starter for slot in self.engine.slots}
+        self.block_tokens = {slot.line_id: slot.starter_block for slot in self.engine.slots}
+        self.restore_count += 1
+
+    def _is_draft_valid(self) -> bool:
+        blocks_by_line = {slot.line_id: slot.blocks for slot in self.engine.slots}
+        same_lines = set(self.typed_pieces) == set(self.block_tokens) == set(blocks_by_line)
+        return same_lines and all(token in blocks_by_line[line_id] for line_id, token in self.block_tokens.items())
+
+    def current_submission(self) -> TypedSubmission:
+        return TypedSubmission(tuple(self._piece(slot.line_id) for slot in self.engine.slots), self.player_name)
+
+    def _is_draft_edited(self) -> bool:
+        """True when either draft changed, also the one off screen."""
+        slots = self.engine.slots
+        return any(
+            self.typed_pieces[slot.line_id] != slot.starter or self.block_tokens[slot.line_id] != slot.starter_block
+            for slot in slots
+        )
+
+    def pending_rows(self) -> list[ResultRow]:
+        return self.engine.expected_rows(self.player_name)
+
+    # Typing --------------------------------------------------------------------------
+    @property
+    def is_typing(self) -> bool:
+        return self.edit_mode is EditMode.TYPE
+
+    @property
+    def active_line_id(self) -> str:
+        """Line whose field receives the keyboard (the first one before any click)."""
+        return self.cursor_line_id or self.engine.slots[0].line_id
+
+    def set_piece(self, line_id: str, text: str) -> None:
+        """Keep what the player typed; only a real change asks for a new test."""
+        piece = text[:MAX_PIECE_CHARS]
+        if piece == self.typed_pieces[line_id]:
+            return
+        self.typed_pieces[line_id] = piece
+        self._mark_dirty()
+
+    def focus_line(self, line_id: str) -> None:
+        self.cursor_line_id = line_id
+
+    def focus_next_line(self) -> None:
+        """`Tab`: the next field, going back to the first after the last."""
+        line_ids = [slot.line_id for slot in self.engine.slots]
+        self.cursor_line_id = line_ids[(line_ids.index(self.active_line_id) + 1) % len(line_ids)]
+
+    @property
+    def is_on_last_line(self) -> bool:
+        return self.active_line_id == self.engine.slots[-1].line_id
+
+    def switch_mode(self) -> None:
+        """Change between typing and blocks, keeping both drafts."""
+        code_before = self.current_submission()
+        self.close_line_picker()
+        self.edit_mode = OTHER_MODE[self.edit_mode]
+        if self.current_submission() != code_before:
+            self._mark_dirty()
+
+    # CodeEditorSession hooks -----------------------------------------------------------
+    def _piece(self, line_id: str) -> str:
+        if self.is_typing:
+            return self.typed_pieces[line_id]
+        return self.engine.block_code(self.block_tokens[line_id], self.player_name)
+
+    def code_lines(self) -> list[TypedLine]:
+        failed_result = self.last_result if self.failed_error_code is not None else None
+        flagged_id = self.engine.flagged_line_id(failed_result) if failed_result else None
+        lines = []
+        for line_no, slot in enumerate(self.engine.slots, FIRST_LINE_NO):
+            piece = self._piece(slot.line_id)
+            lines.append(
+                TypedLine(
+                    line_no=line_no,
+                    code=slot.code(piece),
+                    line_id=slot.line_id,
+                    is_edited=piece != slot.starter,
+                    is_flagged=slot.line_id == flagged_id,
+                    is_focused=self.walkthrough.is_showing and self.walkthrough.focus_id == slot.line_id,
+                    prefix=slot.prefix,
+                    piece=piece,
+                    suffix=slot.suffix,
+                )
+            )
+        return lines
+
+    def line_options(self, line_id: str, language: str | None = DEFAULT_LANGUAGE) -> list[LineOption]:
+        """The blocks of a line; none while typing, so the picker never opens over a text field."""
+        slot = next((slot for slot in self.engine.slots if slot.line_id == line_id), None)
+        if self.is_typing or slot is None:
+            return []
+        return [
+            LineOption(
+                token=token,
+                code=slot.code(self.engine.block_code(token, self.player_name)),
+                label=None,
+                is_current=self.block_tokens[line_id] == token,
+                is_original=slot.starter_block == token,
+            )
+            for token in slot.blocks
+        ]
+
+    def _apply_option(self, line_id: str, token: str) -> None:
+        self.block_tokens[line_id] = token

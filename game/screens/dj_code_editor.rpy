@@ -67,10 +67,19 @@ screen dj_code_editor(session, active_lang, run_label):
             side "l r":
                 xfill True
                 yalign 0.5
-                text _("Clique numa linha com ► para trocar o código.") size 19 color DJ_IDE_MUTED yalign 0.5
-                textbutton run_label:
-                    style ("dj_btn_ide_run_pending" if session.has_untested_edits else "dj_btn_ide_run")
-                    action DJInvoke(dj_run_challenge_tests, session, active_lang)
+                if session.is_typing:
+                    text _("Escreva dentro dos campos. Tab muda de linha.") size 19 color DJ_IDE_MUTED yalign 0.5
+                else:
+                    text _("Clique numa linha com ► para trocar o código.") size 19 color DJ_IDE_MUTED yalign 0.5
+                hbox:
+                    spacing 12
+                    if session.has_typing:
+                        textbutton (_("Montar com blocos") if session.is_typing else _("Digitar")):
+                            style "dj_btn_ide"
+                            action DJInvoke(session.switch_mode)
+                    textbutton run_label:
+                        style ("dj_btn_ide_run_pending" if session.has_untested_edits else "dj_btn_ide_run")
+                        action DJInvoke(dj_run_challenge_tests, session, active_lang)
 
         frame:
             xfill True
@@ -78,55 +87,58 @@ screen dj_code_editor(session, active_lang, run_label):
             background Solid(DJ_IDE_BG)
             padding (0, DJ_EDITOR_PADDING_Y, 0, 0)
 
-            vbox:
-                spacing 0
+            if session.is_typing:
+                use dj_typed_lines(session, active_lang)
+            else:
+                vbox:
+                    spacing 0
 
-                for line in code_lines:
-                    hbox:
-                        ysize line_height
-                        spacing 0
+                    for line in code_lines:
+                        hbox:
+                            ysize line_height
+                            spacing 0
 
-                        if line.is_editable:
-                            button:
-                                xysize (line_width, line_height)
-                                padding (0, 0, 16, 0)
-                                background resolve_editor_line_background(line, session)
-                                hover_background dj_accent_box(DJ_IDE_HOVER, DJ_IDE_HOVER, DJ_IDE_ACCENT, border=0, accent_width=3)
-                                alt describe_editor_line(line)
-                                action DJInvoke(session.toggle_line_picker, line.line_id)
+                            if line.is_editable:
+                                button:
+                                    xysize (line_width, line_height)
+                                    padding (0, 0, 16, 0)
+                                    background resolve_editor_line_background(line, session)
+                                    hover_background dj_accent_box(DJ_IDE_HOVER, DJ_IDE_HOVER, DJ_IDE_ACCENT, border=0, accent_width=3)
+                                    alt describe_editor_line(line)
+                                    action DJInvoke(session.toggle_line_picker, line.line_id)
 
-                                side "l r":
-                                    xfill True
-                                    yalign 0.5
-                                    use dj_code_line_text(line, code_size, line.line_id == session.cursor_line_id)
-                                    hbox:
-                                        spacing 10
+                                    side "l r":
+                                        xfill True
                                         yalign 0.5
-                                        if line.is_flagged and line.move is not None:
-                                            text _("✗ Mova para o final") font gui.name_text_font size 18 color DJ_IDE_ERROR yalign 0.5
-                                        elif line.is_flagged:
-                                            text "✗" font gui.name_text_font size 20 color DJ_IDE_ERROR yalign 0.5
-                                        elif line.is_edited:
-                                            text _("editada") size 19 color DJ_IDE_WARNING yalign 0.5
-                                        text ("▼" if line.line_id == session.open_line_id else "►") font gui.name_text_font size 17 color DJ_IDE_ACCENT yalign 0.5
-                        else:
-                            frame:
-                                xysize (line_width, line_height)
-                                background None
-                                padding (0, 0)
-                                use dj_code_line_text(line, code_size, False)
+                                        use dj_code_line_text(line, code_size, line.line_id == session.cursor_line_id)
+                                        hbox:
+                                            spacing 10
+                                            yalign 0.5
+                                            if line.is_flagged and line.move is not None:
+                                                text _("✗ Mova para o final") font gui.name_text_font size 18 color DJ_IDE_ERROR yalign 0.5
+                                            elif line.is_flagged:
+                                                text "✗" font gui.name_text_font size 20 color DJ_IDE_ERROR yalign 0.5
+                                            elif line.is_edited:
+                                                text _("editada") size 19 color DJ_IDE_WARNING yalign 0.5
+                                            text ("▼" if line.line_id == session.open_line_id else "►") font gui.name_text_font size 17 color DJ_IDE_ACCENT yalign 0.5
+                            else:
+                                frame:
+                                    xysize (line_width, line_height)
+                                    background None
+                                    padding (0, 0)
+                                    use dj_code_line_text(line, code_size, False)
 
-                        if line.move is not None:
-                            $ rule_alt = {"rule_no": line.move.rule_index + 1}
-                            hbox:
-                                yalign 0.5
-                                textbutton "▲":
-                                    style "dj_btn_ide_step"
-                                    alt __("Mover a regra %(rule_no)d para cima") % rule_alt
-                                    sensitive line.move.can_move_up
-                                    action DJInvoke(session.move_up, line.move.rule_index)
-                                textbutton "▼":
-                                    style "dj_btn_ide_step"
-                                    alt __("Mover a regra %(rule_no)d para baixo") % rule_alt
-                                    sensitive line.move.can_move_down
-                                    action DJInvoke(session.move_down, line.move.rule_index)
+                            if line.move is not None:
+                                $ rule_alt = {"rule_no": line.move.rule_index + 1}
+                                hbox:
+                                    yalign 0.5
+                                    textbutton "▲":
+                                        style "dj_btn_ide_step"
+                                        alt __("Mover a regra %(rule_no)d para cima") % rule_alt
+                                        sensitive line.move.can_move_up
+                                        action DJInvoke(session.move_up, line.move.rule_index)
+                                    textbutton "▼":
+                                        style "dj_btn_ide_step"
+                                        alt __("Mover a regra %(rule_no)d para baixo") % rule_alt
+                                        sensitive line.move.can_move_down
+                                        action DJInvoke(session.move_down, line.move.rule_index)

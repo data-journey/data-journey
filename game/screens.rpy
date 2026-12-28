@@ -431,6 +431,9 @@ screen main_menu():
             textbutton _("Continuar") style "dj_btn_editorial" xfill True action Continue()
             textbutton _("Carregar") style "dj_btn_editorial" xfill True action ShowMenu("load")
             textbutton _("Desafios") style "dj_btn_editorial" xfill True action Show("dj_training_menu")
+            ## Só em desenvolvimento: game/prototype.rpy não vai no pacote do jogador
+            if config.developer and renpy.has_label("dj_prototype_greeting"):
+                textbutton "Protótipo 1.1 A" style "dj_btn_editorial" xfill True action Start("dj_prototype_greeting")
             textbutton _("Preferências / Idioma") style "dj_btn_editorial" xfill True action ShowMenu("preferences")
             textbutton _("Sobre") style "dj_btn_editorial" xfill True action ShowMenu("about")
             textbutton _("Sair") style "dj_btn_editorial" xfill True action Quit(confirm=not main_menu)

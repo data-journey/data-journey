@@ -170,6 +170,8 @@ define DJ_LOOP_TOTAL_LABEL_COLUMNS = 3
 define DJ_LOOP_TOTAL_LABEL_WIDTH = sum(DJ_LOOP_TABLE_COLUMNS[:DJ_LOOP_TOTAL_LABEL_COLUMNS]) + DJ_TABLE_COLUMN_SPACING * (DJ_LOOP_TOTAL_LABEL_COLUMNS - 1)
 ## Desafio 3: entrada | esperado | obtido
 define DJ_DEBUG_TABLE_COLUMNS = (330, 180, 200)
+## Desafio digitado: teste | esperado | saiu
+define DJ_TYPED_TABLE_COLUMNS = (150, 360, 360)
 ## Menu Desafios: título | mentora | rank | pontos
 define DJ_TRAINING_LIST_COLUMNS = (590, 140, 110, 84)
 
@@ -190,6 +192,8 @@ define gui.text_font = dj_font("fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
 define gui.name_text_font = dj_font("fonts/MPLUS1p-Bold.ttf", "fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
 define gui.interface_text_font = dj_font("fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
 define DJ_MONO_FONT = dj_font("fonts/JetBrainsMono-Regular.ttf", "DejaVuSans.ttf")
+## Código com texto do jogador: a mono não tem kana/kanji, e o nome no crachá pode ter.
+define DJ_CODE_FONT = FontGroup().add(DJ_MONO_FONT, 0x0000, 0x2FFF).add(gui.text_font, None, None)
 
 ## Tamanhos de fonte legíveis em 1920x1080
 define gui.text_size = 33

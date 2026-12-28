@@ -128,6 +128,11 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - `run_code` nunca levanta erro por culpa do jogador: devolve o que foi impresso, as variáveis simples e o erro com a linha. A frase do erro fica em `screenplay/python_errors.py`, nos 3 idiomas.
 - Comando de capítulo novo entra na lista junto com o teste dele.
 
+**Editor de dois modos (`engines/core/typed_engine.py` e `typed_editor.py`, 2026-12-28):** base dos desafios 1.1 a 1.3, com um pedaço editável por linha (`PieceSlot`).
+- "Digitar" usa um campo por linha; "Montar com blocos" reaproveita o seletor de versões. Cada modo guarda o seu rascunho, e os dois passam pelos mesmos testes e pagam o mesmo Rank.
+- Trocar para um modo com código diferente pede novo teste.
+- O que foi digitado mora na Session, então entra no save.
+
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
 - No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.

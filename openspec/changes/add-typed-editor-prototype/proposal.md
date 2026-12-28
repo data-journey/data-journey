@@ -41,10 +41,14 @@ Ele roda e mostra o problema da história: `Good morning, VISITOR`. A resposta �
 | Mudou só a linha 1 | O nome foi guardado, mas o `print` não olhou para ele |
 | Nome escrito direto no `print` | Funciona para ele, não para a próxima pessoa |
 | `"player_name"` entre aspas | Saiu o nome da etiqueta, não o que ela guarda |
-| Espaço ou letra diferente | "Saiu" mostra os espaços como `·` |
+| Linha 2 vazia ou com outro texto (acrescentado nos testes) | O `print` nem olhou para o que foi guardado |
+| Outro nome na linha 1, como o da dica 3 (acrescentado nos testes) | O nome guardado não é o do crachá |
+| Espaço ou maiúscula diferente | "Saiu" mostra os espaços como `·` |
 
 **Dicas:** 1. etiqueta e conteúdo são coisas diferentes; 2. aspas no que é texto, sem aspas no que é etiqueta; 3. a linha 1 pronta e o começo da linha 2.
 **Blocos:** `"<nome>"`, `<nome>` sem aspas, `player_name`, `"player_name"`, `"VISITOR"`.
+
+**Teclado:** `Tab` muda de linha; `Enter` vai para a próxima e, na última, testa.
 
 As falas passam pelo `light-novel-writer`, com a aprovação do criador.
 

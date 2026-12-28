@@ -8,6 +8,7 @@ hold the ids these tables are keyed by.
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPACK, CASE_NO_SSR, CASE_RARE_ONLY
+from engines.challenges.greeting_label.rules import CASE_OTHER, CASE_PLAYER
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
@@ -57,6 +58,12 @@ CASE_LABELS: dict[str, LocalizedText] = {
     CASE_EMPTY: line(pt_br="mochila vazia", en="empty backpack", ja="空のバッグ"),
 }
 
+# Greeting challenge: names of the two tests ------------------------------------------------
+GREETING_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_PLAYER: line(pt_br="seu nome", en="your name", ja="自分の名前"),
+    CASE_OTHER: line(pt_br="outro nome", en="another name", ja="別の名前"),
+}
+
 # Mission Card: the "expected" column and the right answer in words ----------------------
 BRIEFING_HEADER_ACTION = line(pt_br="Ação certa", en="Right action", ja="正しいアクション")
 BRIEFING_HEADER_ENTERS = line(pt_br="Entra na soma?", en="Counted?", ja="合計に入る？")
@@ -69,6 +76,12 @@ LOOP_EXPECTED_TOTAL = line(
     pt_br="`{function}` devolve {total}.",
     en="`{function}` returns {total}.",
     ja="`{function}` は {total} を返す。",
+)
+YOUR_NAME = line(pt_br="(seu nome)", en="(your name)", ja="（自分の名前）")
+GREETING_EXPECTED = line(
+    pt_br="A tela mostra: {greeting}. E continua certo com outro nome guardado.",
+    en="The screen shows: {greeting}. And it stays right with another name stored.",
+    ja="画面の表示：{greeting}。別の名前をしまっても正しく動く。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

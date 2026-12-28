@@ -552,6 +552,9 @@ translate english strings:
     old "Fechar versões"
     new "Close versions"
 
+    old "PROJETO"
+    new "PROJECT"
+
     old "TREINO"
     new "TRAINING"
 
@@ -602,3 +605,28 @@ translate english strings:
 
     old "Silenciar tudo: [mute_state!t]"
     new "Mute all: [mute_state!t]"
+
+    # game/screens — desafio digitado (Cap. 1)
+    old "Escreva dentro dos campos. Tab muda de linha."
+    new "Type inside the fields. Tab changes line."
+
+    old "Montar com blocos"
+    new "Build with blocks"
+
+    old "Digitar"
+    new "Type"
+
+    old "▶ TESTAR"
+    new "▶ TEST"
+
+    old "Teste"
+    new "Test"
+
+    old "Saiu"
+    new "Got"
+
+    old "Linha %(line_no)d: %(error)s"
+    new "Line %(line_no)d: %(error)s"
+
+    old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
+    new "Line %(line_no)d: %(code)s. Write on this line"

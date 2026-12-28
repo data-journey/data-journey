@@ -7,7 +7,7 @@ Regras deste arquivo: validadas por `tools/openspec_check.py` (critério marcado
 
 ## Critérios de saída
 - [x] Executor para código sem fim e barra o que não é permitido — evidência: `tests/test_python_runner.py`
-- [ ] Tela do 1.1 A com digitação, blocos e resultado, conferida no jogo — evidência:
-- [ ] Salvar e carregar mantém o que foi digitado — evidência:
+- [x] Tela do 1.1 A com digitação, blocos e resultado, conferida no jogo — evidência: `game/screens/laptop_typed_challenge.rpy`
+- [x] Salvar e carregar mantém o que foi digitado — evidência: `tests/test_typed_challenge.py`
 - [ ] 2 iniciantes concluem o 1.1 A sem ajuda — evidência:
 - [ ] Aprovação do criador — evidência:

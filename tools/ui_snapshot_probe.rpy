@@ -12,6 +12,7 @@ init 999 python:
     from engines.challenges.backpack_filter.session import BackpackFilterSession
     from engines.challenges.fix_functions.rules import CORRECT_CHOICES
     from engines.challenges.fix_functions.session import FixFunctionsSession
+    from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -108,6 +109,33 @@ init 999 python:
         dj_shot(prefix + "_2_sucesso")
         renpy.hide_screen(screen_name)
 
+    def dj_shoot_typed(prefix, challenge_id):
+        """Desafio digitado: cartão, pendente, erro do Python, erro de texto, blocos, seletor e sucesso."""
+        screen_name = screen_for_challenge(challenge_id)
+        language = get_active_language()
+        renpy.show_screen(screen_name, challenge_id=challenge_id)
+        dj_shot(prefix + "_0_cartao")
+        renpy.hide_screen("dj_mission_card")
+        dj_shot(prefix + "_1_pendente")
+        session = renpy.get_screen(screen_name).scope["session"]
+        first_line, last_line = [line.line_id for line in session.code_lines()]
+        quoted_name = '"{}"'.format(player_name)
+        for shot_name, name_piece, print_piece in (
+            ("_2_erro_python", quoted_name[:-1], "player_name"),
+            ("_2_erro_espaco", '"{} "'.format(player_name), "player_name"),
+            ("_4_sucesso", quoted_name, "player_name"),
+        ):
+            session.set_piece(first_line, name_piece)
+            session.set_piece(last_line, print_piece)
+            session.run_tests(language)
+            dj_shot(prefix + shot_name)
+        if not session.can_complete:
+            raise Exception("A resposta certa não passou em " + challenge_id)
+        session.switch_mode()
+        session.toggle_line_picker(last_line)
+        dj_shot(prefix + "_5_blocos")
+        renpy.hide_screen(screen_name)
+
     def dj_shoot_mission(prefix, challenge_id):
         session = {
             CH00_CHALLENGE_ID: BackpackFilterSession,
@@ -164,6 +192,8 @@ label dj_snapshots:
         for dj_number, dj_note_id in enumerate((CH00_NOTE_ALGO, CH00_NOTE_LOOP, CH00_NOTE_TESTING), 1):
             unlock_note(dj_note_id)
             dj_shoot_guide("3{}_guia_manga".format(dj_number), dj_note_id)
+
+    $ dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay
     $ challenge_mastery = {dj_id: {"rank": dj_rank, "affinity_awarded": 0} for dj_id, dj_rank in zip(CH00_TRIO_CHALLENGE_IDS, (RANK_S, RANK_A, RANK_B))}

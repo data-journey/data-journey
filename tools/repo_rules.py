@@ -30,7 +30,13 @@ CREDITS_FILE = "CREDITS.md"
 SNAPSHOT_PROBE_FILE = "tools/ui_snapshot_probe.rpy"
 SCREENS_WITHOUT_SNAPSHOT = ("notify", "input", "skip_indicator")
 ## O probe fotografa estas sem citar o nome: desafios pelo registro (`screen_for_challenge`), HUD com o diálogo.
-SCREENS_SHOT_INDIRECTLY = ("laptop_challenge", "laptop_loop_challenge", "laptop_debug_challenge", "vn_hud")
+SCREENS_SHOT_INDIRECTLY = (
+    "laptop_challenge",
+    "laptop_loop_challenge",
+    "laptop_debug_challenge",
+    "laptop_typed_challenge",
+    "vn_hud",
+)
 SCREEN_NAME_PATTERN = re.compile(r"^screen\s+(\w+)", re.M)
 SCREEN_START_PATTERN = re.compile(r"^(?=screen\s)", re.M)
 USED_SCREEN_PATTERN = re.compile(r"^\s+use\s+(\w+)", re.M)

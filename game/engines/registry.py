@@ -12,6 +12,8 @@ from engines.challenges.backpack_filter.session import BackpackFilterSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.greeting_label.engine import GreetingLabelEngine
+from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
@@ -21,7 +23,7 @@ from engines.challenges.training_extras.event_filter import (
 )
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
 from engines.core.base import ChallengeRegistry
-from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS
+from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS, MODE_TYPED_PIECE
 from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.completion import ChallengeCompletionService
 from engines.progression.services.mastery import DEFAULT_MASTERY
@@ -35,16 +37,19 @@ FILE_UPCOMING = "upcoming"
 SCREEN_LOGIC_BLOCKS = "laptop_challenge"
 SCREEN_LOOP_BLOCKS = "laptop_loop_challenge"
 SCREEN_CODE_FIX = "laptop_debug_challenge"
+SCREEN_TYPED_PIECE = "laptop_typed_challenge"
 
 CHALLENGE_SCREEN_BY_MODE: dict[str, str] = {
     MODE_LOGIC_BLOCKS: SCREEN_LOGIC_BLOCKS,
     MODE_LOOP_BLOCKS: SCREEN_LOOP_BLOCKS,
     MODE_CODE_FIX: SCREEN_CODE_FIX,
+    MODE_TYPED_PIECE: SCREEN_TYPED_PIECE,
 }
 SESSION_BY_MODE: dict[str, type[ChallengeSessionBase]] = {
     MODE_LOGIC_BLOCKS: BackpackFilterSession,
     MODE_LOOP_BLOCKS: LoopSumSession,
     MODE_CODE_FIX: FixFunctionsSession,
+    MODE_TYPED_PIECE: GreetingLabelSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -56,6 +61,7 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(FixFunctionsEngine())
     registry.register(build_extra_event_filter_engine())
     registry.register(build_extra_sr_stock_engine())
+    registry.register(GreetingLabelEngine())
     return registry
 
 

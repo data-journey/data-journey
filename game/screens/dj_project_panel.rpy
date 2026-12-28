@@ -26,6 +26,8 @@ screen dj_project_panel(session, project_files):
                     text _("DESAFIO [seq_index] DE [seq_total]") font gui.name_text_font size 18 color DJ_IDE_MUTED yalign 0.5
                 elif session.is_replay:
                     text _("REPLAY") font gui.name_text_font size 18 color DJ_IDE_MUTED yalign 0.5
+                elif not dj_training_active:
+                    text _("PROJETO") font gui.name_text_font size 18 color DJ_IDE_MUTED yalign 0.5
                 else:
                     text _("TREINO") font gui.name_text_font size 18 color DJ_IDE_MUTED yalign 0.5
 
