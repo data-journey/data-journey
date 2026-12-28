@@ -633,3 +633,28 @@ translate japanese strings:
 
     old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
     new "%(line_no)d行目：%(code)s。この行に入力"
+
+    # game/screens — saves por episódio e passagem de capítulo
+    old "CAPÍTULO 0 CONCLUÍDO"
+    new "第0章 クリア"
+
+    old "PRÓXIMO CAPÍTULO"
+    new "次の章"
+
+    old "Continuar para o Capítulo 1"
+    new "第1章へ進む"
+
+    old "Salvo em Episódios."
+    new "「エピソード」に保存しました。"
+
+    old "Não deu para salvar aqui. Use Salvar no menu (Esc)."
+    new "ここでは保存できませんでした。メニュー（Esc）の「セーブ」を使ってください。"
+
+    old "Salvando..."
+    new "保存中..."
+
+    old "Começar"
+    new "はじめる"
+
+    old "Episódios"
+    new "エピソード"

@@ -54,6 +54,18 @@ label chNN_nome:
     call screen chapter_end_card(CHNN_TITLE, (CHNN_CHALLENGE_ID,), _("Teaser do próximo"))
 ```
 
+Do Cap. 1 em diante, todo episódio começa pelo cartão de abertura, que também faz o save automático dele:
+
+```renpy
+label ch01_ep3:
+    call dj_run_episode_opening("ch01_ep3") from after_ch01_ep3
+    scene bg <cenario> with dissolve
+```
+
+O número, a semana, o dia e o título ficam em `game/engines/screenplay/episodes.py`. No fim do episódio, `jump` para o
+próximo. O card final recebe como último argumento o label do capítulo seguinte: o botão "Continuar" só aparece se esse
+label existir.
+
 Roda de perguntas (o jogador pergunta quanto quiser e sai quando quiser):
 
 ```renpy

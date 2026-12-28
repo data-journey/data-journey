@@ -66,12 +66,14 @@ from engines.screenplay.ui_labels import (
     ENTERED_LABELS,
     POSITION_LABELS,
 )
+from engines.story.episodes import Episode
 from engines.story.question_wheel import Question, WheelRow
 
 ALL_LANGUAGES = {LANG_PT_BR, LANG_EN, LANG_JA}
 
 # Module path of every class pickled into a save while a challenge or manga screen is open.
 SAVED_CLASS_MODULES = {
+    Episode: "engines.story.episodes",
     Question: "engines.story.question_wheel",
     WheelRow: "engines.story.question_wheel",
     BackpackFilterSession: "engines.challenges.backpack_filter.session",

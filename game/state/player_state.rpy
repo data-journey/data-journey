@@ -4,6 +4,7 @@
 ## 0. Constantes de Estado (Zero Magic Strings / Magic Numbers)
 init -1 python:
     from engines.progression.player_name import DEFAULT_PLAYER_NAME, MAX_PLAYER_NAME_LENGTH, sanitize_player_name
+    from engines.screenplay.episodes import EPISODE_CH00
 
 define DEFAULT_ROLE_ID = "aspirante_zero"
 define DEFAULT_CHAPTER_LABEL = _("CAP. 0 • OPEN HOUSE")
@@ -48,6 +49,10 @@ default ch00_farewell = None
 
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
+
+## Episódio atual e código da partida: identificam cada save na lista (game/screens/dj_episode_opening.rpy)
+default dj_episode_id = EPISODE_CH00
+default dj_run_id = ""
 
 ## Perguntas já feitas em cada roda: {nome da roda: [ids]} (game/screens/dj_question_wheel.rpy)
 default dj_questions_asked = {}

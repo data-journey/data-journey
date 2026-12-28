@@ -633,3 +633,28 @@ translate english strings:
 
     old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
     new "Line %(line_no)d: %(code)s. Write on this line"
+
+    # game/screens — saves por episódio e passagem de capítulo
+    old "CAPÍTULO 0 CONCLUÍDO"
+    new "CHAPTER 0 COMPLETE"
+
+    old "PRÓXIMO CAPÍTULO"
+    new "NEXT CHAPTER"
+
+    old "Continuar para o Capítulo 1"
+    new "Continue to Chapter 1"
+
+    old "Salvo em Episódios."
+    new "Saved in Episodes."
+
+    old "Não deu para salvar aqui. Use Salvar no menu (Esc)."
+    new "Couldn't save here. Use Save in the menu (Esc)."
+
+    old "Salvando..."
+    new "Saving..."
+
+    old "Começar"
+    new "Start"
+
+    old "Episódios"
+    new "Episodes"

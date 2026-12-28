@@ -101,3 +101,19 @@ label dj_prototype_q_ctrl_v:
     mc "Você olhou pro pulso. Você não usa relógio."
     lia "É mental!"
     return
+
+## Dois episódios de mentira, para testar a passagem do Cap. 0 e os saves. Saem quando o 1.1 entrar em chapters/.
+label ch01_ep1:
+    call dj_run_episode_opening("ch01_ep1") from after_ch01_ep1
+    scene bg pixelneko_lobby
+    $ dj_prototype_points = "Yara {}, Lia {}".format(affinity_points["yara"], affinity_points["lia"])
+    "Episódio de teste 1.1. Nome: [player_name]. Pontos ao chegar: [dj_prototype_points]."
+    $ add_affinity("lia", 1)
+    lia "Ganhei 1 ponto! Se você carregar o save do episódio, ele some e volta. Não dobra!"
+    jump ch01_ep2
+
+label ch01_ep2:
+    call dj_run_episode_opening("ch01_ep2") from after_ch01_ep2
+    scene bg pixelneko_data_room
+    "Episódio de teste 1.2. Fim por aqui: abra Carregar, página Episódios."
+    return

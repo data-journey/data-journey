@@ -35,6 +35,8 @@ init 999 python:
 
     class DJSnapshotLine(object):
         """Uma fala do histórico, só com o que a tela lê."""
+        kind = "adv"
+
 
         def __init__(self, who, what):
             self.who = who
@@ -196,6 +198,7 @@ label dj_snapshots:
     $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar")
     $ dj_questions_asked = {"dj_prototype_lia_wheel": ["python"]}
     $ dj_shoot_screen("82_roda_com_marca", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar", hidden_ids=("ctrl_v",))
+    $ dj_shoot_screen("83_abertura_episodio", "dj_episode_opening", episode_id="ch01_ep8")
     $ dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay
@@ -207,6 +210,13 @@ label dj_snapshots:
             dj_shoot_screen("4{}_caderno_{}".format(dj_number, dj_tab), "notebook_glossary", initial_tab=dj_tab)
         dj_shoot_screen("50_menu_desafios", "dj_training_menu")
         dj_shoot_screen("60_card_final", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS)
+        dj_shoot_screen("62_card_final_com_cap1", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS, next_label="ch01_ep1")
+        dj_identify_run()
+        for dj_episode_id in ("ch00", "ch01_ep2", "ch01_ep4", "ch01_ep8"):
+            dj_save_episode()
+        for dj_page in (EPISODE_PAGE, "auto", "1"):
+            FilePage(dj_page)()
+            dj_shoot_screen("84_carregar_" + dj_page, "load")
         challenge_mastery = {dj_id: {"rank": RANK_S, "affinity_awarded": 2} for dj_id in CH00_TRIO_CHALLENGE_IDS}
         dj_shoot_screen("61_card_final_tudo_s", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS)
     $ renpy.quit()

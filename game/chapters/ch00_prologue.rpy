@@ -22,6 +22,7 @@ define CH00_MENTOR_YARA = "yara"
 define CH00_MENTOR_LIA = "lia"
 define CH00_ROLE_PASSED = "pre_selecionado"
 define CH00_TITLE = _("Nunca Venda Seu SSR!")
+define CH01_FIRST_LABEL = "ch01_ep1"
 define CH01_TEASER_TITLE = _("Capítulo 1: Café, Gambiarras e Seu Primeiro Script Python!")
 
 ## Nomes das batidas no log de playtest (só em desenvolvimento)
@@ -513,5 +514,8 @@ label ch00_prologue:
     $ complete_prologue()
     $ dj_playtest.finish_chapter()
     $ renpy.checkpoint()
-    call screen chapter_end_card(CH00_TITLE, CH00_TRIO_CHALLENGE_IDS, CH01_TEASER_TITLE)
-    return
+    ## A tela só devolve o controle por "Continuar", que existe quando o jogo já tem o Cap. 1.
+    call screen chapter_end_card(CH00_TITLE, CH00_TRIO_CHALLENGE_IDS, CH01_TEASER_TITLE, CH01_FIRST_LABEL)
+    ## Voltar daqui deixaria refazer o fim do Cap. 0 com o Cap. 1 em andamento.
+    $ renpy.block_rollback()
+    jump expression CH01_FIRST_LABEL

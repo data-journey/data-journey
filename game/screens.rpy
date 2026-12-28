@@ -521,49 +521,66 @@ screen file_slots(title):
 
             hbox:
                 spacing 12
-                textbutton _("<") style "dj_btn_dark" alt _("Página anterior de saves") action FilePagePrevious()
+                $ page = FileCurrentPage()
+                $ page_before = previous_page(page)
+                textbutton _("<") style "dj_btn_dark" alt _("Página anterior de saves") action (FilePage(page_before) if page_before else None)
                 textbutton _("Auto") style "dj_btn_dark" action FilePage("auto")
-                for page in range(1, 6):
-                    textbutton "[page]" style "dj_btn_dark" action FilePage(page)
-                textbutton _(">") style "dj_btn_dark" alt _("Próxima página de saves") action FilePageNext()
+                textbutton _("Episódios") style "dj_btn_dark" action FilePage(EPISODE_PAGE)
+                for number in range(1, 6):
+                    textbutton "[number]" style "dj_btn_dark" action FilePage(number)
+                textbutton _(">") style "dj_btn_dark" alt _("Próxima página de saves") action FilePage(next_page(page))
 
-            grid gui.file_slot_cols gui.file_slot_rows:
-                spacing 20
-                xfill True
+            if page in AUTOMATIC_PAGES:
+                vpgrid:
+                    cols gui.file_slot_cols
+                    spacing 20
+                    ysize 800
+                    mousewheel True
+                    draggable True
+                    scrollbars "vertical"
+                    for slot in range(1, RECENT_SLOTS + 1):
+                        use file_slot(slot, can_save=False)
+            else:
+                grid gui.file_slot_cols gui.file_slot_rows:
+                    spacing 20
+                    xfill True
+                    for slot in range(1, gui.file_slot_cols * gui.file_slot_rows + 1):
+                        use file_slot(slot, can_save=True)
 
-                for i in range(gui.file_slot_cols * gui.file_slot_rows):
-                    $ slot = i + 1
-                    fixed:
-                        xsize 426
-                        ysize 336
+## Um save da lista. Nas páginas automáticas só se carrega ou apaga (`can_save=False`).
+screen file_slot(slot, can_save):
+    $ is_loading = renpy.get_screen("load") is not None
+    fixed:
+        xsize 426
+        ysize 336
 
-                        button:
-                            xfill True
-                            yfill True
-                            background dj_bordered_box(DJ_DARK_ELEVATED, DJ_DARK_BORDER, border=2)
-                            hover_background dj_bordered_box(DJ_DARK_HOVER, DJ_CYAN, border=2)
-                            padding (12, 12)
-                            action FileAction(slot)
-                            ## Tecla Delete sobre o slot também apaga (com a mesma confirmação)
-                            if FileLoadable(slot):
-                                key "save_delete" activate_sound DJ_SFX_CLICK action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
+        button:
+            xfill True
+            yfill True
+            background dj_bordered_box(DJ_DARK_ELEVATED, DJ_DARK_BORDER, border=2)
+            hover_background dj_bordered_box(DJ_DARK_HOVER, DJ_CYAN, border=2)
+            padding (12, 12)
+            action (FileAction(slot) if can_save or is_loading else None)
+            ## Tecla Delete sobre o slot também apaga (com a mesma confirmação)
+            if FileLoadable(slot):
+                key "save_delete" activate_sound DJ_SFX_CLICK action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
 
-                            vbox:
-                                spacing 8
-                                add FileScreenshot(slot) xalign 0.5
-                                text FileTime(slot, format=_("{#file_time}%d/%m/%Y %H:%M"), empty=_("Slot vazio")) size 19 color DJ_LIGHT_TEXT xsize 290
-                                text FileSaveName(slot) size 17 color DJ_CYAN xsize 290
+            vbox:
+                spacing 8
+                add FileScreenshot(slot) xalign 0.5
+                text FileTime(slot, format=_("{#file_time}%d/%m/%Y %H:%M"), empty=_("Slot vazio")) size 19 color DJ_LIGHT_TEXT xsize 290
+                text save_label(FileJson(slot), EPISODES, get_active_language()) size 17 color DJ_CYAN xsize 290 substitute False
 
-                        ## Apagar: só em slot ocupado; recuado 10px das bordas sem cobrir a data
-                        if FileLoadable(slot):
-                            textbutton _("Apagar"):
-                                style "dj_slot_delete_button"
-                                alt __("Apagar o save do espaço %d") % slot
-                                xalign 1.0
-                                yalign 1.0
-                                xoffset -10
-                                yoffset -10
-                                action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
+        ## Apagar: só em slot ocupado; recuado 10px das bordas sem cobrir a data
+        if FileLoadable(slot):
+            textbutton _("Apagar"):
+                style "dj_slot_delete_button"
+                alt __("Apagar o save do espaço %d") % slot
+                xalign 1.0
+                yalign 1.0
+                xoffset -10
+                yoffset -10
+                action Confirm(_("Apagar este save? Esta ação não pode ser desfeita."), FileDelete(slot, confirm=False))
 
 ## Preferências (Idioma + Áudio + Acessibilidade) -----------------------------
 
