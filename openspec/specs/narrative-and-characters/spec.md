@@ -29,8 +29,8 @@ O elenco principal DEVE associar cada interesse romântico/mentora a um pilar t�
 | :--- | :--- | :--- | :--- | :--- |
 | **A Sênior (Crush Principal)** | **Yara** — Engenheira de Dados Sênior / Tech Lead; descolada, afiada e sarcástica; oscila entre esnobar o novato e, no fundo, gostar muito dele e torcer pelo seu sucesso (*tsundere* slice-of-life) | Rabo de cavalo alto, fone de ouvido no pescoço, jaqueta estilosa de startup sobre look casual tech; expressões MVP: `neutral`, `smug`, `blush`, `shock`, `explaining`, `happy` | Arquitetura de Dados, Boas Práticas, Workflows e Spark | Principal motivação emocional do protagonista; aplica o teste relâmpago no Cap. 0 e define o padrão de excelência da PixelNeko |
 | **A Dev Python / Backend** | **Lia** *(estreia no Cap. 0)* — Energética, engraçada, caótica, gamer raiz, viciada em café e em gambiarras em Python que misteriosamente funcionam | Mecha colorida no cabelo, camisa xadrez aberta, notebook coberto de adesivos; expressões MVP: `neutral`, `excited`, `grin`, `panic`, `explaining` | Algoritmos, Lógica, Python e Consumo de APIs | Faz o contraponto cômico perfeito à perfeccionista Yara no Cap. 0 acolhendo o protagonista e salva ele nos primeiros perrengues de lógica, código, JSON e APIs |
-| **A Especialista em Dados / DBA** | **Íris** *(estreia no Cap. 3)* — Perfeccionista, organizada, entra em pânico com queries ruins | *(Ficha visual a aprovar antes de gerar arte; proposta em `story-script/assets.md`)* | Modelagem, Bancos de Dados, SQL e DuckDB | Garante integridade dos dados de jogadores e economia de gemas; reage com humor a erros clássicos (ex.: `SELECT *`, `DELETE` sem `WHERE`) |
-| **A Engenheira de Analytics / Orquestração** | **Maya** *(já era da empresa, em remoto; estreia presencial no Cap. 4)* — Calma, criativa e sistêmica | *(Ficha visual a aprovar antes de gerar arte; proposta em `story-script/assets.md`)* | Análise, Pipelines, Qualidade de Dados e Orquestração (DAGs) | Ajuda o protagonista a conectar todas as peças em fluxos automatizados de telemetria de *Starlight Chronicles* |
+| **A Especialista em Dados / DBA** | **Íris** *(estreia no Cap. 3)* — Perfeccionista, organizada, entra em pânico com queries ruins | Chanel reto cor de cobre, óculos redondos de latão, cardigã mostarda abotoado, etiquetas num cordão (ficha em `story-script/assets.md`) | Modelagem, Bancos de Dados, SQL e DuckDB | Garante integridade dos dados de jogadores e economia de gemas; reage com humor a erros clássicos (ex.: `SELECT *`, `DELETE` sem `WHERE`) |
+| **A Engenheira de Analytics / Orquestração** | **Maya** *(já era da empresa, em remoto; estreia presencial no Cap. 4)* — Calma, criativa e sistêmica | Alta, trança lilás longa e frouxa, casaco azul-claro aberto, olhos de sono (ficha em `story-script/assets.md`) | Análise, Pipelines, Qualidade de Dados e Orquestração (DAGs) | Ajuda o protagonista a conectar todas as peças em fluxos automatizados de telemetria de *Starlight Chronicles* |
 
 #### Scenario: Associação de mentora ao tema do capítulo
 - **GIVEN** que um capítulo introduz um novo pilar técnico (ex.: SQL/DuckDB ou APIs)
@@ -88,6 +88,7 @@ Todo diálogo do jogo DEVE passar no *Teste do Crachá Coberto* (reconhecer quem
 #### Voice Card — Protagonista (Masculino, Nome Editável — Padrão `Ren`)
 - **Ritmo & Tamanho de Frase:** Monólogo interno rápido e autoconsciente (*Tsukkomi* mental); falas externas sinceras e às vezes impulsivas (gerando o *Boke* cômico).
 - **Tom & Humor:** Sabe que está completamente fora da zona de conforto em tecnologia, mas compensa com conhecimento enciclopédico de *Starlight Chronicles* e cara de pau para impressionar a Yara.
+- **Metáforas Favoritas:** Gacha e MMO do começo ao fim do jogo: banner, *pity*, raid, guilda, *tier list*, patch.
 - **Nunca Diz:** Jargão técnico avançado antes de aprendê-lo em cena.
 
 #### Tabela Fechada de Clipes Curtos de Voz JP (MVP — Capítulo 0 e Arcos Iniciais)
@@ -135,10 +136,10 @@ O protagonista DEVE evoluir formalmente de cargo conforme conclui os arcos técn
 
 Progressão planejada:
 1. **Curioso / Aspirante Zero** (Prólogo / Algoritmos)
-2. **Candidato Preparado** (Python & Lógica Aplicada)
-3. **Estagiário Sobrevivente** (SQL, DuckDB & APIs)
-4. **Estagiário Destaque** (Workflows & Engenharia de Dados)
-5. **Efetivado Júnior** (Spark & Projeto Final Integrado)
+2. **Candidato Preparado** (Cap. 1, a semana de teste)
+3. **Estagiário Sobrevivente** (assina o contrato no 1.9; Caps. 2 a 5)
+4. **Estagiário Destaque** (Caps. 6 e 7)
+5. **Efetivado Júnior** (cena da efetivação, nos finais)
 
 #### Scenario: Promoção ao concluir um arco
 - **GIVEN** que o jogador conclui todos os desafios obrigatórios de um arco de aprendizado

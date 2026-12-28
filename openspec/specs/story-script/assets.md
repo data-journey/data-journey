@@ -171,13 +171,13 @@ Novas: `yara_sad` está no [Cap. 4](ch04.md); o conjunto sem fone, no [Cap. 6](c
 Novas: `lia_blush` e `lia_sad` estão no [Cap. 2](ch02.md).
 
 <a id="iris"></a>
-### Íris · PROPOSTA, falta o criador aprovar
+### Íris · conceito APROVADO em 2026-12-28; falta aprovar a primeira imagem
 
-**Ideia:** uma pessoa arrumada como uma gaveta. Tudo reto, fechado e no lugar, até ela gostar de alguém. **Silhueta:** baixa (1,60 m) e geométrica: corte chanel reto, cardigã abotoado até em cima, saia longa reta. **Cor dominante:** mostarda e ruivo escuro, que nenhuma das outras usa. **Marcas:** óculos redondos finos, caneta atrás da orelha, rolinho de etiquetas em branco preso a um cordão. **Cores:** cabelo `#7A3B2E`, cardigã `#D99A1F`, camisa `#FAF6EE`, saia `#1A233A`, óculos `#F5B82E`.
+**Ideia:** uma pessoa arrumada como uma gaveta. Tudo reto, fechado e no lugar, até ela gostar de alguém. **Silhueta:** baixa (1,60 m), adulta e geométrica. O sprite corta na coxa, então a diferença está da cintura para cima: chanel reto como capacete, ombros retos, gola fechada e as mãos juntas na frente. **Cor dominante:** mostarda e cobre, que nenhuma das outras usa. **Marcas:** óculos redondos finos, caneta atrás da orelha, rolinho de etiquetas em branco preso a um cordão. **Cores:** pele `#F3D9C4`, olhos `#8A7B3F`, cabelo `#9A4A2C`, cardigã `#D99A1F`, camisa `#FAF6EE`, saia `#1A233A`, óculos `#8C6D3F` (latão; o dourado fica só para SSR). **De costas:** a linha reta do chanel na nuca e o cordão das etiquetas.
 
 **Prompt-base** · + estilo comum: Sprite
 
-> Petite adult woman in her late 20s, database administrator. Blunt chin-length dark auburn bob with perfectly straight full bangs, calm hazel eyes behind round thin gold glasses, a pen behind one ear. Mustard cardigan fully buttoned over a white collared shirt, long straight navy skirt, a small roll of blank paper labels hanging from a cord around her neck. Very upright posture, hands folded in front of her. Polite small closed smile that could be a welcome or a warning.
+> Adult woman in her late 20s with clearly mature adult proportions and face, short in height, database administrator. Fair warm skin. Blunt chin-length copper-red bob with perfectly straight full bangs, calm hazel eyes behind round thin dark-brass glasses, a pen behind one ear. Mustard cardigan fully buttoned over a white collared shirt, long straight navy skirt, a small roll of blank paper labels hanging from a cord around her neck. Very upright posture, square shoulders, hands folded in front of her at waist height. Polite small closed smile that could be a welcome or a warning.
 
 **Expressões** (trocar a última frase do prompt-base):
 
@@ -187,19 +187,19 @@ Novas: `lia_blush` e `lia_sad` estão no [Cap. 2](ch02.md).
 | `iris_explaining` | One finger raised as if numbering a list, clear steady gaze, mouth slightly open. | listas e aulas de SQL |
 | `iris_happy` | Holding one blank label with both hands near her chest, eyes curved, small honest smile. | catalogar algo que ama |
 | `iris_panic` | Perfectly still body, only the eyes huge behind the glasses, one hand frozen in mid-air, colour gone from her face. | caneca sem porta-copo |
-| `iris_blush` | Straightening glasses that are already straight, blush up to the ears, looking at a point beside the viewer. | afinidade |
+| `iris_blush` | Holding the frame of her glasses with two fingers, blush up to the ears, looking at a point beside the viewer. | afinidade |
 | `iris_sad` | One hand resting on the label roll, eyes lowered, smile kept in place out of politeness. | caixas, 6.5 |
 
 **Se não aprovar:** manter silhueta e óculos, trocar mostarda por verde-escuro e o ruivo por cabelo preto preso em coque. Perde contraste com a Yara.
 
 <a id="maya"></a>
-### Maya · PROPOSTA, falta o criador aprovar
+### Maya · conceito APROVADO em 2026-12-28; falta aprovar a primeira imagem
 
-**Ideia:** uma pessoa que parece trazer o próprio clima. Tudo comprido, solto e lento. **Silhueta:** a mais alta das quatro; trança frouxa e longa, casaco aberto até o joelho, calça larga. **Cor dominante:** azul-claro e lilás acinzentado, com pele morena clara. **Marcas:** olhos de sono, notebook fino aberto sobre o antebraço, presilha de concha. **Cores:** cabelo `#B4A7C7`, casaco `#BFE3F5`, gola `#FAF6EE`, calça `#1A233A`, olhos `#5F8C95`, presilha `#F472B6`. O guarda-chuva **não** entra no sprite (ver seção 8).
+**Ideia:** uma pessoa que parece trazer o próprio clima. Tudo comprido, solto e lento. **Silhueta:** a mais alta das quatro; o sprite corta na coxa, então a diferença está da cintura para cima: trança frouxa e grossa caindo no peito, gola alta larga, lapelas caídas e mangas compridas que cobrem metade das mãos. **Cor dominante:** azul-claro e lilás acinzentado, com pele morena clara. **Marcas:** olhos de sono, notebook fino aberto sobre o antebraço, presilha de concha. **Cores:** cabelo `#B4A7C7`, casaco `#BFE3F5`, gola `#FAF6EE`, calça `#1A233A`, olhos `#5F8C95`, presilha `#F472B6`. O guarda-chuva **não** entra no sprite (ver seção 8).
 
 **Prompt-base** · + estilo comum: Sprite
 
-> Tall adult woman in her late 20s, analytics engineer. Light brown skin, very long ash-lilac hair in one loose low braid over the front of her shoulder, sleepy grey-teal eyes, a small pink shell hair clip. Long open pale sky-blue coat reaching the knees over a cream turtleneck, wide navy trousers. A slim plain laptop rests open on her forearm like a tray. Unhurried posture, head slightly tilted. Calm unreadable look, as if listening to the weather.
+> Tall adult woman in her late 20s, analytics engineer. Light brown skin, very long ash-lilac hair in one loose low braid over the front of her shoulder, sleepy grey-teal eyes, a small pink shell hair clip. Long open pale sky-blue coat with wide drooping lapels and loose sleeves covering half of her hands, over a cream slouchy turtleneck, wide navy trousers. A slim plain laptop rests open on her forearm like a tray. Unhurried posture, head slightly tilted. Calm unreadable look, as if listening to the weather.
 
 **Expressões** (trocar a última frase do prompt-base):
 
@@ -224,11 +224,11 @@ O projeto não prevê sprite dele, e o nome é editável. Por isso o rosto nunca
 | :-- | :-- | :-- | :-- | :-- |
 | Altura do sprite | 950 | 920 | 880 | 980 |
 | Forma | vertical, afiada | solta, aberta | reta, fechada | longa, caída |
-| Cabelo | marinho, rabo alto | castanho, ombro, mecha | ruivo escuro, chanel | lilás cinza, trança longa |
+| Cabelo | marinho, rabo alto | castanho, ombro, mecha | cobre, chanel | lilás cinza, trança longa |
 | Cor que se vê de longe | marinho e ciano | rosa xadrez | mostarda | azul-claro |
 | Na mão | fone | café, adesivos | etiqueta | notebook |
 
-**Teste rápido:** pinte as quatro silhuetas de preto. Se duas se confundirem, o visual volta para ajuste.
+**Teste rápido:** corte na coxa, como no jogo, e pinte as quatro silhuetas de preto. Se duas se confundirem, o visual volta para ajuste.
 
 ## 7. Totais
 
@@ -307,5 +307,5 @@ O Cap. 1 parece maior porque recebe o que já existe do Cap. 0 e os cenários us
 9. **Dourado (acertado).** `prompts.md` agora usa o oficial, `#F5B82E`.
 10. **Gatinho dos guias.** No Cap. 0 ele é calico em quase todos os quadros vistos e rajado em `ch00_p2`. Aqui vale o calico.
 11. **Duas ferramentas de imagem** em uso (NovelAI e Nano Banana). O risco "Frankenstein Visual" segue aberto em `game-concept`.
-12. **Visual e tags de voz de Íris e Maya:** nomes aprovados em 2026-12-27. As fichas visuais precisam de aprovação antes de gerar qualquer arte delas.
+12. **Visual e tags de voz de Íris e Maya:** nomes aprovados em 2026-12-27. Conceito visual aprovado em 2026-12-28, com ajustes. O criador ainda aprova a primeira imagem de cada uma antes das expressões.
 13. **Ordem dos guias (aprovada em 2026-12-27).** São 87 no jogo; produzir primeiro só os 14 do Cap. 1.

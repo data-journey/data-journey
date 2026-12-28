@@ -63,7 +63,7 @@ A porta é o **serviço de boas-vindas**, que não tem limite. O código dele sa
 - **Flerte:** cerca de 1 opção leve por episódio, com desvio cômico e sem pontos extras. Nenhuma nas cenas de tensão.
 
 ## 3. Elenco
-Yara, Lia e o protagonista seguem os Voice Cards de `narrative-and-characters`.
+Yara, Lia e o protagonista seguem os Voice Cards de `narrative-and-characters`. **O protagonista pensa em gacha do começo ao fim:** banner, pity, raid, guilda, tier list e patch são como ele entende o trabalho. Em cena de tensão, no máximo 1 vez e sem piada.
 
 **Íris (DBA)** — SQL e DuckDB
 - **Voz:** frases completas. Numera ("Primeiro. Segundo.") no máximo 1 em cada 3 falas, para o "Terceiro" do final pesar. Educada até a ameaça. Trata tabela como gente e gente como tabela.
@@ -80,7 +80,7 @@ Yara, Lia e o protagonista seguem os Voice Cards de `narrative-and-characters`.
 - **Metáforas:** clima, maré, mapa. **Nunca diz:** "eu quero" (até o Cap. 7).
 
 **Secundários, só por texto ou voz de fundo, sem sprite**
-- **Bento, o CEO:** otimismo sem freio, um emoji por frase no `#geral`.
+- **Bento, o CEO:** otimismo sem freio, um emoji por frase no `#geral` (lista fechada em `ui-ux-wireframes/spec.md`).
 - **Dora, a PM:** pedidos vagos com prazo exato ("algo mais *uau*, até as 14h12").
 - **ZecaPudim, amigo de guilda:** joga com o protagonista há três anos. A guilda vem de outro jogo e entrou junta no beta de Starlight, pouco antes do lançamento. Eles nunca se viram nem se ouviram.
 

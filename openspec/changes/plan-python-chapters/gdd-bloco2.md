@@ -1,6 +1,6 @@
 # GDD · Bloco 2: personagens e romance
 
-**Situação:** RASCUNHO, iniciado em 2026-12-27. R1 a R4 aprovadas; R5 a R9 esperam o criador. Fontes: bíblia (`openspec/specs/story-script/spec.md`), fichas (`story-script/assets.md`) e auditoria de 6 agentes sobre o commit `644d5fb`.
+**Situação:** FECHADO em 2026-12-28, com R1 a R9 aprovadas e sincronizadas nos specs. Falta só a primeira imagem da Íris e da Maya, que o criador aprova antes das expressões. Fontes: bíblia (`openspec/specs/story-script/spec.md`), fichas (`story-script/assets.md`) e auditoria de 6 agentes sobre o commit `644d5fb`.
 
 ## 1. O que já está fechado
 - Elenco: Yara, Lia, Íris e Maya, mais Bento, Dora e ZecaPudim só por texto ou voz.
@@ -28,8 +28,8 @@ Com R2, os máximos passam a Yara 29, Lia 27, Íris 27 e Maya 26; Yara e Lia som
 | R2 | Yara e Lia (e Íris e Maya) podem chegar juntas ao Rank 4? | Sim, com +2 fixos para cada mentora em cenas do tronco | **Aprovada** em 2026-12-27 |
 | R3 | Íris para de numerar toda fala? | Sim: 1 em cada 3, para o "Terceiro" do final dela pesar | **Aprovada** em 2026-12-27 |
 | R4 | Fatos novos do Cap. 0 (print guardado e fone mudo) e chegada de Íris e Maya nos Caps. 3 e 4 | Confirmar | **Aprovada** em 2026-12-27 |
-| R5 | Protagonista volta a falar de gacha do Cap. 3 em diante | Sim | Próxima rodada |
-| R6 | Cargo: vira estagiário ao assinar, no fim do Cap. 1 | Sim | Próxima rodada |
-| R7 | Ficha visual da Íris (óculos em latão, cabelo mais cobre, diferença da cintura para cima) | Aprovar com os ajustes | Próxima rodada |
-| R8 | Ficha visual da Maya | Aprovar | Próxima rodada |
-| R9 | Emoji só no NekoSlack, com lista fechada | Sim | Próxima rodada |
+| R5 | Protagonista volta a falar de gacha do Cap. 3 em diante | Sim | **Aprovada** em 2026-12-28 |
+| R6 | Cargo: vira estagiário ao assinar, no fim do Cap. 1 | Sim | **Aprovada** em 2026-12-28 |
+| R7 | Ficha visual da Íris (óculos em latão, cabelo mais cobre, diferença da cintura para cima) | Aprovar com os ajustes | **Aprovada** em 2026-12-28 |
+| R8 | Ficha visual da Maya | Aprovar | **Aprovada** em 2026-12-28 |
+| R9 | Emoji só no NekoSlack, com lista fechada | Sim | **Aprovada** em 2026-12-28 |

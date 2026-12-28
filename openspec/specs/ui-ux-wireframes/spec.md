@@ -8,7 +8,7 @@ Documentar a arquitetura visual e o fluxo de navegação de todas as telas custo
 
 ## Requisitos
 
-> **Glifos:** ver a tabela em "Tokens e Estilos". Só símbolos cobertos pela `M PLUS 1p`; nada de emoji. `JetBrains Mono` só para identificadores técnicos em inglês (não tem kana/kanji nem ★ ♪).
+> **Glifos:** ver a tabela em "Tokens e Estilos". Só símbolos cobertos pela `M PLUS 1p`; nada de emoji. **Exceção (aprovada em 2026-12-28):** mensagens do NekoSlack podem usar esta lista fechada, desenhada pela fonte de emoji do Ren'Py: ⏳ 🌇 🌟 🌱 🌳 🌴 🌷 🍿 🎁 🎂 🎈 🎉 🏆 🏊 🐱 👀 👋 👏 💛 💪 💾 📅 📈 📞 🖊 😄 😅 😱 🙂 🚀 🥳 🥹 🦉 🦵 🧼 🪑. Emoji novo entra aqui e no teste de glifos antes de ir para o roteiro; nome, botão e narração continuam sem emoji. `JetBrains Mono` só para identificadores técnicos em inglês (não tem kana/kanji nem ★ ♪).
 
 ### Requirement: Tokens e Estilos (`G3A-D5`)
 

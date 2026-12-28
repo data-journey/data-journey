@@ -42,7 +42,7 @@ Ele lê duas vezes. Na segunda, lê o cargo.
   - iris (happy) "É sincero. Mandei plastificar."
 - **"Maya, o que um júnior faz de diferente?"**
   - maya (neutral) "O que você fez ontem. Só que amanhã também. Assusta?"
-  - mc "Um pouco."
+  - mc "Um pouco. É missão diária, mas tem gente do outro lado."
   - lia (grin) "E agora você quebra as coisas com carteira assinada!"
 - **"Lia, por que tem linha de testemunha?"**
   - iris (explaining) "A lei não pede. Eu peço."
@@ -137,7 +137,7 @@ Quando descem, a sala de dados está vazia e azul. Na mesa dela, onde só ficava
    - yara (happy) "É. Eu reabri."
 3. **Não dizer nada.**
    - narrator "Viro o rosto. O fio não deixa virar muito."
-   - narrator "Ela também virou. Ficamos os dois olhando o prédio da frente, com muita atenção."
+   - narrator "Ela também virou. Ficamos os dois olhando o prédio da frente, como se fosse evento limitado."
 
 **Último gesto (já na sala de dados):** ninguém tirou o fone para descer. O sol chega à mesa e bate no porta-retrato. O fio continua curto. Nenhum dos dois muda de lugar.
 
@@ -175,7 +175,7 @@ Em 2.9 ela não sabia o que fazer com as mãos. Agora uma delas acha a dele em c
 **PERGUNTAR · Antes da linha 1**
 - **"Me conta o que ele faz, com as suas palavras."**
   - lia (explaining) "Quando chega gente demais, ninguém leva porta na cara! Entra na fila e ganha um dragão!"
-  - mc "E quando a fila esvazia?"
+  - mc "E quando o servidor deixa de estar cheio?"
   - lia (neutral) "Ele acorda, conta quem ficou e abre. Eu testei com mil. E com uma pessoa só, que é mais triste."
 - **"Por que você não tá lá na festa?"**
   - lia (grin) "Eu fui! Comi três empadinhas e conversei com um balão!"
@@ -189,7 +189,7 @@ Em 2.9 ela não sabia o que fazer com as mãos. Agora uma delas acha a dele em c
 
 **RESPONDER · A mão em cima da mesa** *(depois do Aprovar, enquanto ela fala de fichas; antes de a notificação tocar)*
 1. **Deixar a mão onde está.**
-   - narrator "Ela fala da máquina de dança, da de basquete, da que rouba ficha. A mão não sai do lugar. A minha também não."
+   - narrator "Ela fala da máquina de dança, da de basquete, da que rouba ficha e nem pity tem. A mão não sai do lugar. A minha também não."
    - lia (blush) "...E eu perdi o fio. Tinha um fio, não tinha?"
 2. **"E se a gente jogar tudo em uma hora?"**
    - lia (grin) "Impossível! Só a fila da máquina de dança é um curso técnico!"
@@ -243,7 +243,7 @@ Ela olha para o papel grudado no dedo. O outro braço já vai buscar uma pastinh
 - **"Tem alguma coisa minha que você não guardou?"**
   - narrator "Ela procura na memória. Dá pra ver as gavetas abrindo atrás dos óculos."
   - iris "Um espirro. Semana 4."
-  - mc "Por que não guardou?"
+  - mc "Inventário cheio?"
   - iris (sad) "Eu não tinha saquinho."
 - **"E o que aqui é seu?"**
   - iris (neutral) "Nada. É uma gaveta sobre você."
@@ -306,7 +306,7 @@ Sem ele, a mão dela não sabe onde ficar. Ela a estende. Não para a chuva.
   - maya (shock) "Eu saí sem. Você percebeu antes de mim?"
 - **"Você ainda pensa naquelas 61?"**
   - maya (happy) "Toda manhã. Algumas mandam figurinha."
-  - mc "Você acertou."
+  - mc "Você acertou. Sem pity, sem garantia nenhuma."
   - maya (neutral) "Eu não tinha como acertar. Eu só queria. É muito diferente por dentro, sabia?"
   - maya "Naquela noite, no terraço, eu tinha medo disso. Agora eu treino." *(só se `ch07_eve` = Maya)*
 - **[Olhar o relógio]**
@@ -360,7 +360,7 @@ Mais tarde, ele procura o crachá no pescoço para conferir se ainda está lá. 
 - **"Vocês iam me demitir?"**
   - yara (shock) "Por uma cafeteira?"
   - iris (neutral) "Já existe um formulário com o seu nome. É o de férias."
-  - mc "Eu tenho férias?"
+  - mc "Eu desbloqueei férias?"
   - lia (panic) "Fala baixo! A Yara vai descobrir que ela também tem!"
 - **"Quanto tempo ela aguenta com fita?"**
   - yara (neutral) "Até alguém respirar perto."
@@ -479,7 +479,7 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 
 *CG* · **+ estilo comum: [CG](assets.md#cg)**
 
-> Archive room at 10 p.m., one green-shaded lamp, medium shot. Íris (adult woman, late 20s, petite, blunt chin-length auburn bob with straight full bangs, round thin gold glasses, fully buttoned mustard cardigan over a white collared shirt, long navy skirt) stands by a small bin, her hand just opened after dropping a crumpled paper label, surprised by herself, cheeks pink, the other hand still halfway to a tidy folder she no longer needs. Beside her, an open drawer full of neatly kept small things: receipts, a ruler, a biscuit wrapper. On the table a plastic badge with a pale rectangle where a label used to be. The intern (adult man, early 20s, short dark-brown hair, plain grey-blue hoodie, seen from behind, face not visible) watches from the other side of the table. Golden light, held laughter.
+> Archive room at 10 p.m., one green-shaded lamp, medium shot. Íris (adult woman, late 20s, short with mature adult proportions, blunt chin-length copper-red bob with straight full bangs, round thin dark-brass glasses, fully buttoned mustard cardigan over a white collared shirt, long navy skirt) stands by a small bin, her hand just opened after dropping a crumpled paper label, surprised by herself, cheeks pink, the other hand still halfway to a tidy folder she no longer needs. Beside her, an open drawer full of neatly kept small things: receipts, a ruler, a biscuit wrapper. On the table a plastic badge with a pale rectangle where a label used to be. The intern (adult man, early 20s, short dark-brown hair, plain grey-blue hoodie, seen from behind, face not visible) watches from the other side of the table. Golden light, held laughter.
 
 **CG final D · O notebook fechado**. Por que existe: ela passou o jogo inteiro sem escolher; a mão estendida é a escolha.
 
@@ -491,7 +491,7 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 
 *CG* · **+ estilo comum: [CG](assets.md#cg)**
 
-> Crooked, slightly blurred group snapshot in a small office kitchen at night, tilted horizon, flash light. Yara (adult woman, mid-20s, straight dark-navy hair in a high ponytail with side bangs, dark grey eyes, dark-navy zip jacket with thin cyan piping over a cream top, dark trousers, NO headphones, bare neck) on the floor beside a half-open espresso machine, holding a flashlight and laughing with her eyes closed; Lia (adult woman, early 20s, messy shoulder-length brown hair with one cyan-and-pink streak, amber eyes, only a cream T-shirt with a small pixel cat, jeans) with a roll of black tape, her navy-and-pink plaid shirt draped over the machine; Íris (adult woman, late 20s, petite, blunt chin-length auburn bob with straight full bangs, round thin gold glasses, fully buttoned mustard cardigan over a white collared shirt, long navy skirt) showing a thick manual; Maya (adult woman, late 20s, tall, light brown skin, long ash-lilac hair in one loose low braid over the shoulder, sleepy grey-teal eyes, long open pale sky-blue coat over a cream turtleneck, wide navy trousers) with one ear against the machine; the intern (adult man, early 20s, short dark-brown hair, plain grey-blue hoodie, seen from behind, face not visible) with his back to the camera, pressing the button. Paper cups, a paper plate used as a form, steam everywhere. Loud, warm, everybody belongs.
+> Crooked, slightly blurred group snapshot in a small office kitchen at night, tilted horizon, flash light. Yara (adult woman, mid-20s, straight dark-navy hair in a high ponytail with side bangs, dark grey eyes, dark-navy zip jacket with thin cyan piping over a cream top, dark trousers, NO headphones, bare neck) on the floor beside a half-open espresso machine, holding a flashlight and laughing with her eyes closed; Lia (adult woman, early 20s, messy shoulder-length brown hair with one cyan-and-pink streak, amber eyes, only a cream T-shirt with a small pixel cat, jeans) with a roll of black tape, her navy-and-pink plaid shirt draped over the machine; Íris (adult woman, late 20s, short with mature adult proportions, blunt chin-length copper-red bob with straight full bangs, round thin dark-brass glasses, fully buttoned mustard cardigan over a white collared shirt, long navy skirt) showing a thick manual; Maya (adult woman, late 20s, tall, light brown skin, long ash-lilac hair in one loose low braid over the shoulder, sleepy grey-teal eyes, long open pale sky-blue coat over a cream turtleneck, wide navy trousers) with one ear against the machine; the intern (adult man, early 20s, short dark-brown hair, plain grey-blue hoodie, seen from behind, face not visible) with his back to the camera, pressing the button. Paper cups, a paper plate used as a form, steam everywhere. Loud, warm, everybody belongs.
 
 ### Prompts de sprite
 

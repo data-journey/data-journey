@@ -10,7 +10,7 @@
 - [x] G1 Bloco 1 do GDD, história e finais: causa dos bots, porta de entrada, semana de teste e 5 finais (2026-12-27)
 - [ ] G1b Ajustes e aprovação do roteiro resumido até os finais, em `story-outline.md` (dono: criador)
 - [x] G1c Sete semanas no Cap. 0, nomes Íris e Maya, passado da Maya, memória da Lia, escolha do final e ordem dos guias (2026-12-27)
-- [ ] G2 Bloco 2 do GDD, personagens e romance: iniciado em `gdd-bloco2.md`, decisões R1 a R9 (dono: criador)
+- [x] G2 Bloco 2 do GDD, personagens e romance: `gdd-bloco2.md`, decisões R1 a R9 aprovadas (2026-12-28)
 - [ ] G3 Bloco 3 do GDD, currículo (dono: criador)
 - [ ] G4 Bloco 4 do GDD, sistemas e telas (dono: criador)
 - [ ] G5 Bloco 5 do GDD, produção e lançamento (dono: criador)
