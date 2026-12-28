@@ -740,3 +740,24 @@ translate english strings:
 
     old "Dalva"
     new "Dalva"
+
+    old "Onde eu parei"
+    new "Where I left off"
+
+    old "O que aconteceu"
+    new "What happened"
+
+    old "O que eu quero agora"
+    new "What I want now"
+
+    old "Convites"
+    new "Invites"
+
+    old "Aceitei um convite para o fim do dia."
+    new "I accepted an invite for the end of the day."
+
+    old "Nenhum convite esperando."
+    new "No invites waiting."
+
+    old "Convite esperando no tempo livre: %s."
+    new "Invite waiting in free time: %s."

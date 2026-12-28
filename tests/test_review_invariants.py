@@ -71,6 +71,7 @@ from engines.story.city_map import MapPlace, WalkLeg
 from engines.story.episodes import Episode
 from engines.story.free_time import FreeTimePlace
 from engines.story.question_wheel import Question, WheelRow
+from engines.story.recap import Recap
 
 ALL_LANGUAGES = {LANG_PT_BR, LANG_EN, LANG_JA}
 
@@ -81,6 +82,7 @@ SAVED_CLASS_MODULES = {
     Episode: "engines.story.episodes",
     FreeTimePlace: "engines.story.free_time",
     MapPlace: "engines.story.city_map",
+    Recap: "engines.story.recap",
     WalkLeg: "engines.story.city_map",
     Question: "engines.story.question_wheel",
     WheelRow: "engines.story.question_wheel",

@@ -77,6 +77,8 @@ default persistent.unlocked_endings = set()
 default quick_menu = True
 default persistent.show_affinity_toast = True
 default persistent.reduce_motion = False
+## Última vez que ele jogou, em segundos (game/screens/dj_recap.rpy)
+default persistent.dj_last_played = None
 
 ## Modo treino ("Desafios" no menu principal) — fora de qualquer save, por isso em persistent.
 ## Os pontos de treino entram em cada save uma única vez (training_delivered), via sync_training_points.

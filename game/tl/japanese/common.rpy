@@ -740,3 +740,24 @@ translate japanese strings:
 
     old "Dalva"
     new "ダルヴァ"
+
+    old "Onde eu parei"
+    new "前回まで"
+
+    old "O que aconteceu"
+    new "これまでのこと"
+
+    old "O que eu quero agora"
+    new "今の目標"
+
+    old "Convites"
+    new "お誘い"
+
+    old "Aceitei um convite para o fim do dia."
+    new "今日の終わりに、お誘いを受けた。"
+
+    old "Nenhum convite esperando."
+    new "届いているお誘いはない。"
+
+    old "Convite esperando no tempo livre: %s."
+    new "自由時間にお誘いあり：%s。"

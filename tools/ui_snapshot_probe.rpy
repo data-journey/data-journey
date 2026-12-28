@@ -211,6 +211,12 @@ label dj_snapshots:
         dj_shoot_screen("87_tempo_livre", "dj_free_time", title="O fim do expediente", places_name="dj_prototype_places")
         available_bond_events = []
         dj_episode_id = EPISODE_CH00
+    python:
+        dj_episode_id = "ch01_ep4"
+        available_bond_events = ["lia_bond_1"]
+        dj_shoot_screen("90_onde_parei", "dj_recap")
+        available_bond_events = []
+        dj_episode_id = EPISODE_CH00
     scene bg city_map
     $ dj_shoot_screen("88_mapa", "dj_city_map", day_episode_id="ch01_ep3", here="cafe", visited=("cafe",))
     scene bg player_bedroom
@@ -224,7 +230,7 @@ label dj_snapshots:
     $ affinity_points[CH00_MENTOR_YARA] = 3
     $ persistent.dj_training_unlocked = True
     python:
-        for dj_number, dj_tab in enumerate((DJ_TAB_CONCEPTS, DJ_TAB_BONDS, DJ_TAB_CHALLENGES), 1):
+        for dj_number, dj_tab in enumerate((DJ_TAB_CONCEPTS, DJ_TAB_BONDS, DJ_TAB_CHALLENGES, DJ_TAB_RECAP), 1):
             dj_shoot_screen("4{}_caderno_{}".format(dj_number, dj_tab), "notebook_glossary", initial_tab=dj_tab)
         dj_shoot_screen("50_menu_desafios", "dj_training_menu")
         dj_shoot_screen("60_card_final", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS)

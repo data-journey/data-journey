@@ -76,6 +76,9 @@ label ch01_ep3:
 
 O label do café mostra a cena e termina em `return`. Texto de celular, papel ou tela na cena usa `on_screen "..."`.
 
+Todo episódio novo precisa das 2 linhas do resumo "Onde eu parei", em `game/engines/screenplay/recaps.py`: o que já
+tinha acontecido e o que ele quer agora. Um teste falha se faltar.
+
 Conversa no NekoSlack (a cena continua ao lado da janela, então quem fala em voz alta fica `at left`):
 
 ```renpy

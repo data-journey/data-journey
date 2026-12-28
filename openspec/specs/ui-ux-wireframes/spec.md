@@ -148,7 +148,7 @@ Aprovado em 2026-12-28, para o Cap. 1 em diante.
 - Se o disco recusar a gravação, a história DEVE seguir, e o cartão DEVE avisar.
 - A roda de perguntas NÃO DEVE gerar save automático.
 - **Abertura:** todo episódio DEVE começar com um cartão de semana, dia e título.
-- **Resumo:** ao voltar depois de 3 dias ou mais, o jogo DEVE mostrar 3 linhas: o que aconteceu, o que ele quer agora e se há convite esperando. O mesmo resumo fica no Caderno.
+- **Resumo:** ao voltar depois de 3 dias ou mais, o jogo DEVE mostrar 3 linhas: o que aconteceu, o que ele quer agora e se há convite esperando. O mesmo resumo fica no Caderno, na aba "Onde eu parei". Os 3 dias contam da última vez que ele jogou, e não da data do save escolhido.
 
 #### Scenario: Volta depois de uma semana
 - **GIVEN** um save do episódio 1.4 feito há 7 dias
