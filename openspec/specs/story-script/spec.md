@@ -84,6 +84,8 @@ Yara, Lia e o protagonista seguem os Voice Cards de `narrative-and-characters`. 
 - **Dora, a PM:** pedidos vagos com prazo exato ("algo mais *uau*, até as 14h12").
 - **ZecaPudim, amigo de guilda:** joga com o protagonista há três anos. A guilda vem de outro jogo e entrou junta no beta de Starlight, pouco antes do lançamento. Eles nunca se viram nem se ouviram.
 
+**Dalva, a dona do balcão da padaria (aprovada em 2026-12-28):** tem retrato, só no café da manhã. Amizade, sem romance nem pontos. Não sabe nada da investigação. Ficha e arco: [dalva.md](dalva.md).
+
 **O prédio:** é dividido com outras empresas. No térreo fica só a portaria. A PixelNeko ocupa três andares. **1º:** lobby e copa, dos dois lados do mesmo balcão, com uma cafeteira só, e o depósito de brindes; por isso se pega o elevador no lobby para ir embora. **2º:** sala de dados, sala de servidores, sala de reunião e corredor de vidro. **3º:** arquivo da Íris. Em cima, o terraço. A festa dos finais ocupa a sala de reunião e o corredor de vidro. **O fone da Yara** tem cabo destacável, quase sempre solto.
 
 ## 4. Calendário
@@ -127,6 +129,7 @@ Mudam falas, nunca o caminho. As do Cap. 0 (`ch00_*`) continuam valendo.
 | Variável | Ep. | Opções | Volta em |
 | :-- | :-- | :--- | :--- |
 | `ch01_bad_news` | 1.3 | conta ao CEO na lata / com piada / em particular | 1.9, 4.5 |
+| `ch01_dalva_rule` | café, quarta | mente que ela está na lista / diz que não / foge da resposta | café de quinta, 1.9 e café do Cap. 4 |
 | `ch01_function_name` | 1.8 | 3 nomes para a primeira função | 2.1, 7.7 |
 | `ch02_method` | 2.2 | jeito da Yara / da Lia / meio a meio | 2.8, 6.1 |
 | `ch02_credit` | 2.9 | como ele dá o crédito à Lia | 5.4, 5.5 |

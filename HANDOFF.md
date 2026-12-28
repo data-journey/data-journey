@@ -13,7 +13,7 @@ O GDD está fechado nos 5 blocos. A ordem combinada é: protótipo do editor e, 
 | 1. História e finais | Fechado | `openspec/specs/story-script/` |
 | 2. Personagens e romance | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco2.md` |
 | 3. Currículo | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco3.md` |
-| 4. Sistemas e telas | Fechado; falta ler a Dalva | `openspec/changes/plan-python-chapters/gdd-bloco4.md` |
+| 4. Sistemas e telas | Fechado, com a Dalva aprovada | `openspec/changes/plan-python-chapters/gdd-bloco4.md` |
 | 5. Produção e lançamento | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco5.md` |
 
 - **Roteiro:** Caps. 1 a 7 e finais escritos na versão 1, com prompts de arte por capítulo. Falta o criador ler e ajustar.

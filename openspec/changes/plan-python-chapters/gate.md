@@ -9,5 +9,5 @@ Regras deste arquivo: validadas por `tools/openspec_check.py` (critério marcado
 - [ ] Decisões P1..P5 respondidas pelo criador — evidência:
 - [ ] Specs vigentes sincronizados com as decisões — evidência:
 - [ ] Beat sheet do episódio 1.1 aprovado — evidência:
-- [ ] Dalva e cenas de café do Cap. 1 aprovadas pelo criador — evidência:
+- [x] Dalva e cenas de café do Cap. 1 aprovadas pelo criador — evidência: Aprovado pelo criador em 2026-12-28. Texto em `openspec/specs/story-script/dalva.md` e `openspec/specs/story-script/dialogue/ch01-cafe.md`
 - [ ] Escopo e ordem do Cap. 1 (seção 9 de `specs/python-chapters/spec.md`) aprovados — evidência:

@@ -71,6 +71,8 @@ Regras:
 - A Dalva joga Starlight e não entende de computador. O protagonista explica a ela o que aprendeu, com palavras simples. É amizade, sem romance. Não é o padeiro citado no 1.7.
 - Pista obrigatória nunca fica só no café.
 - Se a noite anterior virou trabalho (ex.: 2.8 para 2.9), o mapa não abre naquela manhã.
+- Se um episódio atravessa a noite, o mapa abre no meio dele (ex.: sexta da Semana 1, entre as cenas 3 e 4 do 1.8).
+- Ficha da Dalva: `story-script/dalva.md`. Cenas do Cap. 1: `story-script/dialogue/ch01-cafe.md`.
 
 #### Scenario: Manhã com as duas visitas
 - **GIVEN** que o mapa abriu na terça da Semana 1

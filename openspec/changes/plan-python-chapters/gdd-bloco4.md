@@ -1,6 +1,6 @@
 # GDD · Bloco 4: sistemas e telas
 
-**Situação:** FECHADO em 2026-12-28, com S1 a S13 aprovadas e sincronizadas nos specs. A pessoa do café é a Dalva; falta o criador ler a ficha e as cenas (tarefa G4c).
+**Situação:** FECHADO em 2026-12-28, com S1 a S13 aprovadas e sincronizadas nos specs. A pessoa do café é a Dalva, com ficha e cenas do Cap. 1 aprovadas.
 
 ## 1. Rodada 1: escrever e testar código
 | # | Decisão | Recomendação | Situação |

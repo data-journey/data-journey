@@ -353,3 +353,6 @@
 - mc "Dez mil contas entram e ninguém joga."
 - narrator "Penso na caixa de sapato. No barbante."
 - mc "Se não são jogadores... quem são?"
+
+**Se `ch01_dalva_rule` não está vazia** *(ele foi ao café na quarta)*
+- mc "{i}(Uma eu sei. Ela manda pão.){/i}"
