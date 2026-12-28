@@ -3,7 +3,7 @@
 ## Propósito
 Guardar a história inteira do jogo, do Cap. 1 aos finais, em nível de cena. Cada capítulo tem o seu arquivo (`ch01.md` a `ch07.md`, mais `endings.md`), já com a lista de assets e os prompts. O estilo comum e as fichas das personagens ficam em `assets.md`; o diálogo completo e a revisão dele, em `dialogue/`. Este arquivo tem o que vale para todos.
 
-**Situação (2026-12-27):** versão 1, para o criador ajustar. Aprovados: causa dos bots, entrada pelo Ctrl+V, semana de teste, 5 finais, 7 semanas (o Cap. 0 já diz "sete"), os nomes Íris e Maya, o passado da Maya, a memória da Lia e a escolha do final. **Suposições ainda sem confirmação:** a chegada de Íris e Maya nos Caps. 3 e 4 e os 2 fatos novos do Cap. 0 (print guardado e fone mudo).
+**Situação (2026-12-27):** versão 1, para o criador ajustar. Aprovados: causa dos bots, entrada pelo Ctrl+V, semana de teste, 5 finais, 7 semanas (o Cap. 0 já diz "sete"), os nomes Íris e Maya, o passado da Maya, a memória da Lia, a escolha do final, a chegada de Íris e Maya nos Caps. 3 e 4 e os 2 fatos do Cap. 0 (print guardado e fone mudo).
 
 **Nível:** cenas, viradas, escolhas e falas-chave. O diálogo completo é escrito no `.rpy` antes de produzir cada capítulo.
 
@@ -66,7 +66,7 @@ A porta é o **serviço de boas-vindas**, que não tem limite. O código dele sa
 Yara, Lia e o protagonista seguem os Voice Cards de `narrative-and-characters`.
 
 **Íris (DBA)** — SQL e DuckDB
-- **Voz:** frases completas e numeradas ("Primeiro. Segundo."). Educada até a ameaça. Trata tabela como gente e gente como tabela.
+- **Voz:** frases completas. Numera ("Primeiro. Segundo.") no máximo 1 em cada 3 falas, para o "Terceiro" do final pesar. Educada até a ameaça. Trata tabela como gente e gente como tabela.
 - **Humor:** pânico contido por coisas mínimas; calma absoluta em catástrofe.
 - **Armadura:** quando gosta de algo, cataloga. Guarda recibo, rascunho, guardanapo.
 - **Medo:** mudou muito de cidade; acha que quem não deixa registro é esquecido. Nunca apaga nada.
@@ -84,7 +84,7 @@ Yara, Lia e o protagonista seguem os Voice Cards de `narrative-and-characters`.
 - **Dora, a PM:** pedidos vagos com prazo exato ("algo mais *uau*, até as 14h12").
 - **ZecaPudim, amigo de guilda:** joga com o protagonista há três anos. A guilda vem de outro jogo e entrou junta no beta de Starlight, pouco antes do lançamento. Eles nunca se viram nem se ouviram.
 
-**O prédio:** é dividido com outras empresas. No térreo fica só a portaria. A PixelNeko ocupa três andares. **1º:** lobby e copa, dos dois lados do mesmo balcão, com uma cafeteira só; por isso se pega o elevador no lobby para ir embora. **2º:** sala de dados, sala de servidores, sala de reunião e corredor de vidro. **3º:** arquivo da Íris. Em cima, o terraço. A festa dos finais ocupa a sala de reunião e o corredor de vidro. **O fone da Yara** tem cabo destacável, quase sempre solto.
+**O prédio:** é dividido com outras empresas. No térreo fica só a portaria. A PixelNeko ocupa três andares. **1º:** lobby e copa, dos dois lados do mesmo balcão, com uma cafeteira só, e o depósito de brindes; por isso se pega o elevador no lobby para ir embora. **2º:** sala de dados, sala de servidores, sala de reunião e corredor de vidro. **3º:** arquivo da Íris. Em cima, o terraço. A festa dos finais ocupa a sala de reunião e o corredor de vidro. **O fone da Yara** tem cabo destacável, quase sempre solto.
 
 ## 4. Calendário
 Cada capítulo é uma semana. O Open House foi num domingo.
@@ -105,7 +105,7 @@ A semana seguinte ao evento não tem incidente: Bond Events de segunda a quinta 
 | 200 mil | total no telão e no slide, sem ninguém refazer até 4.3 | Cap. 0 a 4.3 |
 | 148 mil + 52 mil | pessoas + contas falsas, dentro dos 200 mil | 4.3 em diante |
 | 12 | contas da Feirinha; em observação desde 3.8, fechadas nos finais | 3.8 a finais |
-| 38.214 | contas falsas que ficaram dormindo, **dentro** dos 52 mil | Cap. 7 |
+| 38.214 | contas suspeitas que acordam juntas: 37.806 falsas (dentro dos 52 mil) e 408 liberadas | Cap. 7 |
 | 5 giros → 10 | presente de aquecimento (suposição), pago duas vezes; ninguém devolve, e os 5 a mais adiantam o presente da noite do evento | 6.1 a 7.7 |
 
 ## 5. Fios e piadas: estado por capítulo
@@ -114,11 +114,11 @@ A semana seguinte ao evento não tem incidente: Bond Events de segunda a quinta 
 | Cafeteira proibida | 3 metros | 2 metros, supervisionado | pode segurar a xícara | aperta um botão | desligada, sem graça nenhuma | quebra sozinha; ele é o 1º suspeito | ganha acesso (final) |
 | Ar a 16 graus | a Yara abre o chamado | chamado "em análise" | a Íris arquiva o chamado | a Maya entende o chamado | — | alguém conserta; a Yara cora com 22 | — |
 | Print grampeado | ele procura | — | — | vê na gaveta | — | — | final da Yara |
-| Fone mudo | só observa | — | testa: mudo | descobre por quê | — | ela tira o fone | final da Yara |
+| Fone mudo | a Lia diz que não toca nada | — | testa: mudo mesmo. Por quê? | descobre por quê | — | ela tira o fone | final da Yara |
 | Dez giros | zoação | — | — | Bento sugere de novo | — | acontece de verdade | ele diz não |
 | Ctrl+V | "Que Ctrl+V?" | abre o script | — | — | é a porta | a aprovação | código sem nada colado |
 | Linha do telão | desce, porque o número é real | lisa | treme | cai de vez | para | sobe falso, com os giros | sobe |
-| Ranking de silêncios | novo 2º lugar | — | o da culpa | o da sala de reunião | o da copa: novo 1º | — | o de meia-noite |
+| Ranking de silêncios | novo 2º lugar | — | o da culpa fica fora | o da sala de reunião | o da copa: novo 1º | — | o de meia-noite |
 
 Uma piada aparece no máximo 1 vez por capítulo e sempre muda.
 
@@ -137,7 +137,7 @@ Mudam falas, nunca o caminho. As do Cap. 0 (`ch00_*`) continuam valendo.
 | `ch07_eve` | 7.4 | com quem passa a véspera | 7.7, final |
 
 ## 7. Afinidade
-Pontos vêm de cenas, não de cada desafio. Máximo por capítulo: Yara e Lia +3; Íris +5 a partir do Cap. 3; Maya +6 a partir do Cap. 4. Toda escolha com pontos paga o mesmo total em cada opção. **Bond Events:** Yara e Lia nos Caps. 1, 2, 4, 6 e 7; Íris 3, 4, 5, 6 e 7; Maya 4, 5, 6, 7 e 7. Ficam na fila e nunca se perdem. Os de Rank 5 acontecem na semana seguinte ao evento.
+Do Cap. 1 em diante, pontos vêm só de cenas; o Rank do desafio muda a fala e o selo (aprovado em 2026-12-27). Máximo por capítulo: Yara e Lia +3; Íris +5 a partir do Cap. 3; Maya +6 a partir do Cap. 4. Fora do teto, cada mentora dá **+2 fixos** uma vez, para todo jogador: Lia em 2.9, Íris em 3.8, Yara em 4.4 e Maya em 5.4. Assim, duas mentoras quaisquer podem chegar juntas ao Rank 4. Máximos no jogo: Yara 29, Lia 27, Íris 27, Maya 26. Toda escolha com pontos paga o mesmo total em cada opção. **Bond Events:** Yara e Lia nos Caps. 1, 2, 4, 6 e 7; Íris 3, 4, 5, 6 e 7; Maya 4, 5, 6, 7 e 7. Ficam na fila e nunca se perdem. O Rank dá o direito e o capítulo dá a janela. Cada mentora segue a ordem de 1 a 5, e cena vista tarde precisa de uma fala que reconheça o que já passou. Os de Rank 5 acontecem na semana seguinte ao evento.
 
 ## 8. Conceitos por episódio
 | Cap. | Desafios por episódio (A · B) |

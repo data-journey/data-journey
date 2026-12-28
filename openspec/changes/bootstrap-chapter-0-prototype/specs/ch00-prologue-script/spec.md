@@ -21,7 +21,7 @@ O arquivo `game/chapters/ch00_prologue.rpy` DEVE encenar integralmente as 4 bati
      - Opção A (*"Me testa agora!"*) → `add_affinity("yara", 2)`;
      - Opção B (*"Dragão Estelar é elemento Luz"*) → `add_affinity("lia", 2)`;
      - Opção C (*"Posso servir café enquanto aprendo?"*) → `add_affinity("yara", 1)` e `add_affinity("lia", 1)`.
-   - Transição para `bg pixelneko_data_room` disparada pelo alerta da **Limpeza Automática de Mochila** (conectada à queda de retenção a 6 semanas do Mega Evento), seguida pela **Escolha 3 (Pergunta-pegadinha de instinto lógico da Yara — `0` pontos de afinidade, puramente narrativa para manter simetria `Yara 5 / Lia 5`)** antes de abrir os painéis do Guia Mangá.
+   - Transição para `bg pixelneko_data_room` disparada pelo alerta da **Limpeza Automática de Mochila** (conectada à queda de retenção a 7 semanas do Mega Evento), seguida pela **Escolha 3 (Pergunta-pegadinha de instinto lógico da Yara — `0` pontos de afinidade, puramente narrativa para manter simetria `Yara 5 / Lia 5`)** antes de abrir os painéis do Guia Mangá.
 3. **Batida 2 — Explicação Estilo *Guia Mangá* (2–3 min):**
    - Invoca `call dj_run_manga_panel(CH00_NOTE_ALGO)` (que oculta HUD, exibe os 4 slides, desbloqueia `"algo_if_else"`, faz `renpy.checkpoint()` e restaura HUD) e confirma em cena o registro no **Caderno do Estagiário**. Em seguida, 3 falas explicam o NekoSlack do Cartão de Missão (sessão de visitante).
 4. **Batida 3 — Desafio Prático no "Notebook do Estagiário" (3–5 min):**

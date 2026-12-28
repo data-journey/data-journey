@@ -18,7 +18,7 @@ Ele lê duas vezes. Na segunda, lê o cargo.
 
 **O que se resolve, em mensagens curtas:**
 - **A Feirinha:** as doze contas, em observação desde 3.8, são fechadas na segunda, com duas assinaturas. Ela ficou com o estoque parado na mão. Sem ter o que revender, fechou. O último anúncio dela oferece desconto. Ninguém compra.
-- **Os investidores:** ficam. "O número é menor do que o que nos mostraram. É o primeiro em que acreditamos."
+- **Os investidores:** ficam. Viram os 148 mil no telão, na noite do evento. "O número é menor do que o que nos mostraram. É o primeiro em que acreditamos."
   - `ch04_truth`, se ele contou: "Digam ao estagiário que ele estraga reuniões muito bem."
   - Se abriu espaço para a Yara: "Obrigado a quem falou. E a quem puxou a cadeira para ela falar." A Yara lê essa frase em silêncio e encaminha para ele sem comentário.
 - **Bento:** "ano 2 🎂". **Dora:** pela primeira vez, um pedido sem prazo: "o chapéu, quando der". A sala acha mais assustador assim.
@@ -37,7 +37,7 @@ Ele lê duas vezes. Na segunda, lê o cargo.
   - lia (excited) "Eu quase te contei umas nove vezes! Hoje!"
   - maya (happy) "O seu pé está batendo desde as quatro. Você também não sabia?"
 - **"Íris, quais eram as duas linhas do meu currículo?"**
-  - iris (neutral) "Primeiro: o seu nome. Segundo: prefiro não ler em voz alta."
+  - iris (neutral) "Uma era o seu nome. A outra eu prefiro não ler em voz alta."
   - mc "É tão ruim assim?"
   - iris (happy) "É sincero. Mandei plastificar."
 - **"Maya, o que um júnior faz de diferente?"**
@@ -45,7 +45,7 @@ Ele lê duas vezes. Na segunda, lê o cargo.
   - mc "Um pouco."
   - lia (grin) "E agora você quebra as coisas com carteira assinada!"
 - **"Lia, por que tem linha de testemunha?"**
-  - iris (explaining) "Primeiro: a lei não pede. Segundo: eu peço."
+  - iris (explaining) "A lei não pede. Eu peço."
   - lia (neutral) "Testemunha é quem viu. A gente viu."
   - narrator "Ela não faz piada depois. Fico esperando. Ela só me empresta a caneta."
 - **"Yara, e se eu errar na segunda?"**
@@ -56,7 +56,7 @@ Ele lê duas vezes. Na segunda, lê o cargo.
 
 **Falas-chave**
 - **Lia:** "Dezessete e um! DEZESSETE E UM, GENTE! O que a gente faz agora? O que as pessoas FAZEM na sexta?"
-- **Íris:** "Primeiro: parabéns. Segundo: eu guardei seu currículo. Terceiro: ele tinha duas linhas."
+- **Íris:** "Parabéns. Eu guardei o seu currículo. Tem duas linhas e está muito bem conservado."
 - **Maya:** "Você está procurando a parte em que foi engano. Quer que a gente espere você terminar?"
 - **MC:** "Júnior." Testo a palavra. "Júnior. Isso tem plano de saúde?"
 - **Yara:** "Página três. Não coloca leite no reservatório de água."
@@ -237,7 +237,7 @@ Ela olha para o papel grudado no dedo. O outro braço já vai buscar uma pastinh
 
 **PERGUNTAR · Diante da gaveta aberta** *(antes de ele tirar o crachá)*
 - **"Por que você guardou uma embalagem de bolacha?"**
-  - iris (neutral) "Primeiro: a bolacha venceu. Segundo: a data, não."
+  - iris (neutral) "A bolacha venceu. A data, não."
   - mc "Que data?"
   - iris (blush) "Do dia em que dividiram comigo. Está no verso."
 - **"Tem alguma coisa minha que você não guardou?"**
@@ -258,10 +258,10 @@ Ela olha para o papel grudado no dedo. O outro braço já vai buscar uma pastinh
    - narrator "Ela procura o segundo. Procura de verdade. Desiste e pega a caneca."
 2. **"Só se a prancheta ficar."**
    - narrator "Ela olha pra prancheta. Põe a prancheta na cadeira 14, sentada."
-   - iris (blush) "Primeiro: ela entende."
+   - iris (blush) "Ela entende. Está em boa companhia."
 3. **Oferecer o braço.**
    - narrator "Ela mede a distância com os olhos. Chega mais perto do que mediu."
-   - iris (blush) "Primeiro: são sete passos até a luz. Segundo: posso ter contado errado. Ande devagar."
+   - iris (blush) "São sete passos até a luz. Posso ter contado errado. Ande devagar."
 
 **Último gesto:** na ficha, o campo "Permanência" recebe uma palavra a tinta. A tela não mostra qual. Ela apaga a luz e deixa a gaveta aberta.
 
@@ -349,7 +349,7 @@ Mais tarde, ele procura o crachá no pescoço para conferir se ainda está lá. 
 **Falas-chave**
 - **MC:** "Eu tive acesso a ela por onze minutos."
 - **Yara:** "Doze. Você bateu o recorde da Lia." **Lia:** "Era MEU!"
-- **Íris:** "Primeiro: a garantia venceu ontem. Segundo: eu ainda gosto de vocês."
+- **Íris:** "A garantia venceu ontem. Eu ainda gosto de vocês."
 - **Maya:** "Alguém aqui está muito feliz e procurando um motivo para não estar. Já passou? Que bom."
 - **Yara:** "Tem gosto de fita." **Lia:** "Obrigada!"
 - **ZecaPudim (voz):** "Cara, tu tem voz de quem joga de healer."
@@ -359,13 +359,13 @@ Mais tarde, ele procura o crachá no pescoço para conferir se ainda está lá. 
 **PERGUNTAR · Com a cafeteira desligada, antes de ligar de novo** *(os dez segundos de espera demoram mais do que dez segundos)*
 - **"Vocês iam me demitir?"**
   - yara (shock) "Por uma cafeteira?"
-  - iris (neutral) "Primeiro: já existe um formulário com o seu nome. Segundo: é o de férias."
+  - iris (neutral) "Já existe um formulário com o seu nome. É o de férias."
   - mc "Eu tenho férias?"
   - lia (panic) "Fala baixo! A Yara vai descobrir que ela também tem!"
 - **"Quanto tempo ela aguenta com fita?"**
   - yara (neutral) "Até alguém respirar perto."
   - lia (grin) "Então ninguém respira! Eu tenho mais dois rolos!"
-  - iris "Primeiro: já há mais fita do que máquina."
+  - iris "Já há mais fita do que máquina. Vou ter de trocar a etiqueta."
 - **"Maya, ela tava mesmo cansada?"**
   - maya (neutral) "Ela serve dois toda vez que alguém pede um. Você não estaria?"
   - narrator "As três olham pra Yara. Nenhuma diz nada."
@@ -448,7 +448,7 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 | Calçada e ponto de ônibus (fim de tarde e chuva à noite) · **reuso do Cap. 3** | cenário | final D (chuva) | `images/backgrounds/street_bus_stop.png`<br>`images/backgrounds/street_bus_stop_rain.png` | falta | Essencial |
 | Ônibus por dentro (manhã e noite) · **reuso do Cap. 6** | cenário | final D (noite) | `images/backgrounds/city_bus_interior.png`<br>`images/backgrounds/city_bus_interior_night.png` | falta | Essencial |
 | Lobby com o telão apagado (dia e noite) · **reuso do Cap. 1** | cenário | último quadro | `images/backgrounds/pixelneko_lobby_blank.png`<br>`images/backgrounds/pixelneko_lobby_blank_night.png` | falta | Essencial |
-| Yara sem o fone (6 expressões) · **reuso do Cap. 6** | sprite/expressão nova | todos | `images/characters/` `yara_nophones_neutral.png`, `yara_nophones_smug.png`, `yara_nophones_blush.png`, `yara_nophones_shock.png`, `yara_nophones_explaining.png`, `yara_nophones_happy.png` | falta | Essencial |
+| Yara sem o fone (7 expressões) · **reuso do Cap. 6** | sprite/expressão nova | todos | `images/characters/` `yara_nophones_neutral.png`, `yara_nophones_smug.png`, `yara_nophones_blush.png`, `yara_nophones_shock.png`, `yara_nophones_explaining.png`, `yara_nophones_happy.png`, `yara_nophones_sad.png` | falta | Essencial |
 | Lia, 5 expressões do Cap. 0 · **reuso do Cap. 1** | sprite/expressão nova | todos | `images/characters/` `lia_neutral.png`, `lia_excited.png`, `lia_grin.png`, `lia_panic.png`, `lia_explaining.png` | placeholder | Essencial |
 | Lia corada e Lia quieta · **reuso do Cap. 2** | sprite/expressão nova | final B | `images/characters/lia_blush.png`<br>`images/characters/lia_sad.png` | falta | Essencial |
 | Íris, 6 expressões · **reuso do Cap. 3** | sprite/expressão nova | todos | `images/characters/` `iris_neutral.png`, `iris_explaining.png`, `iris_happy.png`, `iris_panic.png`, `iris_blush.png`, `iris_sad.png` | falta | Essencial |
@@ -522,8 +522,8 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 ---
 
 ## Dúvidas e riscos
-1. **Regra da escolha.** `progression-and-affinity` dá o final à líder em pontos e só abre menu em empate no Rank 5. Este roteiro abre o menu para todas com Rank 4 ou mais. Recomendo mudar aquele spec.
-2. **Equipe por vontade própria.** Proponho deixar escolher a equipe mesmo com Rank 4. Sem isso, quem prefere esse final precisa evitar as mentoras. Falta aprovar.
+1. **Regra da escolha (resolvido em 2026-12-27).** `progression-and-affinity` abre o menu para todas com Rank 4 ou mais.
+2. **Equipe por vontade própria (aprovado em 2026-12-27).** Dá para escolher a equipe mesmo com Rank 4.
 3. **Voz do ZecaPudim.** A bíblia permite voz de fundo. Se não houver gravação, a chamada vira texto, e a primeira conversa perde um pouco.
 4. **Música do beta fechado.** É preciso ter uma faixa curta própria ou com licença livre, registrada em `CREDITS.md`. É a única cena que depende de áudio.
 5. **Salto de três meses.** Serve para haver outro Open House. Se parecer longo, "um mês depois" funciona igual.

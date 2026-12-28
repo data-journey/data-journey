@@ -160,9 +160,9 @@
    - lia (neutral) "Ele nunca esqueceu o emoji. Nem no dia em que o prédio alagou."
 3. **Levantar e soltar os balões da parede.**
    - narrator "Ninguém pediu. Desço o cinco. Desço o zero murcho. Alguém de Arte vem e pega o `MIL` do outro lado."
-   - narrator "A gente dobra o `MIL` ao meio, como se dobra lençol. Ele não olha pra mim. Também não vai embora."
+   - narrator "A gente dobra o `MIL` ao meio, feito lençol. Ele não olha pra mim. Também não vai embora."
 
-- narrator "As pessoas saem de lado, em silêncio, como se sai de cinema."
+- narrator "As pessoas saem de lado, em silêncio."
 - narrator "A Lia foi chamada no telefone. A Yara ficou relendo a folha. Ninguém está olhando pra mim."
 - narrator "Hoje saía o contrato."
 
@@ -220,7 +220,8 @@
 
 ## Cena 6 · Dia zero
 
-- narrator "Saio do elevador. Crachá de volta no pescoço. Assino na parede, embaixo do Dragão, porque o balcão ficou longe de repente. A caneta falha no sobrenome."
+- narrator "Saio do elevador. Crachá de volta no pescoço."
+- narrator "Assino na parede, embaixo do Dragão, porque o balcão ficou longe de repente. A caneta falha no sobrenome."
 
 **Se `ch00_lobby_focus` = pôster**
 - mc "{i}(Domingo eu vim ver a asa. Hoje ela segurou a folha pra mim.){/i}"
@@ -316,7 +317,7 @@
   - narrator "Ela separa a cobertura do bolo com o garfo. Separa bem direitinho."
   - lia (neutral) "Aquela porta fecha rápido. Eu só não queria que ela fechasse e eu tivesse ido buscar bolo."
 - **"Por que você chama de dia zero?"**
-  - lia (explaining) "Porque o primeiro ainda não andou nada! Ele tá em casa, de pijama!"
+  - lia (explaining) "Porque é o único dia em que ninguém errou ainda! Ele tá procurando o outro pé do tênis!"
   - mc "E esta semana?"
   - lia (neutral) "Foi a porta de casa."
 - **[Voltar]**

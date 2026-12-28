@@ -111,7 +111,7 @@
 - **"Quem decidiu que dois dias é perdido?"**
   - yara (neutral) "Alguém, antes do lançamento. Ninguém aqui dormia. Dois dias parecia muito."
   - mc "E ninguém mexeu depois?"
-  - yara "Funcionava. É assim que regra ruim envelhece."
+  - yara "Funcionava. Ninguém olha o que funciona."
 - **"Você joga?"**
   - yara (neutral) "Não."
   - narrator "O celular dela acende. Um gatinho de Starlight avisa que a energia encheu."

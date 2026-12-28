@@ -261,7 +261,7 @@
 ### RESPONDER · Chamado nº 118: "Alguém confirma o calor?"
 1. **"Confirmo. Insuportável."**
    - narrator "Escrevo de casaco, com a respiração fazendo fumacinha."
-   - Manutenção "Duas testemunhas. Vamos mandar um termômetro maior."
+   - Manutenção "Dois votos. Vamos mandar um termômetro maior."
 2. **"Aqui de dentro, 16."**
    - Yara "Ninguém te perguntou."
    - narrator "Ela está a um metro de mim. Podia ter dito."

@@ -1,6 +1,6 @@
 # Roteiro resumido do jogo inteiro (rascunho 1)
 
-**Situação:** RASCUNHO para o criador ajustar. Aprovado em 2026-12-27: a causa dos bots, a entrada pelo Ctrl+V, a semana de teste e os 5 finais. O resto é proposta, inclusive títulos, os nomes **Íris** (DBA) e **Maya** (Analytics), 1 capítulo por semana (7 semanas) e 50 episódios.
+**Situação:** histórico. O roteiro vigente está em `openspec/specs/story-script/` (49 episódios mais os finais). Aprovado em 2026-12-27: a causa dos bots, a entrada pelo Ctrl+V, a semana de teste e os 5 finais. O resto é proposta, inclusive títulos, os nomes **Íris** (DBA) e **Maya** (Analytics), 1 capítulo por semana (7 semanas) e 50 episódios.
 **Nível:** o que acontece e o que muda. Falas e escolhas detalhadas vêm antes de produzir cada capítulo.
 
 ## A história em um parágrafo

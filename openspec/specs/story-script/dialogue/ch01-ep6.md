@@ -85,7 +85,7 @@
 ### RESPONDER · Quem ele chama primeiro
 1. **Chamar a Yara.** *(+1 Yara)*
    - mc "{i}(Digito: 'tá ocupada?'. Apago. Digito: 'travei'. Envio.){/i}"
-   - narrator "O elevador abre em quarenta segundos. A Yara sai de casaco, com a bolsa no ombro."
+   - narrator "O elevador abre antes de eu guardar o celular. A Yara sai de casaco, com a bolsa no ombro."
    - yara (neutral) "Eu tava passando."
    - narrator "O visor do elevador ficou parado no andar dela desde as seis. Eu vi. Eu tava precisando de alguma coisa pra olhar."
 2. **Chamar a Lia.** *(+1 Lia)*
@@ -118,7 +118,7 @@
   - yara (blush) "Trabalhando em ir embora."
   - *Com a Lia:*
   - lia (grin) "Esperando o ônibus esvaziar! O das seis é um boss de trinta pessoas!"
-  - narrator "Ela confere a hora no pulso. Não tem relógio nesse pulso. Nunca teve."
+  - narrator "Ela mostra o aplicativo do ônibus. É a tela do alerta."
   - lia (neutral) "...Tá, eu vi o alerta. Ninguém devia fazer conta triste sozinho."
 - **"O telão já errou antes?"**
   - *Com a Yara:*
@@ -213,7 +213,7 @@
 - lia (grin) "Pra elas? Que educado!"
 - narrator "A Yara põe o fone nos ouvidos."
 - narrator "O cabo do fone não está ligado em nada. Balança como se tivesse vento. Não tem."
-- narrator "Tem perguntas que eu sei que são perguntas porque ninguém faz. A Lia olha o cabo, olha pra mim e oferece salgadinho."
+- narrator "A Lia olha o cabo, olha pra mim e oferece salgadinho."
 - mc "Posso avisar no `#geral`?"
 - yara "Ainda não."
 
@@ -239,7 +239,7 @@
 - **"Então `append` é o contrário de somar?"**
   - lia (explaining) "Somar guarda só o tamanho! O `append` guarda as pessoas! No fim você sabe quantos E sabe quem!"
   - mc "Com o total eu nunca ia poder imprimir ninguém."
-  - lia (neutral) "Total não tem cara. Lista tem."
+  - lia (grin) "Na lista tem apelido! Dá até pra brigar com a pessoa!"
 - **"Yara, quantas vezes você já conferiu esse telão?"**
   - narrator "Ela não ouve. Está de fone."
   - narrator "O fone não está ligado em nada."
@@ -302,9 +302,9 @@
   - narrator "Ela tira da bolsa uma barra de cereal, parte ao meio e fica com a metade menor."
   - yara "Isso também. Página nove."
 - **"O elevador ficou parado no seu andar desde as seis."**
-  - yara (blush) "Manutenção."
+  - yara (blush) "Elevador também descansa."
   - mc "Tinha alguém dentro."
-  - yara "Manutenção acompanhada. Come a barra."
+  - yara "...Come a barra."
 - **[Voltar]**
 
 ---

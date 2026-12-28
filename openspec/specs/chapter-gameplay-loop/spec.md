@@ -17,7 +17,7 @@ Cada capítulo do jogo DEVE seguir um ciclo estruturado em 4 etapas claras para 
 1. **Perrengue Cômico (Gancho Narrativo):** Um problema real e engraçado acontece no escritório (ex.: planilhas corrompidas, API fora do ar, relatório travado antes de uma reunião com a diretoria).
 2. **Mentoria Estilo Guia Mangá (Explicação Visual):** A mentora especialista explica o conceito em 3 a 5 telas visuais usando analogias cotidianas, quadrinhos/diagramas e humor.
 3. **Desafio Prático In-Game (Mão na Massa):** O jogo abre a interface do "notebook do estagiário" para o jogador resolver o problema escrevendo código, query ou montando um fluxo real.
-4. **Recompensa & Afinidade (Fechamento):** A resolução gera consequência cômica na história, recompensa de afinidade com a(s) personagem(ns) envolvida(s) e progressão de carreira.
+4. **Recompensa & Afinidade (Fechamento):** A resolução gera consequência cômica na história, afinidade com a(s) personagem(ns) da cena (o desafio em si só paga no Cap. 0) e progressão de carreira.
 
 #### Scenario: Execução completa de um capítulo
 - **GIVEN** que o jogador inicia qualquer capítulo da trilha principal
@@ -37,7 +37,7 @@ Nenhum jogador iniciante PODE ficar permanentemente travado em um desafio técni
 - **WHEN** o motor de validação avalia a submissão
 - **THEN** a mentora do capítulo DEVE reagir com uma fala cômica coerente com o erro encontrado
 - **AND** o jogador DEVE poder solicitar dicas progressivas (Nível 1: dica conceitual -> Nível 2: estrutura parcial -> Nível 3: exemplo guiado)
-- **AND** errar NÃO DEVE causar "Game Over" punitivo, mas PODE ajustar bônus opcionais de maestria/afinidade
+- **AND** errar NÃO DEVE causar "Game Over" punitivo, mas PODE ajustar bônus opcionais de maestria
 
 ---
 
@@ -53,7 +53,7 @@ Minigames visuais em tempo real (Arco 1 · animação de ordenação/busca, Arco
 
 ### Requirement: Arquitetura Modular por Episódios e "Incidente de Sexta-Feira às 17h"
 
-O conteúdo do jogo DEVE ser estruturado em episódios independentes (10–20 min) que reutilizam os mesmos sistemas centrais (diálogo, afinidade, painéis de mangá e motores de desafio), permitindo entregar o jogo incrementalmente a partir de um Vertical Slice (Capítulo 0).
+O conteúdo do jogo DEVE ser estruturado em episódios independentes (15–25 min) que reutilizam os mesmos sistemas centrais (diálogo, afinidade, painéis de mangá e motores de desafio), permitindo entregar o jogo incrementalmente a partir de um Vertical Slice (Capítulo 0).
 - Nos Caps. 1 a 7, cada capítulo DEVE ser organizado em **5 a 9 episódios curtos**, culminando em um **"Incidente de Sexta-Feira às 17h"** (mini-boss integrador que combina o conceito novo com conhecimentos dos arcos anteriores para retenção pedagógica real).
 
 #### Scenario: Adição de um novo episódio técnico

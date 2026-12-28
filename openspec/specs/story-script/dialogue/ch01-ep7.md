@@ -133,8 +133,6 @@
 - narrator "O vento, que tinha combinado com a Lia, lê as letras miúdas do contrato."
 - narrator "Rajada."
 
-**CG 1 · O varal das fichas (a partir daqui).**
-
 - lia (panic) "NÃO! Não, não! Segura o Norte! Eu pego o Sul!"
 - narrator "Tem papel no ar, na caixa d'água e dentro do meu capuz. Prendo quatro fichas com o pé. A Lia prende uma com um vaso e outra com o queixo."
 
@@ -154,8 +152,8 @@
 
 - narrator "O vento cansa. Fica aquele silêncio de festa depois que alguém derruba a mesa."
 - narrator "Levanto duas fichas, uma em cada mão, pra devolver no lugar certo."
-- tela `{"name": "StarLuna_01", "level": 1, "matches": 0}`
-- tela `{"name": "StarLuna_02", "level": 1, "matches": 0}`
+- tela `{"name": "StarLuna_01", "level": 1, "matches": "0"}`
+- tela `{"name": "StarLuna_02", "level": 1, "matches": "0"}`
 - narrator "Troco de mão. Troco de novo.{w=0.4} Se não fosse o número, agora ninguém no mundo saberia quem é quem."
 
 ### RESPONDER · Diante das gêmeas
@@ -182,6 +180,8 @@
 ---
 
 ## Cena 4 · Roupa no varal
+
+**CG 1 · O varal das fichas (a partir daqui).**
 
 - narrator "Sentamos no chão. Em cima da gente, as fichas balançam nos pregadores. De longe, parecem a roupa de uma família enorme e muito sem graça."
 
@@ -292,7 +292,7 @@
 
 - narrator "De volta ao terraço, ponho a última ficha na caixa de sapato. Amarro com barbante, por causa do vento. Pelo menos é o que eu digo."
 - narrator "A Yara está na porta, segurando a mola com o ombro. Olha a caixa como quem lê o preço."
-- mc "Pronto. O servidor 7 inteiro. Só deu a manhã, meio telhado e um sonho."
+- mc "Pronto. O servidor 7 inteiro. Só custou a manhã, meio telhado e um sonho."
 - yara (neutral) "Isso foi um servidor."
 - mc "...Foi?"
 - yara "São nove."

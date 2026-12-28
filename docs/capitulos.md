@@ -1,7 +1,7 @@
 # Criar um capítulo
 
-Um capítulo é um episódio de ~20 minutos: cenas com escolhas, um conceito técnico novo explicado num painel
-Guia Mangá, 1 a 3 desafios no Notebook e um fechamento com Maestria e teaser.
+Um capítulo é uma semana da história, com 5 a 9 episódios de 15 a 25 minutos (o Cap. 0 tem um só). Cada episódio tem
+cenas com escolhas, 2 desafios no Notebook, cada um com 1 conceito novo explicado num painel Guia Mangá, e um gancho.
 O modelo é o Capítulo 0 (`game/chapters/ch00_prologue.rpy`).
 
 ## 0. Antes de escrever: decidir no OpenSpec
@@ -9,7 +9,8 @@ O modelo é o Capítulo 0 (`game/chapters/ch00_prologue.rpy`).
 Abra uma mudança em `openspec/changes/<add-chNN-...>/` com `proposal.md`, `tasks.md` e os specs:
 
 - **Conceito novo** do currículo (`openspec/specs/learning-curriculum/spec.md`): 1 conceito por desafio.
-- **Beat sheet:** batidas, 3–4 escolhas por episódio, onde entram os desafios e as pontes entre eles
+- **Beat sheet:** batidas, 5 a 7 escolhas de resposta e 2 rodas de perguntas por episódio
+  (`openspec/specs/story-script/spec.md`), onde entram os desafios e as pontes entre eles
   (`openspec/specs/chapter-gameplay-loop/`, `narrative-and-characters/`).
 - **Afinidade:** quanto cada escolha paga, sem farm (`progression-and-affinity/`).
 

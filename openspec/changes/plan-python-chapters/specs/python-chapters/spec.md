@@ -10,7 +10,7 @@ O mapa vigente (49 episódios mais os finais, 7 semanas, 1 capítulo por semana)
 
 ## 2. Regras contra o cansaço
 Mais horas no total, nunca episódios mais pesados:
-- Episódio de 15–20 min, com **2 desafios** (digitar é mais lento que clicar; o Cap. 0 tem 3) e um bom ponto de parada no fim.
+- Episódio de 15–25 min, com **2 desafios** (digitar é mais lento que clicar; o Cap. 0 tem 3) e um bom ponto de parada no fim.
 - 1 conceito novo por desafio e até 4 painéis por conceito.
 - No máximo ~6 min seguidos sem história ou escolha.
 - Digitação em degraus: completar um pedaço → completar uma linha → escrever o corpo da função.

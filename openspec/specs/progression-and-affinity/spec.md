@@ -45,7 +45,9 @@ Sempre que o jogador ganhar pontos de afinidade durante o diálogo ou após um d
 
 Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um **Rank de Maestria** baseado no nível máximo de dica utilizado e, nos desafios com limite (todos menos o 1º), em até 5 testes reprovados para o Rank S (acima disso, Rank A), recompensando resolução limpa sem nunca punir ou frustrar iniciantes:
 
-| Rank de Maestria | Critério | Bônus de Afinidade com a Mentora do Desafio | Reação Narrativa |
+**Quem paga afinidade (aprovado em 2026-12-27):** só os desafios que já pagam no Cap. 0 e no treino dele. Do Cap. 1 em diante, todo desafio DEVE usar `awards_affinity=False`: o Rank muda a fala da mentora e o selo, e os pontos vêm das cenas (`story-script/spec.md`, seção 7).
+
+| Rank de Maestria | Critério | Bônus de Afinidade (só Cap. 0 e treino dele) | Reação Narrativa |
 | :--- | :--- | :--- | :--- |
 | **Rank S** | Concluído sem usar nenhuma dica (`max_hint_tier == 0`) | `+2` | Reação especial impressionada (ex.: Yara cora e disfarça surpresa) |
 | **Rank A** | Concluído usando Dica Nível 1 ou 2 (`max_hint_tier in (1, 2)`) | `+2` | Reação muito positiva reconhecendo o raciocínio |
@@ -58,6 +60,12 @@ Todo desafio prático concluído no "Notebook do Estagiário" DEVE atribuir um *
 - **WHEN** reabre o desafio pelo Caderno do Estagiário e consegue Rank S
 - **THEN** o Rank salvo DEVE atualizar de `B` para `S`
 - **AND** o sistema DEVE conceder no máximo a diferença pendente de afinidade (`+1`, totalizando o teto de `+2` daquele desafio), impedindo ganho infinito por repetição
+
+#### Scenario: Desafio do Cap. 1 em diante
+- **GIVEN** que o jogador conclui um desafio do Cap. 1 com Rank S
+- **WHEN** o resultado é registrado
+- **THEN** o selo e a fala DEVEM refletir o Rank S
+- **AND** nenhuma mentora DEVE ganhar afinidade pelo desafio
 
 ---
 
@@ -81,10 +89,10 @@ Ao concluir o último arco (Efetivação Júnior), o **jogador escolhe** o final
 - As opções aparecem em ordem de pontos, sem mostrar números nem indicar "a certa". Liderar em pontos não decide o final.
 
 #### Scenario: Escolha entre mentoras com Rank 4 ou mais
-- **GIVEN** que a Yara está no Rank 5, a Lia no Rank 4 e as outras abaixo do Rank 4
+- **GIVEN** que a Yara está no Rank 5, a Íris no Rank 4 e as outras abaixo do Rank 4
 - **WHEN** a cena do segundo café começa
-- **THEN** o menu DEVE oferecer a Yara, a Lia e o final de equipe
-- **AND** escolher a Lia DEVE levar ao final dela, mesmo com a Yara à frente em pontos
+- **THEN** o menu DEVE oferecer a Yara, a Íris e o final de equipe
+- **AND** escolher a Íris DEVE levar ao final dela, mesmo com a Yara à frente em pontos
 
 #### Scenario: Nenhuma mentora no Rank 4
 - **GIVEN** que nenhuma mentora chegou ao Rank 4

@@ -86,7 +86,7 @@
 3. **Culpar o gato de papelão.**
    - mc "Foi ele."
    - narrator "O gato não nega."
-   - lia (grin) "Eu vi tudo. Assino como testemunha."
+   - lia (grin) "Eu vi tudo! Foi ele e a cauda!"
 
 ---
 
@@ -159,7 +159,7 @@
    - yara (neutral) "Conhece o jogador. O resto ele não te contou."
    - narrator "Penso no túnel. Ele me deu uma palavra. O horário fui eu que peguei."
 2. **"Até demais."**
-   - yara (neutral) "...Bom. Para antes do que você parou."
+   - yara (neutral) "...Bom. Da próxima vez, para antes."
    - mc "Antes quanto?"
    - yara "Na linha do prêmio."
 3. **Terminar de fechar a tampa.**
@@ -243,7 +243,7 @@
 
 - tela `parabéns`
 - Zeca "q seco kkkk. vlw. ve se aparece na raid"
-- mc "{i}(Três anos do lado dele. Foi a tabela que me apresentou.){/i}"
+- mc "{i}(Ele me deve uma poção. Eu devo um bom-dia.){/i}"
 - narrator "A Lia lê a palavra por cima do meu braço. Não pergunta. Me devolve o cabo."
 
 ---
