@@ -81,3 +81,19 @@ De vez em quando a Lia aparece e propõe revisar um assunto sorteado entre os qu
 - **WHEN** a Lia propõe uma revisão no episódio 1.1
 - **THEN** o assunto DEVE ser um desses 3
 - **AND** "Agora não" DEVE seguir a história sem perda nenhuma
+
+## 9. Escopo e ordem do Cap. 1 (proposta do agente; o criador decide no bloco 5)
+**Onde o projeto está no ciclo de vida:** fase 3, Vertical Slice. Os Gates 3A e 3B estão abertos: falta o playtest do Cap. 0. Até lá, dá para planejar, escrever e prototipar com arte provisória. Arte final e produção em série esperam.
+
+| Ordem | Sistema | Prioridade | Pronto quando |
+| :-- | :--- | :--- | :--- |
+| 1 | Editor em degraus, "Esperado" e "Saiu" | Must Have | 2 iniciantes concluem o 1.1 A sem ajuda |
+| 2 | Montar com blocos | Must Have | o mesmo desafio é concluído sem teclado |
+| 3 | Roda de perguntas e histórico | Must Have | carregar e voltar mantêm as perguntas feitas |
+| 4 | Save por episódio e passagem do Cap. 0 | Must Have | um save real do Cap. 0 entra no 1.1 |
+| 5 | NekoSlack | Must Have | a conversa do 1.1 roda na tela própria |
+| 6 | Tempo livre e convite de Bond Event | Must Have | o convite da Lia aparece e a cena vem no fim do episódio |
+| 7 | Mapa da cidade e café com a Dalva | Should Have | as 3 paradas funcionam por mouse e teclado |
+| 8 | Resumo ao voltar | Should Have | aparece depois de 3 dias e nunca antes |
+
+Nada desta lista é cortado (criador, 2026-12-28). "Should Have" só indica o que é feito por último; se o custo passar do previsto, o prazo aumenta.

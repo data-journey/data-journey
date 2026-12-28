@@ -7,7 +7,7 @@
 - **Engine:** Ren'Py 8.x (Python 3 embutido + Screen Language)
 - **Plataforma:** PC-first (Windows / Linux / macOS), 100% offline, motores em Python puro (pronto para Web/Android futuro)
 - **Idiomas:** Texto/UI em **PT-BR (base)**, **EN** e **JA** | Vozes em **Japonês (JA)** | Código, tabelas e tokens técnicos em **Inglês simples**
-- **Classificação:** Livre / 12+
+- **Classificação:** 12+
 
 ---
 

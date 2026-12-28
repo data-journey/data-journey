@@ -52,7 +52,7 @@ O projeto DEVE obedecer a **3 Pilares de Design** imutáveis para resolver qualq
 
 O jogo DEVE ser projetado para o seguinte perfil de experiência:
 - **Público-alvo primário:** Iniciantes absolutos em programação/dados, estudantes de tecnologia/transição de carreira e fãs de anime/mangá/Visual Novels que querem aprender Engenharia de Dados de forma leve e divertida (público Brasil + internacional).
-- **Classificação indicativa e tom do romance:** **Livre / 12+** (*slice-of-life* romântico fofo e comédia leve no estilo *Wotakoi* / *New Game!*, zero conteúdo adulto/NSFW) — garantindo distribuição livre em itch.io, Steam, criadores de conteúdo tech, escolas e faculdades.
+- **Classificação indicativa e tom do romance:** **12+**, com o selo oficial vindo do questionário de cada loja (*slice-of-life* romântico fofo e comédia leve no estilo *Wotakoi* / *New Game!*, zero conteúdo adulto/NSFW) — garantindo distribuição livre em itch.io, Steam, criadores de conteúdo tech, escolas e faculdades.
 - **Duração alvo:**
   - **Prólogo / Vertical Slice (Capítulo 0):** ~20 minutos (trio de desafios, decisão 2026-12-23) (onboarding acolhedor sem sobrecarga);
   - **Jogo Completo (Caps. 1 a 7 — 7 Semanas na PixelNeko):** **49 episódios curtos** (15–25 min cada, cerca de 12 a 20 horas) mais os finais; a duração segue o conteúdo e conceito não é cortado para caber em horas. Inclui rotina de escritório (**NekoSlack** + menu de Tempo Livre), *Bond Events* (Ranks 1–5) e múltiplos finais.
@@ -83,7 +83,9 @@ O planejamento DEVE respeitar as restrições reais de produção para manter o 
   - Nos protótipos e Vertical Slice, utilizar clipes curtos de reação ou vozes sintéticas japonesas gratuitas/licenciadas (ex.: **VOICEVOX** com créditos), deixando gravação/dublagem integral final apenas **após o congelamento do roteiro** na Fase 4 (regra de estúdio para não desperdiçar gravações com falas alteradas).
 - **Estratégia técnica:** Zero dependências pesadas para o jogador (sem Java/JVM, Docker ou banco externo); tudo roda embutido no Python 3 do Ren'Py (interpretador próprio de SQL, mock HTTP offline, simuladores didáticos de DAG e PySpark).
 - **Modelo de distribuição e licenciamento dual:**
-  - **Lançamento comercial gradual:** Demo gratuita do Capítulo 0 no **itch.io** para validação com jogadores reais; jogo completo distribuído como produto pago ou *Pay-What-You-Want (PWYW)* no itch.io / Steam após validação.
+  - **Lançamento comercial gradual:** Demo gratuita do Capítulo 0 no **itch.io**; versão paga na **Steam**, em acesso antecipado, com preço único e todos os capítulos seguintes incluídos (aprovado em 2026-12-28). O valor é decidido depois de medir o custo do episódio 1.1.
+  - **Imagens feitas por IA:** o uso DEVE ser declarado nas duas lojas, e a licença de cada ferramenta DEVE ser conferida antes de publicar qualquer versão. Arte nova usa uma ferramenta só.
+  - **Divulgação:** a página da versão paga abre depois do Gate 3B, com trailer de 1 minuto: uma piada, um erro e um código funcionando.
   - **Licenciamento dual:** código-fonte e motores educativos (`game/engines/`, infraestrutura) sob **Apache 2.0**, exceto as falas e textos didáticos em `game/engines/screenplay/` e `game/engines/data/glossary_ch00.py`; roteiro, narrativa, personagens originais, arte definitiva e áudio original sob **Todos os Direitos Reservados**; ativos de terceiros (fontes OFL, BGM/SFX, vozes sintéticas/licenciadas) obrigatoriamente catalogados em `CREDITS.md` conforme suas respectivas licenças.
 
 ---
@@ -95,8 +97,8 @@ Para evitar *burnout* solo e validar o jogo antes de investir meses na produçã
 | Marco | Conteúdo Entregue | Modelo | Critério para Avançar |
 | :--- | :--- | :--- | :--- |
 | **M1 — Demo Pública (Vertical Slice)** | Capítulo 0 completo (~20 min, PT-BR + EN/JA opcional pós-freeze, placeholders ou arte MVP) | Gratuito (**itch.io**) | Aprovação no playtest de validação do *Fun Risk* (sem travamentos e interesse pelo Cap. 1) |
-| **M2 — Temporada 1 / Early Access** | Arcos 0 a 2 (Algoritmos, Python e SQL) + Hub de Escritório (NekoSlack + Tempo Livre) + primeiros *Bond Events* | Pago / PWYW ou Early Access (**itch.io / Steam**) | Retenção comprovada entre episódios + pipeline de arte/localização sustentável |
-| **M3 — Versão 1.0 (Jogo Completo)** | Arcos 3 a 6 (DuckDB, APIs, Workflows/DAGs, PySpark) + Mega Evento de 1 Ano + Finais Românticos e de Equipe | Versão Completa (**itch.io / Steam**) | QA Gate completo, build limpo multi-SO e cobertura integral de créditos/licenças |
+| **M2 — Temporada 1 / Early Access** | Caps. 0 a 2 (Algoritmos e Python completo: prólogo e 18 episódios) + Hub de Escritório (NekoSlack + Tempo Livre) + primeiros *Bond Events* | Pago, em acesso antecipado (**Steam**) | Com 5 iniciantes: 4 terminam o Cap. 1, e 3 escrevem sem ajuda, uma semana depois, uma f-string e um `for` com soma; pipeline de arte/localização sustentável |
+| **M3 — Versão 1.0 (Jogo Completo)** | Caps. 3 a 7, um por atualização, a começar por SQL (depois DuckDB, APIs, Workflows/DAGs e PySpark) + Mega Evento de 1 Ano + Finais Românticos e de Equipe | Versão completa (**Steam**), sem custo para quem já comprou | QA Gate completo, build limpo multi-SO e cobertura integral de créditos/licenças |
 
 ---
 
@@ -152,7 +154,8 @@ O projeto DEVE obedecer às seguintes blindagens estratégicas para evitar colap
 | **Efeito "Frankenstein Visual"** | Média | Manter placeholders nas Fases 2–3 e fechar **1 única pipeline de sprites + guia de paleta/estilo** antes de produzir arte definitiva na Fase 4. | Criador + `concept-artist` | Ao trocar qualquer arte | Aberto: 2 ferramentas de imagem em uso |
 | **Dependências pesadas / portabilidade** | Média | 100% Python puro, com interpretador próprio de SQL (zero JVM, Docker ou binários C++ obrigatórios). | Agente de código | QA Gate de cada mudança | Controlado: QA Gate |
 | **SQL sem motor: o Python do Ren'Py não traz `sqlite3`** (conferido no SDK 8.6.2 de Windows em 2026-12-27) | Alta | Prova técnica antes do Cap. 3 e decisão do criador entre SQL didático em Python puro e binário por plataforma. Testar no Python do SDK: o do sistema tem `sqlite3` e esconde a falha. | Agente de código + criador | Antes de produzir o Cap. 3 | Prova feita em 2026-12-28: SQL em Python puro funciona no SDK (`plan-python-chapters/gdd-bloco3.md`). Interpretador próprio aprovado; falta a versão final, com testes e limite de passos curto |
-| **Volume de produção solo: 49 episódios, 98 desafios, 163 assets e 348 imagens de guia** | Alta | Entregar e testar um capítulo por vez; medir o custo real do episódio 1.1 antes de prometer data. | Criador | Fim do episódio 1.1 | Aberto: custo ainda não medido |
+| **Volume de produção solo: 49 episódios, 98 desafios, 163 assets, 348 imagens de guia e, desde 2026-12-28, mapa da cidade com até 35 cenas de café** | Alta | Entregar e testar um capítulo por vez; medir o custo real do episódio 1.1 antes de prometer data. O criador decidiu não cortar escopo (2026-12-28): se o custo passar, o prazo aumenta. | Criador | Fim do episódio 1.1 | Aberto: custo ainda não medido |
+| **Muitos sistemas novos de uma vez no Cap. 1** (editor, blocos, roda de perguntas, NekoSlack, saves, tempo livre, mapa) | Alta | Fazer um por vez, com arte provisória, na ordem de `openspec/changes/plan-python-chapters/specs/python-chapters/spec.md`, seção 9. Cada um só entra com teste e depois do anterior funcionar no 1.1. | Agente de código + criador | A cada sistema entregue | Aberto: nenhum começou |
 | **Editor de Python digitado do Cap. 1: travar o jogo (laço infinito), rodar código perigoso ou assustar o iniciante** | Alta | Protótipo do runner AST com limite de passos e lista de comandos permitidos **antes** de escrever o roteiro do Cap. 1; testar a digitação com 2 iniciantes. | Agente de código + criador | Critério de entrada do Cap. 1 | Aberto: sem protótipo |
 
 ---
@@ -163,7 +166,7 @@ O projeto DEVE obedecer às seguintes blindagens estratégicas para evitar colap
 
 Critérios validados:
 1. [x] Nome da startup (**PixelNeko Studios**) e jogo carro-chefe (**Starlight Chronicles** — RPG Gacha de fantasia) definidos;
-2. [x] Público-alvo, classificação (**Livre/12+**), duração (10–20 min; arcos de 2–3 episódios), plataforma (**PC-first 100% Python puro**, portável para Web/Android), idiomas (Vozes JA; Texto PT-BR/EN/JA escalonado; código/datasets em Inglês simples) e protagonista (masculino, nome editável) confirmados;
+2. [x] Público-alvo, classificação (**12+**), duração (10–20 min; arcos de 2–3 episódios), plataforma (**PC-first 100% Python puro**, portável para Web/Android), idiomas (Vozes JA; Texto PT-BR/EN/JA escalonado; código/datasets em Inglês simples) e protagonista (masculino, nome editável) confirmados;
 3. [x] Elenco do Capítulo 0 (**Yara** + **Lia**), estrutura de rotas (**Tronco Comum + Bond Events + Finais no Encerramento**), gancho cômico (Open House/Entrevista) e interação do 1º desafio (blocos/regras clicáveis visuais de lógica SE/SENÃO no Filtro de Mochila) aprovados;
 4. [x] Registro de Riscos e Blindagens de Estúdio validado (incluindo *Fun Risk* + critérios de playtest e conformidade legal de lojas/IA/VOICEVOX);
 5. [x] Posicionamento/USP, Licenciamento Dual, 3 Marcos Públicos (`M1` Demo → `M2` Temporada 1 → `M3` v1.0) e requisitos base de controles/acessibilidade definidos.
@@ -196,6 +199,8 @@ Critérios validados:
 - **2026-12-28:** GDD bloco 4, segunda rodada: roda de perguntas que volta e marca o que já foi feito; NekoSlack em tela própria, aberto pela cena; histórico guarda escolhas, perguntas e chat; tempo livre em menu de 2 cartões (substitui o mapa do escritório da decisão de 2026-12-22).
 - **2026-12-28:** GDD bloco 4, terceira rodada: o mesmo save segue entre capítulos; save automático por episódio, guardando os 10 últimos; cartão de abertura e resumo de 3 linhas ao voltar; Bond Event por convite no tempo livre, no fim do episódio. O criador pediu também um **mapa da cidade** (casa, café com uma pessoa nova e trabalho); os detalhes ainda serão aprovados.
 - **2026-12-28:** GDD bloco 4 fechado. **Mapa da cidade** toda manhã, do Cap. 1 em diante: casa (Estudos), padaria (pessoa nova, amizade sem romance) e trabalho; o boneco anda sozinho até o lugar clicado. O criador aceitou o custo de arte e texto.
+- **2026-12-28:** GDD bloco 5, primeira rodada: depois do GDD vem o playtest do Cap. 0 com 5 iniciantes, pelo Launcher, com só o protótipo do editor em paralelo; **nenhuma versão alpha nova** enquanto o Cap. 1 não estiver pronto (criador); a primeira versão paga tem os **Caps. 0 a 2**, e SQL é a primeira atualização; **nenhuma data** antes de medir o episódio 1.1; **nada do escopo é cortado**: se o custo passar do previsto, o prazo aumenta. A pessoa do café é a **Dalva**.
+- **2026-12-28:** GDD bloco 5 e **GDD inteiro fechados**: demo no itch.io e versão paga na Steam, com preço único; uso de IA declarado e licenças conferidas antes de publicar; classificação **12+** (substitui "Livre / 12+"); página e trailer depois do Gate 3B; meta da versão paga medida em aprendizado.
 - **Critérios de entrada do Capítulo 1:** Gate 3B fechado; decisão escrita sobre cada fricção do playtest; protótipo do editor de Python digitado aprovado (ver riscos); beat sheet do Cap. 1 com 1 conceito novo por desafio.
 
 #### Scenario: Aprovação do Gate 1 para iniciar a Pré-Produção Técnica

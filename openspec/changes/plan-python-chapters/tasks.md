@@ -13,8 +13,11 @@
 - [x] G2 Bloco 2 do GDD, personagens e romance: `gdd-bloco2.md`, decisões R1 a R9 aprovadas (2026-12-28)
 - [x] G3 Bloco 3 do GDD, currículo: `gdd-bloco3.md`, decisões C1 a C5 aprovadas (2026-12-28)
 - [x] G4 Bloco 4 do GDD, sistemas e telas: `gdd-bloco4.md`, decisões S1 a S13 aprovadas (2026-12-28)
-- [ ] G4b Nome e personalidade da pessoa do café (dono: criador)
-- [ ] G5 Bloco 5 do GDD, produção e lançamento (dono: criador)
+- [x] G4b Pessoa do café: Dalva, dona do balcão (2026-12-28)
+- [ ] G4c Ler e aprovar a ficha da Dalva e as 5 cenas de café (dono: criador)
+- [x] G5 Bloco 5 do GDD, produção e lançamento: `gdd-bloco5.md`, decisões L1 a L8 (2026-12-28)
+- [ ] G5b Ordem dos sistemas do Cap. 1, seção 9 de `specs/python-chapters/spec.md` (dono: criador)
+- [ ] G5c Horas por semana disponíveis, para estimar o prazo depois do 1.1 (dono: criador)
 
 ## 2. Depois das decisões
 - [ ] D1 Doc-Sync nos specs vigentes listados na proposta (dono: agente)
@@ -27,6 +30,8 @@
 - [ ] D7 Lista de arte e prompts do mapa: mapa, boneco, retrato da pessoa do café, quarto de dia; padaria passa a Essencial no Cap. 1; refazer os totais de `story-script/assets.md` (dono: agente, depois do G4b)
 - [ ] D8 Cenas do café: 5 no Cap. 1 agora; as dos outros capítulos entram com cada capítulo (dono: agente, depois do G4b)
 - [ ] D9 Mudança própria para as telas do bloco 4: roda de perguntas, NekoSlack, histórico, saves e mapa (dono: agente)
+- [ ] D10 Próxima versão alpha só com o Cap. 1 pronto; o playtest do Cap. 0 roda pelo Launcher (dono: criador)
+- [ ] D11 Termos comerciais da NovelAI e do Nano Banana conferidos no plano usado e anotados em `CREDITS.md` (dono: criador)
 
 ## Fechamento
 - [ ] F1 Aprovação final do plano (dono: criador)

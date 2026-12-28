@@ -280,7 +280,7 @@ O Cap. 1 parece maior porque recebe o que já existe do Cap. 0 e os cenários us
 
 ## 8. Escopo e pontos abertos
 
-**Se for preciso cortar,** esta é a ordem: vozes, objetos "Bom ter", cenários só de Bond Event, CG "Bom ter", guias "Bom ter".
+**Nada é cortado (criador, 2026-12-28).** "Bom ter" quer dizer só que o asset é feito por último, nesta ordem: guias, CG, cenários só de Bond Event, objetos e vozes.
 
 **Guias que podem usar outro no lugar:**
 

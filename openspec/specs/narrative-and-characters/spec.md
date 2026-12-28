@@ -117,7 +117,7 @@ Cada arquivo segue `game/audio/voice/<personagem>_<tag>.ogg` (produzível no pro
 
 ### Requirement: Sistema de Afinidade, Estrutura de Rotas (Tronco Comum) e Eventos Extras
 
-O sistema DEVE seguir a arquitetura **Tronco Comum + Bond Events + Finais no Encerramento**, mantendo classificação indicativa **Livre / 12+** (*slice-of-life* fofo e comédia corporativa, sem conteúdo NSFW):
+O sistema DEVE seguir a arquitetura **Tronco Comum + Bond Events + Finais no Encerramento**, mantendo classificação indicativa **12+** (*slice-of-life* fofo e comédia corporativa, sem conteúdo NSFW):
 - **Tronco Comum:** todos os 7 arcos técnicos acontecem na mesma narrativa principal para garantir que 100% dos jogadores aprendam todo o currículo e convivam com todas as mentoras.
 - **Bond Events (Eventos de Afinidade):** pontos de afinidade por personagem desbloqueiam cenas extras curtas (3–5 min: almoço, café, estudo pós-expediente) e reações exclusivas (incluindo ciúmes cômicos da Yara).
 - **Finais Múltiplos no Encerramento:** apenas no desfecho do estágio (Efetivação Júnior) o jogo ramifica: o jogador escolhe entre as mentoras com Rank 4 ou mais, ou o final cômico de equipe (regra em `progression-and-affinity/spec.md`). São **5 finais**: 1 para cada uma das 4 mentoras e 1 de equipe (2026-12-27).
