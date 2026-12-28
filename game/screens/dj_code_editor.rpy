@@ -23,6 +23,8 @@ init python:
 
     def resolve_editor_line_background(line, session):
         """Fundo da linha: aberta > erro > dica > editada > linha do cursor > nenhum."""
+        if not line.is_editable:
+            return None
         if line.line_id == session.open_line_id:
             return dj_accent_box(DJ_IDE_SELECTED, DJ_IDE_SELECTED, DJ_IDE_ACCENT, border=0, accent_width=3)
         if line.is_flagged:

@@ -56,7 +56,19 @@ init -1 python:
             return _("Salvo em Episódios.")
         return _("Não deu para salvar aqui. Use Salvar no menu (Esc).")
 
+    def dj_next_episode_label(episode_id):
+        """O próximo episódio; se ele ainda não existe nesta versão do jogo, o aviso de fim."""
+        return episode_id if renpy.has_label(episode_id) else "dj_end_of_content"
+
 define config.autosave_slots = RECENT_SLOTS
+
+label dj_end_of_content:
+    scene bg pixelneko_lobby with dissolve
+    $ show_vn_hud = False
+    narrator "[DJ_END_OF_CONTENT_TEXT!t]"
+    return
+
+define DJ_END_OF_CONTENT_TEXT = _("Fim do que já está pronto. O próximo episódio está em produção.")
 
 label dj_run_episode_opening(episode_id):
     $ show_vn_hud = False

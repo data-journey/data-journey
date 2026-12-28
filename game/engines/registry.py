@@ -12,6 +12,7 @@ from engines.challenges.backpack_filter.session import BackpackFilterSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.greeting_label.engine import GreetingLabelEngine
 from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
@@ -22,6 +23,9 @@ from engines.challenges.training_extras.event_filter import (
     build_extra_event_filter_engine,
 )
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
+from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
+from engines.challenges.welcome_message.engine import WelcomeMessageEngine
+from engines.challenges.welcome_message.session import WelcomeMessageSession
 from engines.core.base import ChallengeRegistry
 from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS, MODE_TYPED_PIECE
 from engines.core.session_base import ChallengeSessionBase
@@ -49,7 +53,11 @@ SESSION_BY_MODE: dict[str, type[ChallengeSessionBase]] = {
     MODE_LOGIC_BLOCKS: BackpackFilterSession,
     MODE_LOOP_BLOCKS: LoopSumSession,
     MODE_CODE_FIX: FixFunctionsSession,
-    MODE_TYPED_PIECE: GreetingLabelSession,
+}
+# Every typed challenge has its own Session (file name, test names), all in the same screen.
+SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
+    CHALLENGE_ID_GREETING_LABEL: GreetingLabelSession,
+    CHALLENGE_ID_WELCOME_MESSAGE: WelcomeMessageSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -62,6 +70,7 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(build_extra_event_filter_engine())
     registry.register(build_extra_sr_stock_engine())
     registry.register(GreetingLabelEngine())
+    registry.register(WelcomeMessageEngine())
     return registry
 
 
@@ -103,9 +112,10 @@ def screen_for_challenge(challenge_id: str, registry: ChallengeRegistry = DEFAUL
 def create_challenge_session(
     challenge_id: str, is_replay: bool = False, registry: ChallengeRegistry = DEFAULT_REGISTRY
 ) -> ChallengeSessionBase:
-    """Fresh Session (starter draft, no hints) of the class that the challenge's screen expects."""
+    """Fresh Session (starter draft, no hints): the challenge's own class or the one of its mode."""
     engine = registry.get(challenge_id)
-    return SESSION_BY_MODE[engine.definition.mode](engine, is_replay=is_replay)
+    session_class = SESSION_BY_CHALLENGE.get(challenge_id) or SESSION_BY_MODE[engine.definition.mode]
+    return session_class(engine, is_replay=is_replay)
 
 
 def resume_or_create_session(

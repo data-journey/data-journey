@@ -45,6 +45,7 @@ from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
+from engines.challenges.welcome_message.session import WelcomeMessageSession
 from engines.core.code_editor import EditorLine, LineMove
 from engines.core.code_editor import LineOption as EditorLineOption
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, ROW_ANIM_NONE, STATUS_PENDING
@@ -61,6 +62,7 @@ from engines.registry import DEFAULT_REGISTRY, ProjectFile
 from engines.screenplay.ui_labels import (
     BLOCKER_FAILING,
     BLOCKER_NOT_TESTED,
+    BLOCKER_OTHER_WAY,
     BLOCKER_UNTESTED_EDITS,
     CASE_LABELS,
     ENTERED_LABELS,
@@ -112,6 +114,7 @@ SAVED_CLASS_MODULES = {
     LineOption: "engines.challenges.fix_functions.rules",
     FunctionCaseGroup: "engines.challenges.fix_functions.rules",
     GreetingLabelSession: "engines.challenges.greeting_label.session",
+    WelcomeMessageSession: "engines.challenges.welcome_message.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -150,7 +153,7 @@ class TestUiLabels(unittest.TestCase):
     def test_every_label_has_the_three_languages(self):
         tables = (POSITION_LABELS, ENTERED_LABELS, CASE_LABELS)
         labels = [label for table in tables for label in table.values()]
-        labels.extend((BLOCKER_NOT_TESTED, BLOCKER_UNTESTED_EDITS, BLOCKER_FAILING))
+        labels.extend((BLOCKER_NOT_TESTED, BLOCKER_UNTESTED_EDITS, BLOCKER_FAILING, BLOCKER_OTHER_WAY))
         for label in labels:
             self.assertEqual(set(label), ALL_LANGUAGES)
             self.assertTrue(all(label.values()))

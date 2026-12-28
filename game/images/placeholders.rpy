@@ -69,6 +69,15 @@ image bg player_bedroom = dj_asset(
     ),
 )
 
+image bg pixelneko_corridor = dj_asset(
+    "images/backgrounds/pixelneko_corridor.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_NAVY),
+        (120, 120), Text("BG PLACEHOLDER • CORREDOR DE VIDRO", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+    ),
+)
+
 ## Sprites Dalva (4 expressões) --------------------------------------------------
 
 image dalva neutral = dj_asset(
@@ -385,5 +394,95 @@ image manga ch00_p12_minimal_fix = dj_asset(
         (12, 12), Solid(DJ_PAPER),
         (60, 60), Text("GUIA MANGÁ • TESTES 4/4: CONSERTE O MÍNIMO", size=38, color=DJ_INK, xsize=1140, substitute=False),
         (60, 180), Text("1 linha trocada -> rodar tudo de novo\n6/6 ✓ = pronto", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+## Painéis Guia Mangá do Capítulo 1 (1280x720): sem texto na arte final; aqui, um resumo ----
+
+image manga ch01_p1_jars = dj_asset(
+    "images/manga_panels/ch01_p1_jars.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • VARIÁVEL 1/4: POTES IGUAIS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("Vários potes iguais, sem etiqueta.", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p2_label = dj_asset(
+    "images/manga_panels/ch01_p2_label.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • VARIÁVEL 2/4: ETIQUETA E RECHEIO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("snack = \"pudding\"", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p3_print = dj_asset(
+    "images/manga_panels/ch01_p3_print.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • VARIÁVEL 3/4: PEDE PELA ETIQUETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("print(snack)    ->  pudding\nprint(\"snack\")  ->  snack", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p4_swap = dj_asset(
+    "images/manga_panels/ch01_p4_swap.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • VARIÁVEL 4/4: TROCA O RECHEIO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("snack = \"yogurt\"\nprint(snack)    ->  yogurt", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p5_same_card = dj_asset(
+    "images/manga_panels/ch01_p5_same_card.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • F-STRING 1/4: CONVITES IGUAIS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("O mesmo texto sai igual para todo mundo.", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p6_window = dj_asset(
+    "images/manga_panels/ch01_p6_window.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • F-STRING 2/4: RECORTA UMA JANELA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("f\"...\"   avisa que a frase tem janela\n{{ }      é o recorte", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p7_behind = dj_asset(
+    "images/manga_panels/ch01_p7_behind.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • F-STRING 3/4: O VALOR NA JANELA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("level = 7\nf\"You reached level {{level}!\"  ->  You reached level 7!", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p8_own_name = dj_asset(
+    "images/manga_panels/ch01_p8_own_name.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • F-STRING 4/4: UMA FRASE, TODO MUNDO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("A frase fica. O que aparece na janela muda.", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )

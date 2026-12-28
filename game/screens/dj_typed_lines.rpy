@@ -60,7 +60,7 @@ screen dj_typed_lines(session, active_lang):
     vbox:
         spacing 0
         ## O índice muda ao restaurar: campo novo, com o cursor no fim do texto.
-        for line index (line.line_id, session.restore_count) in code_lines:
+        for line index (line.line_no, session.restore_count) in code_lines:
             $ is_active = line.line_id == session.active_line_id
             frame:
                 xysize (DJ_IDE_CENTER_WIDTH, metrics.line_height)
@@ -75,24 +75,25 @@ screen dj_typed_lines(session, active_lang):
                         yalign 0.5
                         text str(line.line_no) font DJ_MONO_FONT size 18 color (DJ_IDE_TEXT if is_active else DJ_IDE_MUTED) xpos DJ_EDITOR_GUTTER_WIDTH - 10 xanchor 1.0
                     text dj_code_markup(line.prefix) font DJ_CODE_FONT size metrics.code_size color DJ_IDE_TEXT yalign 0.5
-                    button:
-                        xminimum DJ_FIELD_MIN_WIDTH
-                        yalign 0.5
-                        padding (8, 2)
-                        background dj_bordered_box(DJ_IDE_PANEL, DJ_IDE_ACCENT if is_active else DJ_IDE_BORDER, border=2)
-                        hover_background dj_bordered_box(DJ_IDE_HOVER, DJ_IDE_ACCENT, border=2)
-                        alt describe_typed_line(line)
-                        action DJInvoke(dj_focus_field, session, line.line_id)
-                        input:
-                            value DJPieceInputValue(session, line.line_id)
-                            length MAX_PIECE_CHARS
-                            copypaste True
-                            action DJInvoke(dj_confirm_field, session, active_lang)
-                            font DJ_CODE_FONT
-                            size metrics.code_size
-                            color DJ_IDE_TEXT
-                            caret Solid(DJ_IDE_ACCENT, xysize=(DJ_FIELD_CARET_WIDTH, metrics.code_size))
-                    text dj_code_markup(line.suffix) font DJ_CODE_FONT size metrics.code_size color DJ_IDE_TEXT yalign 0.5
+                    if line.is_editable:
+                        button:
+                            xminimum DJ_FIELD_MIN_WIDTH
+                            yalign 0.5
+                            padding (8, 2)
+                            background dj_bordered_box(DJ_IDE_PANEL, DJ_IDE_ACCENT if is_active else DJ_IDE_BORDER, border=2)
+                            hover_background dj_bordered_box(DJ_IDE_HOVER, DJ_IDE_ACCENT, border=2)
+                            alt describe_typed_line(line)
+                            action DJInvoke(dj_focus_field, session, line.line_id)
+                            input:
+                                value DJPieceInputValue(session, line.line_id)
+                                length MAX_PIECE_CHARS
+                                copypaste True
+                                action DJInvoke(dj_confirm_field, session, active_lang)
+                                font DJ_CODE_FONT
+                                size metrics.code_size
+                                color DJ_IDE_TEXT
+                                caret Solid(DJ_IDE_ACCENT, xysize=(DJ_FIELD_CARET_WIDTH, metrics.code_size))
+                        text dj_code_markup(line.suffix) font DJ_CODE_FONT size metrics.code_size color DJ_IDE_TEXT yalign 0.5
                     if line.is_flagged:
                         text "  ✗" font gui.name_text_font size 20 color DJ_IDE_ERROR yalign 0.5
 

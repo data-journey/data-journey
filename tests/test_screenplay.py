@@ -12,16 +12,18 @@ from engines.challenges.greeting_label.rules import ERROR_MENTOR_DISPATCH as GRE
 from engines.challenges.loop_sum.rules import ERR_INVALID_DRAFT
 from engines.challenges.loop_sum.rules import ERROR_MENTOR_DISPATCH as LOOP_ERROR_MENTORS
 from engines.challenges.training_extras.sr_stock import SR_STOCK_ERROR_MENTORS
+from engines.challenges.welcome_message.rules import ERROR_MENTOR_DISPATCH as WELCOME_ERROR_MENTORS
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR
 from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_YARA
 from engines.screenplay.chapter_00 import BACKPACK_FILTER, FIX_FUNCTIONS, LOOP_SUM
-from engines.screenplay.chapter_01 import GREETING_LABEL
+from engines.screenplay.chapter_01 import GREETING_LABEL, WELCOME_MESSAGE
 from engines.screenplay.lines import SPEAKER_NAMES, ChallengeLines, line, say, step, walkthrough
 from engines.screenplay.training import EVENT_FILTER, SR_STOCK
 
 ALL_LANGS = (LANG_PT_BR, LANG_EN, LANG_JA)
 FOCUS_SLOT = "slot_a"
 HINT_TIERS = (1, 2, 3)
+ALL_LINES = (BACKPACK_FILTER, LOOP_SUM, FIX_FUNCTIONS, EVENT_FILTER, SR_STOCK, GREETING_LABEL, WELCOME_MESSAGE)
 
 # Reações que cada roteiro precisa ter: todo erro com mentora definida + os 2 finais de aprovação.
 REQUIRED_FEEDBACK: dict[str, tuple[ChallengeLines, set[str]]] = {
@@ -30,6 +32,7 @@ REQUIRED_FEEDBACK: dict[str, tuple[ChallengeLines, set[str]]] = {
     "fix_functions": (FIX_FUNCTIONS, set(FIX_ERROR_MENTORS)),
     "sr_stock": (SR_STOCK, set(SR_STOCK_ERROR_MENTORS)),
     "greeting_label": (GREETING_LABEL, set(GREETING_ERROR_MENTORS)),
+    "welcome_message": (WELCOME_MESSAGE, set(WELCOME_ERROR_MENTORS)),
 }
 
 
@@ -57,21 +60,21 @@ class TestLinePieces(unittest.TestCase):
 
 class TestScreenplayCoverage(unittest.TestCase):
     def test_every_text_has_all_languages(self) -> None:
-        for lines in (BACKPACK_FILTER, LOOP_SUM, FIX_FUNCTIONS, EVENT_FILTER, SR_STOCK, GREETING_LABEL):
+        for lines in ALL_LINES:
             for text in every_text(lines):
                 with self.subTest(text=text.get(LANG_PT_BR, "")[:40]):
                     self.assertEqual(set(text), set(ALL_LANGS))
                     self.assertTrue(all(text[lang].strip() for lang in ALL_LANGS))
 
     def test_hints_cover_three_tiers_and_there_is_a_walkthrough(self) -> None:
-        for lines in (BACKPACK_FILTER, LOOP_SUM, FIX_FUNCTIONS, EVENT_FILTER, SR_STOCK, GREETING_LABEL):
+        for lines in ALL_LINES:
             self.assertEqual(tuple(sorted(lines.hints)), HINT_TIERS)
             self.assertTrue(lines.walkthrough)
 
     def test_no_text_repeats_the_name_the_panel_already_shows(self) -> None:
         names = tuple(name for names in SPEAKER_NAMES.values() for name in names.values())
         prefixes = tuple(name + separator for name in names for separator in (":", "："))
-        for lines in (BACKPACK_FILTER, LOOP_SUM, FIX_FUNCTIONS, EVENT_FILTER, SR_STOCK, GREETING_LABEL):
+        for lines in ALL_LINES:
             for text in every_text(lines):
                 with self.subTest(text=text[LANG_PT_BR][:40]):
                     self.assertFalse([lang for lang in ALL_LANGS if text[lang].startswith(prefixes)])

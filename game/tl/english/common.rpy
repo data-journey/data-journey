@@ -761,3 +761,15 @@ translate english strings:
 
     old "Convite esperando no tempo livre: %s."
     new "Invite waiting in free time: %s."
+
+    old "Corredor"
+    new "Hallway"
+
+    old "Dez minutos até a próxima tarefa"
+    new "Ten minutes until the next task"
+
+    old "Fim do que já está pronto. O próximo episódio está em produção."
+    new "That's all for now. The next episode is in production."
+
+    old "Lobby"
+    new "Lobby"

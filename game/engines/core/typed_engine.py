@@ -8,8 +8,9 @@ from abc import abstractmethod
 from dataclasses import dataclass
 
 from engines.core.base import BaseChallengeEngine
-from engines.core.contracts import ChallengeResult, ResultRow
+from engines.core.contracts import STATUS_FAIL, STATUS_PASS, ChallengeResult, ResultRow
 from engines.python_runner.errors import RunError
+from engines.python_runner.runner import RunOutcome
 
 MAX_PIECE_CHARS = 32
 SPACE_MARK = "·"
@@ -52,9 +53,13 @@ class OutputRow(ResultRow):
 
 
 class TypedPieceEngine(BaseChallengeEngine):
-    """What `TypedEditorSession` needs from an engine, besides the common interface."""
+    """What `TypedEditorSession` needs from an engine, besides the common interface.
+
+    `given_lines` open the file and are read-only: the code around the lesson.
+    """
 
     slots: tuple[PieceSlot, ...]
+    given_lines: tuple[str, ...] = ()
 
     @abstractmethod
     def block_code(self, token: str, player_name: str) -> str:
@@ -67,6 +72,24 @@ class TypedPieceEngine(BaseChallengeEngine):
     @abstractmethod
     def flagged_line_id(self, result: ChallengeResult) -> str | None:
         """Line to blame for a failed result, or None."""
+
+
+def tested_row(row: OutputRow, outcome: RunOutcome) -> OutputRow:
+    """`row` with what the code printed; it passes only with the exact text and no Python error."""
+    actual = "\n".join(outcome.output)
+    passed = outcome.error is None and actual == row.expected
+    return OutputRow(
+        status=STATUS_PASS if passed else STATUS_FAIL,
+        case_id=row.case_id,
+        expected=row.expected,
+        actual=actual,
+        error=outcome.error,
+    )
+
+
+def first_match(checks: tuple[tuple[bool, str], ...], default: str) -> str:
+    """Error code of the first check that applies: the order of the checks is the priority."""
+    return next((error_code for applies, error_code in checks if applies), default)
 
 
 def show_spaces(text: str) -> str:

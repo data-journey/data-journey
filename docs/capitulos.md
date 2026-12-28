@@ -66,6 +66,12 @@ O número, a semana, o dia e o título ficam em `game/engines/screenplay/episode
 próximo. O card final recebe como último argumento o label do capítulo seguinte: o botão "Continuar" só aparece se esse
 label existir.
 
+Troque o `jump` por `jump expression dj_next_episode_label("ch01_ep4")`: sem o próximo episódio no jogo, ele mostra o aviso
+de fim em vez de travar. Modelo de episódio completo: `game/chapters/ch01_ep1.rpy`.
+
+Código dentro de fala vai entre crases e sai em fonte mono: `lia "Com `print`!"`. O Ren'Py junta espaços seguidos; para
+mostrar todos, escreva cada um como `\ `.
+
 Manhã no mapa, antes do cartão de abertura (o 1º argumento só dá o dia que aparece no alto):
 
 ```renpy

@@ -13,7 +13,18 @@ from engines.challenges.greeting_label.rules import (
     LINE_NAME,
     LINE_PRINT,
 )
-from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA
+from engines.challenges.welcome_message.rules import (
+    ERR_GLUED_TEXT,
+    ERR_MISSING_BRACES,
+    ERR_MISSING_F,
+    ERR_ONE_ACCOUNT,
+    ERR_SAME_FOR_ALL,
+    LINE_MESSAGE,
+)
+from engines.challenges.welcome_message.rules import ERR_PYTHON as ERR_WELCOME_PYTHON
+from engines.challenges.welcome_message.rules import ERR_TEXT_DIFFERS as ERR_WELCOME_DIFFERS
+from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA, MENTOR_YARA
+from engines.data.glossary_model import NOTE_F_STRING, NOTE_VARIABLE_TEXT
 from engines.screenplay.lines import ChallengeLines, briefing, line, say, step, walkthrough
 
 # Desafio 1.1 A — Bom Dia, Quem? (variável e texto). Mentora: Lia (a Yara ainda não chegou).
@@ -84,7 +95,7 @@ GREETING_LABEL = ChallengeLines(
                 "「テスト」で2つのテストを実行 ・ 困ったらヒント。"
             ),
         ),
-        note_id=None,
+        note_id=NOTE_VARIABLE_TEXT,
     ),
     pretest=say(
         MENTOR_LIA,
@@ -281,6 +292,216 @@ GREETING_LABEL = ChallengeLines(
             pt_br="Passou! Precisou de uma mãozinha? Ué, ninguém abre pote de palmito sem pedir ajuda!",
             en="It passed! Needed a hand? So what, nobody opens a pickle jar without asking for help!",
             ja="合格！ちょっと手を借りた？いいのいいの、固いビンのフタは誰だって人に頼むでしょ！",
+        ),
+    },
+)
+
+# Desafio 1.1 B — Bem-vindo, Fulano (f-string). Mentora: Yara; a Lia dá as dicas 1 e 3.
+WELCOME_MESSAGE = ChallengeLines(
+    title=line(
+        pt_br="Bem-vindo, Fulano",
+        en="Welcome, So-and-So",
+        ja="ようこそ、〇〇さん",
+    ),
+    prompt=line(
+        pt_br=(
+            "O `welcome.py` manda a mesma mensagem para todo mundo. Faça cada conta receber o próprio nome.\n"
+            "A linha 1 é do serviço: ele troca o nome a cada envio. "
+            "Na linha 2, escreva uma f-string com `player_name`.\n"
+            "Clique em TESTAR: a mesma linha precisa servir para 3 contas."
+        ),
+        en=(
+            "`welcome.py` sends everyone the same message. Make each account get its own name.\n"
+            "Line 1 belongs to the service: it swaps the name on every send. On line 2, write an f-string with "
+            "`player_name`.\n"
+            "Click TEST: the same line has to work for 3 accounts."
+        ),
+        ja=(
+            "`welcome.py` は全員に同じメッセージを送る。アカウントごとに、その人の名前が届くようにしよう。\n"
+            "1行目はサービスの担当。送るたびに名前が入れ替わる。2行目に `player_name` を使った f-string を書く。\n"
+            "「テスト」をクリック。同じ1行が3つのアカウントで動けば合格。"
+        ),
+    ),
+    briefing=briefing(
+        situation=line(
+            pt_br=(
+                "Toda conta nova recebe `Welcome, player!`. Ninguém se chama player. "
+                "Primeiro vão três contas de teste. Se as três vierem certas, eu libero o envio."
+            ),
+            en=(
+                "Every new account gets `Welcome, player!`. Nobody is called player. "
+                "Three test accounts go first. If all three come out right, I approve the send."
+            ),
+            ja=(
+                "新しいアカウントには全員 `Welcome, player!` が届く。player という名前の人はいないわ。"
+                "まずはテスト用の3アカウント。3つとも正しければ、送信を許可する。"
+            ),
+        ),
+        concept=line(
+            pt_br=(
+                "Uma f-string é um texto com um `f` antes das aspas. O que estiver entre chaves é trocado pelo valor.\n"
+                "Sem o `f`, as chaves saem escritas. Sem as chaves, sai a palavra."
+            ),
+            en=(
+                "An f-string is text with an `f` before the quotes. Whatever is in braces is replaced by its value.\n"
+                "Without the `f`, the braces are printed. Without the braces, the word is printed."
+            ),
+            ja=(
+                "f-string は、引用符の前に `f` をつけた文字列。波かっこの中が値に置きかわる。\n"
+                "`f` がないと波かっこがそのまま出る。波かっこがないと単語がそのまま出る。"
+            ),
+        ),
+        example='snack = "pudding"\nprint(f"Today: {snack}.")\n# Today: pudding.',
+        controls=line(
+            pt_br=(
+                "Digitar: clique no pedaço editável e escreva · Montar com blocos: escolha a mensagem numa lista · "
+                "TESTAR manda para as 3 contas · Dica, se travar."
+            ),
+            en=(
+                "Type: click the editable part and write · Build with blocks: pick the message from a list · "
+                "TEST sends it to the 3 accounts · Hint, if you get stuck."
+            ),
+            ja=(
+                "入力する：編集できる部分をクリックして書く ・ ブロックで組む：リストからメッセージを選ぶ ・ "
+                "「テスト」で3つのアカウントに送信 ・ 困ったらヒント。"
+            ),
+        ),
+        note_id=NOTE_F_STRING,
+    ),
+    pretest=say(
+        MENTOR_YARA,
+        pt_br="Testa antes de mexer. Quero que você veja o problema três vezes seguidas. Eu vi por um ano.",
+        en="Test before you touch anything. I want you to see the problem three times in a row. I saw it for a year.",
+        ja="触る前にテストして。同じ問題を3回続けて見てほしいの。私は1年見てきたから。",
+    ),
+    hints={
+        1: say(
+            MENTOR_LIA,
+            pt_br=(
+                "É um cartão de festa com um buraco recortado! A frase fica parada, e o nome aparece pelo buraco. "
+                "Troca o pote atrás do cartão, troca o nome!"
+            ),
+            en=(
+                "It's a party card with a hole cut in it! The sentence stays put, and the name shows through the hole. "
+                "Swap the jar behind the card and you swap the name!"
+            ),
+            ja=(
+                "穴のあいたパーティーカードだよ！文はそのままで、穴から名前が見えるの。"
+                "カードの裏のビンを替えれば、名前も替わる！"
+            ),
+        ),
+        2: say(
+            MENTOR_YARA,
+            pt_br=(
+                "São duas marcas. Um `f` colado antes das aspas. Chaves em volta de `player_name`, dentro das aspas. "
+                "Com uma só, não funciona."
+            ),
+            en=(
+                "Two marks. An `f` right before the quotes. Braces around `player_name`, inside the quotes. "
+                "One without the other does nothing."
+            ),
+            ja=(
+                "印は2つ。引用符の直前に `f`。引用符の中で `player_name` を囲む波かっこ。"
+                "片方だけでは動かないわ。"
+            ),
+        ),
+        3: say(
+            MENTOR_LIA,
+            pt_br=(
+                "Cola! É a mensagem de quem sobe de nível:\n"
+                '`f"Level up, {player_name}!"`\n'
+                "Agora faz a de boas-vindas. O `f` e as chaves ficam onde estão!"
+            ),
+            en=(
+                "Cheat sheet! This is the level-up message:\n"
+                '`f"Level up, {player_name}!"`\n'
+                "Now make the welcome one. The `f` and the braces stay right where they are!"
+            ),
+            ja=(
+                "カンペ！これはレベルアップのメッセージ：\n"
+                '`f"Level up, {player_name}!"`\n'
+                "これを「ようこそ」のメッセージにしてみて。`f` と波かっこの場所はそのまま！"
+            ),
+        ),
+    },
+    walkthrough=walkthrough(
+        step(
+            pt_br="A linha 1 é o serviço enchendo o pote: cada conta entra com um nome. A gente nem encosta nela!",
+            en="Line 1 is the service filling the jar: each account brings a name. We don't even touch it!",
+            ja="1行目はサービスがビンに名前を入れてるところ。アカウントごとに違うの。ここは触らないよ！",
+        ),
+        step(
+            LINE_MESSAGE,
+            pt_br="Cola um `f` antes das aspas. É ele que avisa: 'essa frase tem buraco'!",
+            en="Stick an `f` before the quotes. It's what says 'this sentence has a hole in it'!",
+            ja="引用符の前に `f` をつけてね。「この文には穴があるよ」って合図なの！",
+        ),
+        step(
+            LINE_MESSAGE,
+            pt_br="No lugar de `player`, põe `{player_name}`, com as chaves. A vírgula e o ponto de exclamação ficam!",
+            en="Where it says `player`, put `{player_name}`, braces and all. The comma and the exclamation mark stay!",
+            ja="`player` のところに `{player_name}` を波かっこごと入れて。コンマとびっくりマークはそのまま！",
+        ),
+        step(
+            pt_br="Uma frase, três contas. O teste troca o pote, e o buraco mostra o que tiver atrás. TESTAR!",
+            en="One sentence, three accounts. The test swaps the jar, and the hole shows whatever is behind it. TEST!",
+            ja="文は1つ、アカウントは3つ。テストがビンを替えて、穴から中身が見えるよ。テスト！",
+        ),
+    ),
+    feedback={
+        ERR_SAME_FOR_ALL: line(
+            pt_br="Três contas, a mesma mensagem. O nome está em `player_name`, e a frase não usa.",
+            en="Three accounts, one message. The name is in `player_name`, and the sentence doesn't use it.",
+            ja="3つのアカウントに同じメッセージ。名前は `player_name` にあるのに、文が使っていないわ。",
+        ),
+        ERR_ONE_ACCOUNT: line(
+            pt_br="Test_01 adorou. As outras duas também se chamam Test_01 agora. Use a variável, não o nome.",
+            en="Test_01 loved it. The other two are also called Test_01 now. Use the variable, not the name.",
+            ja="Test_01 は大喜び。残りの2つも Test_01 になったわ。名前ではなく、変数を使って。",
+        ),
+        ERR_MISSING_F: line(
+            pt_br="As chaves saíram impressas. Falta o `f` antes das aspas: sem ele, chave é só enfeite.",
+            en="The braces got printed. The `f` before the quotes is missing: without it, braces are decoration.",
+            ja="波かっこがそのまま出たわ。引用符の前に `f` がない。`f` なしの波かっこは、ただの飾り。",
+        ),
+        ERR_MISSING_BRACES: line(
+            pt_br="Saiu a palavra, não o nome. `player_name` vai entre chaves, sem aspas próprias.",
+            en="That's the word, not the name. `player_name` goes in braces, with no quotes of its own.",
+            ja="出たのは単語で、名前じゃない。`player_name` を波かっこで囲んで。専用の引用符はいらない。",
+        ),
+        ERR_GLUED_TEXT: line(
+            pt_br=(
+                "As três vieram certas. Mas são pedaços colados, e eu pedi uma frase só. "
+                "Faz com `f` e chaves: na próxima mensagem você agradece."
+            ),
+            en=(
+                "All three are right. But those are glued pieces, and I asked for a single sentence. "
+                "Use `f` and braces: you'll thank me on the next message."
+            ),
+            ja=(
+                "3つとも正しいわ。でも、それは切れ端の貼り合わせ。頼んだのは1つの文よ。"
+                "`f` と波かっこで書いて。次のメッセージで感謝するから。"
+            ),
+        ),
+        ERR_WELCOME_DIFFERS: line(
+            pt_br="O texto não é o combinado. Compare Esperado e Saiu: cada `·` é um espaço. Vírgula também conta.",
+            en="That's not the agreed text. Compare Expected and Got: each `·` is a space. Commas count too.",
+            ja="決めた文と違うわ。「期待値」と「結果」を比べて。`·` はスペース。コンマも見るわよ。",
+        ),
+        ERR_WELCOME_PYTHON: line(
+            pt_br="O Python parou na linha 2. Leia a frase no terminal antes de mexer. Ela diz o que falta.",
+            en="Python stopped on line 2. Read the terminal before changing anything. It says what's wrong.",
+            ja="Python が2行目で止まったわ。直す前にターミナルの文を読んで。何が足りないか書いてある。",
+        ),
+        FEEDBACK_PASS_HIGH: line(
+            pt_br="Está certo. ...Vou ler de novo. Não é desconfiança. É que ficou bom.",
+            en="It's right. ...I'm reading it again. It's not distrust. It's just good.",
+            ja="正しいわ。…もう一度読む。疑ってるんじゃないの。よくできてるから。",
+        ),
+        FEEDBACK_PASS_B: line(
+            pt_br="Está certo. Você travou e chamou. Era essa a regra.",
+            en="It's right. You got stuck and you called. That was the rule.",
+            ja="正しいわ。詰まって、ちゃんと呼んだ。それがルールだったでしょ。",
         ),
     },
 )

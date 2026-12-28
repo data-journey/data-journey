@@ -16,6 +16,7 @@ from engines.challenges.loop_sum.rules import (
     ENTERED_YES,
 )
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
+from engines.challenges.welcome_message.rules import ACCOUNTS
 from engines.core.contracts import LocalizedText
 from engines.screenplay.lines import line
 
@@ -34,6 +35,11 @@ BLOCKER_FAILING = line(
     pt_br="Ainda há testes falhando",
     en="Some tests are still failing",
     ja="まだ失敗しているテストがある",
+)
+BLOCKER_OTHER_WAY = line(
+    pt_br="O resultado está certo; falta fazer do jeito pedido",
+    en="The result is right; now do it the way you were asked",
+    ja="結果は正しい：あとは頼まれた書き方で",
 )
 
 # Where a statement sits relative to the `for` (loop slots and the fix challenge's return line)
@@ -64,6 +70,11 @@ GREETING_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_OTHER: line(pt_br="outro nome", en="another name", ja="別の名前"),
 }
 
+# Welcome challenge: each test is one account ------------------------------------------------
+WELCOME_CASE_LABELS: dict[str, LocalizedText] = {
+    name: line(pt_br=f"conta {name}", en=f"to {name}", ja=f"{name} 宛") for name in ACCOUNTS
+}
+
 # Mission Card: the "expected" column and the right answer in words ----------------------
 BRIEFING_HEADER_ACTION = line(pt_br="Ação certa", en="Right action", ja="正しいアクション")
 BRIEFING_HEADER_ENTERS = line(pt_br="Entra na soma?", en="Counted?", ja="合計に入る？")
@@ -82,6 +93,11 @@ GREETING_EXPECTED = line(
     pt_br="A tela mostra: {greeting}. E continua certo com outro nome guardado.",
     en="The screen shows: {greeting}. And it stays right with another name stored.",
     ja="画面の表示：{greeting}。別の名前をしまっても正しく動く。",
+)
+WELCOME_EXPECTED = line(
+    pt_br="A mesma linha recebe 3 contas de teste, e cada mensagem sai com o nome da conta.",
+    en="The same line gets 3 test accounts, and each message comes out with that account's name.",
+    ja="同じ1行に3つのテストアカウント。それぞれのメッセージに、そのアカウントの名前が出る。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

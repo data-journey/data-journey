@@ -11,6 +11,8 @@ from engines.core.contracts import LocalizedText
 NOTE_ALGO_IF_ELSE = "algo_if_else"
 NOTE_LOOP_ACCUMULATOR = "loop_accumulator"
 NOTE_TESTING = "testing_debugging"
+NOTE_VARIABLE_TEXT = "variable_text"
+NOTE_F_STRING = "f_string"
 
 
 @dataclass(frozen=True)

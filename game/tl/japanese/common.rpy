@@ -761,3 +761,15 @@ translate japanese strings:
 
     old "Convite esperando no tempo livre: %s."
     new "自由時間にお誘いあり：%s。"
+
+    old "Corredor"
+    new "廊下"
+
+    old "Dez minutos até a próxima tarefa"
+    new "次の仕事まで10分"
+
+    old "Fim do que já está pronto. O próximo episódio está em produção."
+    new "今できているのはここまで。次のエピソードは制作中です。"
+
+    old "Lobby"
+    new "ロビー"

@@ -28,7 +28,6 @@ from engines.challenges.greeting_label.rules import (
 from engines.core.contracts import (
     DEFAULT_LANGUAGE,
     NO_HINT,
-    STATUS_FAIL,
     STATUS_PASS,
     STATUS_PENDING,
     ChallengeResult,
@@ -36,7 +35,7 @@ from engines.core.contracts import (
     resolve_localized,
 )
 from engines.core.mentors import PASS_MENTORS_LIA
-from engines.core.typed_engine import OutputRow, TypedPieceEngine, TypedSubmission
+from engines.core.typed_engine import OutputRow, TypedPieceEngine, TypedSubmission, tested_row
 from engines.progression.player_name import DEFAULT_PLAYER_NAME
 from engines.python_runner.runner import RunOutcome, run_code
 from engines.screenplay.chapter_01 import GREETING_LABEL
@@ -101,18 +100,6 @@ class GreetingLabelEngine(TypedPieceEngine):
         return run_code(f"{name_slot.code(name_piece)}\n{print_slot.code(print_piece)}")
 
     @staticmethod
-    def _tested_row(row: OutputRow, outcome: RunOutcome) -> OutputRow:
-        actual = "\n".join(outcome.output)
-        passed = outcome.error is None and actual == row.expected
-        return OutputRow(
-            status=STATUS_PASS if passed else STATUS_FAIL,
-            case_id=row.case_id,
-            expected=row.expected,
-            actual=actual,
-            error=outcome.error,
-        )
-
-    @staticmethod
     def _find_error(rows: list[OutputRow], stored: object, name_piece: str, player_name: str) -> str | None:
         """First mistake, from the most basic to the most subtle; None when both people were greeted."""
         # `7` or `True` are valid Python, but not a text: the lesson is about the quotes.
@@ -138,7 +125,7 @@ class GreetingLabelEngine(TypedPieceEngine):
         own_run = self._run(name_piece, print_piece)
         other_run = self._run(quoted(other_name(player_name)), print_piece)
         rows = [
-            self._tested_row(row, outcome)
+            tested_row(row, outcome)
             for row, outcome in zip(self.expected_rows(player_name), (own_run, other_run), strict=True)
         ]
         error_code = self._find_error(rows, own_run.variables.get(VARIABLE_NAME), name_piece, player_name)

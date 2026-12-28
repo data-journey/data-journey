@@ -54,6 +54,9 @@ default dalva_visits = 0
 default ch01_dalva_rule = ""
 default dalva_tab_open = False
 
+## O que ele digitou no primeiro `print` do 1.1 (constantes CH01_PRINT_* em game/chapters/ch01_ep1.rpy)
+default ch01_first_print = ""
+
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
 

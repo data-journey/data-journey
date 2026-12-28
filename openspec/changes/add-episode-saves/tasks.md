@@ -20,4 +20,4 @@
 - [ ] 4.4 Criador passa do Cap. 0 para o episódio de teste e aprova (dono: criador)
 
 ## 5. Ao pôr o 1.1 no jogo
-- [ ] 5.1 Tirar os 2 episódios de teste de `game/prototype.rpy` quando `ch01_ep1` entrar em `game/chapters/` (dono: agente)
+- [x] 5.1 O 1.1 de teste saiu de `game/prototype.rpy`; o 1.2 de teste fica até o 1.2 de verdade entrar (`openspec/changes/add-ch01-ep1/tasks.md`)

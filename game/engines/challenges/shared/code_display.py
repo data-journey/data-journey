@@ -53,7 +53,11 @@ def highlight_code_line(line: str, colors: CodeColors) -> str:
     return "".join(rendered)
 
 
+def code_spans(text: str, mono_font: str) -> str:
+    """Render each `backtick` span in the monospace font, without the backticks; tags stay as written."""
+    return _INLINE_CODE.sub(lambda match: f"{{font={mono_font}}}{match.group(1)}{{/font}}", text)
+
+
 def inline_code_markup(text: str, mono_font: str) -> str:
     """Escape a message and render each `backtick` span in the monospace font, without the backticks."""
-    escaped = _GLUED_SYMBOL.sub(_GLUED, escape_renpy_text(text))
-    return _INLINE_CODE.sub(lambda match: f"{{font={mono_font}}}{match.group(1)}{{/font}}", escaped)
+    return code_spans(_GLUED_SYMBOL.sub(_GLUED, escape_renpy_text(text)), mono_font)

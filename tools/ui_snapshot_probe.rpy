@@ -13,6 +13,8 @@ init 999 python:
     from engines.challenges.fix_functions.rules import CORRECT_CHOICES
     from engines.challenges.fix_functions.session import FixFunctionsSession
     from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
+    from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
+    from engines.data.glossary_model import NOTE_F_STRING, NOTE_VARIABLE_TEXT
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -110,8 +112,8 @@ init 999 python:
         dj_shot(prefix + "_2_sucesso")
         renpy.hide_screen(screen_name)
 
-    def dj_shoot_typed(prefix, challenge_id):
-        """Desafio digitado: cartão, pendente, erro do Python, erro de texto, blocos, seletor e sucesso."""
+    def dj_shoot_typed(prefix, challenge_id, attempts):
+        """Desafio digitado: cartão, pendente, 1 foto por tentativa (a última é a certa) e blocos."""
         screen_name = screen_for_challenge(challenge_id)
         language = get_active_language()
         renpy.show_screen(screen_name, challenge_id=challenge_id)
@@ -119,21 +121,16 @@ init 999 python:
         renpy.hide_screen("dj_mission_card")
         dj_shot(prefix + "_1_pendente")
         session = renpy.get_screen(screen_name).scope["session"]
-        first_line, last_line = [line.line_id for line in session.code_lines()]
-        quoted_name = '"{}"'.format(player_name)
-        for shot_name, name_piece, print_piece in (
-            ("_2_erro_python", quoted_name[:-1], "player_name"),
-            ("_2_erro_espaco", '"{} "'.format(player_name), "player_name"),
-            ("_4_sucesso", quoted_name, "player_name"),
-        ):
-            session.set_piece(first_line, name_piece)
-            session.set_piece(last_line, print_piece)
+        line_ids = [line.line_id for line in session.code_lines() if line.is_editable]
+        for shot_name, pieces in attempts:
+            for line_id, piece in zip(line_ids, pieces):
+                session.set_piece(line_id, piece)
             session.run_tests(language)
             dj_shot(prefix + shot_name)
         if not session.can_complete:
             raise Exception("A resposta certa não passou em " + challenge_id)
         session.switch_mode()
-        session.toggle_line_picker(last_line)
+        session.toggle_line_picker(line_ids[-1])
         dj_shot(prefix + "_5_blocos")
         renpy.hide_screen(screen_name)
 
@@ -194,9 +191,9 @@ label dj_snapshots:
             unlock_note(dj_note_id)
             dj_shoot_guide("3{}_guia_manga".format(dj_number), dj_note_id)
 
-    $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar")
-    $ dj_questions_asked = {"dj_prototype_lia_wheel": ["python"]}
-    $ dj_shoot_screen("82_roda_com_marca", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar", hidden_ids=("ctrl_v",))
+    $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="ch01_ep1_lia_wheel", exit_caption="Vamos digitar")
+    $ dj_questions_asked = {"ch01_ep1_lia_wheel": ["python"]}
+    $ dj_shoot_screen("82_roda_com_marca", "dj_question_wheel", wheel_name="ch01_ep1_lia_wheel", exit_caption="Vamos digitar", hidden_ids=("ctrl_v",))
     python:
         dj_chat_channel = "general"
         for dj_member, dj_text in (("bento", "Temos gente nova! 🎉 Bem-vindo, VISITOR! 🚀"), ("me", "Obrigado! Ass.: ex-VISITOR"), ("gamer", "eu só fui dormir"), ("gamer", "EU TAVA NO DENTISTA")):
@@ -223,7 +220,21 @@ label dj_snapshots:
     $ dj_shoot_screen("89_casa", "dj_home")
     scene bg pixelneko_data_room
     $ dj_shoot_screen("83_abertura_episodio", "dj_episode_opening", episode_id="ch01_ep8")
-    $ dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL)
+    python:
+        dj_quoted_name = '"{}"'.format(player_name)
+        dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL, (
+            ("_2_erro_python", (dj_quoted_name[:-1], "player_name")),
+            ("_2_erro_espaco", ('"{} "'.format(player_name), "player_name")),
+            ("_4_sucesso", (dj_quoted_name, "player_name")),
+        ))
+        dj_shoot_typed("91_f_string", CHALLENGE_ID_WELCOME_MESSAGE, (
+            ("_2_igual_para_todos", ('"Welcome, player!"',)),
+            ("_2_sem_f", ('"Welcome, {player_name}!"',)),
+            ("_2_colado", ('"Welcome, " + player_name + "!"',)),
+            ("_4_sucesso", ('f"Welcome, {player_name}!"',)),
+        ))
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING)):
+            dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay
     $ challenge_mastery = {dj_id: {"rank": dj_rank, "affinity_awarded": 0} for dj_id, dj_rank in zip(CH00_TRIO_CHALLENGE_IDS, (RANK_S, RANK_A, RANK_B))}

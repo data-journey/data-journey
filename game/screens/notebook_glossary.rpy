@@ -151,7 +151,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                         vbox:
                                             spacing 10
                                             text _("Padrão Conceitual") font gui.name_text_font size 20 color DJ_CYAN
-                                            text detail.key_syntax font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT substitute False
+                                            text escape_renpy_text(detail.key_syntax) font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT
 
                                     textbutton _("Rever Painéis do Guia Mangá"):
                                         style "dj_btn_primary"

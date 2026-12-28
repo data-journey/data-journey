@@ -135,7 +135,7 @@ screen dj_mission_card(session, active_lang):
                                 frame:
                                     background Solid(DJ_DARK_SURFACE)
                                     padding (16, 10)
-                                    text mission.example font DJ_MONO_FONT size 19 color DJ_LIGHT_TEXT substitute False
+                                    text escape_renpy_text(mission.example) font DJ_MONO_FONT size 19 color DJ_LIGHT_TEXT
                                 text dj_message_markup(mission.concept) size 21 color DJ_SOFT_ON_DARK
                             if mission.note_id is not None and mission.note_id in get_visible_notes():
                                 textbutton _("Ver no Caderno"):

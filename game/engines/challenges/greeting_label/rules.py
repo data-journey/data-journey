@@ -2,7 +2,7 @@
 
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.mentors import EXPR_EXCITED, EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match
 
 VARIABLE_NAME = "player_name"
 VISITOR = "VISITOR"
@@ -88,10 +88,6 @@ def _loose(text: str) -> str:
     return "".join(text.split()).casefold()
 
 
-def _first_match(checks: tuple[tuple[bool, str], ...], default: str) -> str:
-    return next((error_code for applies, error_code in checks if applies), default)
-
-
 def diagnose_output(rows: list[OutputRow], stored: object, player_name: str) -> str:
     """Why code that ran did not greet both people. `stored` is what the player's line 1 kept."""
     own_row, other_row = rows
@@ -105,4 +101,4 @@ def diagnose_output(rows: list[OutputRow], stored: object, player_name: str) -> 
         (ignores_label, ERR_LABEL_NOT_READ),
         (_loose(own_row.actual) != _loose(own_row.expected), ERR_OTHER_NAME),
     )
-    return _first_match(checks, ERR_TEXT_DIFFERS)
+    return first_match(checks, ERR_TEXT_DIFFERS)

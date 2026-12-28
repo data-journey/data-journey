@@ -25,7 +25,7 @@ OTHER_MODE: dict[EditMode, EditMode] = {EditMode.TYPE: EditMode.BLOCKS, EditMode
 
 @dataclass(frozen=True)
 class TypedLine(EditorLine):
-    """An editor line split around the piece the player writes."""
+    """An editor line split around the piece the player writes; a read-only line is all `prefix`."""
 
     prefix: str = ""
     piece: str = ""
@@ -93,6 +93,11 @@ class TypedEditorSession(CodeEditorSession):
         """Line whose field receives the keyboard (the first one before any click)."""
         return self.cursor_line_id or self.engine.slots[0].line_id
 
+    @property
+    def cursor_line_no(self) -> int:
+        """Before any click the cursor is already in the first field, below the given lines."""
+        return next(line.line_no for line in self.code_lines() if line.line_id == self.active_line_id)
+
     def set_piece(self, line_id: str, text: str) -> None:
         """Keep what the player typed; only a real change asks for a new test."""
         # One line only: a line break would shift the numbers of the lines below.
@@ -131,8 +136,11 @@ class TypedEditorSession(CodeEditorSession):
     def code_lines(self) -> list[TypedLine]:
         failed_result = self.last_result if self.failed_error_code is not None else None
         flagged_id = self.engine.flagged_line_id(failed_result) if failed_result else None
-        lines = []
-        for line_no, slot in enumerate(self.engine.slots, FIRST_LINE_NO):
+        lines = [
+            TypedLine(line_no=line_no, code=code, prefix=code)
+            for line_no, code in enumerate(self.engine.given_lines, FIRST_LINE_NO)
+        ]
+        for line_no, slot in enumerate(self.engine.slots, FIRST_LINE_NO + len(lines)):
             piece = self._piece(slot.line_id)
             lines.append(
                 TypedLine(
