@@ -135,17 +135,24 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 ---
 
-### Requirement: Motor de Banco de Dados (SQLite Nativo + Camada DuckDB em Python Puro)
+### Requirement: Motor de Banco de Dados (Interpretador Próprio de SQL em Python Puro)
 
 O jogo DEVE oferecer execução real de queries SQL sobre datasets fictícios da **PixelNeko Studios** sem exigir binários C++ nativos (garantindo funcionamento liso no PC e portabilidade futura para Web/Android):
-- O motor base DEVE usar `sqlite3` nativo do Python em memória (`:memory:`).
-- Para os módulos de **DuckDB (Arco 3)**, o motor DEVE fornecer uma camada adaptadora em **Python puro** sobre `sqlite3` que permita praticar leitura direta de arquivos simulados (ex.: `FROM 'summons.csv'` / `'events.parquet'`), CTEs, Window Functions e consultas analíticas ensinadas no currículo com a mesma sintaxe didática do DuckDB.
+- O motor DEVE ser um interpretador próprio, só com a biblioteca padrão. `sqlite3` NÃO DEVE ser usado no jogo: o Python do Ren'Py não o traz. Nos testes, ele pode servir para conferir resultados.
+- O motor DEVE aceitar só o SQL ensinado no currículo e responder ao resto com uma mensagem curta no idioma do jogador.
+- Toda consulta DEVE ter limite de passos, para nenhuma congelar a tela.
+- Para os módulos de **DuckDB (Arco 3)**, o mesmo motor DEVE permitir praticar leitura direta de arquivos simulados (ex.: `FROM 'summons.csv'` / `'events.parquet'`), CTEs, Window Functions, `QUALIFY` e consultas analíticas ensinadas no currículo com a mesma sintaxe didática do DuckDB.
 
 #### Scenario: Validação de query SQL contra o banco da empresa
 - **GIVEN** que o desafio carrega tabelas fictícias (ex.: `vendas`, `clientes`, `produtos`) em memória
 - **WHEN** o jogador executa uma query SQL
 - **THEN** o motor DEVE renderizar a tabela resultante na tela do jogo
 - **AND** DEVE comparar o resultado (e opcionalmente boas práticas como ausência de `SELECT *` quando exigido) contra a expectativa do desafio
+
+#### Scenario: Consulta grande demais
+- **GIVEN** que o jogador escreve um `JOIN` que cruza todas as linhas com todas
+- **WHEN** a consulta passa do limite de passos
+- **THEN** o motor DEVE parar e pedir que ele confira o `JOIN`, sem fechar o desafio
 
 ---
 

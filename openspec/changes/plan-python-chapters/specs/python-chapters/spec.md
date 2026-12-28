@@ -35,6 +35,7 @@ Uma linha por conceito, com:
 2. **Praticar:** desafio da história (repetir) e prática extra.
 3. **Ir além:** links oficiais.
 
+- **Liberação (aprovada em 2026-12-28):** nota, prática e desafio de um assunto abrem quando o episódio dele termina. Os links oficiais ficam sempre abertos.
 - Conteúdo em dados por capítulo: publicar um tema novo não exige tela nova.
 - A prática nova não paga afinidade; o Rank é a recompensa. Os 2 extras atuais continuam como estão.
 - Link abre no navegador só depois de confirmação. O jogo continua 100% offline: nenhum desafio depende de link.

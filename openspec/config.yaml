@@ -14,7 +14,7 @@ context: |
 
   Stack e Plataforma:
   - Engine: Ren'Py 8.x (Python 3 embutido + Screen Language)
-  - Plataforma: PC-first (Windows/Linux/macOS) com motores 100% Python puro + sqlite3 (pronto para Web/Android futuro)
+  - Plataforma: PC-first (Windows/Linux/macOS) com motores 100% Python puro (pronto para Web/Android futuro)
   - Idiomas do jogo:
     * Áudio / Vozes das personagens: Japonês (JA) via canal voice / config.auto_voice
     * Texto, UI, Enunciados e Legendas: Português do Brasil (PT-BR), Inglês (EN) e Japonês (JA) via i18n nativo (game/tl/)
@@ -27,7 +27,7 @@ context: |
   - Execução prática in-game (100% Python puro, zero binários externos):
     * Arco 0 (Algoritmos): montador visual de regras clicáveis SE/SENÃO (zero trauma para iniciante absoluto)
     * Arco 1+ (Python): execução e validação nativa em Python 3 dentro do Ren'Py (sandbox AST seguro)
-    * SQL / DuckDB: sqlite3 nativo do Python + camada didática em Python puro compatível com sintaxe analítica DuckDB
+    * SQL / DuckDB: interpretador próprio em Python puro com a sintaxe didática do DuckDB (o Python do Ren'Py não traz sqlite3)
     * Consumo de APIs: servidor mock interno em Python (100% offline) simulando REST/JSON, status HTTP e paginação
     * Workflows (DAGs) e Apache Spark: simuladores didáticos em Python puro com sintaxe real de PySpark
       e visualização interativa de DAGs, partições, lazy evaluation e shuffle (sem exigir JVM/Hadoop do jogador)

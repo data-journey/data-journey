@@ -5,7 +5,7 @@
 target-version = "py312"
 line-length = 120
 src = ["game", "tools"]
-extend-exclude = ["game/cache", "game/tl", "dist"]
+extend-exclude = ["game/cache", "game/tl", "dist", "openspec/changes/plan-python-chapters/sql-proof"]
 
 [tool.ruff.lint]
 select = [

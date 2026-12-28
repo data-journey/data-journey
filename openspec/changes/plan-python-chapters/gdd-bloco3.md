@@ -1,15 +1,15 @@
 # GDD · Bloco 3: currículo
 
-**Situação:** ABERTO. C1 e C2 aprovadas em 2026-12-28; C3 a C5 esperam o criador.
+**Situação:** FECHADO em 2026-12-28, com C1 a C5 aprovadas e sincronizadas nos specs.
 
 ## 1. Decisões
 | # | Decisão | Recomendação | Situação |
 | :-- | :--- | :--- | :--- |
 | C1 | Desafios que cobravam 2 conceitos (2.1 B, 3.1 A, 3.2 A, 3.3 B, 3.8 A, 5.5 A) | Cobrar 1; o resto já vem escrito e explicado | **Aprovada** em 2026-12-28 |
 | C2 | Conceitos que faltavam: `COUNT(DISTINCT)`, `UPDATE`/`DELETE`, transação, `with open` | Conceitos de apoio em 3.4, 3.7, 3.8 e 2.6, sem capítulo novo | **Aprovada** em 2026-12-28 |
-| C3 | Motor de SQL dos Caps. 3 e 4 | Interpretador próprio em Python puro (seção 2) | Pendente |
-| C4 | Python em Cap. 1 (9 episódios, até funções) e Cap. 2 (9 episódios) — P1 | Confirmar: o roteiro inteiro já segue essa divisão | Pendente |
-| C5 | Liberação da área de Estudos — P3 | Cada assunto abre quando o episódio dele termina; links oficiais ficam sempre abertos | Pendente |
+| C3 | Motor de SQL dos Caps. 3 e 4 | Interpretador próprio em Python puro (seção 2) | **Aprovada** em 2026-12-28 |
+| C4 | Python em Cap. 1 (9 episódios, até funções) e Cap. 2 (9 episódios) — P1 | Confirmar: o roteiro inteiro já segue essa divisão | **Aprovada** em 2026-12-28 |
+| C5 | Liberação da área de Estudos — P3 | Cada assunto abre quando o episódio dele termina; links oficiais ficam sempre abertos | **Aprovada** em 2026-12-28 |
 
 ## 2. Prova técnica de SQL (2026-12-28)
 **Pergunta:** o jogo consegue rodar o SQL dos Caps. 3 e 4 sem `sqlite3`, que o Python do Ren'Py não traz?
@@ -32,6 +32,6 @@
 **Limites do protótipo**
 - Só entende o SQL que o jogo ensina. Não tem `RIGHT JOIN`, `UNION` nem moldura de janela (`ROWS BETWEEN`).
 - Algumas mensagens de erro ainda são ruins (ex.: consulta que termina em `WHERE`).
-- O código segue como rascunho, fora do jogo. A versão final precisa ser dividida em módulos pequenos e ter testes, com limite de passos menor para a tela não congelar.
+- O código segue como rascunho em `sql-proof/`, fora do jogo e do lint. Rodar: `python proof.py` dentro da pasta. A versão final precisa ser dividida em módulos pequenos e ter testes, com limite de passos menor para a tela não congelar.
 
-**Recomendação:** interpretador próprio. Se C3 for aprovada, trocar `sqlite3` por ele em `AGENTS.md`, `openspec/config.yaml`, `in-game-tech-engines`, `game-concept` e na skill `renpy-dev`.
+**Decisão:** interpretador próprio.

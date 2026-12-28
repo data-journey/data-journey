@@ -66,7 +66,7 @@ game/
 ## 4. Platform & Packaging Compatibility Rules
 
 Decide dependencies according to target platforms early:
-- **Universal (Windows / macOS / Linux / Android / Web):** Pure Python 3 standard library (`json`, `ast`, `re`, `math`, `sqlite3`, `dataclasses`, etc.).
+- **Universal (Windows / macOS / Linux / Android / Web):** Pure Python 3 standard library (`json`, `ast`, `re`, `math`, `dataclasses`, etc.). **`sqlite3` is not included** in the Ren'Py 8.6.2 SDK Python (checked on Windows): it imports in system Python, hiding the failure. Test imports with the SDK's own `python`.
 - **Desktop-Only Caution (Native C/C++ Wheels):** Native binary libraries (e.g., `duckdb`, `numpy`, compiled C extensions) require platform-specific wheels and generally **do not work cleanly on Web (WASM) or Android** without special builds. Keep an adapter/fallback layer if multi-platform support matters.
 - **Never ship external runtimes:** Never require players to install Java/JVM, Docker, or external DB servers for a Visual Novel. Use pure-Python educational simulators instead.
 

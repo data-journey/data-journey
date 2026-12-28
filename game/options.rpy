@@ -61,6 +61,7 @@ init python:
     build.classify("**.pyc", None)
     build.classify("**.pyo", None)
     build.classify("AGENTS.md", None)
+    build.classify("HANDOFF.md", None)
     build.classify("CLAUDE.md", None)
     build.classify("dist/**", None)
     build.classify("art/**", None)

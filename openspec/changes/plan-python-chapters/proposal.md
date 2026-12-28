@@ -1,6 +1,6 @@
 # Proposta: Capítulos de Python (Cap. 1 e 2), área de Estudos e mapa do jogo
 
-**Situação:** RASCUNHO. P2 e P5 decididas em 2026-12-27; P1, P3 e P4 seguem a recomendação até o criador confirmar. Os specs vigentes só mudam por completo depois disso.
+**Situação:** RASCUNHO. P2 e P5 decididas em 2026-12-27; P1 e P3, em 2026-12-28; P4 segue a recomendação até o criador confirmar. Os specs vigentes só mudam por completo depois disso.
 
 ## Por quê
 O Arco 1 atual põe texto, datas, dicionários, funções, classes e `try/except` em 2–3 episódios. Com a regra de 1 conceito novo por desafio, não cabe sem ficar maçante. O criador também pediu uma área de estudo no menu, com links úteis, e mais relacionamento e imersão na história.
@@ -17,9 +17,9 @@ Detalhes: `specs/python-chapters/spec.md`. História até os finais: `story-outl
 ## Decisões do criador 
 | # | Decisão | Proposta | Situação |
 | :-- | :--- | :--- | :--- |
-| P1 | Divisão do Python | Cap. 1 até funções (9 eps.) + Cap. 2 com erros, arquivos e OOP (9 eps.) | Pendente |
+| P1 | Divisão do Python | Cap. 1 até funções (9 eps.) + Cap. 2 com erros, arquivos e OOP (9 eps.) | **Decidida** em 2026-12-28 |
 | P2 | Tamanho do jogo | Ir até o fim do currículo com profundidade, mesmo com mais horas | **Decidida** em 2026-12-27 |
-| P3 | Liberação da área de Estudos | Notas, links e prática extra livres depois do Prólogo; desafios da história só depois de vividos | Pendente |
+| P3 | Liberação da área de Estudos | Cada assunto (nota, prática e desafio) abre quando o episódio dele termina; links oficiais sempre abertos | **Decidida** em 2026-12-28 |
 | P4 | Foco do relacionamento | Lia conduz a Semana 1; Yara contracena em todo episódio | Pendente |
 | P5 | Revisão com a Lia | Sorteio de um assunto já concluído, opcional e sem afinidade | Pedido do criador em 2026-12-27; regras propostas pelo agente |
 
