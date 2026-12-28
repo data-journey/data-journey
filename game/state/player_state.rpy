@@ -104,6 +104,8 @@ define dalva = Character(_("Dalva"), color=DJ_FAIL)
 define narrator = Character(None)
 ## Texto que aparece num celular, num papel ou numa tela da cena
 define on_screen = Character(None, what_font=DJ_MONO_FONT)
+## Comentário de jogador no fórum do Starlight Chronicles
+define forum = Character(_("Fórum"), color=DJ_CYAN)
 
 ## 4. Metadados Imutáveis das Mentoras (para HUD e Toast)
 define MENTOR_DISPLAY_NAMES = {

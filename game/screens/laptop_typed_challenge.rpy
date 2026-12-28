@@ -34,6 +34,7 @@ screen laptop_typed_challenge(challenge_id, is_replay=False):
     $ is_stale = session.has_untested_edits
     $ rows = session.results.rows()
     $ error_text = describe_first_error(rows, is_stale, active_lang)
+    $ traceback_lines = session.traceback_lines()
     $ col_case, col_expected, col_actual = DJ_TYPED_TABLE_COLUMNS
 
     key "game_menu" activate_sound DJ_SFX_CLICK action resolve_challenge_escape_action(session, "laptop_typed_challenge", is_replay)
@@ -52,6 +53,10 @@ screen laptop_typed_challenge(challenge_id, is_replay=False):
                     use dj_terminal_cell(session.case_labels[row.case_id][active_lang], col_case, DJ_IDE_SOFT, False)
                     use dj_terminal_cell(shown_expected(row, is_stale), col_expected, DJ_IDE_SOFT)
                     use dj_terminal_cell(shown_actual(row, is_stale) or PENDING_MARK, col_actual, resolve_actual_color(row, is_stale))
-            if error_text:
+            if traceback_lines:
+                null height 8
+                for traceback_line in traceback_lines:
+                    text escape_renpy_text(traceback_line) font DJ_CODE_FONT size 19 color DJ_IDE_ERROR
+            elif error_text:
                 null height 8
                 text escape_renpy_text(error_text) font gui.name_text_font size 20 color DJ_IDE_ERROR

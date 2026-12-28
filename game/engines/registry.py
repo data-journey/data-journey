@@ -9,6 +9,9 @@ from dataclasses import dataclass
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+from engines.challenges.clean_name.engine import CleanNameEngine
+from engines.challenges.clean_name.session import CleanNameSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
 from engines.challenges.fix_functions.session import FixFunctionsSession
@@ -18,6 +21,9 @@ from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+from engines.challenges.read_error.engine import ReadErrorEngine
+from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.training_extras.event_filter import (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     build_extra_event_filter_engine,
@@ -58,6 +64,8 @@ SESSION_BY_MODE: dict[str, type[ChallengeSessionBase]] = {
 SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_GREETING_LABEL: GreetingLabelSession,
     CHALLENGE_ID_WELCOME_MESSAGE: WelcomeMessageSession,
+    CHALLENGE_ID_CLEAN_NAME: CleanNameSession,
+    CHALLENGE_ID_READ_ERROR: ReadErrorSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -71,6 +79,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(build_extra_sr_stock_engine())
     registry.register(GreetingLabelEngine())
     registry.register(WelcomeMessageEngine())
+    registry.register(CleanNameEngine())
+    registry.register(ReadErrorEngine())
     return registry
 
 

@@ -6,6 +6,8 @@ label dj_prototypes:
     menu:
         "Episódio 1.1 inteiro (mapa, café e cenas)":
             jump dj_prototype_episode_1
+        "Episódio 1.2 inteiro (nomes tortos e tela vermelha)":
+            jump dj_prototype_episode_2
         "NekoSlack":
             jump dj_prototype_chat
         "Tempo livre e convite":
@@ -18,12 +20,13 @@ label dj_prototype_episode_1:
     $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
     jump ch01_ep1
 
-## Episódio de mentira: o próximo passo do 1.1. Sai quando o 1.2 entrar em game/chapters/.
-label ch01_ep2:
-    call dj_run_episode_opening("ch01_ep2") from after_ch01_ep2
-    scene bg pixelneko_data_room
-    "Episódio de teste 1.2. Fim por aqui: abra Carregar, página Episódios."
-    return
+## O 1.2 direto, com o que o 1.1 já teria ensinado no Caderno.
+label dj_prototype_episode_2:
+    scene bg pixelneko_lobby
+    $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
+    $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
+    $ unlocked_notes = ["variable_text", "f_string"]
+    jump ch01_ep2
 
 ## Conversas do 1.1 e do 1.4 (e a ação do 1.5) no NekoSlack, com o texto de story-script/dialogue/.
 label dj_prototype_chat:

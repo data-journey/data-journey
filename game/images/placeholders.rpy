@@ -486,3 +486,91 @@ image manga ch01_p8_own_name = dj_asset(
         (60, 180), Text("A frase fica. O que aparece na janela muda.", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch01_p9_text_methods = dj_asset(
+    "images/manga_panels/ch01_p9_text_methods.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • MÉTODOS DE TEXTO 1/4: EMBRULHADO DEMAIS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("\"  PudDing \"", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p10_text_methods = dj_asset(
+    "images/manga_panels/ch01_p10_text_methods.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • MÉTODOS DE TEXTO 2/4: STRIP CORTA AS PONTAS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("\"  PudDing \".strip()  ->  \"PudDing\"", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p11_text_methods = dj_asset(
+    "images/manga_panels/ch01_p11_text_methods.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • MÉTODOS DE TEXTO 3/4: LOWER NIVELA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("\"PudDing\".lower()  ->  \"pudding\"", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p12_text_methods = dj_asset(
+    "images/manga_panels/ch01_p12_text_methods.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • MÉTODOS DE TEXTO 4/4: GUARDA O NOVO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("snack = snack.strip()", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p13_read_error = dj_asset(
+    "images/manga_panels/ch01_p13_read_error.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LER O ERRO 1/4: TUDO VERMELHO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("A tampa fecha. O erro continua lá dentro.", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p14_read_error = dj_asset(
+    "images/manga_panels/ch01_p14_read_error.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LER O ERRO 2/4: DOIS DEDOS DE TAMPA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("O texto é comprido, mas não é bronca.", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p15_read_error = dj_asset(
+    "images/manga_panels/ch01_p15_read_error.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LER O ERRO 3/4: DE BAIXO PRA CIMA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("NameError: name 'snak' is not defined", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p16_read_error = dj_asset(
+    "images/manga_panels/ch01_p16_read_error.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LER O ERRO 4/4: O NÚMERO É O ENDEREÇO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("line 2: snak  ->  snack", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

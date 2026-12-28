@@ -55,11 +55,12 @@ class OutputRow(ResultRow):
 class TypedPieceEngine(BaseChallengeEngine):
     """What `TypedEditorSession` needs from an engine, besides the common interface.
 
-    `given_lines` open the file and are read-only: the code around the lesson.
+    `given_lines` open the file and `closing_lines` end it. Both are read-only: the code around the lesson.
     """
 
     slots: tuple[PieceSlot, ...]
     given_lines: tuple[str, ...] = ()
+    closing_lines: tuple[str, ...] = ()
 
     @abstractmethod
     def block_code(self, token: str, player_name: str) -> str:
@@ -72,6 +73,17 @@ class TypedPieceEngine(BaseChallengeEngine):
     @abstractmethod
     def flagged_line_id(self, result: ChallengeResult) -> str | None:
         """Line to blame for a failed result, or None."""
+
+    def lines_below(self, pieces: tuple[str, ...]) -> list[str]:
+        """The file after the given lines, with the player's pieces in place."""
+        written = [slot.code(piece) for slot, piece in zip(self.slots, pieces, strict=True)]
+        return [*written, *self.closing_lines]
+
+    def line_id_of_error(self, rows: list[OutputRow]) -> str | None:
+        """The editable line where Python stopped; None without an error or on a read-only line."""
+        line_no = next((row.error.line_no for row in rows if row.error), None)
+        slot_index = (line_no or 0) - len(self.given_lines) - 1
+        return self.slots[slot_index].line_id if 0 <= slot_index < len(self.slots) else None
 
 
 def tested_row(row: OutputRow, outcome: RunOutcome) -> OutputRow:

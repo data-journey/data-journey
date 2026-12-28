@@ -132,6 +132,8 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - "Digitar" usa um campo por linha; "Montar com blocos" reaproveita o seletor de versões. Cada modo guarda o seu rascunho, e os dois passam pelos mesmos testes e pagam o mesmo Rank.
 - Trocar para um modo com código diferente pede novo teste.
 - O que foi digitado mora na Session, então entra no save.
+- Linhas prontas e só de leitura podem abrir o arquivo (`given_lines`) ou fechá-lo (`closing_lines`).
+- O terminal mostra uma frase simples no idioma do jogador. No 1.2 B, que ensina a ler o erro, um `NameError` aparece como o Python escreve, em inglês (`traceback_lines`), e o editor NÃO DEVE marcar a linha.
 
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.

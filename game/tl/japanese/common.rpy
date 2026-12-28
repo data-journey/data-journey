@@ -773,3 +773,15 @@ translate japanese strings:
 
     old "Lobby"
     new "ロビー"
+
+    old "Fórum"
+    new "フォーラム"
+
+    old "Bancada"
+    new "作業台"
+
+    old "Mesa da Yara"
+    new "ヤラのデスク"
+
+    old "Antes de ir embora"
+    new "帰る前に"

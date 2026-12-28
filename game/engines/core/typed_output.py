@@ -4,7 +4,11 @@ from collections.abc import Iterable
 
 from engines.core.contracts import STATUS_FAIL
 from engines.core.typed_engine import OutputRow, show_spaces
-from engines.python_runner.errors import RunError
+from engines.python_runner.errors import ErrorKind, RunError
+
+TRACEBACK_HEADER = "Traceback (most recent call last):"
+TRACEBACK_PLACE = '  File "{file}", line {line_no}, in <module>'
+TRACEBACK_NAME_ERROR = "NameError: name '{name}' is not defined"
 
 
 def shown_expected(row: OutputRow, is_stale: bool) -> str:
@@ -22,3 +26,18 @@ def shown_actual(row: OutputRow, is_stale: bool) -> str | None:
 def first_error(rows: Iterable[OutputRow], is_stale: bool) -> RunError | None:
     """The Python error to explain below the table; None when the code changed since the test."""
     return None if is_stale else next((row.error for row in rows if row.error), None)
+
+
+def name_error_traceback(error: RunError | None, code_lines: list[str], file_label: str) -> tuple[str, ...]:
+    """The four lines Python prints for an unknown name; empty for any other error, or without a line to blame.
+
+    Always in English, as in real Python. `code_lines` is the whole file, from line 1.
+    """
+    if error is None or error.kind is not ErrorKind.NAME or error.line_no is None:
+        return ()
+    return (
+        TRACEBACK_HEADER,
+        TRACEBACK_PLACE.format(file=file_label, line_no=error.line_no),
+        "    " + code_lines[error.line_no - 1],
+        TRACEBACK_NAME_ERROR.format(name=error.detail),
+    )

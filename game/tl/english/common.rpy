@@ -773,3 +773,15 @@ translate english strings:
 
     old "Lobby"
     new "Lobby"
+
+    old "Fórum"
+    new "Forum"
+
+    old "Bancada"
+    new "Workbench"
+
+    old "Mesa da Yara"
+    new "Yara's desk"
+
+    old "Antes de ir embora"
+    new "Before heading home"

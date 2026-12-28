@@ -19,4 +19,4 @@
 - [x] 4.0 Texto com `{` no Cartão de Missão, no Caderno e no terminal fechava o jogo; também acontecia no 1.1 A
 
 ## 5. Depois
-- [ ] 5.1 Tirar o episódio de teste 1.2 de `game/prototype.rpy` quando o 1.2 entrar (dono: agente)
+- [x] 5.1 Episódio de teste 1.2 fora de `game/prototype.rpy`: o 1.2 entrou

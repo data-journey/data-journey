@@ -136,10 +136,7 @@ class TypedEditorSession(CodeEditorSession):
     def code_lines(self) -> list[TypedLine]:
         failed_result = self.last_result if self.failed_error_code is not None else None
         flagged_id = self.engine.flagged_line_id(failed_result) if failed_result else None
-        lines = [
-            TypedLine(line_no=line_no, code=code, prefix=code)
-            for line_no, code in enumerate(self.engine.given_lines, FIRST_LINE_NO)
-        ]
+        lines = self._read_only_lines(self.engine.given_lines, FIRST_LINE_NO)
         for line_no, slot in enumerate(self.engine.slots, FIRST_LINE_NO + len(lines)):
             piece = self._piece(slot.line_id)
             lines.append(
@@ -155,7 +152,15 @@ class TypedEditorSession(CodeEditorSession):
                     suffix=slot.suffix,
                 )
             )
-        return lines
+        return lines + self._read_only_lines(self.engine.closing_lines, FIRST_LINE_NO + len(lines))
+
+    @staticmethod
+    def _read_only_lines(codes: tuple[str, ...], first_line_no: int) -> list[TypedLine]:
+        return [TypedLine(line_no=line_no, code=code, prefix=code) for line_no, code in enumerate(codes, first_line_no)]
+
+    def traceback_lines(self) -> tuple[str, ...]:
+        """Python's own error text, for the challenges about reading it; the others show a friendly sentence."""
+        return ()
 
     def line_options(self, line_id: str, language: str | None = DEFAULT_LANGUAGE) -> list[LineOption]:
         """The blocks of a line; none while typing, so the picker never opens over a text field."""

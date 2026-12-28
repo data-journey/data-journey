@@ -37,7 +37,7 @@ from engines.core.contracts import MAX_HINT_TIER, SUPPORTED_LANGUAGES
 from engines.core.typed_engine import MAX_PIECE_CHARS
 from engines.data.glossary import DEFAULT_GLOSSARY
 from engines.data.glossary_ch01 import CH01_ENTRIES
-from engines.data.glossary_model import NOTE_F_STRING, NOTE_VARIABLE_TEXT
+from engines.data.glossary_model import NOTE_F_STRING, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_VARIABLE_TEXT
 from engines.registry import SCREEN_TYPED_PIECE, resume_or_create_session, screen_for_challenge
 from engines.screenplay.ui_labels import BLOCKER_FAILING, BLOCKER_OTHER_WAY
 
@@ -167,8 +167,9 @@ class TestRankAndSave(unittest.TestCase):
 
 
 class TestChapter1Notes(unittest.TestCase):
-    def test_catalog_serves_both_notes_with_four_slides(self):
-        self.assertEqual([entry.note_id for entry in CH01_ENTRIES], [NOTE_VARIABLE_TEXT, NOTE_F_STRING])
+    def test_catalog_serves_every_note_with_four_slides(self):
+        notes = [NOTE_VARIABLE_TEXT, NOTE_F_STRING, NOTE_TEXT_METHODS, NOTE_READ_ERROR]
+        self.assertEqual([entry.note_id for entry in CH01_ENTRIES], notes)
         for entry in CH01_ENTRIES:
             for language in SUPPORTED_LANGUAGES:
                 self.assertEqual(DEFAULT_GLOSSARY.render_entry(entry.note_id, language).slide_count, SLIDES_PER_NOTE)

@@ -16,6 +16,7 @@ if GAME_DIR not in sys.path:
 
 from engines.challenges.backpack_filter.rules import FilterRow
 from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.clean_name.session import CleanNameSession
 from engines.challenges.fix_functions.rules import (
     CORRECT_CHOICES,
     LINE_OPTIONS,
@@ -42,6 +43,7 @@ from engines.challenges.loop_sum.rules import (
     TraceStep,
 )
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
@@ -115,6 +117,8 @@ SAVED_CLASS_MODULES = {
     FunctionCaseGroup: "engines.challenges.fix_functions.rules",
     GreetingLabelSession: "engines.challenges.greeting_label.session",
     WelcomeMessageSession: "engines.challenges.welcome_message.session",
+    CleanNameSession: "engines.challenges.clean_name.session",
+    ReadErrorSession: "engines.challenges.read_error.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",

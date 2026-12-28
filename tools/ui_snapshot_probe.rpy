@@ -13,8 +13,10 @@ init 999 python:
     from engines.challenges.fix_functions.rules import CORRECT_CHOICES
     from engines.challenges.fix_functions.session import FixFunctionsSession
     from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
+    from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+    from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
     from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
-    from engines.data.glossary_model import NOTE_F_STRING, NOTE_VARIABLE_TEXT
+    from engines.data.glossary_model import NOTE_F_STRING, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_VARIABLE_TEXT
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -233,7 +235,17 @@ label dj_snapshots:
             ("_2_colado", ('"Welcome, " + player_name + "!"',)),
             ("_4_sucesso", ('f"Welcome, {player_name}!"',)),
         ))
-        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING)):
+        dj_shoot_typed("94_nome_limpo", CHALLENGE_ID_CLEAN_NAME, (
+            ("_2_nada_mudou", ("player_name", "player_name")),
+            ("_2_sem_parenteses", ("player_name.strip", "player_name.lower()")),
+            ("_4_sucesso", ("player_name.strip()", "player_name.lower()")),
+        ))
+        dj_shoot_typed("95_ler_erro", CHALLENGE_ID_READ_ERROR, (
+            ("_2_primeiro_grito", ("player_name.strip()", "player_name.lower()", 'f"Welcome, {player_nome}!"', "Message")),
+            ("_2_segundo_grito", ("player_name.strip()", "player_name.lower()", 'f"Welcome, {player_name}!"', "Message")),
+            ("_4_sucesso", ("player_name.strip()", "player_name.lower()", 'f"Welcome, {player_name}!"', "message")),
+        ))
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR)):
             dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay

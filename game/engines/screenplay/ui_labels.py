@@ -15,6 +15,7 @@ from engines.challenges.loop_sum.rules import (
     ENTERED_SKIPPED,
     ENTERED_YES,
 )
+from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.welcome_message.rules import ACCOUNTS
 from engines.core.contracts import LocalizedText
@@ -75,6 +76,13 @@ WELCOME_CASE_LABELS: dict[str, LocalizedText] = {
     name: line(pt_br=f"conta {name}", en=f"to {name}", ja=f"{name} 宛") for name in ACCOUNTS
 }
 
+# Clean-name and read-the-error challenges: the three crooked names of the forum ----------------
+CROOKED_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_LUNA: line(pt_br="conta Luna", en="to Luna", ja="Luna 宛"),
+    CASE_BREAD_KING: line(pt_br="conta Pão", en="to Pao", ja="Pao 宛"),
+    CASE_BIA: line(pt_br="conta Bia", en="to Bia", ja="Bia 宛"),
+}
+
 # Mission Card: the "expected" column and the right answer in words ----------------------
 BRIEFING_HEADER_ACTION = line(pt_br="Ação certa", en="Right action", ja="正しいアクション")
 BRIEFING_HEADER_ENTERS = line(pt_br="Entra na soma?", en="Counted?", ja="合計に入る？")
@@ -98,6 +106,16 @@ WELCOME_EXPECTED = line(
     pt_br="A mesma linha recebe 3 contas de teste, e cada mensagem sai com o nome da conta.",
     en="The same line gets 3 test accounts, and each message comes out with that account's name.",
     ja="同じ1行に3つのテストアカウント。それぞれのメッセージに、そのアカウントの名前が出る。",
+)
+CLEAN_NAME_EXPECTED = line(
+    pt_br="Os 3 nomes saem sem espaço sobrando nas pontas e em letra minúscula.",
+    en="The 3 names come out with no extra spaces around them and in lowercase.",
+    ja="3つの名前が、前後の余分なスペースなし、すべて小文字で出る。",
+)
+READ_ERROR_EXPECTED = line(
+    pt_br="O arquivo roda até o fim, sem erro, e as 3 mensagens saem com o nome limpo.",
+    en="The file runs to the end with no error, and the 3 messages come out with a clean name.",
+    ja="ファイルがエラーなしで最後まで動き、3つのメッセージにきれいな名前が出る。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

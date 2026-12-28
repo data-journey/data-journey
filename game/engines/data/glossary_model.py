@@ -13,6 +13,8 @@ NOTE_LOOP_ACCUMULATOR = "loop_accumulator"
 NOTE_TESTING = "testing_debugging"
 NOTE_VARIABLE_TEXT = "variable_text"
 NOTE_F_STRING = "f_string"
+NOTE_TEXT_METHODS = "text_methods"
+NOTE_READ_ERROR = "read_error"
 
 
 @dataclass(frozen=True)

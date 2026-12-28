@@ -10,10 +10,12 @@ GAME_DIR = REPO_ROOT / "game"
 if str(GAME_DIR) not in sys.path:
     sys.path.insert(0, str(GAME_DIR))
 
+from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
+from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.data.glossary_ch00 import CH00_ENTRIES
-from engines.data.glossary_model import NOTE_F_STRING, NOTE_VARIABLE_TEXT
+from engines.data.glossary_model import NOTE_F_STRING, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_VARIABLE_TEXT
 from engines.registry import CHALLENGE_ID_CH00, CHALLENGE_ID_FIX_FUNCTIONS, CHALLENGE_ID_LOOP_SUM
 
 CALL = re.compile(r"^\s*call dj_run_\w+\(.*?\)(.*)$", re.MULTILINE)
@@ -36,13 +38,18 @@ class TestSaveLabels(unittest.TestCase):
         expected = [step for pair in zip(notes, challenges, strict=True) for step in pair]
         self.assertEqual(labels, expected)
 
-    def test_each_challenge_of_episode_1_1_comes_right_after_its_note(self):
-        text = (GAME_DIR / "chapters" / "ch01_ep1.rpy").read_text(encoding="utf-8")
-        calls = re.findall(r'call dj_run_(?:manga_panel|challenge)\("(\w+)"\) from after_(\w+)', text)
-        expected = (
-            NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE
-        )
-        self.assertEqual(calls, [(step, step) for step in expected])
+    def test_each_challenge_of_chapter_1_comes_right_after_its_note(self):
+        steps_by_episode = {
+            "ch01_ep1": (
+                NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE
+            ),
+            "ch01_ep2": (NOTE_TEXT_METHODS, CHALLENGE_ID_CLEAN_NAME, NOTE_READ_ERROR, CHALLENGE_ID_READ_ERROR),
+        }
+        for episode, steps in steps_by_episode.items():
+            with self.subTest(episode=episode):
+                text = (GAME_DIR / "chapters" / f"{episode}.rpy").read_text(encoding="utf-8")
+                calls = re.findall(r'call dj_run_(?:manga_panel|challenge)\("(\w+)"\) from after_(\w+)', text)
+                self.assertEqual(calls, [(step, step) for step in steps])
 
 
 if __name__ == "__main__":

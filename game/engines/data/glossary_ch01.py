@@ -1,4 +1,4 @@
-"""Chapter 1 Notebook notes and their Manga Guide slides (variable and text, f-string).
+"""Chapter 1 Notebook notes and their Manga Guide slides, in the order the episodes teach them.
 
 Pure data, as in `engines.data.glossary_ch00`. Each `alt` describes the art asked for in
 `openspec/specs/story-script/ch01.md`; until the art exists, the panel shows a placeholder.
@@ -9,11 +9,19 @@ from engines.core.mentors import (
     EXPR_EXCITED,
     EXPR_EXPLAINING,
     EXPR_GRIN,
+    EXPR_PANIC,
     EXPR_SMUG,
     MENTOR_LIA,
     MENTOR_YARA,
 )
-from engines.data.glossary_model import NOTE_F_STRING, NOTE_VARIABLE_TEXT, GlossaryEntry, MangaPanelSlide
+from engines.data.glossary_model import (
+    NOTE_F_STRING,
+    NOTE_READ_ERROR,
+    NOTE_TEXT_METHODS,
+    NOTE_VARIABLE_TEXT,
+    GlossaryEntry,
+    MangaPanelSlide,
+)
 from engines.screenplay.lines import line
 
 VARIABLE_TEXT_ENTRY = GlossaryEntry(
@@ -269,4 +277,314 @@ F_STRING_ENTRY = GlossaryEntry(
     ),
 )
 
-CH01_ENTRIES: tuple[GlossaryEntry, ...] = (VARIABLE_TEXT_ENTRY, F_STRING_ENTRY)
+TEXT_METHODS_ENTRY = GlossaryEntry(
+    note_id=NOTE_TEXT_METHODS,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Métodos de texto",
+        en="Text Methods",
+        ja="文字列のメソッド",
+    ),
+    summary=line(
+        pt_br=(
+            "Método é uma ação que o texto já sabe fazer. Escreve-se com ponto e parênteses. `strip()` tira os "
+            "espaços das pontas, e `lower()` deixa tudo minúsculo. O resultado é um texto novo: guarde-o para "
+            "usar."
+        ),
+        en=(
+            "A method is something a text already knows how to do, written with a dot and parentheses. `strip()` "
+            "removes the spaces at both ends and `lower()` makes it lowercase. The result is a new text: store "
+            "it to use it."
+        ),
+        ja=(
+            "メソッドは、文字列がもともとできる動作。点とかっこで書く。`strip()` は前後のスペースを取り、"
+            "`lower()` は全部小文字にする。結果は新しい文字列なので、しまってから使う。"
+        ),
+    ),
+    key_syntax='<label> = <label>.strip()\n<label> = <label>.lower()',
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p9_text_methods",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Chegou embrulhado demais",
+                en="Way Too Much Wrapping",
+                ja="包みすぎの荷物",
+            ),
+            caption=line(
+                pt_br=(
+                    'Olha o que as pessoas digitam: `"  PudDing "`! Tem espaço antes, espaço depois e letra '
+                    "pulando. Pro computador, tudo isso faz parte do texto!"
+                ),
+                en=(
+                    'Look at what people type: `"  PudDing "`! Spaces before, spaces after, letters jumping '
+                    "around. To the computer, all of that is part of the text!"
+                ),
+                ja=(
+                    'みんなの入力を見て：`"  PudDing "`！前にも後ろにもスペース、文字の高さはばらばら。コンピュー'
+                    "タには、それも全部が文字列なの！"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Um broche em forma de lua chega enrolado em plástico-bolha demais, com a borda feita de "
+                    "blocos altos e baixos."
+                ),
+                en="A moon-shaped pin arrives in far too much bubble wrap, its edge made of tall and short blocks.",
+                ja="月の形のバッジが、多すぎるプチプチに包まれて届く。ふちのブロックは高さがばらばら。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p10_text_methods",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="`strip()` corta as pontas",
+                en="`strip()` Trims the Ends",
+                ja="`strip()` ははしを切る",
+            ),
+            caption=line(
+                pt_br=(
+                    "Texto, ponto, `strip()`: os espaços das duas pontas vão embora. O que tá no meio fica! No "
+                    "meio pode ser sobrenome."
+                ),
+                en=(
+                    "Text, dot, `strip()`: the spaces at both ends are gone. Whatever is in the middle stays! It "
+                    "could be a last name."
+                ),
+                ja="文字列、点、`strip()`。これで前後のスペースが消えるよ。真ん中はそのまま！名字かもしれないからね。",
+            ),
+            alt=line(
+                pt_br="A gatinha corta com tesoura as sobras de plástico dos dois lados, sem encostar no broche.",
+                en="The kitten trims the extra wrap from both ends with scissors, never touching the pin.",
+                ja="子ネコがハサミで両はしの余ったプチプチを切る。バッジには触らない。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p11_text_methods",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="`lower()` nivela as letras",
+                en="`lower()` Levels the Letters",
+                ja="`lower()` は高さをそろえる",
+            ),
+            caption=line(
+                pt_br=(
+                    "`lower()` passa a ferro! `PudDing` vira `pudding`. E não esquece os parênteses: é com eles "
+                    "que o ferro liga!"
+                ),
+                en=(
+                    "`lower()` is the iron! `PudDing` becomes `pudding`. And don't forget the parentheses: they "
+                    "switch the iron on!"
+                ),
+                ja=(
+                    "`lower()` はアイロン！`PudDing` が `pudding` になるよ。かっこを忘れないで。かっこがアイロン"
+                    "のスイッチなの！"
+                ),
+            ),
+            alt=line(
+                pt_br="Um ferrinho de passar deixa todos os blocos da borda do broche na mesma altura.",
+                en="A small iron presses all the blocks on the pin's edge down to the same height.",
+                ja="小さなアイロンが、バッジのふちのブロックを同じ高さにそろえている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p12_text_methods",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O original não muda",
+                en="The Original Stays",
+                ja="元の文字列は変わらない",
+            ),
+            caption=line(
+                pt_br=(
+                    "O método entrega um texto novo. O antigo continua torto. `snack = snack.strip()` guarda o "
+                    "novo no lugar dele. Sem o `=`, o trabalho se perde."
+                ),
+                en=(
+                    "The method hands you a new text. The old one stays crooked. `snack = snack.strip()` stores "
+                    "the new one in its place. Without the `=`, the work is lost."
+                ),
+                ja=(
+                    "メソッドが渡すのは新しい文字列。古いほうは崩れたまま。`snack = snack.strip()` で、新しいほう"
+                    "を同じ場所にしまう。`=` がなければ、せっかくの作業が消えるわ。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "O broche limpo está num cartão de boas-vindas. O pacote bagunçado original continua na "
+                    "mesa, igual."
+                ),
+                en=(
+                    "The clean pin sits in a welcome card. The original messy package still waits on the table, "
+                    "unchanged."
+                ),
+                ja="きれいなバッジはカードの中。元のぐちゃぐちゃの荷物は、机の上でそのまま。",
+            ),
+        ),
+    ),
+)
+
+READ_ERROR_ENTRY = GlossaryEntry(
+    note_id=NOTE_READ_ERROR,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Ler o erro",
+        en="Reading an Error",
+        ja="エラーを読む",
+    ),
+    summary=line(
+        pt_br=(
+            "Quando o Python para, ele diz por quê. Leia de baixo para cima: a última linha conta o que houve, e "
+            "`line` mostra onde. `NameError` é um nome que não existe: letra trocada, maiúscula ou algo usado "
+            "antes de ser criado."
+        ),
+        en=(
+            "When Python stops, it tells you why. Read from the bottom up: the last line says what happened and "
+            "`line` shows where. `NameError` is a name that does not exist: a typo, a capital letter or "
+            "something used before it was created."
+        ),
+        ja=(
+            "Python は止まるとき、理由を教えてくれる。下から読もう。最後の行が何が起きたか、`line` がその場所。"
+            "`NameError` は存在しない名前。打ち間違い、大文字、作る前に使った、のどれか。"
+        ),
+    ),
+    key_syntax='File "<file>", line <number>\nNameError: name \'<name>\' is not defined',
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p13_read_error",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Tudo vermelho!",
+                en="Everything's Red!",
+                ja="真っ赤！",
+            ),
+            caption=line(
+                pt_br=(
+                    "Todo mundo tampa a panela na primeira vez. Eu tampei com fita! Só que o erro não vai "
+                    "embora. Ele fica lá dentro, esperando."
+                ),
+                en=(
+                    "Everyone slams the lid the first time. I used tape! But the error doesn't leave. It just "
+                    "waits in there."
+                ),
+                ja=(
+                    "最初はみんな、ふたを閉めちゃうの。私なんてテープで留めたよ！でもエラーは消えない。中でじっと"
+                    "待ってる。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Um notebook brilha em vermelho, e a gatinha fecha a tampa com força, como a de uma panela "
+                    "fervendo."
+                ),
+                en="A laptop glows red and the kitten slams the lid shut, like a pot about to boil over.",
+                ja="ノートパソコンが赤く光り、子ネコがふきこぼれそうななべのように、ふたをバタンと閉める。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p14_read_error",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="Dois dedos de tampa",
+                en="Two Fingers of Lid",
+                ja="ふたを指2本ぶん",
+            ),
+            caption=line(
+                pt_br=(
+                    "Abre só um pouquinho! O texto é comprido, mas não é bronca. É o computador contando onde "
+                    "ele parou!"
+                ),
+                en=(
+                    "Open it just a little! The text is long, but it isn't a scolding. It's the computer telling "
+                    "you where it stopped!"
+                ),
+                ja="ちょっとだけ開けてみて！長い文だけど、怒ってるんじゃないよ。どこで止まったか、教えてくれてるの！",
+            ),
+            alt=line(
+                pt_br=(
+                    "A gatinha levanta a tampa com dois dedos e espia um rolo de papel comprido, cheio de barras "
+                    "cinza."
+                ),
+                en="The kitten lifts the lid by two fingers and peeks at a long paper scroll full of grey bars.",
+                ja="子ネコがふたを指2本ぶん持ち上げてのぞくと、灰色の線でいっぱいの長い巻き紙が見える。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p15_read_error",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="De baixo pra cima",
+                en="From the Bottom Up",
+                ja="下から上へ",
+            ),
+            caption=line(
+                pt_br=(
+                    "Fofoca boa conta tudo no final! `NameError: name 'snak' is not defined`: o Python não "
+                    "conhece nenhum `snak`. Nem eu!"
+                ),
+                en=(
+                    "Good gossip saves it all for the end! `NameError: name 'snak' is not defined`: Python "
+                    "doesn't know any `snak`. Me neither!"
+                ),
+                ja=(
+                    "いいうわさ話は、最後に全部わかるの！`NameError: name 'snak' is not defined`。Python は "
+                    "`snak` なんて知らないって。私も知らない！"
+                ),
+            ),
+            alt=line(
+                pt_br="A gatinha lê o rolo de baixo para cima. A última barra brilha em dourado.",
+                en="The kitten reads the scroll from the bottom up. The last bar glows gold.",
+                ja="子ネコが巻き紙を下から上へ読む。いちばん下の線が金色に光っている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p16_read_error",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O número é o endereço",
+                en="The Number Is the Address",
+                ja="番号は住所",
+            ),
+            caption=line(
+                pt_br=(
+                    "`line 2` é onde ele parou. Vá até lá e compare com o nome que você criou: `snack`. Conserte "
+                    "e teste de novo. O Python mostra um erro por vez."
+                ),
+                en=(
+                    "`line 2` is where it stopped. Go there and compare it with the name you created: `snack`. "
+                    "Fix it and test again. Python shows one error at a time."
+                ),
+                ja=(
+                    "`line 2` は止まった場所。そこへ行って、自分で作った名前 `snack` と比べる。直したら、もう一度"
+                    "テスト。Python が見せるエラーは一度に1つよ。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Uma seta pontilhada sai da barra dourada até uma prateleira, onde a etiqueta errada é "
+                    "trocada pela certa."
+                ),
+                en=(
+                    "A dotted arrow runs from the golden bar to a shelf, where the wrong tag is swapped for the "
+                    "right one."
+                ),
+                ja="金色の線から点線の矢印が棚へのび、まちがった札が正しい札に取り替えられる。",
+            ),
+        ),
+    ),
+)
+
+CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
+    VARIABLE_TEXT_ENTRY,
+    F_STRING_ENTRY,
+    TEXT_METHODS_ENTRY,
+    READ_ERROR_ENTRY,
+)
