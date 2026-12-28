@@ -24,7 +24,7 @@ Detalhes: `specs/python-chapters/spec.md`. História até os finais: `story-outl
 | P5 | Revisão com a Lia | Sorteio de um assunto já concluído, opcional e sem afinidade | Pedido do criador em 2026-12-27; regras propostas pelo agente |
 
 ## Fora de escopo
-Personagem nova, mapa clicável completo do escritório, SQL, tradução EN/JA e vozes.
+Mapa do escritório por dentro, mentora nova, SQL, tradução EN/JA e vozes.
 
 ## Trava
 A **produção** do Cap. 1 continua esperando os critérios de entrada de `game-concept`: Gate 3B fechado, protótipo do editor digitado aprovado e beat sheet com 1 conceito por desafio. Planejar e prototipar o editor não depende do playtest.

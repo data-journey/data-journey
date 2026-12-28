@@ -1,4 +1,4 @@
-# Especificação: Rotina Viva de Escritório (NekoSlack, Calendário e Tempo Livre)
+# Especificação: Rotina Viva de Escritório (NekoSlack, Calendário, Tempo Livre e Mapa da Cidade)
 
 ## Propósito
 
@@ -40,7 +40,7 @@ O jogo DEVE incluir um chat corporativo fictício (**NekoSlack**) em tela própr
 
 ### Requirement: Menu de Tempo Livre
 
-Durante as janelas de tempo livre (*Almoço*, *Pausa do Café* ou *Pós-Expediente*), o jogador DEVE escolher entre **2 cartões**, um por lugar do episódio (aprovado em 2026-12-28). O mapa clicável só volta à conversa depois do Cap. 1. Lugares mais usados:
+Durante as janelas de tempo livre (*Almoço*, *Pausa do Café* ou *Pós-Expediente*), o jogador DEVE escolher entre **2 cartões**, um por lugar do episódio (aprovado em 2026-12-28). O mapa da cidade, abaixo, cuida do que fica fora do escritório. Lugares mais usados:
 - **Copa do Café:** ponto clássico da Lia e conversas descontraídas;
 - **Sala de Servidores / Ilha de Arquitetura:** onde Yara costuma ficar revisando pipelines e gráficos;
 - **Arquivo do 3º andar:** espaço da Íris (Cap. 3 em diante);
@@ -56,3 +56,28 @@ Cada cartão DEVE mostrar o nome do lugar, o mini-retrato de quem está lá e um
 - **WHEN** o jogador clica no cartão da Sala de Servidores
 - **THEN** o jogo DEVE disparar a cena *slice-of-life* com a Yara e avançar o relógio do dia
 - **AND** se o cartão tinha `★`, a cena DEVE terminar com o convite, e o Bond Event DEVE vir no fim do episódio
+
+---
+
+### Requirement: Mapa da Cidade
+Pedido do criador, aprovado em 2026-12-28, com o custo de arte e texto. Do Cap. 1 em diante, o jogo DEVE abrir de manhã, uma vez por dia da história, um mapa com 3 lugares:
+- **Casa:** abre a área de Estudos e a "Revisão surpresa".
+- **Café (padaria da esquina):** 1 cena curta por dia com a pessoa que atende lá.
+- **Trabalho:** segue a história. É o único lugar que faz o dia avançar.
+
+Regras:
+- O jogador clica no lugar, e o boneco faz o caminho sozinho. Com "Reduzir Movimento", ele aparece direto no destino. Tudo DEVE funcionar por teclado.
+- Casa e café são opcionais, e dá para visitar os dois no mesmo dia. Nenhum dos dois paga afinidade.
+- A pessoa do café joga Starlight e não entende de computador. O protagonista explica a ela o que aprendeu, com palavras simples. É amizade, sem romance. Não é o padeiro citado no 1.7.
+- Pista obrigatória nunca fica só no café.
+- Se a noite anterior virou trabalho (ex.: 2.8 para 2.9), o mapa não abre naquela manhã.
+
+#### Scenario: Manhã com as duas visitas
+- **GIVEN** que o mapa abriu na terça da Semana 1
+- **WHEN** o jogador vai ao café, depois a casa, e então ao trabalho
+- **THEN** as duas visitas DEVEM acontecer e o episódio 1.3 DEVE começar em seguida
+
+#### Scenario: Jogador que vai direto ao trabalho
+- **GIVEN** que o mapa abriu
+- **WHEN** o jogador escolhe Trabalho sem visitar nada
+- **THEN** ele DEVE entender a história e ter a mesma afinidade de quem visitou tudo

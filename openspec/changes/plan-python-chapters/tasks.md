@@ -12,7 +12,8 @@
 - [x] G1c Sete semanas no Cap. 0, nomes Íris e Maya, passado da Maya, memória da Lia, escolha do final e ordem dos guias (2026-12-27)
 - [x] G2 Bloco 2 do GDD, personagens e romance: `gdd-bloco2.md`, decisões R1 a R9 aprovadas (2026-12-28)
 - [x] G3 Bloco 3 do GDD, currículo: `gdd-bloco3.md`, decisões C1 a C5 aprovadas (2026-12-28)
-- [ ] G4 Bloco 4 do GDD, sistemas e telas (dono: criador)
+- [x] G4 Bloco 4 do GDD, sistemas e telas: `gdd-bloco4.md`, decisões S1 a S13 aprovadas (2026-12-28)
+- [ ] G4b Nome e personalidade da pessoa do café (dono: criador)
 - [ ] G5 Bloco 5 do GDD, produção e lançamento (dono: criador)
 
 ## 2. Depois das decisões
@@ -23,6 +24,9 @@
 - [ ] D5 Mudança própria para a Revisão-relâmpago da Lia: serviço de sorteio, perguntas dos 3 conceitos do Cap. 0, tela e testes (dono: agente)
 
 - [ ] D6 Mudança própria para o motor de SQL, a partir de `sql-proof/`: módulos pequenos, testes e limite de passos curto (dono: agente)
+- [ ] D7 Lista de arte e prompts do mapa: mapa, boneco, retrato da pessoa do café, quarto de dia; padaria passa a Essencial no Cap. 1; refazer os totais de `story-script/assets.md` (dono: agente, depois do G4b)
+- [ ] D8 Cenas do café: 5 no Cap. 1 agora; as dos outros capítulos entram com cada capítulo (dono: agente, depois do G4b)
+- [ ] D9 Mudança própria para as telas do bloco 4: roda de perguntas, NekoSlack, histórico, saves e mapa (dono: agente)
 
 ## Fechamento
 - [ ] F1 Aprovação final do plano (dono: criador)

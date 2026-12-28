@@ -1,6 +1,6 @@
 # GDD · Bloco 4: sistemas e telas
 
-**Situação:** ABERTO em 2026-12-28. S1 a S12 aprovadas e sincronizadas nos specs. Falta detalhar o S13, mapa da cidade; o resto só vale depois do OK do criador.
+**Situação:** FECHADO em 2026-12-28, com S1 a S13 aprovadas e sincronizadas nos specs. Falta só escolher a pessoa do café (tarefa G4b).
 
 ## 1. Rodada 1: escrever e testar código
 | # | Decisão | Recomendação | Situação |
@@ -49,14 +49,14 @@
 
 | # | Decisão | Recomendação | Situação |
 | :-- | :--- | :--- | :--- |
-| S13a | Como ele anda | O jogador clica no lugar, e o boneco faz o caminho sozinho | Proposta |
-| S13b | Quando o mapa abre | De manhã, uma vez por dia da história; casa e café são opcionais, "Trabalho" segue a história | Proposta |
-| S13c | Quem ele conhece no café | Pessoa nova que atende na padaria da esquina, joga Starlight e não entende de computador; amizade, sem romance nem pontos | Proposta |
-| S13d | O que se faz em casa | Abre a área de Estudos e a "Revisão surpresa" | Proposta |
+| S13a | Como ele anda | O jogador clica no lugar, e o boneco faz o caminho sozinho | **Aprovada** em 2026-12-28 |
+| S13b | Quando o mapa abre | De manhã, uma vez por dia da história; casa e café são opcionais, "Trabalho" segue a história | **Aprovada** em 2026-12-28 |
+| S13c | Quem ele conhece no café | Pessoa nova que atende na padaria da esquina, joga Starlight e não entende de computador; amizade, sem romance nem pontos | **Aprovada** em 2026-12-28 |
+| S13d | O que se faz em casa | Abre a área de Estudos e a "Revisão surpresa" | **Aprovada** em 2026-12-28 |
 
 ### Detalhes
 - **S13a:** controlar com as setas pede sprite andando em várias direções, colisão e tela em tempo real; teria de ser feito e testado à parte.
 - **S13b:** são 5 manhãs por capítulo, 35 no jogo. O dia só avança em "Trabalho", então dá para visitar os dois lugares sem perder nada. Todo o mapa funciona por teclado.
 - **S13c:** ele explica o que aprendeu com palavras simples, o que revisa a matéria. A pessoa nunca revela pista obrigatória. Com romance, seria preciso refazer a conta de afinidade, os Bond Events e os finais, já fechados.
-- **Arte nova:** mapa, boneco e retrato da pessoa. Padaria (`corner_bakery.png`) e quarto dele já estão na lista de arte dos Caps. 2 e 5; passariam para o Cap. 1, e a padaria deixaria de ser "Bom ter".
-- **Texto novo:** uma cena curta de café por dia, 5 no Cap. 1.
+- **Arte nova:** mapa, boneco e retrato da pessoa. A padaria (`corner_bakery.png`) já está na lista do Cap. 2; passa para o Cap. 1 e vira Essencial. O quarto dele está na lista do Cap. 5 só de madrugada: falta a versão de dia.
+- **Texto novo:** uma cena curta de café por dia: 5 no Cap. 1 e perto de 30 nos Caps. 2 a 7.
