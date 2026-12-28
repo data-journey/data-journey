@@ -288,7 +288,7 @@ O Cap. 1 parece maior porque recebe o que já existe do Cap. 0 e os cenários us
 | :-- | :-- |
 | Datas em SQL (3.7) | Datas (2.5) |
 | Soma acumulada (4.3) | Laço e placar do Cap. 0 (`ch00_p5` a `ch00_p8`) |
-| select no Spark (7.1) | SELECT e LIMIT (3.1) |
+| select no Spark (7.1) | SELECT (3.1) |
 | groupBy no Spark (7.2) | GROUP BY (3.4) |
 | join no Spark (7.4) | INNER JOIN (3.5) e JOIN que multiplica (3.6) |
 

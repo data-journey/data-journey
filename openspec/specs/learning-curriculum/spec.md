@@ -30,6 +30,12 @@ O currículo do jogo DEVE ir do **Prólogo enxuto (Cap. 0, ~20 min)** até o fim
 - **WHEN** acessa o Cap. 6 (Workflows & Engenharia de Dados)
 - **THEN** os desafios DEVEM combinar conceitos anteriores (extração via Python/API + transformação SQL/analítica) em um pipeline completo da empresa
 
+#### Scenario: Um conceito novo por desafio
+- **GIVEN** um desafio que ensina a chave única com `CREATE TABLE` e `INSERT` na tela
+- **WHEN** o jogador o resolve
+- **THEN** ele DEVE decidir só a chave, porque o resto já vem escrito e explicado
+- **AND** os conceitos de apoio (`story-script/spec.md`, seção 8) DEVEM entrar no Caderno no fim do episódio, sem valer Rank
+
 ---
 
 ### Requirement: Glossário / Caderno do Estagiário In-Game

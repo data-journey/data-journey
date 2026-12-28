@@ -143,12 +143,30 @@ Do Cap. 1 em diante, pontos vêm só de cenas; o Rank do desafio muda a fala e o
 | Cap. | Desafios por episódio (A · B) |
 | :-- | :--- |
 | 1 | 1.1 variável e texto · f-string; 1.2 métodos de texto · ler o erro; 1.3 tipos e `int()` · comparação e booleano; 1.4 `if/elif` · `and/or/not`; 1.5 lista e índice · fatia; 1.6 `for` com soma · `append` com filtro; 1.7 dicionário · lista de dicionários; 1.8 função e `return` · escopo; 1.9 escrever um teste · fechamento |
-| 2 | 2.1 `try/except` · `None` e `.get`; 2.2 ordenar · `lambda`; 2.3 *comprehension* · `set`; 2.4 contar por grupo · cruzar por id; 2.5 módulo e `import` · datas; 2.6 CSV · JSON; 2.7 classe · método; 2.8 herança · `super()`; 2.9 `raise` · incidente |
-| 3 | 3.1 `SELECT`/`LIMIT` · `WHERE`; 3.2 `IN`/`LIKE` · `ORDER BY`; 3.3 `NULL` · agregação; 3.4 `GROUP BY` · `HAVING`; 3.5 `INNER JOIN` · `LEFT JOIN`; 3.6 `JOIN` que multiplica linhas · `CASE`; 3.7 datas · subconsulta; 3.8 `CREATE`/`INSERT` com chave · incidente |
+| 2 | 2.1 `try/except` · `.get`; 2.2 ordenar · `lambda`; 2.3 *comprehension* · `set`; 2.4 contar por grupo · cruzar por id; 2.5 módulo e `import` · datas; 2.6 CSV · JSON; 2.7 classe · método; 2.8 herança · `super()`; 2.9 `raise` · incidente |
+| 3 | 3.1 `SELECT` · `WHERE`; 3.2 `LIKE` · `ORDER BY`; 3.3 `NULL` · `COUNT` e o vazio; 3.4 `GROUP BY` · `HAVING`; 3.5 `INNER JOIN` · `LEFT JOIN`; 3.6 `JOIN` que multiplica linhas · `CASE`; 3.7 datas · subconsulta; 3.8 chave única · incidente |
 | 4 | 4.1 arquivo como tabela · coluna x linha; 4.2 CTE · `ROW_NUMBER`; 4.3 `LAG` · soma acumulada; 4.4 `QUALIFY` · retenção por período; 4.5 ler o plano · incidente |
-| 5 | 5.1 `GET` e status · parâmetros; 5.2 JSON aninhado · token (401); 5.3 4xx x 5xx · `while`; 5.4 paginação · 429 com espera; 5.5 `POST` sem duplicar · incidente |
+| 5 | 5.1 `GET` e status · parâmetros; 5.2 JSON aninhado · token (401); 5.3 4xx x 5xx · `while`; 5.4 paginação · 429 com espera; 5.5 código único do pedido · incidente |
 | 6 | 6.1 dependência · ciclo e ordem; 6.2 agenda · nova tentativa; 6.3 idempotência · carga incremental; 6.4 Bronze · Silver; 6.5 Gold · teste de qualidade; 6.6 log e alerta · incidente |
 | 7 | 7.1 `select` · `withColumn`; 7.2 preguiçoso x ação · `groupBy`; 7.3 partição · *skew*; 7.4 *shuffle* · `join`; 7.5 *broadcast* · cache; 7.6 ler `explain` · Mega Evento 1; 7.7 escrita particionada · Mega Evento 2 |
+
+**Um conceito cobrado por desafio (aprovado em 2026-12-28).** O que mais aparecer no código já vem escrito e é explicado, sem valer erro nem Rank.
+
+**Conceitos de apoio:** aparecem numa roda de perguntas ou no código pronto, entram no Caderno e ganham 1 treino opcional. Não ganham painel próprio do Guia Mangá.
+
+| Conceito de apoio | Onde aparece | Treino |
+| :-- | :-- | :-- |
+| `None` | 2.1 B, na explicação | fim do Cap. 2 |
+| `with open` | 2.6, pergunta à Yara e código pronto | fim do Cap. 2 |
+| `LIMIT` · `IN` | 3.1 A · 3.2 A, código pronto | fim do Cap. 3 |
+| `SUM`, `AVG`, `MIN`, `MAX` | 3.3 B e 3.4 A, código pronto | fim do Cap. 3 |
+| `COUNT(DISTINCT)` | 3.4, pergunta à Íris | fim do Cap. 3 |
+| `UPDATE` e `DELETE` com `WHERE` | 3.7, pergunta à Íris | fim do Cap. 3 |
+| Transação (`BEGIN`, `COMMIT`, `ROLLBACK`) | 3.8, pergunta à Íris | fim do Cap. 3 |
+| `CREATE TABLE` e `INSERT` | 3.8 A, código pronto | fim do Cap. 3 |
+| `POST` | 5.5 A, código pronto | fim do Cap. 5 |
+
+O jogador pode pular a roda de perguntas. Por isso nenhum desafio depende dela: o Caderno libera o conceito no fim do episódio.
 
 ## 9. Formato de cada episódio
 Título · dia, hora e local · o que ele quer · **Abertura** · **Cenas** · **Desafio A e B** (o problema da história que cada um resolve) · **Escolhas** (2 a 3 principais; o diálogo completo chega a 5 a 7, mais as rodas de perguntas) · **NekoSlack** · **Tempo livre** (2 lugares) · **Falas-chave** · **Lembranças** · **Revisão da Lia** (onde cabe, ou "não cabe") · **Gancho**.
