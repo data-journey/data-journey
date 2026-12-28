@@ -7,4 +7,4 @@
 
 ## 2. Prova
 - [x] 2.1 Perguntar, voltar, salvar e carregar conferidos no jogo com eventos simulados; nenhum save automático (2026-12-28)
-- [ ] 2.2 Criador joga "Protótipo da roda" e aprova o ritmo (dono: criador)
+- [ ] 2.2 Criador joga "Protótipos > Roda de perguntas" e aprova o ritmo (dono: criador)

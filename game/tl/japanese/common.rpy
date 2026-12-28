@@ -658,3 +658,40 @@ translate japanese strings:
 
     old "Episódios"
     new "エピソード"
+
+    # game/screens — NekoSlack
+    old "#geral"
+    new "#general"
+
+    old "#dados-alertas"
+    new "#data-alerts"
+
+    old "#random-memes"
+    new "#random-memes"
+
+    old "#manutencao"
+    new "#maintenance"
+
+    old "Bento"
+    new "ベント"
+
+    old "Dora"
+    new "ドラ"
+
+    old "Jogador"
+    new "プレイヤー"
+
+    old "Alerta"
+    new "アラート"
+
+    old "Prédio"
+    new "ビル管理"
+
+    old "Manutenção"
+    new "設備管理"
+
+    old "Chamado"
+    new "チケット"
+
+    old "Responder:"
+    new "返信："

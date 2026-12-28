@@ -18,11 +18,14 @@ init -1 python:
             config.skipping = None
 
     def menu(items, **kwargs):
-        """Todo `menu:` do jogo passa por aqui: mostra as opções e registra a escolhida no Histórico."""
+        """Todo `menu:` do jogo passa por aqui: registra a escolhida e, com o chat aberto, responde por ele."""
+        if dj_chat_channel:
+            kwargs["screen"] = DJ_CHAT_REPLY_SCREEN
         chosen = renpy.display_menu(items, **kwargs)
         for caption, choice in items:
             if choice is not None and getattr(choice, "value", choice) == chosen:
                 dj_record_choice(caption)
+                dj_post_reply(caption, choice)
                 break
         return chosen
 

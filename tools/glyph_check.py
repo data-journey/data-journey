@@ -24,6 +24,10 @@ SCRIPT_GLOBS = ("game/*.rpy", "game/screens/*.rpy", "game/state/*.rpy", "game/ch
 TRANSLATION_GLOB = "game/tl/**/*.rpy"
 PYTHON_GLOBS = ("game/engines/screenplay/*.py", "game/engines/data/*.py")
 
+# Emoji só em mensagem do NekoSlack; a lista é a de openspec/specs/ui-ux-wireframes/spec.md.
+CHAT_LINE_PATTERN = re.compile(r'^\s*chat_\w+ "')
+CHAT_EMOJI = frozenset("⏳🌇🌟🌱🌳🌴🌷🍿🎁🎂🎈🎉🏆🏊🐱👀👋👏💛💪💾📅📈📞🖊😄😅😱🙂🚀🥳🥹🦉🦵🧼🪑")
+
 STRING_PATTERN = re.compile(r'"((?:[^"\\]|\\.)*)"')
 TRANSLATED_PATTERN = re.compile(r'^\s*new\s+"((?:[^"\\]|\\.)*)"')
 INLINE_CODE_PATTERN = re.compile(r"`([^`]+)`")
@@ -44,7 +48,10 @@ def script_texts(text):
         if line.lstrip().startswith(COMMENT_MARK):
             continue
         font = MONO_FONT if MONO_MARK in line else MAIN_FONT
-        pairs += [(font, literal) for literal in STRING_PATTERN.findall(line)]
+        literals = STRING_PATTERN.findall(line)
+        if CHAT_LINE_PATTERN.match(line):
+            literals = ["".join(char for char in literal if char not in CHAT_EMOJI) for literal in literals]
+        pairs += [(font, literal) for literal in literals]
     return pairs
 
 

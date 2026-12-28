@@ -33,7 +33,7 @@ core/          contratos (ChallengeDefinition, ChallengeResult), BaseChallengeEn
                ChallengeSessionBase, Walkthrough, mentoras e expressões
 data/          os 5 datasets canônicos de Starlight Chronicles + glossário do Caderno
 progression/   services/ (mastery, rewards, bond, training) + roles.py (cargos)
-story/         peças da conversa entre os desafios (roda de perguntas, episódios e páginas de save)
+story/         peças da conversa entre os desafios (roda de perguntas, chat, episódios e páginas de save)
 challenges/    1 pasta por tipo de desafio (rules → content → variant → engine → session)
                + shared/ (peças comuns) + training_extras/ (desafios só do modo treino)
 screenplay/    o roteiro: todas as falas dos desafios, 1 arquivo por capítulo

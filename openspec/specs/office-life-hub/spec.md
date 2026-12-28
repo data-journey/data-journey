@@ -29,7 +29,10 @@ O jogo DEVE incluir um chat corporativo fictício (**NekoSlack**) em tela própr
 - **`#geral`:** anúncios do CEO/PM, contagem regressiva do Mega Evento e pedidos de negócio muitas vezes vagos ou engraçados que originam os desafios;
 - **`#dados-alertas`:** alertas automáticos de queda de servidor, anomalias de gemas, falhas de API e pipelines quebrados;
 - **`#random-memes`:** humor *slice-of-life*, memes da Lia sobre café/gacha e reações secas da Yara;
+- **`#manutencao`:** chamados do prédio e da sala de servidores;
 - **`Mensagens Diretas (DMs)`:** convites para almoço/estudo, dicas extras e gatilhos de *Bond Events* com as personagens.
+
+A janela ocupa a direita da tela, e a cena continua com a mentora à esquerda. Resposta que é ação ("Virar o celular") não vira mensagem. Reações (o gatinho da Lia, o ponto da Yara) ficam na narração. Uso no capítulo: `docs/capitulos.md`.
 
 #### Scenario: Pedido real de negócio chegando pelo NekoSlack
 - **GIVEN** que inicia um novo episódio a partir do Arco 1

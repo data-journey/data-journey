@@ -116,6 +116,7 @@ define DJ_DANGER_HOVER = "#991B1B"
 
 ## Barras, Véus e Translucidez
 define DJ_BAR_TRACK_LIGHT = "#E5DCCB"
+define DJ_TRANSPARENT = "#0000"
 define DJ_SCRIM = "#0F172AE8"
 define DJ_SCRIM_SOFT = "#0F172ACC"
 define DJ_SCRIM_STRONG = "#0F172AF2"

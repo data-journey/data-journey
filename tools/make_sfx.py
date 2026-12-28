@@ -98,6 +98,14 @@ SOUND_EFFECTS: dict[str, SoundEffect] = {
         ),
         peak=0.40,
     ),
+    # Duas notas curtas e redondas, bem mais discretas que o alerta: chegou mensagem no NekoSlack.
+    "chat_message": SoundEffect(
+        (
+            Note(0.00, 0.16, 698.46, decay=14.0, timbre=PURE),
+            Note(0.09, 0.26, 1046.50, decay=12.0, timbre=PURE),
+        ),
+        peak=0.25,
+    ),
 }
 
 

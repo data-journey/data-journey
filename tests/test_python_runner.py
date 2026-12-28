@@ -207,11 +207,13 @@ class BrakeTests(RunnerTestCase):
         for use in ("print(values)", "text = str(values)", 'text = f"{values}"', "print(1, end=values)"):
             with self.subTest(use=use):
                 self.assert_stops(grow + use, ErrorKind.TOO_BIG, 5)
-        self.assert_stops(
-            "x = [0] * 100\nvalues = []\nfor i in range(20000):\n    values.append(x)\ntotal = sum(values, [])",
-            ErrorKind.TOO_BIG,
-            5,
-        )
+        # Leva quase 1 s: sem afastar o relógio, um computador ocupado para antes pelo tempo.
+        with mock.patch("engines.python_runner.limits.MAX_SECONDS", 60.0):
+            self.assert_stops(
+                "x = [0] * 100\nvalues = []\nfor i in range(20000):\n    values.append(x)\ntotal = sum(values, [])",
+                ErrorKind.TOO_BIG,
+                5,
+            )
 
     def test_correct_long_loops_are_not_accused(self):
         self.assert_prints("a = []\nfor i in range(8000):\n    a += [i]\nprint(len(a))", "8000")

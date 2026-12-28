@@ -1,5 +1,6 @@
 """Todo caractere do jogo existe na fonte que o desenha (G3A-Q1). Sem `fonttools`, a parte das fontes é pulada."""
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -9,6 +10,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from glyph_check import (
+    CHAT_EMOJI,
     FONT_FILES,
     MAIN_FONT,
     MONO_FONT,
@@ -41,6 +43,15 @@ class TestTextCollection(unittest.TestCase):
     def test_script_line_font_decides_the_family(self):
         text = 'text "►" size 20\ntext "✎" font DJ_MONO_FONT size 20\n## text "▾"\n'
         self.assertEqual(script_texts(text), [(MAIN_FONT, "►"), (MONO_FONT, "✎")])
+
+    def test_emoji_is_accepted_only_in_chat_messages(self):
+        text = 'chat_bento "Oi 🎉"\nlia "Oi 🎉"\nchat_bento "Oi 🍕"\n'
+        self.assertEqual(script_texts(text), [(MAIN_FONT, "Oi "), (MAIN_FONT, "Oi 🎉"), (MAIN_FONT, "Oi 🍕")])
+
+    def test_emoji_list_matches_the_spec(self):
+        spec = (REPO_ROOT / "openspec/specs/ui-ux-wireframes/spec.md").read_text(encoding="utf-8")
+        listed = re.search(r"fonte de emoji do Ren'Py: ([^.]+)\.", spec).group(1).split()
+        self.assertEqual(CHAT_EMOJI, set("".join(listed)))
 
     def test_only_the_translated_side_counts(self):
         self.assertEqual(translation_texts('    old "a"\n    new "b"\n'), [(MAIN_FONT, "b")])

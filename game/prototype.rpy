@@ -1,6 +1,18 @@
 ## Atalho do menu principal para o protótipo do editor digitado. Só com `config.developer`, fora do pacote.
 ## Sai quando o episódio 1.1 entrar em game/chapters/. Spec: openspec/changes/add-typed-editor-prototype/
 
+label dj_prototypes:
+    scene bg pixelneko_lobby
+    menu:
+        "Desafio 1.1 A (digitar código)":
+            jump dj_prototype_greeting
+        "Roda de perguntas":
+            jump dj_prototype_questions
+        "NekoSlack":
+            jump dj_prototype_chat
+        "Episódios de teste 1.1 e 1.2":
+            jump ch01_ep1
+
 label dj_prototype_greeting:
     scene bg pixelneko_data_room
     $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
@@ -116,4 +128,54 @@ label ch01_ep2:
     call dj_run_episode_opening("ch01_ep2") from after_ch01_ep2
     scene bg pixelneko_data_room
     "Episódio de teste 1.2. Fim por aqui: abra Carregar, página Episódios."
+    return
+
+## Conversas do 1.1 e do 1.4 (e a ação do 1.5) no NekoSlack, com o texto de story-script/dialogue/.
+label dj_prototype_chat:
+    scene bg pixelneko_lobby
+    $ quick_menu = True
+    $ show_vn_hud = True
+    show lia neutral at left
+    "O NekoSlack apita. Minha conta de visitante sumiu. No lugar dela tem um nome. O meu."
+    $ dj_open_chat("general")
+    chat_bento "Temos gente nova! 🎉 Bem-vindo, VISITOR! 🚀"
+    menu:
+        "Oi! É [player_name]. Consertei hoje cedo.":
+            chat_bento "Adorei! Que nome diferente era aquele! 😄"
+            show lia grin
+            lia "Ele quis dizer 'bem-vindo'. Eu acho."
+        "Obrigado! Feliz de estar aqui!":
+            chat_bento "A gente também, VISITOR! 💛"
+            show lia neutral
+            lia "Ele digita com o polegar e com o coração. Com o olho, nunca."
+        "Obrigado! Ass.: ex-VISITOR":
+            "A Lia reage com um gatinho. A Yara reage com um ponto."
+            mc "Dá pra reagir com um ponto?"
+            show lia neutral
+            lia "Só ela consegue."
+    $ dj_open_chat("general")
+    chat_lia "gente, chegaram duzentas respostas da campanha antiga"
+    chat_gamer "eu só fui dormir"
+    chat_gamer "EU TAVA NO DENTISTA"
+    chat_gamer "eu só fui dormir (2)"
+    menu:
+        "Bom dia! O erro foi nosso.":
+            chat_gamer "que educado. ja posso voltar a dormir?"
+            chat_lia "ele pediu autorização!! alguém autoriza"
+        "O sistema exagerou. A gente conversou com ele.":
+            chat_gamer "e ele falou o que?"
+            chat_yara "Que vai pensar antes."
+        "Eu também recebi. Doeu aqui também.":
+            chat_gamer "tmj irmao. forca"
+            chat_bento "Quem mandou o estagiário embora?! 😱"
+            chat_yara "Ele mesmo."
+    $ dj_open_chat("dora")
+    chat_dora "Amei! Dá pra ser menos retângulo?"
+    menu:
+        "Posso arredondar os cantos.":
+            chat_dora "Isso! Um retângulo que perdoou alguém 💛"
+        "Mandar uma foto do gato de papelão." (is_action=True):
+            chat_dora "ISSO. ERA ISSO."
+    $ dj_close_chat()
+    "Fim do protótipo. Abra o Histórico: a conversa está lá."
     return

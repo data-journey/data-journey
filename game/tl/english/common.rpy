@@ -658,3 +658,40 @@ translate english strings:
 
     old "Episódios"
     new "Episodes"
+
+    # game/screens — NekoSlack
+    old "#geral"
+    new "#general"
+
+    old "#dados-alertas"
+    new "#data-alerts"
+
+    old "#random-memes"
+    new "#random-memes"
+
+    old "#manutencao"
+    new "#maintenance"
+
+    old "Bento"
+    new "Bento"
+
+    old "Dora"
+    new "Dora"
+
+    old "Jogador"
+    new "Player"
+
+    old "Alerta"
+    new "Alert"
+
+    old "Prédio"
+    new "Building"
+
+    old "Manutenção"
+    new "Maintenance"
+
+    old "Chamado"
+    new "Ticket"
+
+    old "Responder:"
+    new "Reply:"

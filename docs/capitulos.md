@@ -66,6 +66,21 @@ O número, a semana, o dia e o título ficam em `game/engines/screenplay/episode
 próximo. O card final recebe como último argumento o label do capítulo seguinte: o botão "Continuar" só aparece se esse
 label existir.
 
+Conversa no NekoSlack (a cena continua ao lado da janela, então quem fala em voz alta fica `at left`):
+
+```renpy
+    $ dj_open_chat("general")                     # canal, ou o id de uma pessoa para mensagem direta
+    chat_bento "Temos gente nova! 🎉"
+    menu:                                         # com o chat aberto, as opções são respostas
+        "Obrigado! Feliz de estar aqui!":
+            chat_bento "A gente também! 💛"
+        "Virar o celular pra baixo." (is_action=True):   # o que ele faz, em vez de escrever
+            "A tela encosta na madeira."
+    $ dj_close_chat()
+```
+
+Canais, pessoas e `chat_<nome>` ficam em `game/screens/dj_nekoslack.rpy`. Emoji só ali e só da lista fechada.
+
 Roda de perguntas (o jogador pergunta quanto quiser e sai quando quiser):
 
 ```renpy

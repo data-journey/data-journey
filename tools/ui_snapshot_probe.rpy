@@ -21,7 +21,7 @@ init 999 python:
     DJ_SNAPSHOT_DIR = os.environ["DJ_SNAPSHOT_DIR"]
     DJ_SNAPSHOT_LANGUAGE = os.environ["DJ_SNAPSHOT_LANGUAGE"] or None
     ## Tempo para a tela terminar de entrar (dj_toast_fade leva 0,22 s)
-    DJ_SNAPSHOT_SETTLE_SECONDS = 0.5
+    DJ_SNAPSHOT_SETTLE_SECONDS = 0.3
 
     ## Condição da regra 2 em cada filtro: a única parte que muda entre a história e o treino
     DJ_KEEP_CONDITIONS = {CH00_CHALLENGE_ID: COND_R_OR_SR, CHALLENGE_ID_EXTRA_EVENT_FILTER: COND_SR}
@@ -36,7 +36,6 @@ init 999 python:
     class DJSnapshotLine(object):
         """Uma fala do histórico, só com o que a tela lê."""
         kind = "adv"
-
 
         def __init__(self, who, what):
             self.who = who
@@ -198,6 +197,14 @@ label dj_snapshots:
     $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar")
     $ dj_questions_asked = {"dj_prototype_lia_wheel": ["python"]}
     $ dj_shoot_screen("82_roda_com_marca", "dj_question_wheel", wheel_name="dj_prototype_lia_wheel", exit_caption="Vamos digitar", hidden_ids=("ctrl_v",))
+    python:
+        dj_chat_channel = "general"
+        for dj_member, dj_text in (("bento", "Temos gente nova! 🎉 Bem-vindo, VISITOR! 🚀"), ("me", "Obrigado! Ass.: ex-VISITOR"), ("gamer", "eu só fui dormir"), ("gamer", "EU TAVA NO DENTISTA")):
+            dj_post_message(dj_member, dj_text)
+        renpy.show_screen("dj_chat")
+        dj_shoot_screen("85_chat_mensagem", "dj_chat_line", who="Bento", what="Temos gente nova!")
+        dj_shoot_screen("86_chat_resposta", "dj_chat_reply", items=[DJSnapshotChoice(text) for text in ("Bom dia! O erro foi nosso.", "O sistema exagerou. A gente conversou com ele.", "Eu também recebi. Doeu aqui também.")])
+        dj_close_chat()
     $ dj_shoot_screen("83_abertura_episodio", "dj_episode_opening", episode_id="ch01_ep8")
     $ dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL)
 

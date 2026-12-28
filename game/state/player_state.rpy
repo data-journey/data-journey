@@ -57,6 +57,10 @@ default dj_run_id = ""
 ## Perguntas já feitas em cada roda: {nome da roda: [ids]} (game/screens/dj_question_wheel.rpy)
 default dj_questions_asked = {}
 
+## Conversa aberta no NekoSlack: canal ou pessoa ("" = fechado) e mensagens (game/screens/dj_nekoslack.rpy)
+default dj_chat_channel = ""
+default dj_chat_messages = []
+
 ## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
 default dj_bgm_silenced = False
 

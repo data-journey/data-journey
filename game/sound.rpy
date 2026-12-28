@@ -16,6 +16,7 @@ define DJ_SFX_PASS = "audio/sfx/pass.ogg"
 define DJ_SFX_FAIL = "audio/sfx/fail.ogg"
 define DJ_SFX_ALERT = "audio/sfx/alert.ogg"
 define DJ_SFX_AFFINITY = "audio/sfx/affinity.ogg"
+define DJ_SFX_CHAT = "audio/sfx/chat_message.ogg"
 
 ## Volume da música na primeira vez que o jogo abre: abaixo dos efeitos, para não brigar com a leitura.
 ## O controle é em decibéis: 0.75 toca a cerca de um terço da força do arquivo.
