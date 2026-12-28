@@ -122,6 +122,12 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - **Arco 0 (Algoritmos / Capítulo 0):** montador visual de regras clicáveis (`IF / ELSE` sobre campos como `rarity` -> `"LOCK_SSR"`, `"KEEP"`, `"SELL"`), permitindo que iniciantes absolutos validem lógica passo a passo antes de digitar código.
 - **Arco 1+ (Python):** utilizar o interpretador Python 3 embutido no Ren'Py para executar código digitado pelo jogador contra casos de teste ocultos e visíveis, utilizando validação via AST e ambiente restrito para impedir operações destrutivas no sistema de arquivos do jogador.
 
+**Executor do código digitado (`engines/python_runner/`, 2026-12-28):** o código roda no Python embutido, depois de passar por uma lista do que é permitido (`syntax_rules.py`).
+- Sem `import`, disco, rede ou nome interno do Python (`__x__`). Fora da lista, o código nem começa a rodar.
+- Laços e funções contam passos, e um relógio de 1 s é a segunda trava. Valor grande demais também para o código.
+- `run_code` nunca levanta erro por culpa do jogador: devolve o que foi impresso, as variáveis simples e o erro com a linha. A frase do erro fica em `screenplay/python_errors.py`, nos 3 idiomas.
+- Comando de capítulo novo entra na lista junto com o teste dele.
+
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
 - No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.

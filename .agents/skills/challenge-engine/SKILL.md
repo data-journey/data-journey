@@ -39,6 +39,7 @@ Sem esses 5 itens aprovados pelo criador, não implemente.
 | Fluxo da tela (Testar → Entregar, dicas, edição pendente, payload) | `ChallengeSessionBase` — a Session do desafio herda e só implementa `current_submission`, `_restore_starter_draft`, `_is_draft_valid` e as ações de edição | `game/engines/core/session_base.py`, `run_state.py` |
 | Código editado linha a linha (seletor, cursor, linhas editadas) | `CodeEditorSession`: a Session implementa `code_lines`, `line_options` e `_apply_option`; na tela, `use dj_ide_window(...)` com as colunas do terminal no bloco | `game/engines/core/code_editor.py`, `game/screens/dj_ide_window.rpy` |
 | Card da mentora (fala, tom, tremida, motivo do Entregar travado) | `session.mentor_panel` (`MentorPanel`: `content`, `tone`, `should_shake`, `completion_blocker`); erro que treme vai em `shake_error_codes` | `game/engines/core/mentor_panel.py` |
+| Rodar Python digitado pelo jogador (Cap. 1 em diante) | `run_code(source)` → `RunOutcome` (`output`, `variables`, `error`); frase do erro nos 3 idiomas em `describe_error(error, language)`. Comando novo entra na lista de `syntax_rules.py`, com teste | `game/engines/python_runner/`, `game/engines/screenplay/python_errors.py` |
 | Tabela de resultado (linhas, contador, animação) | `session.results` (`ResultTable`: `rows`, `passed_count`, `case_count`, `row_anim`) | `game/engines/core/result_table.py` |
 | Rótulos curtos da tela ("dentro do for", nome do caso, motivo do bloqueio) | `POSITION_LABELS`, `ENTERED_LABELS`, `CASE_LABELS`, `BLOCKER_*` | `game/engines/screenplay/ui_labels.py` |
 | Medidas do editor (altura da linha, onde o seletor abre) | `resolve_editor_metrics`, `resolve_picker_top` | `game/engines/core/editor_layout.py` |
@@ -73,6 +74,8 @@ game/engines/
                  na Session (Walkthrough, MentorPanel, ResultTable), mentoras
   data/          datasets canônicos e glossário (catálogo)
   manga_guide/   ViewModel da tela do Guia Mangá (MangaDeckSession)
+  python_runner/ executor seguro do Python digitado: syntax_rules (o que é permitido), instrument (freios no
+                 código), limits, operations, errors e runner (`run_code`)
   progression/
     services/      1 serviço por responsabilidade: mastery.py (Rank S/A/B e teto), rewards.py (divisão
                    entre mentoras), bond.py (vínculo 0–5 e Bond Events), training.py (modo treino)

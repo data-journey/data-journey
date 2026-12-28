@@ -21,7 +21,7 @@
 
 ## 2. Depois das decisões
 - [ ] D1 Doc-Sync nos specs vigentes listados na proposta (dono: agente)
-- [ ] D2 Mudança própria para o protótipo do editor digitado (dono: agente)
+- [x] D2 Mudança própria para o protótipo do editor digitado: `openspec/changes/add-typed-editor-prototype/` (2026-12-28)
 - [ ] D3 Beat sheet do episódio 1.1, com escolhas, afinidade e retornos (dono: agente, com OK do criador)
 - [ ] D4 Mudança própria para a área de Estudos (dono: agente)
 - [ ] D5 Mudança própria para a Revisão-relâmpago da Lia: serviço de sorteio, perguntas dos 3 conceitos do Cap. 0, tela e testes (dono: agente)
