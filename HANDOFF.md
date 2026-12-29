@@ -1,6 +1,6 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2026-12-28 · **Branch:** `feat/editor-digitado` (PR para `develop` pedido pelo criador) · **Fase:** Vertical Slice; Capítulo 1 com 6 dos 9 episódios montados
+**Atualizado em:** 2026-12-28 · **Branch:** `develop` (a `feat/editor-digitado` entrou por PR) · **Fase:** Vertical Slice; Capítulo 1 com 6 dos 9 episódios montados
 
 ## Comece por aqui
 Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo 1."**
@@ -32,7 +32,6 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - [ ] Testar o Cap. 0 com 5 iniciantes, e o desafio 1.1 A com 2
 - [ ] Confirmar P4 (a Lia conduz a Semana 1), G1b, G5b e G5c
 - [ ] Aprovar a primeira imagem da Íris e da Maya
-- [ ] Autorizar push e PR desta branch para `develop`
 
 ## Perguntas abertas para o criador
 1. Dividir `screenplay/chapter_01.py` por episódio antes do 1.7? Recomendo sim. Muda a regra "1 arquivo por capítulo" do `AGENTS.md`.
