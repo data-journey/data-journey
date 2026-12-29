@@ -24,14 +24,15 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - **Bond Events:** o da Lia (Rank 1) está no jogo. Falta o da Yara, com convite a partir do 1.9.
 - **Revisão de 2026-12-28:** `python-senior-reviewer` e `game-process-auditor` passaram por 1.1 a 1.6. Corrigido: código lento que congelava o jogo por até 4 s, 8 diagnósticos que acusavam o erro errado, Rank S por descer a lista de blocos (limite de 3 para 2 e posições variadas), relógio do 1.1, 4 falhas de continuidade, licença dos glossários e classes de save sem teste.
 - **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
-- **Provisório:** quase toda a arte do Cap. 1, e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
+- **Provisório:** cenários/painéis do Cap. 1, 16 expressões restantes de sprite (ver abaixo) e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
+- **Sprites (2026-12-29):** todas as 5 imagens-mestre prontas em `tools/masters/` (`yara`, `lia`, `dalva`, `iris`, `maya`) + 11 sprites novos no jogo (`dalva_neutral/grin/stern`, `iris_neutral/happy/sad`, `maya_neutral`, `lia_blush/sad`, `yara_sad`, `visitor_back`) e todos os 27 caminhos declarados em `game/images/placeholders.rpy`. Faltam 16 expressões (pausadas por cota de imagem): `dalva_quiet`; `iris_explaining`, `iris_panic`, `iris_blush`; `maya_explaining`, `maya_happy`, `maya_shock`, `maya_blush`, `maya_sad`; e o conjunto `yara_nophones_*` (7).
 
 ## Com o criador
 - [ ] Jogar 1.1 a 1.6 pelo menu "Protótipos", marcar o tempo e aprovar
 - [ ] Ler o texto do Bond Event da Lia: `openspec/specs/story-script/dialogue/bond-lia-1.md`
 - [ ] Testar o Cap. 0 com 5 iniciantes, e o desafio 1.1 A com 2
 - [ ] Confirmar P4 (a Lia conduz a Semana 1), G1b, G5b e G5c
-- [ ] Aprovar a primeira imagem da Íris e da Maya
+- [ ] Aprovar as imagens-mestre geradas da Dalva (`tools/masters/dalva_master.jpg`), Íris (`tools/masters/iris_master.jpg`) e Maya (`tools/masters/maya_master.jpg`) e gerar as 16 expressões restantes quando a cota de imagem zerar
 
 ## Perguntas abertas para o criador
 1. Dividir `screenplay/chapter_01.py` por episódio antes do 1.7? Recomendo sim. Muda a regra "1 arquivo por capítulo" do `AGENTS.md`.

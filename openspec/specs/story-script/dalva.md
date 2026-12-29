@@ -84,4 +84,4 @@ Em qualquer valor preenchido, o gancho do 1.9 ganha 1 caixa: "(Uma eu sei. Ela m
 
 ## 7. O que ainda falta
 - Escrever as manhãs dos Caps. 2 a 7, com 1 cena por manhã em que o mapa abre.
-- Desenhar o retrato (brief com o `concept-artist`).
+- Retrato: `tools/masters/dalva_master.jpg`, `dalva_neutral`, `dalva_grin` e `dalva_stern` já estão no jogo (2026-12-29); falta gerar apenas `dalva_quiet` (prompt na ficha da Dalva em [assets.md](assets.md#dalva)).

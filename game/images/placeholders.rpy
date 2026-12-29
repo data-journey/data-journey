@@ -247,6 +247,97 @@ image yara happy = dj_asset(
     ),
 )
 
+image yara sad = dj_asset(
+    "images/characters/yara_sad.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_NEUTRAL),
+        (44, 60), Text("YARA\n(sad)", size=42, color=DJ_CYAN, substitute=False),
+        (44, 190), Text("Cansada, sem armadura\nmão no fone", size=24, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+## Sprites Yara sem fone (Cap. 6.6+, 7 expressões) -----------------------------
+
+image yara nophones neutral = dj_asset(
+    "images/characters/yara_nophones_neutral.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PINK),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_NEUTRAL),
+        (44, 60), Text("YARA (sem fone)\n(neutral)", size=38, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+image yara nophones smug = dj_asset(
+    "images/characters/yara_nophones_smug.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PINK),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_SMUG),
+        (44, 60), Text("YARA (sem fone)\n(smug)", size=38, color=DJ_GOLD, substitute=False),
+    ),
+)
+
+image yara nophones blush = dj_asset(
+    "images/characters/yara_nophones_blush.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PINK),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_BLUSH),
+        (44, 60), Text("YARA (sem fone)\n(blush)", size=38, color=DJ_PINK, substitute=False),
+    ),
+)
+
+image yara nophones shock = dj_asset(
+    "images/characters/yara_nophones_shock.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_FAIL),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_SHOCK),
+        (44, 60), Text("YARA (sem fone)\n(shock)", size=38, color=DJ_FAIL, substitute=False),
+    ),
+)
+
+image yara nophones explaining = dj_asset(
+    "images/characters/yara_nophones_explaining.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_EXPLAINING),
+        (44, 60), Text("YARA (sem fone)\n(explaining)", size=38, color=DJ_CYAN, substitute=False),
+    ),
+)
+
+image yara nophones happy = dj_asset(
+    "images/characters/yara_nophones_happy.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PASS),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_HAPPY),
+        (44, 60), Text("YARA (sem fone)\n(happy)", size=38, color=DJ_PASS, substitute=False),
+    ),
+)
+
+image yara nophones sad = dj_asset(
+    "images/characters/yara_nophones_sad.png",
+    Composite(
+        (540, 950),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_YARA_NEUTRAL),
+        (44, 60), Text("YARA (sem fone)\n(sad)", size=38, color=DJ_CYAN, substitute=False),
+    ),
+)
+
 ## Sprites Lia (5 expressões MVP) ----------------------------------------------
 
 image lia neutral = dj_asset(
@@ -306,6 +397,177 @@ image lia explaining = dj_asset(
         (20, 20), Solid(DJ_PLACEHOLDER_LIA_EXPLAINING),
         (44, 60), Text("LIA\n(explaining)", size=42, color=DJ_CYAN, substitute=False),
         (44, 190), Text("Analogia de RPG\nGuia Mangá", size=24, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+image lia blush = dj_asset(
+    "images/characters/lia_blush.png",
+    Composite(
+        (520, 920),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PINK),
+        (20, 20), Solid(DJ_PLACEHOLDER_LIA_NEUTRAL),
+        (44, 60), Text("LIA\n(blush)", size=42, color=DJ_PINK, substitute=False),
+    ),
+)
+
+image lia sad = dj_asset(
+    "images/characters/lia_sad.png",
+    Composite(
+        (520, 920),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_LIA_NEUTRAL),
+        (44, 60), Text("LIA\n(sad)", size=42, color=DJ_CYAN, substitute=False),
+    ),
+)
+
+## Sprites Íris (6 expressões, Cap. 3+) ----------------------------------------
+
+image iris neutral = dj_asset(
+    "images/characters/iris_neutral.png",
+    Composite(
+        (500, 880),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_GOLD),
+        (20, 20), Solid(DJ_PLACEHOLDER_IRIS),
+        (44, 60), Text("ÍRIS\n(neutral)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+image iris explaining = dj_asset(
+    "images/characters/iris_explaining.png",
+    Composite(
+        (500, 880),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_GOLD),
+        (20, 20), Solid(DJ_PLACEHOLDER_IRIS),
+        (44, 60), Text("ÍRIS\n(explaining)", size=42, color=DJ_CYAN, substitute=False),
+    ),
+)
+
+image iris happy = dj_asset(
+    "images/characters/iris_happy.png",
+    Composite(
+        (500, 880),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_GOLD),
+        (20, 20), Solid(DJ_PLACEHOLDER_IRIS),
+        (44, 60), Text("ÍRIS\n(happy)", size=42, color=DJ_PASS, substitute=False),
+    ),
+)
+
+image iris panic = dj_asset(
+    "images/characters/iris_panic.png",
+    Composite(
+        (500, 880),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_FAIL),
+        (20, 20), Solid(DJ_PLACEHOLDER_IRIS),
+        (44, 60), Text("ÍRIS\n(panic)", size=42, color=DJ_FAIL, substitute=False),
+    ),
+)
+
+image iris blush = dj_asset(
+    "images/characters/iris_blush.png",
+    Composite(
+        (500, 880),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PINK),
+        (20, 20), Solid(DJ_PLACEHOLDER_IRIS),
+        (44, 60), Text("ÍRIS\n(blush)", size=42, color=DJ_PINK, substitute=False),
+    ),
+)
+
+image iris sad = dj_asset(
+    "images/characters/iris_sad.png",
+    Composite(
+        (500, 880),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_GOLD),
+        (20, 20), Solid(DJ_PLACEHOLDER_IRIS),
+        (44, 60), Text("ÍRIS\n(sad)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+## Sprites Maya (6 expressões, Cap. 4+) ----------------------------------------
+
+image maya neutral = dj_asset(
+    "images/characters/maya_neutral.png",
+    Composite(
+        (560, 980),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_MAYA),
+        (44, 60), Text("MAYA\n(neutral)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+image maya explaining = dj_asset(
+    "images/characters/maya_explaining.png",
+    Composite(
+        (560, 980),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_MAYA),
+        (44, 60), Text("MAYA\n(explaining)", size=42, color=DJ_CYAN, substitute=False),
+    ),
+)
+
+image maya happy = dj_asset(
+    "images/characters/maya_happy.png",
+    Composite(
+        (560, 980),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PASS),
+        (20, 20), Solid(DJ_PLACEHOLDER_MAYA),
+        (44, 60), Text("MAYA\n(happy)", size=42, color=DJ_PASS, substitute=False),
+    ),
+)
+
+image maya shock = dj_asset(
+    "images/characters/maya_shock.png",
+    Composite(
+        (560, 980),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_FAIL),
+        (20, 20), Solid(DJ_PLACEHOLDER_MAYA),
+        (44, 60), Text("MAYA\n(shock)", size=42, color=DJ_FAIL, substitute=False),
+    ),
+)
+
+image maya blush = dj_asset(
+    "images/characters/maya_blush.png",
+    Composite(
+        (560, 980),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_PINK),
+        (20, 20), Solid(DJ_PLACEHOLDER_MAYA),
+        (44, 60), Text("MAYA\n(blush)", size=42, color=DJ_PINK, substitute=False),
+    ),
+)
+
+image maya sad = dj_asset(
+    "images/characters/maya_sad.png",
+    Composite(
+        (560, 980),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_MAYA),
+        (44, 60), Text("MAYA\n(sad)", size=42, color=DJ_PAPER, substitute=False),
+    ),
+)
+
+## Visitante de costas (Finais) ------------------------------------------------
+
+image visitor back = dj_asset(
+    "images/characters/visitor_back.png",
+    Composite(
+        (520, 920),
+        (0, 0), Solid(DJ_INK_GLASS),
+        (12, 12), Solid(DJ_CYAN),
+        (20, 20), Solid(DJ_PLACEHOLDER_VISITOR),
+        (44, 60), Text("VISITANTE\n(de costas)", size=42, color=DJ_PAPER, substitute=False),
     ),
 )
 
