@@ -152,8 +152,8 @@
 
 - narrator "O vento cansa. Fica aquele silêncio de festa depois que alguém derruba a mesa."
 - narrator "Levanto duas fichas, uma em cada mão, pra devolver no lugar certo."
-- tela `{"name": "StarLuna_01", "level": 1, "matches": "0"}`
-- tela `{"name": "StarLuna_02", "level": 1, "matches": "0"}`
+- tela `{"name": "StarLuna_01", "level": 1, "matches": 0}`
+- tela `{"name": "StarLuna_02", "level": 1, "matches": 0}`
 - narrator "Troco de mão. Troco de novo.{w=0.4} Se não fosse o número, agora ninguém no mundo saberia quem é quem."
 
 ### RESPONDER · Diante das gêmeas

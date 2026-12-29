@@ -887,3 +887,91 @@ image manga ch01_p40_append = dj_asset(
         (60, 180), Text("len(guests)", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch01_p41_dict = dj_asset(
+    "images/manga_panels/ch01_p41_dict.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DICIONÁRIO 1/4: GAVETA COM ETIQUETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('{{"name": "Mia"}', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p42_dict = dj_asset(
+    "images/manga_panels/ch01_p42_dict.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DICIONÁRIO 2/4: OS DOIS-PONTOS SEPARAM", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('"age": 3, "toys": 5', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p43_dict = dj_asset(
+    "images/manga_panels/ch01_p43_dict.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DICIONÁRIO 3/4: CHAMA PELO NOME", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('cat["toys"]', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p44_dict = dj_asset(
+    "images/manga_panels/ch01_p44_dict.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DICIONÁRIO 4/4: NÚMERO NÃO ABRE GAVETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('cat[2]  # KeyError: 2', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p45_list_of_dicts = dj_asset(
+    "images/manga_panels/ch01_p45_list_of_dicts.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA DE DICIONÁRIOS 1/4: UMA PILHA DE FICHAS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('cats = [{{"name": "Mia"}, {{"name": "Leo"}]', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p46_list_of_dicts = dj_asset(
+    "images/manga_panels/ch01_p46_list_of_dicts.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA DE DICIONÁRIOS 2/4: O FOR VIRA A FICHA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('for cat in cats:', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p47_list_of_dicts = dj_asset(
+    "images/manga_panels/ch01_p47_list_of_dicts.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA DE DICIONÁRIOS 3/4: SEMPRE A MESMA GAVETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('    total = total + cat["toys"]', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p48_list_of_dicts = dj_asset(
+    "images/manga_panels/ch01_p48_list_of_dicts.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA DE DICIONÁRIOS 4/4: LADO A LADO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('Mia_01, Mia_02, Mia_03', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

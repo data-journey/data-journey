@@ -24,6 +24,8 @@ from engines.challenges.loop_sum.rules import (
     ENTERED_YES,
 )
 from engines.challenges.party_list.rules import CASE_EVERYONE, CASE_FIVE_ACCOUNTS, CASE_NOBODY
+from engines.challenges.player_card.rules import CASE_KIKO, CASE_TWIN, CASE_ZECA
+from engines.challenges.player_stack.rules import CASE_RANKING, CASE_TERRACE, CASE_TWINS
 from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_TWO_DAYS
 from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
 from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
@@ -143,6 +145,17 @@ PARTY_LIST_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_EVERYONE: line(pt_br="todos", en="everyone", ja="全員"),
     CASE_NOBODY: line(pt_br="ninguém", en="nobody", ja="だれも"),
 }
+# Player-card and player-stack challenges: the cards under test ---------------------------
+PLAYER_CARD_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_KIKO: line(pt_br="ficha do Kiko", en="Kiko's card", ja="Kikoのカード"),
+    CASE_ZECA: line(pt_br="ficha do Zeca", en="Zeca's card", ja="Zecaのカード"),
+    CASE_TWIN: line(pt_br="gêmea", en="twin", ja="ふたご"),
+}
+PLAYER_STACK_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_TERRACE: line(pt_br="terraço", en="rooftop", ja="屋上"),
+    CASE_TWINS: line(pt_br="gêmeas", en="twins", ja="ふたご"),
+    CASE_RANKING: line(pt_br="pilha do ranking", en="ranking stack", ja="ランキングの山"),
+}
 # Block picker: a line that starts blank shows this instead of nothing.
 BLANK_LINE_LABEL = line(pt_br="(em branco)", en="(blank)", ja="（空白）")
 
@@ -219,6 +232,16 @@ PARTY_LIST_EXPECTED = line(
     pt_br="Quantas contas jogaram e a lista delas, sem nenhum 0: `3 played: [3, 12, 1]`.",
     en="How many accounts played and their list, with no 0: `3 played: [3, 12, 1]`.",
     ja="遊んだアカウントの数と、0のないリスト。`3 played: [3, 12, 1]`。",
+)
+PLAYER_CARD_EXPECTED = line(
+    pt_br="As partidas de cada ficha, lidas pela etiqueta: `Kiko: level 14, 3 matches`.",
+    en="The matches of each card, read by their label: `Kiko: level 14, 3 matches`.",
+    ja="それぞれのカードの試合数を、ラベルで読む。`Kiko: level 14, 3 matches`。",
+)
+PLAYER_STACK_EXPECTED = line(
+    pt_br="A soma das partidas de todas as fichas da pilha. No terraço, `3 players | matches: 44`.",
+    en="The sum of the matches on every card in the stack. On the rooftop, `3 players | matches: 44`.",
+    ja="山の全部のカードの試合数の合計。屋上の山なら `3 players | matches: 44`。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

@@ -16,6 +16,8 @@ from engines.python_runner.runner import RunOutcome
 # Fits the longest whole line of the chapter: `active = recent_login and has_played`.
 MAX_PIECE_CHARS = 40
 SPACE_MARK = "·"
+# One level of indentation, the way Python and the Notebook write it.
+INDENT = " " * 4
 _TEXT_OR_COMMENT = re.compile(r"""\"[^\"]*\"|'[^']*'|#.*""")
 
 
@@ -25,6 +27,7 @@ class PieceSlot:
 
     `blocks` are the tokens offered by "build with blocks"; `starter_block` writes the same as `starter`.
     `lines_above` are read-only lines between this one and the previous slot, such as the `for` of a loop.
+    `max_indent` above 0 lets the player indent the line (from 1.7 on); it starts with no indentation.
     """
 
     line_id: str
@@ -34,6 +37,7 @@ class PieceSlot:
     starter_block: str
     blocks: tuple[str, ...]
     lines_above: tuple[str, ...] = ()
+    max_indent: int = 0
 
     def code(self, piece: str) -> str:
         return f"{self.prefix}{piece}{self.suffix}"

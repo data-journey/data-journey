@@ -634,6 +634,12 @@ translate japanese strings:
     old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
     new "%(line_no)d行目：%(code)s。この行に入力"
 
+    old "Desfazer o recuo da linha %(line_no)d"
+    new "%(line_no)d行目の字下げをもどす"
+
+    old "Recuar a linha %(line_no)d"
+    new "%(line_no)d行目を字下げする"
+
     # game/screens — saves por episódio e passagem de capítulo
     old "CAPÍTULO 0 CONCLUÍDO"
     new "第0章 クリア"

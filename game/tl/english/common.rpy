@@ -634,6 +634,12 @@ translate english strings:
     old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
     new "Line %(line_no)d: %(code)s. Write on this line"
 
+    old "Desfazer o recuo da linha %(line_no)d"
+    new "Undo the indent of line %(line_no)d"
+
+    old "Recuar a linha %(line_no)d"
+    new "Indent line %(line_no)d"
+
     # game/screens — saves por episódio e passagem de capítulo
     old "CAPÍTULO 0 CONCLUÍDO"
     new "CHAPTER 0 COMPLETE"

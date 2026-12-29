@@ -50,9 +50,12 @@ class TestBlocksAreNotAGuessingGame(unittest.TestCase):
     """Modo de blocos dos desafios digitados: o Rank S pede ler, não descer a lista."""
 
     @staticmethod
-    def passes(session, tokens):
+    def passes(session, tokens, indented=False):
+        """`indented`: the player already pushed every line that can be indented as far as it goes."""
         for slot, token in zip(session.engine.slots, tokens, strict=True):
             session.set_piece(slot.line_id, session.engine.block_code(token, session.player_name))
+            if indented:
+                session.indent_line(slot.line_id, slot.max_indent)
         return session.run_tests().passed
 
     def test_going_down_the_list_of_a_one_line_challenge_costs_the_s(self):
@@ -61,7 +64,9 @@ class TestBlocksAreNotAGuessingGame(unittest.TestCase):
             if len(engine.slots) > 1:
                 continue
             tokens = engine.slots[0].blocks
-            right = next(i for i, t in enumerate(tokens) if self.passes(create_challenge_session(challenge_id), (t,)))
+            sessions = (create_challenge_session(challenge_id) for _ in tokens)
+            pairs = enumerate(zip(tokens, sessions, strict=True))
+            right = next(i for i, (token, session) in pairs if self.passes(session, (token,), indented=True))
             with self.subTest(challenge=challenge_id):
                 self.assertGreater(right, engine.definition.max_failed_tests_for_s)
 
