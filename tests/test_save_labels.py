@@ -11,11 +11,20 @@ if str(GAME_DIR) not in sys.path:
     sys.path.insert(0, str(GAME_DIR))
 
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.data.glossary_ch00 import CH00_ENTRIES
-from engines.data.glossary_model import NOTE_F_STRING, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_VARIABLE_TEXT
+from engines.data.glossary_model import (
+    NOTE_COMPARISON,
+    NOTE_F_STRING,
+    NOTE_READ_ERROR,
+    NOTE_TEXT_METHODS,
+    NOTE_TYPES_INT,
+    NOTE_VARIABLE_TEXT,
+)
 from engines.registry import CHALLENGE_ID_CH00, CHALLENGE_ID_FIX_FUNCTIONS, CHALLENGE_ID_LOOP_SUM
 
 CALL = re.compile(r"^\s*call dj_run_\w+\(.*?\)(.*)$", re.MULTILINE)
@@ -44,6 +53,7 @@ class TestSaveLabels(unittest.TestCase):
                 NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE
             ),
             "ch01_ep2": (NOTE_TEXT_METHODS, CHALLENGE_ID_CLEAN_NAME, NOTE_READ_ERROR, CHALLENGE_ID_READ_ERROR),
+            "ch01_ep3": (NOTE_TYPES_INT, CHALLENGE_ID_TOTAL_GEMS, NOTE_COMPARISON, CHALLENGE_ID_GOAL_CHECK),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

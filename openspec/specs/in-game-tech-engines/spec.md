@@ -133,6 +133,7 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - Trocar para um modo com código diferente pede novo teste.
 - O que foi digitado mora na Session, então entra no save.
 - Linhas prontas e só de leitura podem abrir o arquivo (`given_lines`) ou fechá-lo (`closing_lines`).
+- Quando o mesmo arquivo roda uma vez por caso, o motor herda `FixedCasesEngine` (`engines/core/fixed_cases.py`): cada caso troca só as linhas prontas do alto e diz o texto exato esperado. Os casos DEVEM reprovar uma resposta escrita direto.
 - O terminal mostra uma frase simples no idioma do jogador. No 1.2 B, que ensina a ler o erro, um `NameError` aparece como o Python escreve, em inglês (`traceback_lines`), e o editor NÃO DEVE marcar a linha.
 
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**

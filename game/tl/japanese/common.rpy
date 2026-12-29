@@ -785,3 +785,12 @@ translate japanese strings:
 
     old "Antes de ir embora"
     new "帰る前に"
+
+    old "Sala de reunião"
+    new "会議室"
+
+    old "Janela do corredor"
+    new "廊下の窓"
+
+    old "Vinte minutos com um bolo enorme"
+    new "巨大ケーキと20分"

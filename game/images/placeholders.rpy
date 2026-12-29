@@ -78,6 +78,15 @@ image bg pixelneko_corridor = dj_asset(
     ),
 )
 
+image bg pixelneko_meeting_room = dj_asset(
+    "images/backgrounds/pixelneko_meeting_room.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_NAVY),
+        (120, 120), Text("BG PLACEHOLDER • SALA DE REUNIÃO (COM A CAIXINHA DE SOM)", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+    ),
+)
+
 ## Sprites Dalva (4 expressões) --------------------------------------------------
 
 image dalva neutral = dj_asset(
@@ -572,5 +581,93 @@ image manga ch01_p16_read_error = dj_asset(
         (12, 12), Solid(DJ_PAPER),
         (60, 60), Text("GUIA MANGÁ • LER O ERRO 4/4: O NÚMERO É O ENDEREÇO", size=38, color=DJ_INK, xsize=1140, substitute=False),
         (60, 180), Text("line 2: snak  ->  snack", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p17_int = dj_asset(
+    "images/manga_panels/ch01_p17_int.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TIPOS E INT 1/4: DOIS PAPÉIS, UMA COLA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("\"3\" + \"1\"  ->  31", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p18_int = dj_asset(
+    "images/manga_panels/ch01_p18_int.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TIPOS E INT 2/4: ELE NÃO AVISA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("Grudou, e ninguém gritou.", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p19_int = dj_asset(
+    "images/manga_panels/ch01_p19_int.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TIPOS E INT 3/4: INT FAZ MOEDA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("int(\"3\")  ->  3", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p20_int = dj_asset(
+    "images/manga_panels/ch01_p20_int.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TIPOS E INT 4/4: AGORA SOMA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("int(\"3\") + int(\"1\")  ->  4", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p21_boolean = dj_asset(
+    "images/manga_panels/ch01_p21_boolean.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPARAÇÃO 1/4: UMA PERGUNTA POR VEZ", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("coins > price", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p22_boolean = dj_asset(
+    "images/manga_panels/ch01_p22_boolean.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPARAÇÃO 2/4: EMPATE TAMBÉM CONTA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("10 >= 10  ->  True", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p23_boolean = dj_asset(
+    "images/manga_panels/ch01_p23_boolean.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPARAÇÃO 3/4: DOIS LADOS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("True / False", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p24_boolean = dj_asset(
+    "images/manga_panels/ch01_p24_boolean.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPARAÇÃO 4/4: A RESPOSTA SE GUARDA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("can_buy = coins >= price", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )

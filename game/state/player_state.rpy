@@ -56,6 +56,8 @@ default dalva_tab_open = False
 
 ## O que ele digitou no primeiro `print` do 1.1 (constantes CH01_PRINT_* em game/chapters/ch01_ep1.rpy)
 default ch01_first_print = ""
+## Como ele contou ao CEO o número errado no 1.3 (constantes CH01_BAD_NEWS_* em game/chapters/ch01_ep3.rpy); 1.9 e 4.5 lembram
+default ch01_bad_news = ""
 
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
@@ -104,6 +106,8 @@ define dalva = Character(_("Dalva"), color=DJ_FAIL)
 define narrator = Character(None)
 ## Texto que aparece num celular, num papel ou numa tela da cena
 define on_screen = Character(None, what_font=DJ_MONO_FONT)
+## O CEO só aparece como voz, na caixinha de som
+define bento = Character(_("Bento"), color=DJ_PASS)
 ## Comentário de jogador no fórum do Starlight Chronicles
 define forum = Character(_("Fórum"), color=DJ_CYAN)
 

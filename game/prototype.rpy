@@ -8,6 +8,8 @@ label dj_prototypes:
             jump dj_prototype_episode_1
         "Episódio 1.2 inteiro (nomes tortos e tela vermelha)":
             jump dj_prototype_episode_2
+        "Episódio 1.3 inteiro (mapa, reunião e bolo)":
+            jump dj_prototype_episode_3
         "NekoSlack":
             jump dj_prototype_chat
         "Tempo livre e convite":
@@ -27,6 +29,13 @@ label dj_prototype_episode_2:
     $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
     $ unlocked_notes = ["variable_text", "f_string"]
     jump ch01_ep2
+
+label dj_prototype_episode_3:
+    scene bg pixelneko_lobby
+    $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
+    $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
+    $ unlocked_notes = ["variable_text", "f_string", "text_methods", "read_error"]
+    jump ch01_ep3
 
 ## Conversas do 1.1 e do 1.4 (e a ação do 1.5) no NekoSlack, com o texto de story-script/dialogue/.
 label dj_prototype_chat:

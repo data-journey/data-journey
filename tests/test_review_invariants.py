@@ -29,6 +29,7 @@ from engines.challenges.fix_functions.rules import (
     LineOption,
 )
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.goal_check.session import GoalCheckSession
 from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.loop_sum.content import LOOP_SUM_VARIANT
 from engines.challenges.loop_sum.rules import (
@@ -46,6 +47,7 @@ from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
+from engines.challenges.total_gems.session import TotalGemsSession
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
 from engines.challenges.welcome_message.session import WelcomeMessageSession
 from engines.core.code_editor import EditorLine, LineMove
@@ -119,6 +121,8 @@ SAVED_CLASS_MODULES = {
     WelcomeMessageSession: "engines.challenges.welcome_message.session",
     CleanNameSession: "engines.challenges.clean_name.session",
     ReadErrorSession: "engines.challenges.read_error.session",
+    TotalGemsSession: "engines.challenges.total_gems.session",
+    GoalCheckSession: "engines.challenges.goal_check.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",

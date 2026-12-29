@@ -15,6 +15,8 @@ NOTE_VARIABLE_TEXT = "variable_text"
 NOTE_F_STRING = "f_string"
 NOTE_TEXT_METHODS = "text_methods"
 NOTE_READ_ERROR = "read_error"
+NOTE_TYPES_INT = "types_int"
+NOTE_COMPARISON = "comparison"
 
 
 @dataclass(frozen=True)

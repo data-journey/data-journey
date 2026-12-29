@@ -785,3 +785,12 @@ translate english strings:
 
     old "Antes de ir embora"
     new "Before heading home"
+
+    old "Sala de reunião"
+    new "Meeting room"
+
+    old "Janela do corredor"
+    new "Hallway window"
+
+    old "Vinte minutos com um bolo enorme"
+    new "Twenty minutes with a huge cake"

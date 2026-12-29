@@ -8,6 +8,8 @@ hold the ids these tables are keyed by.
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPACK, CASE_NO_SSR, CASE_RARE_ONLY
+from engines.challenges.goal_check.rules import CASE_ABOVE, CASE_EXACT
+from engines.challenges.goal_check.rules import CASE_TODAY as CASE_GOAL_TODAY
 from engines.challenges.greeting_label.rules import CASE_OTHER, CASE_PLAYER
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.rules import (
@@ -17,6 +19,7 @@ from engines.challenges.loop_sum.rules import (
 )
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
+from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
 from engines.challenges.welcome_message.rules import ACCOUNTS
 from engines.core.contracts import LocalizedText
 from engines.screenplay.lines import line
@@ -83,6 +86,18 @@ CROOKED_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_BIA: line(pt_br="conta Bia", en="to Bia", ja="Bia 宛"),
 }
 
+# Total-gems and goal challenges: the days under test ----------------------------------------
+SALES_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_YESTERDAY: line(pt_br="ontem", en="yesterday", ja="昨日"),
+    CASE_ONE_SALE: line(pt_br="dia parado", en="slow day", ja="ひまな日"),
+}
+GOAL_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_GOAL_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_EXACT: line(pt_br="meta exata", en="exact goal", ja="目標ぴったり"),
+    CASE_ABOVE: line(pt_br="acima dela", en="above it", ja="目標より上"),
+}
+
 # Mission Card: the "expected" column and the right answer in words ----------------------
 BRIEFING_HEADER_ACTION = line(pt_br="Ação certa", en="Right action", ja="正しいアクション")
 BRIEFING_HEADER_ENTERS = line(pt_br="Entra na soma?", en="Counted?", ja="合計に入る？")
@@ -116,6 +131,16 @@ READ_ERROR_EXPECTED = line(
     pt_br="O arquivo roda até o fim, sem erro, e as 3 mensagens saem com o nome limpo.",
     en="The file runs to the end with no error, and the 3 messages come out with a clean name.",
     ja="ファイルがエラーなしで最後まで動き、3つのメッセージにきれいな名前が出る。",
+)
+TOTAL_GEMS_EXPECTED = line(
+    pt_br="Hoje: 300 + 50 = 350. A mesma linha também soma certo as vendas de outros 2 dias.",
+    en="Today: 300 + 50 = 350. The same line also adds the sales of 2 other days correctly.",
+    ja="今日は 300 + 50 = 350。同じ1行で、ほかの2日分の売上も正しく足せる。",
+)
+GOAL_CHECK_EXPECTED = line(
+    pt_br="`True` se o total chegou à meta, `False` se não chegou. Meta exata conta como batida.",
+    en="`True` if the total reached the goal, `False` if it did not. Hitting it exactly counts.",
+    ja="合計が目標に届けば `True`、届かなければ `False`。ぴったりでも達成。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

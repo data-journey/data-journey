@@ -37,12 +37,20 @@ from engines.core.contracts import MAX_HINT_TIER, SUPPORTED_LANGUAGES
 from engines.core.typed_engine import MAX_PIECE_CHARS
 from engines.data.glossary import DEFAULT_GLOSSARY
 from engines.data.glossary_ch01 import CH01_ENTRIES
-from engines.data.glossary_model import NOTE_F_STRING, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_VARIABLE_TEXT
+from engines.data.glossary_model import (
+    NOTE_COMPARISON,
+    NOTE_F_STRING,
+    NOTE_READ_ERROR,
+    NOTE_TEXT_METHODS,
+    NOTE_TYPES_INT,
+    NOTE_VARIABLE_TEXT,
+)
 from engines.registry import SCREEN_TYPED_PIECE, resume_or_create_session, screen_for_challenge
 from engines.screenplay.ui_labels import BLOCKER_FAILING, BLOCKER_OTHER_WAY
 
 ANSWER = 'f"Welcome, {player_name}!"'
 SLIDES_PER_NOTE = 4
+CHALLENGE_WORDS = ("player_name", "Welcome", "store_a", "goal")
 
 
 def typed(piece):
@@ -167,8 +175,15 @@ class TestRankAndSave(unittest.TestCase):
 
 
 class TestChapter1Notes(unittest.TestCase):
+    def test_headings_have_no_backticks(self):
+        """O título do Guia Mangá mostra o texto puro: a crase apareceria na tela."""
+        for entry in CH01_ENTRIES:
+            for text in (entry.title, *(slide.heading for slide in entry.slides)):
+                self.assertFalse([language for language in text if "`" in text[language]], text)
+
     def test_catalog_serves_every_note_with_four_slides(self):
         notes = [NOTE_VARIABLE_TEXT, NOTE_F_STRING, NOTE_TEXT_METHODS, NOTE_READ_ERROR]
+        notes += [NOTE_TYPES_INT, NOTE_COMPARISON]
         self.assertEqual([entry.note_id for entry in CH01_ENTRIES], notes)
         for entry in CH01_ENTRIES:
             for language in SUPPORTED_LANGUAGES:
@@ -185,7 +200,7 @@ class TestChapter1Notes(unittest.TestCase):
         for entry in CH01_ENTRIES:
             texts = [entry.key_syntax, *entry.summary.values()]
             texts += [text for slide in entry.slides for text in slide.caption.values()]
-            self.assertFalse([text for text in texts if "player_name" in text or "Welcome" in text])
+            self.assertFalse([text for text in texts if any(word in text for word in CHALLENGE_WORDS)])
 
     def test_code_and_output_are_escaped_on_screen(self):
         """`{label}` sem escape é lido como marcação do Ren'Py e fecha o jogo."""

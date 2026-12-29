@@ -15,9 +15,11 @@ from engines.core.mentors import (
     MENTOR_YARA,
 )
 from engines.data.glossary_model import (
+    NOTE_COMPARISON,
     NOTE_F_STRING,
     NOTE_READ_ERROR,
     NOTE_TEXT_METHODS,
+    NOTE_TYPES_INT,
     NOTE_VARIABLE_TEXT,
     GlossaryEntry,
     MangaPanelSlide,
@@ -340,9 +342,9 @@ TEXT_METHODS_ENTRY = GlossaryEntry(
             mentor_id=MENTOR_LIA,
             mentor_expression=EXPR_EXPLAINING,
             heading=line(
-                pt_br="`strip()` corta as pontas",
-                en="`strip()` Trims the Ends",
-                ja="`strip()` ははしを切る",
+                pt_br="strip() corta as pontas",
+                en="strip() Trims the Ends",
+                ja="strip() ははしを切る",
             ),
             caption=line(
                 pt_br=(
@@ -366,9 +368,9 @@ TEXT_METHODS_ENTRY = GlossaryEntry(
             mentor_id=MENTOR_LIA,
             mentor_expression=EXPR_GRIN,
             heading=line(
-                pt_br="`lower()` nivela as letras",
-                en="`lower()` Levels the Letters",
-                ja="`lower()` は高さをそろえる",
+                pt_br="lower() nivela as letras",
+                en="lower() Levels the Letters",
+                ja="lower() は高さをそろえる",
             ),
             caption=line(
                 pt_br=(
@@ -582,9 +584,298 @@ READ_ERROR_ENTRY = GlossaryEntry(
     ),
 )
 
+TYPES_INT_ENTRY = GlossaryEntry(
+    note_id=NOTE_TYPES_INT,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Tipos e int()",
+        en="Types and int()",
+        ja="型と int()",
+    ),
+    summary=line(
+        pt_br=(
+            "Todo valor tem um tipo. `str` é texto, `int` é número inteiro. O `+` gruda textos e soma números. "
+            "`int()` transforma um texto com cara de número em número. `type()` diz o que o valor é."
+        ),
+        en=(
+            "Every value has a type. `str` is text, `int` is a whole number. `+` glues texts and adds numbers. "
+            "`int()` turns a text that looks like a number into a number. `type()` tells you what a value is."
+        ),
+        ja=(
+            "値には必ず型がある。`str` は文字列、`int` は整数。`+` は文字列をつなげ、数字を足す。`int()` は数字の"
+            "形の文字列を数字にする。`type()` で型がわかる。"
+        ),
+    ),
+    key_syntax="int(<text>) + int(<text>)\ntype(<value>)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p17_int",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Dois papéis, uma cola",
+                en="Two Slips, One Glue Stick",
+                ja="紙2枚とのり",
+            ),
+            caption=line(
+                pt_br="`\"3\" + \"1\"` dá `31`! Com aspas é papel escrito. E papel mais papel dá papel comprido!",
+                en=(
+                    "`\"3\" + \"1\"` gives `31`! With quotes, it's writing on paper. And paper plus paper makes "
+                    "longer paper!"
+                ),
+                ja="`\"3\" + \"1\"` は `31`！引用符つきは、紙に書いた文字。紙に紙を足すと、長い紙になるの！",
+            ),
+            alt=line(
+                pt_br="Dois papéis, um com três moedas desenhadas e outro com uma, são colados em fila, como vagões.",
+                en=(
+                    "Two paper slips, one with three coins drawn on it and one with a single coin, are glued end "
+                    "to end like train cars."
+                ),
+                ja="コイン3枚の絵の紙と1枚の絵の紙が、電車みたいに1列につながっている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p18_int",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Ele não avisa",
+                en="It Won't Warn You",
+                ja="警告は出ない",
+            ),
+            caption=line(
+                pt_br=(
+                    "Grudar textos não é erro para o Python. Ele entrega o número errado com a maior calma. Na "
+                    "tela, os dois tipos parecem iguais."
+                ),
+                en=(
+                    "Gluing texts is not an error to Python. It hands you the wrong number, perfectly calm. On "
+                    "the screen, both types look the same."
+                ),
+                ja=(
+                    "文字列をつなげても、Python にとってはエラーじゃない。平然と、間違った数字を渡してくる。画面"
+                    "では、どちらの型も同じに見えるわ。"
+                ),
+            ),
+            alt=line(
+                pt_br="O trem de papel cresce sem parar. Gatinhos jogam confete, e a gatinha principal sua frio.",
+                en=(
+                    "The paper train grows longer and longer. Tiny kittens throw confetti while the main kitten "
+                    "sweats."
+                ),
+                ja="紙の電車がどんどん長くなる。子ネコたちが紙ふぶきを投げ、主役の子ネコは冷や汗をかいている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p19_int",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="int() faz moeda",
+                en="int() Makes Coins",
+                ja="int() はコイン製造機",
+            ),
+            caption=line(
+                pt_br=(
+                    '`int("3")` engole o papel e devolve o número `3`! Um papel por vez, antes do `+`. Se vier '
+                    '`"three"`, ele cospe!'
+                ),
+                en=(
+                    '`int("3")` swallows the slip and gives back the number `3`! One slip at a time, before the '
+                    '`+`. Feed it `"three"` and it spits it out!'
+                ),
+                ja=(
+                    '`int("3")` は紙を食べて、数字の `3` を返すよ！1枚ずつ、`+` の前にね。`"three"` を入れると、'
+                    "ぺっと吐き出す！"
+                ),
+            ),
+            alt=line(
+                pt_br="A gatinha põe os papéis numa máquina de manivela, que devolve moedas de metal de verdade.",
+                en="The kitten feeds the slips into a hand-cranked mint that turns paper into real metal coins.",
+                ja="子ネコが手回しの機械に紙を入れると、本物の金属のコインが出てくる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p20_int",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="Agora soma",
+                en="Now It Adds",
+                ja="これで足し算",
+            ),
+            caption=line(
+                pt_br=(
+                    '`int("3") + int("1")` dá `4`. Na dúvida, pergunta: `type("3")` responde `str`, e `type(3)` '
+                    "responde `int`!"
+                ),
+                en=(
+                    '`int("3") + int("1")` gives `4`. Not sure? Ask: `type("3")` answers `str`, and `type(3)` '
+                    "answers `int`!"
+                ),
+                ja=(
+                    '`int("3") + int("1")` は `4`。迷ったら聞いてみよう。`type("3")` は `str`、`type(3)` は `int`'
+                    " って答えるよ！"
+                ),
+            ),
+            alt=line(
+                pt_br="As moedas de verdade formam uma pilha pequena e honesta em cima de uma balança.",
+                en="The real coins make one small, honest pile on a scale.",
+                ja="本物のコインが、はかりの上に小さくて正直な山を作っている。",
+            ),
+        ),
+    ),
+)
+
+COMPARISON_ENTRY = GlossaryEntry(
+    note_id=NOTE_COMPARISON,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Comparação: True ou False",
+        en="Comparisons: True or False",
+        ja="比較：True か False",
+    ),
+    summary=line(
+        pt_br=(
+            "Comparar é fazer uma pergunta de sim ou não. O Python responde `True` ou `False`. `==` pergunta se "
+            "é igual; `=` guarda. `>=` e `<=` também aceitam o valor exato. A resposta pode ficar numa variável."
+        ),
+        en=(
+            "To compare is to ask a yes-or-no question. Python answers `True` or `False`. `==` asks if two "
+            "values are equal; `=` stores. `>=` and `<=` also accept the exact value. You can store the answer "
+            "in a variable."
+        ),
+        ja=(
+            "比較は「はい」か「いいえ」の質問。Python は `True` か `False` で答える。`==` は等しいか聞き、`=` は"
+            "しまう。`>=` と `<=` は同じ値も含む。答えは変数にしまえる。"
+        ),
+    ),
+    key_syntax="<label> = <value> >= <value>\n==  >  <  >=  <=",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p21_boolean",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Uma pergunta por vez",
+                en="One Question at a Time",
+                ja="質問は1つずつ",
+            ),
+            caption=line(
+                pt_br=(
+                    "`coins > price` não é uma conta. É uma pergunta: tenho mais moedas do que custa? O Python "
+                    "só tem duas respostas para isso."
+                ),
+                en=(
+                    "`coins > price` is not a calculation. It's a question: do I have more coins than it costs? "
+                    "Python only has two answers to that."
+                ),
+                ja=(
+                    "`coins > price` は計算じゃない。質問よ。値段よりたくさんコインを持っている？ Python の答えは"
+                    "2つだけ。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Uma caixinha de som redonda faz uma grande interrogação. Ao lado, moedas empilhadas e uma "
+                    "bandeira de meta."
+                ),
+                en="A round loudspeaker asks one big question mark. Beside it, piled coins and a goal flag.",
+                ja="丸いスピーカーが大きな「？」を出している。横にはコインの山と、目標の旗。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p22_boolean",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Empate também conta",
+                en="A Tie Counts Too",
+                ja="引き分けも入る",
+            ),
+            caption=line(
+                pt_br=(
+                    "Com 10 moedas e preço 10, `coins > price` é `False`. `coins >= price` é `True`. Um sinal a "
+                    "mais, e você sai da loja com o pudim."
+                ),
+                en=(
+                    "With 10 coins and a price of 10, `coins > price` is `False`. `coins >= price` is `True`. "
+                    "One more symbol, and you leave the shop with the pudding."
+                ),
+                ja=(
+                    "コイン10枚で値段も10なら、`coins > price` は `False`、`coins >= price` は `True`。記号1つの"
+                    "差で、プリンを買って帰れる。"
+                ),
+            ),
+            alt=line(
+                pt_br="A gatinha mede a pilha de moedas contra uma linha de altura marcada pela bandeira.",
+                en="The kitten measures the coin pile against a height line marked by the flag.",
+                ja="子ネコが、旗のついた高さの線にコインの山を合わせて測っている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p23_boolean",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="Interruptor só tem dois lados",
+                en="A Switch Has Two Sides",
+                ja="スイッチは2つだけ",
+            ),
+            caption=line(
+                pt_br=(
+                    "`True` ou `False`, com maiúscula e sem aspas! E `==` é diferente de `=`: um igual guarda no "
+                    "pote, dois perguntam se é igual!"
+                ),
+                en=(
+                    "`True` or `False`, capitalized and without quotes! And `==` is not `=`: one stores in the "
+                    "jar, two ask if they're equal!"
+                ),
+                ja=(
+                    "`True` か `False`。最初は大文字、引用符なし！それと `==` と `=` は別もの。1つはビンにしまう"
+                    "、2つは「同じ？」って聞くの！"
+                ),
+            ),
+            alt=line(
+                pt_br="Um interruptor de parede com só duas posições, ligado a uma lâmpada verde e a uma vermelha.",
+                en="A wall switch with only two positions, joined to one green lamp and one red lamp.",
+                ja="2つの位置しかない壁のスイッチが、緑と赤のランプにつながっている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p24_boolean",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="A resposta se guarda",
+                en="Store the Answer",
+                ja="答えはしまえる",
+            ),
+            caption=line(
+                pt_br=(
+                    "`can_buy = coins >= price` guarda a resposta. Se for `False`, é `False`. Não tem versão "
+                    "mais animada."
+                ),
+                en=(
+                    "`can_buy = coins >= price` stores the answer. If it's `False`, it's `False`. There is no "
+                    "cheerful version."
+                ),
+                ja="`can_buy = coins >= price` で、答えをしまう。`False` なら `False`。もっと明るい言い方はないわ。",
+            ),
+            alt=line(
+                pt_br="A lâmpada vermelha acende, e a gatinha a mostra, com sinceridade, para a caixinha de som.",
+                en="The red lamp lights up and the kitten shows it honestly to the loudspeaker.",
+                ja="赤いランプがつき、子ネコがそれを正直にスピーカーに見せている。",
+            ),
+        ),
+    ),
+)
+
 CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     VARIABLE_TEXT_ENTRY,
     F_STRING_ENTRY,
     TEXT_METHODS_ENTRY,
     READ_ERROR_ENTRY,
+    TYPES_INT_ENTRY,
+    COMPARISON_ENTRY,
 )

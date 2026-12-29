@@ -15,6 +15,9 @@ from engines.challenges.clean_name.session import CleanNameSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
+from engines.challenges.goal_check.engine import GoalCheckEngine
+from engines.challenges.goal_check.session import GoalCheckSession
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.greeting_label.engine import GreetingLabelEngine
 from engines.challenges.greeting_label.session import GreetingLabelSession
@@ -24,6 +27,9 @@ from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.read_error.engine import ReadErrorEngine
 from engines.challenges.read_error.session import ReadErrorSession
+from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
+from engines.challenges.total_gems.engine import TotalGemsEngine
+from engines.challenges.total_gems.session import TotalGemsSession
 from engines.challenges.training_extras.event_filter import (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     build_extra_event_filter_engine,
@@ -66,6 +72,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_WELCOME_MESSAGE: WelcomeMessageSession,
     CHALLENGE_ID_CLEAN_NAME: CleanNameSession,
     CHALLENGE_ID_READ_ERROR: ReadErrorSession,
+    CHALLENGE_ID_TOTAL_GEMS: TotalGemsSession,
+    CHALLENGE_ID_GOAL_CHECK: GoalCheckSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -81,6 +89,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(WelcomeMessageEngine())
     registry.register(CleanNameEngine())
     registry.register(ReadErrorEngine())
+    registry.register(TotalGemsEngine())
+    registry.register(GoalCheckEngine())
     return registry
 
 

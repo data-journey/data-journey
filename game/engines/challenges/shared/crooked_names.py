@@ -1,12 +1,10 @@
-"""The three crooked names of episode 1.2 and how both of its challenges test a file against them.
+"""The three crooked names of episode 1.2, which both of its challenges use as test cases.
 
 The names are the ones on the forum in the scene. The welcome service stores one of them in
 `player_name` (line 1) before each run; the lines below are the player's.
 """
 
-from engines.core.contracts import STATUS_PENDING
-from engines.core.typed_engine import OutputRow, tested_row
-from engines.python_runner.runner import run_code
+from engines.core.fixed_cases import FileCase
 
 VARIABLE_NAME = "player_name"
 WELCOME = "Welcome, {name}!"
@@ -21,7 +19,6 @@ CROOKED_NAMES: dict[str, str] = {
     CASE_BREAD_KING: "xX_ReI_dO_PaO_Xx",
     CASE_BIA: "      bia       ",
 }
-FIRST_STORE_LINE = STORE_LINE.format(name=CROOKED_NAMES[CASE_LUNA])
 
 
 def clean(name: str) -> str:
@@ -29,17 +26,7 @@ def clean(name: str) -> str:
     return name.strip().lower()
 
 
-def expected_welcomes() -> list[OutputRow]:
-    """One pending test per account, with the clean message."""
-    return [
-        OutputRow(status=STATUS_PENDING, case_id=case_id, expected=WELCOME.format(name=clean(name)))
-        for case_id, name in CROOKED_NAMES.items()
-    ]
-
-
-def run_for_each_account(lines_below: list[str]) -> list[OutputRow]:
-    """Run the same file once per account, changing only the name stored on line 1."""
-    return [
-        tested_row(row, run_code("\n".join((STORE_LINE.format(name=CROOKED_NAMES[row.case_id]), *lines_below))))
-        for row in expected_welcomes()
-    ]
+CROOKED_NAME_CASES: tuple[FileCase, ...] = tuple(
+    FileCase(case_id, (STORE_LINE.format(name=name),), WELCOME.format(name=clean(name)))
+    for case_id, name in CROOKED_NAMES.items()
+)
