@@ -105,10 +105,14 @@ image bg pixelneko_break_room = dj_asset(
     ),
 )
 
-## Até a arte da noite existir, o mesmo lobby com a luz baixa.
+## Até a arte da noite existir, o mesmo lobby com a luz baixa e a noite pintada nos vidros.
 image bg pixelneko_lobby_night = dj_asset(
     "images/backgrounds/pixelneko_lobby_blank_night.png",
-    Transform("bg pixelneko_lobby", matrixcolor=TintMatrix(DJ_NIGHT_TINT)),
+    Composite(
+        (1920, 1080),
+        (0, 0), Transform("bg pixelneko_lobby", matrixcolor=TintMatrix(DJ_NIGHT_TINT)),
+        (0, 0), "images/backgrounds/pixelneko_lobby_night_window.svg",
+    ),
 )
 
 image bg pixelneko_stairwell = dj_asset(

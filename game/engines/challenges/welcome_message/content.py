@@ -22,6 +22,7 @@ WELCOME_MESSAGE_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_YARA, EXPR_EXPLAINING),
     pretest_message=WELCOME_MESSAGE.pretest,
     awards_affinity=False,
+    clock="09:20",
     max_failed_tests_for_s=MAX_FAILED_TESTS_FOR_S,
     walkthrough=WELCOME_MESSAGE.walkthrough,
     briefing=WELCOME_MESSAGE.briefing,

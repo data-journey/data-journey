@@ -19,6 +19,7 @@ HOURLY_TOTAL_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_YARA, EXPR_SMUG),
     pretest_message=HOURLY_TOTAL.pretest,
     awards_affinity=False,
+    clock="18:25",
     max_failed_tests_for_s=CH01_MAX_FAILED_TESTS_FOR_S,
     walkthrough=HOURLY_TOTAL.walkthrough,
     briefing=HOURLY_TOTAL.briefing,

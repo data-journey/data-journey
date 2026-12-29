@@ -22,6 +22,7 @@ CHAMPION_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_LIA, EXPR_EXCITED),
     pretest_message=CHAMPION.pretest,
     awards_affinity=False,
+    clock="13:33",
     max_failed_tests_for_s=MAX_FAILED_TESTS_FOR_S,
     walkthrough=CHAMPION.walkthrough,
     briefing=CHAMPION.briefing,

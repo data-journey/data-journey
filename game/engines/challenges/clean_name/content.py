@@ -19,6 +19,7 @@ CLEAN_NAME_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_LIA, EXPR_GRIN),
     pretest_message=CLEAN_NAME.pretest,
     awards_affinity=False,
+    clock="14:11",
     max_failed_tests_for_s=CH01_MAX_FAILED_TESTS_FOR_S,
     walkthrough=CLEAN_NAME.walkthrough,
     briefing=CLEAN_NAME.briefing,

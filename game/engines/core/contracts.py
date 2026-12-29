@@ -97,11 +97,16 @@ class ChallengeBriefing:
     note_id: str | None
 
 
+# Hour on the taskbar when the scene does not name one
+DEFAULT_CLOCK = "14:20"
+
+
 @dataclass(frozen=True)
 class ChallengeDefinition:
     """Immutable specification for an interactive challenge across all 3 languages.
 
     `pretest_mentor` + `pretest_message` fill the mentor card before the first test.
+    `clock` is the hour of the scene, shown stopped on the taskbar.
     """
 
     challenge_id: str
@@ -121,6 +126,7 @@ class ChallengeDefinition:
     max_failed_tests_for_s: int | None = None
     walkthrough: WalkthroughSteps = ()
     briefing: ChallengeBriefing | None = None
+    clock: str = DEFAULT_CLOCK
 
     @property
     def effective_reward_mentors(self) -> tuple[str, ...]:

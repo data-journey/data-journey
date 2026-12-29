@@ -22,6 +22,7 @@ GOAL_CHECK_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_YARA, EXPR_EXPLAINING),
     pretest_message=GOAL_CHECK.pretest,
     awards_affinity=False,
+    clock="10:40",
     max_failed_tests_for_s=MAX_FAILED_TESTS_FOR_S,
     walkthrough=GOAL_CHECK.walkthrough,
     briefing=GOAL_CHECK.briefing,

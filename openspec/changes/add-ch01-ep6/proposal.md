@@ -7,6 +7,8 @@
 - **Uma nota nova** do Guia Mangá, "append com filtro"; a do Capítulo 0 sobre o acumulador reabre antes do desafio A.
 - **Linhas prontas entre as linhas do jogador:** `PieceSlot.lines_above`, só de leitura. O `for` fica entre a linha 2 e a linha 4.
 - **A luz que apaga:** a imagem `lights_out` cobre cenário e personagens, nunca a caixa de texto.
+- **O relógio do NekoCode segue a cena:** cada desafio diz a sua hora (`clock`); antes era sempre 14:20.
+- **Lobby à noite provisório:** o cenário de dia escurecido, com a noite pintada nos vidros (`pixelneko_lobby_night_window.svg`).
 
 ## Pontos de afinidade
 Só "Quem ele chama primeiro" paga: +1 para a Yara ou +1 para a Lia. Chamar o gato não paga, e a escolha volta sem ele.

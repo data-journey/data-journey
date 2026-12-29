@@ -160,7 +160,6 @@ define DJ_IDE_EDITOR_HEIGHT = DJ_IDE_BODY_HEIGHT - DJ_IDE_TERMINAL_HEIGHT - DJ_I
 define DJ_PROJECT_ROW_HEIGHT = 36
 define DJ_CHAT_PORTRAIT_SIZE = (132, 178)
 define DJ_TERMINAL_ROW_HEIGHT = 30
-define DJ_OS_CLOCK = "14:20"
 
 ## Colunas das tabelas (px). Cabeçalho, linhas e total leem a mesma tupla (G3A-U3).
 define DJ_TABLE_COLUMN_SPACING = 10

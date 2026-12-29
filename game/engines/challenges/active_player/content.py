@@ -19,6 +19,7 @@ ACTIVE_PLAYER_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_LIA, EXPR_EXCITED),
     pretest_message=ACTIVE_PLAYER.pretest,
     awards_affinity=False,
+    clock="16:20",
     max_failed_tests_for_s=CH01_MAX_FAILED_TESTS_FOR_S,
     walkthrough=ACTIVE_PLAYER.walkthrough,
     briefing=ACTIVE_PLAYER.briefing,

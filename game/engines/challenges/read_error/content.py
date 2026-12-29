@@ -19,6 +19,7 @@ READ_ERROR_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_LIA, EXPR_GRIN),
     pretest_message=READ_ERROR.pretest,
     awards_affinity=False,
+    clock="14:40",
     max_failed_tests_for_s=CH01_MAX_FAILED_TESTS_FOR_S,
     walkthrough=READ_ERROR.walkthrough,
     briefing=READ_ERROR.briefing,

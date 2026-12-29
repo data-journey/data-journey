@@ -19,6 +19,7 @@ PARTY_LIST_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_LIA, EXPR_EXCITED),
     pretest_message=PARTY_LIST.pretest,
     awards_affinity=False,
+    clock="19:10",
     max_failed_tests_for_s=CH01_MAX_FAILED_TESTS_FOR_S,
     walkthrough=PARTY_LIST.walkthrough,
     briefing=PARTY_LIST.briefing,

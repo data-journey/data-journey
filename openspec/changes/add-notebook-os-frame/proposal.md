@@ -30,7 +30,7 @@ O criador quer que as telas de desafio pareçam de verdade a tela do computador 
 
 ## Regras de level design
 - Tudo que parece clicável faz alguma coisa. Não há abas falsas, explorador de arquivos nem menus do SO.
-- O relógio e a barra de tarefas são estáticos: nada de animação ambiente nem sensação de tempo-limite.
+- A barra de tarefas é estática: o relógio marca a hora da cena (`ChallengeDefinition.clock`) e não anda. Nada de animação ambiente nem sensação de tempo-limite.
 - O ciano fica reservado para foco e ação. A moldura usa `DJ_INK`/`DJ_DARK_BG`, sem borda ciano.
 - Nenhum texto essencial abaixo de 19 px. Status nunca só por cor. `alt` no `●` da aba e no badge do NekoSlack. A transição de entrada respeita `reduce_motion`.
 

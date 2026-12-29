@@ -19,6 +19,7 @@ PLAYER_STATUS_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_YARA, EXPR_EXPLAINING),
     pretest_message=PLAYER_STATUS.pretest,
     awards_affinity=False,
+    clock="15:40",
     max_failed_tests_for_s=CH01_MAX_FAILED_TESTS_FOR_S,
     walkthrough=PLAYER_STATUS.walkthrough,
     briefing=PLAYER_STATUS.briefing,

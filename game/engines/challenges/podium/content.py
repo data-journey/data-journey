@@ -22,6 +22,7 @@ PODIUM_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_LIA, EXPR_EXCITED),
     pretest_message=PODIUM.pretest,
     awards_affinity=False,
+    clock="13:46",
     max_failed_tests_for_s=MAX_FAILED_TESTS_FOR_S,
     walkthrough=PODIUM.walkthrough,
     briefing=PODIUM.briefing,

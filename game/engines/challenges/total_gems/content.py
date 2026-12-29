@@ -22,6 +22,7 @@ TOTAL_GEMS_DEFINITION = ChallengeDefinition(
     pretest_mentor=(MENTOR_LIA, EXPR_PANIC),
     pretest_message=TOTAL_GEMS.pretest,
     awards_affinity=False,
+    clock="10:12",
     max_failed_tests_for_s=MAX_FAILED_TESTS_FOR_S,
     walkthrough=TOTAL_GEMS.walkthrough,
     briefing=TOTAL_GEMS.briefing,
