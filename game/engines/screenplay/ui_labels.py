@@ -5,16 +5,32 @@ Every player-facing word of a challenge lives in `screenplay/`; rules and Sessio
 hold the ids these tables are keyed by.
 """
 
+from engines.challenges.active_player.rules import CASE_ONE_MATCH, CASE_PHOTO, CASE_VETERAN
+from engines.challenges.active_player.rules import CASE_YESTERDAY as CASE_PLAYED_YESTERDAY
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+from engines.challenges.champion.rules import CASE_MONDAY
+from engines.challenges.champion.rules import CASE_TODAY as CASE_RANKING_TODAY
+from engines.challenges.champion.rules import CASE_YESTERDAY as CASE_RANKING_YESTERDAY
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPACK, CASE_NO_SSR, CASE_RARE_ONLY
+from engines.challenges.goal_check.rules import CASE_ABOVE, CASE_EXACT
+from engines.challenges.goal_check.rules import CASE_TODAY as CASE_GOAL_TODAY
+from engines.challenges.greeting_label.rules import CASE_OTHER, CASE_PLAYER
+from engines.challenges.hourly_total.rules import CASE_LATE_NIGHT, CASE_THREE_HOURS, CASE_TWO_HOURS
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
     ENTERED_SKIPPED,
     ENTERED_YES,
 )
+from engines.challenges.party_list.rules import CASE_EVERYONE, CASE_FIVE_ACCOUNTS, CASE_NOBODY
+from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_TWO_DAYS
+from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
+from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
+from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
+from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
+from engines.challenges.welcome_message.rules import ACCOUNTS
 from engines.core.contracts import LocalizedText
 from engines.screenplay.lines import line
 
@@ -33,6 +49,11 @@ BLOCKER_FAILING = line(
     pt_br="Ainda há testes falhando",
     en="Some tests are still failing",
     ja="まだ失敗しているテストがある",
+)
+BLOCKER_OTHER_WAY = line(
+    pt_br="O resultado está certo; falta fazer do jeito pedido",
+    en="The result is right; now do it the way you were asked",
+    ja="結果は正しい：あとは頼まれた書き方で",
 )
 
 # Where a statement sits relative to the `for` (loop slots and the fix challenge's return line)
@@ -57,6 +78,74 @@ CASE_LABELS: dict[str, LocalizedText] = {
     CASE_EMPTY: line(pt_br="mochila vazia", en="empty backpack", ja="空のバッグ"),
 }
 
+# Greeting challenge: names of the two tests ------------------------------------------------
+GREETING_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_PLAYER: line(pt_br="seu nome", en="your name", ja="自分の名前"),
+    CASE_OTHER: line(pt_br="outro nome", en="another name", ja="別の名前"),
+}
+
+# Welcome challenge: each test is one account ------------------------------------------------
+WELCOME_CASE_LABELS: dict[str, LocalizedText] = {
+    name: line(pt_br=f"conta {name}", en=f"to {name}", ja=f"{name} 宛") for name in ACCOUNTS
+}
+
+# Clean-name and read-the-error challenges: the three crooked names of the forum ----------------
+CROOKED_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_LUNA: line(pt_br="conta Luna", en="to Luna", ja="Luna 宛"),
+    CASE_BREAD_KING: line(pt_br="conta Pão", en="to Pao", ja="Pao 宛"),
+    CASE_BIA: line(pt_br="conta Bia", en="to Bia", ja="Bia 宛"),
+}
+
+# Total-gems and goal challenges: the days under test ----------------------------------------
+SALES_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_YESTERDAY: line(pt_br="ontem", en="yesterday", ja="昨日"),
+    CASE_ONE_SALE: line(pt_br="dia parado", en="slow day", ja="ひまな日"),
+}
+GOAL_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_GOAL_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_EXACT: line(pt_br="meta exata", en="exact goal", ja="目標ぴったり"),
+    CASE_ABOVE: line(pt_br="acima dela", en="above it", ja="目標より上"),
+}
+
+# Player-status and active-player challenges: the accounts under test ------------------------
+STATUS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_TWO_DAYS: line(pt_br="você · 2 dias", en="you · 2 days", ja="あなた・2日"),
+    CASE_LOGIN_TODAY: line(pt_br="entrou hoje", en="today", ja="今日来た"),
+    CASE_ONE_WEEK: line(pt_br="7 dias fora", en="7 days", ja="7日ぶり"),
+    CASE_EIGHT_DAYS: line(pt_br="8 dias fora", en="8 days", ja="8日ぶり"),
+}
+ACTIVE_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_PHOTO: line(pt_br="só a foto", en="just a photo", ja="写真だけ"),
+    CASE_ONE_MATCH: line(pt_br="1 partida", en="1 match", ja="1試合"),
+    CASE_PLAYED_YESTERDAY: line(pt_br="jogou ontem", en="yesterday", ja="昨日遊んだ"),
+    CASE_VETERAN: line(pt_br="veterano", en="veteran", ja="ベテラン"),
+}
+# Champion and podium challenges: the lists under test ------------------------------------
+CHAMPION_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_RANKING_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_RANKING_YESTERDAY: line(pt_br="ontem", en="yesterday", ja="昨日"),
+    CASE_MONDAY: line(pt_br="segunda", en="Monday", ja="月曜日"),
+}
+PODIUM_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_FIVE: line(pt_br="lista de 5", en="list of 5", ja="5人の日"),
+    CASE_FOUR: line(pt_br="lista de 4", en="list of 4", ja="4人の日"),
+    CASE_THREE: line(pt_br="lista de 3", en="list of 3", ja="3人の日"),
+}
+# Hourly-total and party-list challenges: the lists under test ----------------------------
+HOURLY_TOTAL_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_THREE_HOURS: line(pt_br="3 horas", en="3 hours", ja="3時間"),
+    CASE_TWO_HOURS: line(pt_br="2 horas", en="2 hours", ja="2時間"),
+    CASE_LATE_NIGHT: line(pt_br="madrugada", en="late night", ja="真夜中"),
+}
+PARTY_LIST_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_FIVE_ACCOUNTS: line(pt_br="5 contas", en="5 accounts", ja="5アカウント"),
+    CASE_EVERYONE: line(pt_br="todos", en="everyone", ja="全員"),
+    CASE_NOBODY: line(pt_br="ninguém", en="nobody", ja="だれも"),
+}
+# Block picker: a line that starts blank shows this instead of nothing.
+BLANK_LINE_LABEL = line(pt_br="(em branco)", en="(blank)", ja="（空白）")
+
 # Mission Card: the "expected" column and the right answer in words ----------------------
 BRIEFING_HEADER_ACTION = line(pt_br="Ação certa", en="Right action", ja="正しいアクション")
 BRIEFING_HEADER_ENTERS = line(pt_br="Entra na soma?", en="Counted?", ja="合計に入る？")
@@ -69,6 +158,67 @@ LOOP_EXPECTED_TOTAL = line(
     pt_br="`{function}` devolve {total}.",
     en="`{function}` returns {total}.",
     ja="`{function}` は {total} を返す。",
+)
+YOUR_NAME = line(pt_br="(seu nome)", en="(your name)", ja="（自分の名前）")
+GREETING_EXPECTED = line(
+    pt_br="A tela mostra: {greeting}. E continua certo com outro nome guardado.",
+    en="The screen shows: {greeting}. And it stays right with another name stored.",
+    ja="画面の表示：{greeting}。別の名前をしまっても正しく動く。",
+)
+WELCOME_EXPECTED = line(
+    pt_br="A mesma linha recebe 3 contas de teste, e cada mensagem sai com o nome da conta.",
+    en="The same line gets 3 test accounts, and each message comes out with that account's name.",
+    ja="同じ1行に3つのテストアカウント。それぞれのメッセージに、そのアカウントの名前が出る。",
+)
+CLEAN_NAME_EXPECTED = line(
+    pt_br="Os 3 nomes saem sem espaço sobrando nas pontas e em letra minúscula.",
+    en="The 3 names come out with no extra spaces around them and in lowercase.",
+    ja="3つの名前が、前後の余分なスペースなし、すべて小文字で出る。",
+)
+READ_ERROR_EXPECTED = line(
+    pt_br="O arquivo roda até o fim, sem erro, e as 3 mensagens saem com o nome limpo.",
+    en="The file runs to the end with no error, and the 3 messages come out with a clean name.",
+    ja="ファイルがエラーなしで最後まで動き、3つのメッセージにきれいな名前が出る。",
+)
+TOTAL_GEMS_EXPECTED = line(
+    pt_br="Hoje: 300 + 50 = 350. A mesma linha também soma certo as vendas de outros 2 dias.",
+    en="Today: 300 + 50 = 350. The same line also adds the sales of 2 other days correctly.",
+    ja="今日は 300 + 50 = 350。同じ1行で、ほかの2日分の売上も正しく足せる。",
+)
+GOAL_CHECK_EXPECTED = line(
+    pt_br="`True` se o total chegou à meta, `False` se não chegou. Meta exata conta como batida.",
+    en="`True` if the total reached the goal, `False` if it did not. Hitting it exactly counts.",
+    ja="合計が目標に届けば `True`、届かなければ `False`。ぴったりでも達成。",
+)
+PLAYER_STATUS_EXPECTED = line(
+    pt_br="Até 1 dia fora: `ACTIVE`. De 2 a 7: `RESTING`. A partir de 8: `LOST`.",
+    en="Up to 1 day away: `ACTIVE`. From 2 to 7: `RESTING`. From 8 on: `LOST`.",
+    ja="1日までは `ACTIVE`。2日から7日は `RESTING`。8日からは `LOST`。",
+)
+ACTIVE_PLAYER_EXPECTED = line(
+    pt_br="`True` só para quem entrou há até 1 dia e jogou pelo menos 1 partida.",
+    en="`True` only for a login up to 1 day ago and at least 1 match.",
+    ja="1日以内にログインして、1試合以上遊んだ人だけ `True`。",
+)
+CHAMPION_EXPECTED = line(
+    pt_br="O primeiro nome da lista, em qualquer dia: `1st place: CometaRuim`.",
+    en="The first name on the list, on any day: `1st place: CometaRuim`.",
+    ja="どの日でも、リストの最初の名前。`1st place: CometaRuim`。",
+)
+PODIUM_EXPECTED = line(
+    pt_br="Os 3 primeiros da lista, em ordem, seja ela de 3, 4 ou 5 pessoas.",
+    en="The first 3 on the list, in order, whether it has 3, 4 or 5 people.",
+    ja="リストが3人でも4人でも5人でも、最初の3人を順番どおりに。",
+)
+HOURLY_TOTAL_EXPECTED = line(
+    pt_br="A soma de todas as horas da lista. Com 30, 20 e 45, `total = 95`.",
+    en="The sum of every hour on the list. With 30, 20 and 45, `total = 95`.",
+    ja="リストの全部の時間の合計。30と20と45なら `total = 95`。",
+)
+PARTY_LIST_EXPECTED = line(
+    pt_br="Quantas contas jogaram e a lista delas, sem nenhum 0: `3 played: [3, 12, 1]`.",
+    en="How many accounts played and their list, with no 0: `3 played: [3, 12, 1]`.",
+    ja="遊んだアカウントの数と、0のないリスト。`3 played: [3, 12, 1]`。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

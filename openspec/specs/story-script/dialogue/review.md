@@ -431,7 +431,7 @@ A Yara esconde a aprovação até 6.5. A Íris descobre em 6.4 e avisa só a ela
 
 ## Erros e pontas soltas em outros arquivos (não editei)
 1. **`ch01.md`, Bond Event Yara 1:** libera "depois do 1.8, quinta à noite", mas o 1.8 termina na sexta às 8h50. A cena passa antes do fim do episódio que a libera.
-2. **`ch01.md`, Bond Event Lia 1 (depois do 1.4):** ela conta a história do Ctrl+V. Em 1.7, 1.8 e 2.7 ele ainda age como quem não sabe. Faltam falas alternativas, ou a cena deve liberar depois de 2.7.
+2. **`ch01.md`, Bond Event Lia 1 (depois do 1.4):** ela conta a história do Ctrl+V. Em 1.7, 1.8 e 2.7 ele ainda age como quem não sabe. Faltam falas alternativas, ou a cena deve liberar depois de 2.7. **Resolvido em 2026-12-28:** na cena ela não fala em colar; só diz que "rodou".
 3. **`ch01.md`, 1.1:** duas falas-chave não batem com o diálogo completo: "Ela chutou" (aqui, "Ela só leu o que eu escrevi") e "Nove em ponto. Digita." (aqui, "Nove e seis, digita"). O tempo livre do corredor ainda fala da regra dos dez minutos, que foi para o tronco. A semana de teste não está nas cenas do 1.1.
 4. **`ch01.md`, 1.2:** há muitos prints de jogadores e um concurso, mas o relatório fala em "três respostas humanas". Convém dizer três respostas *pelo jogo* e o resto pelo fórum.
 5. **`ch02.md` 2.1 e `ch03.md` 3.2:** ele chega "com crachá de estagiário" e, na semana seguinte, a etiqueta diz "provisório". A Íris explica pelo cadastro, mas falta dizer se o crachá físico mudou.

@@ -552,6 +552,12 @@ translate japanese strings:
     old "Fechar versões"
     new "バージョン一覧を閉じる"
 
+    old "[row.question.caption!t] Já perguntei."
+    new "[row.question.caption!t] 質問済み。"
+
+    old "PROJETO"
+    new "プロジェクト"
+
     old "TREINO"
     new "トレーニング"
 
@@ -602,3 +608,204 @@ translate japanese strings:
 
     old "Silenciar tudo: [mute_state!t]"
     new "すべてミュート：[mute_state!t]"
+
+    # game/screens — desafio digitado (Cap. 1)
+    old "Escreva dentro dos campos. Tab muda de linha."
+    new "枠の中に入力しよう。Tabで行を移動。"
+
+    old "Montar com blocos"
+    new "ブロックで組む"
+
+    old "Digitar"
+    new "入力する"
+
+    old "▶ TESTAR"
+    new "▶ テスト"
+
+    old "Teste"
+    new "テスト"
+
+    old "Saiu"
+    new "結果"
+
+    old "Linha %(line_no)d: %(error)s"
+    new "%(line_no)d行目：%(error)s"
+
+    old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
+    new "%(line_no)d行目：%(code)s。この行に入力"
+
+    # game/screens — saves por episódio e passagem de capítulo
+    old "CAPÍTULO 0 CONCLUÍDO"
+    new "第0章 クリア"
+
+    old "PRÓXIMO CAPÍTULO"
+    new "次の章"
+
+    old "Continuar para o Capítulo 1"
+    new "第1章へ進む"
+
+    old "Salvo em Episódios."
+    new "「エピソード」に保存しました。"
+
+    old "Não deu para salvar aqui. Use Salvar no menu (Esc)."
+    new "ここでは保存できませんでした。メニュー（Esc）の「セーブ」を使ってください。"
+
+    old "Salvando..."
+    new "保存中..."
+
+    old "Começar"
+    new "はじめる"
+
+    old "Episódios"
+    new "エピソード"
+
+    # game/screens — NekoSlack
+    old "#geral"
+    new "#general"
+
+    old "#dados-alertas"
+    new "#data-alerts"
+
+    old "#random-memes"
+    new "#random-memes"
+
+    old "#manutencao"
+    new "#maintenance"
+
+    old "Bento"
+    new "ベント"
+
+    old "Dora"
+    new "ドラ"
+
+    old "Jogador"
+    new "プレイヤー"
+
+    old "Alerta"
+    new "アラート"
+
+    old "Prédio"
+    new "ビル管理"
+
+    old "Manutenção"
+    new "設備管理"
+
+    old "Chamado"
+    new "チケット"
+
+    old "Responder:"
+    new "返信："
+
+    old "★ Convite"
+    new "★ お誘い"
+
+    old "com [mentor_name]"
+    new "[mentor_name]と"
+
+    old "[place.name!t], com [mentor_name]."
+    new "[place.name!t]、[mentor_name]と。"
+
+    old "[place.name!t], com [mentor_name]. Tem um convite."
+    new "[place.name!t]、[mentor_name]と。お誘いがあります。"
+
+    old "Sala de servidores"
+    new "サーバールーム"
+
+    old "Copa"
+    new "給湯室"
+
+    old "Casa"
+    new "家"
+
+    old "Padaria da esquina"
+    new "角のパン屋"
+
+    old "Trabalho"
+    new "会社"
+
+    old "Refazer desafios"
+    new "チャレンジをやり直す"
+
+    old "Tomar café com a Dalva"
+    new "ダルヴァとコーヒーを飲む"
+
+    old "Começar o dia"
+    new "一日を始める"
+
+    old "Já fui hoje"
+    new "今日はもう行った"
+
+    old "Voltar ao mapa"
+    new "地図に戻る"
+
+    old "Dalva"
+    new "ダルヴァ"
+
+    old "Onde eu parei"
+    new "前回まで"
+
+    old "O que aconteceu"
+    new "これまでのこと"
+
+    old "O que eu quero agora"
+    new "今の目標"
+
+    old "Convites"
+    new "お誘い"
+
+    old "Aceitei um convite para o fim do dia."
+    new "今日の終わりに、お誘いを受けた。"
+
+    old "Nenhum convite esperando."
+    new "届いているお誘いはない。"
+
+    old "Convite esperando no tempo livre: %s."
+    new "自由時間にお誘いあり：%s。"
+
+    old "Corredor"
+    new "廊下"
+
+    old "Dez minutos até a próxima tarefa"
+    new "次の仕事まで10分"
+
+    old "Fim do que já está pronto. O próximo episódio está em produção."
+    new "今できているのはここまで。次のエピソードは制作中です。"
+
+    old "Lobby"
+    new "ロビー"
+
+    old "Fórum"
+    new "フォーラム"
+
+    old "Bancada"
+    new "作業台"
+
+    old "Mesa da Yara"
+    new "ヤラのデスク"
+
+    old "Antes de ir embora"
+    new "帰る前に"
+
+    old "Sala de reunião"
+    new "会議室"
+
+    old "Janela do corredor"
+    new "廊下の窓"
+
+    old "Vinte minutos com um bolo enorme"
+    new "巨大ケーキと20分"
+
+    old "O fim do expediente"
+    new "仕事終わり"
+
+    old "Escada"
+    new "はしご"
+
+    old "Depois das 14h12"
+    new "14時12分のあと"
+
+    old "Escada de emergência"
+    new "非常階段"
+
+    old "Até a impressora acordar"
+    new "プリンターが目を覚ますまで"

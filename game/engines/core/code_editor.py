@@ -63,6 +63,9 @@ class CodeEditorSession(ChallengeSessionBase):
     open_line_id: str | None = None
     cursor_line_id: str | None = None
     file_label: str = ""
+    # Challenges that can also be typed turn these on (`TypedEditorSession`).
+    has_typing: bool = False
+    is_typing: bool = False
 
     # Hooks each challenge implements -------------------------------------------------
     @abstractmethod

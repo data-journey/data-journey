@@ -26,6 +26,7 @@ from engines.core.contracts import (
     PAYLOAD_PASSED,
     ChallengeResult,
     MentorPose,
+    ResultRow,
 )
 from engines.core.mentor_panel import MentorPanel
 from engines.core.mentors import HINT_MENTOR_DISPATCH
@@ -92,6 +93,13 @@ class ChallengeSessionBase(ABC):
     def hint_mentor(self, tier: int) -> MentorPose:
         """Mentor delivering hint `tier` (default: the shared concept/scaffold/cheat-sheet ladder)."""
         return HINT_MENTOR_DISPATCH[tier]
+
+    def pending_rows(self) -> list[ResultRow]:
+        """Rows of the result table before the first test."""
+        return self.engine.pending_rows()
+
+    def _is_draft_edited(self) -> bool:
+        return self.current_submission() != self.engine.default_submission()
 
     # Save from another version -------------------------------------------------------
     def rebind_engine(self, engine: BaseChallengeEngine) -> None:
@@ -209,7 +217,7 @@ class ChallengeSessionBase(ABC):
         """True when leaving now would throw something away: a test, a hint or an edited draft."""
         if self.attempts > 0 or self.max_hint_tier > NO_HINT:
             return True
-        return self.current_submission() != self.engine.default_submission()
+        return self._is_draft_edited()
 
     @property
     def failed_error_code(self) -> str | None:

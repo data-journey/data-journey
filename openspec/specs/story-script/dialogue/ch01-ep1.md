@@ -126,7 +126,7 @@
 
 **→ Guia Mangá: variável e texto. → DESAFIO A.**
 
-- narrator "Aperto Enter e fecho um olho."
+- narrator "Rodo de novo, só pra ouvir."
 - tela `Good morning, [player_name]`
 - narrator "A máquina não perguntou se eu sou daqui.{w=0.4} Ela só leu o que eu escrevi."
 - narrator "Tiro uma foto da tela. Percebo que quem tira foto é turista. Guardo o celular.{w=0.5} Pego de novo."

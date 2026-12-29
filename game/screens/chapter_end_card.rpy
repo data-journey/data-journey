@@ -20,10 +20,12 @@ init python:
     from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
     from engines.progression.services.mastery import RANK_S
 
-screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None):
+screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None, next_label=None):
     modal True
     zorder DJ_ZORDER_CHAPTER_END_CARD
 
+    ## Sem o próximo capítulo no jogo, o card é o fim da demo.
+    $ has_next_chapter = next_label is not None and renpy.has_label(next_label)
     $ role_display = get_player_role_display()
     $ summary = build_chapter_summary(DEFAULT_REGISTRY, challenge_ids, challenge_mastery, get_active_language())
     $ live_rank = summary.rank
@@ -61,7 +63,7 @@ screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None):
                 frame:
                     background Solid(DJ_INK)
                     padding (16, 7)
-                    text _("FIM DA DEMO • CAPÍTULO 0 CONCLUÍDO") font gui.name_text_font size 19 color DJ_GOLD
+                    text (_("CAPÍTULO 0 CONCLUÍDO") if has_next_chapter else _("FIM DA DEMO • CAPÍTULO 0 CONCLUÍDO")) font gui.name_text_font size 19 color DJ_GOLD
 
                 text ("v" + config.version) font gui.name_text_font size 18 color DJ_INK_MUTED yalign 0.5
 
@@ -191,9 +193,16 @@ screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None):
                 vbox:
                     spacing 5
                     xfill True
-                    text _("PRÓXIMO EPISÓDIO • EM DESENVOLVIMENTO") font gui.name_text_font size 17 color DJ_CYAN_DEEP
+                    text (_("PRÓXIMO CAPÍTULO") if has_next_chapter else _("PRÓXIMO EPISÓDIO • EM DESENVOLVIMENTO")) font gui.name_text_font size 17 color DJ_CYAN_DEEP
                     text "[next_title_display!t]" font gui.name_text_font size 22 color DJ_INK
-                    text _("Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios.") size 18 color DJ_INK_MUTED
+                    if has_next_chapter:
+                        textbutton _("Continuar para o Capítulo 1"):
+                            style "dj_btn_primary"
+                            xfill True
+                            text_xalign 0.5
+                            action Return()
+                    else:
+                        text _("Obrigado por jogar a Demo! Salve seu progresso para continuar amanhã às 9h na PixelNeko Studios.") size 18 color DJ_INK_MUTED
 
             ## Ações Diretas (2 linhas; sem replay a fazer, o Caderno ocupa a 1ª linha inteira)
             vbox:
@@ -204,13 +213,13 @@ screen chapter_end_card(chapter_title, challenge_ids, next_chapter_title=None):
 
                     if summary.replay_target:
                         textbutton summary.replay_label:
-                            style "dj_btn_primary"
+                            style ("dj_btn_editorial" if has_next_chapter else "dj_btn_primary")
                             xsize DJ_END_CARD_REPLAY_WIDTH
                             text_xalign 0.5
                             action Show(screen_for_challenge(summary.replay_target), challenge_id=summary.replay_target, is_replay=True)
 
                     textbutton _("Abrir Caderno"):
-                        style ("dj_btn_editorial" if summary.replay_target else "dj_btn_primary")
+                        style ("dj_btn_editorial" if summary.replay_target or has_next_chapter else "dj_btn_primary")
                         xsize (DJ_END_CARD_NOTEBOOK_WIDTH if summary.replay_target else DJ_END_CARD_CONTENT_WIDTH)
                         text_xalign 0.5
                         action Show("notebook_glossary", initial_tab=DJ_TAB_CONCEPTS, in_challenge=False)

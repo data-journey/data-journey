@@ -1,0 +1,131 @@
+"""As 2 linhas do resumo de cada episódio, na voz do protagonista. Nunca contam o que acontece dentro dele.
+
+EN e JA são provisórios até o script freeze.
+"""
+
+from engines.screenplay.episodes import EPISODE_CH00
+from engines.screenplay.lines import line
+from engines.story.recap import Recap
+
+RECAPS = {
+    EPISODE_CH00: Recap(
+        happened=line(
+            pt_br="Vim ao Open House da PixelNeko e comprei uma discussão com um gráfico.",
+            en="I came to the PixelNeko Open House and picked a fight with a chart.",
+            ja="PixelNekoのオープンハウスに来て、グラフとケンカを始めた。",
+        ),
+        wants=line(
+            pt_br="Passar nos testes da Yara.",
+            en="Pass Yara's tests.",
+            ja="ヤラのテストに合格したい。",
+        ),
+    ),
+    "ch01_ep1": Recap(
+        happened=line(
+            pt_br="Passei nos três desafios do Open House e saí de lá com um crachá.",
+            en="I passed the three Open House challenges and left with a badge.",
+            ja="オープンハウスの3つのチャレンジに合格して、社員証をもらった。",
+        ),
+        wants=line(
+            pt_br="Parecer que pertenço ao prédio quando a Yara chegar.",
+            en="Look like I belong here when Yara arrives.",
+            ja="ヤラが来たとき、ここの人間らしく見られたい。",
+        ),
+    ),
+    "ch01_ep2": Recap(
+        happened=line(
+            pt_br="Escrevi meu primeiro programa em Python: a mensagem que recebe os jogadores novos.",
+            en="I wrote my first Python program: the message that greets new players.",
+            ja="初めてのPythonプログラムを書いた。新しいプレイヤーを迎えるメッセージだ。",
+        ),
+        wants=line(
+            pt_br="Consertar os nomes tortos da mensagem antes que a Yara veja.",
+            en="Fix the crooked names in the message before Yara sees them.",
+            ja="メッセージの崩れた名前を、ヤラに見られる前に直したい。",
+        ),
+    ),
+    "ch01_ep3": Recap(
+        happened=line(
+            pt_br="Consertei os nomes tortos e aprendi a ler um erro pela última linha.",
+            en="I fixed the crooked names and learned to read an error from its last line.",
+            ja="崩れた名前を直し、エラーは最後の行から読むと覚えた。",
+        ),
+        wants=line(
+            pt_br="Ler um número na reunião sem gaguejar.",
+            en="Read one number in the meeting without stuttering.",
+            ja="会議で数字を1つ、つっかえずに読みたい。",
+        ),
+    ),
+    "ch01_ep4": Recap(
+        happened=line(
+            pt_br="Meu número da reunião estava errado: o programa juntou textos em vez de somar.",
+            en="My meeting number was wrong: the program joined text instead of adding.",
+            ja="会議の数字は間違いだった。足し算ではなく、文字をつなげていた。",
+        ),
+        wants=line(
+            pt_br="Responder ao Bento: quantas pessoas jogam o nosso jogo?",
+            en="Answer Bento: how many people play our game?",
+            ja="ベントの質問に答えたい。うちのゲームを遊んでいるのは何人？",
+        ),
+    ),
+    "ch01_ep5": Recap(
+        happened=line(
+            pt_br="Escrevi a regra de quem está jogando: entrou há pouco tempo e jogou pelo menos uma partida.",
+            en="I wrote the rule for who is playing: logged in recently and played at least one match.",
+            ja="遊んでいる人のルールを書いた。最近ログインして、1回以上プレイした人だ。",
+        ),
+        wants=line(
+            pt_br="Entregar o mural do Top 3 até as 14h12.",
+            en="Deliver the Top 3 wall by 2:12 p.m.",
+            ja="14時12分までにトップ3の掲示を仕上げたい。",
+        ),
+    ),
+    "ch01_ep6": Recap(
+        happened=line(
+            pt_br="O Top 3 foi para o telão, com o Zeca, da minha guilda, em terceiro lugar.",
+            en="The Top 3 went up on the big screen, with Zeca from my guild in third place.",
+            ja="トップ3が大画面に出た。3位は、同じギルドのゼカだった。",
+        ),
+        wants=line(
+            pt_br="Ver a minha regra bater com o número do telão.",
+            en="See my rule match the number on the big screen.",
+            ja="自分のルールの結果が、大画面の数字と合うところを見たい。",
+        ),
+    ),
+    "ch01_ep7": Recap(
+        happened=line(
+            pt_br="No servidor 7, o telão diz 1.200 jogadores, e a minha conta diz 968.",
+            en="On server 7, the big screen says 1,200 players, and my count says 968.",
+            ja="サーバー7は、大画面では1,200人。自分の計算では968人。",
+        ),
+        wants=line(
+            pt_br="Achar o engano nas 232 fichas que sobraram.",
+            en="Find the mistake in the 232 leftover records.",
+            ja="残った232枚のカードから、間違いを見つけたい。",
+        ),
+    ),
+    "ch01_ep8": Recap(
+        happened=line(
+            pt_br="Nas fichas que sobraram, achei contas quase iguais, no nível 1 e sem nenhuma partida.",
+            en="In the leftover records, I found near-identical accounts, level 1, with zero matches.",
+            ja="残ったカードに、そっくりなアカウントがあった。レベル1で、プレイは0回。",
+        ),
+        wants=line(
+            pt_br="Fazer a mesma conta nos nove servidores antes do jantar.",
+            en="Run the same count on all nine servers before dinner.",
+            ja="夕食までに、9つのサーバー全部で同じ計算をしたい。",
+        ),
+    ),
+    "ch01_ep9": Recap(
+        happened=line(
+            pt_br="Escrevi uma função que faz a conta em cada servidor e mandei para a Yara.",
+            en="I wrote a function that runs the count on each server and sent it to Yara.",
+            ja="サーバーごとに計算する関数を書いて、ヤラに送った。",
+        ),
+        wants=line(
+            pt_br="Conseguir o contrato.",
+            en="Get the contract.",
+            ja="契約を勝ち取りたい。",
+        ),
+    ),
+}

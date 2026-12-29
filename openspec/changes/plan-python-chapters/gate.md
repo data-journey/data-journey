@@ -5,6 +5,9 @@
 
 Regras deste arquivo: validadas por `tools/openspec_check.py` (critério marcado exige evidência; Fechamento só com tudo marcado).
 
+## Exceção registrada
+- **Produção antes do Gate 3B (2026-12-28):** o criador pediu para montar os episódios do Cap. 1 um a um, com o playtest do Cap. 0 ainda aberto. O playtest e a aprovação dele continuam sendo condição para publicar qualquer versão com o Cap. 1.
+
 ## Critérios de saída
 - [ ] Decisões P1..P5 respondidas pelo criador — evidência:
 - [ ] Specs vigentes sincronizados com as decisões — evidência:

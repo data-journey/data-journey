@@ -9,7 +9,12 @@ from typing import TYPE_CHECKING
 from engines.core.contracts import DEFAULT_LANGUAGE, LocalizedText, resolve_localized
 from engines.core.run_state import RunState
 from engines.core.walkthrough import WALKTHROUGH_MENTOR
-from engines.screenplay.ui_labels import BLOCKER_FAILING, BLOCKER_NOT_TESTED, BLOCKER_UNTESTED_EDITS
+from engines.screenplay.ui_labels import (
+    BLOCKER_FAILING,
+    BLOCKER_NOT_TESTED,
+    BLOCKER_OTHER_WAY,
+    BLOCKER_UNTESTED_EDITS,
+)
 
 if TYPE_CHECKING:
     from engines.core.contracts import ChallengeResult
@@ -83,4 +88,7 @@ class MentorPanel:
     def completion_blocker(self, language: str | None = DEFAULT_LANGUAGE) -> str | None:
         """Localized reason why Complete is disabled, or None when the player can complete."""
         blocker = BLOCKER_BY_RUN_STATE.get(self.session.run_state)
+        results = self.session.results
+        if blocker is BLOCKER_FAILING and results.passed_count == results.case_count:
+            blocker = BLOCKER_OTHER_WAY
         return resolve_localized(blocker, language) if blocker is not None else None

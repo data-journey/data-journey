@@ -7,7 +7,7 @@ define DJ_ZORDER_LAPTOP_CHALLENGE = 115
 define DJ_TRAINING_LEFT = False
 
 init python:
-    from engines.challenges.shared.code_display import CodeColors, escape_renpy_text, highlight_code_line, inline_code_markup
+    from engines.challenges.shared.code_display import CodeColors, code_spans, escape_renpy_text, highlight_code_line, inline_code_markup
     from engines.core.contracts import MAX_HINT_TIER, NO_HINT, PENDING_MARK, ROW_ANIM_FAIL, ROW_ANIM_NONE, ROW_ANIM_PASS, ROW_ANIM_SSR_TRASH, STATUS_FAIL, STATUS_PASS, STATUS_SKIPPED
     from engines.core.exit_route import ExitRoute, needs_exit_confirmation, resolve_exit_route
     from engines.core.mentor_panel import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
@@ -119,3 +119,9 @@ init python:
     def dj_message_markup(message):
         """Fala/enunciado escapado para Ren'Py; trechos `assim` viram fonte mono."""
         return inline_code_markup(message, DJ_MONO_FONT)
+
+    def dj_dialogue_filter(text):
+        """Falas e escolhas da história: trechos `assim` também viram fonte mono, sem as crases."""
+        return code_spans(text, DJ_MONO_FONT)
+
+    config.say_menu_text_filter = dj_dialogue_filter

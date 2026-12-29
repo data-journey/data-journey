@@ -1,0 +1,88 @@
+"""Allow-list of the Python the notebook understands. What is not listed here never runs.
+
+A new chapter widens these tables, always with a test in `tests/test_python_runner.py`.
+"""
+
+import ast
+import re
+
+from engines.python_runner.errors import ErrorKind, RunError, shorten
+
+ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
+    {
+        ast.Module, ast.Expr, ast.Assign, ast.AugAssign, ast.Pass, ast.Assert,
+        ast.If, ast.For, ast.While, ast.Break, ast.Continue,
+        ast.FunctionDef, ast.Return, ast.arguments, ast.arg, ast.Call, ast.keyword,
+        ast.Name, ast.Load, ast.Store, ast.Constant, ast.JoinedStr, ast.FormattedValue,
+        ast.List, ast.Tuple, ast.Dict, ast.Subscript, ast.Slice, ast.Attribute, ast.IfExp,
+        ast.BinOp, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow,
+        ast.UnaryOp, ast.Not, ast.USub, ast.UAdd, ast.BoolOp, ast.And, ast.Or,
+        ast.Compare, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.In, ast.NotIn, ast.Is, ast.IsNot,
+    }
+)  # fmt: skip
+
+# `bytes`, complex numbers and `...` have no size checks and no lesson (`bool` is an `int`).
+ALLOWED_CONSTANTS = (str, int, float, type(None))
+
+ALLOWED_METHODS: frozenset[str] = frozenset(
+    {"append", "get", "items", "keys", "lower", "strip", "title", "upper", "values"}
+)
+FORBIDDEN_NAMES: frozenset[str] = frozenset(
+    {"open", "exec", "eval", "compile", "input", "getattr", "setattr", "delattr", "globals", "locals", "vars"}
+)
+# `_` alone is a common loop variable; two underscores reach Python's internals and `_dj_` reaches ours.
+FORBIDDEN_NAME_PATTERN = re.compile(r"^(__|_dj_)")
+# A width such as `{x:9999999}` builds a giant text.
+LONG_NUMBER_PATTERN = re.compile(r"\d{3,}")
+
+
+def find_forbidden(tree: ast.AST, source: str) -> RunError | None:
+    """First construct outside the allow-list, or None when the whole code may run."""
+    for parent in ast.walk(tree):
+        for node in ast.iter_child_nodes(parent):
+            kind = _forbidden_kind(node, parent)
+            if kind is not None:
+                # Operators have no position of their own: blame the expression around them.
+                located = node if hasattr(node, "lineno") else parent
+                segment = ast.get_source_segment(source, located) or ""
+                return RunError(kind, getattr(located, "lineno", None), shorten(segment))
+    return None
+
+
+def _forbidden_kind(node: ast.AST, parent: ast.AST) -> ErrorKind | None:
+    if any(_is_forbidden_name(name) for name in _names_in(node)):
+        return ErrorKind.NOT_ALLOWED
+    if type(node) not in ALLOWED_NODES or _is_unknown_constant(node):
+        return ErrorKind.NOT_YET
+    if isinstance(node, ast.Attribute) and not _is_known_method_call(node, parent):
+        return ErrorKind.NOT_YET
+    if isinstance(node, ast.FormattedValue) and not _has_simple_format(node):
+        return ErrorKind.NOT_YET
+    return None
+
+
+def _is_unknown_constant(node: ast.AST) -> bool:
+    return isinstance(node, ast.Constant) and not isinstance(node.value, ALLOWED_CONSTANTS)
+
+
+def _names_in(node: ast.AST) -> tuple[str, ...]:
+    """Identifiers written in `node` itself (variable, attribute, function or argument)."""
+    values = (getattr(node, field, None) for field in ("id", "attr", "name", "arg"))
+    return tuple(value for value in values if isinstance(value, str))
+
+
+def _is_forbidden_name(name: str) -> bool:
+    return name in FORBIDDEN_NAMES or FORBIDDEN_NAME_PATTERN.match(name) is not None
+
+
+def _is_known_method_call(node: ast.Attribute, parent: ast.AST) -> bool:
+    """Only `value.method(...)`: a method kept in a variable would escape the size checks."""
+    return node.attr in ALLOWED_METHODS and isinstance(parent, ast.Call) and parent.func is node
+
+
+def _has_simple_format(node: ast.FormattedValue) -> bool:
+    """True without a format, or with a short fixed one such as `{price:.2f}`."""
+    if node.format_spec is None:
+        return True
+    parts = node.format_spec.values
+    return all(isinstance(part, ast.Constant) and not LONG_NUMBER_PATTERN.search(part.value) for part in parts)

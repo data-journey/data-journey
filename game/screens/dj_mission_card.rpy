@@ -79,51 +79,52 @@ screen dj_mission_card(session, active_lang):
                                 text mission.title font gui.name_text_font size 20 color DJ_MUTED_ON_DARK substitute False
                                 text dj_message_markup(mission.situation) size 22 color DJ_LIGHT_TEXT xmaximum DJ_MISSION_MESSAGE_WIDTH
 
-                        ## Anexo: a mochila antes do 1º teste
-                        frame:
-                            xfill True
-                            background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=1)
-                            padding (18, 12)
-                            vbox:
-                                spacing 6
-                                text _("Anexo: mochila.csv") font gui.name_text_font size 19 color DJ_CYAN
-                                hbox:
-                                    frame:
-                                        style "dj_cell"
-                                        xsize DJ_MISSION_TABLE_NAME_WIDTH
-                                        text KEY_ITEM_NAME font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
-                                    frame:
-                                        style "dj_cell"
-                                        xsize DJ_MISSION_TABLE_COLUMN_WIDTH
-                                        text KEY_RARITY font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
-                                    frame:
-                                        style "dj_cell"
-                                        xsize DJ_MISSION_TABLE_COLUMN_WIDTH
-                                        text KEY_SELL_GOLD font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
-                                    if mission.has_expected_column:
-                                        frame:
-                                            style "dj_cell"
-                                            xsize DJ_MISSION_TABLE_COLUMN_WIDTH
-                                            text mission.expected_header font gui.name_text_font size 19 color DJ_MUTED_ON_DARK substitute False
-                                for row in mission.rows:
+                        ## Anexo: a mochila antes do 1º teste (só nos desafios que usam a tabela)
+                        if mission.rows:
+                            frame:
+                                xfill True
+                                background dj_bordered_box(DJ_DARK_SURFACE, DJ_DARK_BORDER, border=1)
+                                padding (18, 12)
+                                vbox:
+                                    spacing 6
+                                    text _("Anexo: mochila.csv") font gui.name_text_font size 19 color DJ_CYAN
                                     hbox:
                                         frame:
                                             style "dj_cell"
                                             xsize DJ_MISSION_TABLE_NAME_WIDTH
-                                            text row.item_name font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT substitute False
+                                            text KEY_ITEM_NAME font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
                                         frame:
                                             style "dj_cell"
                                             xsize DJ_MISSION_TABLE_COLUMN_WIDTH
-                                            text row.rarity font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                            text KEY_RARITY font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
                                         frame:
                                             style "dj_cell"
                                             xsize DJ_MISSION_TABLE_COLUMN_WIDTH
-                                            text str(row.sell_gold) font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                            text KEY_SELL_GOLD font DJ_MONO_FONT size 19 color DJ_MUTED_ON_DARK
                                         if mission.has_expected_column:
                                             frame:
                                                 style "dj_cell"
                                                 xsize DJ_MISSION_TABLE_COLUMN_WIDTH
-                                                text row.expected font gui.name_text_font size 20 color DJ_CYAN substitute False
+                                                text mission.expected_header font gui.name_text_font size 19 color DJ_MUTED_ON_DARK substitute False
+                                    for row in mission.rows:
+                                        hbox:
+                                            frame:
+                                                style "dj_cell"
+                                                xsize DJ_MISSION_TABLE_NAME_WIDTH
+                                                text row.item_name font DJ_MONO_FONT size 20 color DJ_LIGHT_TEXT substitute False
+                                            frame:
+                                                style "dj_cell"
+                                                xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                                text row.rarity font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                            frame:
+                                                style "dj_cell"
+                                                xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                                text str(row.sell_gold) font DJ_MONO_FONT size 20 color DJ_SOFT_ON_DARK substitute False
+                                            if mission.has_expected_column:
+                                                frame:
+                                                    style "dj_cell"
+                                                    xsize DJ_MISSION_TABLE_COLUMN_WIDTH
+                                                    text row.expected font gui.name_text_font size 20 color DJ_CYAN substitute False
 
                         ## Conceito novo + mini-exemplo
                         vbox:
@@ -134,7 +135,7 @@ screen dj_mission_card(session, active_lang):
                                 frame:
                                     background Solid(DJ_DARK_SURFACE)
                                     padding (16, 10)
-                                    text mission.example font DJ_MONO_FONT size 19 color DJ_LIGHT_TEXT substitute False
+                                    text escape_renpy_text(mission.example) font DJ_MONO_FONT size 19 color DJ_LIGHT_TEXT
                                 text dj_message_markup(mission.concept) size 21 color DJ_SOFT_ON_DARK
                             if mission.note_id is not None and mission.note_id in get_visible_notes():
                                 textbutton _("Ver no Caderno"):
@@ -167,5 +168,7 @@ screen dj_mission_card(session, active_lang):
                         style "dj_btn_mission"
                         action close_action
 
+    ## Tab aqui ligaria o avanço rápido da história.
+    key "toggle_skip" action NullAction()
     key "rollback" action NullAction()
     key "rollforward" action NullAction()

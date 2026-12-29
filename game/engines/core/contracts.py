@@ -25,6 +25,7 @@ SUPPORTED_LANGUAGES: tuple[str, ...] = (LANG_PT_BR, LANG_EN, LANG_JA)
 MODE_LOGIC_BLOCKS = "logic_blocks"
 MODE_LOOP_BLOCKS = "loop_blocks"
 MODE_CODE_FIX = "code_fix"
+MODE_TYPED_PIECE = "typed_piece"
 
 # Result row status and row feedback animation tags shared by every challenge screen.
 STATUS_PASS = "PASS"
@@ -96,11 +97,16 @@ class ChallengeBriefing:
     note_id: str | None
 
 
+# Hour on the taskbar when the scene does not name one
+DEFAULT_CLOCK = "14:20"
+
+
 @dataclass(frozen=True)
 class ChallengeDefinition:
     """Immutable specification for an interactive challenge across all 3 languages.
 
     `pretest_mentor` + `pretest_message` fill the mentor card before the first test.
+    `clock` is the hour of the scene, shown stopped on the taskbar.
     """
 
     challenge_id: str
@@ -120,6 +126,7 @@ class ChallengeDefinition:
     max_failed_tests_for_s: int | None = None
     walkthrough: WalkthroughSteps = ()
     briefing: ChallengeBriefing | None = None
+    clock: str = DEFAULT_CLOCK
 
     @property
     def effective_reward_mentors(self) -> tuple[str, ...]:

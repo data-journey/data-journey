@@ -12,6 +12,19 @@ init 999 python:
     from engines.challenges.backpack_filter.session import BackpackFilterSession
     from engines.challenges.fix_functions.rules import CORRECT_CHOICES
     from engines.challenges.fix_functions.session import FixFunctionsSession
+    from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
+    from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+    from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
+    from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
+    from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
+    from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+    from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
+    from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
+    from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
+    from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+    from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
+    from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
+    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_F_STRING, NOTE_LIST_INDEX, NOTE_SLICE, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -20,7 +33,7 @@ init 999 python:
     DJ_SNAPSHOT_DIR = os.environ["DJ_SNAPSHOT_DIR"]
     DJ_SNAPSHOT_LANGUAGE = os.environ["DJ_SNAPSHOT_LANGUAGE"] or None
     ## Tempo para a tela terminar de entrar (dj_toast_fade leva 0,22 s)
-    DJ_SNAPSHOT_SETTLE_SECONDS = 0.5
+    DJ_SNAPSHOT_SETTLE_SECONDS = 0.3
 
     ## Condição da regra 2 em cada filtro: a única parte que muda entre a história e o treino
     DJ_KEEP_CONDITIONS = {CH00_CHALLENGE_ID: COND_R_OR_SR, CHALLENGE_ID_EXTRA_EVENT_FILTER: COND_SR}
@@ -34,6 +47,7 @@ init 999 python:
 
     class DJSnapshotLine(object):
         """Uma fala do histórico, só com o que a tela lê."""
+        kind = "adv"
 
         def __init__(self, who, what):
             self.who = who
@@ -108,6 +122,28 @@ init 999 python:
         dj_shot(prefix + "_2_sucesso")
         renpy.hide_screen(screen_name)
 
+    def dj_shoot_typed(prefix, challenge_id, attempts):
+        """Desafio digitado: cartão, pendente, 1 foto por tentativa (a última é a certa) e blocos."""
+        screen_name = screen_for_challenge(challenge_id)
+        language = get_active_language()
+        renpy.show_screen(screen_name, challenge_id=challenge_id)
+        dj_shot(prefix + "_0_cartao")
+        renpy.hide_screen("dj_mission_card")
+        dj_shot(prefix + "_1_pendente")
+        session = renpy.get_screen(screen_name).scope["session"]
+        line_ids = [line.line_id for line in session.code_lines() if line.is_editable]
+        for shot_name, pieces in attempts:
+            for line_id, piece in zip(line_ids, pieces):
+                session.set_piece(line_id, piece)
+            session.run_tests(language)
+            dj_shot(prefix + shot_name)
+        if not session.can_complete:
+            raise Exception("A resposta certa não passou em " + challenge_id)
+        session.switch_mode()
+        session.toggle_line_picker(line_ids[-1])
+        dj_shot(prefix + "_5_blocos")
+        renpy.hide_screen(screen_name)
+
     def dj_shoot_mission(prefix, challenge_id):
         session = {
             CH00_CHALLENGE_ID: BackpackFilterSession,
@@ -165,15 +201,118 @@ label dj_snapshots:
             unlock_note(dj_note_id)
             dj_shoot_guide("3{}_guia_manga".format(dj_number), dj_note_id)
 
+    $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="ch01_ep1_lia_wheel", exit_caption="Vamos digitar")
+    $ dj_questions_asked = {"ch01_ep1_lia_wheel": ["python"]}
+    $ dj_shoot_screen("82_roda_com_marca", "dj_question_wheel", wheel_name="ch01_ep1_lia_wheel", exit_caption="Vamos digitar", hidden_ids=("ctrl_v",))
+    python:
+        dj_chat_channel = "general"
+        for dj_member, dj_text in (("bento", "Temos gente nova! 🎉 Bem-vindo, VISITOR! 🚀"), ("me", "Obrigado! Ass.: ex-VISITOR"), ("gamer", "eu só fui dormir"), ("gamer", "EU TAVA NO DENTISTA")):
+            dj_post_message(dj_member, dj_text)
+        renpy.show_screen("dj_chat")
+        dj_shoot_screen("85_chat_mensagem", "dj_chat_line", who="Bento", what="Temos gente nova!")
+        dj_shoot_screen("86_chat_resposta", "dj_chat_reply", items=[DJSnapshotChoice(text) for text in ("Bom dia! O erro foi nosso.", "O sistema exagerou. A gente conversou com ele.", "Eu também recebi. Doeu aqui também.")])
+        dj_close_chat()
+    python:
+        dj_episode_id = "ch01_ep4"
+        available_bond_events = ["lia_bond_1"]
+        dj_shoot_screen("87_tempo_livre", "dj_free_time", title="O fim do expediente", places_name="ch01_ep4_places")
+        available_bond_events = []
+        dj_episode_id = EPISODE_CH00
+    python:
+        dj_episode_id = "ch01_ep4"
+        available_bond_events = ["lia_bond_1"]
+        dj_shoot_screen("90_onde_parei", "dj_recap")
+        available_bond_events = []
+        dj_episode_id = EPISODE_CH00
+    scene bg city_map
+    $ dj_shoot_screen("88_mapa", "dj_city_map", day_episode_id="ch01_ep3", here="cafe", visited=("cafe",))
+    scene bg player_bedroom
+    $ dj_shoot_screen("89_casa", "dj_home")
+    scene bg pixelneko_data_room
+    $ dj_shoot_screen("83_abertura_episodio", "dj_episode_opening", episode_id="ch01_ep8")
+    python:
+        dj_quoted_name = '"{}"'.format(player_name)
+        dj_shoot_typed("80_digitado", CHALLENGE_ID_GREETING_LABEL, (
+            ("_2_erro_python", (dj_quoted_name[:-1], "player_name")),
+            ("_2_erro_espaco", ('"{} "'.format(player_name), "player_name")),
+            ("_4_sucesso", (dj_quoted_name, "player_name")),
+        ))
+        dj_shoot_typed("91_f_string", CHALLENGE_ID_WELCOME_MESSAGE, (
+            ("_2_igual_para_todos", ('"Welcome, player!"',)),
+            ("_2_sem_f", ('"Welcome, {player_name}!"',)),
+            ("_2_colado", ('"Welcome, " + player_name + "!"',)),
+            ("_4_sucesso", ('f"Welcome, {player_name}!"',)),
+        ))
+        dj_shoot_typed("94_nome_limpo", CHALLENGE_ID_CLEAN_NAME, (
+            ("_2_nada_mudou", ("player_name", "player_name")),
+            ("_2_sem_parenteses", ("player_name.strip", "player_name.lower()")),
+            ("_4_sucesso", ("player_name.strip()", "player_name.lower()")),
+        ))
+        dj_shoot_typed("95_ler_erro", CHALLENGE_ID_READ_ERROR, (
+            ("_2_primeiro_grito", ("player_name.strip()", "player_name.lower()", 'f"Welcome, {player_nome}!"', "Message")),
+            ("_2_segundo_grito", ("player_name.strip()", "player_name.lower()", 'f"Welcome, {player_name}!"', "Message")),
+            ("_4_sucesso", ("player_name.strip()", "player_name.lower()", 'f"Welcome, {player_name}!"', "message")),
+        ))
+        dj_shoot_typed("98_trenzinho", CHALLENGE_ID_TOTAL_GEMS, (
+            ("_2_grudou", ("store_a + store_b",)),
+            ("_2_metade", ("int(store_a) + store_b",)),
+            ("_4_sucesso", ("int(store_a) + int(store_b)",)),
+        ))
+        dj_shoot_typed("99_sim_ou_nao", CHALLENGE_ID_GOAL_CHECK, (
+            ("_2_depende", ('"depends"',)),
+            ("_2_meta_exata", ("total > goal",)),
+            ("_4_sucesso", ("total >= goal",)),
+        ))
+        dj_shoot_typed("102_descansando", CHALLENGE_ID_PLAYER_STATUS, (
+            ("_2_em_branco", ("", "")),
+            ("_2_dois_pontos", ("elif days_away <= 7", 'status = "RESTING"')),
+            ("_2_outro_if", ("if days_away <= 7:", 'status = "RESTING"')),
+            ("_4_sucesso", ("elif days_away <= 7:", 'status = "RESTING"')),
+        ))
+        dj_shoot_typed("103_academia", CHALLENGE_ID_ACTIVE_PLAYER, (
+            ("_2_so_login", ("", "active = recent_login")),
+            ("_2_or", ("has_played = matches > 0", "active = recent_login or has_played")),
+            ("_4_sucesso", ("has_played = matches > 0", "active = recent_login and has_played")),
+        ))
+        dj_shoot_typed("105_coroa", CHALLENGE_ID_CHAMPION, (
+            ("_2_segundo", ("champion = top_players[1]",)),
+            ("_2_porta_errada", ("champion = top_players[2]",)),
+            ("_4_sucesso", ("champion = top_players[0]",)),
+        ))
+        dj_shoot_typed("106_podio", CHALLENGE_ID_PODIUM, (
+            ("_2_dois", ("podium = top_players[0:2]",)),
+            ("_2_quatro", ("podium = top_players[0:4]",)),
+            ("_4_sucesso", ("podium = top_players[0:3]",)),
+        ))
+        dj_shoot_typed("109_total", CHALLENGE_ID_HOURLY_TOTAL, (
+            ("_2_ultima_hora", ("", "total = 0")),
+            ("_2_sem_total", ("", "")),
+            ("_4_sucesso", ("total = 0", "")),
+        ))
+        dj_shoot_typed("110_festa", CHALLENGE_ID_PARTY_LIST, (
+            ("_2_em_branco", ("", "")),
+            ("_2_append_com_igual", ("played = []", "played = played.append(matches)")),
+            ("_4_sucesso", ("played = []", "played.append(matches)")),
+        ))
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND)):
+            dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
+
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay
     $ challenge_mastery = {dj_id: {"rank": dj_rank, "affinity_awarded": 0} for dj_id, dj_rank in zip(CH00_TRIO_CHALLENGE_IDS, (RANK_S, RANK_A, RANK_B))}
     $ affinity_points[CH00_MENTOR_YARA] = 3
     $ persistent.dj_training_unlocked = True
     python:
-        for dj_number, dj_tab in enumerate((DJ_TAB_CONCEPTS, DJ_TAB_BONDS, DJ_TAB_CHALLENGES), 1):
+        for dj_number, dj_tab in enumerate((DJ_TAB_CONCEPTS, DJ_TAB_BONDS, DJ_TAB_CHALLENGES, DJ_TAB_RECAP), 1):
             dj_shoot_screen("4{}_caderno_{}".format(dj_number, dj_tab), "notebook_glossary", initial_tab=dj_tab)
         dj_shoot_screen("50_menu_desafios", "dj_training_menu")
         dj_shoot_screen("60_card_final", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS)
+        dj_shoot_screen("62_card_final_com_cap1", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS, next_label="ch01_ep1")
+        dj_identify_run()
+        for dj_episode_id in ("ch00", "ch01_ep2", "ch01_ep4", "ch01_ep8"):
+            dj_save_episode()
+        for dj_page in (EPISODE_PAGE, "auto", "1"):
+            FilePage(dj_page)()
+            dj_shoot_screen("84_carregar_" + dj_page, "load")
         challenge_mastery = {dj_id: {"rank": RANK_S, "affinity_awarded": 2} for dj_id in CH00_TRIO_CHALLENGE_IDS}
         dj_shoot_screen("61_card_final_tudo_s", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS)
     $ renpy.quit()

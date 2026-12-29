@@ -11,9 +11,20 @@ from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_ST
 from engines.core.contracts import MAX_HINT_TIER, SUPPORTED_LANGUAGES
 from engines.data.glossary import DEFAULT_GLOSSARY
 from engines.data.glossary_model import NOTE_LOOP_ACCUMULATOR, NOTE_TESTING
-from engines.registry import TRAINING_CHALLENGE_IDS, create_challenge_session
+from engines.registry import (
+    DEFAULT_REGISTRY,
+    SCREEN_TYPED_PIECE,
+    TRAINING_CHALLENGE_IDS,
+    create_challenge_session,
+    screen_for_challenge,
+)
 
 LONGEST_PICKER = 6
+TYPED_CHALLENGE_IDS = tuple(
+    challenge_id
+    for challenge_id in DEFAULT_REGISTRY.list_ids()
+    if screen_for_challenge(challenge_id) == SCREEN_TYPED_PIECE
+)
 # Linhas prontas da resposta dos desafios 2 e 3: o Guia Mangá ensina a ideia com outro exemplo.
 ANSWER_SNIPPETS = ("total = 0", 'item["sell_gold"]', "count_ssr", "sell_total")
 
@@ -33,6 +44,37 @@ class TestBlindPicksNeverPass(unittest.TestCase):
     def test_starter_never_passes(self):
         for challenge_id in TRAINING_CHALLENGE_IDS:
             self.assertFalse(create_challenge_session(challenge_id).run_tests().passed)
+
+
+class TestBlocksAreNotAGuessingGame(unittest.TestCase):
+    """Modo de blocos dos desafios digitados: o Rank S pede ler, não descer a lista."""
+
+    @staticmethod
+    def passes(session, tokens):
+        for slot, token in zip(session.engine.slots, tokens, strict=True):
+            session.set_piece(slot.line_id, session.engine.block_code(token, session.player_name))
+        return session.run_tests().passed
+
+    def test_going_down_the_list_of_a_one_line_challenge_costs_the_s(self):
+        for challenge_id in TYPED_CHALLENGE_IDS:
+            engine = create_challenge_session(challenge_id).engine
+            if len(engine.slots) > 1:
+                continue
+            tokens = engine.slots[0].blocks
+            right = next(i for i, t in enumerate(tokens) if self.passes(create_challenge_session(challenge_id), (t,)))
+            with self.subTest(challenge=challenge_id):
+                self.assertGreater(right, engine.definition.max_failed_tests_for_s)
+
+    def test_no_position_solves_more_than_a_third(self):
+        for position in range(LONGEST_PICKER):
+            solved = []
+            for challenge_id in TYPED_CHALLENGE_IDS:
+                session = create_challenge_session(challenge_id)
+                tokens = [slot.blocks[min(position, len(slot.blocks) - 1)] for slot in session.engine.slots]
+                if self.passes(session, tokens):
+                    solved.append(challenge_id)
+            with self.subTest(position=position):
+                self.assertLessEqual(len(solved), len(TYPED_CHALLENGE_IDS) // 3, solved)
 
 
 class TestHintsStayReachable(unittest.TestCase):

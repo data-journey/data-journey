@@ -1,40 +1,57 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2026-12-28 · **Branch:** `docs/planejamento-python` · **Fase:** GDD fechado; agora é o protótipo do editor do Cap. 1 e o playtest do Cap. 0
+**Atualizado em:** 2026-12-28 · **Branch:** `develop` (a `feat/editor-digitado` entrou por PR) · **Fase:** Vertical Slice; Capítulo 1 com 6 dos 9 episódios montados
 
 ## Comece por aqui
-Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o protótipo do editor digitado (D2)."**
+Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo 1."**
 
-O GDD está fechado nos 5 blocos. A ordem combinada é: protótipo do editor e, em paralelo, playtest do Cap. 0 com 5 iniciantes, pelo Launcher. Nenhuma versão alpha nova até o Cap. 1 ficar pronto.
+1. **Criar uma branch nova** a partir de `develop` atualizada (`feat/cap1-ep7`).
+2. **Dividir `screenplay/chapter_01.py` por episódio** (tem mais de 2.800 linhas), se o criador concordar com a pergunta 1 abaixo.
+3. **Episódio 1.7.** Texto em `openspec/specs/story-script/dialogue/ch01-ep7.md`. Tem a manhã de quinta no café (`ch01_cafe_thursday`), e é nele que o jogador passa a cuidar do recuo das linhas.
 
 ## Onde estamos
-| Bloco do GDD | Situação | Arquivo |
-| :-- | :-- | :--- |
-| 1. História e finais | Fechado | `openspec/specs/story-script/` |
-| 2. Personagens e romance | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco2.md` |
-| 3. Currículo | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco3.md` |
-| 4. Sistemas e telas | Fechado, com a Dalva aprovada | `openspec/changes/plan-python-chapters/gdd-bloco4.md` |
-| 5. Produção e lançamento | Fechado | `openspec/changes/plan-python-chapters/gdd-bloco5.md` |
+| Episódio | Conceitos | Commit | Situação |
+| :-- | :--- | :--- | :--- |
+| 1.1 | variável, f-string | `5cd21a0` | Montado, falta o criador aprovar |
+| 1.2 | métodos de texto, ler o erro | `7c5fb86` | Montado, falta o criador aprovar |
+| 1.3 | `int()`, comparação | `d96044f` | Montado, falta o criador aprovar |
+| 1.4 | `if/elif`, `and/or/not` | `ae69054` | Montado, falta o criador aprovar |
+| 1.5 | lista e índice, fatia | `37a7624` | Montado, falta o criador aprovar |
+| 1.6 | `for` somando, `append` | `eb3a18f` | Montado, falta o criador aprovar |
+| 1.7 a 1.9 | — | — | Só o texto |
 
-- **Roteiro:** Caps. 1 a 7 e finais escritos na versão 1, com prompts de arte por capítulo. Falta o criador ler e ajustar.
-- **Código do jogo:** só o Cap. 0. Nada dos Caps. 1 a 7 foi programado.
+- **Sistemas prontos:** editor digitado, executor seguro de Python, roda de perguntas, NekoSlack, save por episódio, mapa da cidade com o café, tempo livre com convite, "Onde eu parei".
+- **Bond Events:** o da Lia (Rank 1) está no jogo. Falta o da Yara, com convite a partir do 1.9.
+- **Revisão de 2026-12-28:** `python-senior-reviewer` e `game-process-auditor` passaram por 1.1 a 1.6. Corrigido: código lento que congelava o jogo por até 4 s, 8 diagnósticos que acusavam o erro errado, Rank S por descer a lista de blocos (limite de 3 para 2 e posições variadas), relógio do 1.1, 4 falhas de continuidade, licença dos glossários e classes de save sem teste.
+- **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
+- **Provisório:** quase toda a arte do Cap. 1, e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
 
 ## Com o criador
-- [ ] Ler o episódio 1.1 em voz alta: `openspec/specs/story-script/dialogue/ch01-ep1.md`
-- [ ] Testar o Cap. 0 com 5 iniciantes (é o que mais pode mudar o plano)
-- [ ] Confirmar P4: a Lia conduz a Semana 1 e a Yara contracena em todo episódio
-- [ ] Aprovar o roteiro resumido (G1b) e a primeira imagem da Íris e da Maya
+- [ ] Jogar 1.1 a 1.6 pelo menu "Protótipos", marcar o tempo e aprovar
+- [ ] Ler o texto do Bond Event da Lia: `openspec/specs/story-script/dialogue/bond-lia-1.md`
+- [ ] Testar o Cap. 0 com 5 iniciantes, e o desafio 1.1 A com 2
+- [ ] Confirmar P4 (a Lia conduz a Semana 1), G1b, G5b e G5c
+- [ ] Aprovar a primeira imagem da Íris e da Maya
 
-## Depois do GDD
-1. Protótipo do editor digitado (D2). É a maior dúvida técnica do Cap. 1.
-2. Playtest do Cap. 0 pelo Launcher, sem gerar versão.
-3. Telas e episódio 1.1, medindo o custo real antes de prometer data.
-4. Motor de SQL (D6), só antes do Cap. 3. Rascunho em `openspec/changes/plan-python-chapters/sql-proof/`.
+## Perguntas abertas para o criador
+1. Dividir `screenplay/chapter_01.py` por episódio antes do 1.7? Recomendo sim. Muda a regra "1 arquivo por capítulo" do `AGENTS.md`.
+2. Escolhas por episódio: o `AGENTS.md` diz 3 a 4, o roteiro diz 5 a 7 e os episódios têm de 5 a 7. Recomendo valer 5 a 7.
+3. Testar já com 2 iniciantes, no Cap. 0 e no 1.1? Recomendo sim: nenhum jogador real testou os 12 desafios, e é o maior risco do projeto.
 
-A produção do Cap. 1 espera o Gate 3B. Lista completa: `openspec/changes/plan-python-chapters/tasks.md`.
+## Com o agente
+1. Juntar os ajudantes repetidos dos testes de desafio (`typed`, `DiagnosisCase`).
+2. Episódios 1.7, 1.8 (manhã de sexta no café) e 1.9; depois o Bond Event 1 da Yara.
+3. Revisão-relâmpago da Lia (D5), e então pôr a cena dela em 1.2, 1.4 e 1.5.
+4. EN e JA das cenas, depois que o PT-BR fechar.
+5. D1, D4, D6, D7 e D8. Lista completa: `openspec/changes/plan-python-chapters/tasks.md`.
+
+## Como montar um episódio
+Siga o último como molde: `openspec/changes/add-ch01-ep6/`, `game/chapters/ch01_ep6.rpy` e `game/engines/challenges/{hourly_total,party_list}/`. A receita dos desafios está na skill `challenge-engine`. Todo desafio diz a hora da cena em `clock`, e o dia novo entra em `tests/test_scene_clock.py`.
 
 ## Regras combinadas
+- Commit local e decisão claramente recomendada não precisam de OK. Push, PR, merge e versão alpha precisam.
+- Nada de escopo é cortado, e não há alpha novo até o Cap. 1 ficar pronto.
+- Nunca direto em `main` ou `develop`.
 - Decisões vêm em texto, não em caixa de perguntas.
 - Subagente só quando o criador pedir. Falas passam pelo `light-novel-writer`.
-- Commit só com OK; push é do criador. Nunca direto em `main` ou `develop`.
-- Antes de commitar: `python tools/qa_gate.py --fast`.
+- Antes de commitar: `python tools/qa_gate.py --fast` (o gancho de commit já roda).

@@ -24,10 +24,17 @@ SCRIPT_GLOBS = ("game/*.rpy", "game/screens/*.rpy", "game/state/*.rpy", "game/ch
 TRANSLATION_GLOB = "game/tl/**/*.rpy"
 PYTHON_GLOBS = ("game/engines/screenplay/*.py", "game/engines/data/*.py")
 
+# Emoji só em mensagem do NekoSlack; a lista é a de openspec/specs/ui-ux-wireframes/spec.md.
+CHAT_LINE_PATTERN = re.compile(r'^\s*chat_\w+ "')
+CHAT_EMOJI = frozenset("⏳🌇🌟🌱🌳🌴🌷🍿🎁🎂🎈🎉🏆🏊🐱👀👋👏💛💪💾📅📈📞🖊😄😅😱🙂🚀🥳🥹🦉🦵🧼🪑")
+
 STRING_PATTERN = re.compile(r'"((?:[^"\\]|\\.)*)"')
 TRANSLATED_PATTERN = re.compile(r'^\s*new\s+"((?:[^"\\]|\\.)*)"')
 INLINE_CODE_PATTERN = re.compile(r"`([^`]+)`")
 MONO_MARK = "font DJ_MONO_FONT"
+# Texto de tela na história: o Character `on_screen` usa a fonte mono; `{font=[gui.text_font]}` volta à principal.
+ON_SCREEN_PATTERN = re.compile(r'^\s*on_screen\s+"')
+MAIN_FONT_SPAN_PATTERN = re.compile(r"\{font=\[gui\.text_font\]\}(.*?)\{/font\}")
 COMMENT_MARK = "#"
 DOCSTRING_OWNERS = (ast.Module, ast.ClassDef, ast.FunctionDef)
 
@@ -43,8 +50,15 @@ def script_texts(text):
     for line in text.splitlines():
         if line.lstrip().startswith(COMMENT_MARK):
             continue
-        font = MONO_FONT if MONO_MARK in line else MAIN_FONT
-        pairs += [(font, literal) for literal in STRING_PATTERN.findall(line)]
+        is_on_screen = ON_SCREEN_PATTERN.match(line) is not None
+        font = MONO_FONT if is_on_screen or MONO_MARK in line else MAIN_FONT
+        literals = STRING_PATTERN.findall(line)
+        if is_on_screen:
+            pairs += [(MAIN_FONT, span) for literal in literals for span in MAIN_FONT_SPAN_PATTERN.findall(literal)]
+            literals = [MAIN_FONT_SPAN_PATTERN.sub("", literal) for literal in literals]
+        if CHAT_LINE_PATTERN.match(line):
+            literals = ["".join(char for char in literal if char not in CHAT_EMOJI) for literal in literals]
+        pairs += [(font, literal) for literal in literals]
     return pairs
 
 

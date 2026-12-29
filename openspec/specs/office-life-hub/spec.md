@@ -29,7 +29,10 @@ O jogo DEVE incluir um chat corporativo fictício (**NekoSlack**) em tela própr
 - **`#geral`:** anúncios do CEO/PM, contagem regressiva do Mega Evento e pedidos de negócio muitas vezes vagos ou engraçados que originam os desafios;
 - **`#dados-alertas`:** alertas automáticos de queda de servidor, anomalias de gemas, falhas de API e pipelines quebrados;
 - **`#random-memes`:** humor *slice-of-life*, memes da Lia sobre café/gacha e reações secas da Yara;
+- **`#manutencao`:** chamados do prédio e da sala de servidores;
 - **`Mensagens Diretas (DMs)`:** convites para almoço/estudo, dicas extras e gatilhos de *Bond Events* com as personagens.
+
+A janela ocupa a direita da tela, e a cena continua com a mentora à esquerda. Resposta que é ação ("Virar o celular") não vira mensagem. Reações (o gatinho da Lia, o ponto da Yara) ficam na narração. Uso no capítulo: `docs/capitulos.md`.
 
 #### Scenario: Pedido real de negócio chegando pelo NekoSlack
 - **GIVEN** que inicia um novo episódio a partir do Arco 1
@@ -49,7 +52,7 @@ Durante as janelas de tempo livre (*Almoço*, *Pausa do Café* ou *Pós-Expedien
 
 Cada cartão DEVE mostrar o nome do lugar, o mini-retrato de quem está lá e uma `★` quando houver um **Bond Event** disponível.
 
-**A `★` é um convite (aprovado em 2026-12-28):** a cena do cartão acontece normalmente e termina com o convite. O Bond Event vem no fim do episódio, no máximo 1 por episódio. Convite não aceito continua na fila; o que sobrar aparece na semana seguinte ao Mega Evento, antes da escolha do final.
+**A `★` é um convite (aprovado em 2026-12-28):** a cena do cartão acontece normalmente e termina com o convite. O Bond Event vem no fim do episódio, no máximo 1 por episódio. Convite não aceito, ou aceito e não tocado, continua na fila; o convite de cada evento só aparece a partir do episódio marcado em `BOND_INVITE_EPISODES` (`game/engines/story/free_time.py`); o que sobrar aparece na semana seguinte ao Mega Evento, antes da escolha do final.
 
 #### Scenario: Escolha de personagem no intervalo
 - **GIVEN** que o jogador tem 1 ação de Tempo Livre no almoço e tanto Yara (Sala de Servidores) quanto Lia (Copa do Café) estão disponíveis
@@ -61,7 +64,7 @@ Cada cartão DEVE mostrar o nome do lugar, o mini-retrato de quem está lá e um
 
 ### Requirement: Mapa da Cidade
 Pedido do criador, aprovado em 2026-12-28, com o custo de arte e texto. Do Cap. 1 em diante, o jogo DEVE abrir de manhã, uma vez por dia da história, um mapa com 3 lugares:
-- **Casa:** abre a área de Estudos e a "Revisão surpresa".
+- **Casa:** abre a área de Estudos e a "Revisão surpresa". Até elas existirem, abre os Desafios de treino.
 - **Café (padaria da esquina):** 1 cena curta por dia com a **Dalva**, dona do balcão.
 - **Trabalho:** segue a história. É o único lugar que faz o dia avançar.
 
