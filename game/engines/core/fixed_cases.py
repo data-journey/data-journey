@@ -18,7 +18,8 @@ from engines.core.contracts import (
 )
 from engines.core.typed_engine import OutputRow, TypedPieceEngine, TypedSubmission, tested_row
 from engines.progression.player_name import DEFAULT_PLAYER_NAME
-from engines.python_runner.runner import run_code
+from engines.python_runner.errors import ErrorKind
+from engines.python_runner.runner import RunOutcome, run_code
 
 
 @dataclass(frozen=True)
@@ -63,6 +64,17 @@ class FixedCasesEngine(TypedPieceEngine):
         """The line where Python stopped; a wrong text has no line of its own."""
         return self.line_id_of_error(result.rows_preview)
 
+    def _run_cases(self, lines_below: list[str]) -> list[OutputRow]:
+        """Test every case. Code too slow for one is not run again: the game would freeze once per case."""
+        rows: list[OutputRow] = []
+        slow_run: RunOutcome | None = None
+        for row, case in zip(self.pending_rows(), self.cases, strict=True):
+            outcome = slow_run or run_code("\n".join((*case.given_lines, *lines_below)))
+            if outcome.error is not None and outcome.error.kind is ErrorKind.SLOW:
+                slow_run = outcome
+            rows.append(tested_row(row, outcome))
+        return rows
+
     def evaluate(
         self,
         submission: TypedSubmission,
@@ -71,11 +83,7 @@ class FixedCasesEngine(TypedPieceEngine):
     ) -> ChallengeResult:
         """Run the same file once per case and explain the first mistake."""
         active_language = normalize_language(language)
-        lines_below = self.lines_below(submission.pieces)
-        rows = [
-            tested_row(row, run_code("\n".join((*case.given_lines, *lines_below))))
-            for row, case in zip(self.pending_rows(), self.cases, strict=True)
-        ]
+        rows = self._run_cases(self.lines_below(submission.pieces))
         error_code = self.find_error(rows, submission.pieces)
         if error_code is not None:
             return self._failure(error_code, rows, active_language)

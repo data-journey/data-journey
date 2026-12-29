@@ -57,7 +57,7 @@ print(f"goal_reached = {goal_reached}")
 | `=>` | A ordem do símbolo está trocada |
 | `False` escrito direto | A mesma resposta para três dias |
 
-Os dois desafios: Rank S com até 3 testes reprovados, e nenhum paga afinidade.
+Os dois desafios: Rank S com até 2 testes reprovados, e nenhum paga afinidade.
 
 ## Escolhas feitas pelo agente
 | # | Escolha | Motivo |

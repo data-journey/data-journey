@@ -15,7 +15,7 @@
 | Já sabe / sai sabendo | Guarda e lê uma variável (1.1 A) / escreve uma frase que serve para qualquer valor |
 | Arquivo | `welcome.py`, 2 linhas: a 1 é do serviço, só de leitura; a 2 tem 1 pedaço editável |
 | Dados | As 3 contas de teste da cena: `Test_01`, `Test_02`, `Capivara`. Exceção à regra das 5 tabelas, como no 1.1 A |
-| Rank | S com até 3 testes reprovados (o capítulo usa 5); não paga afinidade |
+| Rank | S com até 2 testes reprovados (o capítulo usa 5; eram 3 até a auditoria de 2026-12-28); não paga afinidade |
 
 ```python
 player_name = "Test_01"
@@ -37,7 +37,7 @@ print(["Welcome, player!"])
 ## Escolhas feitas pelo agente
 | # | Escolha | Motivo |
 | :-- | :--- | :--- |
-| E1 | S com até 3 reprovados no B | São 4 blocos errados: com 5, testar todos ainda daria S |
+| E1 | S com até 2 reprovados no B | São 4 blocos errados: com 3, descer a lista um por um ainda daria S |
 | E2 | Colar com `+` não passa, mesmo com a saída certa | Sem isso ele termina o desafio sem ver a f-string. A fala diz que o resultado está certo e por que refazer |
 | E3 | A pergunta "Você viu tudo pela câmera?" virou fala antes das opções | No roteiro ela era o título do menu; sem ela, "Desde quando?" ficava solto |
 | E4 | Corredor com cenário provisório próprio | A arte entra sozinha em `images/backgrounds/pixelneko_corridor.png` |

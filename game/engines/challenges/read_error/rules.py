@@ -6,7 +6,7 @@ Python stops at the first error, so the second name only shows up after the firs
 from engines.challenges.shared.crooked_names import VARIABLE_NAME
 from engines.core.contracts import MentorPose
 from engines.core.mentors import EXPR_EXCITED, EXPR_EXPLAINING, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot
+from engines.core.typed_engine import OutputRow, PieceSlot, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_STRIP = "line_strip"
@@ -79,7 +79,7 @@ ERROR_BY_UNKNOWN_NAME: dict[str, str] = {FIRST_WRONG_NAME: ERR_FIRST_NAME, SECON
 
 def diagnose(rows: list[OutputRow]) -> str:
     """Which of the two planted names is still there, or what the player broke on the way."""
-    error = next((row.error for row in rows if row.error), None)
+    error = python_error(rows)
     if error is None:
         return ERR_TEXT_DIFFERS
     if error.kind is not ErrorKind.NAME:

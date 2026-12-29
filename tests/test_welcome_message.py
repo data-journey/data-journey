@@ -9,10 +9,9 @@ GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game")
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
-from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01
+from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01, CH01_ONE_LINE_MAX_FAILED_TESTS_FOR_S
 from engines.challenges.welcome_message.content import (
     CHALLENGE_ID_WELCOME_MESSAGE,
-    MAX_FAILED_TESTS_FOR_S,
     WELCOME_MESSAGE_DEFINITION,
 )
 from engines.challenges.welcome_message.engine import WelcomeMessageEngine
@@ -147,7 +146,7 @@ class TestEditor(unittest.TestCase):
 
 class TestRankAndSave(unittest.TestCase):
     def test_trying_every_wrong_block_costs_the_s(self):
-        self.assertLess(MAX_FAILED_TESTS_FOR_S, len(BLOCK_CODE) - 1)
+        self.assertLess(CH01_ONE_LINE_MAX_FAILED_TESTS_FOR_S, len(BLOCK_CODE) - 1)
 
     def test_rank_follows_the_hints(self):
         self.assertEqual(typed(ANSWER).run_tests().mastery_rank, "S")

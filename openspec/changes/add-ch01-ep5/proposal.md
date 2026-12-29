@@ -51,7 +51,7 @@ print(podium)
 | `[2]` | Veio uma pessoa sozinha |
 | `[0, 3]` ou `[0-3]` | Na fatia vai `:` |
 
-Os dois desafios: Rank S com até 3 testes reprovados (são 5 blocos em uma linha), e nenhum paga afinidade.
+Os dois desafios: Rank S com até 2 testes reprovados (são 5 blocos em uma linha; eram 3 até a auditoria de 2026-12-28), e nenhum paga afinidade.
 
 ## Escolhas feitas pelo agente
 | # | Escolha | Motivo |

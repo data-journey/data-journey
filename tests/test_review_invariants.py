@@ -6,7 +6,9 @@
 - The composed pieces of the Session (`MentorPanel`, `ResultTable`) follow the run state.
 """
 
+import io
 import os
+import pickle
 import sys
 import unittest
 
@@ -68,7 +70,7 @@ from engines.core.walkthrough import Walkthrough
 from engines.manga_guide.deck_session import MangaDeckSession, SlideView
 from engines.progression.chapter_summary import ChallengeLine, ChapterSummary
 from engines.python_runner.errors import ErrorKind, RunError
-from engines.registry import DEFAULT_REGISTRY, ProjectFile
+from engines.registry import DEFAULT_REGISTRY, ProjectFile, create_challenge_session
 from engines.screenplay.ui_labels import (
     BLOCKER_FAILING,
     BLOCKER_NOT_TESTED,
@@ -143,6 +145,60 @@ SAVED_CLASS_MODULES = {
 }
 
 
+# Tudo o que o pickle de um desafio aberto procura pelo nome, motor incluído.
+CLASSES_IN_CHALLENGE_SAVES = {
+    "engines.challenges.active_player.engine.ActivePlayerEngine",
+    "engines.challenges.active_player.session.ActivePlayerSession",
+    "engines.challenges.backpack_filter.engine.BackpackFilterEngine",
+    "engines.challenges.backpack_filter.rules.FilterRow",
+    "engines.challenges.backpack_filter.session.BackpackFilterSession",
+    "engines.challenges.backpack_filter.variant.FilterVariant",
+    "engines.challenges.champion.engine.ChampionEngine",
+    "engines.challenges.champion.session.ChampionSession",
+    "engines.challenges.clean_name.engine.CleanNameEngine",
+    "engines.challenges.clean_name.session.CleanNameSession",
+    "engines.challenges.fix_functions.engine.FixFunctionsEngine",
+    "engines.challenges.fix_functions.rules.CaseRow",
+    "engines.challenges.fix_functions.session.FixFunctionsSession",
+    "engines.challenges.goal_check.engine.GoalCheckEngine",
+    "engines.challenges.goal_check.session.GoalCheckSession",
+    "engines.challenges.greeting_label.engine.GreetingLabelEngine",
+    "engines.challenges.greeting_label.session.GreetingLabelSession",
+    "engines.challenges.hourly_total.engine.HourlyTotalEngine",
+    "engines.challenges.hourly_total.session.HourlyTotalSession",
+    "engines.challenges.loop_sum.engine.LoopSumEngine",
+    "engines.challenges.loop_sum.rules.LoopRow",
+    "engines.challenges.loop_sum.rules.TraceStep",
+    "engines.challenges.loop_sum.session.LoopSumSession",
+    "engines.challenges.loop_sum.variant.LoopVariant",
+    "engines.challenges.party_list.engine.PartyListEngine",
+    "engines.challenges.party_list.session.PartyListSession",
+    "engines.challenges.player_status.engine.PlayerStatusEngine",
+    "engines.challenges.player_status.session.PlayerStatusSession",
+    "engines.challenges.podium.engine.PodiumEngine",
+    "engines.challenges.podium.session.PodiumSession",
+    "engines.challenges.read_error.engine.ReadErrorEngine",
+    "engines.challenges.read_error.session.ReadErrorSession",
+    "engines.challenges.total_gems.engine.TotalGemsEngine",
+    "engines.challenges.total_gems.session.TotalGemsSession",
+    "engines.challenges.welcome_message.engine.WelcomeMessageEngine",
+    "engines.challenges.welcome_message.session.WelcomeMessageSession",
+    "engines.core.contracts.ChallengeBriefing",
+    "engines.core.contracts.ChallengeDefinition",
+    "engines.core.contracts.ChallengeResult",
+    "engines.core.mentor_panel.MentorPanel",
+    "engines.core.mission_briefing.BriefingItemRow",
+    "engines.core.mission_briefing.MissionBriefing",
+    "engines.core.result_table.ResultTable",
+    "engines.core.typed_editor.EditMode",
+    "engines.core.typed_engine.OutputRow",
+    "engines.core.typed_engine.PieceSlot",
+    "engines.core.walkthrough.Walkthrough",
+    "engines.python_runner.errors.ErrorKind",
+    "engines.python_runner.errors.RunError",
+}
+
+
 class TestEveryWrongOptionIsDiagnosed(unittest.TestCase):
     def test_loop_variants(self):
         for variant in (LOOP_SUM_VARIANT, EXTRA_SR_STOCK_VARIANT):
@@ -167,6 +223,32 @@ class TestSavedClassPaths(unittest.TestCase):
         for saved_class, module_path in SAVED_CLASS_MODULES.items():
             with self.subTest(saved_class=saved_class.__name__):
                 self.assertEqual(saved_class.__module__, module_path)
+
+
+class ClassCollector(pickle.Unpickler):
+    """Carrega um save e anota cada classe que ele procura."""
+
+    def __init__(self, saved: bytes) -> None:
+        super().__init__(io.BytesIO(saved))
+        self.paths: set[str] = set()
+
+    def find_class(self, module: str, name: str) -> object:
+        self.paths.add(f"{module}.{name}")
+        return super().find_class(module, name)
+
+
+class TestClassesInsideAChallengeSave(unittest.TestCase):
+    def test_every_class_a_save_looks_for_is_pinned(self):
+        """Falhou por classe a menos: um save antigo não abre mais. Classe nova: inclua na lista."""
+        paths = set()
+        for challenge_id in DEFAULT_REGISTRY.list_ids():
+            session = create_challenge_session(challenge_id)
+            session.run_tests()
+            session.mission_briefing(LANG_PT_BR)
+            collector = ClassCollector(pickle.dumps(session))
+            collector.load()
+            paths |= collector.paths
+        self.assertEqual(paths, CLASSES_IN_CHALLENGE_SAVES)
 
 
 class TestUiLabels(unittest.TestCase):

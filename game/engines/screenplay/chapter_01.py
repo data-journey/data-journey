@@ -43,6 +43,7 @@ from engines.challenges.goal_check.rules import (
     ERR_DEPENDS,
     ERR_EXACT_MISSED,
     ERR_FIXED_ANSWER,
+    ERR_NOT_EQUAL,
     ERR_NOT_YES_OR_NO,
     ERR_ONLY_EXACT,
     ERR_REVERSED,
@@ -1296,11 +1297,11 @@ TOTAL_GEMS = ChallengeLines(
         ),
         ERR_TOTAL_DIFFERS: line(
             pt_br=(
-                "Saiu número, mas não é esse! Compara Esperado e Saiu: tem que somar as duas lojas, em número "
+                "O total não é esse! Compara Esperado e Saiu: tem que somar as duas lojas, em número "
                 "inteiro!"
             ),
-            en="A number came out, but not this one! Compare Expected and Got: add both stores, as whole numbers!",
-            ja="数字は出たけど、これじゃない！「期待値」と「結果」を比べて。2つのお店を整数で足すんだよ！",
+            en="That's not the total! Compare Expected and Got: add both stores, as whole numbers!",
+            ja="合計がちがうよ！「期待値」と「結果」を比べて。2つのお店を整数で足すんだよ！",
         ),
         ERR_TOTAL_PYTHON: line(
             pt_br="Ele gritou! Embaixo da mesa ecoa! Lê a frase do terminal e confere os parênteses e os nomes!",
@@ -1481,6 +1482,11 @@ GOAL_CHECK = ChallengeLines(
             pt_br="Você respondeu sim para o dia ruim e não para o melhor. O Bento ia adorar. O símbolo está virado.",
             en="You said yes to the bad day and no to the best one. Bento would love it. The symbol is backwards.",
             ja="悪い日に「はい」、一番いい日に「いいえ」。ベントは喜ぶでしょうね。記号が逆向きよ。",
+        ),
+        ERR_NOT_EQUAL: line(
+            pt_br="Só um dia certo: o que passou da meta. Você perguntou se é diferente. Pergunte se chegou lá.",
+            en="Only one day is right: the one above the goal. You asked if it differs. Ask if it got there.",
+            ja="合っているのは、目標を超えた1日だけ。「違うか」を聞いたのね。「届いたか」を聞いて。",
         ),
         ERR_FIXED_ANSWER: line(
             pt_br="A mesma resposta para três dias diferentes. Isso é opinião. Compare `total` com `goal`.",
@@ -1752,8 +1758,8 @@ PLAYER_STATUS = ChallengeLines(
             ),
         ),
         ERR_SEVEN_MISSED: line(
-            pt_br="Sete dias ainda é uma semana. `<` deixa o 7 de fora. Você viu isso hoje cedo, com um bolo na mesa.",
-            en="Seven days is still a week. `<` leaves 7 out. You saw this earlier today, with a cake on the table.",
+            pt_br="Sete dias ainda é uma semana. `<` deixa o 7 de fora. Você viu isso hoje cedo, na meta do servidor.",
+            en="Seven days is still a week. `<` leaves 7 out. You saw this earlier today, in the server goal.",
             ja="7日はまだ1週間のうち。`<` だと7が入らない。今日、ケーキの前で見たはず。",
         ),
         ERR_STATUS_REVERSED: line(
@@ -2437,17 +2443,17 @@ HOURLY_TOTAL = ChallengeLines(
     prompt=line(
         pt_br=(
             "O `total.py` só lembra da última hora, porque `total` volta a zero em cada volta do `for`.\n"
-            "Crie `total` com 0 na linha 2, antes do `for`. Depois apague o zero da linha 4.\n"
+            "Faça o `total` lembrar de todas as horas. Você pode mexer nas linhas 2 e 4.\n"
             "Clique em TESTAR: são 3 listas pequenas. A de hoje, com 24 horas, roda depois."
         ),
         en=(
             "`total.py` only remembers the last hour, because `total` goes back to zero on every turn of the `for`.\n"
-            "Create `total` with 0 on line 2, before the `for`. Then erase the zero from line 4.\n"
+            "Make `total` remember every hour. You can change lines 2 and 4.\n"
             "Click TEST: there are 3 small lists. Today's, with 24 hours, runs afterwards."
         ),
         ja=(
             "`total.py` は最後の1時間しか覚えていない。`for` が回るたびに `total` が0に戻るから。\n"
-            "`for` の前の2行目で `total` を0で作ろう。それから4行目の0を消そう。\n"
+            "`total` が全部の時間を覚えるようにしよう。変えられるのは2行目と4行目。\n"
             "「テスト」をクリック。使うのは小さなリスト3つ。今日の24時間分は、そのあとで動く。"
         ),
     ),
@@ -2474,15 +2480,16 @@ HOURLY_TOTAL = ChallengeLines(
         example="steps = 0\nfor walk in [10, 5, 20]:\n    steps = steps + walk\nprint(steps)\n# 35",
         controls=line(
             pt_br=(
-                "Digitar: escreva a linha 2 e limpe a 4 · Montar com blocos: escolha cada linha numa lista · "
+                "Digitar: mexa nas linhas 2 e 4; uma pode ficar em branco · "
+                "Montar com blocos: escolha cada linha numa lista · "
                 "TESTAR confere 3 listas · Dica, se travar."
             ),
             en=(
-                "Type: write line 2 and clear line 4 · Build with blocks: pick each line from a list · "
+                "Type: change lines 2 and 4; a line may stay blank · Build with blocks: pick each line from a list · "
                 "TEST checks 3 lists · Hint, if you get stuck."
             ),
             ja=(
-                "入力する：2行目を書いて、4行目を空にする ・ ブロックで組む：各行をリストから選ぶ ・ "
+                "入力する：2行目と4行目を変える。空っぽの行があってもいい ・ ブロックで組む：各行をリストから選ぶ ・ "
                 "「テスト」で3つのリストを確認 ・ 困ったらヒント。"
             ),
         ),
@@ -2816,9 +2823,9 @@ PARTY_LIST = ChallengeLines(
             ja="ちがう人が入ってる！警備員さんを通ったのは `matches`！丸かっこに入れるのはそれ！",
         ),
         ERR_PARTY_PYTHON: line(
-            pt_br="Travou! Lê o terminal e confere a linha 5: nome da lista, ponto, `append`, parênteses. Um de cada!",
-            en="It crashed! Read the terminal and check line 5: list name, dot, `append`, parentheses. One of each!",
-            ja="止まっちゃった！ターミナルを読んで5行目を確認。リストの名前、点、`append`、丸かっこ。1つずつ！",
+            pt_br="Travou! O terminal diz a linha! Na 2 é `[ ]`. Na 5 é lista, ponto, `append` e parênteses!",
+            en="It crashed! The terminal names the line! On 2 it's `[ ]`. On 5: list, dot, `append`, parentheses!",
+            ja="止まっちゃった！ターミナルに行の番号があるよ！2行目は空の角かっこ。5行目はリスト、点、`append`、丸かっこ！",
         ),
         FEEDBACK_PASS_HIGH: line(
             pt_br=(

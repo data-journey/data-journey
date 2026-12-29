@@ -9,7 +9,7 @@
 ## Convite
 *No fim da cena do tempo livre com a Lia, em qualquer episódio a partir do 1.4.*
 
-- narrator "Já estou indo embora quando ouço uma batidinha. É ela, com a unha num copo."
+- narrator "Viro as costas e ouço uma batidinha. É ela, com a unha num copo."
 - lia (grin) "Mais tarde tem pizza de ontem na copa! Geladinha! Vem?"
 - mc "Por que você não esquenta?"
 - lia (excited) "Vem que eu defendo a minha tese!"

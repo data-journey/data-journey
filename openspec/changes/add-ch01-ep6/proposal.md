@@ -63,7 +63,7 @@ print(f"{len(played)} played: {played}")
 | `played + matches` | Aqui não se soma, se abre a porta |
 | `append(matches)` | Porta solta no meio da rua |
 
-Os dois desafios: Rank S com até 5 testes reprovados, e nenhum paga afinidade.
+Os dois desafios: Rank S com até 5 testes reprovados, e nenhum paga afinidade. O enunciado diz o resultado e quais linhas mudam; onde pôr o zero é a dica 2.
 
 ## Escolhas feitas pelo agente
 | # | Escolha | Motivo |

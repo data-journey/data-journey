@@ -5,7 +5,7 @@ import re
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, first_match
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match
 
 LINE_GOAL = "line_goal"
 PRINT_LINE = 'print(f"goal_reached = {goal_reached}")'
@@ -34,8 +34,8 @@ BLOCK_CODE: dict[str, str] = {
     BLOCK_DEPENDS: '"depends"',
     BLOCK_EQUAL: "total == goal",
     BLOCK_ABOVE: "total > goal",
-    BLOCK_AT_LEAST: "total >= goal",
     BLOCK_AT_MOST: "total <= goal",
+    BLOCK_AT_LEAST: "total >= goal",
 }
 
 SLOTS: tuple[PieceSlot, ...] = (
@@ -53,6 +53,7 @@ ERR_DEPENDS = "DEPENDS"
 ERR_EXACT_MISSED = "EXACT_MISSED"
 ERR_ONLY_EXACT = "ONLY_EXACT"
 ERR_REVERSED = "REVERSED"
+ERR_NOT_EQUAL = "NOT_EQUAL"
 ERR_FIXED_ANSWER = "FIXED_ANSWER"
 ERR_SINGLE_EQUAL = "SINGLE_EQUAL"
 ERR_SWAPPED_SYMBOL = "SWAPPED_SYMBOL"
@@ -64,6 +65,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_EXACT_MISSED: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_ONLY_EXACT: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_REVERSED: (MENTOR_YARA, EXPR_SMUG),
+    ERR_NOT_EQUAL: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_FIXED_ANSWER: (MENTOR_YARA, EXPR_SMUG),
     ERR_SINGLE_EQUAL: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_SWAPPED_SYMBOL: (MENTOR_YARA, EXPR_EXPLAINING),
@@ -80,6 +82,7 @@ ERROR_BY_ANSWERS: dict[tuple[str, ...], str] = {
     (NO, YES, NO): ERR_ONLY_EXACT,
     (YES, YES, NO): ERR_REVERSED,
     (YES, NO, NO): ERR_REVERSED,
+    (YES, NO, YES): ERR_NOT_EQUAL,
     (NO, NO, NO): ERR_FIXED_ANSWER,
     (YES, YES, YES): ERR_FIXED_ANSWER,
 }
@@ -89,8 +92,8 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     """The mistake in the comparison, or None when the three days got the right answer."""
     answers = tuple(row.actual or "" for row in rows)
     checks = (
-        (_SWAPPED_SYMBOL.search(piece) is not None, ERR_SWAPPED_SYMBOL),
-        (_SINGLE_EQUAL.search(piece) is not None, ERR_SINGLE_EQUAL),
+        (_SWAPPED_SYMBOL.search(code_only(piece)) is not None, ERR_SWAPPED_SYMBOL),
+        (_SINGLE_EQUAL.search(code_only(piece)) is not None, ERR_SINGLE_EQUAL),
         (any(row.error for row in rows), ERR_PYTHON),
         (piece.strip() == BLOCK_CODE[BLOCK_DEPENDS], ERR_DEPENDS),
     )

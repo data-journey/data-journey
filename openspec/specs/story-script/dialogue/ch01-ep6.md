@@ -20,7 +20,7 @@
 - mc "{i}(No domingo eu quis consertar essa linha com um palpite. Hoje eu trouxe a conta.){/i}"
 
 **Nos outros casos**
-- mc "{i}(No domingo eu nem olhei direito pra esse telão. Hoje a gente tá se encarando.){/i}"
+- mc "{i}(No domingo eu achei que isso era moleza. Hoje a gente tá se encarando.){/i}"
 
 - narrator "Ninguém pediu isso. Não tem tarefa, não tem prazo, não tem Dora. Eu tô trabalhando por gosto. Minha mãe não pode saber."
 - narrator "A lista tem vinte e quatro linhas, uma por hora. Cada linha diz quanta gente nova no dia passou na regra de ontem: entrou **e** jogou."
@@ -133,7 +133,7 @@
 
 **Se chamou a Yara**
 - narrator "A porta da escada bate. A Lia aparece com um pacote de salgadinho e a cara de quem não foi convidada pra festa."
-- lia (excited) "Conta misteriosa à noite e NINGUÉM me chama? Eu trouxe comida!"
+- lia (excited) "Luz acesa à noite e NINGUÉM me chama? Eu trouxe comida!"
 
 **Se chamou a Lia**
 - narrator "O elevador apita. A Yara está dentro, de casaco, olhando pra frente, como se o elevador tivesse decidido sozinho."

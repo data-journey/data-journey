@@ -39,8 +39,8 @@ BLOCK_CODE: dict[str, str] = {
     BLOCK_ONE: "champion = top_players[1]",
     BLOCK_LAST: "champion = top_players[-1]",
     BLOCK_PARENTHESES: "champion = top_players(0)",
-    BLOCK_ZERO: "champion = top_players[0]",
     BLOCK_FIXED: 'champion = "CometaRuim"',
+    BLOCK_ZERO: "champion = top_players[0]",
 }
 
 SLOTS: tuple[PieceSlot, ...] = (

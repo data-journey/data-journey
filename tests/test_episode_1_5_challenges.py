@@ -93,6 +93,7 @@ class TestPodium(DiagnosisCase, unittest.TestCase):
         ("podium = top_players", podium.ERR_WHOLE_LIST),
         ("podium = top_players[0:]", podium.ERR_WHOLE_LIST),
         ("podium = top_players[2]", podium.ERR_ONE_PERSON),
+        ("podium = top_players[3]", podium.ERR_ONE_PERSON),
         ("podium = top_players[2:3]", podium.ERR_LIST_DIFFERS),
         ("podium = top_players[0:1]", podium.ERR_LIST_DIFFERS),
         ("podium = top_players[0, 3]", podium.ERR_COMMA),

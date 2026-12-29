@@ -1,9 +1,11 @@
 """Vocabulary of the total-gems challenge: its line, blocks, test sales and diagnosis."""
 
+import re
+
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, first_match
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_TOTAL = "line_total"
@@ -76,16 +78,21 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
 ERROR_BY_KIND: dict[ErrorKind, str] = {ErrorKind.TYPE: ERR_HALF_CONVERTED, ErrorKind.VALUE: ERR_NOT_A_NUMBER}
 
 
+_CONVERTS = re.compile(r"\bint\s*\(")
+
+
 def diagnose(rows: list[OutputRow], piece: str) -> str:
     """Why the total is wrong, from what Python said or from the number that came out."""
-    error = next((row.error for row in rows if row.error), None)
+    error = python_error(rows)
     if error is not None:
+        if "," in piece:
+            return ERR_PYTHON
         return ERROR_BY_KIND.get(error.kind, ERR_PYTHON)
     outputs = [row.actual for row in rows]
     is_glued = outputs == GLUED_TOTALS
     is_same_for_all = len(set(outputs)) == 1
     checks = (
-        (is_glued and "int(" in piece, ERR_CONVERTED_LATE),
+        (is_glued and _CONVERTS.search(piece) is not None, ERR_CONVERTED_LATE),
         (is_glued, ERR_GLUED),
         (is_same_for_all and any(row.status == STATUS_PASS for row in rows), ERR_FIXED_TOTAL),
     )

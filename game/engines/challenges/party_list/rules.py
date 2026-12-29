@@ -5,7 +5,7 @@ import re
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, first_match
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_EMPTY_LIST = "line_empty_list"
@@ -45,7 +45,7 @@ BLOCK_REPLACE = "replace"
 BLOCK_ASSIGNED_APPEND = "assigned_append"
 BLOCK_APPEND = "append"
 
-EMPTY_LIST_BLOCKS: tuple[str, ...] = (BLOCK_BLANK, BLOCK_ZERO, BLOCK_EMPTY_LIST)
+EMPTY_LIST_BLOCKS: tuple[str, ...] = (BLOCK_BLANK, BLOCK_EMPTY_LIST, BLOCK_ZERO)
 APPEND_BLOCKS: tuple[str, ...] = (BLOCK_BLANK, BLOCK_REPLACE, BLOCK_APPEND, BLOCK_ASSIGNED_APPEND)
 BLOCK_CODE: dict[str, str] = {
     BLOCK_BLANK: "",
@@ -102,7 +102,7 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
     if all(row.status == STATUS_PASS for row in rows):
         return None
     creation, addition = (piece.strip() for piece in pieces)
-    error = next((row.error for row in rows if row.error), None)
+    error = python_error(rows)
     missing_name = error.detail if error is not None and error.kind is ErrorKind.NAME else ""
     checks = (
         (not creation and not addition, ERR_BOTH_BLANK),

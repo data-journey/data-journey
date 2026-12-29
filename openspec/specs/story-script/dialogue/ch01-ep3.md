@@ -202,6 +202,7 @@
 - lia (grin) "Zero nunca se joga fora! Uma hora falta!"
 - mc "Quem corta?"
 - yara (neutral) "Quem leu."
+- narrator "O primeiro pedaço cai em pé. É um sinal, mas não sei de quê."
 
 ### RESPONDER · O primeiro pedaço
 1. **Para a Yara.**

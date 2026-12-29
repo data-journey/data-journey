@@ -2,7 +2,7 @@
 
 ## Licenciamento Dual do Projeto
 
-- **Código-fonte e Motores Educativos** (`game/engines/`, infraestrutura e scripts de sistema): licenciados sob **Apache License 2.0** (ver `LICENSE`). As falas e os textos didáticos em `game/engines/screenplay/` e `game/engines/data/glossary_ch00.py` ficam **fora** da Apache 2.0: são conteúdo criativo.
+- **Código-fonte e Motores Educativos** (`game/engines/`, infraestrutura e scripts de sistema): licenciados sob **Apache License 2.0** (ver `LICENSE`). As falas e os textos didáticos em `game/engines/screenplay/` e `game/engines/data/glossary_ch*.py` ficam **fora** da Apache 2.0: são conteúdo criativo.
 - **Conteúdo Criativo Original** (roteiro, diálogos, personagens, universo *PixelNeko Studios* / *Starlight Chronicles*, arte final e áudio original): **Todos os Direitos Reservados** ao criador do projeto.
 - **Ativos de Terceiros:** cada fonte, música, efeito sonoro, pacote visual ou voz sintética segue estritamente sua licença de origem listada na tabela abaixo.
 

@@ -5,7 +5,7 @@ import re
 from engines.core.contracts import MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, first_match
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match
 from engines.python_runner.errors import ErrorKind
 
 LINE_HAS_PLAYED = "line_has_played"
@@ -87,6 +87,8 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
 
 _SYMBOL_OF_OTHER_LANGUAGES = re.compile(r"[&|!](?!=)")
 _COMBINES = re.compile(r"\band\b")
+_CHOOSES_EITHER = re.compile(r"\bor\b")
+_COUNTS_ZERO = re.compile(r">=\s*0\b")
 YES, NO = (PRINTED_ANSWER.format(answer=answer) for answer in (True, False))
 # Answers in the order of `ACCOUNTS` -> the mistake in the rule.
 ERROR_BY_ANSWERS: dict[tuple[str, ...], str] = {
@@ -101,7 +103,7 @@ def diagnose_python(rows: list[OutputRow], pieces: tuple[str, ...]) -> str:
     """What stopped Python: a symbol from another language, a name never created or something else."""
     error = next(row.error for row in rows if row.error)
     checks = (
-        (any(_SYMBOL_OF_OTHER_LANGUAGES.search(piece) for piece in pieces), ERR_SYMBOL),
+        (any(_SYMBOL_OF_OTHER_LANGUAGES.search(code_only(piece)) for piece in pieces), ERR_SYMBOL),
         (error.kind is ErrorKind.NAME and error.detail == VARIABLE_HAS_PLAYED, ERR_NO_HAS_PLAYED),
     )
     return first_match(checks, ERR_PYTHON)
@@ -111,8 +113,12 @@ def diagnose_answers(rows: list[OutputRow], pieces: tuple[str, ...]) -> str:
     """Which half of the rule is missing, from the answers of the four accounts."""
     answers = tuple(row.actual or "" for row in rows)
     error_code = ERROR_BY_ANSWERS.get(answers, ERR_ANSWERS_DIFFER)
+    has_played, active = (code_only(piece) for piece in pieces)
+    everyone_without_or = error_code == ERR_EITHER and _CHOOSES_EITHER.search(active) is None
     checks = (
         (not set(answers) <= {YES, NO}, ERR_NOT_YES_OR_NO),
-        (error_code == ERR_LOGIN_ONLY and _COMBINES.search(pieces[-1]) is not None, ERR_ZERO_COUNTS),
+        (everyone_without_or and _COUNTS_ZERO.search(has_played) is not None, ERR_ZERO_COUNTS),
+        (everyone_without_or, ERR_ANSWERS_DIFFER),
+        (error_code == ERR_LOGIN_ONLY and _COMBINES.search(active) is not None, ERR_ZERO_COUNTS),
     )
     return first_match(checks, error_code)

@@ -5,7 +5,7 @@ import re
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, first_match
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_BEFORE = "line_before"
@@ -88,10 +88,10 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
     if all(row.status == STATUS_PASS for row in rows):
         return None
     before, inside = pieces
-    error = next((row.error for row in rows if row.error), None)
+    error = python_error(rows)
     totals = tuple(row.actual or "" for row in rows)
     checks = (
-        (any(_COMPARES_TOTAL.search(piece) for piece in pieces), ERR_COMPARED),
+        (any(_COMPARES_TOTAL.search(code_only(piece)) for piece in pieces), ERR_COMPARED),
         (error is None and _RESTARTS_TOTAL.search(inside) is not None, ERR_STILL_RESETS),
         (error is not None and error.kind is ErrorKind.NAME and error.detail == VARIABLE_TOTAL, ERR_NO_TOTAL),
         (error is not None and error.kind is ErrorKind.TYPE, ERR_NOT_A_NUMBER),

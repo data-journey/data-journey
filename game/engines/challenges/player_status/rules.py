@@ -1,9 +1,11 @@
 """Vocabulary of the player-status challenge: its two whole lines, blocks, test accounts and diagnosis."""
 
+import re
+
 from engines.core.contracts import MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, first_match
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match
 from engines.python_runner.errors import ErrorKind
 
 LINE_CONDITION = "line_condition"
@@ -104,6 +106,9 @@ ERROR_BY_STATUSES: dict[tuple[str, ...], str] = {
 }
 
 
+_COMPARES_STATUS = re.compile(r"status\s*==")
+
+
 def diagnose_python(rows: list[OutputRow], pieces: tuple[str, ...]) -> str:
     """What stopped Python: a blank line, a forgotten colon, a missing quote or something else."""
     condition, status = (piece.strip() for piece in pieces)
@@ -111,9 +116,10 @@ def diagnose_python(rows: list[OutputRow], pieces: tuple[str, ...]) -> str:
     is_bare_word = error.kind is ErrorKind.NAME and error.detail.upper() in STATUSES
     checks = (
         (not status, ERR_NO_STATUS),
+        (not condition, ERR_NO_CONDITION),
         (condition.startswith("else"), ERR_ELSE_WITH_QUESTION),
-        (not condition.endswith(":"), ERR_NO_COLON),
-        (status.startswith("status =="), ERR_COMPARED),
+        (not code_only(condition).rstrip().endswith(":"), ERR_NO_COLON),
+        (_COMPARES_STATUS.match(status) is not None, ERR_COMPARED),
         (is_bare_word, ERR_NO_QUOTES),
     )
     return first_match(checks, ERR_PYTHON)

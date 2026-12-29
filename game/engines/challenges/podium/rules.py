@@ -6,7 +6,7 @@ from engines.challenges.shared.rankings import ranking_line
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, first_match
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_PODIUM = "line_podium"
@@ -38,8 +38,8 @@ BLOCK_CODE: dict[str, str] = {
     BLOCK_TWO: "podium = top_players[0:2]",
     BLOCK_COMMA: "podium = top_players[0, 3]",
     BLOCK_FROM_ONE: "podium = top_players[1:3]",
-    BLOCK_THREE: "podium = top_players[0:3]",
     BLOCK_FOUR: "podium = top_players[0:4]",
+    BLOCK_THREE: "podium = top_players[0:3]",
 }
 
 SLOTS: tuple[PieceSlot, ...] = (
@@ -96,13 +96,14 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     """Where the slice was cut wrong, or None when the three podiums are complete."""
     if all(row.status == STATUS_PASS for row in rows):
         return None
-    error = next((row.error for row in rows if row.error), None)
+    error = python_error(rows)
     lists = tuple(row.actual or "" for row in rows)
     checks = (
         (_CALLED_LIST.search(piece) is not None, ERR_PARENTHESES),
         (_COMMA_INSIDE.search(piece) is not None, ERR_COMMA),
         (_DASH_INSIDE.search(piece) is not None, ERR_DASH),
         (error is not None and error.kind is ErrorKind.NAME and error.detail == VARIABLE_PODIUM, ERR_NO_PODIUM),
+        (error is not None and error.kind is ErrorKind.INDEX, ERR_ONE_PERSON),
         (error is not None, ERR_PYTHON),
         (not lists[0].startswith(LIST_START), ERR_ONE_PERSON),
     )

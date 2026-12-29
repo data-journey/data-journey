@@ -4,6 +4,7 @@ The rest of the line is ready, so a beginner types little and the code still run
 `engines.python_runner`. The same pieces can be built with blocks (`PieceSlot.blocks`).
 """
 
+import re
 from abc import abstractmethod
 from dataclasses import dataclass
 
@@ -15,6 +16,7 @@ from engines.python_runner.runner import RunOutcome
 # Fits the longest whole line of the chapter: `active = recent_login and has_played`.
 MAX_PIECE_CHARS = 40
 SPACE_MARK = "·"
+_TEXT_OR_COMMENT = re.compile(r"""\"[^\"]*\"|'[^']*'|#.*""")
 
 
 @dataclass(frozen=True)
@@ -86,7 +88,8 @@ class TypedPieceEngine(BaseChallengeEngine):
 
     def line_id_of_error(self, rows: list[OutputRow]) -> str | None:
         """The editable line where Python stopped; None without an error or on a read-only line."""
-        line_no = next((row.error.line_no for row in rows if row.error), None)
+        error = python_error(rows)
+        line_no = error.line_no if error else None
         last_line_no = len(self.given_lines)
         for slot in self.slots:
             last_line_no += len(slot.lines_above) + 1
@@ -111,6 +114,16 @@ def tested_row(row: OutputRow, outcome: RunOutcome) -> OutputRow:
 def first_match(checks: tuple[tuple[bool, str], ...], default: str) -> str:
     """Error code of the first check that applies: the order of the checks is the priority."""
     return next((error_code for applies, error_code in checks if applies), default)
+
+
+def python_error(rows: list[OutputRow]) -> RunError | None:
+    """The first error Python gave in the tests, or None when every one ran to the end."""
+    return next((row.error for row in rows if row.error), None)
+
+
+def code_only(piece: str) -> str:
+    """`piece` without its texts and comments, for the checks that look for a symbol or a word."""
+    return _TEXT_OR_COMMENT.sub("", piece)
 
 
 def show_spaces(text: str) -> str:

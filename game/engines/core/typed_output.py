@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 
 from engines.core.contracts import STATUS_FAIL
-from engines.core.typed_engine import OutputRow, show_spaces
+from engines.core.typed_engine import OutputRow, python_error, show_spaces
 from engines.python_runner.errors import ErrorKind, RunError
 
 TRACEBACK_HEADER = "Traceback (most recent call last):"
@@ -25,7 +25,7 @@ def shown_actual(row: OutputRow, is_stale: bool) -> str | None:
 
 def first_error(rows: Iterable[OutputRow], is_stale: bool) -> RunError | None:
     """The Python error to explain below the table; None when the code changed since the test."""
-    return None if is_stale else next((row.error for row in rows if row.error), None)
+    return None if is_stale else python_error(rows)
 
 
 def name_error_traceback(error: RunError | None, code_lines: list[str], file_label: str) -> tuple[str, ...]:

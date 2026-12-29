@@ -92,7 +92,8 @@ def diagnose_output(rows: list[OutputRow], stored: object, player_name: str) -> 
     """Why code that ran did not greet both people. `stored` is what the player's line 1 kept."""
     own_row, other_row = rows
     prints_visitor = greeting_for(VISITOR)
-    ignores_label = own_row.actual == other_row.actual
+    # Storing the very name of the second test makes both outputs equal, with the label read or not.
+    ignores_label = own_row.actual == other_row.actual and stored != other_name(player_name)
     checks = (
         (other_row.actual == greeting_for(VARIABLE_NAME), ERR_QUOTED_LABEL),
         (other_row.actual == prints_visitor and (stored != VISITOR or player_name == VISITOR), ERR_ONLY_STORED),

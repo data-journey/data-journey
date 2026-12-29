@@ -33,6 +33,9 @@ class TestSceneClock(unittest.TestCase):
                 self.assertEqual(clocks, sorted(set(clocks)))
                 self.assertTrue(all(CLOCK.fullmatch(clock) for clock in clocks))
 
+    def test_first_hours_are_the_ones_the_scene_says(self):
+        self.assertEqual(clocks_of("ch01_ep1"), ["08:52", "09:06"])
+
     def test_episode_1_6_happens_after_hours(self):
         self.assertGreater(min(clocks_of("ch01_ep6")), "18:20")
 

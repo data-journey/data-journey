@@ -64,7 +64,7 @@ label ch01_ep6:
     if ch00_lobby_focus == CH00_LOBBY_METRICS:
         mc "{i}(No domingo eu quis consertar essa linha com um palpite. Hoje eu trouxe a conta.){/i}"
     else:
-        mc "{i}(No domingo eu nem olhei direito pra esse telão. Hoje a gente tá se encarando.){/i}"
+        mc "{i}(No domingo eu achei que isso era moleza. Hoje a gente tá se encarando.){/i}"
     "Ninguém pediu isso. Não tem tarefa, não tem prazo, não tem Dora. Eu tô trabalhando por gosto. Minha mãe não pode saber."
     "A lista tem vinte e quatro linhas, uma por hora. Cada linha diz quanta gente nova no dia passou na regra de ontem: entrou {b}e{/b} jogou."
     mc "Soma tudo, dá mil e duzentos, eu janto. Um plano simples."
@@ -148,7 +148,7 @@ label ch01_ep6:
             jump ch01_ep6_lia_first
 
 label ch01_ep6_yara_first:
-    $ add_affinity("yara", 1)
+    $ add_affinity(CH00_MENTOR_YARA, 1)
     mc "{i}(Digito: 'tá ocupada?'. Apago. Digito: 'travei'. Envio.){/i}"
     show yara neutral at left with dissolve
     "O elevador abre antes de eu guardar o celular. A Yara sai de casaco, com a bolsa no ombro."
@@ -159,11 +159,11 @@ label ch01_ep6_yara_first:
     show lia excited at left
     with dissolve
     "A porta da escada bate. A Lia aparece com um pacote de salgadinho e a cara de quem não foi convidada pra festa."
-    lia "Conta misteriosa à noite e NINGUÉM me chama? Eu trouxe comida!"
+    lia "Luz acesa à noite e NINGUÉM me chama? Eu trouxe comida!"
     jump ch01_ep6_witness
 
 label ch01_ep6_lia_first:
-    $ add_affinity("lia", 1)
+    $ add_affinity(CH00_MENTOR_LIA, 1)
     mc "{i}(Digito: 'você sabe contar?'. Ela responde antes de eu mandar o ponto.){/i}"
     show lia excited at left with dissolve
     "A escada treme. A Lia desce de dois em dois degraus, com um pacote de salgadinho aberto na boca."

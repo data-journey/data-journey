@@ -126,7 +126,7 @@ label ch01_ep2:
     ## A única escolha do episódio que paga pontos: 2 em qualquer opção
     menu:
         "Yara. Travei.":
-            $ add_affinity("yara", 2)
+            $ add_affinity(CH00_MENTOR_YARA, 2)
             "Ela já está do meu lado. A cadeira dela ainda está girando, sozinha, lá do outro lado."
             show yara neutral at center with dissolve
             yara "Dois minutos de travamento. Pediu cedo."
@@ -135,7 +135,7 @@ label ch01_ep2:
             yara "...Bom. O pedido, não a tampa. Lia, ele é seu até as três."
             hide yara with dissolve
         "Lia. Socorro, mas baixinho.":
-            $ add_affinity("lia", 2)
+            $ add_affinity(CH00_MENTOR_LIA, 2)
             "Ela levanta rápido demais. A bancada inteira faz barulho de gaveta de talher."
             show lia excited at center with dissolve
             lia "Meu primeiro resgate do dia! Do seu dia. Eu já me resgatei seis vezes!"

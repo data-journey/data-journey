@@ -80,6 +80,7 @@ class TestDiagnosis(unittest.TestCase):
         ('"Ana"', "", ERR_LABEL_NOT_READ, LINE_PRINT),
         ('"Ana"', '"Bento"', ERR_LABEL_NOT_READ, LINE_PRINT),
         ('"Bento"', "player_name", ERR_OTHER_NAME, LINE_NAME),
+        ('"Bia"', "player_name", ERR_OTHER_NAME, LINE_NAME),
         ('"Anna"', "player_name", ERR_OTHER_NAME, LINE_NAME),
         ('"ana"', "player_name", ERR_TEXT_DIFFERS, LINE_NAME),
         ('"Ana "', "player_name", ERR_TEXT_DIFFERS, LINE_NAME),

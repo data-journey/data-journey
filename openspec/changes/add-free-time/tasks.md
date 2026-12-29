@@ -10,4 +10,5 @@
 - [ ] 2.2 Criador joga "Protótipos > Tempo livre e convite" e aprova (dono: criador)
 
 ## 3. Roteiro
-- [ ] 3.1 Escrever os convites e as cenas de Lia 1 e Yara 1 com o `light-novel-writer` (dono: agente)
+- [x] 3.1 Convite e cena de Lia 1, em `game/chapters/bond_lia_1.rpy`
+- [ ] 3.2 Escrever o convite e a cena de Yara 1 (dono: agente)

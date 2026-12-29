@@ -4,7 +4,7 @@
 
 label lia_bond_1_invite:
     show lia neutral
-    "Já estou indo embora quando ouço uma batidinha. É ela, com a unha num copo."
+    "Viro as costas e ouço uma batidinha. É ela, com a unha num copo."
     show lia grin
     lia "Mais tarde tem pizza de ontem na copa! Geladinha! Vem?"
     mc "Por que você não esquenta?"
