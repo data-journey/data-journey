@@ -1,13 +1,12 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2026-12-28 · **Branch:** `develop` (a `feat/editor-digitado` entrou por PR) · **Fase:** Vertical Slice; Capítulo 1 com 6 dos 9 episódios montados
+**Atualizado em:** 2026-12-29 · **Branch:** `feat/cap1-ep7` · **Fase:** Vertical Slice; Capítulo 1 com 6 dos 9 episódios montados
 
 ## Comece por aqui
 Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo 1."**
 
-1. **Criar uma branch nova** a partir de `develop` atualizada (`feat/cap1-ep7`).
-2. **Dividir `screenplay/chapter_01.py` por episódio** (tem mais de 2.800 linhas), se o criador concordar com a pergunta 1 abaixo.
-3. **Episódio 1.7.** Texto em `openspec/specs/story-script/dialogue/ch01-ep7.md`. Tem a manhã de quinta no café (`ch01_cafe_thursday`), e é nele que o jogador passa a cuidar do recuo das linhas.
+1. **Feito em 2026-12-29:** branch `feat/cap1-ep7` e roteiro do Cap. 1 dividido em `screenplay/chapter_01/ep1.py` … `ep6.py`.
+2. **Episódio 1.7.** Roteiro em `screenplay/chapter_01/ep7.py`. Texto em `openspec/specs/story-script/dialogue/ch01-ep7.md`. Tem a manhã de quinta no café (`ch01_cafe_thursday`), e é nele que o jogador passa a cuidar do recuo das linhas.
 
 ## Onde estamos
 | Episódio | Conceitos | Commit | Situação |
@@ -29,14 +28,12 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 ## Com o criador
 - [ ] Jogar 1.1 a 1.6 pelo menu "Protótipos", marcar o tempo e aprovar
 - [ ] Ler o texto do Bond Event da Lia: `openspec/specs/story-script/dialogue/bond-lia-1.md`
-- [ ] Testar o Cap. 0 com 5 iniciantes, e o desafio 1.1 A com 2
+- [ ] Testar já o Cap. 0 e o desafio 1.1 A com 2 iniciantes (decidido em 2026-12-29), depois o Cap. 0 com 5
 - [ ] Confirmar P4 (a Lia conduz a Semana 1), G1b, G5b e G5c
 - [ ] Aprovar a primeira imagem da Íris e da Maya
 
 ## Perguntas abertas para o criador
-1. Dividir `screenplay/chapter_01.py` por episódio antes do 1.7? Recomendo sim. Muda a regra "1 arquivo por capítulo" do `AGENTS.md`.
-2. Escolhas por episódio: o `AGENTS.md` diz 3 a 4, o roteiro diz 5 a 7 e os episódios têm de 5 a 7. Recomendo valer 5 a 7.
-3. Testar já com 2 iniciantes, no Cap. 0 e no 1.1? Recomendo sim: nenhum jogador real testou os 12 desafios, e é o maior risco do projeto.
+Nenhuma. Decididas em 2026-12-29 (P6 a P8 em `plan-python-chapters/tasks.md`): roteiro do Cap. 1 com 1 arquivo por episódio, 5 a 7 escolhas de fala por episódio, teste já com 2 iniciantes.
 
 ## Com o agente
 1. Juntar os ajudantes repetidos dos testes de desafio (`typed`, `DiagnosisCase`).

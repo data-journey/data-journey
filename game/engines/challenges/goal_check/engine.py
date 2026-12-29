@@ -5,7 +5,7 @@ from engines.challenges.goal_check.rules import BLOCK_CODE, CASES, ERROR_MENTOR_
 from engines.core.fixed_cases import FixedCasesEngine
 from engines.core.mentors import PASS_MENTORS_YARA
 from engines.core.typed_engine import OutputRow
-from engines.screenplay.chapter_01 import GOAL_CHECK
+from engines.screenplay.chapter_01.ep3 import GOAL_CHECK
 from engines.screenplay.ui_labels import GOAL_CHECK_EXPECTED
 
 

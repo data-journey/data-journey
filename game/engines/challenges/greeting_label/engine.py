@@ -38,7 +38,7 @@ from engines.core.mentors import PASS_MENTORS_LIA
 from engines.core.typed_engine import OutputRow, TypedPieceEngine, TypedSubmission, tested_row
 from engines.progression.player_name import DEFAULT_PLAYER_NAME
 from engines.python_runner.runner import RunOutcome, run_code
-from engines.screenplay.chapter_01 import GREETING_LABEL
+from engines.screenplay.chapter_01.ep1 import GREETING_LABEL
 from engines.screenplay.ui_labels import GREETING_EXPECTED, YOUR_NAME
 
 

@@ -12,7 +12,7 @@ from engines.challenges.hourly_total.rules import (
 from engines.core.fixed_cases import FixedCasesEngine
 from engines.core.mentors import PASS_MENTORS_YARA
 from engines.core.typed_engine import OutputRow
-from engines.screenplay.chapter_01 import HOURLY_TOTAL
+from engines.screenplay.chapter_01.ep6 import HOURLY_TOTAL
 from engines.screenplay.ui_labels import HOURLY_TOTAL_EXPECTED
 
 

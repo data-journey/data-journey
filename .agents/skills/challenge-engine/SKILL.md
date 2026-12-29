@@ -85,7 +85,7 @@ game/engines/
     shared/        tokens de código sobre `items`, destaque de sintaxe e fatos comuns de um capítulo (chapter_00.py)
     <desafio>/     1 pasta por tipo de desafio (ex.: backpack_filter, loop_sum, fix_functions)
     training_extras/  variantes só de conteúdo para o modo treino
-  screenplay/    o roteiro: TODAS as falas dos desafios, 1 arquivo por capítulo (chapter_00.py, training.py)
+  screenplay/    o roteiro: TODAS as falas dos desafios: chapter_00.py e training.py; do Cap. 1 em diante, 1 pasta por capítulo com 1 arquivo por episódio (chapter_01/ep1.py)
                  + lines.py (say/line/step/walkthrough/ChallengeLines) + ui_labels.py (rótulos curtos da tela)
   registry.py    só monta o catálogo (composição) e o mapa modo → tela
 ```
