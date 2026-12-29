@@ -105,6 +105,24 @@ image bg pixelneko_break_room = dj_asset(
     ),
 )
 
+## Até a arte da noite existir, o mesmo lobby com a luz baixa.
+image bg pixelneko_lobby_night = dj_asset(
+    "images/backgrounds/pixelneko_lobby_blank_night.png",
+    Transform("bg pixelneko_lobby", matrixcolor=TintMatrix(DJ_NIGHT_TINT)),
+)
+
+image bg pixelneko_stairwell = dj_asset(
+    "images/backgrounds/pixelneko_stairwell.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_NAVY),
+        (120, 120), Text("BG PLACEHOLDER • ESCADA DE EMERGÊNCIA", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+    ),
+)
+
+## A luz do lobby apagada: cobre o cenário e as personagens, nunca a caixa de texto.
+image lights_out = Transform(Solid(DJ_INK), alpha=0.88)
+
 ## Sprites Dalva (4 expressões) --------------------------------------------------
 
 image dalva neutral = dj_asset(
@@ -819,5 +837,49 @@ image manga ch01_p36_slice = dj_asset(
         (12, 12), Solid(DJ_PAPER),
         (60, 60), Text("GUIA MANGÁ • FATIA DE LISTA 4/4: A LISTA CONTINUA INTEIRA", size=38, color=DJ_INK, xsize=1140, substitute=False),
         (60, 180), Text("queue[1:3]", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p37_append = dj_asset(
+    "images/manga_panels/ch01_p37_append.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • APPEND COM FILTRO 1/4: UMA FILA ENORME", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("guests = []", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p38_append = dj_asset(
+    "images/manga_panels/ch01_p38_append.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • APPEND COM FILTRO 2/4: O SEGURANÇA É O IF", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("if tickets > 0:", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p39_append = dj_asset(
+    "images/manga_panels/ch01_p39_append.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • APPEND COM FILTRO 3/4: APPEND ABRE A PORTA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("guests.append(tickets)", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p40_append = dj_asset(
+    "images/manga_panels/ch01_p40_append.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • APPEND COM FILTRO 4/4: QUANTOS E QUEM", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("len(guests)", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )

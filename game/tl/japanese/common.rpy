@@ -803,3 +803,9 @@ translate japanese strings:
 
     old "Depois das 14h12"
     new "14時12分のあと"
+
+    old "Escada de emergência"
+    new "非常階段"
+
+    old "Até a impressora acordar"
+    new "プリンターが目を覚ますまで"

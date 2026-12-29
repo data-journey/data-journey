@@ -803,3 +803,9 @@ translate english strings:
 
     old "Depois das 14h12"
     new "After 2:12 p.m."
+
+    old "Escada de emergência"
+    new "Emergency stairs"
+
+    old "Até a impressora acordar"
+    new "Until the printer wakes up"

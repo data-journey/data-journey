@@ -27,9 +27,15 @@ from engines.challenges.goal_check.session import GoalCheckSession
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.greeting_label.engine import GreetingLabelEngine
 from engines.challenges.greeting_label.session import GreetingLabelSession
+from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.hourly_total.engine import HourlyTotalEngine
+from engines.challenges.hourly_total.session import HourlyTotalSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
+from engines.challenges.party_list.engine import PartyListEngine
+from engines.challenges.party_list.session import PartyListSession
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.player_status.engine import PlayerStatusEngine
 from engines.challenges.player_status.session import PlayerStatusSession
@@ -90,6 +96,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_ACTIVE_PLAYER: ActivePlayerSession,
     CHALLENGE_ID_CHAMPION: ChampionSession,
     CHALLENGE_ID_PODIUM: PodiumSession,
+    CHALLENGE_ID_HOURLY_TOTAL: HourlyTotalSession,
+    CHALLENGE_ID_PARTY_LIST: PartyListSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -111,6 +119,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(ActivePlayerEngine())
     registry.register(ChampionEngine())
     registry.register(PodiumEngine())
+    registry.register(HourlyTotalEngine())
+    registry.register(PartyListEngine())
     return registry
 
 

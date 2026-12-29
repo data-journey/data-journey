@@ -13,8 +13,10 @@ from engines.challenges.clean_name.rules import ERROR_MENTOR_DISPATCH as CLEAN_E
 from engines.challenges.fix_functions.rules import ERROR_MENTOR_DISPATCH as FIX_ERROR_MENTORS
 from engines.challenges.goal_check.rules import ERROR_MENTOR_DISPATCH as GOAL_ERROR_MENTORS
 from engines.challenges.greeting_label.rules import ERROR_MENTOR_DISPATCH as GREETING_ERROR_MENTORS
+from engines.challenges.hourly_total.rules import ERROR_MENTOR_DISPATCH as HOURLY_ERROR_MENTORS
 from engines.challenges.loop_sum.rules import ERR_INVALID_DRAFT
 from engines.challenges.loop_sum.rules import ERROR_MENTOR_DISPATCH as LOOP_ERROR_MENTORS
+from engines.challenges.party_list.rules import ERROR_MENTOR_DISPATCH as PARTY_ERROR_MENTORS
 from engines.challenges.player_status.rules import ERROR_MENTOR_DISPATCH as STATUS_ERROR_MENTORS
 from engines.challenges.podium.rules import ERROR_MENTOR_DISPATCH as PODIUM_ERROR_MENTORS
 from engines.challenges.read_error.rules import ERROR_MENTOR_DISPATCH as READ_ERROR_MENTORS
@@ -30,6 +32,8 @@ from engines.screenplay.chapter_01 import (
     CLEAN_NAME,
     GOAL_CHECK,
     GREETING_LABEL,
+    HOURLY_TOTAL,
+    PARTY_LIST,
     PLAYER_STATUS,
     PODIUM,
     READ_ERROR,
@@ -55,6 +59,8 @@ ALL_LINES = (
     ACTIVE_PLAYER,
     CHAMPION,
     PODIUM,
+    HOURLY_TOTAL,
+    PARTY_LIST,
 )
 
 # Reações que cada roteiro precisa ter: todo erro com mentora definida + os 2 finais de aprovação.
@@ -73,6 +79,8 @@ REQUIRED_FEEDBACK: dict[str, tuple[ChallengeLines, set[str]]] = {
     "active_player": (ACTIVE_PLAYER, set(ACTIVE_ERROR_MENTORS)),
     "champion": (CHAMPION, set(CHAMPION_ERROR_MENTORS)),
     "podium": (PODIUM, set(PODIUM_ERROR_MENTORS)),
+    "hourly_total": (HOURLY_TOTAL, set(HOURLY_ERROR_MENTORS)),
+    "party_list": (PARTY_LIST, set(PARTY_ERROR_MENTORS)),
 }
 
 

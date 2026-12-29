@@ -128,11 +128,11 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - `run_code` nunca levanta erro por culpa do jogador: devolve o que foi impresso, as variáveis simples e o erro com a linha. A frase do erro fica em `screenplay/python_errors.py`, nos 3 idiomas.
 - Comando de capítulo novo entra na lista junto com o teste dele.
 
-**Editor de dois modos (`engines/core/typed_engine.py` e `typed_editor.py`, 2026-12-28):** base dos desafios 1.1 a 1.5, com um pedaço editável por linha; no 1.4 e no 1.5 o pedaço é a linha inteira, e o recuo já vem pronto (`PieceSlot`).
+**Editor de dois modos (`engines/core/typed_engine.py` e `typed_editor.py`, 2026-12-28):** base dos desafios 1.1 a 1.6, com um pedaço editável por linha; do 1.4 ao 1.6 o pedaço é a linha inteira, e o recuo já vem pronto (`PieceSlot`).
 - "Digitar" usa um campo por linha; "Montar com blocos" reaproveita o seletor de versões. Cada modo guarda o seu rascunho, e os dois passam pelos mesmos testes e pagam o mesmo Rank.
 - Trocar para um modo com código diferente pede novo teste.
 - O que foi digitado mora na Session, então entra no save.
-- Linhas prontas e só de leitura podem abrir o arquivo (`given_lines`) ou fechá-lo (`closing_lines`).
+- Linhas prontas e só de leitura podem abrir o arquivo (`given_lines`), ficar entre as linhas do jogador (`PieceSlot.lines_above`, como o `for` do 1.6) ou fechar o arquivo (`closing_lines`).
 - Quando o mesmo arquivo roda uma vez por caso, o motor herda `FixedCasesEngine` (`engines/core/fixed_cases.py`): cada caso troca só as linhas prontas do alto e diz o texto exato esperado. Os casos DEVEM reprovar uma resposta escrita direto.
 - O terminal mostra uma frase simples no idioma do jogador. No 1.2 B, que ensina a ler o erro, um `NameError` aparece como o Python escreve, em inglês (`traceback_lines`), e o editor NÃO DEVE marcar a linha.
 

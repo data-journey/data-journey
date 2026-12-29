@@ -127,6 +127,7 @@ define DJ_PAPER_GLASS = "#FAF6EEF5"
 
 ## Cores de placeholders geométricos (usadas por game/images/placeholders.rpy)
 define DJ_PLACEHOLDER_NAVY = "#23304F"
+define DJ_NIGHT_TINT = "#7C8CC0"
 define DJ_PLACEHOLDER_YARA_NEUTRAL = "#26324DE6"
 define DJ_PLACEHOLDER_YARA_SMUG = "#2D254CE6"
 define DJ_PLACEHOLDER_YARA_BLUSH = "#4A2540E6"

@@ -16,6 +16,7 @@ from engines.core.mentors import (
 )
 from engines.data.glossary_model import (
     NOTE_AND_OR_NOT,
+    NOTE_APPEND,
     NOTE_COMPARISON,
     NOTE_F_STRING,
     NOTE_LIST_INDEX,
@@ -1267,6 +1268,146 @@ SLICE_ENTRY = GlossaryEntry(
     ),
 )
 
+APPEND_ENTRY = GlossaryEntry(
+    note_id=NOTE_APPEND,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="append com filtro",
+        en="append with a Filter",
+        ja="append とフィルター",
+    ),
+    summary=line(
+        pt_br="`append` põe um item no fim de uma lista. Dentro de um `if`, só entra quem passa na pergunta.",
+        en="`append` puts an item at the end of a list. Inside an `if`, only those who pass the question get in.",
+        ja="`append` はリストの最後に1つ追加する。`if` の中に置けば、条件に合ったものだけが入る。",
+    ),
+    key_syntax="<list> = []\nfor <item> in <items>:\n    if <condition>:\n        <list>.append(<item>)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p37_append",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Uma fila enorme",
+                en="A Very Long Line",
+                ja="ながい列",
+            ),
+            caption=line(
+                pt_br=(
+                    "Aqui tem a fila de todo mundo e, do lado, uma fila de cadeiras vazias! `guests = []` é "
+                    "isso: uma lista esperando gente!"
+                ),
+                en=(
+                    "Here's the line with everybody and, next to it, a row of empty chairs! That's `guests = "
+                    "[]`: a list waiting for people!"
+                ),
+                ja="みんなの列の横に、空っぽのいすの列！それが `guests = []`。人を待ってるリストだよ！",
+            ),
+            alt=line(
+                pt_br="Uma fila comprida de gatinhos espera do lado de fora de uma festa, ao lado de cadeiras vazias.",
+                en="A long line of kittens waits outside a party, next to an empty row of chairs.",
+                ja="パーティーの外に子ネコの長い列。その横には、空っぽのいすが並ぶ。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p38_append",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O segurança é o if",
+                en="The Bouncer Is the if",
+                ja="警備員は if",
+            ),
+            caption=line(
+                pt_br=(
+                    "O `for` chama um por vez. O `if` faz a pergunta: `if tickets > 0:`. Quem não passa segue a "
+                    "vida, e a lista nem fica sabendo."
+                ),
+                en=(
+                    "The `for` calls one at a time. The `if` asks the question: `if tickets > 0:`. Those who "
+                    "fail move on; the list never knows."
+                ),
+                ja=(
+                    "`for` が1人ずつ呼び、`if` が質問する。`if tickets > 0:`。通らなかった人のことは、リストは知"
+                    "らないまま。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Um gatinho segurança, de óculos escuros, confere se cada convidado traz um controle de "
+                    "videogame."
+                ),
+                en="A doorman kitten in sunglasses checks if each guest is holding a game controller.",
+                ja="サングラスの警備員の子ネコが、お客さんがゲームのコントローラーを持っているか確かめる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p39_append",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="append abre a porta",
+                en="append Opens the Door",
+                ja="append が入口",
+            ),
+            caption=line(
+                pt_br=(
+                    "`guests.append(tickets)` senta a pessoa na próxima cadeira livre! Sempre no fim, um por "
+                    "vez! E sem `=`, que a lista já é ela mesma!"
+                ),
+                en=(
+                    "`guests.append(tickets)` seats the guest in the next free chair! Always at the end, one at "
+                    "a time! And no `=`: the list changes itself!"
+                ),
+                ja=(
+                    "`guests.append(tickets)` で、次の空いてるいすへ！いつも最後に、1人ずつ！`=` はいらない。リス"
+                    "ト自身が変わるから！"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "Quem tem controle entra um por vez e ocupa a próxima cadeira livre; os outros conversam com "
+                    "um guarda."
+                ),
+                en=(
+                    "Guests with a controller enter one at a time and take the next free chair, while the others "
+                    "chat with a guard."
+                ),
+                ja="コントローラーを持つ子が1匹ずつ入り、次のいすに座る。ほかの子は警備員とおしゃべり。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p40_append",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Quantos e quem",
+                en="How Many and Who",
+                ja="何人と、だれ",
+            ),
+            caption=line(
+                pt_br=(
+                    "`len(guests)` diz quantos entraram. A soma também diria. Mas só a lista ainda sabe quem "
+                    "são. E a fila lá fora continua igual."
+                ),
+                en=(
+                    "`len(guests)` says how many got in. A sum would too. But only the list still knows who they "
+                    "are. And the line outside is unchanged."
+                ),
+                ja=(
+                    "`len(guests)` は入った人数。それは足し算でもわかる。でも、だれなのかを知っているのはリストだ"
+                    "け。外の列はそのまま。"
+                ),
+            ),
+            alt=line(
+                pt_br="O segurança conta as cadeiras ocupadas, e a fila do lado de fora não mudou.",
+                en="The doorman counts the filled chairs, and the line outside has not changed.",
+                ja="警備員が埋まったいすを数える。外の列は変わっていない。",
+            ),
+        ),
+    ),
+)
+
 CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     VARIABLE_TEXT_ENTRY,
     F_STRING_ENTRY,
@@ -1277,4 +1418,5 @@ CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     AND_OR_NOT_ENTRY,
     LIST_INDEX_ENTRY,
     SLICE_ENTRY,
+    APPEND_ENTRY,
 )

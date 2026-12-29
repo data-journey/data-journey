@@ -22,6 +22,7 @@ class PieceSlot:
     """One line of the file: fixed code around the piece the player writes.
 
     `blocks` are the tokens offered by "build with blocks"; `starter_block` writes the same as `starter`.
+    `lines_above` are read-only lines between this one and the previous slot, such as the `for` of a loop.
     """
 
     line_id: str
@@ -30,6 +31,7 @@ class PieceSlot:
     starter: str
     starter_block: str
     blocks: tuple[str, ...]
+    lines_above: tuple[str, ...] = ()
 
     def code(self, piece: str) -> str:
         return f"{self.prefix}{piece}{self.suffix}"
@@ -77,14 +79,20 @@ class TypedPieceEngine(BaseChallengeEngine):
 
     def lines_below(self, pieces: tuple[str, ...]) -> list[str]:
         """The file after the given lines, with the player's pieces in place."""
-        written = [slot.code(piece) for slot, piece in zip(self.slots, pieces, strict=True)]
+        written = []
+        for slot, piece in zip(self.slots, pieces, strict=True):
+            written += [*slot.lines_above, slot.code(piece)]
         return [*written, *self.closing_lines]
 
     def line_id_of_error(self, rows: list[OutputRow]) -> str | None:
         """The editable line where Python stopped; None without an error or on a read-only line."""
         line_no = next((row.error.line_no for row in rows if row.error), None)
-        slot_index = (line_no or 0) - len(self.given_lines) - 1
-        return self.slots[slot_index].line_id if 0 <= slot_index < len(self.slots) else None
+        last_line_no = len(self.given_lines)
+        for slot in self.slots:
+            last_line_no += len(slot.lines_above) + 1
+            if last_line_no == line_no:
+                return slot.line_id
+        return None
 
 
 def tested_row(row: OutputRow, outcome: RunOutcome) -> OutputRow:

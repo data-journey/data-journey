@@ -16,12 +16,14 @@ from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPAC
 from engines.challenges.goal_check.rules import CASE_ABOVE, CASE_EXACT
 from engines.challenges.goal_check.rules import CASE_TODAY as CASE_GOAL_TODAY
 from engines.challenges.greeting_label.rules import CASE_OTHER, CASE_PLAYER
+from engines.challenges.hourly_total.rules import CASE_LATE_NIGHT, CASE_THREE_HOURS, CASE_TWO_HOURS
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
     ENTERED_SKIPPED,
     ENTERED_YES,
 )
+from engines.challenges.party_list.rules import CASE_EVERYONE, CASE_FIVE_ACCOUNTS, CASE_NOBODY
 from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_TWO_DAYS
 from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
 from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
@@ -130,6 +132,17 @@ PODIUM_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_FOUR: line(pt_br="lista de 4", en="list of 4", ja="4人の日"),
     CASE_THREE: line(pt_br="lista de 3", en="list of 3", ja="3人の日"),
 }
+# Hourly-total and party-list challenges: the lists under test ----------------------------
+HOURLY_TOTAL_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_THREE_HOURS: line(pt_br="3 horas", en="3 hours", ja="3時間"),
+    CASE_TWO_HOURS: line(pt_br="2 horas", en="2 hours", ja="2時間"),
+    CASE_LATE_NIGHT: line(pt_br="madrugada", en="late night", ja="真夜中"),
+}
+PARTY_LIST_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_FIVE_ACCOUNTS: line(pt_br="5 contas", en="5 accounts", ja="5アカウント"),
+    CASE_EVERYONE: line(pt_br="todos", en="everyone", ja="全員"),
+    CASE_NOBODY: line(pt_br="ninguém", en="nobody", ja="だれも"),
+}
 # Block picker: a line that starts blank shows this instead of nothing.
 BLANK_LINE_LABEL = line(pt_br="(em branco)", en="(blank)", ja="（空白）")
 
@@ -196,6 +209,16 @@ PODIUM_EXPECTED = line(
     pt_br="Os 3 primeiros da lista, em ordem, seja ela de 3, 4 ou 5 pessoas.",
     en="The first 3 on the list, in order, whether it has 3, 4 or 5 people.",
     ja="リストが3人でも4人でも5人でも、最初の3人を順番どおりに。",
+)
+HOURLY_TOTAL_EXPECTED = line(
+    pt_br="A soma de todas as horas da lista. Com 30, 20 e 45, `total = 95`.",
+    en="The sum of every hour on the list. With 30, 20 and 45, `total = 95`.",
+    ja="リストの全部の時間の合計。30と20と45なら `total = 95`。",
+)
+PARTY_LIST_EXPECTED = line(
+    pt_br="Quantas contas jogaram e a lista delas, sem nenhum 0: `3 played: [3, 12, 1]`.",
+    en="How many accounts played and their list, with no 0: `3 played: [3, 12, 1]`.",
+    ja="遊んだアカウントの数と、0のないリスト。`3 played: [3, 12, 1]`。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

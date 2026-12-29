@@ -20,6 +20,7 @@ NOTE_COMPARISON = "comparison"
 NOTE_AND_OR_NOT = "and_or_not"
 NOTE_LIST_INDEX = "list_index"
 NOTE_SLICE = "slice"
+NOTE_APPEND = "append"
 
 
 @dataclass(frozen=True)

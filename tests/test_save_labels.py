@@ -15,6 +15,8 @@ from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
+from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
@@ -24,9 +26,11 @@ from engines.data.glossary_ch00 import CH00_ENTRIES
 from engines.data.glossary_model import (
     NOTE_ALGO_IF_ELSE,
     NOTE_AND_OR_NOT,
+    NOTE_APPEND,
     NOTE_COMPARISON,
     NOTE_F_STRING,
     NOTE_LIST_INDEX,
+    NOTE_LOOP_ACCUMULATOR,
     NOTE_READ_ERROR,
     NOTE_SLICE,
     NOTE_TEXT_METHODS,
@@ -64,6 +68,7 @@ class TestSaveLabels(unittest.TestCase):
             "ch01_ep3": (NOTE_TYPES_INT, CHALLENGE_ID_TOTAL_GEMS, NOTE_COMPARISON, CHALLENGE_ID_GOAL_CHECK),
             "ch01_ep4": (NOTE_ALGO_IF_ELSE, CHALLENGE_ID_PLAYER_STATUS, NOTE_AND_OR_NOT, CHALLENGE_ID_ACTIVE_PLAYER),
             "ch01_ep5": (NOTE_LIST_INDEX, CHALLENGE_ID_CHAMPION, NOTE_SLICE, CHALLENGE_ID_PODIUM),
+            "ch01_ep6": (NOTE_LOOP_ACCUMULATOR, CHALLENGE_ID_HOURLY_TOTAL, NOTE_APPEND, CHALLENGE_ID_PARTY_LIST),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

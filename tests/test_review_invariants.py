@@ -33,6 +33,7 @@ from engines.challenges.fix_functions.rules import (
 from engines.challenges.fix_functions.session import FixFunctionsSession
 from engines.challenges.goal_check.session import GoalCheckSession
 from engines.challenges.greeting_label.session import GreetingLabelSession
+from engines.challenges.hourly_total.session import HourlyTotalSession
 from engines.challenges.loop_sum.content import LOOP_SUM_VARIANT
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
@@ -46,6 +47,7 @@ from engines.challenges.loop_sum.rules import (
     TraceStep,
 )
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.party_list.session import PartyListSession
 from engines.challenges.player_status.session import PlayerStatusSession
 from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.session import ReadErrorSession
@@ -131,6 +133,8 @@ SAVED_CLASS_MODULES = {
     ActivePlayerSession: "engines.challenges.active_player.session",
     ChampionSession: "engines.challenges.champion.session",
     PodiumSession: "engines.challenges.podium.session",
+    HourlyTotalSession: "engines.challenges.hourly_total.session",
+    PartyListSession: "engines.challenges.party_list.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",

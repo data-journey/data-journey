@@ -138,11 +138,12 @@ class TypedEditorSession(CodeEditorSession):
         failed_result = self.last_result if self.failed_error_code is not None else None
         flagged_id = self.engine.flagged_line_id(failed_result) if failed_result else None
         lines = self._read_only_lines(self.engine.given_lines, FIRST_LINE_NO)
-        for line_no, slot in enumerate(self.engine.slots, FIRST_LINE_NO + len(lines)):
+        for slot in self.engine.slots:
+            lines += self._read_only_lines(slot.lines_above, FIRST_LINE_NO + len(lines))
             piece = self._piece(slot.line_id)
             lines.append(
                 TypedLine(
-                    line_no=line_no,
+                    line_no=FIRST_LINE_NO + len(lines),
                     code=slot.code(piece),
                     line_id=slot.line_id,
                     is_edited=piece != slot.starter,
