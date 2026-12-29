@@ -87,6 +87,24 @@ image bg pixelneko_meeting_room = dj_asset(
     ),
 )
 
+image bg pixelneko_server_room = dj_asset(
+    "images/backgrounds/pixelneko_server_room.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_NAVY),
+        (120, 120), Text("BG PLACEHOLDER • SALA DE SERVIDORES", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+    ),
+)
+
+image bg pixelneko_break_room = dj_asset(
+    "images/backgrounds/pixelneko_break_room.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_PLACEHOLDER_NAVY),
+        (120, 120), Text("BG PLACEHOLDER • COPA", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+    ),
+)
+
 ## Sprites Dalva (4 expressões) --------------------------------------------------
 
 image dalva neutral = dj_asset(
@@ -669,5 +687,49 @@ image manga ch01_p24_boolean = dj_asset(
         (12, 12), Solid(DJ_PAPER),
         (60, 60), Text("GUIA MANGÁ • COMPARAÇÃO 4/4: A RESPOSTA SE GUARDA", size=38, color=DJ_INK, xsize=1140, substitute=False),
         (60, 180), Text("can_buy = coins >= price", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p25_and_or_not = dj_asset(
+    "images/manga_panels/ch01_p25_and_or_not.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • AND, OR E NOT 1/4: ENTROU, TIROU FOTO, SAIU", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("Uma pergunta só não basta.", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p26_and_or_not = dj_asset(
+    "images/manga_panels/ch01_p26_and_or_not.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • AND, OR E NOT 2/4: AND EXIGE AS DUAS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("has_card and has_key", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p27_and_or_not = dj_asset(
+    "images/manga_panels/ch01_p27_and_or_not.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • AND, OR E NOT 3/4: OR ACEITA UMA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("has_card or has_key", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p28_and_or_not = dj_asset(
+    "images/manga_panels/ch01_p28_and_or_not.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • AND, OR E NOT 4/4: NOT É DO CONTRA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("not banned", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )

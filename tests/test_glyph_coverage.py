@@ -44,6 +44,10 @@ class TestTextCollection(unittest.TestCase):
         text = 'text "►" size 20\ntext "✎" font DJ_MONO_FONT size 20\n## text "▾"\n'
         self.assertEqual(script_texts(text), [(MAIN_FONT, "►"), (MONO_FONT, "✎")])
 
+    def test_on_screen_uses_the_code_font(self):
+        text = 'on_screen "LOST ♥"\non_screen "Oi {font=[gui.text_font]}♥{/font}"\n'
+        self.assertEqual(script_texts(text), [(MONO_FONT, "LOST ♥"), (MAIN_FONT, "♥"), (MONO_FONT, "Oi ")])
+
     def test_emoji_is_accepted_only_in_chat_messages(self):
         text = 'chat_bento "Oi 🎉"\nlia "Oi 🎉"\nchat_bento "Oi 🍕"\n'
         self.assertEqual(script_texts(text), [(MAIN_FONT, "Oi "), (MAIN_FONT, "Oi 🎉"), (MAIN_FONT, "Oi 🍕")])

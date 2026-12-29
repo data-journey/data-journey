@@ -17,6 +17,7 @@ NOTE_TEXT_METHODS = "text_methods"
 NOTE_READ_ERROR = "read_error"
 NOTE_TYPES_INT = "types_int"
 NOTE_COMPARISON = "comparison"
+NOTE_AND_OR_NOT = "and_or_not"
 
 
 @dataclass(frozen=True)

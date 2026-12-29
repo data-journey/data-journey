@@ -15,6 +15,7 @@ from engines.core.mentors import (
     MENTOR_YARA,
 )
 from engines.data.glossary_model import (
+    NOTE_AND_OR_NOT,
     NOTE_COMPARISON,
     NOTE_F_STRING,
     NOTE_READ_ERROR,
@@ -871,6 +872,149 @@ COMPARISON_ENTRY = GlossaryEntry(
     ),
 )
 
+AND_OR_NOT_ENTRY = GlossaryEntry(
+    note_id=NOTE_AND_OR_NOT,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="and, or e not",
+        en="and, or and not",
+        ja="and・or・not",
+    ),
+    summary=line(
+        pt_br=(
+            "Juntam perguntas de sim ou não. `and` só é `True` com os dois lados `True`. `or` é `True` com pelo "
+            "menos um. `not` inverte a resposta."
+        ),
+        en=(
+            "They combine yes-or-no questions. `and` is `True` only when both sides are `True`. `or` is `True` "
+            "with at least one. `not` flips the answer."
+        ),
+        ja=(
+            "「はい・いいえ」の質問を組み合わせる。`and` は両側が `True` のときだけ `True`。`or` は1つでも `True`"
+            " なら `True`。`not` は答えを反対にする。"
+        ),
+    ),
+    key_syntax="<label> = <condition> and <condition>\n<condition> or <condition>\nnot <condition>",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p25_and_or_not",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Entrou, tirou foto, saiu",
+                en="In, Photo, Out",
+                ja="入って、撮って、出る",
+            ),
+            caption=line(
+                pt_br=(
+                    "Uma pergunta só não pega esse cara! Ele entrou? Entrou! Treinou? Aí já é outra pergunta, e "
+                    "a gente precisa juntar as duas!"
+                ),
+                en=(
+                    "One question won't catch this guy! Did he come in? Yes! Did he work out? That's another "
+                    "question, and we need to combine them!"
+                ),
+                ja=(
+                    "質問1つじゃ、この人は見抜けない！来た？来た！運動した？それは別の質問。だから2つを組み合わせ"
+                    "るの！"
+                ),
+            ),
+            alt=line(
+                pt_br="Uma gatinha entra numa academia, tira foto de si mesma e sai na mesma hora.",
+                en="A kitten walks into a gym, takes a photo of itself and walks straight out.",
+                ja="子ネコがジムに入り、自分の写真を撮って、そのまま出ていく。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p26_and_or_not",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="and exige as duas",
+                en="and Demands Both",
+                ja="and は両方",
+            ),
+            caption=line(
+                pt_br=(
+                    "`has_card and has_key` só é `True` com o cartão e com a chave. Faltou uma, `False`. Não há "
+                    "meio portão aberto."
+                ),
+                en=(
+                    "`has_card and has_key` is `True` only with the card and the key. Miss one and it's `False`. "
+                    "No gate opens halfway."
+                ),
+                ja=(
+                    "`has_card and has_key` は、カードと鍵の両方があるときだけ `True`。1つ欠けたら `False`。半分"
+                    "だけ開く門はない。"
+                ),
+            ),
+            alt=line(
+                pt_br="Um portão com duas fechaduras em fila só abre para quem traz as duas chaves.",
+                en="A gate with two locks in a row opens only for the visitor carrying both keys.",
+                ja="鍵穴が2つ並んだ門が、両方の鍵を持つ人にだけ開く。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p27_and_or_not",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="or aceita uma",
+                en="or Takes One",
+                ja="or は片方でいい",
+            ),
+            caption=line(
+                pt_br=(
+                    "`has_card or has_key` já é `True` com uma das duas! Com as duas também! Só dá `False` se "
+                    "não tiver nenhuma!"
+                ),
+                en=(
+                    "`has_card or has_key` is already `True` with one of them! With both too! It's only `False` "
+                    "with none!"
+                ),
+                ja=(
+                    "`has_card or has_key` は、どっちか1つで `True`！両方でも `True`！`False` になるのは、どっち"
+                    "もないときだけ！"
+                ),
+            ),
+            alt=line(
+                pt_br="Uma parede com duas portas lado a lado deixa passar quem tem qualquer uma das chaves.",
+                en="A wall with two side-by-side doors lets a visitor through with either key.",
+                ja="横に並んだ2つのドア。どちらの鍵でも通れる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p28_and_or_not",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="not é do contra",
+                en="not Says the Opposite",
+                ja="not はあまのじゃく",
+            ),
+            caption=line(
+                pt_br=(
+                    "`not banned` vira do avesso: `False` vira `True`! E dá pra juntar tudo: `has_card and not "
+                    "banned`!"
+                ),
+                en=(
+                    "`not banned` flips it: `False` becomes `True`! And you can combine it all: `has_card and "
+                    "not banned`!"
+                ),
+                ja=(
+                    "`not banned` はひっくり返す。`False` が `True` に！全部まとめて `has_card and not banned` も"
+                    "できるよ！"
+                ),
+            ),
+            alt=line(
+                pt_br="Uma catraca vira um crachá vermelho e só deixa passar quem não tem um.",
+                en="A turnstile flips a red badge over and lets in only the visitor who does not have one.",
+                ja="改札が赤いバッジを裏返し、バッジのない人だけを通す。",
+            ),
+        ),
+    ),
+)
+
 CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     VARIABLE_TEXT_ENTRY,
     F_STRING_ENTRY,
@@ -878,4 +1022,5 @@ CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     READ_ERROR_ENTRY,
     TYPES_INT_ENTRY,
     COMPARISON_ENTRY,
+    AND_OR_NOT_ENTRY,
 )

@@ -6,6 +6,9 @@ purely by `challenge_id`. Each challenge `mode` opens exactly one Notebook scree
 
 from dataclasses import dataclass
 
+from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
+from engines.challenges.active_player.engine import ActivePlayerEngine
+from engines.challenges.active_player.session import ActivePlayerSession
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.session import BackpackFilterSession
@@ -24,6 +27,9 @@ from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
+from engines.challenges.player_status.engine import PlayerStatusEngine
+from engines.challenges.player_status.session import PlayerStatusSession
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.read_error.engine import ReadErrorEngine
 from engines.challenges.read_error.session import ReadErrorSession
@@ -74,6 +80,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_READ_ERROR: ReadErrorSession,
     CHALLENGE_ID_TOTAL_GEMS: TotalGemsSession,
     CHALLENGE_ID_GOAL_CHECK: GoalCheckSession,
+    CHALLENGE_ID_PLAYER_STATUS: PlayerStatusSession,
+    CHALLENGE_ID_ACTIVE_PLAYER: ActivePlayerSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -91,6 +99,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(ReadErrorEngine())
     registry.register(TotalGemsEngine())
     registry.register(GoalCheckEngine())
+    registry.register(PlayerStatusEngine())
+    registry.register(ActivePlayerEngine())
     return registry
 
 

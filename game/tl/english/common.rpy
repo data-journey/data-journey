@@ -794,3 +794,6 @@ translate english strings:
 
     old "Vinte minutos com um bolo enorme"
     new "Twenty minutes with a huge cake"
+
+    old "O fim do expediente"
+    new "The end of the workday"

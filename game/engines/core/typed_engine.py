@@ -12,7 +12,8 @@ from engines.core.contracts import STATUS_FAIL, STATUS_PASS, ChallengeResult, Re
 from engines.python_runner.errors import RunError
 from engines.python_runner.runner import RunOutcome
 
-MAX_PIECE_CHARS = 32
+# Fits the longest whole line of the chapter: `active = recent_login and has_played`.
+MAX_PIECE_CHARS = 40
 SPACE_MARK = "·"
 
 

@@ -5,6 +5,8 @@ Every player-facing word of a challenge lives in `screenplay/`; rules and Sessio
 hold the ids these tables are keyed by.
 """
 
+from engines.challenges.active_player.rules import CASE_ONE_MATCH, CASE_PHOTO, CASE_VETERAN
+from engines.challenges.active_player.rules import CASE_YESTERDAY as CASE_PLAYED_YESTERDAY
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPACK, CASE_NO_SSR, CASE_RARE_ONLY
@@ -17,6 +19,8 @@ from engines.challenges.loop_sum.rules import (
     ENTERED_SKIPPED,
     ENTERED_YES,
 )
+from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_TWO_DAYS
+from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
@@ -98,6 +102,22 @@ GOAL_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_ABOVE: line(pt_br="acima dela", en="above it", ja="目標より上"),
 }
 
+# Player-status and active-player challenges: the accounts under test ------------------------
+STATUS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_TWO_DAYS: line(pt_br="você · 2 dias", en="you · 2 days", ja="あなた・2日"),
+    CASE_LOGIN_TODAY: line(pt_br="entrou hoje", en="today", ja="今日来た"),
+    CASE_ONE_WEEK: line(pt_br="7 dias fora", en="7 days", ja="7日ぶり"),
+    CASE_EIGHT_DAYS: line(pt_br="8 dias fora", en="8 days", ja="8日ぶり"),
+}
+ACTIVE_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_PHOTO: line(pt_br="só a foto", en="just a photo", ja="写真だけ"),
+    CASE_ONE_MATCH: line(pt_br="1 partida", en="1 match", ja="1試合"),
+    CASE_PLAYED_YESTERDAY: line(pt_br="jogou ontem", en="yesterday", ja="昨日遊んだ"),
+    CASE_VETERAN: line(pt_br="veterano", en="veteran", ja="ベテラン"),
+}
+# Block picker: a line that starts blank shows this instead of nothing.
+BLANK_LINE_LABEL = line(pt_br="(em branco)", en="(blank)", ja="（空白）")
+
 # Mission Card: the "expected" column and the right answer in words ----------------------
 BRIEFING_HEADER_ACTION = line(pt_br="Ação certa", en="Right action", ja="正しいアクション")
 BRIEFING_HEADER_ENTERS = line(pt_br="Entra na soma?", en="Counted?", ja="合計に入る？")
@@ -141,6 +161,16 @@ GOAL_CHECK_EXPECTED = line(
     pt_br="`True` se o total chegou à meta, `False` se não chegou. Meta exata conta como batida.",
     en="`True` if the total reached the goal, `False` if it did not. Hitting it exactly counts.",
     ja="合計が目標に届けば `True`、届かなければ `False`。ぴったりでも達成。",
+)
+PLAYER_STATUS_EXPECTED = line(
+    pt_br="Até 1 dia fora: `ACTIVE`. De 2 a 7: `RESTING`. A partir de 8: `LOST`.",
+    en="Up to 1 day away: `ACTIVE`. From 2 to 7: `RESTING`. From 8 on: `LOST`.",
+    ja="1日までは `ACTIVE`。2日から7日は `RESTING`。8日からは `LOST`。",
+)
+ACTIVE_PLAYER_EXPECTED = line(
+    pt_br="`True` só para quem entrou há até 1 dia e jogou pelo menos 1 partida.",
+    en="`True` only for a login up to 1 day ago and at least 1 match.",
+    ja="1日以内にログインして、1試合以上遊んだ人だけ `True`。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

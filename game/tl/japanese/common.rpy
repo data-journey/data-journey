@@ -794,3 +794,6 @@ translate japanese strings:
 
     old "Vinte minutos com um bolo enorme"
     new "巨大ケーキと20分"
+
+    old "O fim do expediente"
+    new "仕事終わり"

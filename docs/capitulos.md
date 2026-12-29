@@ -80,7 +80,8 @@ label ch01_ep3:
     call dj_run_episode_opening("ch01_ep3") from after_ch01_ep3
 ```
 
-O label do café mostra a cena e termina em `return`. Texto de celular, papel ou tela na cena usa `on_screen "..."`.
+O label do café mostra a cena e termina em `return`. Texto de celular, papel ou tela na cena usa `on_screen "..."`,
+na fonte de código; símbolo que ela não tem vai em `{font=[gui.text_font]}♥{/font}`.
 
 Todo episódio novo precisa das 2 linhas do resumo "Onde eu parei", em `game/engines/screenplay/recaps.py`: o que já
 tinha acontecido e o que ele quer agora. Um teste falha se faltar.
@@ -114,7 +115,7 @@ define ch01_ep4_places = (
 ```
 
 A `★` aparece sozinha quando o evento está na fila, o episódio já permite (`BOND_INVITE_EPISODES`, em
-`game/engines/story/free_time.py`) e os 2 labels existem: `lia_bond_1` (a cena) e `lia_bond_1_invite` (o convite, que
+`game/engines/story/free_time.py`) e os 2 labels existem, em `game/chapters/bond_lia_1.rpy`: `lia_bond_1` (a cena) e `lia_bond_1_invite` (o convite, que
 termina em `return True` ou `return False`).
 
 Roda de perguntas (o jogador pergunta quanto quiser e sai quando quiser):

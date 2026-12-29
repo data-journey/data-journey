@@ -8,9 +8,10 @@ from enum import StrEnum
 from typing import ClassVar
 
 from engines.core.code_editor import FIRST_LINE_NO, CodeEditorSession, EditorLine, LineOption
-from engines.core.contracts import DEFAULT_LANGUAGE, LocalizedText, ResultRow
+from engines.core.contracts import DEFAULT_LANGUAGE, LocalizedText, ResultRow, resolve_localized
 from engines.core.typed_engine import MAX_PIECE_CHARS, TypedPieceEngine, TypedSubmission
 from engines.progression.player_name import DEFAULT_PLAYER_NAME
+from engines.screenplay.ui_labels import BLANK_LINE_LABEL
 
 
 class EditMode(StrEnum):
@@ -167,11 +168,12 @@ class TypedEditorSession(CodeEditorSession):
         slot = next((slot for slot in self.engine.slots if slot.line_id == line_id), None)
         if self.is_typing or slot is None:
             return []
+        blank_label = resolve_localized(BLANK_LINE_LABEL, language)
         return [
             LineOption(
                 token=token,
                 code=slot.code(self.engine.block_code(token, self.player_name)),
-                label=None,
+                label=None if slot.code(self.engine.block_code(token, self.player_name)).strip() else blank_label,
                 is_current=self.block_tokens[line_id] == token,
                 is_original=slot.starter_block == token,
             )
