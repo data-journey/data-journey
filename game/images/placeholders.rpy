@@ -733,3 +733,91 @@ image manga ch01_p28_and_or_not = dj_asset(
         (60, 180), Text("not banned", size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch01_p29_list_index = dj_asset(
+    "images/manga_panels/ch01_p29_list_index.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA E ÍNDICE 1/4: TODO MUNDO NA FILA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("queue = [\"Mia\", \"Leo\", \"Zoe\"]", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p30_list_index = dj_asset(
+    "images/manga_panels/ch01_p30_list_index.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA E ÍNDICE 2/4: O PRIMEIRO É O ZERO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("queue[0]", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p31_list_index = dj_asset(
+    "images/manga_panels/ch01_p31_list_index.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA E ÍNDICE 3/4: A COROA ERRADA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("queue[1]", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p32_list_index = dj_asset(
+    "images/manga_panels/ch01_p32_list_index.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LISTA E ÍNDICE 4/4: DE TRÁS PRA FRENTE", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("queue[-1]", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p33_slice = dj_asset(
+    "images/manga_panels/ch01_p33_slice.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FATIA DE LISTA 1/4: UM PEDAÇO DA FILA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("queue[0:2]", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p34_slice = dj_asset(
+    "images/manga_panels/ch01_p34_slice.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FATIA DE LISTA 2/4: PARA ANTES", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("0, 1 | 2", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p35_slice = dj_asset(
+    "images/manga_panels/ch01_p35_slice.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FATIA DE LISTA 3/4: QUEM FICOU DE FORA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("2", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p36_slice = dj_asset(
+    "images/manga_panels/ch01_p36_slice.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FATIA DE LISTA 4/4: A LISTA CONTINUA INTEIRA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text("queue[1:3]", size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

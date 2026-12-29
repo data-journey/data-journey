@@ -41,7 +41,9 @@ from engines.data.glossary_model import (
     NOTE_AND_OR_NOT,
     NOTE_COMPARISON,
     NOTE_F_STRING,
+    NOTE_LIST_INDEX,
     NOTE_READ_ERROR,
+    NOTE_SLICE,
     NOTE_TEXT_METHODS,
     NOTE_TYPES_INT,
     NOTE_VARIABLE_TEXT,
@@ -51,7 +53,7 @@ from engines.screenplay.ui_labels import BLOCKER_FAILING, BLOCKER_OTHER_WAY
 
 ANSWER = 'f"Welcome, {player_name}!"'
 SLIDES_PER_NOTE = 4
-CHALLENGE_WORDS = ("player_name", "Welcome", "store_a", "goal", "days_away", "has_played")
+CHALLENGE_WORDS = ("player_name", "Welcome", "store_a", "goal", "days_away", "has_played", "top_players")
 
 
 def typed(piece):
@@ -184,7 +186,7 @@ class TestChapter1Notes(unittest.TestCase):
 
     def test_catalog_serves_every_note_with_four_slides(self):
         notes = [NOTE_VARIABLE_TEXT, NOTE_F_STRING, NOTE_TEXT_METHODS, NOTE_READ_ERROR]
-        notes += [NOTE_TYPES_INT, NOTE_COMPARISON, NOTE_AND_OR_NOT]
+        notes += [NOTE_TYPES_INT, NOTE_COMPARISON, NOTE_AND_OR_NOT, NOTE_LIST_INDEX, NOTE_SLICE]
         self.assertEqual([entry.note_id for entry in CH01_ENTRIES], notes)
         for entry in CH01_ENTRIES:
             for language in SUPPORTED_LANGUAGES:

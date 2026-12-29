@@ -797,3 +797,9 @@ translate japanese strings:
 
     old "O fim do expediente"
     new "仕事終わり"
+
+    old "Escada"
+    new "はしご"
+
+    old "Depois das 14h12"
+    new "14時12分のあと"

@@ -11,10 +11,12 @@ if str(GAME_DIR) not in sys.path:
     sys.path.insert(0, str(GAME_DIR))
 
 from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
+from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
+from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
@@ -24,7 +26,9 @@ from engines.data.glossary_model import (
     NOTE_AND_OR_NOT,
     NOTE_COMPARISON,
     NOTE_F_STRING,
+    NOTE_LIST_INDEX,
     NOTE_READ_ERROR,
+    NOTE_SLICE,
     NOTE_TEXT_METHODS,
     NOTE_TYPES_INT,
     NOTE_VARIABLE_TEXT,
@@ -59,6 +63,7 @@ class TestSaveLabels(unittest.TestCase):
             "ch01_ep2": (NOTE_TEXT_METHODS, CHALLENGE_ID_CLEAN_NAME, NOTE_READ_ERROR, CHALLENGE_ID_READ_ERROR),
             "ch01_ep3": (NOTE_TYPES_INT, CHALLENGE_ID_TOTAL_GEMS, NOTE_COMPARISON, CHALLENGE_ID_GOAL_CHECK),
             "ch01_ep4": (NOTE_ALGO_IF_ELSE, CHALLENGE_ID_PLAYER_STATUS, NOTE_AND_OR_NOT, CHALLENGE_ID_ACTIVE_PLAYER),
+            "ch01_ep5": (NOTE_LIST_INDEX, CHALLENGE_ID_CHAMPION, NOTE_SLICE, CHALLENGE_ID_PODIUM),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

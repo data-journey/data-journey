@@ -8,4 +8,4 @@
 
 ## 2. Prova
 - [x] 2.1 Responder, voltar, salvar, carregar e Histórico conferidos no jogo; telas olhadas nos 3 idiomas (2026-12-28)
-- [ ] 2.2 Criador joga "Protótipos > NekoSlack" e aprova (dono: criador)
+- [ ] 2.2 Criador vê as conversas dentro dos episódios 1.1, 1.4 e 1.5 e aprova (o atalho do protótipo saiu) (dono: criador)

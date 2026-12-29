@@ -15,12 +15,14 @@ init 999 python:
     from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
     from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
     from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
+    from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
+    from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
     from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
     from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
     from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
     from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
     from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
-    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_COMPARISON, NOTE_F_STRING, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
+    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_COMPARISON, NOTE_F_STRING, NOTE_LIST_INDEX, NOTE_SLICE, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -270,7 +272,17 @@ label dj_snapshots:
             ("_2_or", ("has_played = matches > 0", "active = recent_login or has_played")),
             ("_4_sucesso", ("has_played = matches > 0", "active = recent_login and has_played")),
         ))
-        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT)):
+        dj_shoot_typed("105_coroa", CHALLENGE_ID_CHAMPION, (
+            ("_2_segundo", ("champion = top_players[1]",)),
+            ("_2_porta_errada", ("champion = top_players[2]",)),
+            ("_4_sucesso", ("champion = top_players[0]",)),
+        ))
+        dj_shoot_typed("106_podio", CHALLENGE_ID_PODIUM, (
+            ("_2_dois", ("podium = top_players[0:2]",)),
+            ("_2_quatro", ("podium = top_players[0:4]",)),
+            ("_4_sucesso", ("podium = top_players[0:3]",)),
+        ))
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE)):
             dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay

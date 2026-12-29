@@ -18,7 +18,9 @@ from engines.data.glossary_model import (
     NOTE_AND_OR_NOT,
     NOTE_COMPARISON,
     NOTE_F_STRING,
+    NOTE_LIST_INDEX,
     NOTE_READ_ERROR,
+    NOTE_SLICE,
     NOTE_TEXT_METHODS,
     NOTE_TYPES_INT,
     NOTE_VARIABLE_TEXT,
@@ -1015,6 +1017,256 @@ AND_OR_NOT_ENTRY = GlossaryEntry(
     ),
 )
 
+LIST_INDEX_ENTRY = GlossaryEntry(
+    note_id=NOTE_LIST_INDEX,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Lista e índice",
+        en="List and Index",
+        ja="リストとインデックス",
+    ),
+    summary=line(
+        pt_br="Uma lista guarda várias coisas em ordem. O índice é o número da posição, e a contagem começa no zero.",
+        en="A list keeps many things in order. The index is the position number, and counting starts at zero.",
+        ja="リストは、いろいろな物を順番にしまう。インデックスは場所の番号で、0から数える。",
+    ),
+    key_syntax="<list> = [<item>, <item>]\n<list>[<position>]",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p29_list_index",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Todo mundo na fila",
+                en="Everybody in Line",
+                ja="みんな並んで",
+            ),
+            caption=line(
+                pt_br=(
+                    'Uma lista é uma fila com nome! `queue = ["Mia", "Leo", "Zoe"]` põe três gatinhos numa '
+                    "variável só, e ninguém fura!"
+                ),
+                en=(
+                    'A list is a line with a name! `queue = ["Mia", "Leo", "Zoe"]` puts three kittens in one '
+                    "variable, and nobody cuts!"
+                ),
+                ja=(
+                    'リストは、名前のついた列！`queue = ["Mia", "Leo", "Zoe"]` で、子ネコ3匹が1つの変数に。割り込'
+                    "み禁止！"
+                ),
+            ),
+            alt=line(
+                pt_br="Três gatinhos fazem fila num caminho que começa na porta de uma casa.",
+                en="Three kittens queue on a path that starts at a front door.",
+                ja="玄関から始まる道に、子ネコが3匹並んでいる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p30_list_index",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O primeiro é o zero",
+                en="The First One Is Zero",
+                ja="最初は0番",
+            ),
+            caption=line(
+                pt_br="O índice conta passos a partir da porta. O primeiro não deu nenhum: `queue[0]` é `\"Mia\"`.",
+                en="The index counts steps from the door. The first one took none: `queue[0]` is `\"Mia\"`.",
+                ja="インデックスは玄関からの歩数。最初の子は1歩も歩いていない。`queue[0]` は `\"Mia\"`。",
+            ),
+            alt=line(
+                pt_br="O primeiro gatinho ainda está na porta, de pijama, sem nenhuma pegada atrás dele.",
+                en="The first kitten is still at the door in pajamas, with zero footprints behind it.",
+                ja="先頭の子ネコはパジャマのまま玄関にいて、足あとは1つもない。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p31_list_index",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="A coroa errada",
+                en="The Wrong Crown",
+                ja="まちがえた王冠",
+            ),
+            caption=line(
+                pt_br=(
+                    "Pediu `queue[1]`? Vem o segundo! E `queue[3]`? São três gatinhos: zero, um e dois! O três "
+                    "não existe, dá `IndexError`!"
+                ),
+                en=(
+                    "Asked for `queue[1]`? You get the second! And `queue[3]`? Three kittens: zero, one and two! "
+                    "There's no three: `IndexError`!"
+                ),
+                ja="`queue[1]` だと2番目が来る！`queue[3]` は？子ネコは0、1、2の3匹。3番はいないから `IndexError`！",
+            ),
+            alt=line(
+                pt_br="Uma ajudante conta uma pegada e põe a coroa de ouro no segundo gatinho, com confete caindo.",
+                en=(
+                    "A helper counts one footprint and puts the gold crown on the second kitten by mistake, "
+                    "confetti falling."
+                ),
+                ja="係の子が足あとを1つ数えて、2番目の子ネコに金の王冠をかぶせてしまう。紙ふぶきが舞う。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p32_list_index",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="De trás pra frente",
+                en="From the Back",
+                ja="うしろから",
+            ),
+            caption=line(
+                pt_br=(
+                    "Não sabe o tamanho da fila? `queue[-1]` é o último! A lista tem porta dos fundos! E a da "
+                    "frente continua sendo o zero!"
+                ),
+                en=(
+                    "Don't know how long the line is? `queue[-1]` is the last one! The list has a back door! And "
+                    "the front one is still zero!"
+                ),
+                ja="列の長さがわからない？`queue[-1]` で最後の子！リストには裏口があるの！正面はずっと0番！",
+            ),
+            alt=line(
+                pt_br="A ajudante não conta pegada nenhuma, e a coroa vai para o gatinho de pijama.",
+                en="The helper counts no footprints at all and the crown lands on the kitten in pajamas.",
+                ja="係の子が足あと0を確かめて、王冠はパジャマの子ネコの頭に。",
+            ),
+        ),
+    ),
+)
+
+SLICE_ENTRY = GlossaryEntry(
+    note_id=NOTE_SLICE,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Fatia de lista",
+        en="List Slice",
+        ja="リストのスライス",
+    ),
+    summary=line(
+        pt_br="Uma fatia copia um pedaço da lista. Ela começa no primeiro número e para antes do segundo.",
+        en="A slice copies a piece of the list. It starts at the first number and stops before the second.",
+        ja="スライスはリストの一部をコピーする。最初の番号から始まり、2つ目の番号の手前で止まる。",
+    ),
+    key_syntax="<list>[<start>:<stop>]",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p33_slice",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Um pedaço da fila",
+                en="A Piece of the Line",
+                ja="列のひと切れ",
+            ),
+            caption=line(
+                pt_br="Um índice pega um só! Quer vários de uma vez? Passa a faca: `queue[0:2]` é um pedaço da lista!",
+                en=(
+                    "One index takes just one! Want several at once? Use the knife: `queue[0:2]` is a piece of "
+                    "the list!"
+                ),
+                ja="インデックス1つで取れるのは1つだけ！まとめてほしい？包丁の出番。`queue[0:2]` でリストのひと切れ！",
+            ),
+            alt=line(
+                pt_br="Um pão cortado em fatias, cada uma com o desenho de um jogador diferente.",
+                en="A loaf of bread is cut into slices, each slice with a different player icon baked in.",
+                ja="スライスされた食パン。1枚ずつ、違うプレイヤーのマークが焼きついている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p34_slice",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Para antes",
+                en="It Stops Before",
+                ja="手前で止まる",
+            ),
+            caption=line(
+                pt_br=(
+                    "O primeiro número entra. O segundo, não. `queue[0:2]` traz as posições 0 e 1, e a conta é "
+                    "fácil: 2 menos 0, dois itens."
+                ),
+                en=(
+                    "The first number is in. The second is not. `queue[0:2]` brings positions 0 and 1. The math "
+                    "is easy: 2 minus 0, two items."
+                ),
+                ja="最初の番号は入る。2つ目は入らない。`queue[0:2]` は0番と1番。計算は簡単、2引く0で2つ。",
+            ),
+            alt=line(
+                pt_br="Uma porteira marca o começo e outra marca o fim; a segunda fecha antes da terceira fatia.",
+                en="One gate marks where to start and a second marks where to stop, closing before the third slice.",
+                ja="始まりの門と終わりの門。2つ目の門は、3枚目の手前で閉まる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p35_slice",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Quem ficou de fora",
+                en="Who Got Left Out",
+                ja="外に残った子",
+            ),
+            caption=line(
+                pt_br=(
+                    "Queria três e vieram dois? A faca parou cedo! O pudim é a posição 2, e o 2 era o lugar de "
+                    "parar!"
+                ),
+                en=(
+                    "Wanted three and got two? The knife stopped early! Pudding is position 2, and 2 was the "
+                    "place to stop!"
+                ),
+                ja="3枚ほしかったのに2枚？包丁が早く止まったの！プリンは2番。その2番が、止まる場所だった！",
+            ),
+            alt=line(
+                pt_br="Uma fatia com um pudim ficou do lado de fora, ao lado de uma moldura de bronze vazia.",
+                en="A slice with a pudding icon is left outside beside an empty bronze picture frame.",
+                ja="プリンのマークの1枚が、からっぽの銅の額の横に取り残されている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p36_slice",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="A lista continua inteira",
+                en="The List Stays Whole",
+                ja="リストはそのまま",
+            ),
+            caption=line(
+                pt_br=(
+                    "Fatiar copia, não arranca. Depois de `queue[1:3]`, a `queue` ainda tem todo mundo. O começo "
+                    "também não precisa ser zero."
+                ),
+                en=(
+                    "Slicing copies, it doesn't tear off. After `queue[1:3]`, `queue` still has everyone. The "
+                    "start doesn't have to be zero either."
+                ),
+                ja=(
+                    "スライスはコピー。切り取るわけじゃない。`queue[1:3]` のあとも `queue` には全員いる。始まりも"
+                    "0でなくていい。"
+                ),
+            ),
+            alt=line(
+                pt_br=(
+                    "A segunda porteira anda um lugar, três fatias ocupam três molduras, e o pão inteiro "
+                    "continua atrás delas."
+                ),
+                en=(
+                    "The second gate moves one place, three slices sit in three frames, and the whole loaf is "
+                    "still there behind them."
+                ),
+                ja="2つ目の門が1つ動き、3枚が3つの額に収まる。うしろには、まるごとのパンがそのままある。",
+            ),
+        ),
+    ),
+)
+
 CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     VARIABLE_TEXT_ENTRY,
     F_STRING_ENTRY,
@@ -1023,4 +1275,6 @@ CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     TYPES_INT_ENTRY,
     COMPARISON_ENTRY,
     AND_OR_NOT_ENTRY,
+    LIST_INDEX_ENTRY,
+    SLICE_ENTRY,
 )

@@ -8,6 +8,9 @@ hold the ids these tables are keyed by.
 from engines.challenges.active_player.rules import CASE_ONE_MATCH, CASE_PHOTO, CASE_VETERAN
 from engines.challenges.active_player.rules import CASE_YESTERDAY as CASE_PLAYED_YESTERDAY
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+from engines.challenges.champion.rules import CASE_MONDAY
+from engines.challenges.champion.rules import CASE_TODAY as CASE_RANKING_TODAY
+from engines.challenges.champion.rules import CASE_YESTERDAY as CASE_RANKING_YESTERDAY
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPACK, CASE_NO_SSR, CASE_RARE_ONLY
 from engines.challenges.goal_check.rules import CASE_ABOVE, CASE_EXACT
@@ -21,6 +24,7 @@ from engines.challenges.loop_sum.rules import (
 )
 from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_TWO_DAYS
 from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
+from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
@@ -115,6 +119,17 @@ ACTIVE_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_PLAYED_YESTERDAY: line(pt_br="jogou ontem", en="yesterday", ja="昨日遊んだ"),
     CASE_VETERAN: line(pt_br="veterano", en="veteran", ja="ベテラン"),
 }
+# Champion and podium challenges: the lists under test ------------------------------------
+CHAMPION_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_RANKING_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_RANKING_YESTERDAY: line(pt_br="ontem", en="yesterday", ja="昨日"),
+    CASE_MONDAY: line(pt_br="segunda", en="Monday", ja="月曜日"),
+}
+PODIUM_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_FIVE: line(pt_br="lista de 5", en="list of 5", ja="5人の日"),
+    CASE_FOUR: line(pt_br="lista de 4", en="list of 4", ja="4人の日"),
+    CASE_THREE: line(pt_br="lista de 3", en="list of 3", ja="3人の日"),
+}
 # Block picker: a line that starts blank shows this instead of nothing.
 BLANK_LINE_LABEL = line(pt_br="(em branco)", en="(blank)", ja="（空白）")
 
@@ -171,6 +186,16 @@ ACTIVE_PLAYER_EXPECTED = line(
     pt_br="`True` só para quem entrou há até 1 dia e jogou pelo menos 1 partida.",
     en="`True` only for a login up to 1 day ago and at least 1 match.",
     ja="1日以内にログインして、1試合以上遊んだ人だけ `True`。",
+)
+CHAMPION_EXPECTED = line(
+    pt_br="O primeiro nome da lista, em qualquer dia: `1st place: CometaRuim`.",
+    en="The first name on the list, on any day: `1st place: CometaRuim`.",
+    ja="どの日でも、リストの最初の名前。`1st place: CometaRuim`。",
+)
+PODIUM_EXPECTED = line(
+    pt_br="Os 3 primeiros da lista, em ordem, seja ela de 3, 4 ou 5 pessoas.",
+    en="The first 3 on the list, in order, whether it has 3, 4 or 5 people.",
+    ja="リストが3人でも4人でも5人でも、最初の3人を順番どおりに。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

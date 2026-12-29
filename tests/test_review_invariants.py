@@ -17,6 +17,7 @@ if GAME_DIR not in sys.path:
 from engines.challenges.active_player.session import ActivePlayerSession
 from engines.challenges.backpack_filter.rules import FilterRow
 from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.champion.session import ChampionSession
 from engines.challenges.clean_name.session import CleanNameSession
 from engines.challenges.fix_functions.rules import (
     CORRECT_CHOICES,
@@ -46,6 +47,7 @@ from engines.challenges.loop_sum.rules import (
 )
 from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.player_status.session import PlayerStatusSession
+from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
@@ -127,6 +129,8 @@ SAVED_CLASS_MODULES = {
     GoalCheckSession: "engines.challenges.goal_check.session",
     PlayerStatusSession: "engines.challenges.player_status.session",
     ActivePlayerSession: "engines.challenges.active_player.session",
+    ChampionSession: "engines.challenges.champion.session",
+    PodiumSession: "engines.challenges.podium.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",

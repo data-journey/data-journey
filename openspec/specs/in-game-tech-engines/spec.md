@@ -128,7 +128,7 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - `run_code` nunca levanta erro por culpa do jogador: devolve o que foi impresso, as variáveis simples e o erro com a linha. A frase do erro fica em `screenplay/python_errors.py`, nos 3 idiomas.
 - Comando de capítulo novo entra na lista junto com o teste dele.
 
-**Editor de dois modos (`engines/core/typed_engine.py` e `typed_editor.py`, 2026-12-28):** base dos desafios 1.1 a 1.4, com um pedaço editável por linha; no 1.4 o pedaço é a linha inteira, e o recuo já vem pronto (`PieceSlot`).
+**Editor de dois modos (`engines/core/typed_engine.py` e `typed_editor.py`, 2026-12-28):** base dos desafios 1.1 a 1.5, com um pedaço editável por linha; no 1.4 e no 1.5 o pedaço é a linha inteira, e o recuo já vem pronto (`PieceSlot`).
 - "Digitar" usa um campo por linha; "Montar com blocos" reaproveita o seletor de versões. Cada modo guarda o seu rascunho, e os dois passam pelos mesmos testes e pagam o mesmo Rank.
 - Trocar para um modo com código diferente pede novo teste.
 - O que foi digitado mora na Session, então entra no save.

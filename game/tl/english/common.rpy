@@ -797,3 +797,9 @@ translate english strings:
 
     old "O fim do expediente"
     new "The end of the workday"
+
+    old "Escada"
+    new "Ladder"
+
+    old "Depois das 14h12"
+    new "After 2:12 p.m."

@@ -12,6 +12,9 @@ from engines.challenges.active_player.session import ActivePlayerSession
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
+from engines.challenges.champion.engine import ChampionEngine
+from engines.challenges.champion.session import ChampionSession
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
 from engines.challenges.clean_name.engine import CleanNameEngine
 from engines.challenges.clean_name.session import CleanNameSession
@@ -30,6 +33,9 @@ from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.player_status.engine import PlayerStatusEngine
 from engines.challenges.player_status.session import PlayerStatusSession
+from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
+from engines.challenges.podium.engine import PodiumEngine
+from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.read_error.engine import ReadErrorEngine
 from engines.challenges.read_error.session import ReadErrorSession
@@ -82,6 +88,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_GOAL_CHECK: GoalCheckSession,
     CHALLENGE_ID_PLAYER_STATUS: PlayerStatusSession,
     CHALLENGE_ID_ACTIVE_PLAYER: ActivePlayerSession,
+    CHALLENGE_ID_CHAMPION: ChampionSession,
+    CHALLENGE_ID_PODIUM: PodiumSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -101,6 +109,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(GoalCheckEngine())
     registry.register(PlayerStatusEngine())
     registry.register(ActivePlayerEngine())
+    registry.register(ChampionEngine())
+    registry.register(PodiumEngine())
     return registry
 
 

@@ -18,6 +18,8 @@ NOTE_READ_ERROR = "read_error"
 NOTE_TYPES_INT = "types_int"
 NOTE_COMPARISON = "comparison"
 NOTE_AND_OR_NOT = "and_or_not"
+NOTE_LIST_INDEX = "list_index"
+NOTE_SLICE = "slice"
 
 
 @dataclass(frozen=True)
