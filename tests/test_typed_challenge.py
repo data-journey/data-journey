@@ -43,7 +43,7 @@ from engines.core.typed_editor import EditMode
 from engines.core.typed_engine import MAX_PIECE_CHARS, show_spaces
 from engines.core.typed_output import first_error, shown_actual, shown_expected
 from engines.registry import SCREEN_TYPED_PIECE, resume_or_create_session, screen_for_challenge
-from engines.screenplay.chapter_01 import GREETING_LABEL
+from engines.screenplay.chapter_01.ep1 import GREETING_LABEL
 from engines.screenplay.ui_labels import GREETING_CASE_LABELS
 
 NAME = "Ana"

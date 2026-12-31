@@ -18,7 +18,7 @@ from engines.core.contracts import STATUS_PASS, ChallengeResult
 from engines.core.fixed_cases import FileCase, FixedCasesEngine
 from engines.core.mentors import PASS_MENTORS_YARA
 from engines.core.typed_engine import OutputRow
-from engines.screenplay.chapter_01 import WELCOME_MESSAGE
+from engines.screenplay.chapter_01.ep1 import WELCOME_MESSAGE
 from engines.screenplay.ui_labels import WELCOME_EXPECTED
 
 ACCOUNT_CASES: tuple[FileCase, ...] = tuple(

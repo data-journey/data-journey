@@ -36,6 +36,12 @@ from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
 from engines.challenges.party_list.engine import PartyListEngine
 from engines.challenges.party_list.session import PartyListSession
+from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
+from engines.challenges.player_card.engine import PlayerCardEngine
+from engines.challenges.player_card.session import PlayerCardSession
+from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
+from engines.challenges.player_stack.engine import PlayerStackEngine
+from engines.challenges.player_stack.session import PlayerStackSession
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.player_status.engine import PlayerStatusEngine
 from engines.challenges.player_status.session import PlayerStatusSession
@@ -98,6 +104,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_PODIUM: PodiumSession,
     CHALLENGE_ID_HOURLY_TOTAL: HourlyTotalSession,
     CHALLENGE_ID_PARTY_LIST: PartyListSession,
+    CHALLENGE_ID_PLAYER_CARD: PlayerCardSession,
+    CHALLENGE_ID_PLAYER_STACK: PlayerStackSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -121,6 +129,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(PodiumEngine())
     registry.register(HourlyTotalEngine())
     registry.register(PartyListEngine())
+    registry.register(PlayerCardEngine())
+    registry.register(PlayerStackEngine())
     return registry
 
 

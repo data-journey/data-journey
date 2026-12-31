@@ -1,12 +1,13 @@
 # Roteiro (screenplay): as falas dos desafios
 
 Todo texto que o jogador lê **dentro de um desafio** fica num lugar só: `game/engines/screenplay/`.
-São 1 arquivo por capítulo, na ordem em que as falas aparecem na tela.
+O Cap. 0 é 1 arquivo; do Cap. 1 em diante, cada capítulo é uma pasta com 1 arquivo por episódio. As falas seguem a ordem da tela.
 
 ```
 game/engines/screenplay/
   lines.py        as peças: say, line, step, walkthrough, ChallengeLines
   chapter_00.py   Cap. 0: BACKPACK_FILTER, LOOP_SUM, FIX_FUNCTIONS
+  chapter_01/     Cap. 1: ep1.py (GREETING_LABEL, WELCOME_MESSAGE) … ep6.py (HOURLY_TOTAL, PARTY_LIST)
   training.py     modo treino: EVENT_FILTER, SR_STOCK
 ```
 
@@ -68,7 +69,7 @@ LOOP_SUM = ChallengeLines(
 
 ## Ajustar uma fala
 
-1. Abra `game/engines/screenplay/<capitulo>.py` e ache o desafio (cada um tem um comentário
+1. Abra `game/engines/screenplay/<capitulo>/ep<n>.py` (no Cap. 0, `chapter_00.py`) e ache o desafio (cada um tem um comentário
    `# Desafio N — …` em cima).
 2. Mude o texto nos **3 idiomas**. Se só tiver o PT-BR pronto, mantenha EN/JA coerentes até a tradução final.
    O teste barra idioma vazio.
@@ -87,14 +88,14 @@ Cuidados:
 
 ## Criar o roteiro de um desafio novo
 
-1. No arquivo do capítulo (ou crie `chapter_NN.py` para um capítulo novo), declare uma `ChallengeLines`
+1. No arquivo do episódio (`chapter_NN/epN.py`; crie o arquivo ou a pasta se ainda não existir), declare uma `ChallengeLines`
    com título, enunciado, `pretest`, as dicas 1–3, o passo a passo e uma reação por código de erro,
    mais `FEEDBACK_PASS_HIGH` e `FEEDBACK_PASS_B`.
 2. Importe os códigos `ERR_*` e os focos (`SLOT_*`/`LINE_*`) de `challenges/<desafio>/rules.py`
    (ou de `challenges/shared/item_code.py`, se forem compartilhados). Nunca escreva o código do erro como texto.
 3. No `content.py` do desafio, só plugue:
    ```python
-   from engines.screenplay.chapter_01 import MEU_DESAFIO
+   from engines.screenplay.chapter_01.ep7 import MEU_DESAFIO
 
    MEU_DESAFIO_DEFINITION = ChallengeDefinition(
        ...,

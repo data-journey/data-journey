@@ -19,12 +19,14 @@ init 999 python:
     from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
     from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
     from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
+    from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
+    from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
     from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
     from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
     from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
     from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
     from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
-    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_F_STRING, NOTE_LIST_INDEX, NOTE_SLICE, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
+    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_DICT, NOTE_F_STRING, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -294,7 +296,16 @@ label dj_snapshots:
             ("_2_append_com_igual", ("played = []", "played = played.append(matches)")),
             ("_4_sucesso", ("played = []", "played.append(matches)")),
         ))
-        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND)):
+        dj_shoot_typed("112_ficha", CHALLENGE_ID_PLAYER_CARD, (
+            ("_2_posicao", ("matches = player[2]",)),
+            ("_2_sem_aspas", ("matches = player[matches]",)),
+            ("_4_sucesso", ('matches = player["matches"]',)),
+        ))
+        dj_shoot_typed("113_pilha", CHALLENGE_ID_PLAYER_STACK, (
+            ("_2_sem_recuo", ('total = total + player["matches"]',)),
+            ("_4_sucesso", ('    total = total + player["matches"]',)),
+        ))
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS)):
             dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay

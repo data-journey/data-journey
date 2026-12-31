@@ -36,7 +36,7 @@ progression/   services/ (mastery, rewards, bond, training) + roles.py (cargos)
 story/         peças da conversa entre os desafios (roda de perguntas, chat, tempo livre, mapa, resumo, episódios e páginas de save)
 challenges/    1 pasta por tipo de desafio (rules → content → variant → engine → session)
                + shared/ (peças comuns) + training_extras/ (desafios só do modo treino)
-screenplay/    o roteiro: todas as falas dos desafios, 1 arquivo por capítulo
+screenplay/    o roteiro: todas as falas dos desafios (Cap. 0 num arquivo; do Cap. 1 em diante, 1 arquivo por episódio)
 registry.py    o catálogo: registra cada desafio e diz qual tela abre cada modo
 ```
 

@@ -50,6 +50,8 @@ from engines.challenges.loop_sum.rules import (
 )
 from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.party_list.session import PartyListSession
+from engines.challenges.player_card.session import PlayerCardSession
+from engines.challenges.player_stack.session import PlayerStackSession
 from engines.challenges.player_status.session import PlayerStatusSession
 from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.session import ReadErrorSession
@@ -137,6 +139,8 @@ SAVED_CLASS_MODULES = {
     PodiumSession: "engines.challenges.podium.session",
     HourlyTotalSession: "engines.challenges.hourly_total.session",
     PartyListSession: "engines.challenges.party_list.session",
+    PlayerCardSession: "engines.challenges.player_card.session",
+    PlayerStackSession: "engines.challenges.player_stack.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -173,6 +177,10 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.loop_sum.variant.LoopVariant",
     "engines.challenges.party_list.engine.PartyListEngine",
     "engines.challenges.party_list.session.PartyListSession",
+    "engines.challenges.player_card.engine.PlayerCardEngine",
+    "engines.challenges.player_card.session.PlayerCardSession",
+    "engines.challenges.player_stack.engine.PlayerStackEngine",
+    "engines.challenges.player_stack.session.PlayerStackSession",
     "engines.challenges.player_status.engine.PlayerStatusEngine",
     "engines.challenges.player_status.session.PlayerStatusSession",
     "engines.challenges.podium.engine.PodiumEngine",

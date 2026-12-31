@@ -171,9 +171,9 @@ Novas: `yara_sad` (pronto no jogo em 2026-12-29, prompt no [Cap. 4](ch04.md)); o
 Novas: `lia_blush` e `lia_sad` (prontos no jogo em 2026-12-29, prompts no [Cap. 2](ch02.md)).
 
 <a id="dalva"></a>
-### Dalva · visual definido em 2026-12-29 (mestre + 3/4 expressões no jogo)
+### Dalva · visual completo em 2026-12-30 (mestre + 4/4 expressões no jogo)
 
-**Identidade:** uns 60 anos ("cinquenta e nove"), cabelo castanho-escuro curto com fios grisalhos, batom vermelho, lápis amarelo atrás da orelha, pano de prato creme dobrado no ombro e avental bordô sobre blusa creme de gola e calça marinho. **Silhueta:** firme, postura de quem manda no balcão da padaria. **Cor dominante:** bordô e creme. **Situação:** mestre `tools/masters/dalva_master.jpg` congelada em 2026-12-29; `dalva_neutral`, `dalva_grin` e `dalva_stern` no jogo; falta gerar `dalva_quiet`.
+**Identidade:** uns 60 anos ("cinquenta e nove"), cabelo castanho-escuro curto com fios grisalhos, batom vermelho, lápis amarelo atrás da orelha, pano de prato creme dobrado no ombro e avental bordô sobre blusa creme de gola e calça marinho. **Silhueta:** firme, postura de quem manda no balcão da padaria. **Cor dominante:** bordô e creme. **Situação:** mestre `tools/masters/dalva_master.jpg` congelada e todas as 4 expressões (`dalva_neutral`, `dalva_grin`, `dalva_stern`, `dalva_quiet`) no jogo.
 
 **Prompt-base** · + estilo comum: Sprite
 
@@ -186,10 +186,10 @@ Novas: `lia_blush` e `lia_sad` (prontos no jogo em 2026-12-29, prompts no [Cap. 
 | `dalva_neutral` | Relaxed upright posture, observant measuring look, small confident closed-mouth smile. | no jogo |
 | `dalva_grin` | One index finger pointed playfully upward, other hand on hip, bright sparkling eyes with happy laugh lines, wide victorious smile. | no jogo |
 | `dalva_stern` | One hand firmly on her hip, one eyebrow sharply raised, piercing steady eyes, firm pressed closed red lips. | no jogo |
-| `dalva_quiet` | Holding a plain dark-navy smartphone gently at waist/chest level (no text on screen), looking down at the phone instead of the viewer, softened eyebrows, quiet closed mouth, no tears. | falta |
+| `dalva_quiet` | Holding a plain dark-navy smartphone gently at waist/chest level (no text on screen), looking down at the phone instead of the viewer, softened eyebrows, quiet closed mouth, no tears. | no jogo |
 
 <a id="iris"></a>
-### Íris · mestre pronta em 2026-12-29 (`tools/masters/iris_master.jpg`; 3/6 expressões no jogo)
+### Íris · visual completo em 2026-12-30 (`tools/masters/iris_master.jpg`; 6/6 expressões no jogo)
 
 **Ideia:** uma pessoa arrumada como uma gaveta. Tudo reto, fechado e no lugar, até ela gostar de alguém. **Silhueta:** baixa (1,60 m), adulta e geométrica. O sprite corta na coxa, então a diferença está da cintura para cima: chanel reto como capacete, ombros retos, gola fechada e as mãos juntas na frente. **Cor dominante:** mostarda e cobre, que nenhuma das outras usa. **Marcas:** óculos redondos finos, caneta atrás da orelha, rolinho de etiquetas em branco preso a um cordão. **Cores:** pele `#F3D9C4`, olhos `#8A7B3F`, cabelo `#9A4A2C`, cardigã `#D99A1F`, camisa `#FAF6EE`, saia `#1A233A`, óculos `#8C6D3F` (latão; o dourado fica só para SSR). **De costas:** a linha reta do chanel na nuca e o cordão das etiquetas.
 
@@ -211,7 +211,7 @@ Novas: `lia_blush` e `lia_sad` (prontos no jogo em 2026-12-29, prompts no [Cap. 
 **Se não aprovar:** manter silhueta e óculos, trocar mostarda por verde-escuro e o ruivo por cabelo preto preso em coque. Perde contraste com a Yara.
 
 <a id="maya"></a>
-### Maya · mestre pronta em 2026-12-29 (`tools/masters/maya_master.jpg`; 1/6 expressões no jogo)
+### Maya · visual completo em 2026-12-30 (`tools/masters/maya_master.jpg`; 6/6 expressões no jogo)
 
 **Ideia:** uma pessoa que parece trazer o próprio clima. Tudo comprido, solto e lento. **Silhueta:** a mais alta das quatro; o sprite corta na coxa, então a diferença está da cintura para cima: trança frouxa e grossa caindo no peito, gola alta larga, lapelas caídas e mangas compridas que cobrem metade das mãos. **Cor dominante:** azul-claro e lilás acinzentado, com pele morena clara. **Marcas:** olhos de sono, notebook fino aberto sobre o antebraço, presilha de concha. **Cores:** cabelo `#B4A7C7`, casaco `#BFE3F5`, gola `#FAF6EE`, calça `#1A233A`, olhos `#5F8C95`, presilha `#F472B6`. O guarda-chuva **não** entra no sprite (ver seção 8).
 

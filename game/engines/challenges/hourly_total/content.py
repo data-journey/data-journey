@@ -1,9 +1,9 @@
-"""Challenge 1.6 A: definition. Every text lives in `engines/screenplay/chapter_01.py`."""
+"""Challenge 1.6 A: definition. Every text lives in `engines/screenplay/chapter_01/`."""
 
 from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01, CH01_MAX_FAILED_TESTS_FOR_S
 from engines.core.contracts import MODE_TYPED_PIECE, ChallengeDefinition
 from engines.core.mentors import EXPR_SMUG, MENTOR_YARA
-from engines.screenplay.chapter_01 import HOURLY_TOTAL
+from engines.screenplay.chapter_01.ep6 import HOURLY_TOTAL
 
 CHALLENGE_ID_HOURLY_TOTAL = "ch01_hourly_total"
 FILE_LABEL_HOURLY_TOTAL = "total.py"

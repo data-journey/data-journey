@@ -21,14 +21,12 @@ CHAR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game",
 SPRITE_SET = {
     "yara": ("smug", "blush", "shock", "explaining", "happy", "sad"),
     "lia": ("excited", "grin", "panic", "explaining", "blush", "sad"),
-    "dalva": ("grin", "stern"),
-    "iris": ("happy", "sad"),
+    "dalva": ("grin", "stern", "quiet"),
+    "iris": ("explaining", "happy", "panic", "blush", "sad"),
+    "maya": ("explaining", "happy", "shock", "blush", "sad"),
 }
 
-SINGLE_POSE_SPRITES = (
-    "maya_neutral.png",
-    "visitor_back.png",
-)
+SINGLE_POSE_SPRITES = ("visitor_back.png",)
 
 
 class CharacterPoseQa:
@@ -63,6 +61,10 @@ class TestDalvaPoses(CharacterPoseQa, unittest.TestCase):
 
 class TestIrisPoses(CharacterPoseQa, unittest.TestCase):
     character = "iris"
+
+
+class TestMayaPoses(CharacterPoseQa, unittest.TestCase):
+    character = "maya"
 
 
 class TestSingleSprites(unittest.TestCase):

@@ -26,20 +26,12 @@ from engines.challenges.welcome_message.rules import ERROR_MENTOR_DISPATCH as WE
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR
 from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_YARA
 from engines.screenplay.chapter_00 import BACKPACK_FILTER, FIX_FUNCTIONS, LOOP_SUM
-from engines.screenplay.chapter_01 import (
-    ACTIVE_PLAYER,
-    CHAMPION,
-    CLEAN_NAME,
-    GOAL_CHECK,
-    GREETING_LABEL,
-    HOURLY_TOTAL,
-    PARTY_LIST,
-    PLAYER_STATUS,
-    PODIUM,
-    READ_ERROR,
-    TOTAL_GEMS,
-    WELCOME_MESSAGE,
-)
+from engines.screenplay.chapter_01.ep1 import GREETING_LABEL, WELCOME_MESSAGE
+from engines.screenplay.chapter_01.ep2 import CLEAN_NAME, READ_ERROR
+from engines.screenplay.chapter_01.ep3 import GOAL_CHECK, TOTAL_GEMS
+from engines.screenplay.chapter_01.ep4 import ACTIVE_PLAYER, PLAYER_STATUS
+from engines.screenplay.chapter_01.ep5 import CHAMPION, PODIUM
+from engines.screenplay.chapter_01.ep6 import HOURLY_TOTAL, PARTY_LIST
 from engines.screenplay.lines import SPEAKER_NAMES, ChallengeLines, line, say, step, walkthrough
 from engines.screenplay.training import EVENT_FILTER, SR_STOCK
 

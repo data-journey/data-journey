@@ -6,6 +6,9 @@
 - [x] P3 Liberação da área de Estudos: abre no fim do episódio, links sempre abertos (2026-12-28)
 - [ ] P4 Foco do relacionamento na Semana 1 (dono: criador)
 - [x] P5 Revisão-relâmpago da Lia pedida pelo criador (2026-12-27)
+- [x] P6 Roteiro do Cap. 1 em 1 arquivo por episódio, `screenplay/chapter_01/ep1.py` … `ep9.py` (2026-12-29)
+- [x] P7 Valem 5 a 7 escolhas de fala por episódio, mais as rodas de perguntas; `AGENTS.md` corrigido (2026-12-29)
+- [x] P8 Testar já com 2 iniciantes o Cap. 0 e o desafio 1.1 A, sem esperar o Cap. 1 (2026-12-29; quem roda: criador)
 
 - [x] G1 Bloco 1 do GDD, história e finais: causa dos bots, porta de entrada, semana de teste e 5 finais (2026-12-27)
 - [ ] G1b Ajustes e aprovação do roteiro resumido até os finais, em `story-outline.md` (dono: criador)

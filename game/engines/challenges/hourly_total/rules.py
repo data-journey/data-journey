@@ -37,7 +37,8 @@ BLOCK_LIST = "list"
 BLOCK_ADD_AGAIN = "add_again"
 
 BEFORE_BLOCKS: tuple[str, ...] = (BLOCK_BLANK, BLOCK_LIST, BLOCK_ZERO)
-INSIDE_BLOCKS: tuple[str, ...] = (BLOCK_ZERO, BLOCK_ADD_AGAIN, BLOCK_BLANK)
+# The right block of each line sits at a different position: picking the same position blindly never passes.
+INSIDE_BLOCKS: tuple[str, ...] = (BLOCK_BLANK, BLOCK_ZERO, BLOCK_ADD_AGAIN)
 BLOCK_CODE: dict[str, str] = {
     BLOCK_BLANK: "",
     BLOCK_ZERO: "total = 0",

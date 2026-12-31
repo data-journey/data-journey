@@ -42,7 +42,8 @@ screen dj_code_editor(session, active_lang, run_label):
     $ metrics = resolve_editor_metrics(len(code_lines))
     $ line_height, code_size = metrics.line_height, metrics.code_size
     $ has_moves = any(line.move is not None for line in code_lines)
-    $ line_width = DJ_IDE_CENTER_WIDTH - (DJ_EDITOR_MOVE_WIDTH if has_moves else 0)
+    $ has_indents = any(getattr(line, "can_indent", False) for line in code_lines)
+    $ line_width = DJ_IDE_CENTER_WIDTH - (DJ_EDITOR_MOVE_WIDTH if has_moves or has_indents else 0)
 
     vbox:
         ysize DJ_IDE_EDITOR_HEIGHT
@@ -69,7 +70,9 @@ screen dj_code_editor(session, active_lang, run_label):
             side "l r":
                 xfill True
                 yalign 0.5
-                if session.is_typing:
+                if session.is_typing and session.can_indent_active_line:
+                    text _("Escreva dentro do campo. Tab recua a linha.") size 19 color DJ_IDE_MUTED yalign 0.5
+                elif session.is_typing:
                     text _("Escreva dentro dos campos. Tab muda de linha.") size 19 color DJ_IDE_MUTED yalign 0.5
                 else:
                     text _("Clique numa linha com ► para trocar o código.") size 19 color DJ_IDE_MUTED yalign 0.5
@@ -129,6 +132,9 @@ screen dj_code_editor(session, active_lang, run_label):
                                     background None
                                     padding (0, 0)
                                     use dj_code_line_text(line, code_size, False)
+
+                            if has_indents and line.can_indent:
+                                use dj_indent_buttons(session, line)
 
                             if line.move is not None:
                                 $ rule_alt = {"rule_no": line.move.rule_index + 1}
