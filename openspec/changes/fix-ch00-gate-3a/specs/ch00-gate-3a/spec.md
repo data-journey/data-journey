@@ -14,12 +14,17 @@ Contrato verificável de cada issue da auditoria do ciclo de vida de 25/12/2026.
 
 **Âncora:** `.github/workflows/ci.yml` → job `itch` (`if: startsWith(github.ref, 'refs/tags/v')`).
 
-O job `itch` NÃO DEVE enviar build para canal público enquanto o Gate 3B não estiver fechado. A trava DEVE ser verificável por máquina, reaproveitando `tools/openspec_check.py` (ex.: uma função `gate_closed(change_dir)` que o CI chama antes do `butler push`). Tags com sufixo (`-alpha`, `-beta`, `-rc`) PODEM seguir para a GitHub Release como pré-release, mas só vão ao itch.io num canal restrito/privado conforme `G3A-D2`.
+O job `itch` NÃO DEVE enviar **versão final** (tag sem sufixo) enquanto o Gate 3B não estiver fechado. A trava DEVE ser verificável por máquina, reaproveitando `tools/openspec_check.py` (ex.: uma função `gate_closed(change_dir)` que o CI chama antes do `butler push`). Tags com sufixo (`-alpha`, `-beta`, `-rc`) saem na GitHub Release como pré-release e vão ao itch.io nos mesmos canais, conforme `G3A-D2` revisto em 2026-12-31.
 
 #### Scenario: Tag alpha antes do Gate 3B
 - **GIVEN** que `bootstrap-chapter-0-prototype` ainda tem o Gate 3B aberto
 - **WHEN** o criador cria a tag `v0.1.3-alpha` na `main`
-- **THEN** a GitHub Release é criada como pré-release e o job `itch` não publica no canal público (pula ou publica só no canal restrito, com log explicando o motivo)
+- **THEN** a GitHub Release é criada como pré-release e o job `itch` envia os pacotes, com a versão `-alpha` visível na página
+
+#### Scenario: Versão final antes do Gate 3B
+- **GIVEN** que o Gate 3B está aberto
+- **WHEN** o criador cria uma tag sem sufixo, como `v0.2.0`
+- **THEN** o job `itch` pula o envio e o log explica o motivo
 
 #### Scenario: Gate fechado
 - **GIVEN** que o `gate.md` do Gate 3B tem todos os critérios marcados com evidência
@@ -304,6 +309,8 @@ D1–D4 aprovadas pelo criador em 2026-12-25, todas na opção (a). D5 aprovada 
 
 ### Requirement: G3A-D2 — Releases no itch.io antes do Gate 3B
 **Aprovado (a) em 2026-12-25:** página marcada "Alpha Playtest / Protótipo Técnico" (restrita ou com aviso) e trava de `G3A-P1` no canal público. O rótulo já é previsto em `ch00-m1-demo-release/spec.md`. Alternativa (b): despublicar as alphas até o Gate 3B.
+
+**Revisto pelo criador em 2026-12-31:** as versões de teste continuam indo à página pública do itch.io a cada tag; a trava vale só para a versão final. A página segue precisando do rótulo "Alpha Playtest / Protótipo Técnico" (tarefa `D2.1`).
 
 ### Requirement: G3A-D3 — Dourado SSR oficial
 **Aprovado (a) em 2026-12-25:** `#F5B82E` (já implementado em `game/gui.rpy`, combina com a arte, 8,75:1 sobre a tinta) com `#A16207` sobre papel. Corrigir `AGENTS.md`, `openspec/config.yaml` e `.agents/agents/ui-ux-designer.md` (+ `python tools/sync_agent_mirrors.py`). Alternativa (b): voltar a `#FACC15` no código.
