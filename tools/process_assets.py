@@ -66,6 +66,7 @@ HALO_MIN_G = 75
 HALO_MIN_DIFF = 18
 DESPILL_ALPHA_MULTIPLIER = 5
 DESPILL_PASS_COUNT = 2
+FRINGE_REACH = 3  # how far, in pixels, the green screen bleeds into the silhouette
 MIN_ALPHA = 0
 MIN_CHANNEL = 0
 MAX_CHANNEL = 255
@@ -217,6 +218,29 @@ def remove_chroma_green(image: DecodedPng) -> DecodedPng:
     return working
 
 
+def clean_green_fringe(image: DecodedPng, reach: int = FRINGE_REACH) -> DecodedPng:
+    """Take the leftover green out of the pixels up to `reach` steps from the transparent background."""
+    rgba = bytearray(image.rgba)
+    alpha = rgba[3::RGBA_CHANNELS]
+    seen = bytearray(1 if value == MIN_ALPHA else 0 for value in alpha)
+    edge = [index for index, value in enumerate(alpha) if value == MIN_ALPHA]
+    for _step in range(reach):
+        reached: list[int] = []
+        for index in edge:
+            x, y = index % image.width, index // image.width
+            for dx, dy in NEIGHBOR_OFFSETS:
+                near = (y + dy) * image.width + x + dx
+                if 0 <= x + dx < image.width and 0 <= y + dy < image.height and not seen[near]:
+                    seen[near] = 1
+                    reached.append(near)
+        for index in reached:
+            offset = index * RGBA_CHANNELS
+            red, green, blue = rgba[offset : offset + 3]
+            rgba[offset + 1] = min(green, max(red, blue))
+        edge = reached
+    return DecodedPng(width=image.width, height=image.height, rgba=rgba)
+
+
 def _sample_axis(dst_index: int, src_len: int, dst_len: int) -> tuple[int, int, float]:
     """Map destination coordinate to lower/upper source indices and interpolation weight."""
     if dst_len <= INTERP_SCALE_OFFSET or src_len <= INTERP_SCALE_OFFSET:
@@ -355,7 +379,7 @@ def process_asset(
     else:
         keyed = remove_chroma_green(source)
         target_width = max(MIN_DIMENSION, round(keyed.width * target_height / keyed.height))
-        processed = resize_rgba_bilinear(keyed, target_width, target_height)
+        processed = clean_green_fringe(resize_rgba_bilinear(keyed, target_width, target_height))
 
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)

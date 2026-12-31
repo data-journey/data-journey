@@ -5,13 +5,16 @@ screen dj_free_time_card(position, place):
     $ mentor_name = get_mentor_display_name(place.mentor_id)
     $ has_invite = bool(dj_waiting_invite(place.mentor_id))
 
+    ## `alt` só enxerga variáveis globais: as da tela precisam ir no `scope`.
+    $ alt_scope = {"place": place, "mentor_name": mentor_name}
+
     button:
         style "dj_free_time_button"
         action Return(position)
         if has_invite:
-            alt __("[place.name!t], com [mentor_name]. Tem um convite.")
+            alt renpy.substitute(_("[place.name!t], com [mentor_name]. Tem um convite."), alt_scope)
         else:
-            alt __("[place.name!t], com [mentor_name].")
+            alt renpy.substitute(_("[place.name!t], com [mentor_name]."), alt_scope)
 
         fixed:
             frame:
