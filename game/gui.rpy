@@ -143,7 +143,6 @@ define DJ_PLACEHOLDER_DALVA = "#4A2A2AE6"
 define DJ_PLACEHOLDER_IRIS = "#4A3A1CE6"
 define DJ_PLACEHOLDER_MAYA = "#233B4AE6"
 define DJ_PLACEHOLDER_VISITOR = "#1E2636E6"
-define DJ_PLACEHOLDER_GRASS = "#DCE8D2"
 define DJ_PLACEHOLDER_BAKERY = "#E9CFA6"
 
 ## Janela do NekoCode nas telas de desafio (px). O corpo ocupa o que sobra entre as barras.

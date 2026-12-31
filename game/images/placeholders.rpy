@@ -39,17 +39,8 @@ image bg pixelneko_data_room = dj_asset(
 
 ## Cap. 1: mapa, padaria e quarto ------------------------------------------------
 
-image bg city_map = dj_asset(
-    "images/backgrounds/city_map.png",
-    Composite(
-        (1920, 1080),
-        (0, 0), Solid(DJ_PLACEHOLDER_GRASS),
-        (0, 770), Solid(DJ_PAPER_BORDER, ysize=70),
-        (355, 600), Solid(DJ_PAPER_BORDER, xsize=50, ysize=180),
-        (935, 600), Solid(DJ_PAPER_BORDER, xsize=50, ysize=180),
-        (1515, 600), Solid(DJ_PAPER_BORDER, xsize=50, ysize=180),
-    ),
-)
+## Sem texto na imagem. Portas, rua e faixas batem com DJ_MAP_PLACES e STREET_Y: a arte final segue as mesmas posições.
+image bg city_map = dj_asset("images/backgrounds/city_map.png", "images/backgrounds/city_map.svg")
 
 image bg corner_bakery = dj_asset(
     "images/backgrounds/corner_bakery.png",
