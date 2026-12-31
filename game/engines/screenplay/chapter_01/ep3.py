@@ -4,11 +4,14 @@ from engines.challenges.goal_check.rules import (
     ERR_DEPENDS,
     ERR_EXACT_MISSED,
     ERR_FIXED_ANSWER,
+    ERR_FIXED_GOAL,
     ERR_NOT_EQUAL,
     ERR_NOT_YES_OR_NO,
     ERR_ONLY_EXACT,
+    ERR_QUOTED_QUESTION,
     ERR_REVERSED,
     ERR_SINGLE_EQUAL,
+    ERR_SPLIT_SYMBOL,
     ERR_SWAPPED_SYMBOL,
     LINE_GOAL,
 )
@@ -19,6 +22,7 @@ from engines.challenges.total_gems.rules import (
     ERR_GLUED,
     ERR_HALF_CONVERTED,
     ERR_NOT_A_NUMBER,
+    ERR_SQUARE_BRACKETS,
     ERR_TOTAL_DIFFERS,
     LINE_TOTAL,
 )
@@ -205,6 +209,11 @@ TOTAL_GEMS = ChallengeLines(
             pt_br="O `int()` recebeu uma palavra e engasgou! `store_a` vai sem aspas: é a etiqueta, não o texto!",
             en="`int()` got a word and choked! `store_a` goes without quotes: it's the label, not the text!",
             ja="`int()` が単語を渡されて、のどにつまらせた！`store_a` は引用符なし。文字列じゃなくてラベルだよ！",
+        ),
+        ERR_SQUARE_BRACKETS: line(
+            pt_br="Quase! O `int` come de parênteses, não de colchetes! Troca `[ ]` por `( )` dos dois lados!",
+            en="So close! `int` eats from parentheses, not square brackets! Swap `[ ]` for `( )` on both sides!",
+            ja="おしい！`int` が食べるのは丸かっこから。角かっこじゃないよ！両方とも `[ ]` を `( )` に替えて！",
         ),
         ERR_FIXED_TOTAL: line(
             pt_br=(
@@ -393,14 +402,14 @@ GOAL_CHECK = ChallengeLines(
             ja="2つは正解。目標ぴったりの日、500 は 500 より大きくない。等しいの。等しいのも達成よ。",
         ),
         ERR_ONLY_EXACT: line(
-            pt_br="Quem vendeu 620 passou da meta, e você respondeu não. `==` só aceita o número cravado.",
-            en="The day with 620 beat the goal, and you said no. `==` only accepts the exact number.",
-            ja="620 売れた日は目標を超えたのに、答えは「いいえ」。`==` が認めるのは、ぴったりの数だけ。",
+            pt_br="No terceiro dia a meta foi superada, e você respondeu não. `==` só aceita o número cravado.",
+            en="The third day beat the goal, and you said no. `==` only accepts the exact number.",
+            ja="3つ目の日は目標を超えたのに、答えは「いいえ」。`==` が認めるのは、ぴったりの数だけ。",
         ),
         ERR_REVERSED: line(
-            pt_br="Você respondeu sim para o dia ruim e não para o melhor. O Bento ia adorar. O símbolo está virado.",
-            en="You said yes to the bad day and no to the best one. Bento would love it. The symbol is backwards.",
-            ja="悪い日に「はい」、一番いい日に「いいえ」。ベントは喜ぶでしょうね。記号が逆向きよ。",
+            pt_br="Você respondeu sim para o dia ruim e não para o dia bom. O Bento ia adorar. O símbolo está virado.",
+            en="You said yes to the bad day and no to the good one. Bento would love it. The symbol is backwards.",
+            ja="悪い日に「はい」、いい日に「いいえ」。ベントは喜ぶでしょうね。記号が逆向きよ。",
         ),
         ERR_NOT_EQUAL: line(
             pt_br="Só um dia certo: o que passou da meta. Você perguntou se é diferente. Pergunte se chegou lá.",
@@ -427,6 +436,21 @@ GOAL_CHECK = ChallengeLines(
             pt_br="O símbolo está de trás para frente. Escreva na ordem em que se fala: maior, depois igual.",
             en="The symbol is back to front. Write it in the order you say it: greater, then equal.",
             ja="記号の順番が逆。「大きい」、次に「等しい」。`>` を先に書いて。",
+        ),
+        ERR_SPLIT_SYMBOL: line(
+            pt_br="Tem um espaço no meio do símbolo. `>=` são duas teclas e uma pergunta só. Junte.",
+            en="There is a space inside the symbol. `>=` is two keys and a single question. Close the gap.",
+            ja="記号の間にスペースがある。`>=` は2文字で1つの質問。くっつけて。",
+        ),
+        ERR_QUOTED_QUESTION: line(
+            pt_br="Entre aspas, a pergunta vira texto: o Python repete e não responde. Tire as aspas.",
+            en="Inside quotes, the question is just text: Python repeats it and answers nothing. Drop the quotes.",
+            ja="引用符の中では、質問もただの文字列。Python はくり返すだけで、答えない。引用符を外して。",
+        ),
+        ERR_FIXED_GOAL: line(
+            pt_br="Você comparou com um número fixo, e a meta muda de um dia para o outro. Compare com `goal`.",
+            en="You compared with a fixed number, and the goal changes from one day to the next. Compare with `goal`.",
+            ja="決まった数と比べているわ。目標は日によって変わるの。`goal` と比べて。",
         ),
         ERR_NOT_YES_OR_NO: line(
             pt_br="Saiu outra coisa. O Bento só entende `True` ou `False`, e quem responde assim é uma comparação.",

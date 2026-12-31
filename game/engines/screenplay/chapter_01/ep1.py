@@ -1,6 +1,7 @@
 """Roteiro do episódio 1.1: as falas dos 2 desafios, na ordem em que aparecem na tela."""
 
 from engines.challenges.greeting_label.rules import (
+    ERR_EXTRA_IN_PRINT,
     ERR_HARDCODED_NAME,
     ERR_LABEL_NOT_READ,
     ERR_NAME_WITHOUT_QUOTES,
@@ -14,6 +15,7 @@ from engines.challenges.greeting_label.rules import (
     LINE_PRINT,
 )
 from engines.challenges.welcome_message.rules import (
+    ERR_DOUBLE_BRACES,
     ERR_GLUED_TEXT,
     ERR_MISSING_BRACES,
     ERR_MISSING_F,
@@ -257,6 +259,11 @@ GREETING_LABEL = ChallengeLines(
                 "2行目にラベルの `player_name` を、引用符なしで入れてね。"
             ),
         ),
+        ERR_EXTRA_IN_PRINT: line(
+            pt_br="A linha 1 tá certinha! Mas sobrou coisa na linha 2: ali só entra a etiqueta `player_name`.",
+            en="Line 1 is perfect! But line 2 has something extra: only the `player_name` label goes there.",
+            ja="1行目はばっちり！2行目に余計なものがあるよ。`Good morning` のあとは、ラベルの `player_name` だけ！",
+        ),
         ERR_OTHER_NAME: line(
             pt_br=(
                 "O pote funciona! Só que o nome lá dentro não é o do seu crachá. Confere a linha 1, letra por "
@@ -472,6 +479,11 @@ WELCOME_MESSAGE = ChallengeLines(
             pt_br="As chaves saíram impressas. Falta o `f` antes das aspas: sem ele, chave é só enfeite.",
             en="The braces got printed. The `f` before the quotes is missing: without it, braces are decoration.",
             ja="波かっこがそのまま出たわ。引用符の前に `f` がない。`f` なしの波かっこは、ただの飾り。",
+        ),
+        ERR_DOUBLE_BRACES: line(
+            pt_br="O `f` está lá, mas a chave veio dobrada. `{{` imprime uma chave de enfeite. Uma de cada lado basta.",
+            en="The `f` is there, but the braces are doubled. `{{` just prints a brace. One on each side is enough.",
+            ja="`f` はある。でも波かっこが二重。`{{` はかっこをそのまま出すだけ。片側に1つずつで十分。",
         ),
         ERR_MISSING_BRACES: line(
             pt_br="Saiu a palavra, não o nome. `player_name` vai entre chaves, sem aspas próprias.",

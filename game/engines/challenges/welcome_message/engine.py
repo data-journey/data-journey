@@ -47,5 +47,5 @@ class WelcomeMessageEngine(FixedCasesEngine):
         if any(row.error for row in rows):
             return ERR_PYTHON
         if any(row.status != STATUS_PASS for row in rows):
-            return diagnose_output(rows)
+            return diagnose_output(rows, pieces[0])
         return None if has_value_in_f_string(self.slots[0].code(pieces[0])) else ERR_GLUED_TEXT

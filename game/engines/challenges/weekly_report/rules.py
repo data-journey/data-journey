@@ -145,13 +145,14 @@ def _indent_level(piece: str) -> int:
 def _diagnose_lines(rows: list[OutputRow], pieces: tuple[str, ...]) -> str:
     """What is missing in the file or stopped Python; empty when it ran to the end."""
     codes = [code_only(piece).strip() for piece in pieces]
-    _clean, check, keep, _report = codes
+    clean, check, keep, _report = codes
     error = python_error(rows)
     kind = error.kind if error else None
     unknown_name = error.detail if kind is ErrorKind.NAME else ""
     # `name = player[name]` does create `name`: what is missing there are the quotes.
     is_created = any(re.match(rf"{unknown_name}\s*=", code) for code in codes)
     checks = (
+        (not clean, ERR_NO_NAME),
         (not check, ERR_NO_CHECK),
         (not keep, ERR_NOT_KEPT),
         (tuple(_indent_level(piece) for piece in pieces[: len(RIGHT_INDENTS)]) != RIGHT_INDENTS, ERR_WRONG_INDENT),

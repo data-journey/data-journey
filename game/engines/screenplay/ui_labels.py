@@ -28,7 +28,7 @@ from engines.challenges.loop_sum.rules import (
 from engines.challenges.party_list.rules import CASE_EVERYONE, CASE_FIVE_ACCOUNTS, CASE_NOBODY
 from engines.challenges.player_card.rules import CASE_KIKO, CASE_TWIN, CASE_ZECA
 from engines.challenges.player_stack.rules import CASE_RANKING, CASE_TERRACE, CASE_TWINS
-from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_TWO_DAYS
+from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_THIRTY_DAYS, CASE_TWO_DAYS
 from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
 from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
@@ -121,6 +121,7 @@ STATUS_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_LOGIN_TODAY: line(pt_br="entrou hoje", en="today", ja="今日来た"),
     CASE_ONE_WEEK: line(pt_br="7 dias fora", en="7 days", ja="7日ぶり"),
     CASE_EIGHT_DAYS: line(pt_br="8 dias fora", en="8 days", ja="8日ぶり"),
+    CASE_THIRTY_DAYS: line(pt_br="30 dias fora", en="30 days", ja="30日ぶり"),
 }
 ACTIVE_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_PHOTO: line(pt_br="só a foto", en="just a photo", ja="写真だけ"),
