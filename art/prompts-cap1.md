@@ -4,6 +4,8 @@
 
 Os sprites da Yara, da Lia e da Dalva já estão no jogo. O que ainda aparece como quadro liso com texto são 9 cenários, 2 ilustrações e 56 painéis do Guia Mangá (14 folhas de 4 quadros).
 
+**Andamento (2026-12-30):** `0/9` cenários · `0/2` ilustrações · `0/14` folhas do Guia Mangá (`0/56` quadros) gerados.
+
 **Os nomes de arquivo daqui são os que o jogo carrega.** Se outro documento usar um nome diferente (`pixelneko_terrace`, `ch01_cg1`, `ch01_p1_variable`), vale o daqui. Com o arquivo no lugar certo, a arte aparece sozinha.
 
 ## Ordem
@@ -31,17 +33,17 @@ Modern colourful manga visual novel illustration, flat 2D anime look, crisp clea
 
 Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
-| Arquivo final | Lugar | Onde aparece | Referência para anexar |
-| :-- | :-- | :-- | :-- |
-| `pixelneko_lobby_blank_night.png` | Lobby à noite | 1.6 e 1.9 | `game/images/backgrounds/pixelneko_lobby.png` |
-| `pixelneko_rooftop.png` | Terraço | 1.7 e 1.9 | nenhuma |
-| `pixelneko_break_room.png` | Copa | 1.4, 1.8 e Bond da Lia | nenhuma |
-| `pixelneko_corridor.png` | Corredor de vidro | 1.1, 1.3, 1.5 e 1.8 | `game/images/backgrounds/pixelneko_data_room.png` |
-| `pixelneko_meeting_room.png` | Sala de reunião | 1.3 e 1.9 | nenhuma |
-| `corner_bakery.png` | Padaria da esquina | as manhãs do café e 1.7 | nenhuma |
-| `pixelneko_server_room.png` | Sala de servidores | 1.4, 1.8 e Bond da Yara | nenhuma |
-| `pixelneko_stairwell.png` | Escada de emergência | 1.6 e 1.7 | nenhuma |
-| `player_bedroom.png` | Quarto do protagonista, de dia | manhãs, antes do mapa | nenhuma |
+| Arquivo final | Lugar | Onde aparece | Referência para anexar | Situação |
+| :-- | :-- | :-- | :-- | :-- |
+| `pixelneko_lobby_blank_night.png` | Lobby à noite | 1.6 e 1.9 | `game/images/backgrounds/pixelneko_lobby.png` | Falta |
+| `pixelneko_rooftop.png` | Terraço | 1.7 e 1.9 | nenhuma | Falta |
+| `pixelneko_break_room.png` | Copa | 1.4, 1.8 e Bond da Lia | nenhuma | Falta |
+| `pixelneko_corridor.png` | Corredor de vidro | 1.1, 1.3, 1.5 e 1.8 | `game/images/backgrounds/pixelneko_data_room.png` | Falta |
+| `pixelneko_meeting_room.png` | Sala de reunião | 1.3 e 1.9 | nenhuma | Falta |
+| `corner_bakery.png` | Padaria da esquina | as manhãs do café e 1.7 | nenhuma | Falta |
+| `pixelneko_server_room.png` | Sala de servidores | 1.4, 1.8 e Bond da Yara | nenhuma | Falta |
+| `pixelneko_stairwell.png` | Escada de emergência | 1.6 e 1.7 | nenhuma | Falta |
+| `player_bedroom.png` | Quarto do protagonista, de dia | manhãs, antes do mapa | nenhuma | Falta |
 
 ### Estilo de cenário
 
@@ -113,6 +115,11 @@ text, letters, words, numbers, logo, brand, watermark, signature, photorealistic
 
 Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG. Referências: `tools/masters/lia_master.jpg` na primeira, `tools/masters/yara_master.jpg` na segunda e `game/images/characters/visitor_back.png` nas duas.
 
+| Arquivo final | Cena | Situação |
+| :-- | :-- | :-- |
+| `ch01_clothesline.png` | O varal das fichas | Falta |
+| `ch01_elevator_door.png` | A porta do elevador | Falta |
+
 ### Estilo de ilustração
 
 ```text
@@ -140,6 +147,23 @@ text, letters, words, numbers, logo, brand, watermark, signature, photorealistic
 ## Guia Mangá
 
 Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_panels/`. Tamanho final de cada quadro: 1280x720, PNG, até 700 KB.
+
+| # | Folha (conceito) | Arquivos finais | Situação |
+| :-- | :-- | :-- | :-- |
+| 1 | Variável e texto | `ch01_p1_jars.png` a `ch01_p4_swap.png` | Falta |
+| 2 | f-string | `ch01_p5_same_card.png` a `ch01_p8_own_name.png` | Falta |
+| 3 | Métodos de texto | `ch01_p9_text_methods.png` a `ch01_p12_text_methods.png` | Falta |
+| 4 | Ler o erro | `ch01_p13_read_error.png` a `ch01_p16_read_error.png` | Falta |
+| 5 | Tipos e `int()` | `ch01_p17_int.png` a `ch01_p20_int.png` | Falta |
+| 6 | Comparação: `True` ou `False` | `ch01_p21_boolean.png` a `ch01_p24_boolean.png` | Falta |
+| 7 | `and`, `or` e `not` | `ch01_p25_and_or_not.png` a `ch01_p28_and_or_not.png` | Falta |
+| 8 | Lista e índice | `ch01_p29_list_index.png` a `ch01_p32_list_index.png` | Falta |
+| 9 | Fatia de lista | `ch01_p33_slice.png` a `ch01_p36_slice.png` | Falta |
+| 10 | `append` com filtro | `ch01_p37_append.png` a `ch01_p40_append.png` | Falta |
+| 11 | Dicionário | `ch01_p41_dict.png` a `ch01_p44_dict.png` | Falta |
+| 12 | Lista de dicionários | `ch01_p45_list_of_dicts.png` a `ch01_p48_list_of_dicts.png` | Falta |
+| 13 | Função e `return` | `ch01_p49_function.png` a `ch01_p52_function.png` | Falta |
+| 14 | Escopo | `ch01_p53_scope.png` a `ch01_p56_scope.png` | Falta |
 
 **Texto nunca vai na imagem.** Se um quadro citar número, nome ou mensagem de erro, desenhe a etiqueta, a tela ou o papel **em branco**: o jogo escreve por fora, em 3 idiomas.
 

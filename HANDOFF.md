@@ -27,6 +27,8 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
 - **Provisório:** cenários/painéis do Cap. 1, as 7 edições `yara_nophones_*` (Cap. 6.6+) e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
 - **Sprites (2026-12-30):** todas as 5 imagens-mestre prontas em `tools/masters/` (`yara`, `lia`, `dalva`, `iris`, `maya`) e **31/38 sprites no jogo**: Yara com fone (7/7), Lia (7/7), Dalva (4/4), Íris (6/6), Maya (6/6) e `visitor_back` (1/1). Todos os 38 caminhos já declarados em `game/images/placeholders.rpy`. Faltam apenas as **7 edições da Yara sem fone** (`yara_nophones_*`, Cap. 6.6+, pausadas por cota de imagem).
+- **Mapa 8-bit (`art/prompts-8bit.md`, 2026-12-30):** **2/4 do protótipo gerados** em `art/raw/map/` (`player_sheet.png` e `street.png`); faltam `dalva_sheet.png` (#2) e `bakery_interior.png` (#4) (pausados por cota; #5 a #8 aguardam aprovação do protótipo).
+- **Arte do Cap. 1 (`art/prompts-cap1.md`, 2026-12-30):** `0/9` cenários, `0/2` ilustrações e `0/14` folhas do Guia Mangá gerados (todos marcados como `Falta` na tabela).
 
 - **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 (e de 1.1 B e 1.3 A) e 3 diagnósticos.
 
