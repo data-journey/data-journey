@@ -62,6 +62,8 @@ Os dois desafios: Rank S com até 2 testes reprovados (regra dos desafios de 1 l
 - **1.6 A:** a ordem dos blocos da linha de dentro mudou (em branco, zero, somar de novo). Antes, a mesma posição nas 2 linhas resolvia o desafio às cegas.
 
 
+- **1.1 B, 1.3 A e 1.5 B:** ganharam 1 bloco errado cada, para descer a lista não dar Rank S e nenhuma posição servir para mais de um terço dos desafios.
+
 ## Escolhas feitas pelo agente
 | # | Escolha | Motivo |
 | :-- | :--- | :--- |

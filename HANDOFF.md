@@ -26,7 +26,7 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
 - **Provisório:** quase toda a arte do Cap. 1, e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
 
-- **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 e 3 diagnósticos. Falta 1.1 B e 1.3 A (`add-ch01-ep7`, tarefa 4.1).
+- **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 (e de 1.1 B e 1.3 A) e 3 diagnósticos.
 
 ## Com o criador
 - [ ] Jogar 1.1 a 1.7 pelo menu "Protótipos", marcar o tempo e aprovar

@@ -7,9 +7,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "game"))
 
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
-from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
-from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.core.contracts import MAX_HINT_TIER, SUPPORTED_LANGUAGES
 from engines.data.glossary import DEFAULT_GLOSSARY
 from engines.data.glossary_model import NOTE_LOOP_ACCUMULATOR, NOTE_TESTING
@@ -27,9 +25,6 @@ TYPED_CHALLENGE_IDS = tuple(
     for challenge_id in DEFAULT_REGISTRY.list_ids()
     if screen_for_challenge(challenge_id) == SCREEN_TYPED_PIECE
 )
-# Pendência (add-ch01-ep7, tarefa 4.1): pulando o rascunho inicial, a resposta é a 3ª tentativa. Pôr a resposta no fim
-# destes 2 também quebraria `test_no_position_solves_more_than_a_third`: precisam de um bloco errado a mais.
-KNOWN_BLIND_S_CHALLENGE_IDS = (CHALLENGE_ID_WELCOME_MESSAGE, CHALLENGE_ID_TOTAL_GEMS)
 # Linhas prontas da resposta dos desafios 2 e 3: o Guia Mangá ensina a ideia com outro exemplo.
 ANSWER_SNIPPETS = ("total = 0", 'item["sell_gold"]', "count_ssr", "sell_total")
 
@@ -66,7 +61,7 @@ class TestBlocksAreNotAGuessingGame(unittest.TestCase):
     def test_going_down_the_list_of_a_one_line_challenge_costs_the_s(self):
         for challenge_id in TYPED_CHALLENGE_IDS:
             engine = create_challenge_session(challenge_id).engine
-            if len(engine.slots) > 1 or challenge_id in KNOWN_BLIND_S_CHALLENGE_IDS:
+            if len(engine.slots) > 1:
                 continue
             tokens = engine.slots[0].blocks
             sessions = (create_challenge_session(challenge_id) for _ in tokens)

@@ -37,14 +37,16 @@ BLOCK_GLUED = "glued"
 BLOCK_CONVERTED_LATE = "converted_late"
 BLOCK_HALF_CONVERTED = "half_converted"
 BLOCK_QUOTED = "quoted"
+BLOCK_FIXED = "fixed"
 BLOCK_CONVERTED = "converted"
 
 BLOCK_CODE: dict[str, str] = {
     BLOCK_GLUED: "store_a + store_b",
     BLOCK_CONVERTED_LATE: "int(store_a + store_b)",
     BLOCK_HALF_CONVERTED: "int(store_a) + store_b",
-    BLOCK_CONVERTED: "int(store_a) + int(store_b)",
     BLOCK_QUOTED: 'int("store_a") + int("store_b")',
+    BLOCK_CONVERTED: "int(store_a) + int(store_b)",
+    BLOCK_FIXED: "350",
 }
 
 SLOTS: tuple[PieceSlot, ...] = (

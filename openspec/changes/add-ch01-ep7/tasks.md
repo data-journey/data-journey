@@ -15,4 +15,4 @@
 - [ ] 3.3 Tempo do episódio entre 15 e 25 minutos, medido com uma pessoa lendo (dono: criador)
 
 ## 4. Achados da revisão de 2026-12-30
-- [ ] 4.1 Pôr um bloco errado a mais em 1.1 B e 1.3 A: descer a lista pulando o rascunho inicial ainda dá Rank S (dono: agente, com OK do criador)
+- [x] 4.1 Um bloco errado a mais em 1.1 B, 1.3 A e 1.5 B (aprovado pelo criador em 2026-12-30): descer a lista pulando o rascunho inicial não dá mais Rank S

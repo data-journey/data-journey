@@ -21,14 +21,16 @@ BLOCK_SAME_FOR_ALL = "same_for_all"
 BLOCK_WITHOUT_F = "without_f"
 BLOCK_WITHOUT_BRACES = "without_braces"
 BLOCK_ONE_ACCOUNT = "one_account"
+BLOCK_PARENTHESES = "parentheses"
 BLOCK_F_STRING = "f_string"
 
 BLOCK_CODE: dict[str, str] = {
     BLOCK_SAME_FOR_ALL: SAME_FOR_ALL,
     BLOCK_ONE_ACCOUNT: f'"Welcome, {FIRST_ACCOUNT}!"',
     BLOCK_WITHOUT_BRACES: 'f"Welcome, player_name!"',
-    BLOCK_F_STRING: 'f"Welcome, {player_name}!"',
     BLOCK_WITHOUT_F: '"Welcome, {player_name}!"',
+    BLOCK_F_STRING: 'f"Welcome, {player_name}!"',
+    BLOCK_PARENTHESES: 'f"Welcome, (player_name)!"',
 }
 
 SLOTS: tuple[PieceSlot, ...] = (
