@@ -6,17 +6,19 @@ init -1 python:
     from engines.story.city_map import PLACE_CAFE, PLACE_HOME, PLACE_WORK, MapPlace, can_visit, walk_legs, walk_seconds
 
 define DJ_MAP_PLACES = {
-    PLACE_HOME: MapPlace(PLACE_HOME, _("Casa"), (380, 690)),
-    PLACE_CAFE: MapPlace(PLACE_CAFE, _("Padaria da esquina"), (960, 690)),
-    PLACE_WORK: MapPlace(PLACE_WORK, _("Trabalho"), (1540, 690)),
+    PLACE_HOME: MapPlace(PLACE_HOME, _("Casa"), (330, 672)),
+    PLACE_CAFE: MapPlace(PLACE_CAFE, _("Padaria da esquina"), (960, 672)),
+    PLACE_WORK: MapPlace(PLACE_WORK, _("Trabalho"), (1590, 672)),
 }
 define DJ_MAP_NOTES = {
     PLACE_HOME: _("Refazer desafios"),
     PLACE_CAFE: _("Tomar café com a Dalva"),
     PLACE_WORK: _("Começar o dia"),
 }
-define DJ_MAP_CARD_SIZE = (420, 180)
-define DJ_MAP_CARD_TOP = 390
+## A área clicável cobre o prédio, a rua na frente dele e o cartão.
+define DJ_MAP_PLACE_TOP = 320
+define DJ_MAP_PLACE_SIZE = (440, 720)
+define DJ_MAP_CARD_SIZE = (420, 140)
 define DJ_MAP_TOKEN = "images/map/player_token.png"
 define DJ_MAP_TOKEN_SIZE = 76
 
@@ -61,25 +63,31 @@ screen dj_city_map(day_episode_id, here, visited):
     $ day = resolve_localized(EPISODES[day_episode_id].when, get_active_language())
 
     frame:
-        align (0.5, 0.12)
+        align (0.5, 0.03)
         background Solid(DJ_INK)
         padding (28, 12)
         text day font gui.name_text_font size 32 color DJ_GOLD substitute False
 
     for place in DJ_MAP_PLACES.values():
         $ is_open = can_visit(place.place_id, visited)
+        $ note = DJ_MAP_NOTES[place.place_id] if is_open else _("Já fui hoje")
         ## Quem já está na porta, ou pediu menos movimento, entra direto.
         $ enters_now = place.place_id == here or persistent.reduce_motion
         button:
             style "dj_map_button"
-            pos (place.door[0], DJ_MAP_CARD_TOP)
+            pos (place.door[0], DJ_MAP_PLACE_TOP)
             sensitive is_open and target_id is None
             action (Return(place.place_id) if enters_now else SetScreenVariable("target_id", place.place_id))
-            vbox:
-                align (0.5, 0.5)
-                spacing 8
-                text "[place.name!t]" font gui.name_text_font size 34 color DJ_INK xalign 0.5
-                text (DJ_MAP_NOTES[place.place_id] if is_open else _("Já fui hoje")) size 24 color DJ_INK_MUTED xalign 0.5
+            alt "{}. {}".format(__(place.name), __(note))
+            ## A ponta liga o cartão à porta do lugar.
+            text "▲" style "dj_map_pointer" alt ""
+            frame:
+                style "dj_map_card"
+                vbox:
+                    align (0.5, 0.5)
+                    spacing 6
+                    text "[place.name!t]" font gui.name_text_font size 34 color DJ_INK xalign 0.5
+                    text "[note!t]" size 24 color DJ_INK_MUTED xalign 0.5
 
     $ door = DJ_MAP_PLACES[here].door
     if target_id is None:
@@ -94,8 +102,22 @@ screen dj_city_map(day_episode_id, here, visited):
 style dj_map_button is default:
     activate_sound DJ_SFX_CLICK
     xanchor 0.5
+    xysize DJ_MAP_PLACE_SIZE
+    padding (0, 0)
+    background None
+
+style dj_map_pointer is default:
+    align (0.5, 1.0)
+    yoffset -DJ_MAP_CARD_SIZE[1] + 14
+    size 44
+    color DJ_INK
+    hover_color DJ_CYAN_DEEP
+    insensitive_color DJ_PAPER_BORDER
+
+style dj_map_card is default:
+    align (0.5, 1.0)
     xysize DJ_MAP_CARD_SIZE
-    padding (20, 20)
+    padding (16, 12)
     background dj_bordered_box(DJ_PAPER, DJ_INK, border=3)
     hover_background dj_bordered_box(DJ_CYAN_PALE, DJ_CYAN_DEEP, border=5)
     insensitive_background dj_bordered_box(DJ_PAPER_SHADE, DJ_PAPER_BORDER, border=3)
