@@ -1,9 +1,9 @@
-"""Challenge 1.2 B: definition. Every text lives in `engines/screenplay/chapter_01.py`."""
+"""Challenge 1.2 B: definition. Every text lives in `engines/screenplay/chapter_01/`."""
 
 from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01, CH01_MAX_FAILED_TESTS_FOR_S
 from engines.core.contracts import MODE_TYPED_PIECE, ChallengeDefinition
 from engines.core.mentors import EXPR_GRIN, MENTOR_LIA
-from engines.screenplay.chapter_01 import READ_ERROR
+from engines.screenplay.chapter_01.ep2 import READ_ERROR
 
 CHALLENGE_ID_READ_ERROR = "ch01_read_error"
 FILE_LABEL_READ_ERROR = "resend.py"

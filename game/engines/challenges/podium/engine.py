@@ -5,7 +5,7 @@ from engines.challenges.podium.rules import BLOCK_CODE, CASES, ERROR_MENTOR_DISP
 from engines.core.fixed_cases import FixedCasesEngine
 from engines.core.mentors import PASS_MENTORS_LIA
 from engines.core.typed_engine import OutputRow
-from engines.screenplay.chapter_01 import PODIUM
+from engines.screenplay.chapter_01.ep5 import PODIUM
 from engines.screenplay.ui_labels import PODIUM_EXPECTED
 
 

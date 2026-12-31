@@ -33,12 +33,14 @@ BLOCK_THREE = "three"
 BLOCK_FROM_ONE = "from_one"
 BLOCK_FOUR = "four"
 BLOCK_COMMA = "comma"
+BLOCK_ONE_PERSON = "one_person"
 
 BLOCK_CODE: dict[str, str] = {
     BLOCK_TWO: "podium = top_players[0:2]",
     BLOCK_COMMA: "podium = top_players[0, 3]",
     BLOCK_FROM_ONE: "podium = top_players[1:3]",
     BLOCK_FOUR: "podium = top_players[0:4]",
+    BLOCK_ONE_PERSON: "podium = top_players[3]",
     BLOCK_THREE: "podium = top_players[0:3]",
 }
 

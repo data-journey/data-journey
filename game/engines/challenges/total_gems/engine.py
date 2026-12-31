@@ -6,7 +6,7 @@ from engines.core.contracts import STATUS_PASS
 from engines.core.fixed_cases import FixedCasesEngine
 from engines.core.mentors import PASS_MENTORS_LIA
 from engines.core.typed_engine import OutputRow
-from engines.screenplay.chapter_01 import TOTAL_GEMS
+from engines.screenplay.chapter_01.ep3 import TOTAL_GEMS
 from engines.screenplay.ui_labels import TOTAL_GEMS_EXPECTED
 
 

@@ -18,8 +18,10 @@ from engines.data.glossary_model import (
     NOTE_AND_OR_NOT,
     NOTE_APPEND,
     NOTE_COMPARISON,
+    NOTE_DICT,
     NOTE_F_STRING,
     NOTE_LIST_INDEX,
+    NOTE_LIST_OF_DICTS,
     NOTE_READ_ERROR,
     NOTE_SLICE,
     NOTE_TEXT_METHODS,
@@ -1408,6 +1410,224 @@ APPEND_ENTRY = GlossaryEntry(
     ),
 )
 
+DICT_ENTRY = GlossaryEntry(
+    note_id=NOTE_DICT,
+    arc=ARC_INDEX_CH01,
+    title=line(pt_br='Dicionário', en='Dictionary', ja='辞書'),
+    summary=line(
+        pt_br=(
+            'Um dicionário guarda pares de etiqueta e valor entre `{` e `}`. Você pega o valor pelo nome da '
+            'etiqueta, entre aspas, nunca pela posição.'
+        ),
+        en=(
+            'A dictionary keeps pairs of label and value between `{` and `}`. You get a value by the name of its '
+            'label, in quotes, never by position.'
+        ),
+        ja=(
+            '辞書は `{` と `}` の間に、ラベルと値のペアをしまう。値は場所ではなく、'
+            '引用符で囲んだラベルの名前で取り出す。'
+        ),
+    ),
+    key_syntax='<dict> = {"<key>": <value>, "<key>": <value>}\n<dict>["<key>"]',
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p41_dict",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(pt_br='Gaveta com etiqueta', en='A Labeled Drawer', ja='ラベルつきの引き出し'),
+            caption=line(
+                pt_br=(
+                    'Lista é fila! Dicionário é gaveta com etiqueta! Em `{"name": "Mia"}`, a etiqueta é `"name"`, e '
+                    'o que tem dentro é `"Mia"`!'
+                ),
+                en=(
+                    'A list is a queue! A dictionary is a drawer with a label! In `{"name": "Mia"}`, the label is '
+                    '`"name"` and what\'s inside is `"Mia"`!'
+                ),
+                ja=(
+                    'リストは行列！辞書はラベルつきの引き出し！`{"name": "Mia"}` なら、ラベルは `"name"`、中身は '
+                    '`"Mia"`！'
+                ),
+            ),
+            alt=line(
+                pt_br='A gatinha cola etiquetas coloridas nas três gavetas de uma cômoda.',
+                en='The kitten sticks colorful labels on the three drawers of a dresser.',
+                ja='子ネコが、たんすの3つの引き出しにカラフルなラベルを貼っている。',
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p42_dict",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(pt_br='Os dois-pontos separam', en='The Colon Splits Them', ja='コロンで分ける'),
+            caption=line(
+                pt_br=(
+                    'Em `"age": 3`, à esquerda dos dois-pontos fica a etiqueta, e à direita, o valor. A vírgula '
+                    'separa uma gaveta da outra.'
+                ),
+                en=(
+                    'In `"age": 3`, the label sits left of the colon and the value sits right of it. The comma '
+                    'separates one drawer from the next.'
+                ),
+                ja='`"age": 3` では、コロンの左がラベル、右が値。コンマは引き出しと引き出しの区切り。',
+            ),
+            alt=line(
+                pt_br='A gatinha aponta para os dois-pontos entre uma etiqueta e uma gaveta aberta com o número 3.',
+                en='The kitten points at the colon between a label and an open drawer holding the number 3.',
+                ja='子ネコが、ラベルと3の入った開いた引き出しの間のコロンを指さしている。',
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p43_dict",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(pt_br='Chama pelo nome', en='Call It by Name', ja='名前で呼ぶ'),
+            caption=line(
+                pt_br=(
+                    '`cat["toys"]` abre a gaveta dos brinquedos. Não importa se ela é a primeira ou a terceira: o '
+                    'nome acha!'
+                ),
+                en=(
+                    '`cat["toys"]` opens the toys drawer. It doesn\'t matter if it\'s first or third: the name '
+                    'finds it!'
+                ),
+                ja='`cat["toys"]` でおもちゃの引き出しが開く。1番目でも3番目でも関係ない。名前で見つかる！',
+            ),
+            alt=line(
+                pt_br='A gatinha chama um nome para a cômoda, e uma única gaveta pula aberta.',
+                en='The kitten calls a name at the dresser, and a single drawer pops open.',
+                ja='子ネコがたんすに名前を呼ぶと、引き出しが1つだけ飛び出す。',
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p44_dict",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(pt_br='Número não abre gaveta', en="Numbers Don't Open Drawers", ja='番号では開かない'),
+            caption=line(
+                pt_br='`cat[2]` dá `KeyError: 2`: não existe gaveta chamada 2. Número de posição é coisa de lista!',
+                en='`cat[2]` gives `KeyError: 2`: there is no drawer called 2. Position numbers are a list thing!',
+                ja='`cat[2]` は `KeyError: 2`。「2」という引き出しはない。場所の番号はリストのやり方！',
+            ),
+            alt=line(
+                pt_br='A gatinha puxa uma gaveta com o número 2, e de dentro voa um papel escrito KeyError.',
+                en='The kitten pulls a drawer marked 2, and a slip of paper reading KeyError flies out.',
+                ja='子ネコが2と書かれた引き出しを引くと、KeyErrorと書かれた紙が飛び出す。',
+            ),
+        ),
+    ),
+)
+
+
+LIST_OF_DICTS_ENTRY = GlossaryEntry(
+    note_id=NOTE_LIST_OF_DICTS,
+    arc=ARC_INDEX_CH01,
+    title=line(pt_br='Lista de dicionários', en='List of Dictionaries', ja='辞書のリスト'),
+    summary=line(
+        pt_br=(
+            'Uma lista pode guardar dicionários, um atrás do outro. O `for` pega um por vez e abre sempre a mesma '
+            'chave. A linha de dentro vai recuada.'
+        ),
+        en=(
+            'A list can hold dictionaries, one after another. The `for` takes one at a time and always opens the '
+            'same key. The line inside is indented.'
+        ),
+        ja='リストには辞書も並べて入れられる。`for` は1つずつ取り出して、いつも同じキーを開ける。中の行は字下げする。',
+    ),
+    key_syntax='<list> = [{"<key>": <value>}, {"<key>": <value>}]\nfor <item> in <list>:\n    <item>["<key>"]',
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p45_list_of_dicts",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(pt_br='Uma pilha de fichas', en='A Stack of Cards', ja='カードの山'),
+            caption=line(
+                pt_br=(
+                    'Uma lista em que cada item é uma ficha, todas com as mesmas gavetas! Uma ficha por pessoa, uma '
+                    'em cima da outra!'
+                ),
+                en=(
+                    'A list where every item is a card, all with the same drawers! One card per person, one on top '
+                    'of the other!'
+                ),
+                ja='どの項目もカードのリスト。どれも同じ引き出しつき！1人1枚、上に重ねて！',
+            ),
+            alt=line(
+                pt_br='A gatinha equilibra uma pilha alta de fichas iguais, cada uma com as mesmas três etiquetas.',
+                en='The kitten balances a tall stack of identical cards, each with the same three labels.',
+                ja='子ネコが、同じ3つのラベルがついたカードの高い山を支えている。',
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p46_list_of_dicts",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(pt_br='O for vira a ficha', en='The for Turns the Card', ja='for がめくる'),
+            caption=line(
+                pt_br='`for cat in cats:` pega uma ficha por vez e chama ela de `cat`. Na volta seguinte, é a próxima.',
+                en=(
+                    "`for cat in cats:` takes one card at a time and calls it `cat`. On the next turn, it's the "
+                    'next one.'
+                ),
+                ja='`for cat in cats:` はカードを1枚ずつ取り出して `cat` と呼ぶ。次の回は、次のカード。',
+            ),
+            alt=line(
+                pt_br='A gatinha tira a ficha de cima da pilha e a segura na frente do rosto.',
+                en='The kitten takes the top card off the stack and holds it up in front of its face.',
+                ja='子ネコが山の一番上のカードを取って、顔の前にかかげている。',
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p47_list_of_dicts",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(pt_br='Sempre a mesma gaveta', en='Always the Same Drawer', ja='いつも同じ引き出し'),
+            caption=line(
+                pt_br=(
+                    'Dentro do `for`, `cat["toys"]` abre a gaveta da ficha da vez. A linha vai recuada, 4 espaços: '
+                    'assim ela é do `for`!'
+                ),
+                en=(
+                    'Inside the `for`, `cat["toys"]` opens the drawer of the current card. The line is indented 4 '
+                    "spaces: that's how it belongs to the `for`!"
+                ),
+                ja=(
+                    '`for` の中で、`cat["toys"]` が今のカードの引き出しを開ける。行は4スペース字下げ。それで `for` '
+                    'のものになる！'
+                ),
+            ),
+            alt=line(
+                pt_br='A gatinha abre a mesma gaveta em cada ficha que passa e joga uma moeda num cofrinho.',
+                en='The kitten opens the same drawer on every card that goes by and drops a coin into a piggy bank.',
+                ja='子ネコが、通るカードごとに同じ引き出しを開けて、貯金箱にコインを入れている。',
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p48_list_of_dicts",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(pt_br='Lado a lado', en='Side by Side', ja='並べてみると'),
+            caption=line(
+                pt_br=(
+                    'Com a pilha inteira, aparece o que uma ficha sozinha escondia: fichas quase iguais, em que só '
+                    'o número do nome muda.'
+                ),
+                en=(
+                    'With the whole stack, you see what a single card was hiding: nearly identical cards where only '
+                    'the number in the name changes.'
+                ),
+                ja='山全体を見ると、1枚では見えなかったものが見える。名前の番号だけがちがう、ほとんど同じカード。',
+            ),
+            alt=line(
+                pt_br='Fichas espalhadas lado a lado num varal, e a gatinha percebe que todas são quase iguais.',
+                en="Cards hung side by side on a clothesline, and the kitten notices they're all nearly the same.",
+                ja='物干しロープにカードが並び、子ネコはどれもほとんど同じだと気づく。',
+            ),
+        ),
+    ),
+)
+
+
 CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     VARIABLE_TEXT_ENTRY,
     F_STRING_ENTRY,
@@ -1419,4 +1639,6 @@ CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     LIST_INDEX_ENTRY,
     SLICE_ENTRY,
     APPEND_ENTRY,
+    DICT_ENTRY,
+    LIST_OF_DICTS_ENTRY,
 )

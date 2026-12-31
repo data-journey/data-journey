@@ -9,7 +9,7 @@ from typing import ClassVar
 
 from engines.core.code_editor import FIRST_LINE_NO, CodeEditorSession, EditorLine, LineOption
 from engines.core.contracts import DEFAULT_LANGUAGE, LocalizedText, ResultRow, resolve_localized
-from engines.core.typed_engine import MAX_PIECE_CHARS, TypedPieceEngine, TypedSubmission
+from engines.core.typed_engine import INDENT, MAX_PIECE_CHARS, PieceSlot, TypedPieceEngine, TypedSubmission
 from engines.progression.player_name import DEFAULT_PLAYER_NAME
 from engines.screenplay.ui_labels import BLANK_LINE_LABEL
 
@@ -31,6 +31,9 @@ class TypedLine(EditorLine):
     prefix: str = ""
     piece: str = ""
     suffix: str = ""
+    # Levels the player indented, drawn as guides before `prefix`; only lines with `max_indent` change it.
+    indent_level: int = 0
+    can_indent: bool = False
 
 
 class TypedEditorSession(CodeEditorSession):
@@ -40,12 +43,15 @@ class TypedEditorSession(CodeEditorSession):
     - Each mode keeps its own draft; switching never erases the other one.
     - Both modes go through the same tests and pay the same rank.
     - Switching to a draft that writes different code asks for a new test.
+    - The indentation the player chose is shared by both modes: switching never moves a line.
     """
 
     has_typing = True
     engine: TypedPieceEngine
     # Name of each test in the terminal, by `case_id`.
     case_labels: ClassVar[dict[str, LocalizedText]]
+    # None only in sessions restored from saves older than the indentation; `rebind_engine` fills it.
+    indent_levels: dict[str, int] | None = None
 
     def __init__(self, engine: TypedPieceEngine, is_replay: bool = False) -> None:
         super().__init__(engine, is_replay=is_replay)
@@ -63,21 +69,30 @@ class TypedEditorSession(CodeEditorSession):
     def _restore_starter_draft(self) -> None:
         self.typed_pieces = {slot.line_id: slot.starter for slot in self.engine.slots}
         self.block_tokens = {slot.line_id: slot.starter_block for slot in self.engine.slots}
+        self.indent_levels = {slot.line_id: 0 for slot in self.engine.slots}
         self.restore_count += 1
+
+    def rebind_engine(self, engine: TypedPieceEngine) -> None:
+        """Sessions saved before the player could indent keep their draft, with no indentation."""
+        if self.indent_levels is None:
+            self.indent_levels = {slot.line_id: 0 for slot in engine.slots}
+        super().rebind_engine(engine)
 
     def _is_draft_valid(self) -> bool:
         blocks_by_line = {slot.line_id: slot.blocks for slot in self.engine.slots}
-        same_lines = set(self.typed_pieces) == set(self.block_tokens) == set(blocks_by_line)
+        same_lines = set(self.typed_pieces) == set(self.block_tokens) == set(self.indent_levels) == set(blocks_by_line)
         return same_lines and all(token in blocks_by_line[line_id] for line_id, token in self.block_tokens.items())
 
     def current_submission(self) -> TypedSubmission:
-        return TypedSubmission(tuple(self._piece(slot.line_id) for slot in self.engine.slots), self.player_name)
+        return TypedSubmission(tuple(self._written(slot) for slot in self.engine.slots), self.player_name)
 
     def _is_draft_edited(self) -> bool:
         """True when either draft changed, also the one off screen."""
         slots = self.engine.slots
         return any(
-            self.typed_pieces[slot.line_id] != slot.starter or self.block_tokens[slot.line_id] != slot.starter_block
+            self.typed_pieces[slot.line_id] != slot.starter
+            or self.block_tokens[slot.line_id] != slot.starter_block
+            or self.indent_levels[slot.line_id] > 0
             for slot in slots
         )
 
@@ -117,6 +132,23 @@ class TypedEditorSession(CodeEditorSession):
         self.cursor_line_id = line_ids[(line_ids.index(self.active_line_id) + 1) % len(line_ids)]
 
     @property
+    def can_indent_active_line(self) -> bool:
+        """True when `Tab` indents the active line instead of going to the next field."""
+        return self._slot(self.active_line_id).max_indent > 0
+
+    def indent_line(self, line_id: str, levels: int) -> None:
+        """Move the line `levels` to the right (negative: to the left), within 0 and the slot's `max_indent`."""
+        slot = self._slot(line_id)
+        indent_level = min(max(self.indent_levels[line_id] + levels, 0), slot.max_indent)
+        if indent_level == self.indent_levels[line_id]:
+            return
+        self.indent_levels[line_id] = indent_level
+        self._mark_dirty()
+
+    def _slot(self, line_id: str) -> PieceSlot:
+        return next(slot for slot in self.engine.slots if slot.line_id == line_id)
+
+    @property
     def is_on_last_line(self) -> bool:
         return self.active_line_id == self.engine.slots[-1].line_id
 
@@ -134,6 +166,10 @@ class TypedEditorSession(CodeEditorSession):
             return self.typed_pieces[line_id]
         return self.engine.block_code(self.block_tokens[line_id], self.player_name)
 
+    def _written(self, slot: PieceSlot) -> str:
+        """The piece as it goes into the file: the player's indentation, then what they wrote."""
+        return INDENT * self.indent_levels[slot.line_id] + self._piece(slot.line_id)
+
     def code_lines(self) -> list[TypedLine]:
         failed_result = self.last_result if self.failed_error_code is not None else None
         flagged_id = self.engine.flagged_line_id(failed_result) if failed_result else None
@@ -141,17 +177,20 @@ class TypedEditorSession(CodeEditorSession):
         for slot in self.engine.slots:
             lines += self._read_only_lines(slot.lines_above, FIRST_LINE_NO + len(lines))
             piece = self._piece(slot.line_id)
+            indent_level = self.indent_levels[slot.line_id]
             lines.append(
                 TypedLine(
                     line_no=FIRST_LINE_NO + len(lines),
-                    code=slot.code(piece),
+                    code=slot.code(self._written(slot)),
                     line_id=slot.line_id,
-                    is_edited=piece != slot.starter,
+                    is_edited=piece != slot.starter or indent_level > 0,
                     is_flagged=slot.line_id == flagged_id,
                     is_focused=self.walkthrough.is_showing and self.walkthrough.focus_id == slot.line_id,
                     prefix=slot.prefix,
                     piece=piece,
                     suffix=slot.suffix,
+                    indent_level=indent_level,
+                    can_indent=slot.max_indent > 0,
                 )
             )
         return lines + self._read_only_lines(self.engine.closing_lines, FIRST_LINE_NO + len(lines))
@@ -170,10 +209,11 @@ class TypedEditorSession(CodeEditorSession):
         if self.is_typing or slot is None:
             return []
         blank_label = resolve_localized(BLANK_LINE_LABEL, language)
+        indent = INDENT * self.indent_levels[line_id]
         return [
             LineOption(
                 token=token,
-                code=slot.code(self.engine.block_code(token, self.player_name)),
+                code=slot.code(indent + self.engine.block_code(token, self.player_name)),
                 label=None if slot.code(self.engine.block_code(token, self.player_name)).strip() else blank_label,
                 is_current=self.block_tokens[line_id] == token,
                 is_original=slot.starter_block == token,

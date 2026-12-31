@@ -1,9 +1,9 @@
-"""Challenge 1.4 A: definition. Every text lives in `engines/screenplay/chapter_01.py`."""
+"""Challenge 1.4 A: definition. Every text lives in `engines/screenplay/chapter_01/`."""
 
 from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01, CH01_MAX_FAILED_TESTS_FOR_S
 from engines.core.contracts import MODE_TYPED_PIECE, ChallengeDefinition
 from engines.core.mentors import EXPR_EXPLAINING, MENTOR_YARA
-from engines.screenplay.chapter_01 import PLAYER_STATUS
+from engines.screenplay.chapter_01.ep4 import PLAYER_STATUS
 
 CHALLENGE_ID_PLAYER_STATUS = "ch01_player_status"
 FILE_LABEL_PLAYER_STATUS = "status.py"

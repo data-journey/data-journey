@@ -14,7 +14,7 @@ from engines.core.contracts import STATUS_PASS
 from engines.core.fixed_cases import FixedCasesEngine
 from engines.core.mentors import PASS_MENTORS_YARA
 from engines.core.typed_engine import OutputRow
-from engines.screenplay.chapter_01 import PLAYER_STATUS
+from engines.screenplay.chapter_01.ep4 import PLAYER_STATUS
 from engines.screenplay.ui_labels import PLAYER_STATUS_EXPECTED
 
 
