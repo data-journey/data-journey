@@ -33,14 +33,14 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | Lugar | Onde aparece | Referência para anexar |
 | :-- | :-- | :-- | :-- |
-| `pixelneko_lobby_blank_night.png` | Lobby à noite | 1.6, 1.7 e 1.9 | `game/images/backgrounds/pixelneko_lobby.png` |
+| `pixelneko_lobby_blank_night.png` | Lobby à noite | 1.6 e 1.9 | `game/images/backgrounds/pixelneko_lobby.png` |
 | `pixelneko_rooftop.png` | Terraço | 1.7 e 1.9 | nenhuma |
-| `pixelneko_break_room.png` | Copa | 1.4 e 1.8 | nenhuma |
-| `pixelneko_corridor.png` | Corredor de vidro | 1.3, 1.4 e 1.8 | `game/images/backgrounds/pixelneko_data_room.png` |
+| `pixelneko_break_room.png` | Copa | 1.4, 1.8 e Bond da Lia | nenhuma |
+| `pixelneko_corridor.png` | Corredor de vidro | 1.1, 1.3, 1.5 e 1.8 | `game/images/backgrounds/pixelneko_data_room.png` |
 | `pixelneko_meeting_room.png` | Sala de reunião | 1.3 e 1.9 | nenhuma |
 | `corner_bakery.png` | Padaria da esquina | as manhãs do café e 1.7 | nenhuma |
-| `pixelneko_server_room.png` | Sala de servidores | 1.4 e 1.8 | nenhuma |
-| `pixelneko_stairwell.png` | Escada de emergência | 1.5, 1.6 e 1.7 | nenhuma |
+| `pixelneko_server_room.png` | Sala de servidores | 1.4, 1.8 e Bond da Yara | nenhuma |
+| `pixelneko_stairwell.png` | Escada de emergência | 1.6 e 1.7 | nenhuma |
 | `player_bedroom.png` | Quarto do protagonista, de dia | manhãs, antes do mapa | nenhuma |
 
 ### Estilo de cenário

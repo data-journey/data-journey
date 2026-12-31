@@ -93,6 +93,7 @@ label dj_prototype_episode_9:
     $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
     $ unlocked_notes = ["algo_if_else", "loop_accumulator", "testing_debugging", "variable_text", "f_string", "text_methods", "read_error", "types_int", "comparison", "and_or_not", "list_index", "slice", "append", "dict", "list_of_dicts", "function", "scope"]
     $ add_affinity("lia", 2)
+    $ add_affinity("yara", 2)
     $ ch01_function_name = CH01_FUNCTION_COUNT
     $ ch01_bad_news = CH01_BAD_NEWS_DIRECT
     jump ch01_ep9

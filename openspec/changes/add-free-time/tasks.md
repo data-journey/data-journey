@@ -11,4 +11,4 @@
 
 ## 3. Roteiro
 - [x] 3.1 Convite e cena de Lia 1, em `game/chapters/bond_lia_1.rpy`
-- [ ] 3.2 Escrever o convite e a cena de Yara 1 (dono: agente)
+- [x] 3.2 Escrever o convite e a cena de Yara 1 (dono: agente, 2026-12-30)

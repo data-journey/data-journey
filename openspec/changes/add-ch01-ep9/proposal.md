@@ -1,10 +1,10 @@
 # Proposta: episódio 1.9 completo, "Ninguém queria"
 
-**Situação:** montado em 2026-12-30 com o texto já aprovado; falta o criador jogar e aprovar. Segue o molde de `add-ch01-ep7`.
+**Situação:** montado em 2026-12-30 com o texto da versão 1; falta o criador jogar e aprovar. Segue o molde de `add-ch01-ep7`.
 
 ## O que muda
 - **Episódio jogável da abertura ao fim do capítulo,** em `game/chapters/ch01_ep9.rpy`. O texto é o de `openspec/specs/story-script/dialogue/ch01-ep9.md`.
-- **Cargo novo:** o jogador vira Estagiário Sobrevivente na cena do elevador.
+- **Cargo novo:** o jogador vira Estagiário Sobrevivente ao assinar o contrato, no lobby.
 - **Bond Event 1 da Yara,** com convite a partir deste episódio: `game/chapters/bond_yara_1.rpy`, texto em `dialogue/bond-yara-1.md`.
 - **Terminal:** saída com mais de uma linha aparece numa linha só, com `⏎` no lugar da quebra, em todos os desafios digitados.
 
@@ -20,7 +20,7 @@ Nenhuma escolha e nenhum desafio do 1.9 pagam pontos.
 | Arquivo | `test_count.py`; só a linha 13 é dele, com `print(result)` |
 | Dados | 5 fichas conhecidas e 3 funções: a certa e 2 quebradas de propósito. O teste passa se aprovar a certa e parar as quebradas |
 
-Erros explicados: sem `assert`, um `=` só, resposta errada e teste frouxo (`> 0`).
+Erros explicados: sem `assert`, um `=` só, resposta entre aspas, resposta errada e teste frouxo (`> 0`).
 
 ## Desafio 1.9 B · revisão da semana
 | Item | Decisão |

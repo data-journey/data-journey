@@ -147,7 +147,7 @@ label ch01_ep8:
 
     $ dj_playtest.start_beat(CH01_EP8_BEAT_TOTAL)
     show lia neutral at left
-    "Apago. Duzentas linhas. Cento e cinquenta. Sessenta. Nove."
+    "Apago. Duzentas linhas. Cento e cinquenta. Sessenta. Seis."
     mc "Ficou pequena."
     show lia grin
     lia "Ficou forte! É a espada, não é o caminhão de espadas!"
@@ -186,7 +186,7 @@ label ch01_ep8:
     on_screen "active_this_week = 33871 (partial)"
     show yara neutral
     yara "Parcial. A semana fecha amanhã, às quatro."
-    "Ela lê o número. Depois lê a função, de cima a baixo. São nove linhas. A garrafa já transbordou."
+    "Ela lê o número. Depois lê a função, de cima a baixo. São seis linhas. A garrafa já transbordou."
     yara "Manda pra mim."
 
     menu:
@@ -224,10 +224,10 @@ label ch01_ep8:
     "Sexta. O dia do contrato. Dormi pouco e escovei os dentes duas vezes, com a mesma escova, espero."
     "Passo pela porta de vidro da sala de dados. A Yara está de costas. O monitor, não."
     "É o relatório oficial. O que vai pro Bento. Tem o logo do gato, tem numeração de página. E, no meio, uma linha que eu conheço."
-    on_screen "total = [ch01_function_name](players)"
+    on_screen "active = [ch01_function_name](server)"
     mc "{i}(Uma linha com um nome que eu inventei, no relatório dela.){/i}"
     "O corredor tem uma parede. Encosto nela. Não sento no chão, porque alguém ia perguntar."
-    "Comparo com a minha versão, no celular. Ela mexeu em uma coisa. Depois da vírgula, faltava um espaço."
+    "Comparo com a minha versão, no celular. Ela mexeu em uma coisa. Antes do `+`, faltava um espaço."
     "Bato no vidro."
     show yara shock at left with dissolve
     "Ela troca de tela tão rápido que o monitor faz barulho. Agora ele mostra um sol, uma nuvem e a palavra 'sábado'."
@@ -270,7 +270,7 @@ label ch01_ep8:
         yara "...Deixa assim."
 
     show yara explaining
-    yara "Faltava um espaço. Depois da vírgula. Eu pus."
+    yara "Faltava um espaço. Antes do `+`. Eu pus."
 
     menu:
         "Só isso?":
@@ -281,7 +281,7 @@ label ch01_ep8:
         "Obrigado por ler até o fim.":
             "A caneta dela para. Ela não estava escrevendo."
             show yara neutral
-            yara "São nove linhas. É rápido."
+            yara "São seis linhas. É rápido."
             "Ela não disse quantas vezes."
         "Aquele espaço era estilo pessoal.":
             show yara smug
@@ -402,7 +402,7 @@ label ch01_ep8_q_all_right:
 label ch01_ep8_q_total_gone:
     show yara explaining
     yara "Não sumiu. Ele só existe enquanto a função roda. Quando ela termina, desmontam o escritório."
-    mc "Trabalhou nove linhas e foi embora sem crachá."
+    mc "Trabalhou seis linhas e foi embora sem crachá."
     show yara neutral
     yara "Deixou o resultado na mesa. É mais do que muita gente faz."
     return

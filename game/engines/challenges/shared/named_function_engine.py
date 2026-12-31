@@ -5,7 +5,6 @@ from dataclasses import replace
 from engines.challenges.shared.named_function import NAME_MARK
 from engines.core.fixed_cases import FileCase, FixedCasesEngine
 from engines.core.typed_editor import TypedEditorSession
-from engines.core.typed_engine import PieceSlot
 
 DEFAULT_FUNCTION_NAME = "count_active_players"
 
@@ -13,14 +12,12 @@ DEFAULT_FUNCTION_NAME = "count_active_players"
 class NamedFunctionEngine(FixedCasesEngine):
     """A challenge whose file has the player's function: every `NAME_MARK` turns into its name."""
 
-    slot_templates: tuple[PieceSlot, ...]
     case_templates: tuple[FileCase, ...]
     closing_templates: tuple[str, ...]
     block_templates: dict[str, str]
 
     def __init__(self, function_name: str = DEFAULT_FUNCTION_NAME) -> None:
         self.function_name = function_name
-        self.slots = self.slot_templates
         self.cases = tuple(replace(case, given_lines=self._named(case.given_lines)) for case in self.case_templates)
         self.given_lines = self.cases[0].given_lines
         self.closing_lines = self._named(self.closing_templates)

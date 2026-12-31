@@ -7,7 +7,7 @@ from engines.challenges.shared.named_function import FUNCTION_LINES, NAME_MARK, 
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_RESULT = "line_result"
@@ -95,9 +95,8 @@ def _diagnose_python(rows: list[OutputRow], piece: str, function_name: str) -> s
 
 def diagnose(rows: list[OutputRow], piece: str, function_name: str) -> str | None:
     """Why the result did not get out of the function, or None when the three servers are right."""
-    code = code_only(piece)
     if python_error(rows) is not None:
-        return _diagnose_python(rows, code, function_name)
+        return _diagnose_python(rows, piece, function_name)
     if all(row.status == STATUS_PASS for row in rows):
         return None
     checks = (

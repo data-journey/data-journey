@@ -52,7 +52,7 @@
 - yara (explaining) "`total` começa em zero. Para cada `player`..."
 - mc "É a segunda vez que você lê isso hoje?"
 - yara (neutral) "Quarta vez."
-- narrator "Eu rio. São nove linhas. Dá pra ler no elevador, e sobra andar."
+- narrator "Eu rio. São seis linhas. Dá pra ler no elevador, e sobra andar."
 - narrator "Ela não ri. Chega na última. Volta uma. Lê de novo. Só então fecha o arquivo."
 - mc "Por que ler até o fim uma coisa tão pequena?"
 - narrator "A mão dela sobe pro fone. Para no meio do caminho.{w=0.5} Desce."
@@ -67,7 +67,7 @@
    - yara (neutral) "Obrigada."
    - narrator "Não era pelo cobertor."
 2. **"Da próxima vez, eu leio com você."**
-   - yara (blush) "São nove linhas. Não precisa de duas pessoas."
+   - yara (blush) "São seis linhas. Não precisa de duas pessoas."
    - narrator "Ela demora três segundos."
    - yara (neutral) "...Então lê alto. Eu confiro."
 3. **"Tá quantos graus aqui?"**
@@ -75,7 +75,7 @@
    - narrator "Ela responde rápido demais. Acho que é a primeira vez que alguém deixa ela mudar de assunto e segura a porta."
 
 - yara (neutral) "Amanhã você não vai lembrar disto. Vai lembrar que estava frio."
-- mc "Eu vou lembrar que alguém leu as nove."
+- mc "Eu vou lembrar que alguém leu as seis."
 - narrator "Ela apaga a luminária. No escuro, com as luzinhas verdes, não dá pra ver o rosto dela. Acho que foi por isso que ela apagou."
 - narrator "Guardo o cobertor no armário, em quatro. Procuro um segundo lá dentro.{w=0.4} Tem um cabo de rede e um pacote de bolacha."
 - narrator "Só existia um."

@@ -1,6 +1,6 @@
 # Proposta: episódio 1.8 completo, "A primeira coisa com o nome dele"
 
-**Situação:** montado em 2026-12-30 com o texto já aprovado; falta o criador jogar e aprovar. Segue o molde de `add-ch01-ep7`.
+**Situação:** montado em 2026-12-30 com o texto da versão 1; falta o criador jogar e aprovar. Segue o molde de `add-ch01-ep7`.
 
 ## O que muda
 - **Episódio jogável da abertura ao gancho,** em `game/chapters/ch01_ep8.rpy`. O texto é o de `openspec/specs/story-script/dialogue/ch01-ep8.md`.
@@ -8,6 +8,8 @@
 - **O nome da função é do jogador:** os 3 nomes da cena gravam `ch01_function_name`, e os desafios de 1.8 e 1.9 A mostram e cobram esse nome. Sem nome (protótipo, treino), vale `count_active_players`. Save no meio do desafio volta com o nome com que foi aberto.
 - **A manhã de sexta** abre o mapa entre as cenas 3 e 4, com o café.
 
+- **Tempo livre:** episódio que termina de dia (1.5, 1.7 e 1.8) não convida para Bond Event, porque as cenas são à noite. O convite segue na fila.
+- **Rank S no 1.8 A:** até 4 testes reprovados; descer as duas listas de blocos reprova 5.
 
 ## Pontos de afinidade
 Nenhuma escolha e nenhum desafio do 1.8 pagam pontos.
@@ -36,7 +38,7 @@ Erros explicados: `total` do lado de fora, `players` do lado de fora, resultado 
 ## Escolhas feitas pelo agente
 | # | Escolha | Motivo |
 | :-- | :--- | :--- |
-| E1 | O arquivo tem 1 linha a mais que o rascunho do roteiro, e a cena cita a linha 12 | A linha citada pela Yara é a mesma do editor |
+| E1 | O arquivo tem 1 linha a mais que o rascunho do roteiro, e a cena cita a linha 12 | A linha citada pelo protagonista é a mesma do editor |
 | E2 | A tabela mostra o texto impresso | Um número só não diria de qual variável veio |
 
 

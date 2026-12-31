@@ -24,7 +24,7 @@ class FirstAssertEngine(NamedFunctionEngine):
     feedback_messages = FIRST_ASSERT.feedback
     error_mentors = ERROR_MENTOR_DISPATCH
     pass_mentors = PASS_MENTORS_YARA
-    slot_templates = SLOTS
+    slots = SLOTS
     case_templates = CASES
     closing_templates = (PRINT_LINE,)
     block_templates = BLOCK_CODE

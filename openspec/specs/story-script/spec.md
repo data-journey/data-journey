@@ -130,7 +130,7 @@ Mudam falas, nunca o caminho. As do Cap. 0 (`ch00_*`) continuam valendo.
 | :-- | :-- | :--- | :--- |
 | `ch01_bad_news` | 1.3 | conta ao CEO na lata / com piada / em particular | 1.9, 4.5 |
 | `ch01_dalva_rule` | café, quarta | mente que ela está na lista / diz que não / foge da resposta | café de quinta, 1.9 e café do Cap. 4 |
-| `ch01_function_name` | 1.8 | 3 nomes para a primeira função | 2.1, 7.7 |
+| `ch01_function_name` | 1.8 | 3 nomes para a primeira função | 1.9, 2.1, 7.7 |
 | `ch02_method` | 2.2 | jeito da Yara / da Lia / meio a meio | 2.8, 6.1 |
 | `ch02_credit` | 2.9 | como ele dá o crédito à Lia | 5.4, 5.5 |
 | `ch03_apology` | 3.7 | o que diz ao ZecaPudim | 7.5 |

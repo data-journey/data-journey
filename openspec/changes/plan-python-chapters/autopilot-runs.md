@@ -18,5 +18,5 @@ Um script joga o episódio de verdade no Ren'Py, sem teclado nem pessoa. Ele pro
 - **Em sequência, depois da revisão:** 1.1 até 1.6, em três trechos seguidos (1.1 a 1.2, 1.3 a 1.4, 1.5 a 1.6), cada um passando sozinho para o episódio seguinte.
 - Nenhum percurso registrou erro do Ren'Py.
 - **1.7:** o percurso D também salva e carrega no meio do desafio B, e o texto e o recuo voltam iguais. O A aperta Tab e Shift+Tab de verdade nos 2 modos do editor.
-- **1.8 e 1.9:** os 3 nomes da função aparecem nos desafios. O D salva e carrega no meio do 1.8 A, e o texto, o recuo e o nome voltam iguais. O cargo termina em Estagiário Sobrevivente. O A aceita o Bond Event da Yara e o E, o da Lia.
+- **1.8 e 1.9:** os 3 nomes da função aparecem nos desafios. O D salva e carrega no meio do 1.8 A, e o texto, o recuo e o nome voltam iguais. B, C e D passam no café e A e E vão direto ao trabalho. O cargo termina em Estagiário Sobrevivente. O A aceita o Bond Event da Yara e o E, o da Lia.
 - Não medido: teclado de verdade e duração com uma pessoa lendo.

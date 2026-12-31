@@ -74,6 +74,7 @@ SLOTS: tuple[PieceSlot, ...] = (
 ERR_NO_ASSERT = "NO_ASSERT"
 ERR_SINGLE_EQUALS = "SINGLE_EQUALS"
 ERR_WRONG_ANSWER = "WRONG_ANSWER"
+ERR_TEXT_ANSWER = "TEXT_ANSWER"
 ERR_TOO_LOOSE = "TOO_LOOSE"
 ERR_PYTHON = "PYTHON"
 
@@ -81,12 +82,14 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_NO_ASSERT: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_SINGLE_EQUALS: (MENTOR_YARA, EXPR_SMUG),
     ERR_WRONG_ANSWER: (MENTOR_YARA, EXPR_EXPLAINING),
+    ERR_TEXT_ANSWER: (MENTOR_YARA, EXPR_SMUG),
     ERR_TOO_LOOSE: (MENTOR_YARA, EXPR_SMUG),
     ERR_PYTHON: (MENTOR_YARA, EXPR_EXPLAINING),
 }
 
 _ASSERT_WORD = re.compile(r"^\s*assert\b")
-_SINGLE_EQUALS = re.compile(r"(?<![=<>!])=(?!=)")
+_SINGLE_EQUALS = re.compile(r"(?<![=<>!])=(?![=>])")
+_TEXT_NUMBER = re.compile(r"""["']\s*\d+\s*["']""")
 
 
 def reward_caught_bug(row: OutputRow) -> OutputRow:
@@ -104,8 +107,9 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     error = python_error(rows)
     code = code_only(piece)
     checks = (
-        (_ASSERT_WORD.match(code) is None, ERR_NO_ASSERT),
+        (error is None and _ASSERT_WORD.match(code) is None, ERR_NO_ASSERT),
         (_SINGLE_EQUALS.search(code) is not None, ERR_SINGLE_EQUALS),
+        (error is not None and _TEXT_NUMBER.search(piece) is not None, ERR_TEXT_ANSWER),
         (error is not None and error.kind is ErrorKind.ASSERTION, ERR_WRONG_ANSWER),
         (error is not None, ERR_PYTHON),
     )

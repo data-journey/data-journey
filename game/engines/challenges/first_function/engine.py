@@ -23,7 +23,7 @@ class FirstFunctionEngine(NamedFunctionEngine):
     feedback_messages = FIRST_FUNCTION.feedback
     error_mentors = ERROR_MENTOR_DISPATCH
     pass_mentors = PASS_MENTORS_LIA
-    slot_templates = SLOTS
+    slots = SLOTS
     case_templates = CASES
     closing_templates = (PRINT_LINE,)
     block_templates = BLOCK_CODE

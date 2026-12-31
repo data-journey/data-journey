@@ -61,6 +61,11 @@ class TestFirstAssert(unittest.TestCase):
         ("assert result <= 3", first.ERR_TOO_LOOSE),
         ("assert True", first.ERR_TOO_LOOSE),
         ("assert total == 3", first.ERR_PYTHON),
+        ("assert result == '3'", first.ERR_TEXT_ANSWER),
+        ("assert result != 3", first.ERR_WRONG_ANSWER),
+        ("Assert result == 3", first.ERR_PYTHON),
+        ("if result == 3:", first.ERR_PYTHON),
+        ("assert result => 3", first.ERR_PYTHON),
     )
 
     def test_each_mistake_has_its_error(self):
@@ -84,6 +89,10 @@ class TestFirstAssert(unittest.TestCase):
     def test_a_broken_function_must_be_stopped_by_the_test(self):
         rows = tested(ASSERT).rows_preview
         self.assertEqual([row.actual for row in rows], [first.PASSED, first.CAUGHT, first.CAUGHT])
+
+    def test_the_command_does_not_repeat_the_test_prefix(self):
+        self.assertEqual(FirstAssertSession().test_command, "> python test_count.py")
+        self.assertEqual(WeeklyReportSession().test_command, "> python test_weekly.py")
 
     def test_two_printed_lines_fit_in_one_row_of_the_terminal(self):
         row = FirstAssertSession().run_tests().rows_preview[0]
@@ -114,6 +123,10 @@ class TestWeeklyReport(unittest.TestCase):
         ({2: "active = [name]"}, weekly.ERR_REPORT_DIFFERS),
         ({3: 'report = f"Active: {active}"'}, weekly.ERR_REPORT_DIFFERS),
         ({1: CHECK[:-1]}, weekly.ERR_PYTHON),
+        ({0: "name = player[name].strip().lower()"}, weekly.ERR_PYTHON),
+        ({2: 'active.append(player["name"])'}, weekly.ERR_REPORT_DIFFERS),
+        ({3: 'report = f"active: {len(active)}"'}, weekly.ERR_REPORT_DIFFERS),
+        ({3: 'report = f"Active:{len(active)}"'}, weekly.ERR_REPORT_DIFFERS),
     )
 
     def test_indentation_typed_as_spaces_fits_in_the_field(self):

@@ -18,7 +18,7 @@ from engines.challenges.first_function.session import FirstFunctionSession
 from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
 from engines.challenges.function_result.engine import FunctionResultEngine
 from engines.challenges.function_result.session import FunctionResultSession
-from engines.challenges.shared.named_function import NAME_MARK
+from engines.challenges.shared.named_function import FUNCTION_LINES, NAME_MARK
 from engines.challenges.shared.named_function_engine import DEFAULT_FUNCTION_NAME
 from engines.core.contracts import SUPPORTED_LANGUAGES
 from engines.core.typed_engine import MAX_PIECE_CHARS
@@ -63,7 +63,10 @@ class TestFirstFunction(unittest.TestCase):
         (DEF, RETURN, 0, function.ERR_RETURN_OUTSIDE),
         (DEF, "", 0, function.ERR_NO_RETURN),
         (DEF, "return", 1, function.ERR_NO_RETURN),
-        (DEF, "total", 1, function.ERR_COUNT_DIFFERS),
+        (DEF, "total", 1, function.ERR_NO_RETURN),
+        (DEF, "return 'total'", 1, function.ERR_COUNT_DIFFERS),
+        (DEF, "print(total)", 0, function.ERR_PYTHON),
+        (f'def {NAME}("players"):', RETURN, 1, function.ERR_PYTHON),
         (DEF, RETURN, 2, function.ERR_RETURN_TOO_EARLY),
         (DEF, "return 2", 1, function.ERR_COUNT_DIFFERS),
         (DEF, "return totl", 1, function.ERR_PYTHON),
@@ -98,6 +101,7 @@ class TestFunctionResult(unittest.TestCase):
         (f"total = {NAME}(server)", result.ERR_NO_ACTIVE),
         ("", result.ERR_NO_ACTIVE),
         (f"active = {NAME}()", result.ERR_NO_ARGUMENT),
+        (f"active = {NAME}('server')", result.ERR_PYTHON),
         (f"active = {NAME}", result.ERR_NOT_CALLED),
         ("active = 2", result.ERR_FIXED_NUMBER),
         ("active = 9", result.ERR_ACTIVE_DIFFERS),
@@ -118,6 +122,10 @@ class TestFunctionResult(unittest.TestCase):
         blocks = [engine.block_code(token, "") for token in engine.slots[0].blocks]
         passing = [piece for piece in blocks if typed(FunctionResultSession, (piece,)).run_tests().passed]
         self.assertEqual(passing, [RESULT])
+
+    def test_the_scenes_count_the_lines_the_editor_shows(self):
+        """Nas cenas: "São seis linhas"."""
+        self.assertEqual(len(FUNCTION_LINES), 6)
 
     def test_the_error_of_the_scene_is_on_line_12(self):
         """Na cena ele lê: "Linha doze"."""

@@ -3,6 +3,7 @@
 from engines.challenges.first_assert.rules import (
     ERR_NO_ASSERT,
     ERR_SINGLE_EQUALS,
+    ERR_TEXT_ANSWER,
     ERR_TOO_LOOSE,
     ERR_WRONG_ANSWER,
     LINE_ASSERT,
@@ -164,9 +165,20 @@ FIRST_ASSERT = ChallengeLines(
             ja="`=` 1つは入れる。2つはたずねる。テストは質問。",
         ),
         ERR_WRONG_ANSWER: line(
-            pt_br="A função está certa e o seu teste a reprovou. Conte de novo: só quem tem pelo menos uma partida.",
-            en="The function is right and your test failed it. Count again: only those with at least one match.",
-            ja="関数は正しいのに、テストが落とした。数え直して。1試合以上の人だけ。",
+            pt_br=(
+                "A função está certa e o seu teste a reprovou. Confira o sinal e conte de novo: "
+                "só quem tem pelo menos uma partida."
+            ),
+            en=(
+                "The function is right and your test failed it. Check the sign and count again: "
+                "only those with at least one match."
+            ),
+            ja="関数は正しいのに、テストが落とした。記号を見て、数え直して。1試合以上の人だけ。",
+        ),
+        ERR_TEXT_ANSWER: line(
+            pt_br="Com aspas, é texto. `result` é número. Os dois nunca são iguais. Tire as aspas.",
+            en="With quotes, it is text. `result` is a number. The two are never equal. Remove the quotes.",
+            ja="引用符をつけると文字列。`result` は数。この2つは等しくならない。引用符を外して。",
         ),
         ERR_TOO_LOOSE: line(
             pt_br="A certa passou, e uma quebrada também. O seu teste aceita resposta demais. Exija o número exato.",
@@ -272,7 +284,7 @@ WEEKLY_REPORT = ChallengeLines(
         1: say(
             MENTOR_LIA,
             pt_br=(
-                "É a semana em fila! Segunda limpou nome, terça virou número, quarta perguntou, quinta guardou! "
+                "É a semana em fila! Limpa o nome, vira número, faz a pergunta, guarda quem jogou! "
                 "Agora junta!"
             ),
             en=(

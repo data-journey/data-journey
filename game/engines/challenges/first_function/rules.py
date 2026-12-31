@@ -108,18 +108,18 @@ _DEF_WORD = re.compile(r"^def\b")
 _EMPTY_PARENTHESES = re.compile(r"\(\s*\)")
 _PRINTS = re.compile(r"\bprint\s*\(")
 _RETURNS = re.compile(r"^\s*return\b")
-_RETURNS_NOTHING = re.compile(r"^\s*(return\s*)?$")
 
 
-def _diagnose_def(rows: list[OutputRow], definition: str, function_name: str) -> str | None:
+def _diagnose_def(rows: list[OutputRow], piece: str, function_name: str) -> str | None:
     """What is wrong with the first line, or None when it is fine."""
+    definition = code_only(piece)
     error = python_error(rows)
     unknown_name = error.detail if error and error.kind is ErrorKind.NAME else None
     checks = (
         (not definition.strip(), ERR_NO_DEF),
         (_DEF_WORD.match(definition.strip()) is None, ERR_NO_DEF_WORD),
         (not definition.rstrip().endswith(":"), ERR_NO_COLON),
-        (_EMPTY_PARENTHESES.search(definition) is not None, ERR_NO_PARAMETER),
+        (_EMPTY_PARENTHESES.search(piece) is not None, ERR_NO_PARAMETER),
         (unknown_name == function_name, ERR_OTHER_NAME),
         (unknown_name == PARAMETER, ERR_OTHER_PARAMETER),
     )
@@ -130,16 +130,16 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...], function_name: str)
     """Why the function does not answer, or None when the three servers are right."""
     if all(row.status == STATUS_PASS for row in rows):
         return None
-    definition, last_line = (code_only(piece) for piece in pieces)
+    definition, last_line = pieces[0], code_only(pieces[1])
     definition_error = _diagnose_def(rows, definition, function_name)
     if definition_error:
         return definition_error
     returns = _RETURNS.match(last_line) is not None
     checks = (
-        (_PRINTS.search(last_line) is not None, ERR_ONLY_PRINTS),
         (returns and not last_line.startswith(INDENT), ERR_RETURN_OUTSIDE),
         (python_error(rows) is not None, ERR_PYTHON),
-        (_RETURNS_NOTHING.match(last_line) is not None, ERR_NO_RETURN),
+        (_PRINTS.search(last_line) is not None, ERR_ONLY_PRINTS),
+        (rows[0].actual == PRINTED_ACTIVE.format(count=None), ERR_NO_RETURN),
         (returns and last_line.startswith(INDENT * RETURN_MAX_INDENT), ERR_RETURN_TOO_EARLY),
     )
     return first_match(checks, ERR_COUNT_DIFFERS)

@@ -64,7 +64,7 @@ label ch01_ep9:
 
     menu:
         "Eu quebrei. Onde foi que eu quebrei?":
-            "Já tô rolando a tela. Nove linhas. Rolo de novo, como se pudesse aparecer uma décima com a culpa."
+            "Já tô rolando a tela. Seis linhas. Rolo de novo, como se pudesse aparecer uma sétima com a culpa."
             show yara neutral
             yara "Tira a mão do teclado. Lê primeiro."
         "A função funcionou ontem com vocês duas olhando.":
@@ -107,7 +107,6 @@ label ch01_ep9:
     call dj_run_manga_panel("testing_debugging") from after_ch01_ep9_testing_debugging
     call dj_run_challenge("ch01_first_assert") from after_ch01_first_assert
 
-    $ dj_silence_bgm()
     on_screen "1 passed"
     "Desviro o papel. Três. A tela diz três. Zeca, Lia e a conta de ninguém."
     "Teste verde. Nunca odiei tanto uma cor."

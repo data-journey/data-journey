@@ -1,5 +1,7 @@
 """Vocabulary of the weekly-report challenge: its four lines, blocks, servers and diagnosis."""
 
+import re
+
 from engines.challenges.shared.named_function import card_lines
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
@@ -122,6 +124,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
 
 # A name Python does not know -> the line that should have created it.
 ERROR_BY_UNKNOWN_NAME: dict[str, str] = {"name": ERR_NO_NAME, "report": ERR_NO_REPORT}
+CLEANING_METHODS = (".strip()", ".lower()")
 PRINTED_BRACES = "{len"
 PRINTED_CARD = "{'name'"
 
@@ -141,16 +144,19 @@ def _indent_level(piece: str) -> int:
 
 def _diagnose_lines(rows: list[OutputRow], pieces: tuple[str, ...]) -> str:
     """What is missing in the file or stopped Python; empty when it ran to the end."""
-    _clean, check, keep, _report = (code_only(piece).strip() for piece in pieces)
+    codes = [code_only(piece).strip() for piece in pieces]
+    _clean, check, keep, _report = codes
     error = python_error(rows)
     kind = error.kind if error else None
     unknown_name = error.detail if kind is ErrorKind.NAME else ""
+    # `name = player[name]` does create `name`: what is missing there are the quotes.
+    is_created = any(re.match(rf"{unknown_name}\s*=", code) for code in codes)
     checks = (
         (not check, ERR_NO_CHECK),
         (not keep, ERR_NOT_KEPT),
         (tuple(_indent_level(piece) for piece in pieces[: len(RIGHT_INDENTS)]) != RIGHT_INDENTS, ERR_WRONG_INDENT),
         (kind is ErrorKind.TYPE and "int(" not in check, ERR_TEXT_NUMBER),
-        (unknown_name in ERROR_BY_UNKNOWN_NAME, ERROR_BY_UNKNOWN_NAME.get(unknown_name, "")),
+        (unknown_name in ERROR_BY_UNKNOWN_NAME and not is_created, ERROR_BY_UNKNOWN_NAME.get(unknown_name, "")),
         (error is not None, ERR_PYTHON),
     )
     return first_match(checks, "")
@@ -164,10 +170,11 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
     if line_error:
         return line_error
     printed = tuple(row.actual or "" for row in rows)
+    is_name_clean = all(method in pieces[0] for method in CLEANING_METHODS)
     checks = (
         (any(PRINTED_BRACES in text for text in printed), ERR_WITHOUT_F),
         (any(PRINTED_CARD in text for text in printed), ERR_KEPT_CARD),
         (_loosely(printed) == EVERYONE, ERR_ZERO_COUNTS),
-        (_loosely(printed) == RIGHT, ERR_NAME_NOT_CLEAN),
+        (_loosely(printed) == RIGHT and not is_name_clean, ERR_NAME_NOT_CLEAN),
     )
     return first_match(checks, ERR_REPORT_DIFFERS)

@@ -22,6 +22,7 @@ label yara_bond_1_invite:
 
 label yara_bond_1:
     scene bg pixelneko_server_room with dissolve
+    $ dj_play_bgm(DJ_BGM_OFFICE)
     "É a sala mais fria do prédio. As luzinhas piscam como uma cidade vista de avião."
     "Eu tremo com dignidade. Não funciona. Os dentes fazem barulho de teclado."
     show yara neutral at left with dissolve
@@ -54,7 +55,7 @@ label yara_bond_1:
     mc "É a segunda vez que você lê isso hoje?"
     show yara neutral
     yara "Quarta vez."
-    "Eu rio. São nove linhas. Dá pra ler no elevador, e sobra andar."
+    "Eu rio. São seis linhas. Dá pra ler no elevador, e sobra andar."
     "Ela não ri. Chega na última. Volta uma. Lê de novo. Só então fecha o arquivo."
     mc "Por que ler até o fim uma coisa tão pequena?"
     "A mão dela sobe pro fone. Para no meio do caminho.{w=0.5} Desce."
@@ -71,7 +72,7 @@ label yara_bond_1:
             "Não era pelo cobertor."
         "Da próxima vez, eu leio com você.":
             show yara blush
-            yara "São nove linhas. Não precisa de duas pessoas."
+            yara "São seis linhas. Não precisa de duas pessoas."
             "Ela demora três segundos."
             show yara neutral
             yara "...Então lê alto. Eu confiro."
@@ -81,7 +82,7 @@ label yara_bond_1:
             "Ela responde rápido demais. Acho que é a primeira vez que alguém deixa ela mudar de assunto e segura a porta."
 
     yara "Amanhã você não vai lembrar disto. Vai lembrar que estava frio."
-    mc "Eu vou lembrar que alguém leu as nove."
+    mc "Eu vou lembrar que alguém leu as seis."
     "Ela apaga a luminária. No escuro, com as luzinhas verdes, não dá pra ver o rosto dela. Acho que foi por isso que ela apagou."
     "Guardo o cobertor no armário, em quatro. Procuro um segundo lá dentro.{w=0.4} Tem um cabo de rede e um pacote de bolacha."
     "Só existia um."
