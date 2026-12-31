@@ -4,7 +4,7 @@
 
 Os sprites da Yara, da Lia e da Dalva já estão no jogo. O que ainda aparece como quadro liso com texto são 9 cenários, 2 ilustrações, 56 painéis do Guia Mangá (14 folhas de 4 quadros) e os ícones do chat (1 folha).
 
-**Andamento (2026-12-31):** `8/9` cenários ok + `1` para refazer (`pixelneko_break_room.png`) · `2/2` ilustrações · `1/1` folha de ícones do chat (`8/8` avatares) · `1/14` folhas do Guia Mangá (`4/56` quadros) gerados.
+**Andamento (2026-12-31):** `9/9` cenários gerados · `2/2` ilustrações · `1/1` folha de ícones do chat (`8/8` avatares) · `14/14` folhas do Guia Mangá (`56/56` quadros) gerados.
 
 **Os nomes de arquivo daqui são os que o jogo carrega.** Se outro documento usar um nome diferente (`pixelneko_terrace`, `ch01_cg1`, `ch01_p1_variable`), vale o daqui. Com o arquivo no lugar certo, a arte aparece sozinha.
 
@@ -38,7 +38,7 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 | Arquivo final | Lugar | Onde aparece | Referência para anexar | Situação |
 | :-- | :-- | :-- | :-- | :-- |
 | `pixelneko_meeting_room.png` | Sala de reunião | 1.3 e 1.9 | `game/images/backgrounds/pixelneko_data_room.png` | **Gerado** (2026-12-31) |
-| `pixelneko_break_room.png` | Copa | 1.4, 1.8 e Bond da Lia | `game/images/backgrounds/pixelneko_data_room.png` | **Refazer** (falta geladeira alta, pia e torneira filtrada) |
+| `pixelneko_break_room.png` | Copa | 1.4, 1.8 e Bond da Lia | `game/images/backgrounds/pixelneko_data_room.png` | **Gerado** (2026-12-31; geladeira, pia e torneira filtrada incluídas) |
 | `pixelneko_corridor.png` | Corredor de vidro | 1.1, 1.3, 1.5 e 1.8 | `game/images/backgrounds/pixelneko_data_room.png` | **Gerado** (2026-12-31) |
 | `corner_bakery.png` | Padaria da esquina | as manhãs do café e 1.7 | nenhuma | **Gerado** (2026-12-31) |
 | `player_bedroom.png` | Quarto do protagonista, de dia | manhãs, antes do mapa | nenhuma | **Gerado** (2026-12-31) |
@@ -171,19 +171,19 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 | # | Folha (conceito) | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- |
 | 1 | Variável e texto | `ch01_p1_jars.png` a `ch01_p4_swap.png` | **Gerado** (2026-12-31) |
-| 2 | f-string | `ch01_p5_same_card.png` a `ch01_p8_own_name.png` | Falta |
-| 3 | Métodos de texto | `ch01_p9_text_methods.png` a `ch01_p12_text_methods.png` | Falta |
-| 4 | Ler o erro | `ch01_p13_read_error.png` a `ch01_p16_read_error.png` | Falta |
-| 5 | Tipos e `int()` | `ch01_p17_int.png` a `ch01_p20_int.png` | Falta |
-| 6 | Comparação: `True` ou `False` | `ch01_p21_boolean.png` a `ch01_p24_boolean.png` | Falta |
-| 7 | `and`, `or` e `not` | `ch01_p25_and_or_not.png` a `ch01_p28_and_or_not.png` | Falta |
-| 8 | Lista e índice | `ch01_p29_list_index.png` a `ch01_p32_list_index.png` | Falta |
-| 9 | Fatia de lista | `ch01_p33_slice.png` a `ch01_p36_slice.png` | Falta |
-| 10 | `append` com filtro | `ch01_p37_append.png` a `ch01_p40_append.png` | Falta |
-| 11 | Dicionário | `ch01_p41_dict.png` a `ch01_p44_dict.png` | Falta |
-| 12 | Lista de dicionários | `ch01_p45_list_of_dicts.png` a `ch01_p48_list_of_dicts.png` | Falta |
-| 13 | Função e `return` | `ch01_p49_function.png` a `ch01_p52_function.png` | Falta |
-| 14 | Escopo | `ch01_p53_scope.png` a `ch01_p56_scope.png` | Falta |
+| 2 | f-string | `ch01_p5_same_card.png` a `ch01_p8_own_name.png` | **Gerado** (2026-12-31) |
+| 3 | Métodos de texto | `ch01_p9_text_methods.png` a `ch01_p12_text_methods.png` | **Gerado** (2026-12-31) |
+| 4 | Ler o erro | `ch01_p13_read_error.png` a `ch01_p16_read_error.png` | **Gerado** (2026-12-31) |
+| 5 | Tipos e `int()` | `ch01_p17_int.png` a `ch01_p20_int.png` | **Gerado** (2026-12-31) |
+| 6 | Comparação: `True` ou `False` | `ch01_p21_boolean.png` a `ch01_p24_boolean.png` | **Gerado** (2026-12-31) |
+| 7 | `and`, `or` e `not` | `ch01_p25_and_or_not.png` a `ch01_p28_and_or_not.png` | **Gerado** (2026-12-31) |
+| 8 | Lista e índice | `ch01_p29_list_index.png` a `ch01_p32_list_index.png` | **Gerado** (2026-12-31) |
+| 9 | Fatia de lista | `ch01_p33_slice.png` a `ch01_p36_slice.png` | **Gerado** (2026-12-31) |
+| 10 | `append` com filtro | `ch01_p37_append.png` a `ch01_p40_append.png` | **Gerado** (2026-12-31) |
+| 11 | Dicionário | `ch01_p41_dict.png` a `ch01_p44_dict.png` | **Gerado** (2026-12-31) |
+| 12 | Lista de dicionários | `ch01_p45_list_of_dicts.png` a `ch01_p48_list_of_dicts.png` | **Gerado** (2026-12-31) |
+| 13 | Função e `return` | `ch01_p49_function.png` a `ch01_p52_function.png` | **Gerado** (2026-12-31) |
+| 14 | Escopo | `ch01_p53_scope.png` a `ch01_p56_scope.png` | **Gerado** (2026-12-31) |
 
 **Texto nunca vai na imagem.** Se um quadro citar número, nome ou mensagem de erro, desenhe a etiqueta, a tela ou o papel **em branco**: o jogo escreve por fora, em 3 idiomas.
 
