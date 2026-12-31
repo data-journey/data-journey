@@ -430,7 +430,7 @@ Os CGs dos finais usam as letras A a E e números neutros nos arquivos, para nã
 | CG final C · A gaveta aberta | CG | final da Íris | `images/cg/end_cg3.png` | falta | Essencial |
 | CG final D · O notebook fechado | CG | final da Maya | `images/cg/end_cg4.png` | falta | Essencial |
 | CG final E · Causa raiz | CG | final de equipe | `images/cg/end_cg5.png` | falta | Essencial |
-| Visitante de costas | sprite/expressão nova | último quadro | `images/characters/visitor_back.png` | falta | Essencial |
+| Visitante de costas | sprite/expressão nova | último quadro | `images/characters/newcomer_back.png` | falta | Essencial |
 | Detalhe do último quadro (5 objetos) | objeto/ícone | último quadro | `images/props/` `last_detail_1.png`, `last_detail_2.png`, `last_detail_3.png`, `last_detail_4.png`, `last_detail_5.png` | falta | Bom ter |
 | Música do menu antigo de Starlight | som/música | final da Yara | `audio/bgm/old_menu_theme.ogg` | falta | Essencial |
 | Música dos créditos | som/música | tela final | `audio/bgm/credits.ogg` | falta | Bom ter |
