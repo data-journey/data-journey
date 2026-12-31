@@ -1,0 +1,268 @@
+# Prompts do Capítulo 4: Guia Mangá, cenário, ilustrações e objeto
+
+**Para:** o agente que gera as imagens. **Pedido do criador:** 2026-12-31. **Molde:** `art/prompts-cap1.md`.
+
+No Capítulo 4 a Maya entra na equipe, a Yara conta o segredo dela e o time precisa dizer aos investidores que o número era falso.
+
+**Total:** 9 folhas do Guia Mangá (36 quadros) · 1 arquivo de cenário · 2 arquivos de ilustração · 1 arquivo de objeto.
+
+**O que pode ser feito já e o que é provisório.** As folhas do Guia Mangá podem ser geradas agora: dependem do conceito, não das falas. Cenários, ilustrações, sprites e objetos foram escritos a partir das cenas planejadas, mas **as falas finais ainda não existem**. Antes de gerar cada um, confira se a cena final não citou um objeto novo.
+
+**Os nomes de arquivo daqui valem.** Se outro documento usar um nome diferente, siga este.
+
+## Ordem
+
+1. As folhas do Guia Mangá, na ordem dos episódios.
+2. Cenários, de cima para baixo na tabela.
+3. Ilustrações, de cima para baixo na tabela.
+4. Objetos, de cima para baixo na tabela.
+
+Itens "Bom ter" ficam para o fim da lista deles.
+
+## Como montar cada prompt
+
+Junte, nesta ordem: **núcleo** + **estilo do tipo** + **prompt da imagem** + **negativo do tipo**. Anexe as referências da tabela. Se a ferramenta não tiver campo negativo, escreva `Avoid:` e cole o negativo no fim.
+
+### Núcleo (em todos)
+
+```text
+Modern colourful manga visual novel illustration, flat 2D anime look, crisp clean dark-navy ink outlines (#1A233A) with slightly varied line weight, cel shading with two tones and soft studio light, warm slice-of-life office comedy mood. Palette: warm paper cream (#FAF6EE), dark navy ink (#1A233A), sky cyan (#38BDF8), neon pink (#F472B6), amber gold (#F5B82E) used sparingly as a highlight. Friendly, all-ages, professional finish. No text, no letters, no numbers, no logos, no watermark.
+```
+
+## Atenção neste capítulo
+
+- A Maya já tem as 6 expressões no jogo, e `yara_sad` também. **Não** refazer.
+- Na sexta do 4.5 ele está de camisa branca e gravata, não de moletom.
+- O protagonista aparece sempre de costas, de moletom **azul-marinho**, como nas ilustrações do Cap. 1. Os prompts antigos diziam cinza-azulado.
+
+## Guia Mangá
+
+Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_panels/`. Tamanho final de cada quadro: 1280x720, PNG, até 700 KB. Referência para anexar em todas: `game/images/manga_panels/ch01_p17_int.png` (o gatinho e o traço).
+
+| # | Folha (conceito) | Episódio | Arquivos finais | Situação |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | Arquivo como tabela | 4.1 | `ch04_p1_file_table.png` a `ch04_p4_file_table.png` | Falta |
+| 2 | Coluna x linha | 4.1 | `ch04_p5_columnar.png` a `ch04_p8_columnar.png` | Falta |
+| 3 | CTE | 4.2 | `ch04_p9_cte.png` a `ch04_p12_cte.png` | Falta |
+| 4 | ROW_NUMBER | 4.2 | `ch04_p13_row_number.png` a `ch04_p16_row_number.png` | Falta |
+| 5 | LAG | 4.3 | `ch04_p17_lag.png` a `ch04_p20_lag.png` | Falta |
+| 6 | Soma acumulada | 4.3 | `ch04_p21_running_sum.png` a `ch04_p24_running_sum.png` | Falta |
+| 7 | QUALIFY | 4.4 | `ch04_p25_qualify.png` a `ch04_p28_qualify.png` | Falta |
+| 8 | Retenção por período | 4.4 | `ch04_p29_retention.png` a `ch04_p32_retention.png` | Falta |
+| 9 | Ler o plano | 4.5 | `ch04_p33_read_plan.png` a `ch04_p36_read_plan.png` | Falta |
+
+**Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
+
+### Estilo do Guia
+
+```text
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+```
+
+### Negativo do Guia
+
+```text
+text, letters, words, numbers, logo, brand, watermark, signature, photorealistic, 3d render, blurry, lowres, muddy colors, bad anatomy, bad hands, extra fingers, extra limbs, speech bubble, caption, messy sketch, realistic cat, more than four frames, uneven grid, humans
+```
+
+### Arquivo como tabela (4.1)
+
+Arquivos, na ordem: `ch04_p1_file_table.png`, `ch04_p2_file_table.png`, `ch04_p3_file_table.png`, `ch04_p4_file_table.png`
+
+**Tem de ficar claro sem legenda:** dá para ler os arquivos onde eles estão, sem carregar tudo para outro lugar.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: loose folders from many departments pile up, and a long line of trucks waits to carry them to a warehouse. Frame 2: the kitten lays a glass tabletop straight over the folders on the floor. Frame 3: through the glass the scattered pages look like one tidy table. Frame 4: a librarian cat in a mustard cardigan gently puts a tiny raincoat on the pile of folders.
+```
+
+### Coluna x linha (4.1)
+
+Arquivos, na ordem: `ch04_p5_columnar.png`, `ch04_p6_columnar.png`, `ch04_p7_columnar.png`, `ch04_p8_columnar.png`
+
+**Tem de ficar claro sem legenda:** guardar por coluna deixa pegar só a gaveta que interessa.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: a kitten pulls whole heavy files off a shelf only to read the calendar corner of each. Frame 2: a cabinet turns ninety degrees, so every drawer now holds a single kind of field. Frame 3: it pulls out just the calendar drawer. Frame 4: a snail with whole files is still at the start while a rocket with one drawer has already landed.
+```
+
+### CTE (4.2)
+
+Arquivos, na ordem: `ch04_p9_cte.png`, `ch04_p10_cte.png`, `ch04_p11_cte.png`, `ch04_p12_cte.png`
+
+**Tem de ficar claro sem legenda:** uma pergunta enorme vira três passos com nome.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: one enormous knot of rope stands for a question asked all at once. Frame 2: the kitten unties it into three trays marked with pictograms: a door, footprints, a return arrow. Frame 3: each tray feeds the next one. Frame 4: four different cats look at the three trays and nod together.
+```
+
+### ROW_NUMBER (4.2)
+
+Arquivos, na ordem: `ch04_p13_row_number.png`, `ch04_p14_row_number.png`, `ch04_p15_row_number.png`, `ch04_p16_row_number.png`
+
+**Tem de ficar claro sem legenda:** a contagem recomeça do um para cada dono.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: coffee mugs of many colours stand mixed on a counter. Frame 2: the kitten lines them up in one row per owner. Frame 3: each mug in a row gets one more dot than the last, and the dots start again for the next owner. Frame 4: in the newest rows only the one-dot mug exists and the place of the second is empty.
+```
+
+### LAG (4.3)
+
+Arquivos, na ordem: `ch04_p17_lag.png`, `ch04_p18_lag.png`, `ch04_p19_lag.png`, `ch04_p20_lag.png`
+
+**Tem de ficar claro sem legenda:** cada barra olha a anterior e mede a diferença.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: a row of weekly bars stands like kittens in a line. Frame 2: each bar looks over its shoulder, and a pale copy of the previous bar appears beside it. Frame 3: the kitten measures the gap between the bar and the pale copy. Frame 4: some steps are suspiciously perfect, and small robot feet stick out under them.
+```
+
+### Soma acumulada (4.3)
+
+Arquivos, na ordem: `ch04_p21_running_sum.png`, `ch04_p22_running_sum.png`, `ch04_p23_running_sum.png`, `ch04_p24_running_sum.png`
+
+**Tem de ficar claro sem legenda:** cada semana entra no mesmo copo, e o nível só sobe.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: small weekly jars of water stand in a line. Frame 2: the kitten pours them one after another into a tall glass and the level keeps rising. Frame 3: a second tall glass gets water only from jars with a real footprint, not from hollow dolls. Frame 4: side by side, the second glass is lower and perfectly clear.
+```
+
+### QUALIFY (4.4)
+
+Arquivos, na ordem: `ch04_p25_qualify.png`, `ch04_p26_qualify.png`, `ch04_p27_qualify.png`, `ch04_p28_qualify.png`
+
+**Tem de ficar claro sem legenda:** primeiro numera, depois só passa quem é o número um.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: every kitten carries a messy stack of old and new cards of themselves. Frame 2: each stack is sorted with the newest valid card on top, marked with one dot. Frame 3: a gate placed after the marking lets only one-dot cards through. Frame 4: each kitten leaves with exactly one card.
+```
+
+### Retenção por período (4.4)
+
+Arquivos, na ordem: `ch04_p29_retention.png`, `ch04_p30_retention.png`, `ch04_p31_retention.png`, `ch04_p32_retention.png`
+
+**Tem de ficar claro sem legenda:** quem volta depois de um dia, uma semana e um mês é gente de verdade.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: a crowd arrives at a beach on the same morning. Frame 2: three posts stand along the shore: near, middle and far away, for one day, one week and one month. Frame 3: a wave washes away hollow paper dolls, and real footprints reach the posts. Frame 4: fewer kittens stand by the far post, but they are solid, smiling and back at sunrise.
+```
+
+### Ler o plano (4.5)
+
+Arquivos, na ordem: `ch04_p33_read_plan.png`, `ch04_p34_read_plan.png`, `ch04_p35_read_plan.png`, `ch04_p36_read_plan.png`
+
+**Tem de ficar claro sem legenda:** ler o caminho antes evita visitar a cidade inteira.
+
+```text
+Four-frame wordless sheet, 2x2. Frame 1: a courier kitten visits every house in a whole city to deliver one hot pastry. Frame 2: it unrolls the route map on the ground and reads it step by step from the bottom. Frame 3: it crosses out all neighbourhoods except one street. Frame 4: the pastry arrives still steaming.
+```
+
+## Cenários
+
+Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
+
+| Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `pastel_stall.png` | Barraca de pastel | Bond da Maya, Rank 1 | `game/images/backgrounds/corner_bakery.png` | Bom ter | Falta |
+
+### Estilo de cenário
+
+```text
+Visual novel background, 16:9 widescreen. Oblique two-point perspective, three depth layers (foreground, middle, background), one clear light source, cool shadows against warm light, lived-in details in natural places. Keep the lower third and the centre calm and open for characters and a dialogue box. Empty scene, no people. The city is never identified.
+```
+
+### Negativo de cenário
+
+```text
+text, letters, words, numbers, logo, brand, watermark, signature, photorealistic, 3d render, blurry, lowres, muddy colors, bad anatomy, bad hands, extra fingers, extra limbs, people, crowd, silhouette, flat frontal wall, symmetrical view, sterile office, national flag, readable signs
+```
+
+### Barraca de pastel · `pastel_stall.png`
+
+Cena de fila: a Maya deixa onze pessoas passarem antes de escolher o próprio pastel. O balcão tem de estar livre para as duas personagens na frente.
+
+```text
+Street food stall selling fried pastries on a street corner at night, seen from the queue at eye level, oblique two-point perspective. A striped cloth awning in cream and pink, a wide pan with rising steam, golden half-moon pastries draining on a rack, squeeze bottles of sauce, a stack of paper napkins, four plastic stools, a string of warm bulbs, blurred city lights behind. Free paved space in front of the counter for two standing characters. Cosy, smells good, noisy even when empty. No people, blank menu board.
+```
+
+**Conferir:** ausência de pessoas, placas em branco e chão livre dos dois lados, para as personagens.
+
+## Ilustrações
+
+Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
+
+| Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `ch04_cg1.png` | Dez centímetros | 4.4, cena 3 | `tools/masters/yara_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_server_room.png` | Essencial | Falta |
+| `ch04_cg2.png` | Duas capas | 4.5, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_meeting_room.png` | Essencial | Falta |
+
+### Estilo de ilustração
+
+```text
+Full-screen event illustration for a visual novel, 16:9 widescreen, cinematic framing with one clear focal point. Keep the bottom quarter simple for a dialogue box. All characters are adults over 20 in everyday office clothes, natural poses, nothing sexualised. Match the attached character references exactly: hair, clothes, colours and proportions. The intern's face is never visible.
+```
+
+### Negativo de ilustração
+
+```text
+text, letters, words, numbers, logo, brand, watermark, signature, photorealistic, 3d render, blurry, lowres, muddy colors, bad anatomy, bad hands, extra fingers, extra limbs, child, teenager, school uniform, revealing clothes, cleavage, suggestive pose, kissing, face of the man, duplicated character
+```
+
+### Dez centímetros · `ch04_cg1.png`
+
+É o segredo da Yara. Ela só consegue contar sem olhar para ele, e chega dez centímetros para o lado para ele caber.
+
+```text
+Narrow aisle of a dark server room, morning but no daylight, low camera at floor level. Yara (adult woman, mid-20s, straight dark-navy hair in a high ponytail with side bangs, dark grey eyes, dark-navy zip jacket with thin cyan piping over a cream top, dark trousers, matte-black over-ear headphones worn over her ears) sits on the floor against a rack, knees up, looking at one small green light as she speaks. The intern (adult man, early 20s, short dark-brown hair, plain dark-navy hoodie, seen from behind, face not visible) sits beside her, listening. She has just moved a little to the side to leave him a place away from the cold vent, and the small gap between them is the centre of the picture. Two paper coffee cups wait on the floor at the end of the aisle. Cyan and green points of light, one soft warm edge light on her face. The aisle is the one of the attached server room: tall navy racks, white floor tiles, metal floor vents. A small closed box of screws sits on the floor beside her hand. They do not touch. Exactly two people.
+```
+
+**Conferir:** fone **nos ouvidos** (só aqui); os dois não se encostam; olhar dela na luz verde.
+
+### Duas capas · `ch04_cg2.png`
+
+Alguém pergunta "vocês sabiam?". Em cima da mesa, todos parados. Embaixo, a Lia segura a mão dele.
+
+```text
+Meeting room at 5 p.m., split composition above and under the table. Above: a wall screen with two blank presentation covers side by side, one tall gold and one shorter cyan, and Maya (adult woman, late 20s, tall, light brown skin, long ash-lilac hair in one loose low braid over the shoulder, sleepy grey-teal eyes, long open pale sky-blue coat over a cream turtleneck, wide navy trousers) frozen in front of them, a remote in her hand. Seated in profile, Yara (adult woman, mid-20s, straight dark-navy hair in a high ponytail with side bangs, dark grey eyes, dark-navy zip jacket with thin cyan piping over a cream top, dark trousers, matte-black over-ear headphones around her neck) with one hand on her headphones, and Íris (adult woman, late 20s, short with mature adult proportions, blunt chin-length copper-red bob with straight full bangs, round thin dark-brass glasses, fully buttoned mustard cardigan over a white collared shirt, long navy skirt) very upright with a pen. In the middle third of the frame, just below the table edge and well above the dialogue box area, unseen by the others: the hand of Lia (adult woman, early 20s, messy shoulder-length brown hair with one cyan-and-pink streak, amber eyes, open navy-and-pink plaid shirt over a cream T-shirt with a small pixel cat, jeans) holding the hand of the intern (adult man, early 20s, short dark-brown hair, white shirt with a badly knotted navy tie instead of his usual hoodie, seen from behind, face not visible). Cold screen light above, warm low sunlight below. The longest silence of a meeting. The room is the attached meeting room with its mismatched chairs and the small round loudspeaker in the centre of the table. One empty chair stands beside Maya. Investors are never shown. Exactly five people.
+```
+
+**Conferir:** cinco pessoas; mãos dadas legíveis e fora da área da caixa de diálogo; capas sem letras. É a imagem mais difícil do capítulo: se falhar, gere em duas partes (sala e detalhe das mãos) e junte.
+
+## Objetos
+
+Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 400 a 800 px de altura. Fundo verde liso na geração; o recorte é feito depois.
+
+| Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `ranking_print.png` | Print do ranking com dois furos de grampo | 4.2 e final A | nenhuma | Essencial | Falta |
+
+### Estilo de objeto
+
+```text
+Isolated game prop illustration, centred with generous margins, same ink outline and cel shading as the characters, soft light from the upper left. Flat solid pure green background (#00FF00), no shadow on the background, no green in the object.
+```
+
+### Negativo de objeto
+
+```text
+text, letters, words, numbers, logo, brand, watermark, signature, photorealistic, 3d render, blurry, lowres, muddy colors, bad anatomy, bad hands, extra fingers, extra limbs, people, table, background scene, drop shadow, extra objects
+```
+
+### Print do ranking com dois furos de grampo · `ranking_print.png`
+
+Ele encontra este papel guardado na gaveta da Yara. No final dela, vai para um porta-retrato.
+
+```text
+A printed game ranking sheet inside a clear plastic sleeve, portrait format, straight front view, carefully flattened with faint old fold marks, two tiny staple holes in the upper left corner. At the top a small faint golden dragon emblem, below it ten rows made of plain grey bars instead of names, one row softly highlighted in gold. Looked after for a long time.
+```
+
+**Conferir:** **dois** furos no canto; barras no lugar das letras; uma linha dourada.
+
+## Antes de entregar
+
+- Conferir mãos, número de pessoas e letras falsas em telas, placas e papéis. Corrigir por edição local, sem gerar tudo de novo.
+- Salvar o original em `art/raw/manga_panels/`, `art/raw/backgrounds/`, `art/raw/cg/`, `art/raw/props/`, com o nome do arquivo final (folha do Guia: `sheet_<nome do primeiro quadro>.png`).
+- Finalizar com `python tools/process_assets.py`: folha do Guia, cortar em 4 e usar `--mode manga_panel`; cenário, `--mode background`; ilustração, `--mode background`; objeto, `--mode sprite --target-height 600`.
+- Marcar a situação na tabela deste arquivo.
+- Não mudar código, `placeholders.rpy` nem os textos do jogo.
+- Registrar arquivo, ferramenta e data no `CREDITS.md`, no mesmo commit.
+
+Música e sons não estão aqui: ficam em `openspec/specs/story-script/ch04.md`, seção "Assets e prompts".

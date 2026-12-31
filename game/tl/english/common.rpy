@@ -741,6 +741,15 @@ translate english strings:
     old "Já fui hoje"
     new "Already went today"
 
+    old "Enter: refazer desafios"
+    new "Enter: redo challenges"
+
+    old "Enter: falar com a Dalva"
+    new "Enter: talk to Dalva"
+
+    old "Setas, WASD ou clique: andar"
+    new "Arrows, WASD or click: walk"
+
     old "Voltar ao mapa"
     new "Back to the map"
 

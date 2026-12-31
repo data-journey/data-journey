@@ -6,7 +6,7 @@
 Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo 1."**
 
 1. **Criador joga e aprova 1.1 a 1.9** pelo menu "Protótipos".
-2. **Arte do Cap. 1:** `art/prompts-cap1.md`. **Mapa 8-bit:** `art/prompts-8bit.md`.
+2. **Arte do Cap. 1:** `art/prompts-cap1.md`. **Caps. 2 a 7 e finais:** `art/prompts-cap2.md` a `art/prompts-cap7.md`, `art/prompts-finais.md`. **Mapa 8-bit:** `art/prompts-8bit.md`.
 
 ## Onde estamos
 | Episódio | Conceitos | Commit | Situação |
@@ -27,13 +27,16 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
 - **Provisório:** cenários/painéis do Cap. 1, as 7 edições `yara_nophones_*` (Cap. 6.6+) e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
 - **Sprites (2026-12-30):** todas as 5 imagens-mestre prontas em `tools/masters/` (`yara`, `lia`, `dalva`, `iris`, `maya`) e **31/38 sprites no jogo**: Yara com fone (7/7), Lia (7/7), Dalva (4/4), Íris (6/6), Maya (6/6) e `visitor_back` (1/1). Todos os 38 caminhos já declarados em `game/images/placeholders.rpy`. Faltam apenas as **7 edições da Yara sem fone** (`yara_nophones_*`, Cap. 6.6+, pausadas por cota de imagem).
+- **Mapa 8-bit (2026-12-31):** andável no jogo, com rua, casa, padaria e estúdio. Aprovado pelo criador.
+- **Arte do Cap. 1 (`art/prompts-cap1.md`, 2026-12-31):** completa: 9/9 cenários, 2/2 ilustrações, 8/8 avatares do chat e 14/14 folhas do Guia Mangá (56 quadros).
 
 - **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 (e de 1.1 B e 1.3 A) e 3 diagnósticos.
 
 ## Com o criador
 - [ ] Jogar 1.1 a 1.9 pelo menu "Protótipos", marcar o tempo e aprovar
 - [ ] Ler o texto dos Bond Events: `bond-lia-1.md` e `bond-yara-1.md`, em `openspec/specs/story-script/dialogue/`
-- [ ] Gerar as imagens que faltam do Cap. 1 com `art/prompts-cap1.md`
+- [x] Gerar as imagens do Cap. 1 com `art/prompts-cap1.md`
+- [ ] Gerar as folhas do Guia Mangá dos Caps. 2 a 7 (`art/prompts-cap2.md` a `art/prompts-cap7.md`); cenários, ilustrações e finais (`art/prompts-finais.md`) só depois das falas
 - [ ] Testar já o Cap. 0 e o desafio 1.1 A com 2 iniciantes (decidido em 2026-12-29), depois o Cap. 0 com 5
 - [ ] Confirmar P4 (a Lia conduz a Semana 1), G1b, G5b e G5c
 - [ ] Aprovar as imagens-mestre e expressões geradas de Dalva (`dalva_master.jpg`), Íris (`iris_master.jpg`) e Maya (`maya_master.jpg`), e gerar as 7 edições `yara_nophones_*` (Cap. 6.6+) + cenários quando a cota de imagem zerar
@@ -43,7 +46,7 @@ Nenhuma. Decididas em 2026-12-29 (P6 a P8 em `plan-python-chapters/tasks.md`): r
 
 ## Com o agente
 1. Juntar os ajudantes repetidos dos testes de desafio (`typed`, `DiagnosisCase`).
-2. Mapa 8-bit andável, quando as imagens de `art/prompts-8bit.md` estiverem prontas.
+2. Mapa 8-bit andável: feito; ajustar o que o criador apontar ao jogar.
 3. Revisão-relâmpago da Lia (D5), e então pôr a cena dela em 1.2, 1.4 e 1.5.
 4. EN e JA das cenas, depois que o PT-BR fechar.
 5. D1, D4, D6, D7 e D8. Lista completa: `openspec/changes/plan-python-chapters/tasks.md`.

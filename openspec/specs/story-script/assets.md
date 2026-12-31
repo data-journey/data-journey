@@ -6,6 +6,8 @@
 
 **Antes de produzir:** o jogo está na Fase 3 (Vertical Slice). Este arquivo é planejamento. Arte definitiva só depois do Gate 3B e de escolher **uma** ferramenta de imagem. Até lá, o jogo roda com placeholder nos mesmos caminhos.
 
+**Prompts prontos para gerar (2026-12-31):** `art/prompts-cap1.md` a `art/prompts-cap7.md` e `art/prompts-finais.md`. Eles juntam o estilo daqui, o prompt de cada capítulo e os detalhes das cenas. **Em nome de arquivo e situação, valem eles.** Nomes que mudaram: `pixelneko_terrace*` virou `pixelneko_rooftop*`, `protagonist_room_night` virou `player_bedroom_night`, e o visitante novo do último quadro é `newcomer_back` (`visitor_back` é o protagonista). O moletom dele é azul-marinho.
+
 ## 1. Como usar um prompt
 
 1. Copie o **núcleo de estilo** (seção 2) e o **bloco do tipo** (cenário, CG, sprite, objeto ou guia).
