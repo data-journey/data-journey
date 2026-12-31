@@ -56,7 +56,7 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -72,7 +72,7 @@ Arquivos, na ordem: `ch05_p1_get_status.png`, `ch05_p2_get_status.png`, `ch05_p3
 **Tem de ficar claro sem legenda:** toda pergunta recebe resposta, mas nem toda resposta é boa.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the calico kitten knocks at an apartment building instead of walking in. Frame 2: the calico kitten dressed as a doorkeeper in a flowered shawl sits at the front desk in a folding beach chair and always answers. Frame 3: three answers as pictograms: open stairs, an empty apartment with a cobweb, a broken elevator. Frame 4: the visitor sorts the answers into trays instead of celebrating every one, and only a few are open stairs.
+Four-frame wordless sheet, 2x2. Frame 1: the calico kitten knocks at an apartment building instead of walking in. Frame 2: the calico kitten dressed as a doorkeeper in a flowered shawl sits at the front desk in a folding beach chair and always answers. Frame 3: three answers as pictograms: open stairs, an empty apartment with a cobweb, a broken elevator. Frame 4: the visitor sorts the answers into three separate trays instead of celebrating every one.
 ```
 
 ### Parâmetros (5.1)
@@ -82,17 +82,17 @@ Arquivos, na ordem: `ch05_p5_params.png`, `ch05_p6_params.png`, `ch05_p7_params.
 **Tem de ficar claro sem legenda:** pedir com detalhes traz só o necessário.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a visitor shrugs with open paws, and the calico kitten dressed as a doorkeeper in a flowered shawl unloads the contents of the whole building on the pavement. Frame 2: the visitor holds up a card with two pictograms: a gift box and a moon. Frame 3: only gift boxes from the night shift are brought down. Frame 4: they form a short line of identical requests, the last one still warm with steam.
+Four-frame wordless sheet, 2x2. Frame 1: a visitor shrugs with open paws, and the calico kitten dressed as a doorkeeper in a flowered shawl unloads the contents of the whole building on the pavement. Frame 2: the visitor holds up a card with two pictograms: a gift box and a moon. Frame 3: only gift boxes from the night shift are brought down. Frame 4: a short, light delivery reaches the visitor, and the rest of the building stays untouched.
 ```
 
 ### JSON aninhado (5.2)
 
 Arquivos, na ordem: `ch05_p9_nested_json.png`, `ch05_p10_nested_json.png`, `ch05_p11_nested_json.png`, `ch05_p12_nested_json.png`
 
-**Tem de ficar claro sem legenda:** abre-se uma caixa por vez, na ordem certa.
+**Tem de ficar claro sem legenda:** com pressa a torre cai; abrindo uma tampa por vez, chega-se ao fundo.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a large cardboard box holds a smaller box, which holds an even smaller one. Frame 2: the kitten opens one lid at a time and sets it aside in order. Frame 3: it once pulled the wrong box, and the whole tower fell while a librarian cat closed her eyes. Frame 4: in the smallest box lies a sender card, its field hidden by a strip of tape.
+Four-frame wordless sheet, 2x2. Frame 1: a large cardboard box holds a smaller box, which holds an even smaller one, and the kitten grabs a middle one in a hurry so the whole tower falls. Frame 2: the kitten starts again and opens only the outer lid, setting it aside. Frame 3: it opens the next lid, then the next, with the lids laid out in order on the floor. Frame 4: in the smallest box lies a single card, and the kitten lifts it with both paws.
 ```
 
 ### Token e 401 (5.2)
@@ -132,7 +132,7 @@ Arquivos, na ordem: `ch05_p25_pagination.png`, `ch05_p26_pagination.png`, `ch05_
 **Tem de ficar claro sem legenda:** uma página não é o livro: segue-se a fita até a última.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the kitten proudly closes a book after a single page. Frame 2: a small ribbon at the page corner points to the next one. Frame 3: it follows ribbon after ribbon while the calendars on the pages go backwards. Frame 4: the last page has no ribbon, and the first footprint of the story is there.
+Four-frame wordless sheet, 2x2. Frame 1: the kitten proudly closes a book after a single page. Frame 2: a small ribbon at the page corner points to the next one. Frame 3: it follows ribbon after ribbon while the calendars on the pages go backwards. Frame 4: the last page has no ribbon, so the kitten knows that now the whole book has been read.
 ```
 
 ### 429 com espera (5.4)

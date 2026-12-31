@@ -63,7 +63,7 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -136,20 +136,20 @@ Four-frame wordless sheet, 2x2. Frame 1: a tray holds many tags and several have
 
 Arquivos, na ordem: `ch02_p25_count_group.png`, `ch02_p26_count_group.png`, `ch02_p27_count_group.png`, `ch02_p28_count_group.png`
 
-**Tem de ficar claro sem legenda:** cada ilha tem o próprio contador, e uma delas tem gente demais.
+**Tem de ficar claro sem legenda:** cada ilha tem o próprio contador, e dá para comparar.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a paper map with invented island shapes lies on a corridor floor beside a bag of coffee beans. Frame 2: the kitten places beans on islands one by one, and each island has its own counting frame. Frame 3: one tiny island is buried under a heap of beans taller than the continents. Frame 4: the kitten looks up at the heap with sparkling eyes, a palm tree poking out of the beans.
+Four-frame wordless sheet, 2x2. Frame 1: a paper map with invented island shapes lies on a corridor floor beside a bag of coffee beans. Frame 2: the kitten places beans on islands one by one, and each island has its own counting frame. Frame 3: the counting frames beside the islands now show different amounts of beads, some long, some short. Frame 4: the kitten lines up the counting frames side by side, one for each island, and compares them at a glance.
 ```
 
 ### Cruzar por id (2.4)
 
 Arquivos, na ordem: `ch02_p29_match_by_id.png`, `ch02_p30_match_by_id.png`, `ch02_p31_match_by_id.png`, `ch02_p32_match_by_id.png`
 
-**Tem de ficar claro sem legenda:** o fio liga só quem tem a mesma etiqueta dos dois lados.
+**Tem de ficar claro sem legenda:** o fio liga só quem tem a mesma etiqueta dos dois lados; quem ficou sem par também aparece.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: two boards face each other: one with island cards, one with event tickets. Frame 2: the kitten ties a thread between cards and tickets that share the same tag shape. Frame 3: from the crowded tiny island not one thread reaches the other board. Frame 4: the kitten crouches and gently returns the beans to the bag, one by one.
+Four-frame wordless sheet, 2x2. Frame 1: two boards face each other: one with island cards, one with event tickets. Frame 2: the kitten ties a thread between cards and tickets that share the same tag shape. Frame 3: a few cards have no partner on the other board, and their loose thread hangs in the air with a question mark. Frame 4: the tied pairs are gathered in one neat stack, and the ones without a partner stay in a separate, visible stack.
 ```
 
 ### Módulo e import (2.5)
@@ -169,7 +169,7 @@ Arquivos, na ordem: `ch02_p37_dates.png`, `ch02_p38_dates.png`, `ch02_p39_dates.
 **Tem de ficar claro sem legenda:** a data congelada vira peças separadas, e relógios diferentes apontam para o mesmo instante.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a calendar page is frozen inside a block of ice, and the kitten knocks on it. Frame 2: the ice opens into separate dials for day, hour and minute. Frame 3: clocks above several invented islands show morning, noon and night. Frame 4: all of them turn to the home clock and point to the same small hour, under a crescent moon.
+Four-frame wordless sheet, 2x2. Frame 1: a calendar page is frozen inside a block of ice, and the kitten knocks on it. Frame 2: the ice opens into separate dials for day, hour and minute. Frame 3: clocks above several invented islands show morning, noon and night. Frame 4: every clock turns into the home clock, and all of them agree on the same moment.
 ```
 
 ### CSV (2.6)
@@ -189,7 +189,7 @@ Arquivos, na ordem: `ch02_p45_json.png`, `ch02_p46_json.png`, `ch02_p47_json.png
 **Tem de ficar claro sem legenda:** o pacote abre em gavetas com nome, e dá para pegar uma só.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a flat folded sheet arrives by elevator, sealed with a gear stamp. Frame 2: it unfolds into a pop-up cabinet with labelled pictogram drawers and small lists inside. Frame 3: the kitten takes just one drawer out. Frame 4: two pictures side by side: a big crowd arriving through a gate, and only a few coming back the next sunrise.
+Four-frame wordless sheet, 2x2. Frame 1: a flat folded sheet arrives by elevator, sealed with a gear stamp. Frame 2: it unfolds into a pop-up cabinet with labelled pictogram drawers and small lists inside. Frame 3: the kitten takes just one drawer out. Frame 4: the opened drawer shows a small list, and the kitten reads its items one by one while the rest of the cabinet stays closed.
 ```
 
 ### Classe (2.7)

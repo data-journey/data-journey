@@ -62,7 +62,7 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -88,7 +88,7 @@ Arquivos, na ordem: `ch03_p5_where.png`, `ch03_p6_where.png`, `ch03_p7_where.png
 **Tem de ficar claro sem legenda:** a peneira deixa passar só um tipo de coisa.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a wide river carries every kind of token: swords, tickets, gifts, stars. Frame 2: the kitten lowers a sieve whose only opening is shaped like a gift box. Frame 3: only gift boxes collect in the basket and the rest flows on, untouched. Frame 4: looking closely, brand-new accounts with sprouts on their heads hand every gift away at once.
+Four-frame wordless sheet, 2x2. Frame 1: a wide river carries every kind of token: swords, tickets, gifts, stars. Frame 2: the kitten lowers a sieve whose only opening is shaped like a gift box. Frame 3: only gift boxes collect in the basket and the rest flows on, untouched. Frame 4: the kitten holds up the basket with only gift boxes, and behind it the river is still complete.
 ```
 
 ### LIKE (3.2)
@@ -105,10 +105,10 @@ Four-frame wordless sheet, 2x2. Frame 1: at a counter made of two moving boxes t
 
 Arquivos, na ordem: `ch03_p13_order_by.png`, `ch03_p14_order_by.png`, `ch03_p15_order_by.png`, `ch03_p16_order_by.png`
 
-**Tem de ficar claro sem legenda:** em ordem, os passos iguais denunciam uma máquina.
+**Tem de ficar claro sem legenda:** em ordem, aparece um padrão que a bagunça escondia.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: gift boxes with small clocks lie scattered on the floor. Frame 2: the kitten lines them up by their clocks. Frame 3: they form a staircase with perfectly equal steps. Frame 4: behind the staircase the shadow of a metronome and a robot hand is revealed.
+Four-frame wordless sheet, 2x2. Frame 1: gift boxes with small clocks lie scattered on the floor. Frame 2: the kitten lines them up by their clocks. Frame 3: they form a tidy row from the earliest to the latest. Frame 4: the kitten steps back and notices, with a question mark, a pattern that the mess was hiding.
 ```
 
 ### NULL (3.3)
@@ -148,7 +148,7 @@ Arquivos, na ordem: `ch03_p29_having.png`, `ch03_p30_having.png`, `ch03_p31_havi
 **Tem de ficar claro sem legenda:** a barra de altura vem depois dos montinhos prontos.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: summary piles of different heights wait in line on a carpet. Frame 2: the kitten sets up a height bar, placed after the piles are already made. Frame 3: only piles taller than the bar go through. Frame 4: the few that remain turn into funnels, passing gifts onward into the dark.
+Four-frame wordless sheet, 2x2. Frame 1: summary piles of different heights wait in line on a carpet. Frame 2: the kitten sets up a height bar, placed after the piles are already made. Frame 3: only piles taller than the bar go through. Frame 4: the piles that passed stand alone, and the small ones wait outside, whole and unharmed.
 ```
 
 ### INNER JOIN (3.5)
@@ -158,7 +158,7 @@ Arquivos, na ordem: `ch03_p33_inner_join.png`, `ch03_p34_inner_join.png`, `ch03_
 **Tem de ficar claro sem legenda:** só fica quem tem par dos dois lados.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: one stack has cards with key shapes, another has cards with portrait icons. Frame 2: the kitten finds two cards whose jigsaw notches match. Frame 3: matching pairs zip together, and cards without a partner stay outside on both sides. Frame 4: the joined cards line up and all look cast from the same mould.
+Four-frame wordless sheet, 2x2. Frame 1: one stack has cards with key shapes, another has cards with portrait icons. Frame 2: the kitten finds two cards whose jigsaw notches match. Frame 3: matching pairs zip together, and cards without a partner stay outside on both sides. Frame 4: each joined card now shows both the key shape and the portrait icon, side by side.
 ```
 
 ### LEFT JOIN (3.5)
@@ -168,7 +168,7 @@ Arquivos, na ordem: `ch03_p37_left_join.png`, `ch03_p38_left_join.png`, `ch03_p3
 **Tem de ficar claro sem legenda:** todo convidado fica, mesmo com o prato vazio.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: guests sit along the left side of a long table, every one of them invited. Frame 2: a waiter kitten brings each guest the dish that matches their tag. Frame 3: guests without a dish get an empty plate drawn in dotted lines and keep their seat. Frame 4: the kitten gathers only the guests with dotted plates, who have no game controller.
+Four-frame wordless sheet, 2x2. Frame 1: guests sit along the left side of a long table, every one of them invited. Frame 2: a waiter kitten brings each guest the dish that matches their tag. Frame 3: guests without a dish get an empty plate drawn in dotted lines and keep their seat. Frame 4: the kitten gathers only the guests with dotted plates at a small table of their own, and nobody was lost on the way.
 ```
 
 ### JOIN que multiplica linhas (3.6)
@@ -215,10 +215,10 @@ Four-frame wordless sheet, 2x2. Frame 1: players wait in a line, each holding an
 
 Arquivos, na ordem: `ch03_p57_create_key.png`, `ch03_p58_create_key.png`, `ch03_p59_create_key.png`, `ch03_p60_create_key.png`
 
-**Tem de ficar claro sem legenda:** cada chave tem uma vaga só, e a repetida é recusada.
+**Tem de ficar claro sem legenda:** uma repetida faz o armário recusar **a bandeja inteira**, não só a ficha repetida.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: an open basket swallows the same card again and again. Frame 2: the kitten builds a cabinet where each key shape has exactly one slot. Frame 3: a second identical card bounces off the taken slot. Frame 4: two different paw prints in ink seal the drawer.
+Four-frame wordless sheet, 2x2. Frame 1: an open basket swallows the same card again and again. Frame 2: the kitten builds a cabinet where each key shape has exactly one slot. Frame 3: a tray with several cards arrives, one of them a copy of a card already stored, and the cabinet closes its shutter and pushes back the whole tray. Frame 4: without the copy, the same tray is accepted at once, and every card has its own slot.
 ```
 
 ## Cenários

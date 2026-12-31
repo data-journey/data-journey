@@ -56,7 +56,7 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -102,7 +102,7 @@ Arquivos, na ordem: `ch04_p13_row_number.png`, `ch04_p14_row_number.png`, `ch04_
 **Tem de ficar claro sem legenda:** a contagem recomeça do um para cada dono.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: coffee mugs of many colours stand mixed on a counter. Frame 2: the kitten lines them up in one row per owner. Frame 3: each mug in a row gets one more dot than the last, and the dots start again for the next owner. Frame 4: in the newest rows only the one-dot mug exists and the place of the second is empty.
+Four-frame wordless sheet, 2x2. Frame 1: coffee mugs of many colours stand mixed on a counter. Frame 2: the kitten lines them up in one row per owner. Frame 3: each mug in a row gets one more dot than the last, and the dots start again for the next owner. Frame 4: the kitten picks out only the one-dot mugs, one from each row.
 ```
 
 ### LAG (4.3)
@@ -112,7 +112,7 @@ Arquivos, na ordem: `ch04_p17_lag.png`, `ch04_p18_lag.png`, `ch04_p19_lag.png`, 
 **Tem de ficar claro sem legenda:** cada barra olha a anterior e mede a diferença.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a row of weekly bars stands like kittens in a line. Frame 2: each bar looks over its shoulder, and a pale copy of the previous bar appears beside it. Frame 3: the kitten measures the gap between the bar and the pale copy. Frame 4: some steps are suspiciously perfect, and small robot feet stick out under them.
+Four-frame wordless sheet, 2x2. Frame 1: a row of weekly bars stands like kittens in a line. Frame 2: each bar looks over its shoulder, and a pale copy of the previous bar appears beside it. Frame 3: the kitten measures the gap between the bar and the pale copy. Frame 4: the first bar of the line looks back and finds nobody there, only an empty dotted outline.
 ```
 
 ### Soma acumulada (4.3)

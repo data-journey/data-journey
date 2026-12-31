@@ -58,7 +58,7 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -101,10 +101,10 @@ Four-frame wordless sheet, 2x2. Frame 1: a sleepy kitten sits up at night watchi
 
 Arquivos, na ordem: `ch06_p13_retry.png`, `ch06_p14_retry.png`, `ch06_p15_retry.png`, `ch06_p16_retry.png`
 
-**Tem de ficar claro sem legenda:** tentar de novo resolve, mas pode entregar duas vezes.
+**Tem de ficar claro sem legenda:** esperar um pouco e tentar de novo resolve, com número certo de tentativas.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a robot knocks at a door where the partner has dozed off. Frame 2: it waits a little by an hourglass and knocks again. Frame 3: a token with three small lights shows how many tries it has left. Frame 4: the door opens on the second try, and in the background the robot, unnoticed, already carries a second gift.
+Four-frame wordless sheet, 2x2. Frame 1: a robot knocks at a door where the partner has dozed off. Frame 2: it waits a little by an hourglass and knocks again. Frame 3: a token with three small lights shows how many tries it has left. Frame 4: the door opens on the second try, the robot delivers its parcel and stops knocking, one light still on.
 ```
 
 ### Idempotência (6.3)
@@ -114,7 +114,7 @@ Arquivos, na ordem: `ch06_p17_idempotency.png`, `ch06_p18_idempotency.png`, `ch0
 **Tem de ficar claro sem legenda:** com a marca na porta, repetir não muda nada.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a robot pays gifts, trips before writing it down and starts again, leaving every house with two gifts. Frame 2: the kitten gives it a board with one hook for each house. Frame 3: the robot hangs a mark at the same moment it delivers, and checks the hook first. Frame 4: it runs the whole street again and nothing changes, every house with its mark.
+Four-frame wordless sheet, 2x2. Frame 1: a robot pays gifts, trips before writing it down and starts again, leaving every house with two gifts. Frame 2: the kitten gives it a board with one hook for each house, and marks shaped like the gift. Frame 3: before each delivery the robot checks the hook, and it hangs the gift-shaped mark at the same moment it delivers. Frame 4: it runs the whole street again and nothing changes, every house with its mark.
 ```
 
 ### Carga incremental (6.3)
@@ -164,7 +164,7 @@ Arquivos, na ordem: `ch06_p37_quality_test.png`, `ch06_p38_quality_test.png`, `c
 **Tem de ficar claro sem legenda:** bonito não basta: o portão confere antes de deixar sair.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a beautiful framed page is about to leave through a gate. Frame 2: a guard kitten checks three things: a level scale, no holes, matching paw prints. Frame 3: the gate turns red because one paw print was copied into every field. Frame 4: five different paw prints take their places and the lamp turns green.
+Four-frame wordless sheet, 2x2. Frame 1: a beautiful framed page is about to leave through a gate. Frame 2: a guard kitten checks three things: a level scale, no holes, matching paw prints. Frame 3: the gate turns red because the page has one empty hole, and the page is stopped however pretty it is. Frame 4: the hole is properly filled, all three checks light up green and the gate opens.
 ```
 
 ### Log e alerta (6.6)
