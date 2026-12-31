@@ -58,7 +58,7 @@ screen dj_question_wheel(wheel_name, exit_caption, hidden_ids=()):
                 style "dj_question_button"
                 action Return(row.question.question_id)
                 if row.is_asked:
-                    alt __("[row.question.caption!t] Já perguntei.")
+                    alt renpy.substitute(_("[row.question.caption!t] Já perguntei."), {"row": row})
 
                 hbox:
                     spacing 16

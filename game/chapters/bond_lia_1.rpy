@@ -23,6 +23,7 @@ label lia_bond_1_invite:
 
 label lia_bond_1:
     scene bg pixelneko_break_room with dissolve
+    $ dj_play_bgm(DJ_BGM_OFFICE)
     "A copa está com as luzes apagadas. Quem ilumina é a geladeira aberta."
     show lia neutral at center with dissolve
     "A Lia tira de lá uma caixa de pizza e encosta as costas da mão na tampa, como quem mede febre."

@@ -11,6 +11,8 @@ from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.champion.rules import CASE_MONDAY
 from engines.challenges.champion.rules import CASE_TODAY as CASE_RANKING_TODAY
 from engines.challenges.champion.rules import CASE_YESTERDAY as CASE_RANKING_YESTERDAY
+from engines.challenges.first_assert.rules import CASE_COUNTS_EVERYONE, CASE_RIGHT, CASE_SKIPS_ONE_MATCH
+from engines.challenges.first_function.rules import CASE_SERVER_1, CASE_SERVER_4, CASE_SERVER_7
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.rules import CASE_EMPTY, CASE_FULL_BACKPACK, CASE_NO_SSR, CASE_RARE_ONLY
 from engines.challenges.goal_check.rules import CASE_ABOVE, CASE_EXACT
@@ -32,6 +34,9 @@ from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
+from engines.challenges.weekly_report.rules import CASE_SERVER_1 as CASE_WEEKLY_SERVER_1
+from engines.challenges.weekly_report.rules import CASE_SERVER_2 as CASE_WEEKLY_SERVER_2
+from engines.challenges.weekly_report.rules import CASE_SERVER_7 as CASE_WEEKLY_SERVER_7
 from engines.challenges.welcome_message.rules import ACCOUNTS
 from engines.core.contracts import LocalizedText
 from engines.screenplay.lines import line
@@ -156,6 +161,22 @@ PLAYER_STACK_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_TWINS: line(pt_br="gêmeas", en="twins", ja="ふたご"),
     CASE_RANKING: line(pt_br="ranking", en="ranking stack", ja="ランキングの山"),
 }
+FIRST_FUNCTION_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_SERVER_4: line(pt_br="servidor 4", en="server 4", ja="サーバー4"),
+    CASE_SERVER_1: line(pt_br="servidor 1", en="server 1", ja="サーバー1"),
+    CASE_SERVER_7: line(pt_br="servidor 7", en="server 7", ja="サーバー7"),
+}
+FUNCTION_RESULT_CASE_LABELS = FIRST_FUNCTION_CASE_LABELS
+FIRST_ASSERT_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_RIGHT: line(pt_br="certa", en="right", ja="正しい"),
+    CASE_COUNTS_EVERYONE: line(pt_br="quebrada 1", en="broken 1", ja="故障1"),
+    CASE_SKIPS_ONE_MATCH: line(pt_br="quebrada 2", en="broken 2", ja="故障2"),
+}
+WEEKLY_REPORT_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_WEEKLY_SERVER_1: line(pt_br="servidor 1", en="server 1", ja="サーバー1"),
+    CASE_WEEKLY_SERVER_2: line(pt_br="servidor 2", en="server 2", ja="サーバー2"),
+    CASE_WEEKLY_SERVER_7: line(pt_br="servidor 7", en="server 7", ja="サーバー7"),
+}
 # Block picker: a line that starts blank shows this instead of nothing.
 BLANK_LINE_LABEL = line(pt_br="(em branco)", en="(blank)", ja="（空白）")
 
@@ -242,6 +263,26 @@ PLAYER_STACK_EXPECTED = line(
     pt_br="A soma das partidas de todas as fichas da pilha. No terraço, `3 players | matches: 44`.",
     en="The sum of the matches on every card in the stack. On the rooftop, `3 players | matches: 44`.",
     ja="山の全部のカードの試合数の合計。屋上の山なら `3 players | matches: 44`。",
+)
+FIRST_FUNCTION_EXPECTED = line(
+    pt_br="A mesma função conta quem jogou em cada servidor: no servidor 4, `active: 2`.",
+    en="The same function counts who played on each server: on server 4, `active: 2`.",
+    ja="同じ関数が、サーバーごとに遊んだ人を数える。サーバー4なら `active: 2`。",
+)
+FUNCTION_RESULT_EXPECTED = line(
+    pt_br="A contagem que a função devolve, guardada do lado de fora: no servidor 4, `active = 2`.",
+    en="The count the function gives back, stored on the outside: on server 4, `active = 2`.",
+    ja="関数が返す人数を外側で受け取る。サーバー4なら `active = 2`。",
+)
+FIRST_ASSERT_EXPECTED = line(
+    pt_br="A função certa passa: `1 passed`. As duas quebradas param no teste: `AssertionError`.",
+    en="The right function passes: `1 passed`. The two broken ones stop at the test: `AssertionError`.",
+    ja="正しい関数は通る：`1 passed`。こわれた2つはテストで止まる：`AssertionError`。",
+)
+WEEKLY_REPORT_EXPECTED = line(
+    pt_br="Quantos jogaram e os nomes limpos deles: `Active: 2 ['zeca', 'lia']`.",
+    en="How many played and their clean names: `Active: 2 ['zeca', 'lia']`.",
+    ja="遊んだ人数と、きれいにした名前：`Active: 2 ['zeca', 'lia']`。",
 )
 # Only code, numbers and labels already localized above: the same in every language.
 FIX_EXPECTED_CASE = "{case}: {expected}"

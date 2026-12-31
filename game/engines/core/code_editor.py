@@ -13,6 +13,8 @@ from engines.core.session_base import ChallengeSessionBase
 
 FIRST_LINE_NO = 1
 
+TEST_FILE_PREFIX = "test_"
+
 
 @dataclass(frozen=True)
 class LineMove:
@@ -84,7 +86,7 @@ class CodeEditorSession(ChallengeSessionBase):
     @property
     def test_command(self) -> str:
         """Command line shown on top of the terminal."""
-        return f"> python test_{self.file_label}"
+        return f"> python {TEST_FILE_PREFIX}{self.file_label.removeprefix(TEST_FILE_PREFIX)}"
 
     @property
     def edited_count(self) -> int:

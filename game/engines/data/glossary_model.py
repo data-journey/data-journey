@@ -23,6 +23,8 @@ NOTE_SLICE = "slice"
 NOTE_APPEND = "append"
 NOTE_DICT = "dict"
 NOTE_LIST_OF_DICTS = "list_of_dicts"
+NOTE_FUNCTION = "function"
+NOTE_SCOPE = "scope"
 
 
 @dataclass(frozen=True)

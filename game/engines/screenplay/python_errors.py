@@ -34,9 +34,9 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
         ja="この行の字下げが上の行と合っていないよ。",
     ),
     ErrorKind.NAME: line(
-        pt_br="O Python não conhece o nome {detail}. Se for um texto, faltaram as aspas.",
-        en="Python does not know the name {detail}. If it is a text, the quotes are missing.",
-        ja="Pythonは {detail} という名前を知らないよ。文字列なら引用符が必要だよ。",
+        pt_br="O Python não conhece o nome {detail}. Ele foi criado antes? Se for um texto, faltaram as aspas.",
+        en="Python does not know the name {detail}. Was it created before? If it is a text, the quotes are missing.",
+        ja="Pythonは {detail} という名前を知らないよ。先に作った？文字列なら引用符が必要だよ。",
     ),
     ErrorKind.LOCAL_NAME: line(
         pt_br="A função usou uma variável antes de guardar algo nela. Guarde um valor primeiro, dentro da função.",

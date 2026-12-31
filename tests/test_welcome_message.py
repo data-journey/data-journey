@@ -42,9 +42,11 @@ from engines.data.glossary_model import (
     NOTE_COMPARISON,
     NOTE_DICT,
     NOTE_F_STRING,
+    NOTE_FUNCTION,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
     NOTE_READ_ERROR,
+    NOTE_SCOPE,
     NOTE_SLICE,
     NOTE_TEXT_METHODS,
     NOTE_TYPES_INT,
@@ -189,7 +191,7 @@ class TestChapter1Notes(unittest.TestCase):
     def test_catalog_serves_every_note_with_four_slides(self):
         notes = [NOTE_VARIABLE_TEXT, NOTE_F_STRING, NOTE_TEXT_METHODS, NOTE_READ_ERROR]
         notes += [NOTE_TYPES_INT, NOTE_COMPARISON, NOTE_AND_OR_NOT, NOTE_LIST_INDEX, NOTE_SLICE, NOTE_APPEND]
-        notes += [NOTE_DICT, NOTE_LIST_OF_DICTS]
+        notes += [NOTE_DICT, NOTE_LIST_OF_DICTS, NOTE_FUNCTION, NOTE_SCOPE]
         self.assertEqual([entry.note_id for entry in CH01_ENTRIES], notes)
         for entry in CH01_ENTRIES:
             for language in SUPPORTED_LANGUAGES:

@@ -107,7 +107,7 @@
 
 **→ Guia Mangá: função e `return`. → DESAFIO A.**
 
-- narrator "Apago. Duzentas linhas. Cento e cinquenta. Sessenta. Nove."
+- narrator "Apago. Duzentas linhas. Cento e cinquenta. Sessenta. Seis."
 - mc "Ficou pequena."
 - lia (grin) "Ficou forte! É a espada, não é o caminhão de espadas!"
 - tela `server 4: 4210`
@@ -142,7 +142,7 @@
 - narrator "Desta vez tem um pote do lado de fora, com etiqueta. O que a função devolve cai dentro dele."
 - tela `active_this_week = 33871 (partial)`
 - yara (neutral) "Parcial. A semana fecha amanhã, às quatro."
-- narrator "Ela lê o número. Depois lê a função, de cima a baixo. São nove linhas. A garrafa já transbordou."
+- narrator "Ela lê o número. Depois lê a função, de cima a baixo. São seis linhas. A garrafa já transbordou."
 - yara "Manda pra mim."
 
 ### RESPONDER · "Manda pra mim"
@@ -159,7 +159,7 @@
 ### PERGUNTAR · À Yara, enquanto a garrafa enche de novo
 - **"Por que o `total` sumiu?"**
   - yara (explaining) "Não sumiu. Ele só existe enquanto a função roda. Quando ela termina, desmontam o escritório."
-  - mc "Trabalhou nove linhas e foi embora sem crachá."
+  - mc "Trabalhou seis linhas e foi embora sem crachá."
   - yara (neutral) "Deixou o resultado na mesa. É mais do que muita gente faz."
 - **"Posso usar o mesmo nome dentro e fora?"**
   - yara (explaining) "Pode. São dois potes em duas salas. Um não sabe do outro."
@@ -187,10 +187,10 @@
 - narrator "Sexta. O dia do contrato. Dormi pouco e escovei os dentes duas vezes, com a mesma escova, espero."
 - narrator "Passo pela porta de vidro da sala de dados. A Yara está de costas. O monitor, não."
 - narrator "É o relatório oficial. O que vai pro Bento. Tem o logo do gato, tem numeração de página. E, no meio, uma linha que eu conheço."
-- tela `total = [ch01_function_name](players)`
+- tela `active = [ch01_function_name](server)`
 - mc "{i}(Uma linha com um nome que eu inventei, no relatório dela.){/i}"
 - narrator "O corredor tem uma parede. Encosto nela. Não sento no chão, porque alguém ia perguntar."
-- narrator "Comparo com a minha versão, no celular. Ela mexeu em uma coisa. Depois da vírgula, faltava um espaço."
+- narrator "Comparo com a minha versão, no celular. Ela mexeu em uma coisa. Antes do `+`, faltava um espaço."
 - narrator "Bato no vidro."
 - narrator "Ela troca de tela tão rápido que o monitor faz barulho. Agora ele mostra um sol, uma nuvem e a palavra 'sábado'."
 
@@ -223,7 +223,7 @@
 - yara (neutral) "O nome é uma pergunta."
 - yara "...Deixa assim."
 
-- yara (explaining) "Faltava um espaço. Depois da vírgula. Eu pus."
+- yara (explaining) "Faltava um espaço. Antes do `+`. Eu pus."
 
 ### RESPONDER · Um espaço só
 1. **"Só isso?"**
@@ -232,7 +232,7 @@
    - mc "Vou dizer pra Lia que foram duas palavras."
 2. **"Obrigado por ler até o fim."**
    - narrator "A caneta dela para. Ela não estava escrevendo."
-   - yara (neutral) "São nove linhas. É rápido."
+   - yara (neutral) "São seis linhas. É rápido."
    - narrator "Ela não disse quantas vezes."
 3. **"Aquele espaço era estilo pessoal."**
    - yara (smug) "Era. Agora é estilo da casa."

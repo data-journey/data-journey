@@ -12,6 +12,10 @@ init 999 python:
     from engines.challenges.backpack_filter.session import BackpackFilterSession
     from engines.challenges.fix_functions.rules import CORRECT_CHOICES
     from engines.challenges.fix_functions.session import FixFunctionsSession
+    from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
+    from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
+    from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
+    from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
     from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
     from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
     from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
@@ -26,7 +30,7 @@ init 999 python:
     from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
     from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
     from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
-    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_DICT, NOTE_F_STRING, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
+    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_DICT, NOTE_F_STRING, NOTE_FUNCTION, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_SCOPE, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -305,7 +309,23 @@ label dj_snapshots:
             ("_2_sem_recuo", ('total = total + player["matches"]',)),
             ("_4_sucesso", ('    total = total + player["matches"]',)),
         ))
-        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS)):
+        dj_shoot_typed("116_funcao", CHALLENGE_ID_FIRST_FUNCTION, (
+            ("_2_em_branco", ("", "")),
+            ("_4_sucesso", ("def count_active_players(players):", "    return total")),
+        ))
+        dj_shoot_typed("118_escopo", CHALLENGE_ID_FUNCTION_RESULT, (
+            ("_2_total", ("active = total",)),
+            ("_4_sucesso", ("active = count_active_players(server)",)),
+        ))
+        dj_shoot_typed("120_assert", CHALLENGE_ID_FIRST_ASSERT, (
+            ("_2_print", ("print(result)",)),
+            ("_4_sucesso", ("assert result == 3",)),
+        ))
+        dj_shoot_typed("121_relatorio", CHALLENGE_ID_WEEKLY_REPORT, (
+            ("_2_sem_if", ('    name = player["name"]', "", "", 'report = "Active: {len(active)}"')),
+            ("_4_sucesso", ('    name = player["name"].strip().lower()', '    if int(player["matches"]) > 0:', "        active.append(name)", 'report = f"Active: {len(active)}"')),
+        ))
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS), (117, NOTE_FUNCTION), (119, NOTE_SCOPE)):
             dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay

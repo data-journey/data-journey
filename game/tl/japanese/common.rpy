@@ -819,6 +819,12 @@ translate japanese strings:
     old "Terraço"
     new "屋上"
 
+    old "Antes que a sexta comece de verdade"
+    new "金曜日が本当に始まる前に"
+
+    old "Sexta, depois"
+    new "金曜日、そのあと"
+
     old "Papel, nuvem e pão"
     new "紙と雲とパン"
 

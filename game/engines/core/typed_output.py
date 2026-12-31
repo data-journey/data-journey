@@ -6,6 +6,9 @@ from engines.core.contracts import STATUS_FAIL
 from engines.core.typed_engine import OutputRow, python_error, show_spaces
 from engines.python_runner.errors import ErrorKind, RunError
 
+# A row of the terminal is one line high: a second line would cover the next row.
+LINE_BREAK_MARK = " ⏎ "
+
 TRACEBACK_HEADER = "Traceback (most recent call last):"
 TRACEBACK_PLACE = '  File "{file}", line {line_no}, in <module>'
 TRACEBACK_NAME_ERROR = "NameError: name '{name}' is not defined"
@@ -20,7 +23,8 @@ def shown_actual(row: OutputRow, is_stale: bool) -> str | None:
     """What came out; None without a result, after a Python error or when the code changed."""
     if is_stale or not row.actual:
         return None
-    return show_spaces(row.actual) if row.status == STATUS_FAIL else row.actual
+    shown = show_spaces(row.actual) if row.status == STATUS_FAIL else row.actual
+    return shown.replace("\n", LINE_BREAK_MARK)
 
 
 def first_error(rows: Iterable[OutputRow], is_stale: bool) -> RunError | None:

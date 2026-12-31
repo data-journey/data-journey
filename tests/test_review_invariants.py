@@ -21,6 +21,8 @@ from engines.challenges.backpack_filter.rules import FilterRow
 from engines.challenges.backpack_filter.session import BackpackFilterSession
 from engines.challenges.champion.session import ChampionSession
 from engines.challenges.clean_name.session import CleanNameSession
+from engines.challenges.first_assert.session import FirstAssertSession
+from engines.challenges.first_function.session import FirstFunctionSession
 from engines.challenges.fix_functions.rules import (
     CORRECT_CHOICES,
     LINE_OPTIONS,
@@ -33,6 +35,7 @@ from engines.challenges.fix_functions.rules import (
     LineOption,
 )
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.function_result.session import FunctionResultSession
 from engines.challenges.goal_check.session import GoalCheckSession
 from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.hourly_total.session import HourlyTotalSession
@@ -59,6 +62,7 @@ from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.total_gems.session import TotalGemsSession
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
+from engines.challenges.weekly_report.session import WeeklyReportSession
 from engines.challenges.welcome_message.session import WelcomeMessageSession
 from engines.core.code_editor import EditorLine, LineMove
 from engines.core.code_editor import LineOption as EditorLineOption
@@ -141,6 +145,10 @@ SAVED_CLASS_MODULES = {
     PartyListSession: "engines.challenges.party_list.session",
     PlayerCardSession: "engines.challenges.player_card.session",
     PlayerStackSession: "engines.challenges.player_stack.session",
+    FirstFunctionSession: "engines.challenges.first_function.session",
+    FunctionResultSession: "engines.challenges.function_result.session",
+    FirstAssertSession: "engines.challenges.first_assert.session",
+    WeeklyReportSession: "engines.challenges.weekly_report.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -181,6 +189,14 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.player_card.session.PlayerCardSession",
     "engines.challenges.player_stack.engine.PlayerStackEngine",
     "engines.challenges.player_stack.session.PlayerStackSession",
+    "engines.challenges.first_function.engine.FirstFunctionEngine",
+    "engines.challenges.first_function.session.FirstFunctionSession",
+    "engines.challenges.function_result.engine.FunctionResultEngine",
+    "engines.challenges.function_result.session.FunctionResultSession",
+    "engines.challenges.first_assert.engine.FirstAssertEngine",
+    "engines.challenges.first_assert.session.FirstAssertSession",
+    "engines.challenges.weekly_report.engine.WeeklyReportEngine",
+    "engines.challenges.weekly_report.session.WeeklyReportSession",
     "engines.challenges.player_status.engine.PlayerStatusEngine",
     "engines.challenges.player_status.session.PlayerStatusSession",
     "engines.challenges.podium.engine.PodiumEngine",
@@ -191,6 +207,7 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.total_gems.session.TotalGemsSession",
     "engines.challenges.welcome_message.engine.WelcomeMessageEngine",
     "engines.challenges.welcome_message.session.WelcomeMessageSession",
+    "engines.core.fixed_cases.FileCase",
     "engines.core.contracts.ChallengeBriefing",
     "engines.core.contracts.ChallengeDefinition",
     "engines.core.contracts.ChallengeResult",

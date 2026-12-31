@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "game"))
 
 from engines.screenplay.episodes import EPISODES
-from engines.story.free_time import BOND_INVITE_EPISODES, bond_invite, next_bond_event
+from engines.story.free_time import BOND_INVITE_EPISODES, DAYTIME_EPISODES, bond_invite, next_bond_event
 
 LIA, YARA = "lia", "yara"
 LIA_1, LIA_2, YARA_1 = "lia_bond_1", "lia_bond_2", "yara_bond_1"
@@ -36,6 +36,12 @@ class TestBondInvite(unittest.TestCase):
     def test_yara_waits_for_the_last_episode_of_the_week(self):
         self.assertIsNone(bond_invite(YARA_1, "ch01_ep8", EPISODES))
         self.assertEqual(bond_invite(YARA_1, "ch01_ep9", EPISODES), YARA_1)
+
+    def test_nobody_invites_to_a_night_scene_when_the_episode_ends_by_day(self):
+        self.assertLessEqual(DAYTIME_EPISODES, set(EPISODES))
+        for episode_id in DAYTIME_EPISODES:
+            with self.subTest(episode_id=episode_id):
+                self.assertIsNone(bond_invite(LIA_1, episode_id, EPISODES))
 
     def test_no_event_unknown_event_or_unknown_episode(self):
         self.assertIsNone(bond_invite(None, "ch01_ep4", EPISODES))

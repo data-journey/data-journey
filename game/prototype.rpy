@@ -18,6 +18,10 @@ label dj_prototypes:
             jump dj_prototype_episode_6
         "Episódio 1.7 inteiro (café da quinta, o vento e o varal)":
             jump dj_prototype_episode_7
+        "Episódio 1.8 inteiro (a função dele, a sexta e a persiana)":
+            jump dj_prototype_episode_8
+        "Episódio 1.9 inteiro (os 40 mil, o elevador e o dia zero)":
+            jump dj_prototype_episode_9
 
 ## O 1.1 sem passar pelo Cap. 0: dá o crachá e as duas mentoras que o Cap. 0 daria.
 label dj_prototype_episode_1:
@@ -74,3 +78,22 @@ label dj_prototype_episode_7:
     $ unlocked_notes = ["algo_if_else", "loop_accumulator", "variable_text", "f_string", "text_methods", "read_error", "types_int", "comparison", "and_or_not", "list_index", "slice", "append"]
     $ add_affinity("lia", 2)
     jump ch01_ep7
+
+label dj_prototype_episode_8:
+    scene bg pixelneko_lobby
+    $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
+    $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
+    $ unlocked_notes = ["algo_if_else", "loop_accumulator", "testing_debugging", "variable_text", "f_string", "text_methods", "read_error", "types_int", "comparison", "and_or_not", "list_index", "slice", "append", "dict", "list_of_dicts"]
+    $ add_affinity("lia", 2)
+    jump ch01_ep8
+
+label dj_prototype_episode_9:
+    scene bg pixelneko_lobby
+    $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
+    $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
+    $ unlocked_notes = ["algo_if_else", "loop_accumulator", "testing_debugging", "variable_text", "f_string", "text_methods", "read_error", "types_int", "comparison", "and_or_not", "list_index", "slice", "append", "dict", "list_of_dicts", "function", "scope"]
+    $ add_affinity("lia", 2)
+    $ add_affinity("yara", 2)
+    $ ch01_function_name = CH01_FUNCTION_COUNT
+    $ ch01_bad_news = CH01_BAD_NEWS_DIRECT
+    jump ch01_ep9

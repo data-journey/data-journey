@@ -10,6 +10,8 @@ BOND_INVITE_EPISODES = {
     "lia_bond_1": "ch01_ep4",
     "yara_bond_1": "ch01_ep9",
 }
+# Episódios que terminam de dia: as cenas são à noite, então ninguém convida e o evento segue na fila.
+DAYTIME_EPISODES = frozenset({"ch01_ep5", "ch01_ep7", "ch01_ep8"})
 
 
 @dataclass(frozen=True)
@@ -34,10 +36,11 @@ def next_bond_event(mentor_id, available_events, completed_events):
 def bond_invite(event_id, episode_id, episode_ids):
     """O próprio evento, se este episódio já pode fazer o convite; senão None.
 
-    `episode_ids` traz os episódios na ordem da história. Evento sem data marcada não convida.
+    `episode_ids` traz os episódios na ordem da história. Evento sem data marcada não convida,
+    e episódio que termina de dia também não.
     """
     first_episode_id = BOND_INVITE_EPISODES.get(event_id)
-    if first_episode_id is None or episode_id not in episode_ids:
+    if first_episode_id is None or episode_id not in episode_ids or episode_id in DAYTIME_EPISODES:
         return None
     order = list(episode_ids)
     return event_id if order.index(episode_id) >= order.index(first_episode_id) else None

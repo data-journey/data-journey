@@ -21,7 +21,7 @@
 
 ### RESPONDER · Quarenta mil
 1. **"Eu quebrei. Onde foi que eu quebrei?"**
-   - narrator "Já tô rolando a tela. Nove linhas. Rolo de novo, como se pudesse aparecer uma décima com a culpa."
+   - narrator "Já tô rolando a tela. Seis linhas. Rolo de novo, como se pudesse aparecer uma sétima com a culpa."
    - yara (neutral) "Tira a mão do teclado. Lê primeiro."
 2. **"A função funcionou ontem com vocês duas olhando."**
    - lia (neutral) "Funcionou. Eu chorei de pimenta e tudo."

@@ -16,6 +16,7 @@ from process_assets import (
     MODE_BACKGROUND,
     MODE_MANGA_PANEL,
     MODE_SPRITE,
+    clean_green_fringe,
     encode_png_rgba,
     process_asset,
     remove_chroma_green,
@@ -56,6 +57,18 @@ class TestProcessAssets(unittest.TestCase):
         self.assertEqual((decoded.width, decoded.height), (4, 3))
         self.assertEqual(_get_pixel(decoded, 0, 0), INK_DARK)
         self.assertEqual(_get_pixel(decoded, 2, 1), SKIN_TONE)
+
+    def test_clean_green_fringe_only_touches_the_edge(self):
+        dark_green = (20, 60, 25, 255)
+        image = _make_solid_image(12, 12, dark_green)
+        _set_pixel(image, 0, 0, (0, 0, 0, 0))
+        _set_pixel(image, 1, 0, SKIN_TONE)
+
+        cleaned = clean_green_fringe(image)
+
+        self.assertEqual(_get_pixel(cleaned, 0, 1), (20, 25, 25, 255))
+        self.assertEqual(_get_pixel(cleaned, 1, 0), SKIN_TONE)
+        self.assertEqual(_get_pixel(cleaned, 6, 6), dark_green)
 
     def test_remove_chroma_green_clears_border_interior_pocket_and_despills_halo(self):
         image = _make_solid_image(12, 12, CHROMA_GREEN)
