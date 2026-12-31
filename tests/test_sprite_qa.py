@@ -17,11 +17,16 @@ from verify_sprite_consistency import (
 CHAR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game", "images", "characters"))
 
 
-## Expressões usadas pelo roteiro (game/images/placeholders.rpy)
+## Expressões disponíveis em game/images/characters/ (validadas contra o neutral de cada personagem)
 SPRITE_SET = {
-    "yara": ("smug", "blush", "shock", "explaining", "happy"),
-    "lia": ("excited", "grin", "panic", "explaining"),
+    "yara": ("smug", "blush", "shock", "explaining", "happy", "sad"),
+    "lia": ("excited", "grin", "panic", "explaining", "blush", "sad"),
+    "dalva": ("grin", "stern", "quiet"),
+    "iris": ("explaining", "happy", "panic", "blush", "sad"),
+    "maya": ("explaining", "happy", "shock", "blush", "sad"),
 }
+
+SINGLE_POSE_SPRITES = ("visitor_back.png",)
 
 
 class CharacterPoseQa:
@@ -48,6 +53,30 @@ class TestYaraPoses(CharacterPoseQa, unittest.TestCase):
 
 class TestLiaPoses(CharacterPoseQa, unittest.TestCase):
     character = "lia"
+
+
+class TestDalvaPoses(CharacterPoseQa, unittest.TestCase):
+    character = "dalva"
+
+
+class TestIrisPoses(CharacterPoseQa, unittest.TestCase):
+    character = "iris"
+
+
+class TestMayaPoses(CharacterPoseQa, unittest.TestCase):
+    character = "maya"
+
+
+class TestSingleSprites(unittest.TestCase):
+    def test_standalone_sprites_have_valid_alpha_and_zero_chroma(self):
+        for filename in SINGLE_POSE_SPRITES:
+            path = os.path.join(CHAR_DIR, filename)
+            with self.subTest(sprite=filename):
+                if not os.path.exists(path):
+                    self.skipTest(f"{filename} not present.")
+                report = evaluate_sprite_consistency(path, path, mode=MODE_POSE)
+                self.assertTrue(report.passed, report.summary)
+                self.assertEqual(report.chroma_residue_pixels, 0)
 
 
 class TestSpriteConsistencyQa(unittest.TestCase):
