@@ -8,4 +8,4 @@ Regras deste arquivo: validadas por `tools/openspec_check.py` (critério marcado
 ## Critérios de saída
 - [x] Caminho do boneco e 1 café por manhã — evidência: `tests/test_city_map.py`
 - [x] Manhã com as duas visitas e manhã direto ao trabalho, no jogo — evidência: `game/chapters/ch01_cafe.rpy`
-- [ ] Aprovação do criador — evidência:
+- [x] Aprovação do criador — evidência: jogou o mapa andável e mandou pôr no jogo, 2026-12-31 (`openspec/changes/add-city-map/tasks.md`, 2.3)

@@ -741,6 +741,15 @@ translate japanese strings:
     old "Já fui hoje"
     new "今日はもう行った"
 
+    old "Enter: refazer desafios"
+    new "Enter：チャレンジをやり直す"
+
+    old "Enter: falar com a Dalva"
+    new "Enter：ダルヴァと話す"
+
+    old "Setas, WASD ou clique: andar"
+    new "矢印キー・WASD・クリックで移動"
+
     old "Voltar ao mapa"
     new "地図に戻る"
 

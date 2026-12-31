@@ -230,8 +230,9 @@ label dj_snapshots:
         dj_shoot_screen("90_onde_parei", "dj_recap")
         available_bond_events = []
         dj_episode_id = EPISODE_CH00
-    scene bg city_map
-    $ dj_shoot_screen("88_mapa", "dj_city_map", day_episode_id="ch01_ep3", here="cafe", visited=("cafe",))
+    python:
+        for dj_map_scene, dj_map_start in (("street", (1058, 700)), ("home", (1200, 540)), ("cafe", (840, 660)), ("studio", (960, 700))):
+            dj_shoot_screen("88_mapa_" + dj_map_scene, "dj_walk_world", day_episode_id="ch01_ep3", scene_id=dj_map_scene, start=dj_map_start, facing=3, visited=("cafe",) if dj_map_scene == "street" else (), people=DJ_WALK_PEOPLE.get(dj_map_scene, ()))
     scene bg player_bedroom
     $ dj_shoot_screen("89_casa", "dj_home")
     scene bg pixelneko_data_room
