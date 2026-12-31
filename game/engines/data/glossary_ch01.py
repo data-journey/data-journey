@@ -20,9 +20,11 @@ from engines.data.glossary_model import (
     NOTE_COMPARISON,
     NOTE_DICT,
     NOTE_F_STRING,
+    NOTE_FUNCTION,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
     NOTE_READ_ERROR,
+    NOTE_SCOPE,
     NOTE_SLICE,
     NOTE_TEXT_METHODS,
     NOTE_TYPES_INT,
@@ -1628,6 +1630,279 @@ LIST_OF_DICTS_ENTRY = GlossaryEntry(
 )
 
 
+FUNCTION_ENTRY = GlossaryEntry(
+    note_id=NOTE_FUNCTION,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Função e return",
+        en="Functions and return",
+        ja="関数と return",
+    ),
+    summary=line(
+        pt_br=(
+            "Uma função é código com nome: você ensina uma vez e chama quantas vezes quiser. O que ela recebe vai "
+            "entre parênteses, e o `return` devolve o resultado."
+        ),
+        en=(
+            "A function is code with a name: you teach it once and call it as often as you like. What it takes "
+            "goes in the parentheses, and `return` gives the result back."
+        ),
+        ja=(
+            "関数は、名前のついたコード。一度教えれば、何度でも呼べる。受け取るものはかっこの中、"
+            "結果は `return` で返す。"
+        ),
+    ),
+    key_syntax="def <name>(<input>):\n    <code>\n    return <result>\n\n<variable> = <name>(<value>)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p49_function",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Nove cópias",
+                en="Nine Copies",
+                ja="コピー9個",
+            ),
+            caption=line(
+                pt_br=(
+                    "Copiar e colar cria nove filhos iguais! Um dia a regra muda, você conserta oito, e o nono "
+                    "adoece sozinho!"
+                ),
+                en=(
+                    "Copy and paste makes nine identical kids! One day the rule changes, you fix eight, and the "
+                    "ninth gets sick alone!"
+                ),
+                ja="コピペは、そっくりな子が9人！ルールが変わって8人直しても、9人目がひとりで病気になる！",
+            ),
+            alt=line(
+                pt_br=(
+                    "Nove máquinas iguais em fila; uma delas esconde uma engrenagem vermelha errada, e a gatinha "
+                    "se assusta."
+                ),
+                en="Nine identical machines stand in a row; one hides a wrong red gear, and the kitten is startled.",
+                ja="同じ機械が9台並び、1台にまちがった赤い歯車がかくれていて、子ネコがびっくりしている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p50_function",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Ensina uma vez",
+                en="Teach It Once",
+                ja="一度だけ教える",
+            ),
+            caption=line(
+                pt_br=(
+                    "`def feed(cats):` cria a função: o nome é `feed`, e `cats` é o que ela recebe! O que é dela "
+                    "vai recuado, embaixo!"
+                ),
+                en=(
+                    "`def feed(cats):` creates the function: its name is `feed`, and `cats` is what it takes! Its "
+                    "code goes below, indented!"
+                ),
+                ja="`def feed(cats):` で関数ができる。名前は `feed`、受け取るのは `cats`！中身は下に字下げして書く！",
+            ),
+            alt=line(
+                pt_br=(
+                    "A gatinha monta uma única máquina, com um funil de entrada em cima, um botão e uma saída "
+                    "embaixo."
+                ),
+                en=(
+                    "The kitten builds a single machine with one hopper on top, one button and one exit chute at "
+                    "the bottom."
+                ),
+                ja="子ネコが機械を1台だけ組み立てる。上に入り口、ボタンが1つ、下に出口。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p51_function",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Chama pelo nome",
+                en="Call It by Name",
+                ja="名前で呼ぶ",
+            ),
+            caption=line(
+                pt_br=(
+                    "`feed(cats)` põe a máquina pra trabalhar! Troca o que entra, e a receita continua a mesma! "
+                    "Curou uma, curou todas!"
+                ),
+                en=(
+                    "`feed(cats)` puts the machine to work! Change what goes in and the recipe stays the same! Fix "
+                    "it once, fixed for all!"
+                ),
+                ja="`feed(cats)` で機械が動く！入れるものを変えても、作り方は同じ！1つ直せば、全部直る！",
+            ),
+            alt=line(
+                pt_br="Cestos passam um de cada vez pela mesma máquina, e a gatinha aperta o botão.",
+                en="Baskets go one by one through the same machine while the kitten presses the button.",
+                ja="かごが1つずつ同じ機械を通り、子ネコがボタンを押している。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p52_function",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="Devolver não é gritar",
+                en="Returning Isn't Shouting",
+                ja="返すのと叫ぶのはちがう",
+            ),
+            caption=line(
+                pt_br=(
+                    "`return` põe o resultado na sua mão e encerra a função! `print` só grita o número: quem "
+                    "chamou fica com `None`!"
+                ),
+                en=(
+                    "`return` puts the result in your hand and ends the function! `print` only shouts it: the "
+                    "caller is left with `None`!"
+                ),
+                ja="`return` は結果を手に渡して、関数を終える！`print` は叫ぶだけ。呼んだ人に残るのは `None`！",
+            ),
+            alt=line(
+                pt_br=(
+                    "O resultado desliza da saída da máquina para as patas da gatinha; ao lado, um megafone fica "
+                    "desligado da tomada."
+                ),
+                en=(
+                    "The result slides out of the machine's chute into the kitten's paws; beside it, a megaphone "
+                    "is left unplugged."
+                ),
+                ja="結果が機械の出口から子ネコの手にすべり落ちる。横のメガホンはコンセントが抜けている。",
+            ),
+        ),
+    ),
+)
+
+
+SCOPE_ENTRY = GlossaryEntry(
+    note_id=NOTE_SCOPE,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Escopo",
+        en="Scope",
+        ja="スコープ",
+    ),
+    summary=line(
+        pt_br=(
+            "O que nasce dentro da função só existe lá dentro, enquanto ela roda. Do lado de fora, guarde em uma "
+            "variável o que o `return` entrega."
+        ),
+        en=(
+            "What is born inside a function only exists in there, while it runs. On the outside, store in a "
+            "variable what `return` hands over."
+        ),
+        ja="関数の中で生まれたものは、動いている間、その中にだけある。外では、`return` が渡すものを変数に入れる。",
+    ),
+    key_syntax="def <name>():\n    <inside> = <value>\n    return <inside>\n\n<outside> = <name>()",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch01_p53_scope",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Porta fechada",
+                en="Closed Door",
+                ja="閉じたドア",
+            ),
+            caption=line(
+                pt_br=(
+                    "O que nasce na função fica na função! Igual pia de copa: lá dentro é um drama, e aqui fora "
+                    "ninguém sabe da louça!"
+                ),
+                en=(
+                    "What's born in the function stays in the function! Like a kitchen sink: drama inside, and "
+                    "nobody outside knows!"
+                ),
+                ja="関数で生まれたものは関数の中！給湯室の流しと同じ。中は大さわぎ、外はだれも知らない！",
+            ),
+            alt=line(
+                pt_br="Numa cozinha minúscula de porta fechada, a gatinha lava uma montanha de louça.",
+                en="Inside a tiny kitchen with the door closed, the kitten washes a mountain of dishes.",
+                ja="ドアの閉まった小さなキッチンで、子ネコが山のような皿を洗っている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p54_scope",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Aqui fora não tem",
+                en="Not Out Here",
+                ja="外にはない",
+            ),
+            caption=line(
+                pt_br=(
+                    "Pedir `dishes` do lado de fora dá `NameError`! Não sumiu: esse nome nunca existiu deste lado "
+                    "da porta!"
+                ),
+                en=(
+                    "Asking for `dishes` on the outside gives `NameError`! It isn't lost: that name never existed "
+                    "on this side of the door!"
+                ),
+                ja="外で `dishes` を呼ぶと `NameError`！消えたんじゃない。ドアのこっち側には、最初からない名前なの！",
+            ),
+            alt=line(
+                pt_br=(
+                    "Do lado de fora, outra gatinha procura um prato e só encontra a porta fechada, com um ponto "
+                    "de interrogação."
+                ),
+                en="Outside, another kitten looks for a dish and finds only the closed door, with a question mark.",
+                ja="外では別の子ネコが皿を探しているが、閉じたドアと「？」しかない。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p55_scope",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="A janelinha",
+                en="The Little Hatch",
+                ja="小さな窓",
+            ),
+            caption=line(
+                pt_br="Só o `return` abre a janelinha! Ele passa o valor pra fora. O nome de dentro fica lá dentro!",
+                en="Only `return` opens the hatch! It passes the value outside. The inside name stays inside!",
+                ja="小さな窓を開けるのは `return` だけ！値を外に渡す。中の名前は、中に残るの！",
+            ),
+            alt=line(
+                pt_br="Uma janelinha se abre na porta da cozinha, e uma pata entrega um prato limpo.",
+                en="A serving hatch opens in the kitchen door and a paw passes out one clean dish.",
+                ja="キッチンのドアの小窓が開き、手がきれいな皿を1枚差し出している。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch01_p56_scope",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="O seu pote",
+                en="Your Own Jar",
+                ja="自分の入れ物",
+            ),
+            caption=line(
+                pt_br=(
+                    "`clean = wash()` guarda o que saiu num pote seu! Dentro e fora, use dois nomes, e você nunca "
+                    "confunde as salas!"
+                ),
+                en=(
+                    "`clean = wash()` keeps what came out in a jar of yours! Two names, inside and outside, and "
+                    "you never mix up the rooms!"
+                ),
+                ja="`clean = wash()` で、出てきたものを自分の入れ物に！中と外で名前を分ければ、部屋をまちがえない！",
+            ),
+            alt=line(
+                pt_br="A gatinha de fora põe o prato num pote com uma etiqueta em branco e vai embora contente.",
+                en="The kitten outside puts the dish in a jar with a blank tag and walks away happy.",
+                ja="外の子ネコが、白いラベルの入れ物に皿を入れて、うれしそうに持っていく。",
+            ),
+        ),
+    ),
+)
+
+
 CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     VARIABLE_TEXT_ENTRY,
     F_STRING_ENTRY,
@@ -1641,4 +1916,6 @@ CH01_ENTRIES: tuple[GlossaryEntry, ...] = (
     APPEND_ENTRY,
     DICT_ENTRY,
     LIST_OF_DICTS_ENTRY,
+    FUNCTION_ENTRY,
+    SCOPE_ENTRY,
 )

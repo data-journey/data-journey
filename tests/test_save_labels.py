@@ -13,6 +13,9 @@ if str(GAME_DIR) not in sys.path:
 from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
 from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
+from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
+from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
@@ -23,6 +26,7 @@ from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
+from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.data.glossary_ch00 import CH00_ENTRIES
 from engines.data.glossary_model import (
@@ -32,11 +36,14 @@ from engines.data.glossary_model import (
     NOTE_COMPARISON,
     NOTE_DICT,
     NOTE_F_STRING,
+    NOTE_FUNCTION,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
     NOTE_LOOP_ACCUMULATOR,
     NOTE_READ_ERROR,
+    NOTE_SCOPE,
     NOTE_SLICE,
+    NOTE_TESTING,
     NOTE_TEXT_METHODS,
     NOTE_TYPES_INT,
     NOTE_VARIABLE_TEXT,
@@ -74,6 +81,9 @@ class TestSaveLabels(unittest.TestCase):
             "ch01_ep5": (NOTE_LIST_INDEX, CHALLENGE_ID_CHAMPION, NOTE_SLICE, CHALLENGE_ID_PODIUM),
             "ch01_ep6": (NOTE_LOOP_ACCUMULATOR, CHALLENGE_ID_HOURLY_TOTAL, NOTE_APPEND, CHALLENGE_ID_PARTY_LIST),
             "ch01_ep7": (NOTE_DICT, CHALLENGE_ID_PLAYER_CARD, NOTE_LIST_OF_DICTS, CHALLENGE_ID_PLAYER_STACK),
+            "ch01_ep8": (NOTE_FUNCTION, CHALLENGE_ID_FIRST_FUNCTION, NOTE_SCOPE, CHALLENGE_ID_FUNCTION_RESULT),
+            # O desafio de fechamento não tem conceito novo, por isso não tem nota antes.
+            "ch01_ep9": (NOTE_TESTING, CHALLENGE_ID_FIRST_ASSERT, CHALLENGE_ID_WEEKLY_REPORT),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

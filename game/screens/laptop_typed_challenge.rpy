@@ -4,13 +4,16 @@
 ## Spec: openspec/changes/add-typed-editor-prototype/proposal.md
 
 init python:
+    from engines.challenges.shared.named_function_engine import NamedFunctionSession
     from engines.core.typed_output import first_error, shown_actual, shown_expected
     from engines.screenplay.python_errors import describe_error
 
 
-    def dj_bind_player_name(session, name):
-        """O teste e os blocos usam o nome do crachá."""
+    def dj_bind_names(session, name, function_name):
+        """O teste e os blocos usam o nome do crachá e, do 1.8 em diante, o da função que ele batizou."""
         session.set_player_name(name)
+        if isinstance(session, NamedFunctionSession):
+            session.set_function_name(function_name)
         return session
 
     def describe_first_error(rows, is_stale, language):
@@ -27,7 +30,7 @@ screen laptop_typed_challenge(challenge_id, is_replay=False):
     modal True
     zorder DJ_ZORDER_LAPTOP_CHALLENGE
 
-    default session = dj_bind_player_name(resume_or_create_session(None if dj_training_active else dj_active_session, challenge_id, is_replay), player_name)
+    default session = dj_bind_names(resume_or_create_session(None if dj_training_active else dj_active_session, challenge_id, is_replay), player_name, ch01_function_name)
 
     $ active_lang = get_active_language()
     on "show" action If(should_open_mission(challenge_id), true=Show("dj_mission_card", session=session, active_lang=active_lang))

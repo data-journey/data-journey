@@ -13,8 +13,8 @@ from engines.core.contracts import STATUS_FAIL, STATUS_PASS, ChallengeResult, Re
 from engines.python_runner.errors import RunError
 from engines.python_runner.runner import RunOutcome
 
-# Fits the longest whole line of the chapter: `active = recent_login and has_played`.
-MAX_PIECE_CHARS = 40
+# Fits the longest line of the chapter with its indentation typed as spaces: the clean name of 1.9 (41).
+MAX_PIECE_CHARS = 48
 SPACE_MARK = "·"
 # One level of indentation, the way Python and the Notebook write it.
 INDENT = " " * 4

@@ -59,6 +59,9 @@ default ch01_first_print = ""
 ## Como ele contou ao CEO o número errado no 1.3 (constantes CH01_BAD_NEWS_* em game/chapters/ch01_ep3.rpy); 1.9 e 4.5 lembram
 default ch01_bad_news = ""
 
+## O nome que ele deu à primeira função no 1.8 (constantes CH01_FUNCTION_* em game/chapters/ch01_ep8.rpy); 1.9, 2.1 e 7.7 lembram
+default ch01_function_name = ""
+
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
 

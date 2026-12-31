@@ -143,6 +143,18 @@ image cg ch01_clothesline = dj_asset(
     ),
 )
 
+## A arte definitiva traz a Yara segurando a porta: nenhum sprite entra por cima.
+image cg ch01_elevator_door = dj_asset(
+    "images/cg/ch01_elevator_door.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_INK),
+        (560, 0), Solid(DJ_PAPER_BORDER, xsize=800, ysize=1080),
+        (900, 0), Solid(DJ_INK, xsize=8, ysize=1080),
+        (120, 120), Text("CG PLACEHOLDER • A PORTA DO ELEVADOR", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+    ),
+)
+
 ## A luz do lobby apagada: cobre o cenário e as personagens, nunca a caixa de texto.
 image lights_out = Transform(Solid(DJ_INK), alpha=0.88)
 
@@ -1254,5 +1266,93 @@ image manga ch01_p48_list_of_dicts = dj_asset(
         (12, 12), Solid(DJ_PAPER),
         (60, 60), Text("GUIA MANGÁ • LISTA DE DICIONÁRIOS 4/4: LADO A LADO", size=38, color=DJ_INK, xsize=1140, substitute=False),
         (60, 180), Text('Mia_01, Mia_02, Mia_03', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p49_function = dj_asset(
+    "images/manga_panels/ch01_p49_function.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FUNÇÃO E RETURN 1/4: NOVE CÓPIAS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('feed × 9', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p50_function = dj_asset(
+    "images/manga_panels/ch01_p50_function.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FUNÇÃO E RETURN 2/4: ENSINA UMA VEZ", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('def feed(cats):', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p51_function = dj_asset(
+    "images/manga_panels/ch01_p51_function.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FUNÇÃO E RETURN 3/4: CHAMA PELO NOME", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('feed(cats)', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p52_function = dj_asset(
+    "images/manga_panels/ch01_p52_function.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • FUNÇÃO E RETURN 4/4: DEVOLVER NÃO É GRITAR", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('return / print', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p53_scope = dj_asset(
+    "images/manga_panels/ch01_p53_scope.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • ESCOPO 1/4: PORTA FECHADA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('dishes', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p54_scope = dj_asset(
+    "images/manga_panels/ch01_p54_scope.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • ESCOPO 2/4: AQUI FORA NÃO TEM", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('NameError: dishes', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p55_scope = dj_asset(
+    "images/manga_panels/ch01_p55_scope.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • ESCOPO 3/4: A JANELINHA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('return', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch01_p56_scope = dj_asset(
+    "images/manga_panels/ch01_p56_scope.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • ESCOPO 4/4: O SEU POTE", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('clean = wash()', size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )

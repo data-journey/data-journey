@@ -819,6 +819,12 @@ translate english strings:
     old "Terraço"
     new "Rooftop"
 
+    old "Antes que a sexta comece de verdade"
+    new "Before Friday Really Starts"
+
+    old "Sexta, depois"
+    new "Friday, Afterwards"
+
     old "Papel, nuvem e pão"
     new "Paper, clouds and bread"
 

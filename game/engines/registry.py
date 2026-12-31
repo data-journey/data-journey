@@ -18,9 +18,18 @@ from engines.challenges.champion.session import ChampionSession
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
 from engines.challenges.clean_name.engine import CleanNameEngine
 from engines.challenges.clean_name.session import CleanNameSession
+from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
+from engines.challenges.first_assert.engine import FirstAssertEngine
+from engines.challenges.first_assert.session import FirstAssertSession
+from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
+from engines.challenges.first_function.engine import FirstFunctionEngine
+from engines.challenges.first_function.session import FirstFunctionSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
+from engines.challenges.function_result.engine import FunctionResultEngine
+from engines.challenges.function_result.session import FunctionResultSession
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.goal_check.engine import GoalCheckEngine
 from engines.challenges.goal_check.session import GoalCheckSession
@@ -59,6 +68,9 @@ from engines.challenges.training_extras.event_filter import (
     build_extra_event_filter_engine,
 )
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
+from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
+from engines.challenges.weekly_report.engine import WeeklyReportEngine
+from engines.challenges.weekly_report.session import WeeklyReportSession
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.challenges.welcome_message.engine import WelcomeMessageEngine
 from engines.challenges.welcome_message.session import WelcomeMessageSession
@@ -106,6 +118,10 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_PARTY_LIST: PartyListSession,
     CHALLENGE_ID_PLAYER_CARD: PlayerCardSession,
     CHALLENGE_ID_PLAYER_STACK: PlayerStackSession,
+    CHALLENGE_ID_FIRST_FUNCTION: FirstFunctionSession,
+    CHALLENGE_ID_FUNCTION_RESULT: FunctionResultSession,
+    CHALLENGE_ID_FIRST_ASSERT: FirstAssertSession,
+    CHALLENGE_ID_WEEKLY_REPORT: WeeklyReportSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -131,6 +147,10 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(PartyListEngine())
     registry.register(PlayerCardEngine())
     registry.register(PlayerStackEngine())
+    registry.register(FirstFunctionEngine())
+    registry.register(FunctionResultEngine())
+    registry.register(FirstAssertEngine())
+    registry.register(WeeklyReportEngine())
     return registry
 
 
