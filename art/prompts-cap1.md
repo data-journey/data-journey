@@ -2,17 +2,18 @@
 
 **Para:** o agente que gera as imagens. **Pedido do criador:** 2026-12-30.
 
-Os sprites da Yara, da Lia e da Dalva já estão no jogo. O que ainda aparece como quadro liso com texto são 9 cenários, 2 ilustrações e 56 painéis do Guia Mangá (14 folhas de 4 quadros).
+Os sprites da Yara, da Lia e da Dalva já estão no jogo. O que ainda aparece como quadro liso com texto são 9 cenários, 2 ilustrações, 56 painéis do Guia Mangá (14 folhas de 4 quadros) e os ícones do chat (1 folha).
 
-**Andamento (2026-12-30):** `0/9` cenários · `0/2` ilustrações · `0/14` folhas do Guia Mangá (`0/56` quadros) gerados.
+**Andamento (2026-12-31):** `8/9` cenários · `2/2` ilustrações · `1/1` folha de ícones do chat (`8/8` avatares) · `0/14` folhas do Guia Mangá (`0/56` quadros) gerados.
 
 **Os nomes de arquivo daqui são os que o jogo carrega.** Se outro documento usar um nome diferente (`pixelneko_terrace`, `ch01_cg1`, `ch01_p1_variable`), vale o daqui. Com o arquivo no lugar certo, a arte aparece sozinha.
 
 ## Ordem
 
-1. Cenários, de cima para baixo na tabela.
+1. Cenários, de cima para baixo na tabela: **comece pela sala de reunião e pela copa**, que o criador já viu vazias; as outras seguem a ordem em que o jogador as encontra.
 2. As 2 ilustrações.
-3. As folhas do Guia Mangá, na ordem dos episódios.
+3. A folha de ícones do chat.
+4. As folhas do Guia Mangá, na ordem dos episódios.
 
 O fundo do mapa (`city_map`) não está aqui: ele vai virar o mapa 8-bit de `art/prompts-8bit.md`.
 
@@ -20,6 +21,7 @@ O fundo do mapa (`city_map`) não está aqui: ele vai virar o mapa 8-bit de `art
 
 - **Cenário:** núcleo + estilo de cenário + prompt da imagem + negativo de cenário.
 - **Ilustração:** núcleo + estilo de ilustração + prompt da imagem + negativo de ilustração, com as referências anexadas.
+- **Ícones do chat:** núcleo + prompt da folha + negativo de ícone.
 - **Guia Mangá:** núcleo + estilo do Guia + prompt da folha + negativo do Guia.
 - Se a ferramenta não tiver campo negativo, escreva `Avoid:` e cole o negativo no fim.
 
@@ -35,15 +37,15 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | Lugar | Onde aparece | Referência para anexar | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| `pixelneko_lobby_blank_night.png` | Lobby à noite | 1.6 e 1.9 | `game/images/backgrounds/pixelneko_lobby.png` | Falta |
-| `pixelneko_rooftop.png` | Terraço | 1.7 e 1.9 | nenhuma | Falta |
-| `pixelneko_break_room.png` | Copa | 1.4, 1.8 e Bond da Lia | nenhuma | Falta |
-| `pixelneko_corridor.png` | Corredor de vidro | 1.1, 1.3, 1.5 e 1.8 | `game/images/backgrounds/pixelneko_data_room.png` | Falta |
-| `pixelneko_meeting_room.png` | Sala de reunião | 1.3 e 1.9 | nenhuma | Falta |
-| `corner_bakery.png` | Padaria da esquina | as manhãs do café e 1.7 | nenhuma | Falta |
-| `pixelneko_server_room.png` | Sala de servidores | 1.4, 1.8 e Bond da Yara | nenhuma | Falta |
+| `pixelneko_meeting_room.png` | Sala de reunião | 1.3 e 1.9 | `game/images/backgrounds/pixelneko_data_room.png` | **Gerado** (2026-12-31) |
+| `pixelneko_break_room.png` | Copa | 1.4, 1.8 e Bond da Lia | `game/images/backgrounds/pixelneko_data_room.png` | **Gerado** (2026-12-31) |
+| `pixelneko_corridor.png` | Corredor de vidro | 1.1, 1.3, 1.5 e 1.8 | `game/images/backgrounds/pixelneko_data_room.png` | **Gerado** (2026-12-31) |
+| `corner_bakery.png` | Padaria da esquina | as manhãs do café e 1.7 | nenhuma | **Gerado** (2026-12-31) |
+| `player_bedroom.png` | Quarto do protagonista, de dia | manhãs, antes do mapa | nenhuma | **Gerado** (2026-12-31) |
+| `pixelneko_server_room.png` | Sala de servidores | 1.4, 1.8 e Bond da Yara | nenhuma | **Gerado** (2026-12-31) |
+| `pixelneko_lobby_blank_night.png` | Lobby à noite | 1.6 e 1.9 | `game/images/backgrounds/pixelneko_lobby.png` | **Gerado** (2026-12-31) |
 | `pixelneko_stairwell.png` | Escada de emergência | 1.6 e 1.7 | nenhuma | Falta |
-| `player_bedroom.png` | Quarto do protagonista, de dia | manhãs, antes do mapa | nenhuma | Falta |
+| `pixelneko_rooftop.png` | Terraço | 1.7 e 1.9 | nenhuma | **Gerado** (2026-12-31) |
 
 ### Estilo de cenário
 
@@ -66,7 +68,7 @@ Rooftop terrace of a small office building on a windy morning, wide shot, obliqu
 ### Copa · `pixelneko_break_room.png`
 
 ```text
-Narrow office kitchen at the end of the afternoon, eye level, oblique perspective. A silver espresso machine treated like the star of the room on the counter, shelves with colourful mugs, low cupboards, a microwave, a snack vending machine with a blank glowing panel, a small round table with two stools, free floor in front of the cupboards. Warm late light from one side window, homely and slightly messy. No people.
+Narrow office kitchen of a small game startup at the end of the afternoon, eye level, oblique two-point perspective, same building and same art style as the attached data room. A long counter with free space, low and strong enough to sit on, holding a silver espresso machine treated like the star of the room and a microwave. A sink with a separate filtered-water tap and a few unwashed mugs. A tall fridge at the side. Shelves with colourful mugs, low cupboards. A snack vending machine with a blank glowing panel. A small round table with two stools. An open doorway towards the office. Warm late light from one side window, homely and slightly messy. Free space on the left and right for standing characters. No food on the table. No people.
 ```
 
 ### Corredor de vidro · `pixelneko_corridor.png`
@@ -78,7 +80,7 @@ Office corridor in the morning beside the glass wall of a data team room, eye le
 ### Sala de reunião · `pixelneko_meeting_room.png`
 
 ```text
-Small startup meeting room late in the morning, wide shot from one corner, oblique perspective. A long wooden table with six mismatched chairs, a round loudspeaker alone in the very centre of the table, a wall screen switched off, a white board with faint wiped marks, a glass wall towards the corridor, soft carpet with enough free floor to sit on. Bright neutral daylight, slightly tense mood, as if somebody is about to speak. Free space in the foreground. No people.
+Small startup meeting room, wide shot from one corner, oblique two-point perspective, same building and same art style as the attached data room. A long wooden table with exactly six mismatched chairs, no two alike. Alone in the very centre of the table sits a small round conference loudspeaker with one single button and one tiny green light, clearly visible: it is the "person" everyone in this scene talks to. A wall screen switched off, a white board with faint wiped marks, a glass wall and a door towards the corridor, soft carpet with free floor beside the table. The area under the table is visible, big enough to hide two people. Bright neutral daylight that works for both morning and afternoon, slightly tense mood, as if somebody is about to speak. Free space on the left and right for standing characters. No party decorations. No people.
 ```
 
 ### Padaria da esquina · `corner_bakery.png`
@@ -117,8 +119,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG. Referências: `to
 
 | Arquivo final | Cena | Situação |
 | :-- | :-- | :-- |
-| `ch01_clothesline.png` | O varal das fichas | Falta |
-| `ch01_elevator_door.png` | A porta do elevador | Falta |
+| `ch01_clothesline.png` | O varal das fichas | **Gerado** (2026-12-31) |
+| `ch01_elevator_door.png` | A porta do elevador | **Gerado** (2026-12-31) |
 
 ### Estilo de ilustração
 
@@ -142,6 +144,24 @@ Office lobby at dusk, medium shot from inside an elevator looking out. Yara (adu
 
 ```text
 text, letters, words, numbers, logo, brand, watermark, signature, photorealistic, 3d render, blurry, lowres, muddy colors, bad anatomy, bad hands, extra fingers, extra limbs, child, teenager, school uniform, revealing clothes, cleavage, suggestive pose, kissing, face of the man, duplicated character
+```
+
+## Ícones do chat
+
+Hoje cada pessoa do chat aparece como uma letra num quadrado. Pasta final: `game/images/avatars/`. Tamanho final: 256x256, PNG, um arquivo por ícone.
+
+Uma folha 4x2, para cortar em 8. O Capítulo 1 usa 4 (Yara, Lia, Bento e Dora); os outros entram nos próximos capítulos. Bento, Dora e Zeca não têm rosto no jogo, por isso todo ícone é um objeto.
+
+Arquivos, na ordem: `avatar_visitor.png`, `avatar_yara.png`, `avatar_lia.png`, `avatar_iris.png`, `avatar_maya.png`, `avatar_bento.png`, `avatar_dora.png`, `avatar_zeca.png` · **Situação:** **Gerado** (2026-12-31, folha original em `art/raw/avatars/avatars_sheet.png` e 8 ícones `256x256` em `game/images/avatars/`)
+
+```text
+A sheet of eight round chat icons in two rows of four, equal size, evenly spaced, one object each, no people and no faces: 1 a blank visitor badge on a cord, 2 matte-black over-ear headphones, 3 a cat sticker peeling off a laptop lid, 4 a closed cardboard box with a blank label, 5 a folded umbrella, 6 a coffee mug with a small toy rocket in it, 7 a stopwatch wrapped in a ribbon, 8 a caramel pudding wearing tiny sunglasses. Each icon has its own flat background: grey, navy, pink, gold, pale cyan, cream, soft pink, dark navy. Thick clean outline, readable at 48 pixels.
+```
+
+### Negativo de ícone
+
+```text
+text, letters, numbers, logo, brand, watermark, signature, people, faces, hands, photorealistic, 3d render, blurry, lowres, tiny details, uneven grid, more than eight icons
 ```
 
 ## Guia Mangá
@@ -294,7 +314,7 @@ text, letters, words, numbers, logo, brand, watermark, signature, photorealistic
 ## Antes de entregar
 
 - Conferir mãos, número de pessoas e letras falsas em telas, placas e papéis. Corrigir por edição local.
-- Salvar o original em `art/raw/backgrounds/`, `art/raw/cg/` ou `art/raw/manga_panels/`, com o nome do arquivo final (folha do Guia: `sheet_<nome do primeiro quadro>.png`).
+- Salvar o original em `art/raw/backgrounds/`, `art/raw/cg/`, `art/raw/avatars/` ou `art/raw/manga_panels/`, com o nome do arquivo final (folha do Guia: `sheet_<nome do primeiro quadro>.png`).
 - Finalizar com `python tools/process_assets.py`: `--mode background` para cenário e ilustração. Para a folha, cortar em 4 e usar `--mode manga_panel`.
 - Não mudar código, `placeholders.rpy` nem os textos do jogo.
 - Registrar arquivo, ferramenta e data no `CREDITS.md`, no mesmo commit.

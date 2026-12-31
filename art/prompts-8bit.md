@@ -9,15 +9,15 @@ O mapa da cidade vai virar um mundo 8-bit visto de cima. O protagonista anda pel
 | # | Imagem | Referência para anexar | Salvar o original em | Situação |
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | Protagonista | `game/images/characters/visitor_back.png` | `art/raw/map/player_sheet.png` | **Gerado** (2026-12-30) |
-| 2 | Dalva | `tools/masters/dalva_master.jpg` | `art/raw/map/dalva_sheet.png` | Falta |
+| 2 | Dalva | `tools/masters/dalva_master.jpg` | `art/raw/map/dalva_sheet.png` | **Gerado** (2026-12-31) |
 | 3 | Rua | nenhuma | `art/raw/map/street.png` | **Gerado** (2026-12-30) |
-| 4 | Padaria por dentro | nenhuma | `art/raw/map/bakery_interior.png` | Falta |
+| 4 | Padaria por dentro | nenhuma | `art/raw/map/bakery_interior.png` | **Gerado** (2026-12-31) |
 | 5 | Yara | `tools/masters/yara_master.jpg` | `art/raw/map/yara_sheet.png` | Aguarda aprovação do protótipo |
 | 6 | Lia | `tools/masters/lia_master.jpg` | `art/raw/map/lia_sheet.png` | Aguarda aprovação do protótipo |
 | 7 | Íris | `tools/masters/iris_master.jpg` | `art/raw/map/iris_sheet.png` | Aguarda aprovação do protótipo |
 | 8 | Maya | `tools/masters/maya_master.jpg` | `art/raw/map/maya_sheet.png` | Aguarda aprovação do protótipo |
 
-**Gere de 1 a 4 e pare.** É o que o protótipo usa (**2/4 prontos:** faltam `#2 dalva_sheet.png` e `#4 bakery_interior.png`). As imagens de 5 a 8 esperam o criador aprovar o protótipo.
+**Gere de 1 a 4 e pare.** É o que o protótipo usa (**4/4 prontos!**). As imagens de 5 a 8 esperam o criador aprovar o protótipo.
 
 ## Como montar cada prompt
 
