@@ -69,7 +69,9 @@ Pedido do criador, aprovado em 2026-12-28, com o custo de arte e texto. Do Cap. 
 - **Trabalho:** segue a história. É o único lugar que faz o dia avançar.
 
 Regras:
-- O jogador clica no lugar, e o boneco faz o caminho sozinho. Com "Reduzir Movimento", ele aparece direto no destino. Tudo DEVE funcionar por teclado.
+- O mapa é 8-bit, visto de cima, e o boneco anda na rua e dentro da casa, da padaria e do estúdio (aprovado em 2026-12-31). O jogador anda com setas ou WASD, ou clica no lugar e o boneco faz o caminho sozinho. Porta abre ao pisar; mesa e balcão, com Enter, Espaço ou clique.
+- Os 3 lugares DEVEM ter atalho de 1 clique, para quem não quer andar. Com "Reduzir Movimento", o clique leva o boneco direto ao destino e ninguém se mexe sozinho. Tudo DEVE funcionar por teclado.
+- Toda porta, mesa e balcão DEVE ser alcançável de qualquer ponto de chegada (`tests/test_city_map.py`).
 - Casa e café são opcionais, e dá para visitar os dois no mesmo dia. Nenhum dos dois paga afinidade.
 - A Dalva joga Starlight e não entende de computador. O protagonista explica a ela o que aprendeu, com palavras simples. É amizade, sem romance. Não é o padeiro citado no 1.7.
 - Pista obrigatória nunca fica só no café.

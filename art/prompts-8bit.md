@@ -12,12 +12,14 @@ O mapa da cidade vai virar um mundo 8-bit visto de cima. O protagonista anda pel
 | 2 | Dalva | `tools/masters/dalva_master.jpg` | `art/raw/map/dalva_sheet.png` | **Gerado** (2026-12-31) |
 | 3 | Rua | nenhuma | `art/raw/map/street.png` | **Gerado** (2026-12-30) |
 | 4 | Padaria por dentro | nenhuma | `art/raw/map/bakery_interior.png` | **Gerado** (2026-12-31) |
-| 5 | Yara | `tools/masters/yara_master.jpg` | `art/raw/map/yara_sheet.png` | Aguarda aprovação do protótipo |
-| 6 | Lia | `tools/masters/lia_master.jpg` | `art/raw/map/lia_sheet.png` | Aguarda aprovação do protótipo |
-| 7 | Íris | `tools/masters/iris_master.jpg` | `art/raw/map/iris_sheet.png` | Aguarda aprovação do protótipo |
-| 8 | Maya | `tools/masters/maya_master.jpg` | `art/raw/map/maya_sheet.png` | Aguarda aprovação do protótipo |
+| 5 | Yara | `tools/masters/yara_master.jpg` | `art/raw/map/yara_sheet.png` | **Feito** no Pixgen (2026-12-31) |
+| 6 | Lia | `tools/masters/lia_master.jpg` | `art/raw/map/lia_sheet.png` | **Feito** no Pixgen (2026-12-31) |
+| 7 | Íris | `tools/masters/iris_master.jpg` | `art/raw/map/iris_sheet.png` | **Feito** no Pixgen (2026-12-31) |
+| 8 | Maya | `tools/masters/maya_master.jpg` | `art/raw/map/maya_sheet.png` | **Feito** no Pixgen (2026-12-31) |
+| 9 | Casa por dentro | `game/images/backgrounds/player_bedroom.png` | `art/raw/map/home_interior.png` | **Feito** por código (2026-12-31) |
+| 10 | Estúdio por dentro | `game/images/backgrounds/pixelneko_lobby.png` | `art/raw/map/studio_interior.png` | **Feito** por código (2026-12-31) |
 
-**Gere de 1 a 4 e pare.** É o que o protótipo usa (**4/4 prontos!**). As imagens de 5 a 8 esperam o criador aprovar o protótipo.
+**Nada a gerar.** As 10 imagens existem e já estão no jogo, em `game/images/map/`.
 
 ## Como montar cada prompt
 

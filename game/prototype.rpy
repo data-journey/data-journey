@@ -4,6 +4,8 @@
 label dj_prototypes:
     scene bg pixelneko_lobby
     menu:
+        "Mapa andável (as quatro no estúdio)":
+            jump dj_prototype_map
         "Episódio 1.1 inteiro (mapa, café e cenas)":
             jump dj_prototype_episode_1
         "Episódio 1.2 inteiro (nomes tortos e tela vermelha)":
@@ -22,6 +24,18 @@ label dj_prototypes:
             jump dj_prototype_episode_8
         "Episódio 1.9 inteiro (os 40 mil, o elevador e o dia zero)":
             jump dj_prototype_episode_9
+
+## Só o mapa, com as quatro passeando no estúdio para conferir os bonecos. Trabalho volta a este menu.
+define DJ_PROTOTYPE_STUDIO_PEOPLE = (
+    Person("yara", ((300, 580), (780, 580))),
+    Person("lia", ((1080, 480), (1500, 480), (1500, 580), (1080, 580))),
+    Person("iris", ((640, 880), (640, 680), (820, 680), (820, 880))),
+    Person("maya", ((1090, 880), (1300, 880), (1300, 680), (1090, 680))),
+)
+
+label dj_prototype_map:
+    call dj_run_city_morning("ch01_ep1", "ch01_cafe_monday", studio_people=DJ_PROTOTYPE_STUDIO_PEOPLE) from after_dj_prototype_map
+    jump dj_prototypes
 
 ## O 1.1 sem passar pelo Cap. 0: dá o crachá e as duas mentoras que o Cap. 0 daria.
 label dj_prototype_episode_1:
