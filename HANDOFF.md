@@ -1,12 +1,12 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2026-12-29 · **Branch:** `feat/cap1-ep7` · **Fase:** Vertical Slice; Capítulo 1 com 6 dos 9 episódios montados
+**Atualizado em:** 2026-12-30 · **Branch:** `feat/cap1-ep7` · **Fase:** Vertical Slice; Capítulo 1 com 7 dos 9 episódios montados
 
 ## Comece por aqui
 Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo 1."**
 
 1. **Feito em 2026-12-29:** branch `feat/cap1-ep7` e roteiro do Cap. 1 dividido em `screenplay/chapter_01/ep1.py` … `ep6.py`.
-2. **Episódio 1.7.** Roteiro em `screenplay/chapter_01/ep7.py`. Texto em `openspec/specs/story-script/dialogue/ch01-ep7.md`. Tem a manhã de quinta no café (`ch01_cafe_thursday`), e é nele que o jogador passa a cuidar do recuo das linhas.
+2. **Episódio 1.8.** Texto em `openspec/specs/story-script/dialogue/ch01-ep8.md`; função e `return`, e escopo. Molde: `game/chapters/ch01_ep7.rpy` e `openspec/changes/add-ch01-ep7/`.
 
 ## Onde estamos
 | Episódio | Conceitos | Commit | Situação |
@@ -17,7 +17,8 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 | 1.4 | `if/elif`, `and/or/not` | `ae69054` | Montado, falta o criador aprovar |
 | 1.5 | lista e índice, fatia | `37a7624` | Montado, falta o criador aprovar |
 | 1.6 | `for` somando, `append` | `eb3a18f` | Montado, falta o criador aprovar |
-| 1.7 a 1.9 | — | — | Só o texto |
+| 1.7 | dicionário, lista de dicionários | branch `feat/cap1-ep7` | Montado, falta o criador aprovar |
+| 1.8 e 1.9 | — | — | Só o texto |
 
 - **Sistemas prontos:** editor digitado, executor seguro de Python, roda de perguntas, NekoSlack, save por episódio, mapa da cidade com o café, tempo livre com convite, "Onde eu parei".
 - **Bond Events:** o da Lia (Rank 1) está no jogo. Falta o da Yara, com convite a partir do 1.9.
@@ -25,8 +26,10 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
 - **Provisório:** quase toda a arte do Cap. 1, e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
 
+- **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 e 3 diagnósticos. Falta 1.1 B e 1.3 A (`add-ch01-ep7`, tarefa 4.1).
+
 ## Com o criador
-- [ ] Jogar 1.1 a 1.6 pelo menu "Protótipos", marcar o tempo e aprovar
+- [ ] Jogar 1.1 a 1.7 pelo menu "Protótipos", marcar o tempo e aprovar
 - [ ] Ler o texto do Bond Event da Lia: `openspec/specs/story-script/dialogue/bond-lia-1.md`
 - [ ] Testar já o Cap. 0 e o desafio 1.1 A com 2 iniciantes (decidido em 2026-12-29), depois o Cap. 0 com 5
 - [ ] Confirmar P4 (a Lia conduz a Semana 1), G1b, G5b e G5c
@@ -37,7 +40,7 @@ Nenhuma. Decididas em 2026-12-29 (P6 a P8 em `plan-python-chapters/tasks.md`): r
 
 ## Com o agente
 1. Juntar os ajudantes repetidos dos testes de desafio (`typed`, `DiagnosisCase`).
-2. Episódios 1.7, 1.8 (manhã de sexta no café) e 1.9; depois o Bond Event 1 da Yara.
+2. Episódios 1.8 e 1.9 (com a manhã de sexta no café); depois o Bond Event 1 da Yara.
 3. Revisão-relâmpago da Lia (D5), e então pôr a cena dela em 1.2, 1.4 e 1.5.
 4. EN e JA das cenas, depois que o PT-BR fechar.
 5. D1, D4, D6, D7 e D8. Lista completa: `openspec/changes/plan-python-chapters/tasks.md`.

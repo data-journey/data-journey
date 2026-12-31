@@ -4,7 +4,6 @@ import os
 import pickle
 import sys
 import unittest
-from itertools import product
 
 GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game"))
 if GAME_DIR not in sys.path:
@@ -82,6 +81,7 @@ class TestPlayerCard(DiagnosisCase, unittest.TestCase):
         ('match = player["matches"]', 0, card.ERR_NO_MATCHES),
         ('matches = player["name"]', 0, card.ERR_CARD_DIFFERS),
         ("matches = 7", 0, card.ERR_CARD_DIFFERS),
+        (f" {CARD_ANSWER}", 0, card.ERR_EXTRA_SPACE),
         ('matches = player("matches")', 0, card.ERR_PYTHON),
         ('matches = player["matches"', 0, card.ERR_PYTHON),
     )
@@ -104,6 +104,10 @@ class TestPlayerStack(DiagnosisCase, unittest.TestCase):
         ('total = player["matches"]', 1, stack.ERR_LAST_ONLY),
         ("total = total + player[matches]", 1, stack.ERR_KEY_WITHOUT_QUOTES),
         ('total = total + player["match"]', 1, stack.ERR_NO_SUCH_KEY),
+        ("# soma", 1, stack.ERR_EMPTY_BODY),
+        ('total = total + player["name"]', 1, stack.ERR_OTHER_FIELD),
+        ("total = player['name']", 1, stack.ERR_OTHER_FIELD),
+        ("if player:", 1, stack.ERR_PYTHON),
         ("total = total + 1", 1, stack.ERR_TOTAL_DIFFERS),
         ("total = total + player(matches)", 1, stack.ERR_PYTHON),
     )
@@ -181,7 +185,7 @@ class TestBothChallenges(unittest.TestCase):
     def test_only_one_block_passes(self):
         for _challenge_id, session_class, engine_class, definition, answer, indent_level in CHALLENGES:
             engine = engine_class()
-            blocks = [engine.block_code(token, "") for (token,) in product(engine.slots[0].blocks)]
+            blocks = [engine.block_code(token, "") for token in engine.slots[0].blocks]
             passing = [piece for piece in blocks if typed(session_class, piece, indent_level).run_tests().passed]
             self.assertEqual(passing, [answer])
             self.assertLess(definition.max_failed_tests_for_s, len(blocks) - 1)
@@ -206,6 +210,17 @@ class TestBothChallenges(unittest.TestCase):
             loaded = resume_or_create_session(pickle.loads(saved), challenge_id)
             self.assertIsInstance(loaded, session_class)
             self.assertTrue(loaded.run_tests().passed)
+
+    def test_a_save_older_than_the_indentation_keeps_the_draft(self):
+        for challenge_id, session_class, _engine, _definition, answer, _indent in CHALLENGES:
+            old_session = typed(session_class, answer)
+            old_session.request_hint()
+            del old_session.__dict__["indent_levels"]
+            loaded = resume_or_create_session(pickle.loads(pickle.dumps(old_session)), challenge_id)
+            with self.subTest(challenge=challenge_id):
+                self.assertEqual(list(loaded.typed_pieces.values()), [answer])
+                self.assertEqual(list(loaded.indent_levels.values()), [0])
+                self.assertEqual(loaded.max_hint_tier, old_session.max_hint_tier)
 
 
 if __name__ == "__main__":

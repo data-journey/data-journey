@@ -16,6 +16,8 @@ label dj_prototypes:
             jump dj_prototype_episode_5
         "Episódio 1.6 inteiro (a luz que apaga e os 968)":
             jump dj_prototype_episode_6
+        "Episódio 1.7 inteiro (café da quinta, o vento e o varal)":
+            jump dj_prototype_episode_7
 
 ## O 1.1 sem passar pelo Cap. 0: dá o crachá e as duas mentoras que o Cap. 0 daria.
 label dj_prototype_episode_1:
@@ -64,3 +66,11 @@ label dj_prototype_episode_6:
     $ unlocked_notes = ["algo_if_else", "loop_accumulator", "variable_text", "f_string", "text_methods", "read_error", "types_int", "comparison", "and_or_not", "list_index", "slice"]
     $ add_affinity("lia", 2)
     jump ch01_ep6
+
+label dj_prototype_episode_7:
+    scene bg pixelneko_lobby
+    $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
+    $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
+    $ unlocked_notes = ["algo_if_else", "loop_accumulator", "variable_text", "f_string", "text_methods", "read_error", "types_int", "comparison", "and_or_not", "list_index", "slice", "append"]
+    $ add_affinity("lia", 2)
+    jump ch01_ep7

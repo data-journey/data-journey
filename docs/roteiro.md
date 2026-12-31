@@ -69,7 +69,7 @@ LOOP_SUM = ChallengeLines(
 
 ## Ajustar uma fala
 
-1. Abra `game/engines/screenplay/<capitulo>.py` e ache o desafio (cada um tem um comentário
+1. Abra `game/engines/screenplay/<capitulo>/ep<n>.py` (no Cap. 0, `chapter_00.py`) e ache o desafio (cada um tem um comentário
    `# Desafio N — …` em cima).
 2. Mude o texto nos **3 idiomas**. Se só tiver o PT-BR pronto, mantenha EN/JA coerentes até a tradução final.
    O teste barra idioma vazio.

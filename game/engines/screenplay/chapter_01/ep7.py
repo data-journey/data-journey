@@ -3,6 +3,7 @@
 from engines.challenges.player_card.rules import (
     ERR_BY_POSITION,
     ERR_CARD_DIFFERS,
+    ERR_EXTRA_SPACE,
     ERR_FIXED_NUMBER,
     ERR_NO_MATCHES,
     ERR_OTHER_FIELD,
@@ -21,6 +22,7 @@ from engines.challenges.player_stack.rules import (
 )
 from engines.challenges.player_stack.rules import ERR_KEY_WITHOUT_QUOTES as ERR_STACK_KEY_WITHOUT_QUOTES
 from engines.challenges.player_stack.rules import ERR_NO_SUCH_KEY as ERR_STACK_NO_SUCH_KEY
+from engines.challenges.player_stack.rules import ERR_OTHER_FIELD as ERR_STACK_OTHER_FIELD
 from engines.challenges.player_stack.rules import ERR_PYTHON as ERR_STACK_PYTHON
 from engines.core.mentors import FEEDBACK_PASS_B, FEEDBACK_PASS_HIGH, MENTOR_LIA
 from engines.data.glossary_model import NOTE_DICT, NOTE_LIST_OF_DICTS
@@ -174,6 +176,11 @@ PLAYER_CARD = ChallengeLines(
             pt_br="A linha 3 procura `matches`, e ninguém guardou nada nela! A linha 2 começa com `matches =`!",
             en="Line 3 looks for `matches`, and nobody stored anything in it! Line 2 starts with `matches =`!",
             ja="3行目が `matches` を探してるのに、だれも入れてない！2行目は `matches =` で始めて！",
+        ),
+        ERR_EXTRA_SPACE: line(
+            pt_br="Tem um espaço sobrando no começo da linha! Aqui ela não mora dentro de ninguém, encosta na parede!",
+            en="There's an extra space at the start of the line! It lives inside nothing here, so push it to the wall!",
+            ja="行の頭に余分なスペースがあるよ！ここでは何の中でもないから、壁にぴったりつけて！",
         ),
         ERR_CARD_DIFFERS: line(
             pt_br="Alguma ficha saiu diferente! Olha qual teste falhou e confere a gaveta que você abriu!",
@@ -383,6 +390,11 @@ PLAYER_STACK = ChallengeLines(
             pt_br="Essa gaveta não existe nas fichas! A etiqueta tem que ser igualzinha à da pilha, letra por letra!",
             en="That drawer isn't on the cards! The label has to match the stack exactly, letter by letter!",
             ja="その引き出しはカードにないよ！ラベルは山と1文字ずつ同じじゃないとだめ！",
+        ),
+        ERR_STACK_OTHER_FIELD: line(
+            pt_br="Você abriu a gaveta do nome! Kiko mais Zeca não dá número, dá dupla sertaneja!",
+            en="You opened the name drawer! Kiko plus Zeca isn't a number, it's a country duo!",
+            ja="名前の引き出しを開けちゃった！Kiko足すZecaは数字じゃなくて、漫才コンビだよ！",
         ),
         ERR_TOTAL_DIFFERS: line(
             pt_br="A soma saiu torta! Olha a pilha que falhou e confere o que entra no cofrinho a cada ficha!",

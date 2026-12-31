@@ -2,6 +2,7 @@
 
 import re
 
+from engines.challenges.shared.chapter_01 import BARE_MATCHES_KEY
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
@@ -9,7 +10,6 @@ from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_mat
 from engines.python_runner.errors import ErrorKind
 
 LINE_BODY = "line_body"
-KEY_MATCHES = "matches"
 LINES_ABOVE: tuple[str, ...] = ("total = 0", "for player in players:")
 PRINT_LINE = 'print(f"{len(players)} players | matches: {total}")'
 PRINTED_STACK = "{count} players | matches: {total}"
@@ -54,8 +54,8 @@ BLOCK_CODE: dict[str, str] = {
     BLOCK_BLANK: "",
     BLOCK_WHOLE_STACK: 'total = total + players["matches"]',
     BLOCK_LAST_ONLY: 'total = player["matches"]',
-    BLOCK_ADD_FIELD: 'total = total + player["matches"]',
     BLOCK_NO_QUOTES: "total = total + player[matches]",
+    BLOCK_ADD_FIELD: 'total = total + player["matches"]',
 }
 
 SLOTS: tuple[PieceSlot, ...] = (
@@ -70,6 +70,7 @@ ERR_WHOLE_STACK = "WHOLE_STACK"
 ERR_LAST_ONLY = "LAST_ONLY"
 ERR_KEY_WITHOUT_QUOTES = "KEY_WITHOUT_QUOTES"
 ERR_NO_SUCH_KEY = "NO_SUCH_KEY"
+ERR_OTHER_FIELD = "OTHER_FIELD"
 ERR_TOTAL_DIFFERS = "TOTAL_DIFFERS"
 ERR_PYTHON = "PYTHON"
 
@@ -80,12 +81,13 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_LAST_ONLY: (MENTOR_LIA, EXPR_GRIN),
     ERR_KEY_WITHOUT_QUOTES: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_NO_SUCH_KEY: (MENTOR_LIA, EXPR_PANIC),
+    ERR_OTHER_FIELD: (MENTOR_LIA, EXPR_GRIN),
     ERR_TOTAL_DIFFERS: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_PYTHON: (MENTOR_LIA, EXPR_EXPLAINING),
 }
 
+_READS_NAME = re.compile(r"""\bplayer\s*\[\s*["']name["']\s*\]""")
 _READS_WHOLE_STACK = re.compile(r"\bplayers\s*\[")
-_BARE_KEY = re.compile(r"\[\s*matches\s*\]")
 
 
 def _printed_last_card() -> tuple[str, ...]:
@@ -101,11 +103,12 @@ def _diagnose_python(rows: list[OutputRow], piece: str) -> str:
     error = python_error(rows)
     code = code_only(piece)
     checks = (
-        (error.kind is ErrorKind.SYNTAX_INDENT and not piece.strip(), ERR_EMPTY_BODY),
-        (error.kind is ErrorKind.SYNTAX_INDENT, ERR_NO_INDENT),
+        (error.kind is ErrorKind.SYNTAX_INDENT and not code.strip(), ERR_EMPTY_BODY),
+        (error.kind is ErrorKind.SYNTAX_INDENT and not piece[:1].isspace(), ERR_NO_INDENT),
         (_READS_WHOLE_STACK.search(code) is not None, ERR_WHOLE_STACK),
-        (error.kind is ErrorKind.NAME and _BARE_KEY.search(code) is not None, ERR_KEY_WITHOUT_QUOTES),
+        (error.kind is ErrorKind.NAME and BARE_MATCHES_KEY.search(code) is not None, ERR_KEY_WITHOUT_QUOTES),
         (error.kind is ErrorKind.KEY, ERR_NO_SUCH_KEY),
+        (error.kind is ErrorKind.TYPE and _READS_NAME.search(piece) is not None, ERR_OTHER_FIELD),
     )
     return first_match(checks, ERR_PYTHON)
 
@@ -117,4 +120,8 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     if all(row.status == STATUS_PASS for row in rows):
         return None
     printed = tuple(row.actual or "" for row in rows)
-    return ERR_LAST_ONLY if printed == LAST_CARD_ONLY else ERR_TOTAL_DIFFERS
+    checks = (
+        (printed == LAST_CARD_ONLY, ERR_LAST_ONLY),
+        (_READS_NAME.search(piece) is not None, ERR_OTHER_FIELD),
+    )
+    return first_match(checks, ERR_TOTAL_DIFFERS)

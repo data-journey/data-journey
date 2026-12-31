@@ -815,3 +815,12 @@ translate japanese strings:
 
     old "Até a impressora acordar"
     new "プリンターが目を覚ますまで"
+
+    old "Terraço"
+    new "屋上"
+
+    old "Papel, nuvem e pão"
+    new "紙と雲とパン"
+
+    old "Escreva dentro do campo. Tab recua a linha."
+    new "欄の中に書いてね。Tabで行を字下げ。"

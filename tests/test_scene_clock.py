@@ -15,7 +15,7 @@ CHAPTERS_DIR = os.path.join(GAME_DIR, "chapters")
 CHALLENGE_CALL = re.compile(r'call dj_run_challenge\("(ch01_\w+)"\)')
 CLOCK = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 # Dias da Semana 1 que já têm episódio
-EPISODES_BY_DAY = (("ch01_ep1", "ch01_ep2"), ("ch01_ep3", "ch01_ep4"), ("ch01_ep5", "ch01_ep6"))
+EPISODES_BY_DAY = (("ch01_ep1", "ch01_ep2"), ("ch01_ep3", "ch01_ep4"), ("ch01_ep5", "ch01_ep6"), ("ch01_ep7",))
 
 
 def clocks_of(episode_id):
@@ -35,6 +35,9 @@ class TestSceneClock(unittest.TestCase):
 
     def test_first_hours_are_the_ones_the_scene_says(self):
         self.assertEqual(clocks_of("ch01_ep1"), ["08:52", "09:06"])
+
+    def test_episode_1_7_starts_after_the_hour_of_the_scene(self):
+        self.assertGreater(min(clocks_of("ch01_ep7")), "09:30")
 
     def test_episode_1_6_happens_after_hours(self):
         self.assertGreater(min(clocks_of("ch01_ep6")), "18:20")

@@ -815,3 +815,12 @@ translate english strings:
 
     old "Até a impressora acordar"
     new "Until the printer wakes up"
+
+    old "Terraço"
+    new "Rooftop"
+
+    old "Papel, nuvem e pão"
+    new "Paper, clouds and bread"
+
+    old "Escreva dentro do campo. Tab recua a linha."
+    new "Write inside the field. Tab indents the line."

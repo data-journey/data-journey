@@ -50,6 +50,8 @@ class TypedEditorSession(CodeEditorSession):
     engine: TypedPieceEngine
     # Name of each test in the terminal, by `case_id`.
     case_labels: ClassVar[dict[str, LocalizedText]]
+    # None only in sessions restored from saves older than the indentation; `rebind_engine` fills it.
+    indent_levels: dict[str, int] | None = None
 
     def __init__(self, engine: TypedPieceEngine, is_replay: bool = False) -> None:
         super().__init__(engine, is_replay=is_replay)
@@ -69,6 +71,12 @@ class TypedEditorSession(CodeEditorSession):
         self.block_tokens = {slot.line_id: slot.starter_block for slot in self.engine.slots}
         self.indent_levels = {slot.line_id: 0 for slot in self.engine.slots}
         self.restore_count += 1
+
+    def rebind_engine(self, engine: TypedPieceEngine) -> None:
+        """Sessions saved before the player could indent keep their draft, with no indentation."""
+        if self.indent_levels is None:
+            self.indent_levels = {slot.line_id: 0 for slot in engine.slots}
+        super().rebind_engine(engine)
 
     def _is_draft_valid(self) -> bool:
         blocks_by_line = {slot.line_id: slot.blocks for slot in self.engine.slots}

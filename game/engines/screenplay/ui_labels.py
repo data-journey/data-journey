@@ -154,7 +154,7 @@ PLAYER_CARD_CASE_LABELS: dict[str, LocalizedText] = {
 PLAYER_STACK_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_TERRACE: line(pt_br="terraço", en="rooftop", ja="屋上"),
     CASE_TWINS: line(pt_br="gêmeas", en="twins", ja="ふたご"),
-    CASE_RANKING: line(pt_br="pilha do ranking", en="ranking stack", ja="ランキングの山"),
+    CASE_RANKING: line(pt_br="ranking", en="ranking stack", ja="ランキングの山"),
 }
 # Block picker: a line that starts blank shows this instead of nothing.
 BLANK_LINE_LABEL = line(pt_br="(em branco)", en="(blank)", ja="（空白）")

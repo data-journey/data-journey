@@ -5,7 +5,7 @@
 ## O que muda
 - **Episódio jogável da abertura ao gancho,** em `game/chapters/ch01_ep7.rpy`. O texto é o de `openspec/specs/story-script/dialogue/ch01-ep7.md`.
 - **Duas notas novas** do Guia Mangá: "dicionário" e "lista de dicionários".
-- **O jogador cuida do recuo (decisão S1):** uma linha com `PieceSlot.max_indent` maior que 0 começa sem recuo e é recuada por ele. Tab recua a linha ativa, Shift+Tab desfaz, e os botões `→` e `←` ao lado da linha fazem o mesmo sem teclado. Cada nível tem 4 espaços e aparece como guia visível. Linha sem `max_indent` continua com o recuo pronto, como até o 1.6. Numa linha que não recua, Tab segue indo para o próximo campo.
+- **O jogador cuida do recuo (decisão S1):** uma linha com `PieceSlot.max_indent` maior que 0 começa sem recuo e é recuada por ele. Tab recua a linha ativa, Shift+Tab desfaz, e os botões `→` e `←` ao lado da linha fazem o mesmo sem teclado, também em "Montar com blocos". Save feito antes desta mudança abre com o rascunho e sem recuo. Cada nível tem 4 espaços e aparece como guia visível. Linha sem `max_indent` continua com o recuo pronto, como até o 1.6. Numa linha que não recua, Tab segue indo para o próximo campo.
 - **Correção no roteiro:** nas fichas das gêmeas, `"matches": 0` sem aspas, como o nível.
 
 ## Pontos de afinidade
@@ -56,10 +56,17 @@ print(f"{len(players)} players | matches: {total}")
 | `total = player["matches"]` | Sobra só a última ficha (lembra o 1.6) |
 | `player[matches]` | Etiqueta sem aspas |
 
-Os dois desafios: Rank S com até 2 testes reprovados (regra dos desafios de 1 linha, `CH01_ONE_LINE_MAX_FAILED_TESTS_FOR_S`), e nenhum paga afinidade. O bloco certo fica numa posição diferente nos dois, e escolher a mesma posição às cegas não passa.
+Os dois desafios: Rank S com até 2 testes reprovados (regra dos desafios de 1 linha, `CH01_ONE_LINE_MAX_FAILED_TESTS_FOR_S`), e nenhum paga afinidade. O bloco certo é o 6º no A e o 5º no B: descer a lista, mesmo pulando o rascunho inicial, reprova 3 testes ou mais e tira o S.
 
 ## Ajuste em outro desafio
 - **1.6 A:** a ordem dos blocos da linha de dentro mudou (em branco, zero, somar de novo). Antes, a mesma posição nas 2 linhas resolvia o desafio às cegas.
+
+
+## Escolhas feitas pelo agente
+| # | Escolha | Motivo |
+| :-- | :--- | :--- |
+| E1 | No CG do varal não entra sprite, e a roda no chão volta ao terraço | A Lia já aparece na ilustração |
+| E2 | A Revisão da Lia fica de fora da cena 1 | Depende do sorteio (D5) |
 
 ## Fora desta mudança
 - EN e JA das cenas, arte definitiva (terraço, CG do varal, 8 painéis) e episódio 1.8.

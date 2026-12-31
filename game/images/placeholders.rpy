@@ -124,6 +124,34 @@ image bg pixelneko_stairwell = dj_asset(
     ),
 )
 
+image bg pixelneko_rooftop = dj_asset(
+    "images/backgrounds/pixelneko_rooftop.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_CYAN_PALE),
+        (0, 760), Solid(DJ_PAPER_BORDER),
+        (120, 120), Text("BG PLACEHOLDER • TERRAÇO (CAIXA D'ÁGUA E VARAL)", size=44, color=DJ_INK, xsize=1640, substitute=False),
+    ),
+)
+
+## Ilustrações (CG) --------------------------------------------------------------
+
+## A arte definitiva traz a Lia sentada no chão: nenhum sprite entra por cima.
+image cg ch01_clothesline = dj_asset(
+    "images/cg/ch01_clothesline.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Solid(DJ_CYAN_PALE),
+        (0, 300), Solid(DJ_INK, ysize=6),
+        (160, 300), Solid(DJ_PAPER, xsize=220, ysize=150),
+        (500, 300), Solid(DJ_PAPER, xsize=220, ysize=150),
+        (840, 300), Solid(DJ_PAPER, xsize=220, ysize=150),
+        (1180, 300), Solid(DJ_PAPER, xsize=220, ysize=150),
+        (1520, 300), Solid(DJ_PAPER, xsize=220, ysize=150),
+        (120, 120), Text("CG PLACEHOLDER • O VARAL DAS FICHAS", size=44, color=DJ_INK, xsize=1640, substitute=False),
+    ),
+)
+
 ## A luz do lobby apagada: cobre o cenário e as personagens, nunca a caixa de texto.
 image lights_out = Transform(Solid(DJ_INK), alpha=0.88)
 

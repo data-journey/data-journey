@@ -2,6 +2,7 @@
 
 import re
 
+from engines.challenges.shared.chapter_01 import BARE_MATCHES_KEY
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
@@ -10,7 +11,6 @@ from engines.python_runner.errors import ErrorKind
 
 LINE_MATCHES = "line_matches"
 VARIABLE_MATCHES = "matches"
-KEY_MATCHES = "matches"
 PRINT_LINE = "print(f\"{player['name']}: level {player['level']}, {matches} matches\")"
 PRINTED_CARD = "{name}: level {level}, {matches} matches"
 
@@ -47,9 +47,9 @@ BLOCK_CODE: dict[str, str] = {
     BLOCK_POSITION: "matches = player[2]",
     BLOCK_NO_QUOTES: "matches = player[matches]",
     BLOCK_OTHER_KEY: 'matches = player["match"]',
-    BLOCK_KEY: 'matches = player["matches"]',
     BLOCK_LEVEL: 'matches = player["level"]',
     BLOCK_FIXED: "matches = 3",
+    BLOCK_KEY: 'matches = player["matches"]',
 }
 
 SLOTS: tuple[PieceSlot, ...] = (
@@ -62,6 +62,7 @@ ERR_NO_SUCH_KEY = "NO_SUCH_KEY"
 ERR_OTHER_FIELD = "OTHER_FIELD"
 ERR_FIXED_NUMBER = "FIXED_NUMBER"
 ERR_NO_MATCHES = "NO_MATCHES"
+ERR_EXTRA_SPACE = "EXTRA_SPACE"
 ERR_CARD_DIFFERS = "CARD_DIFFERS"
 ERR_PYTHON = "PYTHON"
 
@@ -72,12 +73,12 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_OTHER_FIELD: (MENTOR_LIA, EXPR_GRIN),
     ERR_FIXED_NUMBER: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_NO_MATCHES: (MENTOR_LIA, EXPR_EXPLAINING),
+    ERR_EXTRA_SPACE: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_CARD_DIFFERS: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_PYTHON: (MENTOR_LIA, EXPR_EXPLAINING),
 }
 
 _KEY_IS_A_NUMBER = re.compile(r"^-?\d+$")
-_BARE_KEY = re.compile(r"\[\s*matches\s*\]")
 
 
 def _printed(field: int) -> tuple[str, ...]:
@@ -96,8 +97,9 @@ def _diagnose_python(rows: list[OutputRow], piece: str) -> str:
     checks = (
         (is_key_error and _KEY_IS_A_NUMBER.match(error.detail) is not None, ERR_BY_POSITION),
         (is_key_error, ERR_NO_SUCH_KEY),
-        (is_missing_matches and _BARE_KEY.search(code_only(piece)) is not None, ERR_KEY_WITHOUT_QUOTES),
+        (is_missing_matches and BARE_MATCHES_KEY.search(code_only(piece)) is not None, ERR_KEY_WITHOUT_QUOTES),
         (is_missing_matches, ERR_NO_MATCHES),
+        (error.kind is ErrorKind.SYNTAX_INDENT, ERR_EXTRA_SPACE),
     )
     return first_match(checks, ERR_PYTHON)
 
