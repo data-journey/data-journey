@@ -99,10 +99,10 @@ Four-frame wordless sheet, 2x2. Frame 1: one enormous knot of rope stands for a 
 
 Arquivos, na ordem: `ch04_p13_row_number.png`, `ch04_p14_row_number.png`, `ch04_p15_row_number.png`, `ch04_p16_row_number.png`
 
-**Tem de ficar claro sem legenda:** a contagem recomeça do um para cada dono.
+**Tem de ficar claro sem legenda:** cada dono tem a própria fila, da caneca mais antiga à mais nova, e a numeração recomeça do um em cada fila, sem tirar nenhuma caneca.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: coffee mugs of many colours stand mixed on a counter. Frame 2: the kitten lines them up in one row per owner. Frame 3: each mug in a row gets one more dot than the last, and the dots start again for the next owner. Frame 4: the kitten picks out only the one-dot mugs, one from each row.
+Four-frame wordless sheet, 2x2. Frame 1: coffee mugs in three colours stand mixed on a counter, some old with cobwebs, some fresh and steaming. Frame 2: the kitten makes one row for each colour, and in every row the oldest cobwebbed mug comes first and the steaming one last. Frame 3: walking along a row, the kitten paints one dot on the first mug, two on the second, three on the third, and then starts again with one dot on the next row. Frame 4: all the mugs are still there, in three rows of different lengths, and every row starts with a one-dot mug.
 ```
 
 ### LAG (4.3)
@@ -119,10 +119,10 @@ Four-frame wordless sheet, 2x2. Frame 1: a row of weekly bars stands like kitten
 
 Arquivos, na ordem: `ch04_p21_running_sum.png`, `ch04_p22_running_sum.png`, `ch04_p23_running_sum.png`, `ch04_p24_running_sum.png`
 
-**Tem de ficar claro sem legenda:** cada semana entra no mesmo copo, e o nível só sobe.
+**Tem de ficar claro sem legenda:** o copo de cada semana guarda tudo o que o anterior tinha mais a semana nova, então nem semana fraca faz o total cair.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: small weekly jars of water stand in a line. Frame 2: the kitten pours them one after another into a tall glass and the level keeps rising. Frame 3: a second tall glass gets water only from jars with a real footprint, not from hollow dolls. Frame 4: side by side, the second glass is lower and perfectly clear.
+Four-frame wordless sheet, 2x2. Frame 1: a line of small jars, each with sand of a different colour and a different amount, and one empty tall glass behind each jar. Frame 2: the kitten fills the second glass with a layer of the first jar's colour and then a layer of its own jar's colour on top. Frame 3: every glass now holds all the layers of the glass before it plus one new layer, and the row of glasses climbs like a staircase. Frame 4: the last jar has only a pinch of sand, the kitten braces for a drop, and yet its glass is still one thin layer taller than the glass before.
 ```
 
 ### QUALIFY (4.4)
@@ -132,17 +132,17 @@ Arquivos, na ordem: `ch04_p25_qualify.png`, `ch04_p26_qualify.png`, `ch04_p27_qu
 **Tem de ficar claro sem legenda:** primeiro numera, depois só passa quem é o número um.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: every kitten carries a messy stack of old and new cards of themselves. Frame 2: each stack is sorted with the newest valid card on top, marked with one dot. Frame 3: a gate placed after the marking lets only one-dot cards through. Frame 4: each kitten leaves with exactly one card.
+Four-frame wordless sheet, 2x2. Frame 1: every kitten carries a messy stack of old and new cards of itself. Frame 2: each stack is sorted with the newest valid card on top, marked with one dot. Frame 3: a gate placed after the marking lets only one-dot cards through. Frame 4: each kitten leaves with exactly one card.
 ```
 
 ### Retenção por período (4.4)
 
 Arquivos, na ordem: `ch04_p29_retention.png`, `ch04_p30_retention.png`, `ch04_p31_retention.png`, `ch04_p32_retention.png`
 
-**Tem de ficar claro sem legenda:** quem volta depois de um dia, uma semana e um mês é gente de verdade.
+**Tem de ficar claro sem legenda:** em cada prazo, conta-se quantos do grupo inteiro voltaram, e quem chegou ontem ainda não entra na conta do prazo longo.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a crowd arrives at a beach on the same morning. Frame 2: three posts stand along the shore: near, middle and far away, for one day, one week and one month. Frame 3: a wave washes away hollow paper dolls, and real footprints reach the posts. Frame 4: fewer kittens stand by the far post, but they are solid, smiling and back at sunrise.
+Four-frame wordless sheet, 2x2. Frame 1: a small group of kittens with matching blue towels arrives at a beach at sunrise, and the calico kitten greets them. Frame 2: the calico kitten plants three posts along the shore: a near one with one sun, a middle one with a short row of suns and a far one with a moon. Frame 3: at every post the whole blue group is drawn again, solid for those who came back and in dotted outline for those who did not. Frame 4: a new group with red towels has just arrived beside the near post, and at the far post the calico kitten keeps their place empty, with no outlines, only an hourglass still running.
 ```
 
 ### Ler o plano (4.5)

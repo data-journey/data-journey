@@ -86,40 +86,40 @@ Four-frame wordless sheet, 2x2. Frame 1: cards ride a conveyor belt until one bl
 
 Arquivos, na ordem: `ch02_p5_none_get.png`, `ch02_p6_none_get.png`, `ch02_p7_none_get.png`, `ch02_p8_none_get.png`
 
-**Tem de ficar claro sem legenda:** pedir com jeito devolve um "vazio" visível em vez de quebrar.
+**Tem de ficar claro sem legenda:** quem pede já leva um valor reserva; se a gaveta existe, volta o que está nela; se não existe, volta a reserva, e nada quebra.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a filing cabinet has a hole where one drawer should be, and the kitten falls halfway into it. Frame 2: the kitten instead asks politely at a small service counter. Frame 3: the clerk hands over an empty box drawn with a dotted outline, and nothing breaks. Frame 4: many dotted boxes now stand in a visible row with a small grey tag on each.
+Four-frame wordless sheet, 2x2. Frame 1: a filing cabinet has a star drawer but only a hole where the moon drawer should be, and the kitten falls halfway into the hole. Frame 2: at a small service counter, the kitten hands a clerk cat a star card together with its own grey spare box. Frame 3: the star drawer is there, so the clerk cat hands over the golden star from inside it, and the grey box stays unused on the counter. Frame 4: the kitten shows a moon card, the clerk cat finds only the hole and calmly hands over the grey spare box, and nobody falls.
 ```
 
 ### Ordenar (2.2)
 
 Arquivos, na ordem: `ch02_p9_sort.png`, `ch02_p10_sort.png`, `ch02_p11_sort.png`, `ch02_p12_sort.png`
 
-**Tem de ficar claro sem legenda:** ordenar só os números perde o dono de cada número.
+**Tem de ficar claro sem legenda:** a ordem normal vai do menor para o maior, uma alavanca inverte, e só os números não dizem de quem é cada um.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: coloured columns of different heights stand in a messy row. Frame 2: the kitten compares two neighbours and swaps them. Frame 3: the columns form a clean staircase, tallest first. Frame 4: the staircase is perfect but a group of players stands far away, nobody knowing which column is whose.
+Four-frame wordless sheet, 2x2. Frame 1: coloured columns of different heights stand in a messy row. Frame 2: the kitten claps and the columns step into a clean staircase, shortest first, so the kitten is left holding a winner's crown over the tiniest column, with a question mark. Frame 3: the kitten pulls a big lever and the same staircase turns around, tallest first. Frame 4: the crown sits on the tallest column, but a group of player kittens looks on with question marks, nobody knowing which column is whose.
 ```
 
 ### lambda (2.2)
 
 Arquivos, na ordem: `ch02_p13_lambda.png`, `ch02_p14_lambda.png`, `ch02_p15_lambda.png`, `ch02_p16_lambda.png`
 
-**Tem de ficar claro sem legenda:** a janelinha escolhe por qual campo ordenar, e a ficha inteira continua junta.
+**Tem de ficar claro sem legenda:** a janelinha escolhe o campo que ordena, a ficha anda inteira, e quem empata mantém a ordem em que já estava.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: player cards with several pictogram fields each lie on a table. Frame 2: the kitten holds up a small cardboard frame whose window reveals only the star field. Frame 3: the whole cards line up by what shows through the window, and each keeps its owner's portrait icon. Frame 4: two cards show the same stars, and the one with the earlier hourglass stays in front.
+Four-frame wordless sheet, 2x2. Frame 1: player cards on little legs wait in a line, each with a cat portrait and several pictogram fields, a red card somewhere ahead of a blue one. Frame 2: the kitten holds a small cardboard frame over a card, and its window reveals only the star field. Frame 3: the whole cards change places by the stars in the window, most stars first, and each keeps its own portrait. Frame 4: the red and the blue card show the same stars, and dotted arrows from their old places show the red one still ahead of the blue one.
 ```
 
 ### Comprehension (2.3)
 
 Arquivos, na ordem: `ch02_p17_comprehension.png`, `ch02_p18_comprehension.png`, `ch02_p19_comprehension.png`, `ch02_p20_comprehension.png`
 
-**Tem de ficar claro sem legenda:** uma máquina só pega cada ficha, tira o que interessa e descarta o que não serve.
+**Tem de ficar claro sem legenda:** de cada ficha sai uma cópia da etiqueta, na mesma ordem, e as fichas originais continuam inteiras.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the kitten drags a huge sack of full player cards up a staircase. Frame 2: a compact machine takes a card and cuts out only its id tag. Frame 3: a small flap in the same machine drops unwanted cards aside. Frame 4: a neat little tray of tags is handed to a strict librarian cat in a mustard cardigan, who nods once.
+Four-frame wordless sheet, 2x2. Frame 1: the kitten drags a huge sack of full player cards up a staircase. Frame 2: the kitten feeds one card into a compact machine, which drops a copy of the card's coloured tag on a tray while the card rolls out whole on the other side. Frame 3: a line of cards goes through the same machine, and the tray fills with one tag for each card, in the same order of colours. Frame 4: the kitten hands the light tray of tags to a strict librarian cat in a mustard cardigan, who nods once, and the sack of whole cards rests behind them.
 ```
 
 ### set (2.3)
@@ -136,10 +136,10 @@ Four-frame wordless sheet, 2x2. Frame 1: a tray holds many tags and several have
 
 Arquivos, na ordem: `ch02_p25_count_group.png`, `ch02_p26_count_group.png`, `ch02_p27_count_group.png`, `ch02_p28_count_group.png`
 
-**Tem de ficar claro sem legenda:** cada ilha tem o próprio contador, e dá para comparar.
+**Tem de ficar claro sem legenda:** na primeira vez que uma ilha aparece, cria-se o contador dela; nas seguintes, só se soma mais um.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a paper map with invented island shapes lies on a corridor floor beside a bag of coffee beans. Frame 2: the kitten places beans on islands one by one, and each island has its own counting frame. Frame 3: the counting frames beside the islands now show different amounts of beads, some long, some short. Frame 4: the kitten lines up the counting frames side by side, one for each island, and compares them at a glance.
+Four-frame wordless sheet, 2x2. Frame 1: a paper map with invented island shapes lies on a corridor floor beside a bag of coffee beans. Frame 2: the first bean lands on an island with nothing beside it, and the kitten hurries to set up a new counting frame there with a single bead. Frame 3: another bean lands on the same island, and the kitten just slides one more bead onto the frame that is already there. Frame 4: the kitten lines up the counting frames side by side, one for each island, and compares them at a glance.
 ```
 
 ### Cruzar por id (2.4)
@@ -166,20 +166,20 @@ Four-frame wordless sheet, 2x2. Frame 1: a photocopier duplicates a machine that
 
 Arquivos, na ordem: `ch02_p37_dates.png`, `ch02_p38_dates.png`, `ch02_p39_dates.png`, `ch02_p40_dates.png`
 
-**Tem de ficar claro sem legenda:** a data congelada vira peças separadas, e relógios diferentes apontam para o mesmo instante.
+**Tem de ficar claro sem legenda:** a data congelada se abre em partes, e dá para pegar só a hora de cada ficha.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a calendar page is frozen inside a block of ice, and the kitten knocks on it. Frame 2: the ice opens into separate dials for day, hour and minute. Frame 3: clocks above several invented islands show morning, noon and night. Frame 4: every clock turns into the home clock, and all of them agree on the same moment.
+Four-frame wordless sheet, 2x2. Frame 1: a player card carries a calendar and a clock frozen together in one block of ice, and the kitten knocks on it. Frame 2: the ice opens into three separate parts: a calendar page, a dial with a short hour hand and a dial with a long minute hand, all without numerals. Frame 3: the kitten lifts out only the short-hand dial, and the other parts stay in place. Frame 4: a row of player cards each wears its own short-hand dial, the hands pointing in different directions, and the kitten tilts its head to follow one of them.
 ```
 
 ### CSV (2.6)
 
 Arquivos, na ordem: `ch02_p41_csv.png`, `ch02_p42_csv.png`, `ch02_p43_csv.png`, `ch02_p44_csv.png`
 
-**Tem de ficar claro sem legenda:** a vírgula dentro do nome corta no lugar errado, e a proteção resolve.
+**Tem de ficar claro sem legenda:** a proteção já vem em volta do nome; a tesoura comum não a enxerga, e a ferramenta certa não corta ali.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a proud king cat stands on a long paper ribbon divided by little hook marks. Frame 2: scissors cut at every hook, including one inside the king's own name plate. Frame 3: half of the king ends up in the wrong column, sitting confused on an island. Frame 4: with a protective bubble around the name plate, the cutter skips that hook and the king is whole again.
+Four-frame wordless sheet, 2x2. Frame 1: a proud king cat stands on a long paper ribbon divided by little hook marks, one of them inside his own name plate, which is already wrapped in a clear bubble. Frame 2: the kitten cuts at every hook with plain scissors, straight through the bubble too. Frame 3: half of the king ends up in the wrong column, sitting confused on an island. Frame 4: on a fresh copy of the same ribbon, the kitten rolls a cutter with a small round eye that sees the bubble and hops over it, and the king stays whole in his own column.
 ```
 
 ### JSON (2.6)
@@ -206,10 +206,10 @@ Four-frame wordless sheet, 2x2. Frame 1: four long ribbons (faces, stars, island
 
 Arquivos, na ordem: `ch02_p53_method.png`, `ch02_p54_method.png`, `ch02_p55_method.png`, `ch02_p56_method.png`
 
-**Tem de ficar claro sem legenda:** a própria ficha responde, em vez de cada um medir de um jeito.
+**Tem de ficar claro sem legenda:** o botão é feito uma vez no molde, e cada ficha responde com os próprios dados.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: three clerks measure the same player card with three different rulers and argue. Frame 2: the kitten adds one round button to the card itself. Frame 3: it presses the button and a small lamp on the card answers. Frame 4: all three clerks see the same lamp and put their rulers away.
+Four-frame wordless sheet, 2x2. Frame 1: three clerk cats measure the same player card with three different rulers and argue. Frame 2: the kitten carves one round button and one small lamp into the card mould itself. Frame 3: two cards come out of the mould with the same button, the kitten presses both, and the lamp lights up on the card with footprints but stays dark on the card without them. Frame 4: all three clerk cats look at the lamps, agree and put their rulers away.
 ```
 
 ### Herança (2.8)

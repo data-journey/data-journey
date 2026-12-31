@@ -75,10 +75,10 @@ text, letters, words, numbers, logo, brand, watermark, signature, photorealistic
 
 Arquivos, na ordem: `ch03_p1_select_limit.png`, `ch03_p2_select_limit.png`, `ch03_p3_select_limit.png`, `ch03_p4_select_limit.png`
 
-**Tem de ficar claro sem legenda:** pedir tudo trava; pedir três colunas chega leve.
+**Tem de ficar claro sem legenda:** escolher colunas deixa as fichas mais estreitas, não em menor número.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the kitten asks for an entire warehouse, and a crane lifts everything while a computer fan spins like a plane taking off. Frame 2: a librarian cat in a mustard cardigan calmly unplugs the monitor. Frame 3: a small frame picks out only three columns of a huge cabinet. Frame 4: just a handful of cards arrives on a tea tray and the fan is asleep.
+Four-frame wordless sheet, 2x2. Frame 1: the kitten asks for everything, and a crane strains to lift a stack of absurdly wide cards, each with a long row of pictograms, while a computer fan spins like a plane taking off. Frame 2: a librarian cat in a mustard cardigan calmly unplugs the monitor and hands the kitten a small frame with three windows. Frame 3: the kitten lays the frame over the wide cards, and only three columns glow through it. Frame 4: the stack arrives on a tea tray, just as tall as before but slim, every card with only three pictograms, and the fan is asleep.
 ```
 
 ### WHERE (3.1)
@@ -95,10 +95,10 @@ Four-frame wordless sheet, 2x2. Frame 1: a wide river carries every kind of toke
 
 Arquivos, na ordem: `ch03_p9_in_like.png`, `ch03_p10_in_like.png`, `ch03_p11_in_like.png`, `ch03_p12_in_like.png`
 
-**Tem de ficar claro sem legenda:** pedido vago é recusado; um pedaço do começo do nome já basta.
+**Tem de ficar claro sem legenda:** basta dizer como o nome começa; o resto pode ser qualquer coisa.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: at a counter made of two moving boxes the kitten shows a vague scribble, and a librarian cat stamps it with a red cloud. Frame 2: the kitten puts a short tray of island shapes on the counter: any of these is fine. Frame 3: it adds a stencil that covers only the beginning of a name badge and leaves the rest open. Frame 4: the stamp turns green and a short neat stack of cards is handed over.
+Four-frame wordless sheet, 2x2. Frame 1: at a counter made of two moving boxes the kitten shows a vague scribble, and a librarian cat stamps it with a red cloud. Frame 2: the kitten comes back with a badge-shaped stencil: a moon at its left end and a long empty opening after it. Frame 3: three name badges that start with a moon and end in different shapes click into the stencil, while a badge with the moon at its right end does not fit and gets a cross. Frame 4: the librarian cat stamps a green check mark and hands over the three badges that start with a moon.
 ```
 
 ### ORDER BY (3.2)
@@ -115,30 +115,30 @@ Four-frame wordless sheet, 2x2. Frame 1: gift boxes with small clocks lie scatte
 
 Arquivos, na ordem: `ch03_p17_null.png`, `ch03_p18_null.png`, `ch03_p19_null.png`, `ch03_p20_null.png`
 
-**Tem de ficar claro sem legenda:** caixa vazia e caixa lacrada sem etiqueta são coisas diferentes.
+**Tem de ficar claro sem legenda:** vazio desconhecido não se compara com nada; é preciso procurar o lacre.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: three identical cardboard boxes sit on a storage shelf. Frame 2: the first is open with a few dragon keychains, the second is open and completely empty. Frame 3: the third is sealed with no label, and the kitten wrongly shows empty paws while the box looks hurt. Frame 4: a librarian cat places the sealed box on its own shelf with a question mark tag.
+Four-frame wordless sheet, 2x2. Frame 1: three identical cardboard boxes sit on a storage shelf. Frame 2: the first is open with a few dragon keychains, the second is open and completely empty. Frame 3: the third is sealed with no label, and the kitten puts it on a balance scale against the empty box, but the scale freezes and shows only a question mark. Frame 4: the kitten stops weighing, finds the unbroken seal with a magnifier and puts the sealed box on a shelf of its own, while a librarian cat nods.
 ```
 
 ### COUNT e o vazio (3.3)
 
 Arquivos, na ordem: `ch03_p21_aggregate.png`, `ch03_p22_aggregate.png`, `ch03_p23_aggregate.png`, `ch03_p24_aggregate.png`
 
-**Tem de ficar claro sem legenda:** contar pastas e contar pastas preenchidas dá números diferentes.
+**Tem de ficar claro sem legenda:** contar todas as pastas e contar só as preenchidas dá números diferentes, e a diferença são as pastas em branco.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a row of folders, some with a star on the cover and some with a blank cover. Frame 2: the kitten counts every folder with beads. Frame 3: it counts again, now only the folders with a star, and gets fewer beads. Frame 4: two balances compare averages: blanks left outside keep it level, blanks forced in tilt it.
+Four-frame wordless sheet, 2x2. Frame 1: a row of folders, some with a star on the cover and some with a blank cover. Frame 2: the kitten walks along the row and sets one blue bead under every folder, starred or blank. Frame 3: it walks along the same row again and sets a gold bead only under the folders with a star, skipping the blank ones. Frame 4: the kitten pushes the two bead rows together, one above the other, the gold row is shorter, and the kitten holds up the blank folders beside the gap, one for each missing bead.
 ```
 
 ### GROUP BY (3.4)
 
 Arquivos, na ordem: `ch03_p25_group_by.png`, `ch03_p26_group_by.png`, `ch03_p27_group_by.png`, `ch03_p28_group_by.png`
 
-**Tem de ficar claro sem legenda:** cada montinho vira uma ficha só.
+**Tem de ficar claro sem legenda:** cada montinho vira uma única ficha-resumo, uma por conta.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the kitten is hopelessly tangled in string that links hundreds of gift cards. Frame 2: it unties itself and makes little piles according to who received each gift. Frame 3: each pile is pressed into one single summary card with a stack of beads. Frame 4: a few huge piles tower over many tiny ones.
+Four-frame wordless sheet, 2x2. Frame 1: the kitten is hopelessly tangled in string that links hundreds of gift cards. Frame 2: it unties itself and makes little piles, one for each cat portrait on the gift cards. Frame 3: the kitten sits on a pile and squashes it into one single summary card with that portrait and a string of beads. Frame 4: the carpet is clean, with one short row of summary cards, a different portrait on each and various amounts of beads, and the loose string is rolled into a ball.
 ```
 
 ### HAVING (3.4)
@@ -175,10 +175,10 @@ Four-frame wordless sheet, 2x2. Frame 1: guests sit along the left side of a lon
 
 Arquivos, na ordem: `ch03_p41_join_fanout.png`, `ch03_p42_join_fanout.png`, `ch03_p43_join_fanout.png`, `ch03_p44_join_fanout.png`
 
-**Tem de ficar claro sem legenda:** cada presente se copia para cada bilhete, e um inocente é soterrado.
+**Tem de ficar claro sem legenda:** cada presente se copia para cada bilhete; com os bilhetes resumidos em uma ficha por jogador, entra e sai a mesma quantidade.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a few gift cards and a long roll of game tickets belong to the same friendly player with a pudding badge. Frame 2: every gift copies itself once for every ticket and cards burst everywhere. Frame 3: the player with the pudding badge is buried under the mountain, looking guilty of nothing, and the kitten covers its mouth. Frame 4: with a counting gate before and another after the join, the gifts are summed first and only a few cards come out.
+Four-frame wordless sheet, 2x2. Frame 1: a few gift cards and a long roll of game tickets belong to the same friendly player cat with a pudding badge. Frame 2: the kitten zips the two sides together, every gift card copies itself once for every ticket, and cards burst everywhere. Frame 3: a gate before the zip holds a few beads, a gate after it overflows with beads and rings an alarm, and the pudding cat is buried under the cards. Frame 4: the kitten first presses the whole roll of tickets into one single card, then zips, and both gates hold the same few beads while the pudding cat walks free.
 ```
 
 ### CASE (3.6)
@@ -195,20 +195,20 @@ Four-frame wordless sheet, 2x2. Frame 1: a railway lever has only two positions,
 
 Arquivos, na ordem: `ch03_p49_sql_dates.png`, `ch03_p50_sql_dates.png`, `ch03_p51_sql_dates.png`, `ch03_p52_sql_dates.png`
 
-**Tem de ficar claro sem legenda:** mede-se o tempo entre dois relógios e acha-se o que caiu no meio.
+**Tem de ficar claro sem legenda:** mede-se o tempo entre fechar e abrir, e vê-se se o sino caiu dentro dessa medida.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a door closes under one clock and opens again under a second clock. Frame 2: the kitten stretches a measuring tape between the two clocks. Frame 3: an event bell falls inside the measured stretch and is marked in pink. Frame 4: a row of little streak flames is lit again, one by one.
+Four-frame wordless sheet, 2x2. Frame 1: a door closes on the kitten's nose under one clock and opens again under a second clock farther along the wall, both clocks with hands only. Frame 2: the kitten stretches a pink measuring tape from the first clock to the second. Frame 3: an event bell hangs on the wall between the two clocks, inside the stretch of the tape, and glows pink. Frame 4: three doors, one above the other, each have their own pink stretch, long, medium and short, and the bell glows only on the rows where it falls inside the stretch.
 ```
 
 ### Subconsulta (3.7)
 
 Arquivos, na ordem: `ch03_p53_subquery.png`, `ch03_p54_subquery.png`, `ch03_p55_subquery.png`, `ch03_p56_subquery.png`
 
-**Tem de ficar claro sem legenda:** uma conta pequena é feita antes e vira régua da conta grande.
+**Tem de ficar claro sem legenda:** uma conta menor é feita primeiro, e o resultado dela vira a régua da conta maior.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: players wait in a line, each holding an hourglass with a different amount of sand. Frame 2: inside a thought bubble a smaller kitten first works out the average level. Frame 3: the smaller kitten hands that level out of the bubble as a ruler. Frame 4: those above the ruler move to the front, and the player with the pudding badge stays fourth without cutting the line.
+Four-frame wordless sheet, 2x2. Frame 1: player cats stand in a line, each holding a glass jar with a different amount of sand, and the kitten scratches its head. Frame 2: inside the kitten's thought bubble, a smaller kitten moves sand from the fuller jars to the emptier ones until all are level. Frame 3: the smaller kitten reaches out of the bubble and hands the big kitten a ruler cut at exactly that level. Frame 4: the kitten holds the ruler against the original jars, and every cat with sand above it takes one step forward, while the others stay.
 ```
 
 ### Chave única (3.8)
