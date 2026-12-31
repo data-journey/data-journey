@@ -4,6 +4,7 @@
 ## 0. Constantes de Estado (Zero Magic Strings / Magic Numbers)
 init -1 python:
     from engines.progression.player_name import DEFAULT_PLAYER_NAME, MAX_PLAYER_NAME_LENGTH, sanitize_player_name
+    from engines.screenplay.episodes import EPISODE_CH00
 
 define DEFAULT_ROLE_ID = "aspirante_zero"
 define DEFAULT_CHAPTER_LABEL = _("CAP. 0 • OPEN HOUSE")
@@ -25,6 +26,8 @@ default affinity_points = {
 
 default completed_bond_events = []
 default available_bond_events = []
+## Bond Event cujo convite foi aceito hoje; toca no fim do episódio
+default dj_bond_tonight = ""
 default challenge_mastery = {}
 default unlocked_notes = []
 ## Desafios cujo Cartão de Missão já foi lido (abre sozinho só na 1ª vez). No treino, vale o persistent.
@@ -46,8 +49,32 @@ default ch00_first_rule = None
 default ch00_lia_reply = None
 default ch00_farewell = None
 
+## Dalva, do café: visitas feitas, a resposta de quarta ("said_yes", "said_no", "dodged") e a página na caderneta
+default dalva_visits = 0
+default ch01_dalva_rule = ""
+default dalva_tab_open = False
+
+## O que ele digitou no primeiro `print` do 1.1 (constantes CH01_PRINT_* em game/chapters/ch01_ep1.rpy)
+default ch01_first_print = ""
+## Como ele contou ao CEO o número errado no 1.3 (constantes CH01_BAD_NEWS_* em game/chapters/ch01_ep3.rpy); 1.9 e 4.5 lembram
+default ch01_bad_news = ""
+
+## O nome que ele deu à primeira função no 1.8 (constantes CH01_FUNCTION_* em game/chapters/ch01_ep8.rpy); 1.9, 2.1 e 7.7 lembram
+default ch01_function_name = ""
+
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
+
+## Episódio atual e código da partida: identificam cada save na lista (game/screens/dj_episode_opening.rpy)
+default dj_episode_id = EPISODE_CH00
+default dj_run_id = ""
+
+## Perguntas já feitas em cada roda: {nome da roda: [ids]} (game/screens/dj_question_wheel.rpy)
+default dj_questions_asked = {}
+
+## Conversa aberta no NekoSlack: canal ou pessoa ("" = fechado) e mensagens (game/screens/dj_nekoslack.rpy)
+default dj_chat_channel = ""
+default dj_chat_messages = []
 
 ## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
 default dj_bgm_silenced = False
@@ -58,6 +85,8 @@ default persistent.unlocked_endings = set()
 default quick_menu = True
 default persistent.show_affinity_toast = True
 default persistent.reduce_motion = False
+## Última vez que ele jogou, em segundos (game/screens/dj_recap.rpy)
+default persistent.dj_last_played = None
 
 ## Modo treino ("Desafios" no menu principal) — fora de qualquer save, por isso em persistent.
 ## Os pontos de treino entram em cada save uma única vez (training_delivered), via sync_training_points.
@@ -76,7 +105,14 @@ default dj_training_last_rank = None
 define mc = Character("[player_name]", color=DJ_CYAN)
 define yara = Character(_("Yara"), color=DJ_PINK)
 define lia = Character(_("Lia"), color=DJ_GOLD)
+define dalva = Character(_("Dalva"), color=DJ_FAIL)
 define narrator = Character(None)
+## Texto que aparece num celular, num papel ou numa tela da cena
+define on_screen = Character(None, what_font=DJ_MONO_FONT)
+## O CEO só aparece como voz, na caixinha de som
+define bento = Character(_("Bento"), color=DJ_PASS)
+## Comentário de jogador no fórum do Starlight Chronicles
+define forum = Character(_("Fórum"), color=DJ_CYAN)
 
 ## 4. Metadados Imutáveis das Mentoras (para HUD e Toast)
 define MENTOR_DISPLAY_NAMES = {
@@ -99,6 +135,11 @@ transform dj_mini_portrait:
 transform dj_bust_portrait:
     crop (145, 0, 360, 460)
     zoom 0.24
+
+## Do peito para cima, para o cartão do tempo livre
+transform dj_card_portrait:
+    crop (50, 60, 613, 400)
+    zoom 0.75
 
 transform dj_toast_slide:
     on show:

@@ -53,7 +53,7 @@ Based on official Ren'Py 8.x documentation (`https://www.renpy.org/doc/html/`):
 
 ## 5. Pre-Freeze Narrative Design Audit Checklist
 
-- [ ] **Agency Density:** At least 3–4 choices per 10–12 min episode (never > 3 minutes without player input)?
+- [ ] **Agency Density:** At least 3–4 choices per 10–12 min episode (never > 3 minutes without player input)? A project spec may set a higher count; use it (Data Journey: 5–7 speech choices per episode).
 - [ ] **Protagonist Presence:** Does `mc` speak actively (~25–35% of dialogue lines) with distinct personality?
 - [ ] **Balanced Math:** Do all branches of each affinity choice share a fair point budget with zero exploits?
 - [ ] **Callback Payoff:** Does every choice trigger immediate 1–3 line distinct reactions (and ideally 1 later callback)?

@@ -59,6 +59,7 @@ from engines.challenges.loop_sum.rules import ERROR_MENTOR_DISPATCH as LOOP_ERRO
 from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.shared.code_display import (
     CodeColors,
+    code_spans,
     escape_renpy_text,
     highlight_code_line,
     inline_code_markup,
@@ -170,6 +171,7 @@ class TestCodeDisplay(unittest.TestCase):
         self.assertEqual(inline_code_markup("C → SELL (10 + 25)", MONO_FONT), "C\u00a0→\u00a0SELL (10\u00a0+\u00a025)")
 
     def test_inline_code_uses_mono_font_without_backticks(self):
+        self.assertEqual(code_spans("{i}use `print`{/i}", "m.ttf"), "{i}use {font=m.ttf}print{/font}{/i}")
         rendered = inline_code_markup('Use `item["rarity"]` here', MONO_FONT)
         self.assertEqual(rendered, 'Use {font=mono.ttf}item[["rarity"]{/font} here')
 

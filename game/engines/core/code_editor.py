@@ -13,6 +13,8 @@ from engines.core.session_base import ChallengeSessionBase
 
 FIRST_LINE_NO = 1
 
+TEST_FILE_PREFIX = "test_"
+
 
 @dataclass(frozen=True)
 class LineMove:
@@ -63,6 +65,9 @@ class CodeEditorSession(ChallengeSessionBase):
     open_line_id: str | None = None
     cursor_line_id: str | None = None
     file_label: str = ""
+    # Challenges that can also be typed turn these on (`TypedEditorSession`).
+    has_typing: bool = False
+    is_typing: bool = False
 
     # Hooks each challenge implements -------------------------------------------------
     @abstractmethod
@@ -81,7 +86,7 @@ class CodeEditorSession(ChallengeSessionBase):
     @property
     def test_command(self) -> str:
         """Command line shown on top of the terminal."""
-        return f"> python test_{self.file_label}"
+        return f"> python {TEST_FILE_PREFIX}{self.file_label.removeprefix(TEST_FILE_PREFIX)}"
 
     @property
     def edited_count(self) -> int:

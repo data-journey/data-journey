@@ -67,7 +67,7 @@ Todo desafio novo DEVE ser montado sobre as peças abaixo (regras de uso na skil
 - **`combine_mastery_ranks(ranks)`** (`MasteryService`): Rank de um capítulo com vários desafios = o pior Rank (B < A < S).
 - **`complete_replay_challenge(session)`** (`game/screens/dj_screen_bridge.rpy`): replay anti-farm de qualquer tela de desafio.
 - **Rank S contra força bruta:** `ChallengeDefinition.max_failed_tests_for_s` (ex.: 5 nos desafios 2 e 3 do Cap. 0); com 0 dicas e mais testes reprovados que o limite, `compute_mastery_rank` devolve A. `None` = sem limite. A Session aplica o limite no Testar, e `record_challenge_completion` no registro.
-- **Organização em pastas (2026-12-23):** `core/` (contratos, `BaseChallengeEngine`, `ChallengeSessionBase`, `Walkthrough`, mentoras), `data/` (datasets, glossário), `progression/services/` (`mastery.py` Rank S/A/B e teto, `rewards.py` divisão entre mentoras, `bond.py` vínculo 0–5 e Bond Events, `training.py`) + `progression/roles.py` (catálogo de cargos; o antigo `ProgressionService` único foi dividido), `challenges/shared/` (`item_code`, `code_display`), `challenges/<desafio>/` com `rules` → `content` → `variant` → `engine` → `session` (dependência só nesse sentido) e `challenges/training_extras/`. **Roteiro (`screenplay/`):** todas as falas dos desafios ficam em 1 arquivo por capítulo (`chapter_00.py`; extras em `training.py`), como `ChallengeLines` na ordem da tela; `say(mentora, ...)` gera a tag de quem fala nos 3 idiomas e `walkthrough(step(...))` numera o passo a passo; `content.py` só pluga os textos. Valores fixos dos motores e Sessions são atributos (`definition`, `items` em tupla, `expected_total`, `file_label`), `LoopVariant.error_slot` é `cached_property`, e o ciclo testar/editar é o `Enum` `RunState` (`session.run_state`, derivado de `last_result` + `_dirty`). O passo a passo saiu da `ChallengeSessionBase` para a classe `Walkthrough` (composta em `session.walkthrough`). `tools/repo_rules.py` varre as subpastas e exige um teste por módulo.
+- **Organização em pastas (2026-12-23):** `core/` (contratos, `BaseChallengeEngine`, `ChallengeSessionBase`, `Walkthrough`, mentoras), `data/` (datasets, glossário), `progression/services/` (`mastery.py` Rank S/A/B e teto, `rewards.py` divisão entre mentoras, `bond.py` vínculo 0–5 e Bond Events, `training.py`) + `progression/roles.py` (catálogo de cargos; o antigo `ProgressionService` único foi dividido), `challenges/shared/` (`item_code`, `code_display`), `challenges/<desafio>/` com `rules` → `content` → `variant` → `engine` → `session` (dependência só nesse sentido) e `challenges/training_extras/`. **Roteiro (`screenplay/`):** todas as falas dos desafios ficam em `chapter_00.py` (extras em `training.py`); do Cap. 1 em diante, 1 pasta por capítulo com 1 arquivo por episódio (`chapter_01/ep1.py` … `ep9.py`, decisão de 2026-12-29), como `ChallengeLines` na ordem da tela; `say(mentora, ...)` gera a tag de quem fala nos 3 idiomas e `walkthrough(step(...))` numera o passo a passo; `content.py` só pluga os textos. Valores fixos dos motores e Sessions são atributos (`definition`, `items` em tupla, `expected_total`, `file_label`), `LoopVariant.error_slot` é `cached_property`, e o ciclo testar/editar é o `Enum` `RunState` (`session.run_state`, derivado de `last_result` + `_dirty`). O passo a passo saiu da `ChallengeSessionBase` para a classe `Walkthrough` (composta em `session.walkthrough`). `tools/repo_rules.py` varre as subpastas e exige um teste por módulo.
 - **Revisão Python sênior (2026-12-23):** o motor monta o resultado com `_failure(error_code, rows, language)` e `_success(rows, max_hint_tier, language)` a partir dos atributos `feedback_messages`, `error_mentors` e `pass_mentors` (`PASS_MENTORS_YARA/LIA` em `mentors.py`); `pending_rows()` dá a tabela antes do 1º teste. Linhas de resultado são dataclasses congelados filhos de `ResultRow` (`FilterRow`, `LoopRow`, `CaseRow`), assim como as linhas de código e opções da tela; as opções do desafio de correção são tokens semânticos (nunca índices). Rótulos curtos das telas ficam em `screenplay/ui_labels.py`. `MangaDeckSession` mudou para `engines/manga_guide/deck_session.py`. Invariantes em `tests/test_review_invariants.py`: toda opção errada tem código de erro, rótulos nos 3 idiomas e caminho de módulo fixo para cada classe que vai ao save. **Saves da v0.1.0-alpha feitos com uma tela de desafio ou do Guia Mangá aberta são incompatíveis com a 0.1.1-alpha** (declarado na nota de release); saves feitos fora dessas telas continuam funcionando.
 - **Variantes de conteúdo:** `FilterVariant` (filtro `IF/ELIF/ELSE`) e `LoopVariant` (laço com acumulador) separam o conteúdo (definição, itens, rascunho, resposta, erros, falas, mentora do acerto) da lógica do motor. Desafio novo do mesmo tipo = 1 variante nova em arquivo próprio, sem copiar motor nem tela (ex.: `training_extras/event_filter.py`, `training_extras/sr_stock.py`).
 - **Passo a passo da Lia:** `ChallengeDefinition.walkthrough` = passos `(focus_id ou None, texto pt_br/en/ja)`; a classe `Walkthrough` (em `session.walkthrough`) libera depois da Dica 3 + 1 teste reprovado e expõe abrir/avançar/voltar/fechar e o foco do passo atual; `dj_mentor_card` mostra os botões. Não altera Maestria.
@@ -79,15 +79,15 @@ Todo desafio novo DEVE ser montado sobre as peças abaixo (regras de uso na skil
 
 ---
 
-### Requirement: Interface Unificada do "Notebook do Estagiário" (Evolução em 4 Abas do Arco 1 ao 6)
+### Requirement: Interface Unificada do "Notebook do Estagiário" (Abas que Entram Quando Servem)
 
 Todos os desafios práticos DEVEM ser apresentados dentro de uma interface padronizada em Ren'Py Screen Language simulando o ambiente de trabalho do protagonista:
 - **Capítulo 0 (Prólogo):** versão simplificada (Esquerda: Blocos Clicáveis | Direita: 5 itens em tempo real + Mentora reativa) para onboarding sem sobrecarga.
-- **Arcos 1 a 6 (Estação de Trabalho Completa em 4 Abas):** para garantir aprendizado plausível e profundidade real de Engenharia de Dados, o Notebook DEVE evoluir para 4 abas integradas:
-  1. **Aba 1 — Ticket / NekoSlack:** o pedido de negócio (muitas vezes incompleto ou ambíguo, exigindo interpretação do estagiário);
-  2. **Aba 2 — Explorador de Dados & Logs:** inspeção real de amostras de tabelas, schemas, payloads JSON, `NULL`s, registros duplicados e mensagens de erro;
-  3. **Aba 3 — Editor / Console / DAG / PySpark:** área principal de resolução prática;
-  4. **Aba 4 — Monitor de Servidor & Performance:** exibe custo estimado de leitura, linhas escaneadas, *shuffle* (no Spark) e **Medidor de Saúde do Servidor da PixelNeko**.
+- **Caps. 1 a 7 (aprovado em 2026-12-28):** cada aba DEVE existir só quando serve ao desafio. Os Caps. 1 e 2 têm **Editor** e **Dados**; o **Monitor** entra no Cap. 3. O pedido fica no Cartão de Missão, que pode ser reaberto durante o desafio:
+  1. **Cartão de Missão (não é aba):** o pedido de negócio (muitas vezes incompleto ou ambíguo, exigindo interpretação do estagiário);
+  2. **Aba Dados:** inspeção real de amostras de tabelas, schemas, payloads JSON, `NULL`s, registros duplicados e mensagens de erro;
+  3. **Aba Editor (Python, SQL, API, DAG ou PySpark):** área principal de resolução prática;
+  4. **Aba Monitor (Cap. 3 em diante):** exibe custo estimado de leitura, linhas escaneadas, *shuffle* (no Spark) e **Medidor de Saúde do Servidor da PixelNeko**.
 
 #### Scenario: Abertura e retorno do ambiente de desafio
 - **GIVEN** que uma cena de diálogo chama um desafio técnico
@@ -122,6 +122,45 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - **Arco 0 (Algoritmos / Capítulo 0):** montador visual de regras clicáveis (`IF / ELSE` sobre campos como `rarity` -> `"LOCK_SSR"`, `"KEEP"`, `"SELL"`), permitindo que iniciantes absolutos validem lógica passo a passo antes de digitar código.
 - **Arco 1+ (Python):** utilizar o interpretador Python 3 embutido no Ren'Py para executar código digitado pelo jogador contra casos de teste ocultos e visíveis, utilizando validação via AST e ambiente restrito para impedir operações destrutivas no sistema de arquivos do jogador.
 
+**Executor do código digitado (`engines/python_runner/`, 2026-12-28):** o código roda no Python embutido, depois de passar por uma lista do que é permitido (`syntax_rules.py`).
+- Sem `import`, disco, rede ou nome interno do Python (`__x__`). Fora da lista, o código nem começa a rodar.
+- Laços e funções contam passos, e um relógio de 1 s é a segunda trava. Valor grande demais também para o código: tudo o que entra numa chamada ou f-string é medido antes. Passos demais e tempo demais têm frases diferentes, para não acusar de infinito um código só lento.
+- `run_code` nunca levanta erro por culpa do jogador: devolve o que foi impresso, as variáveis simples e o erro com a linha. A frase do erro fica em `screenplay/python_errors.py`, nos 3 idiomas.
+- Comando de capítulo novo entra na lista junto com o teste dele.
+
+**Editor de dois modos (`engines/core/typed_engine.py` e `typed_editor.py`, 2026-12-28):** base dos desafios 1.1 a 1.6, com um pedaço editável por linha; do 1.4 ao 1.6 o pedaço é a linha inteira, e o recuo já vem pronto (`PieceSlot`).
+- "Digitar" usa um campo por linha; "Montar com blocos" reaproveita o seletor de versões. Cada modo guarda o seu rascunho, e os dois passam pelos mesmos testes e pagam o mesmo Rank.
+- Trocar para um modo com código diferente pede novo teste.
+- O que foi digitado mora na Session, então entra no save.
+- Linhas prontas e só de leitura podem abrir o arquivo (`given_lines`), ficar entre as linhas do jogador (`PieceSlot.lines_above`, como o `for` do 1.6) ou fechar o arquivo (`closing_lines`).
+- **Recuo pelo jogador (decisão S1, 2026-12-29):** uma linha com `PieceSlot.max_indent` maior que 0 começa sem recuo; `TypedEditorSession.indent_line` move de 0 até o limite, em níveis de 4 espaços (`INDENT`), e pede teste novo só quando muda. O recuo vale para os 2 modos (digitar e blocos) e entra no código enviado. Na tela, Tab recua a linha ativa (numa linha sem recuo, segue indo para o próximo campo), Shift+Tab desfaz, e os botões `→`/`←` fazem o mesmo; cada nível aparece como uma guia `│`. Primeiro uso: desafio 1.7 B (`player_stack/`).
+- Quando o mesmo arquivo roda uma vez por caso, o motor herda `FixedCasesEngine` (`engines/core/fixed_cases.py`): cada caso troca só as linhas prontas do alto e diz o texto exato esperado. Os casos DEVEM reprovar uma resposta escrita direto.
+- O terminal mostra uma frase simples no idioma do jogador. No 1.2 B, que ensina a ler o erro, um `NameError` aparece como o Python escreve, em inglês (`traceback_lines`), e o editor NÃO DEVE marcar a linha.
+
+**Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
+- **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
+- No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.
+
+**Montar com blocos (aprovado em 2026-12-28):** todo desafio digitado DEVE ter esse botão desde o começo.
+- Os blocos montam o mesmo código, que passa pelo mesmo teste e pode dar Rank S.
+- Entre as peças certas DEVE haver peças erradas.
+- Trocar de modo DEVE guardar o rascunho dos dois.
+
+**Resultado do teste (aprovado em 2026-12-28):** "Esperado" e "Saiu" aparecem lado a lado.
+- Na linha que falhou, cada espaço do texto aparece como `·`. O `·` NÃO DEVE aparecer no editor.
+- Tabela longa DEVE rolar, mostrar as falhas no topo e dizer quantas linhas há.
+
+#### Scenario: Espaço sobrando no resultado
+- **GIVEN** que o teste espera `luna` e o código do jogador devolve `luna` com dois espaços no fim
+- **WHEN** o resultado aparece
+- **THEN** a coluna "Saiu" DEVE mostrar `luna··`
+
+#### Scenario: Troca para blocos no meio da digitação
+- **GIVEN** que o jogador digitou metade da solução
+- **WHEN** ele abre "Montar com blocos" e depois volta a digitar
+- **THEN** o texto digitado DEVE estar como ele deixou
+- **AND** concluir por qualquer um dos modos DEVE seguir a mesma regra de Rank
+
 #### Scenario: Execução de desafio visual de regras no Arco 0
 - **GIVEN** que o jogador monta suas regras clicáveis no Filtro de Mochila / Raridade no Capítulo 0
 - **WHEN** clica em "Testar Regras"
@@ -135,17 +174,24 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 ---
 
-### Requirement: Motor de Banco de Dados (SQLite Nativo + Camada DuckDB em Python Puro)
+### Requirement: Motor de Banco de Dados (Interpretador Próprio de SQL em Python Puro)
 
 O jogo DEVE oferecer execução real de queries SQL sobre datasets fictícios da **PixelNeko Studios** sem exigir binários C++ nativos (garantindo funcionamento liso no PC e portabilidade futura para Web/Android):
-- O motor base DEVE usar `sqlite3` nativo do Python em memória (`:memory:`).
-- Para os módulos de **DuckDB (Arco 3)**, o motor DEVE fornecer uma camada adaptadora em **Python puro** sobre `sqlite3` que permita praticar leitura direta de arquivos simulados (ex.: `FROM 'summons.csv'` / `'events.parquet'`), CTEs, Window Functions e consultas analíticas ensinadas no currículo com a mesma sintaxe didática do DuckDB.
+- O motor DEVE ser um interpretador próprio, só com a biblioteca padrão. `sqlite3` NÃO DEVE ser usado no jogo: o Python do Ren'Py não o traz. Nos testes, ele pode servir para conferir resultados.
+- O motor DEVE aceitar só o SQL ensinado no currículo e responder ao resto com uma mensagem curta no idioma do jogador.
+- Toda consulta DEVE ter limite de passos, para nenhuma congelar a tela.
+- Para os módulos de **DuckDB (Arco 3)**, o mesmo motor DEVE permitir praticar leitura direta de arquivos simulados (ex.: `FROM 'summons.csv'` / `'events.parquet'`), CTEs, Window Functions, `QUALIFY` e consultas analíticas ensinadas no currículo com a mesma sintaxe didática do DuckDB.
 
 #### Scenario: Validação de query SQL contra o banco da empresa
 - **GIVEN** que o desafio carrega tabelas fictícias (ex.: `vendas`, `clientes`, `produtos`) em memória
 - **WHEN** o jogador executa uma query SQL
 - **THEN** o motor DEVE renderizar a tabela resultante na tela do jogo
 - **AND** DEVE comparar o resultado (e opcionalmente boas práticas como ausência de `SELECT *` quando exigido) contra a expectativa do desafio
+
+#### Scenario: Consulta grande demais
+- **GIVEN** que o jogador escreve um `JOIN` que cruza todas as linhas com todas
+- **WHEN** a consulta passa do limite de passos
+- **THEN** o motor DEVE parar e pedir que ele confira o `JOIN`, sem fechar o desafio
 
 ---
 

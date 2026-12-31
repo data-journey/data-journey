@@ -10,7 +10,44 @@ GAME_DIR = REPO_ROOT / "game"
 if str(GAME_DIR) not in sys.path:
     sys.path.insert(0, str(GAME_DIR))
 
+from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
+from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
+from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
+from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
+from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
+from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
+from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
+from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
+from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
+from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
+from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
+from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
+from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
+from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
+from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.data.glossary_ch00 import CH00_ENTRIES
+from engines.data.glossary_model import (
+    NOTE_ALGO_IF_ELSE,
+    NOTE_AND_OR_NOT,
+    NOTE_APPEND,
+    NOTE_COMPARISON,
+    NOTE_DICT,
+    NOTE_F_STRING,
+    NOTE_FUNCTION,
+    NOTE_LIST_INDEX,
+    NOTE_LIST_OF_DICTS,
+    NOTE_LOOP_ACCUMULATOR,
+    NOTE_READ_ERROR,
+    NOTE_SCOPE,
+    NOTE_SLICE,
+    NOTE_TESTING,
+    NOTE_TEXT_METHODS,
+    NOTE_TYPES_INT,
+    NOTE_VARIABLE_TEXT,
+)
 from engines.registry import CHALLENGE_ID_CH00, CHALLENGE_ID_FIX_FUNCTIONS, CHALLENGE_ID_LOOP_SUM
 
 CALL = re.compile(r"^\s*call dj_run_\w+\(.*?\)(.*)$", re.MULTILINE)
@@ -32,6 +69,29 @@ class TestSaveLabels(unittest.TestCase):
         challenges = (CHALLENGE_ID_CH00, CHALLENGE_ID_LOOP_SUM, CHALLENGE_ID_FIX_FUNCTIONS)
         expected = [step for pair in zip(notes, challenges, strict=True) for step in pair]
         self.assertEqual(labels, expected)
+
+    def test_each_challenge_of_chapter_1_comes_right_after_its_note(self):
+        steps_by_episode = {
+            "ch01_ep1": (
+                NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE
+            ),
+            "ch01_ep2": (NOTE_TEXT_METHODS, CHALLENGE_ID_CLEAN_NAME, NOTE_READ_ERROR, CHALLENGE_ID_READ_ERROR),
+            "ch01_ep3": (NOTE_TYPES_INT, CHALLENGE_ID_TOTAL_GEMS, NOTE_COMPARISON, CHALLENGE_ID_GOAL_CHECK),
+            "ch01_ep4": (NOTE_ALGO_IF_ELSE, CHALLENGE_ID_PLAYER_STATUS, NOTE_AND_OR_NOT, CHALLENGE_ID_ACTIVE_PLAYER),
+            "ch01_ep5": (NOTE_LIST_INDEX, CHALLENGE_ID_CHAMPION, NOTE_SLICE, CHALLENGE_ID_PODIUM),
+            "ch01_ep6": (NOTE_LOOP_ACCUMULATOR, CHALLENGE_ID_HOURLY_TOTAL, NOTE_APPEND, CHALLENGE_ID_PARTY_LIST),
+            "ch01_ep7": (NOTE_DICT, CHALLENGE_ID_PLAYER_CARD, NOTE_LIST_OF_DICTS, CHALLENGE_ID_PLAYER_STACK),
+            "ch01_ep8": (NOTE_FUNCTION, CHALLENGE_ID_FIRST_FUNCTION, NOTE_SCOPE, CHALLENGE_ID_FUNCTION_RESULT),
+            # O desafio de fechamento não tem conceito novo, por isso não tem nota antes.
+            "ch01_ep9": (NOTE_TESTING, CHALLENGE_ID_FIRST_ASSERT, CHALLENGE_ID_WEEKLY_REPORT),
+        }
+        for episode, steps in steps_by_episode.items():
+            with self.subTest(episode=episode):
+                text = (GAME_DIR / "chapters" / f"{episode}.rpy").read_text(encoding="utf-8")
+                calls = re.findall(r'call dj_run_(?:manga_panel|challenge)\("(\w+)"\) from after_(\w+)', text)
+                # A nota já aberta em outro capítulo leva o episódio no nome do ponto de retorno.
+                found = [(step, name.removeprefix(f"{episode}_")) for step, name in calls]
+                self.assertEqual(found, [(step, step) for step in steps])
 
 
 if __name__ == "__main__":

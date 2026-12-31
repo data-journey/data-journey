@@ -1,8 +1,8 @@
 ## Barra de tarefas do PixelNeko OS: rodapé fixo das telas de desafio (usada via `use`).
-## Estática de propósito: relógio parado, nada clicável, nenhuma sensação de tempo-limite.
+## Estática de propósito: o relógio marca a hora da cena e não anda; nada clicável, nenhuma sensação de tempo-limite.
 ## Spec: openspec/changes/add-notebook-os-frame/proposal.md
 
-screen dj_os_taskbar():
+screen dj_os_taskbar(clock):
     frame:
         xfill True
         ysize DJ_IDE_TASKBAR_HEIGHT
@@ -16,4 +16,4 @@ screen dj_os_taskbar():
                 spacing 26
                 text "PixelNeko OS" font gui.name_text_font size 19 color DJ_IDE_TEXT
                 text "NekoCode" size 19 color DJ_IDE_SOFT
-            text DJ_OS_CLOCK size 19 color DJ_IDE_SOFT
+            text clock size 19 color DJ_IDE_SOFT

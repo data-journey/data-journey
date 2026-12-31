@@ -1,4 +1,4 @@
-## Caderno do Estagiário (Sobreposição Modal em 3 Abas — Modo Editorial Claro, zorder 120)
+## Caderno do Estagiário (Sobreposição Modal em 4 Abas — Modo Editorial Claro, zorder 120)
 ## Regra crítica: SEMPRE aberto via Show("notebook_glossary", ...) e fechado via Hide("notebook_glossary"),
 ## nunca ShowMenu(...), preservando 100% do rascunho quando aberto durante um desafio.
 ## Spec: openspec/changes/bootstrap-chapter-0-prototype/specs/ch00-ui-screens/spec.md
@@ -7,6 +7,7 @@ define DJ_ZORDER_GLOSSARY = 120
 define DJ_TAB_CONCEPTS = "concepts"
 define DJ_TAB_BONDS = "bonds"
 define DJ_TAB_CHALLENGES = "challenges"
+define DJ_TAB_RECAP = "recap"
 
 init python:
     from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
@@ -53,7 +54,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                 xfill True
                 yalign 0.5
 
-                text _("CADERNO DO ESTAGIÁRIO") font gui.name_text_font size 34 color DJ_INK yalign 0.5
+                text _("CADERNO DO ESTAGIÁRIO") font gui.name_text_font size 28 color DJ_INK yalign 0.5
 
                 hbox:
                     yalign 0.5
@@ -75,6 +76,11 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                             style "dj_btn_tab"
                             selected (active_tab == DJ_TAB_CHALLENGES)
                             action SetScreenVariable("active_tab", DJ_TAB_CHALLENGES)
+
+                        textbutton _("Onde eu parei"):
+                            style "dj_btn_tab"
+                            selected (active_tab == DJ_TAB_RECAP)
+                            action SetScreenVariable("active_tab", DJ_TAB_RECAP)
 
                     textbutton _("Fechar ✕"):
                         style "dj_btn_editorial"
@@ -145,7 +151,7 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                         vbox:
                                             spacing 10
                                             text _("Padrão Conceitual") font gui.name_text_font size 20 color DJ_CYAN
-                                            text detail.key_syntax font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT substitute False
+                                            text escape_renpy_text(detail.key_syntax) font DJ_MONO_FONT size 24 color DJ_LIGHT_TEXT
 
                                     textbutton _("Rever Painéis do Guia Mangá"):
                                         style "dj_btn_primary"
@@ -229,6 +235,15 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                             text _("Bond Event Rank 1 desbloqueado • disponível no Cap. 1") font gui.name_text_font size 20 color DJ_CYAN_DEEP
                                         else:
                                             text _("Interaja nos capítulos para desbloquear Bond Events") size 20 color DJ_INK_MUTED
+
+            ## ABA 4 — Onde eu parei
+            elif active_tab == DJ_TAB_RECAP:
+                frame:
+                    xfill True
+                    yfill True
+                    background dj_bordered_box(DJ_CARD, DJ_PAPER_BORDER, border=2)
+                    padding (40, 34)
+                    use dj_recap_lines
 
             ## ABA 3 — Desafios & Maestria
             elif active_tab == DJ_TAB_CHALLENGES:

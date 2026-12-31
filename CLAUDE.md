@@ -31,6 +31,7 @@ Skills **e** subagentes vivem só em `.agents/` (fonte única, compartilhada com
 | Agente | Quando usar | Skills que carrega |
 |---|---|---|
 | `narrative-designer` | História, arcos, cenas, diálogos, Voice Cards, Bond Events, revisão de `game/chapters/` | `narrative-design`, `storytelling-dialogue`, `game-design-gdd` (+ `level-design`) |
+| `light-novel-writer` | Escrever ou reescrever falas, narração e piadas com escola de light novel, mangá e anime | `storytelling-dialogue` |
 | `ui-ux-designer` | Estilização e fluxo das telas, paleta/tipografia, legibilidade PT-BR/EN/JA, acessibilidade | `ui-ux-design`, `renpy-dev` (+ `level-design`) |
 | `game-process-auditor` | Antes de fechar gate, playtest ou release, ou para "o que ainda falta?": percorre uma lista fixa (MoSCoW, gates, level, narrativa, UI, arte, som, riscos, publicação) e responde OK / FALHA / NÃO VERIFICADO | `game-design-gdd`, `level-design` |
 | `concept-artist` | Concept sheets (SVG/HTML), inventário visual de escopo, briefs/prompts de produção | `game-design-gdd` |

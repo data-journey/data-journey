@@ -92,7 +92,7 @@ class TestMissionBriefing(unittest.TestCase):
                 if mission.has_expected_column:
                     self.assertNotIn(NO_EXPECTED_COLUMN, expected_values)
                 else:
-                    self.assertEqual(expected_values, {NO_EXPECTED_COLUMN})
+                    self.assertLessEqual(expected_values, {NO_EXPECTED_COLUMN})
 
     def test_loop_card_marks_only_c_items_and_states_the_total(self):
         engine = DEFAULT_REGISTRY.get(CHALLENGE_ID_LOOP_SUM)

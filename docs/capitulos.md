@@ -1,7 +1,7 @@
 # Criar um capítulo
 
-Um capítulo é um episódio de ~20 minutos: cenas com escolhas, um conceito técnico novo explicado num painel
-Guia Mangá, 1 a 3 desafios no Notebook e um fechamento com Maestria e teaser.
+Um capítulo é uma semana da história, com 5 a 9 episódios de 15 a 25 minutos (o Cap. 0 tem um só). Cada episódio tem
+cenas com escolhas, 2 desafios no Notebook, cada um com 1 conceito novo explicado num painel Guia Mangá, e um gancho.
 O modelo é o Capítulo 0 (`game/chapters/ch00_prologue.rpy`).
 
 ## 0. Antes de escrever: decidir no OpenSpec
@@ -9,7 +9,8 @@ O modelo é o Capítulo 0 (`game/chapters/ch00_prologue.rpy`).
 Abra uma mudança em `openspec/changes/<add-chNN-...>/` com `proposal.md`, `tasks.md` e os specs:
 
 - **Conceito novo** do currículo (`openspec/specs/learning-curriculum/spec.md`): 1 conceito por desafio.
-- **Beat sheet:** batidas, 3–4 escolhas por episódio, onde entram os desafios e as pontes entre eles
+- **Beat sheet:** batidas, 5 a 7 escolhas de resposta e 2 rodas de perguntas por episódio
+  (`openspec/specs/story-script/spec.md`), onde entram os desafios e as pontes entre eles
   (`openspec/specs/chapter-gameplay-loop/`, `narrative-and-characters/`).
 - **Afinidade:** quanto cada escolha paga, sem farm (`progression-and-affinity/`).
 
@@ -51,6 +52,86 @@ label chNN_nome:
     ## BATIDA 4 — Reação + fechamento
     $ renpy.checkpoint()
     call screen chapter_end_card(CHNN_TITLE, (CHNN_CHALLENGE_ID,), _("Teaser do próximo"))
+```
+
+Do Cap. 1 em diante, todo episódio começa pelo cartão de abertura, que também faz o save automático dele:
+
+```renpy
+label ch01_ep3:
+    call dj_run_episode_opening("ch01_ep3") from after_ch01_ep3
+    scene bg <cenario> with dissolve
+```
+
+O número, a semana, o dia e o título ficam em `game/engines/screenplay/episodes.py`. No fim do episódio, `jump` para o
+próximo. O card final recebe como último argumento o label do capítulo seguinte: o botão "Continuar" só aparece se esse
+label existir.
+
+Troque o `jump` por `jump expression dj_next_episode_label("ch01_ep4")`: sem o próximo episódio no jogo, ele mostra o aviso
+de fim em vez de travar. Modelo de episódio completo: `game/chapters/ch01_ep1.rpy`.
+
+Código dentro de fala vai entre crases e sai em fonte mono: `lia "Com `print`!"`. O Ren'Py junta espaços seguidos; para
+mostrar todos, escreva cada um como `\ `.
+
+Manhã no mapa, antes do cartão de abertura (o 1º argumento só dá o dia que aparece no alto):
+
+```renpy
+label ch01_ep3:
+    call dj_run_city_morning("ch01_ep3", "ch01_cafe_tuesday") from after_ch01_ep3_morning
+    call dj_run_episode_opening("ch01_ep3") from after_ch01_ep3
+```
+
+O label do café mostra a cena e termina em `return`. Texto de celular, papel ou tela na cena usa `on_screen "..."`,
+na fonte de código; símbolo que ela não tem vai em `{font=[gui.text_font]}♥{/font}`.
+
+Todo episódio novo precisa das 2 linhas do resumo "Onde eu parei", em `game/engines/screenplay/recaps.py`: o que já
+tinha acontecido e o que ele quer agora. Um teste falha se faltar.
+
+Conversa no NekoSlack (a cena continua ao lado da janela, então quem fala em voz alta fica `at left`):
+
+```renpy
+    $ dj_open_chat("general")                     # canal, ou o id de uma pessoa para mensagem direta
+    chat_bento "Temos gente nova! 🎉"
+    menu:                                         # com o chat aberto, as opções são respostas
+        "Obrigado! Feliz de estar aqui!":
+            chat_bento "A gente também! 💛"
+        "Virar o celular pra baixo." (is_action=True):   # o que ele faz, em vez de escrever
+            "A tela encosta na madeira."
+    $ dj_close_chat()
+```
+
+Canais, pessoas e `chat_<nome>` ficam em `game/screens/dj_nekoslack.rpy`. Emoji só ali e só da lista fechada.
+
+Tempo livre (2 cartões, 1 escolha por episódio) e Bond Event:
+
+```renpy
+define ch01_ep4_places = (
+    FreeTimePlace(_("Sala de servidores"), "yara", "ch01_ep4_servers"),
+    FreeTimePlace(_("Copa"), "lia", "ch01_ep4_pantry"),
+)
+
+    call dj_spend_free_time(_("O fim do expediente"), "ch01_ep4_places") from after_ch01_ep4_free_time
+    # ... resto do episódio ...
+    call dj_play_bond_event from after_ch01_ep4_bond    # última linha antes do jump; não faz nada sem convite aceito
+```
+
+A `★` aparece sozinha quando o evento está na fila, o episódio já permite (`BOND_INVITE_EPISODES`, em
+`game/engines/story/free_time.py`) e os 2 labels existem, em `game/chapters/bond_lia_1.rpy`: `lia_bond_1` (a cena) e `lia_bond_1_invite` (o convite, que
+termina em `return True` ou `return False`).
+
+Roda de perguntas (o jogador pergunta quanto quiser e sai quando quiser):
+
+```renpy
+define chNN_lia_wheel = QuestionWheel(
+    Question("python", _("O que é Python?"), "chNN_q_python", opens=("answers",)),
+    Question("answers", _("E ele responde como?"), "chNN_q_answers"),
+)
+
+    show lia neutral at left
+    call dj_ask_questions("chNN_lia_wheel", _("Vamos digitar")) from after_chNN_lia_wheel
+
+label chNN_q_python:
+    lia "É dar ordem pro computador por escrito!"
+    return
 ```
 
 Regras do `.rpy` de capítulo:

@@ -6,22 +6,76 @@ purely by `challenge_id`. Each challenge `mode` opens exactly one Notebook scree
 
 from dataclasses import dataclass
 
+from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
+from engines.challenges.active_player.engine import ActivePlayerEngine
+from engines.challenges.active_player.session import ActivePlayerSession
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
+from engines.challenges.champion.engine import ChampionEngine
+from engines.challenges.champion.session import ChampionSession
+from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+from engines.challenges.clean_name.engine import CleanNameEngine
+from engines.challenges.clean_name.session import CleanNameSession
+from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
+from engines.challenges.first_assert.engine import FirstAssertEngine
+from engines.challenges.first_assert.session import FirstAssertSession
+from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
+from engines.challenges.first_function.engine import FirstFunctionEngine
+from engines.challenges.first_function.session import FirstFunctionSession
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
 from engines.challenges.fix_functions.engine import FixFunctionsEngine
 from engines.challenges.fix_functions.session import FixFunctionsSession
+from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
+from engines.challenges.function_result.engine import FunctionResultEngine
+from engines.challenges.function_result.session import FunctionResultSession
+from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
+from engines.challenges.goal_check.engine import GoalCheckEngine
+from engines.challenges.goal_check.session import GoalCheckSession
+from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
+from engines.challenges.greeting_label.engine import GreetingLabelEngine
+from engines.challenges.greeting_label.session import GreetingLabelSession
+from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.hourly_total.engine import HourlyTotalEngine
+from engines.challenges.hourly_total.session import HourlyTotalSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
+from engines.challenges.party_list.engine import PartyListEngine
+from engines.challenges.party_list.session import PartyListSession
+from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
+from engines.challenges.player_card.engine import PlayerCardEngine
+from engines.challenges.player_card.session import PlayerCardSession
+from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
+from engines.challenges.player_stack.engine import PlayerStackEngine
+from engines.challenges.player_stack.session import PlayerStackSession
+from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
+from engines.challenges.player_status.engine import PlayerStatusEngine
+from engines.challenges.player_status.session import PlayerStatusSession
+from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
+from engines.challenges.podium.engine import PodiumEngine
+from engines.challenges.podium.session import PodiumSession
+from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+from engines.challenges.read_error.engine import ReadErrorEngine
+from engines.challenges.read_error.session import ReadErrorSession
+from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
+from engines.challenges.total_gems.engine import TotalGemsEngine
+from engines.challenges.total_gems.session import TotalGemsSession
 from engines.challenges.training_extras.event_filter import (
     CHALLENGE_ID_EXTRA_EVENT_FILTER,
     build_extra_event_filter_engine,
 )
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
+from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
+from engines.challenges.weekly_report.engine import WeeklyReportEngine
+from engines.challenges.weekly_report.session import WeeklyReportSession
+from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
+from engines.challenges.welcome_message.engine import WelcomeMessageEngine
+from engines.challenges.welcome_message.session import WelcomeMessageSession
 from engines.core.base import ChallengeRegistry
-from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS
+from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS, MODE_TYPED_PIECE
 from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.completion import ChallengeCompletionService
 from engines.progression.services.mastery import DEFAULT_MASTERY
@@ -35,16 +89,39 @@ FILE_UPCOMING = "upcoming"
 SCREEN_LOGIC_BLOCKS = "laptop_challenge"
 SCREEN_LOOP_BLOCKS = "laptop_loop_challenge"
 SCREEN_CODE_FIX = "laptop_debug_challenge"
+SCREEN_TYPED_PIECE = "laptop_typed_challenge"
 
 CHALLENGE_SCREEN_BY_MODE: dict[str, str] = {
     MODE_LOGIC_BLOCKS: SCREEN_LOGIC_BLOCKS,
     MODE_LOOP_BLOCKS: SCREEN_LOOP_BLOCKS,
     MODE_CODE_FIX: SCREEN_CODE_FIX,
+    MODE_TYPED_PIECE: SCREEN_TYPED_PIECE,
 }
 SESSION_BY_MODE: dict[str, type[ChallengeSessionBase]] = {
     MODE_LOGIC_BLOCKS: BackpackFilterSession,
     MODE_LOOP_BLOCKS: LoopSumSession,
     MODE_CODE_FIX: FixFunctionsSession,
+}
+# Every typed challenge has its own Session (file name, test names), all in the same screen.
+SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
+    CHALLENGE_ID_GREETING_LABEL: GreetingLabelSession,
+    CHALLENGE_ID_WELCOME_MESSAGE: WelcomeMessageSession,
+    CHALLENGE_ID_CLEAN_NAME: CleanNameSession,
+    CHALLENGE_ID_READ_ERROR: ReadErrorSession,
+    CHALLENGE_ID_TOTAL_GEMS: TotalGemsSession,
+    CHALLENGE_ID_GOAL_CHECK: GoalCheckSession,
+    CHALLENGE_ID_PLAYER_STATUS: PlayerStatusSession,
+    CHALLENGE_ID_ACTIVE_PLAYER: ActivePlayerSession,
+    CHALLENGE_ID_CHAMPION: ChampionSession,
+    CHALLENGE_ID_PODIUM: PodiumSession,
+    CHALLENGE_ID_HOURLY_TOTAL: HourlyTotalSession,
+    CHALLENGE_ID_PARTY_LIST: PartyListSession,
+    CHALLENGE_ID_PLAYER_CARD: PlayerCardSession,
+    CHALLENGE_ID_PLAYER_STACK: PlayerStackSession,
+    CHALLENGE_ID_FIRST_FUNCTION: FirstFunctionSession,
+    CHALLENGE_ID_FUNCTION_RESULT: FunctionResultSession,
+    CHALLENGE_ID_FIRST_ASSERT: FirstAssertSession,
+    CHALLENGE_ID_WEEKLY_REPORT: WeeklyReportSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -56,6 +133,24 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(FixFunctionsEngine())
     registry.register(build_extra_event_filter_engine())
     registry.register(build_extra_sr_stock_engine())
+    registry.register(GreetingLabelEngine())
+    registry.register(WelcomeMessageEngine())
+    registry.register(CleanNameEngine())
+    registry.register(ReadErrorEngine())
+    registry.register(TotalGemsEngine())
+    registry.register(GoalCheckEngine())
+    registry.register(PlayerStatusEngine())
+    registry.register(ActivePlayerEngine())
+    registry.register(ChampionEngine())
+    registry.register(PodiumEngine())
+    registry.register(HourlyTotalEngine())
+    registry.register(PartyListEngine())
+    registry.register(PlayerCardEngine())
+    registry.register(PlayerStackEngine())
+    registry.register(FirstFunctionEngine())
+    registry.register(FunctionResultEngine())
+    registry.register(FirstAssertEngine())
+    registry.register(WeeklyReportEngine())
     return registry
 
 
@@ -97,9 +192,10 @@ def screen_for_challenge(challenge_id: str, registry: ChallengeRegistry = DEFAUL
 def create_challenge_session(
     challenge_id: str, is_replay: bool = False, registry: ChallengeRegistry = DEFAULT_REGISTRY
 ) -> ChallengeSessionBase:
-    """Fresh Session (starter draft, no hints) of the class that the challenge's screen expects."""
+    """Fresh Session (starter draft, no hints): the challenge's own class or the one of its mode."""
     engine = registry.get(challenge_id)
-    return SESSION_BY_MODE[engine.definition.mode](engine, is_replay=is_replay)
+    session_class = SESSION_BY_CHALLENGE.get(challenge_id) or SESSION_BY_MODE[engine.definition.mode]
+    return session_class(engine, is_replay=is_replay)
 
 
 def resume_or_create_session(

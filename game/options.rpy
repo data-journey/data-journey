@@ -61,6 +61,7 @@ init python:
     build.classify("**.pyc", None)
     build.classify("**.pyo", None)
     build.classify("AGENTS.md", None)
+    build.classify("HANDOFF.md", None)
     build.classify("CLAUDE.md", None)
     build.classify("dist/**", None)
     build.classify("art/**", None)
@@ -84,6 +85,8 @@ init python:
     build.classify("game/playtest_log.*", None)
     build.classify("game/engines/playtest/**", None)
     build.classify("playtest-logs/**", None)
+    ## Atalho do menu para o protótipo do editor digitado
+    build.classify("game/prototype.*", None)
     build.classify("game/**.rpy", "archive")
     build.classify("game/**.rpyc", "archive")
     build.classify("game/**.py", "archive")

@@ -30,7 +30,7 @@ class ResultTable:
     def rows(self) -> list[ResultRow]:
         if self.session.last_result is not None:
             return self.session.last_result.rows_preview
-        return self.session.engine.pending_rows()
+        return self.session.pending_rows()
 
     @property
     def case_count(self) -> int:

@@ -1,0 +1,257 @@
+"""Executor do Python digitado: o que roda, o que é barrado e como o erro volta."""
+
+import copy
+import os
+import pickle
+import sys
+import unittest
+from unittest import mock
+
+GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game"))
+if GAME_DIR not in sys.path:
+    sys.path.insert(0, GAME_DIR)
+
+from engines.core.contracts import SUPPORTED_LANGUAGES
+from engines.python_runner.errors import MAX_DETAIL_LENGTH, ErrorKind, shorten
+from engines.python_runner.instrument import OPERATOR_SYMBOLS
+from engines.python_runner.operations import OPERATORS, build_builtins
+from engines.python_runner.runner import MAX_SOURCE_CHARS, run_code
+from engines.python_runner.syntax_rules import ALLOWED_METHODS, FORBIDDEN_NAMES
+from engines.screenplay.python_errors import PYTHON_ERROR_LINES, describe_error
+
+
+class RunnerTestCase(unittest.TestCase):
+    def assert_stops(self, source, kind, line_no=1):
+        error = run_code(source).error
+        self.assertIsNotNone(error, source)
+        self.assertEqual((error.kind, error.line_no), (kind, line_no), source)
+        return error
+
+    def assert_prints(self, source, *lines):
+        outcome = run_code(source)
+        self.assertIsNone(outcome.error, source)
+        self.assertEqual(outcome.output, lines, source)
+
+
+class ChapterOneCodeTests(RunnerTestCase):
+    """Os conceitos do Cap. 1 rodam como no Python de verdade."""
+
+    def test_variable_text_and_f_string(self):
+        self.assert_prints('player_name = "Ana"\nprint("Good morning,", player_name)', "Good morning, Ana")
+        self.assert_prints('name = "Ana"\nprint(f"Welcome, {name}! {1.5:.2f}")', "Welcome, Ana! 1.50")
+
+    def test_text_methods_and_types(self):
+        self.assert_prints('print("  LuNa ".strip().lower())', "luna")
+        self.assert_prints('print("300" + "50", int("300") + int("50"))', "30050 350")
+        self.assert_prints('print(type("a"), 350 >= 500)', "<class 'str'> False")
+
+    def test_conditions(self):
+        source = 'days = 3\nif days <= 1:\n    print("ACTIVE")\nelif days <= 7 and not days == 5:\n    print("RESTING")'
+        self.assert_prints(source, "RESTING")
+
+    def test_lists_and_loops(self):
+        self.assert_prints('top = ["a", "b", "c", "d"]\nprint(top[0], top[0:3])', "a ['a', 'b', 'c']")
+        source = "total = 0\nbig = []\nfor n in [1, 5, 9]:\n    total += n\n    if n > 2:\n        big.append(n)\n"
+        self.assert_prints(source + "print(total, len(big))", "15 2")
+
+    def test_list_of_dicts_in_a_tested_function(self):
+        source = (
+            "def count_active(players):\n"
+            "    total = 0\n"
+            "    for player in players:\n"
+            '        if int(player["matches"]) >= 1:\n'
+            "            total = total + 1\n"
+            "    return total\n"
+            'assert count_active([{"matches": "3"}, {"matches": "0"}]) == 1\n'
+            'print("ok")'
+        )
+        self.assert_prints(source, "ok")
+
+    def test_variables_keep_only_simple_values(self):
+        outcome = run_code('name = "Ana"\nlevel = 3\nitems = [1]\ndef f():\n    return 1')
+        self.assertEqual(outcome.variables, {"name": "Ana", "level": 3})
+
+    def test_in_place_add_keeps_the_same_list(self):
+        self.assert_prints("a = b = [1]\na += [2]\nprint(b)", "[1, 2]")
+        self.assert_prints('count = {"br": 1}\ncount["br"] += 1\nprint(count)', "{'br': 2}")
+
+    def test_blank_lines_and_empty_code(self):
+        self.assert_prints("")
+        self.assert_prints('print("a")\nprint()\nprint("b")', "a", "", "b")
+
+
+class FriendlyErrorTests(RunnerTestCase):
+    def test_syntax_errors_point_at_the_line(self):
+        self.assert_stops('print("oi)', ErrorKind.SYNTAX_QUOTE)
+        self.assert_stops('x = 1\nprint("oi"', ErrorKind.SYNTAX_BRACKET, 2)
+        self.assert_stops("if 1\n    pass", ErrorKind.SYNTAX_COLON)
+        self.assert_stops("if 1:\nprint(1)", ErrorKind.SYNTAX_INDENT, 2)
+        self.assert_stops("x = = 1", ErrorKind.SYNTAX)
+
+    def test_runtime_errors_point_at_the_line(self):
+        self.assert_stops('"a" + 1', ErrorKind.TYPE)
+        self.assert_stops('x = 1\nint("abc")', ErrorKind.VALUE, 2)
+        self.assert_stops("x = [1]\nprint(x[3])", ErrorKind.INDEX, 2)
+        self.assert_stops("1 / 0", ErrorKind.ZERO_DIVISION)
+        self.assert_stops("assert 1 == 2", ErrorKind.ASSERTION)
+
+    def test_error_inside_a_function_blames_the_inner_line(self):
+        self.assert_stops("def f(x):\n    return x + 1\nf('a')", ErrorKind.TYPE, 2)
+
+    def test_detail_names_what_is_missing(self):
+        self.assertEqual(self.assert_stops("print(Ana)", ErrorKind.NAME).detail, "Ana")
+        self.assertEqual(self.assert_stops('x = {}\nx["level"]', ErrorKind.KEY, 2).detail, "'level'")
+
+    def test_variable_used_before_being_stored_in_the_function(self):
+        self.assert_stops("total = 0\ndef add():\n    total += 1\nadd()", ErrorKind.LOCAL_NAME, 3)
+
+    def test_output_before_the_error_is_kept(self):
+        outcome = run_code('print("a")\nprint(b)')
+        self.assertEqual((outcome.output, outcome.error.line_no), (("a",), 2))
+
+    def test_every_kind_has_a_sentence_in_every_language(self):
+        self.assertEqual(set(PYTHON_ERROR_LINES), set(ErrorKind))
+        for kind, texts in PYTHON_ERROR_LINES.items():
+            self.assertEqual(set(texts), set(SUPPORTED_LANGUAGES), kind)
+
+    def test_sentence_shows_code_with_braces_as_typed(self):
+        error = self.assert_stops('print(f"{1:99999}")', ErrorKind.NOT_YET)
+        self.assertIn("{1:99999}", describe_error(error, "pt_br"))
+
+    def test_long_detail_is_cut(self):
+        self.assertEqual(len(shorten("x" * 100)), MAX_DETAIL_LENGTH)
+
+
+class SandboxTests(RunnerTestCase):
+    """Nada do jogador chega ao disco, à rede ou ao interior do Python."""
+
+    def test_imports_and_later_chapters_are_refused_before_running(self):
+        for source in ("import os", "from os import path", "class A:\n    pass", "f = lambda: 1", "[x for x in [1]]"):
+            outcome = run_code('print("ran")\n' + source)
+            self.assertEqual((outcome.error.kind, outcome.output), (ErrorKind.NOT_YET, ()), source)
+
+    def test_dangerous_names_are_refused(self):
+        for name in FORBIDDEN_NAMES:
+            self.assert_stops(f'{name}("x")', ErrorKind.NOT_ALLOWED)
+
+    def test_python_internals_are_unreachable(self):
+        sources = ("(1).__class__", "__builtins__", "__import__('os')", "_dj_tick = 1", "def f(__x):\n    pass")
+        for source in sources:
+            self.assertEqual(run_code(source).error.kind, ErrorKind.NOT_ALLOWED, source)
+
+    def test_format_method_and_loose_methods_are_refused(self):
+        self.assert_stops('"{0.x}".format(1)', ErrorKind.NOT_YET)
+        self.assert_stops("a = []\nadd = a.append", ErrorKind.NOT_YET, 2)
+
+    def test_type_does_not_create_classes(self):
+        self.assert_stops('type("A", (), {})', ErrorKind.TYPE)
+
+    def test_type_of_a_type_does_not_reach_the_metaclass(self):
+        source = 'T = type(type(1))\nN = T("N", (type(1),), {})\nx = N(9)'
+        self.assert_stops(source, ErrorKind.NOT_YET, 1)
+
+    def test_constants_without_brakes_are_refused(self):
+        for source in ('x = b"a" * 10 ** 10', 'x = b"%300000000d" % 1', "x = 1j", "x = ..."):
+            with self.subTest(source=source):
+                self.assert_stops(source, ErrorKind.NOT_YET)
+
+    def test_builtins_are_only_the_listed_ones(self):
+        expected = {
+            "abs", "bool", "dict", "enumerate", "float", "int", "len", "list", "max", "min",
+            "print", "range", "round", "sorted", "str", "sum", "type",
+        }  # fmt: skip
+        self.assertEqual(set(build_builtins(mock.Mock())), expected)
+
+    def test_a_run_leaves_nothing_for_the_next_one(self):
+        run_code("secret = 1\nprint = 2")
+        self.assert_stops("secret", ErrorKind.NAME)
+        self.assert_prints("print(1)", "1")
+
+    def test_operators_match_between_the_two_tables(self):
+        self.assertEqual(set(OPERATOR_SYMBOLS.values()), set(OPERATORS))
+        self.assertNotIn("extend", ALLOWED_METHODS)
+
+
+class BrakeTests(RunnerTestCase):
+    """Código que nunca acaba ou cresce sem parar é interrompido, com a linha certa."""
+
+    def test_endless_code_stops(self):
+        self.assert_stops("while True:\n    pass", ErrorKind.ENDLESS)
+        self.assert_stops("a = [1]\nfor x in a:\n    a.append(x)", ErrorKind.ENDLESS, 2)
+        self.assert_stops("def f():\n    f()\nf()", ErrorKind.ENDLESS)
+
+    def test_clock_stops_slow_steps(self):
+        with mock.patch("engines.python_runner.limits.MAX_SECONDS", -1.0):
+            self.assert_stops("for x in [1]:\n    pass", ErrorKind.SLOW)
+
+    def test_huge_values_stop_before_being_built(self):
+        for source in ("9 ** 9 ** 9", '"a" * 10 ** 9', "[0] * 10 ** 9", "range(10 ** 12)", "round(5, -(10 ** 9))"):
+            self.assert_stops(source, ErrorKind.TOO_BIG)
+
+    def test_values_that_double_every_turn_stop(self):
+        bodies = (
+            ("a = []", "a = [a, a]", 3),
+            ('a = "ab"', 'a = f"{a}{a}"', 3),
+            ('a = "ab"', "a += a", 3),
+            ("a = [1]", "a[0:0] = a", 3),
+            ("a = {}", 'a = {"x": a, "y": a}.values()', 3),
+            ("a = []", "b = []\n    b.append(a)\n    b.append(a)\n    a = b", None),
+        )
+        for start, body, line_no in bodies:
+            error = run_code(f"{start}\nwhile True:\n    {body}").error
+            self.assertEqual(error.kind, ErrorKind.TOO_BIG, body)
+            self.assertIn(line_no, (None, error.line_no), body)
+
+    def test_list_grown_by_append_is_measured_before_being_walked(self):
+        grow = 'x = "a" * 1000\nvalues = []\nfor i in range(100):\n    values.append(x)\n'
+        for use in ("print(values)", "text = str(values)", 'text = f"{values}"', "print(1, end=values)"):
+            with self.subTest(use=use):
+                self.assert_stops(grow + use, ErrorKind.TOO_BIG, 5)
+        # Leva quase 1 s: sem afastar o relógio, um computador ocupado para antes pelo tempo.
+        with mock.patch("engines.python_runner.limits.MAX_SECONDS", 60.0):
+            self.assert_stops(
+                "x = [0] * 100\nvalues = []\nfor i in range(20000):\n    values.append(x)\ntotal = sum(values, [])",
+                ErrorKind.TOO_BIG,
+                5,
+            )
+
+    def test_correct_long_loops_are_not_accused(self):
+        self.assert_prints("a = []\nfor i in range(8000):\n    a += [i]\nprint(len(a))", "8000")
+        self.assert_prints("a = []\nwhile len(a) < 8000:\n    a.append(1)\nprint(len(a))", "8000")
+
+    def test_in_place_add_also_stops_growing(self):
+        self.assert_stops("a = [1]\nwhile True:\n    a += a", ErrorKind.TOO_BIG, 3)
+
+    def test_old_style_formatting_and_wide_formats_are_refused(self):
+        self.assert_stops('"%9999999d" % 1', ErrorKind.NOT_YET)
+        self.assert_stops('width = 9\nf"{1:{width}}"', ErrorKind.NOT_YET, 2)
+
+    def test_too_much_output_stops(self):
+        self.assert_stops('while True:\n    print("x" * 1000)', ErrorKind.TOO_BIG, 2)
+
+    def test_absurd_sources_do_not_crash(self):
+        self.assert_stops("x" * (MAX_SOURCE_CHARS + 1), ErrorKind.TOO_BIG, None)
+        for source in ("(" * 3000, "-" * 3900 + "1", "a\x00", "[" * 150 + "]" * 150):
+            self.assertIsNotNone(run_code(source))
+
+
+class SaveSafetyTests(unittest.TestCase):
+    def test_kinds_keep_the_value_written_in_old_saves(self):
+        self.assertEqual({kind.name.lower() for kind in ErrorKind}, {kind.value for kind in ErrorKind})
+        self.assertEqual(
+            {kind.value for kind in ErrorKind},
+            {
+                *("syntax", "syntax_quote", "syntax_bracket", "syntax_colon", "syntax_indent", "name", "local_name"),
+                *("type", "value", "index", "key", "zero_division", "assertion", "not_yet", "not_allowed"),
+                *("endless", "slow", "too_big", "other"),
+            },
+        )
+
+    def test_outcome_survives_a_save(self):
+        outcome = run_code('name = "Ana"\nprint(name)\nprint(other)')
+        self.assertEqual(pickle.loads(pickle.dumps(outcome)), outcome)
+        self.assertEqual(copy.deepcopy(outcome), outcome)
+
+
+if __name__ == "__main__":
+    unittest.main()

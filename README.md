@@ -7,7 +7,7 @@
 - **Engine:** Ren'Py 8.x (Python 3 embutido + Screen Language)
 - **Plataforma:** PC-first (Windows / Linux / macOS), 100% offline, motores em Python puro (pronto para Web/Android futuro)
 - **Idiomas:** Texto/UI em **PT-BR (base)**, **EN** e **JA** | Vozes em **Japonês (JA)** | Código, tabelas e tokens técnicos em **Inglês simples**
-- **Classificação:** Livre / 12+
+- **Classificação:** 12+
 
 ---
 
@@ -90,6 +90,6 @@ data-journey/
 
 ## Licenciamento Dual
 
-- **Código-fonte e motores educativos** (`game/engines/`, infraestrutura e scripts de sistema): **Apache License 2.0** (ver [LICENSE](LICENSE)). As falas e os textos didáticos em `game/engines/screenplay/` e `game/engines/data/glossary_ch00.py` ficam **fora** da Apache 2.0: são conteúdo criativo.
+- **Código-fonte e motores educativos** (`game/engines/`, infraestrutura e scripts de sistema): **Apache License 2.0** (ver [LICENSE](LICENSE)). As falas e os textos didáticos em `game/engines/screenplay/` e `game/engines/data/glossary_ch*.py` ficam **fora** da Apache 2.0: são conteúdo criativo.
 - **Conteúdo criativo original** (roteiro, personagens, universo *PixelNeko Studios* / *Starlight Chronicles*, arte definitiva e áudio original): **Todos os Direitos Reservados**.
 - **Ativos de terceiros:** todos os créditos e termos de uso ficam registrados em [CREDITS.md](CREDITS.md).

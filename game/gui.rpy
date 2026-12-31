@@ -116,6 +116,7 @@ define DJ_DANGER_HOVER = "#991B1B"
 
 ## Barras, Véus e Translucidez
 define DJ_BAR_TRACK_LIGHT = "#E5DCCB"
+define DJ_TRANSPARENT = "#0000"
 define DJ_SCRIM = "#0F172AE8"
 define DJ_SCRIM_SOFT = "#0F172ACC"
 define DJ_SCRIM_STRONG = "#0F172AF2"
@@ -126,6 +127,7 @@ define DJ_PAPER_GLASS = "#FAF6EEF5"
 
 ## Cores de placeholders geométricos (usadas por game/images/placeholders.rpy)
 define DJ_PLACEHOLDER_NAVY = "#23304F"
+define DJ_NIGHT_TINT = "#7C8CC0"
 define DJ_PLACEHOLDER_YARA_NEUTRAL = "#26324DE6"
 define DJ_PLACEHOLDER_YARA_SMUG = "#2D254CE6"
 define DJ_PLACEHOLDER_YARA_BLUSH = "#4A2540E6"
@@ -137,6 +139,11 @@ define DJ_PLACEHOLDER_LIA_EXCITED = "#3F3420E6"
 define DJ_PLACEHOLDER_LIA_GRIN = "#223A4AE6"
 define DJ_PLACEHOLDER_LIA_PANIC = "#4B232AE6"
 define DJ_PLACEHOLDER_LIA_EXPLAINING = "#24364BE6"
+define DJ_PLACEHOLDER_DALVA = "#4A2A2AE6"
+define DJ_PLACEHOLDER_IRIS = "#4A3A1CE6"
+define DJ_PLACEHOLDER_MAYA = "#233B4AE6"
+define DJ_PLACEHOLDER_VISITOR = "#1E2636E6"
+define DJ_PLACEHOLDER_BAKERY = "#E9CFA6"
 
 ## Janela do NekoCode nas telas de desafio (px). O corpo ocupa o que sobra entre as barras.
 define DJ_IDE_DIVIDER = 1
@@ -155,7 +162,6 @@ define DJ_IDE_EDITOR_HEIGHT = DJ_IDE_BODY_HEIGHT - DJ_IDE_TERMINAL_HEIGHT - DJ_I
 define DJ_PROJECT_ROW_HEIGHT = 36
 define DJ_CHAT_PORTRAIT_SIZE = (132, 178)
 define DJ_TERMINAL_ROW_HEIGHT = 30
-define DJ_OS_CLOCK = "14:20"
 
 ## Colunas das tabelas (px). Cabeçalho, linhas e total leem a mesma tupla (G3A-U3).
 define DJ_TABLE_COLUMN_SPACING = 10
@@ -170,6 +176,8 @@ define DJ_LOOP_TOTAL_LABEL_COLUMNS = 3
 define DJ_LOOP_TOTAL_LABEL_WIDTH = sum(DJ_LOOP_TABLE_COLUMNS[:DJ_LOOP_TOTAL_LABEL_COLUMNS]) + DJ_TABLE_COLUMN_SPACING * (DJ_LOOP_TOTAL_LABEL_COLUMNS - 1)
 ## Desafio 3: entrada | esperado | obtido
 define DJ_DEBUG_TABLE_COLUMNS = (330, 180, 200)
+## Desafio digitado: teste | esperado | saiu
+define DJ_TYPED_TABLE_COLUMNS = (150, 360, 360)
 ## Menu Desafios: título | mentora | rank | pontos
 define DJ_TRAINING_LIST_COLUMNS = (590, 140, 110, 84)
 
@@ -190,6 +198,8 @@ define gui.text_font = dj_font("fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
 define gui.name_text_font = dj_font("fonts/MPLUS1p-Bold.ttf", "fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
 define gui.interface_text_font = dj_font("fonts/MPLUS1p-Regular.ttf", "DejaVuSans.ttf")
 define DJ_MONO_FONT = dj_font("fonts/JetBrainsMono-Regular.ttf", "DejaVuSans.ttf")
+## Código com texto do jogador: a mono não tem kana/kanji, e o nome no crachá pode ter.
+define DJ_CODE_FONT = FontGroup().add(DJ_MONO_FONT, 0x0000, 0x2FFF).add(gui.text_font, None, None)
 
 ## Tamanhos de fonte legíveis em 1920x1080
 define gui.text_size = 33

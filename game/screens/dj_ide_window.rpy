@@ -65,8 +65,15 @@ screen dj_ide_window(session, active_lang, screen_name, is_replay, run_label, wa
             use dj_mentor_card(session, active_lang)
 
         use dj_ide_statusbar(session)
-        use dj_os_taskbar
+        use dj_os_taskbar(session.engine.definition.clock)
 
     ## Roda do mouse/PageUp não pode recriar a sessão e apagar o progresso (GAP-A2).
+    ## Tab ligaria o avanço rápido da história; ao digitar, ele muda de linha (dj_typed_lines).
+    if not session.is_typing:
+        if session.has_typing and session.can_indent_active_line:
+            key "K_TAB" action DJInvoke(dj_indent_field, session, session.active_line_id, 1)
+            key "shift_K_TAB" action DJInvoke(dj_indent_field, session, session.active_line_id, -1)
+        else:
+            key "toggle_skip" action NullAction()
     key "rollback" action NullAction()
     key "rollforward" action NullAction()

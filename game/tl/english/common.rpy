@@ -552,6 +552,12 @@ translate english strings:
     old "Fechar versões"
     new "Close versions"
 
+    old "[row.question.caption!t] Já perguntei."
+    new "[row.question.caption!t] Already asked."
+
+    old "PROJETO"
+    new "PROJECT"
+
     old "TREINO"
     new "TRAINING"
 
@@ -602,3 +608,225 @@ translate english strings:
 
     old "Silenciar tudo: [mute_state!t]"
     new "Mute all: [mute_state!t]"
+
+    # game/screens — desafio digitado (Cap. 1)
+    old "Escreva dentro dos campos. Tab muda de linha."
+    new "Type inside the fields. Tab changes line."
+
+    old "Montar com blocos"
+    new "Build with blocks"
+
+    old "Digitar"
+    new "Type"
+
+    old "▶ TESTAR"
+    new "▶ TEST"
+
+    old "Teste"
+    new "Test"
+
+    old "Saiu"
+    new "Got"
+
+    old "Linha %(line_no)d: %(error)s"
+    new "Line %(line_no)d: %(error)s"
+
+    old "Linha %(line_no)d: %(code)s. Escrever nesta linha"
+    new "Line %(line_no)d: %(code)s. Write on this line"
+
+    old "Desfazer o recuo da linha %(line_no)d"
+    new "Undo the indent of line %(line_no)d"
+
+    old "Recuar a linha %(line_no)d"
+    new "Indent line %(line_no)d"
+
+    # game/screens — saves por episódio e passagem de capítulo
+    old "CAPÍTULO 0 CONCLUÍDO"
+    new "CHAPTER 0 COMPLETE"
+
+    old "PRÓXIMO CAPÍTULO"
+    new "NEXT CHAPTER"
+
+    old "Continuar para o Capítulo 1"
+    new "Continue to Chapter 1"
+
+    old "Salvo em Episódios."
+    new "Saved in Episodes."
+
+    old "Não deu para salvar aqui. Use Salvar no menu (Esc)."
+    new "Couldn't save here. Use Save in the menu (Esc)."
+
+    old "Salvando..."
+    new "Saving..."
+
+    old "Começar"
+    new "Start"
+
+    old "Episódios"
+    new "Episodes"
+
+    # game/screens — NekoSlack
+    old "#geral"
+    new "#general"
+
+    old "#dados-alertas"
+    new "#data-alerts"
+
+    old "#random-memes"
+    new "#random-memes"
+
+    old "#manutencao"
+    new "#maintenance"
+
+    old "Bento"
+    new "Bento"
+
+    old "Dora"
+    new "Dora"
+
+    old "Jogador"
+    new "Player"
+
+    old "Alerta"
+    new "Alert"
+
+    old "Prédio"
+    new "Building"
+
+    old "Manutenção"
+    new "Maintenance"
+
+    old "Chamado"
+    new "Ticket"
+
+    old "Responder:"
+    new "Reply:"
+
+    old "★ Convite"
+    new "★ Invite"
+
+    old "com [mentor_name]"
+    new "with [mentor_name]"
+
+    old "[place.name!t], com [mentor_name]."
+    new "[place.name!t], with [mentor_name]."
+
+    old "[place.name!t], com [mentor_name]. Tem um convite."
+    new "[place.name!t], with [mentor_name]. There is an invite."
+
+    old "Sala de servidores"
+    new "Server room"
+
+    old "Copa"
+    new "Pantry"
+
+    old "Casa"
+    new "Home"
+
+    old "Padaria da esquina"
+    new "Corner bakery"
+
+    old "Trabalho"
+    new "Work"
+
+    old "Refazer desafios"
+    new "Redo challenges"
+
+    old "Tomar café com a Dalva"
+    new "Have coffee with Dalva"
+
+    old "Começar o dia"
+    new "Start the day"
+
+    old "Já fui hoje"
+    new "Already went today"
+
+    old "Voltar ao mapa"
+    new "Back to the map"
+
+    old "Dalva"
+    new "Dalva"
+
+    old "Onde eu parei"
+    new "Where I left off"
+
+    old "O que aconteceu"
+    new "What happened"
+
+    old "O que eu quero agora"
+    new "What I want now"
+
+    old "Convites"
+    new "Invites"
+
+    old "Aceitei um convite para o fim do dia."
+    new "I accepted an invite for the end of the day."
+
+    old "Nenhum convite esperando."
+    new "No invites waiting."
+
+    old "Convite esperando no tempo livre: %s."
+    new "Invite waiting in free time: %s."
+
+    old "Corredor"
+    new "Hallway"
+
+    old "Dez minutos até a próxima tarefa"
+    new "Ten minutes until the next task"
+
+    old "Fim do que já está pronto. O próximo episódio está em produção."
+    new "That's all for now. The next episode is in production."
+
+    old "Lobby"
+    new "Lobby"
+
+    old "Fórum"
+    new "Forum"
+
+    old "Bancada"
+    new "Workbench"
+
+    old "Mesa da Yara"
+    new "Yara's desk"
+
+    old "Antes de ir embora"
+    new "Before heading home"
+
+    old "Sala de reunião"
+    new "Meeting room"
+
+    old "Janela do corredor"
+    new "Hallway window"
+
+    old "Vinte minutos com um bolo enorme"
+    new "Twenty minutes with a huge cake"
+
+    old "O fim do expediente"
+    new "The end of the workday"
+
+    old "Escada"
+    new "Ladder"
+
+    old "Depois das 14h12"
+    new "After 2:12 p.m."
+
+    old "Escada de emergência"
+    new "Emergency stairs"
+
+    old "Até a impressora acordar"
+    new "Until the printer wakes up"
+
+    old "Terraço"
+    new "Rooftop"
+
+    old "Antes que a sexta comece de verdade"
+    new "Before Friday Really Starts"
+
+    old "Sexta, depois"
+    new "Friday, Afterwards"
+
+    old "Papel, nuvem e pão"
+    new "Paper, clouds and bread"
+
+    old "Escreva dentro do campo. Tab recua a linha."
+    new "Write inside the field. Tab indents the line."

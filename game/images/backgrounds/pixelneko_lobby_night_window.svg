@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="860">
+      <stop offset="0" stop-color="#0B1230" stop-opacity="0.94"/>
+      <stop offset="0.55" stop-color="#1B2350" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#141A38" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <polygon fill="url(#night)" points="1721,314 1825,277 1825,819 1721,782"/>
+  <polygon fill="url(#night)" points="1861,269 1920,252 1920,858 1861,832"/>
+  <polygon fill="#0B1230" fill-opacity="0.94" points="1816,112 1824,109 1824,250 1816,253"/>
+</svg>
