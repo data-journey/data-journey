@@ -3,7 +3,7 @@
 **Fase atual:** 3 — Vertical Slice (playtest cego e validação do *Fun Risk*)
 **Gate em jogo:** Gate 3B → publicação pública do M1 no itch.io
 
-Enquanto houver critério aberto aqui, o job `itch` do CI não publica (`python tools/openspec_check.py --gate-closed bootstrap-chapter-0-prototype`, requisito `G3A-P1`). A GitHub Release continua saindo.
+Enquanto houver critério aberto aqui, o job `itch` do CI não envia a versão final, só as de teste com sufixo `-alpha`, `-beta` ou `-rc` (`python tools/openspec_check.py --gate-closed bootstrap-chapter-0-prototype`, requisito `G3A-P1`). A GitHub Release continua saindo.
 
 Regras deste arquivo (validadas por `tools/openspec_check.py`):
 - Só marque `[x]` com **evidência:** preenchida. Caminhos em crase precisam existir no repositório.
