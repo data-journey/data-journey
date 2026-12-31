@@ -11,7 +11,7 @@
 1. Copie o **núcleo de estilo** (seção 2) e o **bloco do tipo** (cenário, CG, sprite, objeto ou guia).
 2. Cole o prompt do asset logo depois. Ele já descreve a cena inteira, inclusive a aparência de quem aparece.
 3. Cole o **prompt negativo** no campo próprio. Se a ferramenta não tiver esse campo, escreva "Avoid:" e cole no fim.
-4. Se houver personagem, anexe a imagem-mestre dela como referência. Yara: `tools/masters/yara_master.jpg`. Lia: `tools/masters/lia_master.jpg`. Íris e Maya: só depois de aprovar o visual e congelar a mestre.
+4. Se houver personagem, anexe a imagem-mestre dela como referência. Mestres prontas em `tools/masters/`: Yara (`yara_master.jpg`), Lia (`lia_master.jpg`), Dalva (`dalva_master.jpg`), Íris (`iris_master.jpg`) e Maya (`maya_master.jpg`).
 5. Gere de 3 a 4 opções, escolha uma e corrija detalhes por edição local, sem gerar tudo de novo.
 6. Guarde o original em `art/raw/` e passe por `tools/process_assets.py` (seção 3).
 7. Registre arquivo, ferramenta e data no `CREDITS.md` **no mesmo commit**.
@@ -88,7 +88,7 @@ Guia, some: speech bubble, caption, messy sketch, realistic cat, more than four 
 | Tipo | Pasta em `game/` | Tamanho final | Fundo | Como finalizar |
 | :-- | :-- | :-- | :-- | :-- |
 | Cenário | `images/backgrounds/` | 1920x1080 PNG | cheio | `process_assets.py --mode background` |
-| Sprite | `images/characters/` | altura: Yara 950, Lia 920, Íris 880, Maya 980 | transparente | gerar em verde `#00FF00`; `--mode sprite --target-height N` |
+| Sprite | `images/characters/` | altura: Yara 950, Lia 920, Dalva 900, Íris 880, Maya 980, Visitante 920 | transparente | gerar em verde `#00FF00`; `--mode sprite --target-height N` |
 | Guia Mangá | `images/manga_panels/` | 1280x720 PNG, até 700 KB | papel creme | gerar folha 2x2 (2560x1440), cortar em 4, `--mode manga_panel`, reduzir a 256 cores |
 | CG *(pasta proposta)* | `images/cg/` | 1920x1080 PNG | cheio | `--mode background` serve |
 | Objeto *(pasta proposta)* | `images/props/` | altura de 400 a 800 PNG | transparente | `--mode sprite` com a altura desejada |
@@ -147,7 +147,7 @@ O projeto permite, com condições já escritas em `CREDITS.md` e nos specs:
 | `yara_explaining` | One finger raised, focused and clear gaze, mouth slightly open mid-sentence. |
 | `yara_happy` | Shoulders relaxed, rare small genuine smile, softened eyes, quiet pride. |
 
-Novas: `yara_sad` está no [Cap. 4](ch04.md); o conjunto sem fone, no [Cap. 6](ch06.md).
+Novas: `yara_sad` (pronto no jogo em 2026-12-29, prompt no [Cap. 4](ch04.md)); o conjunto sem fone (7 expressões), no [Cap. 6](ch06.md).
 
 <a id="lia"></a>
 ### Lia · visual já definido
@@ -168,10 +168,28 @@ Novas: `yara_sad` está no [Cap. 4](ch04.md); o conjunto sem fone, no [Cap. 6](c
 | `lia_panic` | Both hands on her head, wavy open mouth, one sweat drop. |
 | `lia_explaining` | One open hand drawing something in the air, bright mentor smile, mouth open. |
 
-Novas: `lia_blush` e `lia_sad` estão no [Cap. 2](ch02.md).
+Novas: `lia_blush` e `lia_sad` (prontos no jogo em 2026-12-29, prompts no [Cap. 2](ch02.md)).
+
+<a id="dalva"></a>
+### Dalva · visual completo em 2026-12-30 (mestre + 4/4 expressões no jogo)
+
+**Identidade:** uns 60 anos ("cinquenta e nove"), cabelo castanho-escuro curto com fios grisalhos, batom vermelho, lápis amarelo atrás da orelha, pano de prato creme dobrado no ombro e avental bordô sobre blusa creme de gola e calça marinho. **Silhueta:** firme, postura de quem manda no balcão da padaria. **Cor dominante:** bordô e creme. **Situação:** mestre `tools/masters/dalva_master.jpg` congelada e todas as 4 expressões (`dalva_neutral`, `dalva_grin`, `dalva_stern`, `dalva_quiet`) no jogo.
+
+**Prompt-base** · + estilo comum: Sprite
+
+> Adult woman around 60 years old, charismatic owner of a neighborhood corner bakery counter. Warm medium-light tan skin, dignified laugh lines around her eyes and mouth, short neat dark-brown hair streaked with silver-grey, observant dark brown eyes, classic bright red lipstick, a wooden yellow pencil tucked behind one ear. Crisp warm-cream collared short-sleeve blouse (#FAF6EE), clean folded white cotton dish towel draped neatly over one shoulder, sturdy burgundy-red cotton bib apron (#9F2D3A), dark-navy trousers (#1A233A). Relaxed upright posture, one hand near her apron pocket. Observant measuring look with a small confident closed-mouth smile.
+
+**Expressões** (usar `tools/masters/dalva_master.jpg` como referência e trocar a última frase):
+
+| Arquivo | Pose e rosto | Situação |
+| :-- | :-- | :-- |
+| `dalva_neutral` | Relaxed upright posture, observant measuring look, small confident closed-mouth smile. | no jogo |
+| `dalva_grin` | One index finger pointed playfully upward, other hand on hip, bright sparkling eyes with happy laugh lines, wide victorious smile. | no jogo |
+| `dalva_stern` | One hand firmly on her hip, one eyebrow sharply raised, piercing steady eyes, firm pressed closed red lips. | no jogo |
+| `dalva_quiet` | Holding a plain dark-navy smartphone gently at waist/chest level (no text on screen), looking down at the phone instead of the viewer, softened eyebrows, quiet closed mouth, no tears. | no jogo |
 
 <a id="iris"></a>
-### Íris · conceito APROVADO em 2026-12-28; falta aprovar a primeira imagem
+### Íris · visual completo em 2026-12-30 (`tools/masters/iris_master.jpg`; 6/6 expressões no jogo)
 
 **Ideia:** uma pessoa arrumada como uma gaveta. Tudo reto, fechado e no lugar, até ela gostar de alguém. **Silhueta:** baixa (1,60 m), adulta e geométrica. O sprite corta na coxa, então a diferença está da cintura para cima: chanel reto como capacete, ombros retos, gola fechada e as mãos juntas na frente. **Cor dominante:** mostarda e cobre, que nenhuma das outras usa. **Marcas:** óculos redondos finos, caneta atrás da orelha, rolinho de etiquetas em branco preso a um cordão. **Cores:** pele `#F3D9C4`, olhos `#8A7B3F`, cabelo `#9A4A2C`, cardigã `#D99A1F`, camisa `#FAF6EE`, saia `#1A233A`, óculos `#8C6D3F` (latão; o dourado fica só para SSR). **De costas:** a linha reta do chanel na nuca e o cordão das etiquetas.
 
@@ -193,7 +211,7 @@ Novas: `lia_blush` e `lia_sad` estão no [Cap. 2](ch02.md).
 **Se não aprovar:** manter silhueta e óculos, trocar mostarda por verde-escuro e o ruivo por cabelo preto preso em coque. Perde contraste com a Yara.
 
 <a id="maya"></a>
-### Maya · conceito APROVADO em 2026-12-28; falta aprovar a primeira imagem
+### Maya · visual completo em 2026-12-30 (`tools/masters/maya_master.jpg`; 6/6 expressões no jogo)
 
 **Ideia:** uma pessoa que parece trazer o próprio clima. Tudo comprido, solto e lento. **Silhueta:** a mais alta das quatro; o sprite corta na coxa, então a diferença está da cintura para cima: trança frouxa e grossa caindo no peito, gola alta larga, lapelas caídas e mangas compridas que cobrem metade das mãos. **Cor dominante:** azul-claro e lilás acinzentado, com pele morena clara. **Marcas:** olhos de sono, notebook fino aberto sobre o antebraço, presilha de concha. **Cores:** cabelo `#B4A7C7`, casaco `#BFE3F5`, gola `#FAF6EE`, calça `#1A233A`, olhos `#5F8C95`, presilha `#F472B6`. O guarda-chuva **não** entra no sprite (ver seção 8).
 
