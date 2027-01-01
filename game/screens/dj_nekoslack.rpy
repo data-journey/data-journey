@@ -74,6 +74,7 @@ define DJ_CHAT_MEMBERS = {
         ChatMember("yara", _("Yara"), DJ_PINK, "images/avatars/avatar_yara.png"),
         ChatMember("dora", _("Dora"), DJ_IDE_KEYWORD, "images/avatars/avatar_dora.png"),
         ChatMember("iris", _("Íris"), DJ_IDE_NUMBER, "images/avatars/avatar_iris.png"),
+        ChatMember("zeca", "ZecaPudim", DJ_CYAN),
         ChatMember("gamer", _("Jogador"), DJ_SOFT_ON_DARK),
         ChatMember("alert_bot", _("Alerta"), DJ_FAIL),
         ChatMember("building", _("Prédio"), DJ_SOFT_ON_DARK),
@@ -87,6 +88,7 @@ define chat_lia = DJChatCharacter(DJ_CHAT_MEMBERS["lia"])
 define chat_yara = DJChatCharacter(DJ_CHAT_MEMBERS["yara"])
 define chat_dora = DJChatCharacter(DJ_CHAT_MEMBERS["dora"])
 define chat_iris = DJChatCharacter(DJ_CHAT_MEMBERS["iris"])
+define chat_zeca = DJChatCharacter(DJ_CHAT_MEMBERS["zeca"])
 define chat_gamer = DJChatCharacter(DJ_CHAT_MEMBERS["gamer"])
 define chat_alert = DJChatCharacter(DJ_CHAT_MEMBERS["alert_bot"])
 define chat_building = DJChatCharacter(DJ_CHAT_MEMBERS["building"])

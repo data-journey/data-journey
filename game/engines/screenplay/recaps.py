@@ -167,4 +167,16 @@ RECAPS = {
             ja="データベース担当のイリスに、ランキングの人たちの国を教えてもらいたい。",
         ),
     ),
+    "ch02_ep4": Recap(
+        happened=line(
+            pt_br="A Íris mandou os países em nove segundos, e um aviso: um deles vai precisar de mais espaço.",
+            en="Íris sent the countries in nine seconds, with a warning: one of them will need more room.",
+            ja="イリスは9秒で国のデータをくれた。「一つの国は、広い場所が必要」という忠告つきで。",
+        ),
+        wants=line(
+            pt_br="Contar os jogadores de cada país e pôr as bandeiras no ranking da Dora.",
+            en="Count the players of each country and put the flags on Dora's ranking.",
+            ja="国ごとの人数を数えて、ドラのランキングに国旗をつけたい。",
+        ),
+    ),
 }

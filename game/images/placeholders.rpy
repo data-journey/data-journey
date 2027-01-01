@@ -1617,3 +1617,91 @@ image manga ch02_p24_set = dj_asset(
         (60, 180), Text('uma vez cada', size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch02_p25_count_group = dj_asset(
+    "images/manga_panels/ch02_p25_count_group.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CONTAR POR GRUPO 1/4: UM MAPA E UM SACO DE GRÃOS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('um grão, um jogador', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p26_count_group = dj_asset(
+    "images/manga_panels/ch02_p26_count_group.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CONTAR POR GRUPO 2/4: ILHA NOVA, CONTADOR NOVO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('if country not in counts', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p27_count_group = dj_asset(
+    "images/manga_panels/ch02_p27_count_group.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CONTAR POR GRUPO 3/4: JÁ TEM? SÓ SOMA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('counts[country] + 1', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p28_count_group = dj_asset(
+    "images/manga_panels/ch02_p28_count_group.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CONTAR POR GRUPO 4/4: UM TOTAL POR ILHA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('{ilha: total}', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p29_match_by_id = dj_asset(
+    "images/manga_panels/ch02_p29_match_by_id.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CRUZAR POR ID 1/4: DOIS QUADROS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('quem mora • quem jogou', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p30_match_by_id = dj_asset(
+    "images/manga_panels/ch02_p30_match_by_id.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CRUZAR POR ID 2/4: UM FIO POR PAR", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('player_id in event_ids', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p31_match_by_id = dj_asset(
+    "images/manga_panels/ch02_p31_match_by_id.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CRUZAR POR ID 3/4: O FIO SOLTO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('sem par', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p32_match_by_id = dj_asset(
+    "images/manga_panels/ch02_p32_match_by_id.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CRUZAR POR ID 4/4: DUAS PILHAS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('com par • sem par', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

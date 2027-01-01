@@ -17,8 +17,10 @@ from engines.core.mentors import (
 )
 from engines.data.glossary_model import (
     NOTE_COMPREHENSION,
+    NOTE_COUNT_GROUP,
     NOTE_GET,
     NOTE_LAMBDA,
+    NOTE_MATCH_BY_ID,
     NOTE_SET,
     NOTE_SORTED,
     NOTE_TRY_EXCEPT,
@@ -696,6 +698,214 @@ SET_ENTRY = GlossaryEntry(
     ),
 )
 
+COUNT_GROUP_ENTRY = GlossaryEntry(
+    note_id=NOTE_COUNT_GROUP,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Contar por grupo",
+        en="Count by Group",
+        ja="グループごとに数える",
+    ),
+    summary=line(
+        pt_br=(
+            "Um dicionário guarda um contador por nome. Nome novo ganha um contador em zero. "
+            "Depois, soma 1 toda vez que o nome aparece."
+        ),
+        en=(
+            "A dictionary keeps one counter per name. A new name gets a counter at zero. "
+            "Then add 1 every time the name appears."
+        ),
+        ja="辞書に、名前ごとのカウンターを入れる。新しい名前は0から。名前が出るたびに1を足す。",
+    ),
+    key_syntax="if <key> not in <dict>:",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p25_count_group",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Um mapa e um saco de grãos",
+                en="A Map and a Bag of Beans",
+                ja="地図と、豆の袋",
+            ),
+            caption=line(
+                pt_br="Cada grão é um jogador! E cada um mora num lugar! Quantos tem em cada ilha?",
+                en="Each bean is a player! And each one lives somewhere! How many are on each island?",
+                ja="豆1つが、プレイヤー1人！みんな、どこかに住んでる！島ごとに何人いる？",
+            ),
+            alt=line(
+                pt_br="A gatinha olha um mapa de ilhas aberto no corredor, ao lado de um saco de grãos de café.",
+                en="The kitten looks at a map of islands on the corridor floor, next to a bag of coffee beans.",
+                ja="子ネコが、廊下に広げた島の地図を見ている。となりにコーヒー豆の袋。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p26_count_group",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Ilha nova, contador novo",
+                en="New Island, New Counter",
+                ja="新しい島には、新しいカウンター",
+            ),
+            caption=line(
+                pt_br="Primeiro grão dessa ilha! Ainda não tem contador! Corre, cria um! Aí entra o primeiro!",
+                en="First bean on this island! No counter yet! Run, make one! Then the first one goes in!",
+                ja="この島の最初の豆！カウンターがまだない！急いで作る！そこに1つ目を入れる！",
+            ),
+            alt=line(
+                pt_br="Um grão cai numa ilha, e a gatinha corre trazendo um contador novo com uma conta rosa.",
+                en="A bean lands on an island, and the kitten runs in with a new counter holding one pink bead.",
+                ja="豆が島に落ち、子ネコが玉1つの新しいカウンターを持って走ってくる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p27_count_group",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="Já tem? Só soma",
+                en="Already There? Just Add",
+                ja="もうある？足すだけ",
+            ),
+            caption=line(
+                pt_br="Mais um na mesma ilha! Contador já tem! É só empurrar mais uma conta!",
+                en="One more on the same island! The counter is there! Just slide one more bead!",
+                ja="同じ島にもう1つ！カウンターはもうある！玉を1つ動かすだけ！",
+            ),
+            alt=line(
+                pt_br="Outro grão cai na mesma ilha, e a gatinha empurra a segunda conta no mesmo contador.",
+                en="Another bean lands on the same island, and the kitten slides a second bead on the same counter.",
+                ja="同じ島に2つ目の豆。子ネコが、同じカウンターの2つ目の玉を動かす。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p28_count_group",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Um total por ilha",
+                en="One Total per Island",
+                ja="島ごとの合計",
+            ),
+            caption=line(
+                pt_br="Um dicionário! A ilha é a chave, e o total é o valor! Agora dá pra comparar!",
+                en="A dictionary! The island is the key, and the total is the value! Now we can compare!",
+                ja="これが辞書！島がキーで、合計が値！これで比べられる！",
+            ),
+            alt=line(
+                pt_br="Três contadores lado a lado, um para cada ilha, com uma, duas e uma conta.",
+                en="Three counters side by side, one for each island, with one, two and one bead.",
+                ja="3つの島に、カウンターが1つずつ。玉は1つ、2つ、1つ。",
+            ),
+        ),
+    ),
+)
+
+MATCH_BY_ID_ENTRY = GlossaryEntry(
+    note_id=NOTE_MATCH_BY_ID,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Cruzar por id",
+        en="Match by id",
+        ja="idで照合する",
+    ),
+    summary=line(
+        pt_br=(
+            "Para cruzar duas listas, pegue cada id de uma e pergunte com `in` se ele está na outra. "
+            "Quem não tem par também conta uma história."
+        ),
+        en=(
+            "To cross two lists, take each id from one and ask with `in` whether it is in the other. "
+            "Those with no match tell a story too."
+        ),
+        ja="2つのリストを照合するには、片方の `id` を1つずつ `in` でもう片方に聞く。相手がいないことも手がかり。",
+    ),
+    key_syntax="<id> in <list>",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p29_match_by_id",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Dois quadros",
+                en="Two Boards",
+                ja="2つのボード",
+            ),
+            caption=line(
+                pt_br="De um lado, quem mora. Do outro, quem jogou. A etiqueta é a mesma nos dois.",
+                en="On one side, who lives there. On the other, who played. The tag is the same on both.",
+                ja="片方は、住んでいる人。もう片方は、遊んだ人。名札は、どちらも同じ。",
+            ),
+            alt=line(
+                pt_br="Um quadro tem quatro cartões de ilha com símbolos. O outro tem três ingressos com símbolos.",
+                en="One board has four island cards with symbols. The other has three tickets with symbols.",
+                ja="一方のボードに記号つきの島のカードが4枚、もう一方に記号つきのチケットが3枚。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p30_match_by_id",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="Um fio por par",
+                en="One Thread per Pair",
+                ja="ペアごとに糸を1本",
+            ),
+            caption=line(
+                pt_br="Pega uma etiqueta. Procura a mesma do outro lado. Achou, liga. É o `in`.",
+                en="Take one tag. Look for the same one on the other side. Found it, tie it. That's `in`.",
+                ja="名札を1つ取る。反対側で同じものを探す。あれば結ぶ。これが `in`。",
+            ),
+            alt=line(
+                pt_br="A gatinha liga com fio rosa os cartões e os ingressos que têm o mesmo símbolo.",
+                en="The kitten ties pink thread between cards and tickets with the same symbol.",
+                ja="子ネコが、同じ記号のカードとチケットをピンクの糸で結んでいる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p31_match_by_id",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SHOCK,
+            heading=line(
+                pt_br="O fio solto",
+                en="The Loose Thread",
+                ja="ほどけた糸",
+            ),
+            caption=line(
+                pt_br="O quadrado verde não está do outro lado. O fio fica solto. Não corta.",
+                en="The green square isn't on the other side. Its thread hangs loose. Don't cut it.",
+                ja="緑の四角は、反対側にいない。糸が余る。切らないで。",
+            ),
+            alt=line(
+                pt_br="O cartão do quadrado verde não tem par, e o fio dele fica solto no ar. Há uma interrogação.",
+                en="The green square card has no match and its thread hangs in the air. There is a question mark.",
+                ja="緑の四角のカードには相手がなく、糸が宙に浮いている。疑問符がある。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p32_match_by_id",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Duas pilhas",
+                en="Two Piles",
+                ja="2つの山",
+            ),
+            caption=line(
+                pt_br="Quem tem par, numa pilha. Quem não tem, na outra. As duas ficam na mesa.",
+                en="Those with a match in one pile. Those without, in the other. Both stay on the table.",
+                ja="相手がいる人の山。いない人の山。どちらも、机に残す。",
+            ),
+            alt=line(
+                pt_br="Os pares ligados formam uma pilha com um visto. O cartão sem par fica em outra, com um xis.",
+                en="The tied pairs make one pile with a check mark. The card with no match is in another, with an X.",
+                ja="結ばれたペアの山には丸の印。相手のないカードは別の山で、バツ印。",
+            ),
+        ),
+    ),
+)
+
 CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     TRY_EXCEPT_ENTRY,
     GET_ENTRY,
@@ -703,4 +913,6 @@ CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     LAMBDA_ENTRY,
     COMPREHENSION_ENTRY,
     SET_ENTRY,
+    COUNT_GROUP_ENTRY,
+    MATCH_BY_ID_ENTRY,
 )

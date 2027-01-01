@@ -21,6 +21,9 @@ from engines.challenges.clean_name.session import CleanNameSession
 from engines.challenges.collect_ids.content import CHALLENGE_ID_COLLECT_IDS
 from engines.challenges.collect_ids.engine import CollectIdsEngine
 from engines.challenges.collect_ids.session import CollectIdsSession
+from engines.challenges.count_countries.content import CHALLENGE_ID_COUNT_COUNTRIES
+from engines.challenges.count_countries.engine import CountCountriesEngine
+from engines.challenges.count_countries.session import CountCountriesSession
 from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
 from engines.challenges.first_assert.engine import FirstAssertEngine
 from engines.challenges.first_assert.session import FirstAssertSession
@@ -45,6 +48,9 @@ from engines.challenges.hourly_total.session import HourlyTotalSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.match_ids.content import CHALLENGE_ID_MATCH_IDS
+from engines.challenges.match_ids.engine import MatchIdsEngine
+from engines.challenges.match_ids.session import MatchIdsSession
 from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
 from engines.challenges.missing_level.engine import MissingLevelEngine
 from engines.challenges.missing_level.session import MissingLevelSession
@@ -146,6 +152,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_SORT_CARDS: SortCardsSession,
     CHALLENGE_ID_COLLECT_IDS: CollectIdsSession,
     CHALLENGE_ID_UNIQUE_IDS: UniqueIdsSession,
+    CHALLENGE_ID_COUNT_COUNTRIES: CountCountriesSession,
+    CHALLENGE_ID_MATCH_IDS: MatchIdsSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -181,6 +189,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(SortCardsEngine())
     registry.register(CollectIdsEngine())
     registry.register(UniqueIdsEngine())
+    registry.register(CountCountriesEngine())
+    registry.register(MatchIdsEngine())
     return registry
 
 
