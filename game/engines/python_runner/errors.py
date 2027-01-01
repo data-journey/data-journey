@@ -25,6 +25,8 @@ class ErrorKind(StrEnum):
     VALUE = "value"
     INDEX = "index"
     KEY = "key"
+    ATTRIBUTE = "attribute"
+    IMPORT_NAME = "import_name"
     ZERO_DIVISION = "zero_division"
     ASSERTION = "assertion"
     NOT_YET = "not_yet"
@@ -59,6 +61,8 @@ EXCEPTION_KINDS: tuple[tuple[type[BaseException], ErrorKind], ...] = (
     (NameError, ErrorKind.NAME),
     (IndexError, ErrorKind.INDEX),
     (KeyError, ErrorKind.KEY),
+    (AttributeError, ErrorKind.ATTRIBUTE),
+    (ImportError, ErrorKind.IMPORT_NAME),
     (ZeroDivisionError, ErrorKind.ZERO_DIVISION),
     (TypeError, ErrorKind.TYPE),
     (ValueError, ErrorKind.VALUE),
@@ -115,8 +119,10 @@ def _player_line(error: BaseException) -> int | None:
 
 
 def _detail(error: BaseException) -> str:
-    if isinstance(error, NameError):
+    if isinstance(error, (AttributeError, NameError)):
         return shorten(error.name or "")
+    if isinstance(error, ImportError):
+        return shorten(getattr(error, "name_from", None) or error.name or "")
     if isinstance(error, KeyError) and error.args:
         return shorten(repr(error.args[0]))
     return ""

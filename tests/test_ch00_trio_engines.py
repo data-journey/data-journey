@@ -163,6 +163,11 @@ class TestCodeDisplay(unittest.TestCase):
         self.assertIn("{color=#keyword}in{/color} (", highlight_code_line('rarity in ("R", "SR")', CODE_COLORS))
         self.assertIn("{color=#keyword}if{/color}(", highlight_code_line("if(items)", CODE_COLORS))
 
+    def test_a_comment_is_not_painted_as_code(self):
+        note = "# local_time.py: def local_hour(hour): return 1"
+        self.assertEqual(highlight_code_line(note, CODE_COLORS), note)
+        self.assertEqual(highlight_code_line('"#1"', CODE_COLORS), '{color=#string}"#1"{/color}')
+
     def test_highlight_escapes_subscript(self):
         line = highlight_code_line('item["sell_gold"]', CODE_COLORS)
         self.assertIn('item[[{color=#string}"sell_gold"{/color}]', line)

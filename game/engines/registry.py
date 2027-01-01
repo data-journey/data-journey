@@ -45,6 +45,9 @@ from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
 from engines.challenges.hourly_total.engine import HourlyTotalEngine
 from engines.challenges.hourly_total.session import HourlyTotalSession
+from engines.challenges.import_hour.content import CHALLENGE_ID_IMPORT_HOUR
+from engines.challenges.import_hour.engine import ImportHourEngine
+from engines.challenges.import_hour.session import ImportHourSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
@@ -72,6 +75,9 @@ from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.read_error.engine import ReadErrorEngine
 from engines.challenges.read_error.session import ReadErrorSession
+from engines.challenges.read_hour.content import CHALLENGE_ID_READ_HOUR
+from engines.challenges.read_hour.engine import ReadHourEngine
+from engines.challenges.read_hour.session import ReadHourSession
 from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
 from engines.challenges.skip_blank.engine import SkipBlankEngine
 from engines.challenges.skip_blank.session import SkipBlankSession
@@ -154,6 +160,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_UNIQUE_IDS: UniqueIdsSession,
     CHALLENGE_ID_COUNT_COUNTRIES: CountCountriesSession,
     CHALLENGE_ID_MATCH_IDS: MatchIdsSession,
+    CHALLENGE_ID_IMPORT_HOUR: ImportHourSession,
+    CHALLENGE_ID_READ_HOUR: ReadHourSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -191,6 +199,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(UniqueIdsEngine())
     registry.register(CountCountriesEngine())
     registry.register(MatchIdsEngine())
+    registry.register(ImportHourEngine())
+    registry.register(ReadHourEngine())
     return registry
 
 

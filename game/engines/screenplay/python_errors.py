@@ -63,6 +63,16 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
         en="The dictionary has no key {detail}.",
         ja="辞書に {detail} というキーがないよ。",
     ),
+    ErrorKind.ATTRIBUTE: line(
+        pt_br="Este valor não tem {detail} dentro dele.",
+        en="This value has no {detail} inside it.",
+        ja="この値の中に {detail} はないよ。",
+    ),
+    ErrorKind.IMPORT_NAME: line(
+        pt_br="Não deu para importar: {detail}. Confira o nome do arquivo e o da função.",
+        en="Could not import this: {detail}. Check the name of the file and of the function.",
+        ja="インポートできなかったよ：{detail}。ファイルと関数の名前を確かめよう。",
+    ),
     ErrorKind.ZERO_DIVISION: line(
         pt_br="Não dá para dividir por zero.",
         en="You cannot divide by zero.",

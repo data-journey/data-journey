@@ -30,6 +30,8 @@ class FileCase:
     case_id: str
     given_lines: tuple[str, ...]
     expected: str
+    # The other files of the project in this test, as (name, source): what `import` finds.
+    files: tuple[tuple[str, str], ...] = ()
 
 
 def reward_expected_error(row: OutputRow, kind: ErrorKind, shown: str) -> OutputRow:
@@ -77,7 +79,7 @@ class FixedCasesEngine(TypedPieceEngine):
         rows: list[OutputRow] = []
         slow_run: RunOutcome | None = None
         for row, case in zip(self.pending_rows(), self.cases, strict=True):
-            outcome = slow_run or run_code("\n".join((*case.given_lines, *lines_below)))
+            outcome = slow_run or run_code("\n".join((*case.given_lines, *lines_below)), dict(case.files))
             if outcome.error is not None and outcome.error.kind is ErrorKind.SLOW:
                 slow_run = outcome
             rows.append(tested_row(row, outcome))

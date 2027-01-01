@@ -23,6 +23,9 @@ from engines.challenges.goal_check.rules import CASE_ABOVE, CASE_EXACT
 from engines.challenges.goal_check.rules import CASE_TODAY as CASE_GOAL_TODAY
 from engines.challenges.greeting_label.rules import CASE_OTHER, CASE_PLAYER
 from engines.challenges.hourly_total.rules import CASE_LATE_NIGHT, CASE_THREE_HOURS, CASE_TWO_HOURS
+from engines.challenges.import_hour.rules import CASE_JAPAN as CASE_FILE_JAPAN
+from engines.challenges.import_hour.rules import CASE_SUMMER as CASE_FILE_SUMMER
+from engines.challenges.import_hour.rules import CASE_TODAY as CASE_FILE_TODAY
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
@@ -39,6 +42,9 @@ from engines.challenges.player_stack.rules import CASE_RANKING, CASE_TERRACE, CA
 from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_THIRTY_DAYS, CASE_TWO_DAYS
 from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
 from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
+from engines.challenges.read_hour.rules import CASE_PERU as CASE_CARD_PERU
+from engines.challenges.read_hour.rules import CASE_TUVALU as CASE_CARD_TUVALU
+from engines.challenges.read_hour.rules import CASE_ZECA as CASE_CARD_ZECA
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.skip_blank.rules import CASE_COMPLETE as CASE_SKIP_COMPLETE
@@ -229,6 +235,16 @@ MATCH_IDS_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_JAPAN: line(pt_br="Japão", en="Japan", ja="日本"),
     CASE_TUVALU: line(pt_br="Tuvalu, a ilha", en="Tuvalu island", ja="ツバル（島）"),
 }
+IMPORT_HOUR_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_FILE_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_FILE_SUMMER: line(pt_br="no verão", en="in summer", ja="夏時間"),
+    CASE_FILE_JAPAN: line(pt_br="Japão", en="Japan", ja="日本"),
+}
+READ_HOUR_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_CARD_TUVALU: line(pt_br="uma da ilha", en="island card", ja="島の1人"),
+    CASE_CARD_PERU: line(pt_br="uma do Peru", en="Peru card", ja="ペルーの1人"),
+    CASE_CARD_ZECA: line(pt_br="a do Zeca", en="Zeca's card", ja="ゼカ"),
+}
 WEEKLY_REPORT_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_WEEKLY_SERVER_1: line(pt_br="servidor 1", en="server 1", ja="サーバー1"),
     CASE_WEEKLY_SERVER_2: line(pt_br="servidor 2", en="server 2", ja="サーバー2"),
@@ -375,6 +391,16 @@ MATCH_IDS_EXPECTED = line(
     pt_br="Quantos jogaram, de quantos moram lá, e os ids: `2 of 3: ['P12', 'P31']`.",
     en="How many played, out of how many live there, and the ids: `2 of 3: ['P12', 'P31']`.",
     ja="その国の何人中、何人が遊んだかと、その `id`：`2 of 3: ['P12', 'P31']`。",
+)
+IMPORT_HOUR_EXPECTED = line(
+    pt_br="A hora de lá quando aqui são 3h: `18h over there`. Com o arquivo mudado, a hora nova.",
+    en="The hour over there when it's 3 a.m. here: `18h over there`. If the file changes, the new hour.",
+    ja="こちらが3時のとき、向こうの時間：`18h over there`。ファイルが変われば、新しい時間。",
+)
+READ_HOUR_EXPECTED = line(
+    pt_br="Só a hora, sem zero na frente: `created at 3h`.",
+    en="Only the hour, with no zero in front: `created at 3h`.",
+    ja="「時」だけ。前に0はつかない：`created at 3h`。",
 )
 WEEKLY_REPORT_EXPECTED = line(
     pt_br="Quantos jogaram e os nomes limpos deles: `Active: 2 ['zeca', 'lia']`.",

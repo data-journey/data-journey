@@ -16,6 +16,7 @@ Um script joga o episódio de verdade no Ren'Py, sem teclado nem pessoa. Ele pro
 | 2.2 | A, B, C, D, E | 2 com Rank S | A e E 4 / 2 · B e D 2 / 4 · C 3 / 3 (começa com 2 / 2) |
 | 2.3 | A, B, C, D, E | 2 com Rank S | 2 / 2 (começa com 2 / 2) |
 | 2.4 | A, B, C, D, E | 2 com Rank S | 2 / 2 (começa com 2 / 2) |
+| 2.5 | A, B, C, D, E | 2 com Rank S | 2 / 2 (começa com 2 / 2) |
 
 - **A e B:** escolhas diferentes. **C:** salva no meio do chat. **D:** carrega esse save e vai até o fim. **E:** volta atrás numa escolha, para conferir que nada soma duas vezes.
 - Nos episódios 1.4 a 1.7 o percurso começa com 2 pontos da Lia, para o convite do Bond Event poder aparecer.
@@ -27,4 +28,5 @@ Um script joga o episódio de verdade no Ren'Py, sem teclado nem pessoa. Ele pro
 - **2.2:** as 3 opções de `ch02_method` pagam 2 pontos. O D salva e carrega no chat e no desafio A. O A aceita o Bond Event da Yara e o E, o da Lia.
 - **2.3:** nenhuma escolha mudou os pontos. O E começa no 2.2 e passa sozinho para o 2.3, pela história principal. O D salva e carrega no chat e no desafio A. O A e o E aceitam um Bond Event.
 - **2.4:** jogado sem janela (`SDL_VIDEODRIVER=dummy RENPY_RENDERER=sw`), porque a tela do computador estava bloqueada. Nenhuma escolha mudou os pontos. O E começa no 2.3 e passa sozinho para o 2.4. O D salva e carrega no chat e no desafio A. O A aceita o Bond Event da Lia e o E, o da Yara.
+- **2.5:** também sem janela. Nenhuma escolha mudou os pontos. O E começa no 2.4 e passa sozinho para o 2.5. O D salva e carrega no chat e no desafio A. O A aceita o Bond Event da Yara.
 - Não medido: teclado de verdade e duração com uma pessoa lendo.

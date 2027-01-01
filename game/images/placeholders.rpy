@@ -1705,3 +1705,91 @@ image manga ch02_p32_match_by_id = dj_asset(
         (60, 180), Text('com par • sem par', size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch02_p33_import = dj_asset(
+    "images/manga_panels/ch02_p33_import.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • IMPORT 1/4: A CÓPIA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('uma cópia, um conserto a mais', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p34_import = dj_asset(
+    "images/manga_panels/ch02_p34_import.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • IMPORT 2/4: O CONSERTO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('as outras ficam quebradas', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p35_import = dj_asset(
+    "images/manga_panels/ch02_p35_import.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • IMPORT 3/4: UMA SÓ, DOIS CABOS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('from local_time import local_hour', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p36_import = dj_asset(
+    "images/manga_panels/ch02_p36_import.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • IMPORT 4/4: UM CONSERTO, TODO MUNDO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('um conserto só', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p37_dates = dj_asset(
+    "images/manga_panels/ch02_p37_dates.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DATAS 1/4: DATA CONGELADA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('texto congelado', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p38_dates = dj_asset(
+    "images/manga_panels/ch02_p38_dates.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DATAS 2/4: O GELO ABRE", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('datetime.fromisoformat(text)', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p39_dates = dj_asset(
+    "images/manga_panels/ch02_p39_dates.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DATAS 3/4: SÓ A HORA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('moment.hour', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p40_dates = dj_asset(
+    "images/manga_panels/ch02_p40_dates.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • DATAS 4/4: CADA FICHA, A SUA HORA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('uma hora por ficha', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

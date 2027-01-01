@@ -23,6 +23,7 @@ EPISODES_BY_DAY = (
     ("ch01_ep9",),
     ("ch02_ep1", "ch02_ep2"),
     ("ch02_ep3", "ch02_ep4"),
+    ("ch02_ep5",),
 )
 
 
