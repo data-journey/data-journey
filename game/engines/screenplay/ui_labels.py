@@ -42,6 +42,8 @@ from engines.challenges.player_stack.rules import CASE_RANKING, CASE_TERRACE, CA
 from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_THIRTY_DAYS, CASE_TWO_DAYS
 from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
 from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
+from engines.challenges.read_csv.rules import CASE_BAKERY, CASE_KING
+from engines.challenges.read_csv.rules import CASE_ZECA as CASE_ROW_ZECA
 from engines.challenges.read_hour.rules import CASE_PERU as CASE_CARD_PERU
 from engines.challenges.read_hour.rules import CASE_TUVALU as CASE_CARD_TUVALU
 from engines.challenges.read_hour.rules import CASE_ZECA as CASE_CARD_ZECA
@@ -59,6 +61,9 @@ from engines.challenges.weekly_report.rules import CASE_SERVER_1 as CASE_WEEKLY_
 from engines.challenges.weekly_report.rules import CASE_SERVER_2 as CASE_WEEKLY_SERVER_2
 from engines.challenges.weekly_report.rules import CASE_SERVER_7 as CASE_WEEKLY_SERVER_7
 from engines.challenges.welcome_message.rules import ACCOUNTS
+from engines.challenges.who_came_back.rules import CASE_EVERYONE as CASE_LOG_EVERYONE
+from engines.challenges.who_came_back.rules import CASE_MIXED as CASE_LOG_MIXED
+from engines.challenges.who_came_back.rules import CASE_NOBODY as CASE_LOG_NOBODY
 from engines.core.contracts import LocalizedText
 from engines.screenplay.lines import line
 
@@ -235,6 +240,16 @@ MATCH_IDS_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_JAPAN: line(pt_br="Japão", en="Japan", ja="日本"),
     CASE_TUVALU: line(pt_br="Tuvalu, a ilha", en="Tuvalu island", ja="ツバル（島）"),
 }
+READ_CSV_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_KING: line(pt_br="o Rei", en="the King", ja="王さま"),
+    CASE_ROW_ZECA: line(pt_br="o Zeca", en="Zeca", ja="ゼカ"),
+    CASE_BAKERY: line(pt_br="a padaria", en="the bakery", ja="パン屋"),
+}
+WHO_CAME_BACK_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_LOG_MIXED: line(pt_br="um voltou", en="one came back", ja="1人戻った"),
+    CASE_LOG_NOBODY: line(pt_br="nenhum", en="nobody", ja="0人"),
+    CASE_LOG_EVERYONE: line(pt_br="todos", en="everyone", ja="全員"),
+}
 IMPORT_HOUR_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_FILE_TODAY: line(pt_br="hoje", en="today", ja="今日"),
     CASE_FILE_SUMMER: line(pt_br="no verão", en="in summer", ja="夏時間"),
@@ -391,6 +406,16 @@ MATCH_IDS_EXPECTED = line(
     pt_br="Quantos jogaram, de quantos moram lá, e os ids: `2 of 3: ['P12', 'P31']`.",
     en="How many played, out of how many live there, and the ids: `2 of 3: ['P12', 'P31']`.",
     ja="その国の何人中、何人が遊んだかと、その `id`：`2 of 3: ['P12', 'P31']`。",
+)
+READ_CSV_EXPECTED = line(
+    pt_br="O nome inteiro e o país: `Rei, o Breve: Portugal`.",
+    en="The whole name and the country: `Rei, o Breve: Portugal`.",
+    ja="切れていない名前と、国：`Rei, o Breve: Portugal`。",
+)
+WHO_CAME_BACK_EXPECTED = line(
+    pt_br="Os ids de quem jogou mais de 1 dia: `came back: [7]`.",
+    en="The ids of those who played more than 1 day: `came back: [7]`.",
+    ja="1日より多く遊んだ人のid：`came back: [7]`。",
 )
 IMPORT_HOUR_EXPECTED = line(
     pt_br="A hora de lá quando aqui são 3h: `18h over there`. Com o arquivo mudado, a hora nova.",

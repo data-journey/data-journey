@@ -35,6 +35,8 @@ NOTE_COUNT_GROUP = "count_group"
 NOTE_MATCH_BY_ID = "match_by_id"
 NOTE_IMPORT = "import"
 NOTE_DATES = "dates"
+NOTE_CSV = "csv"
+NOTE_JSON = "json"
 
 
 @dataclass(frozen=True)

@@ -148,6 +148,8 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 **`import` e datas no executor de Python (2.5, 2027-01-01):** o código do jogador só importa os arquivos do próprio desafio (`FileCase.files`) e `datetime`; outro módulo ou `import *` DEVE ser recusado antes de rodar. O arquivo importado roda com os mesmos freios de passos e de tamanho. De uma data, só se leem `year`, `month`, `day`, `hour` e `minute`.
 
+**Arquivos de dados no executor de Python (2.6, 2027-01-01):** `open` DEVE achar só os arquivos de dados do próprio desafio, em memória e só para leitura; qualquer outro nome é recusado. De `csv` e `json`, existem só `reader` e `loads`, sem opções extras.
+
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
 - No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.

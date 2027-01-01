@@ -13,7 +13,7 @@ ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
     {
         ast.Module, ast.Expr, ast.Assign, ast.AugAssign, ast.Pass, ast.Assert,
         ast.If, ast.For, ast.While, ast.Break, ast.Continue, ast.Try, ast.ExceptHandler,
-        ast.Import, ast.ImportFrom, ast.alias,
+        ast.Import, ast.ImportFrom, ast.alias, ast.With, ast.withitem,
         ast.FunctionDef, ast.Lambda, ast.Return, ast.arguments, ast.arg, ast.Call, ast.keyword,
         ast.Name, ast.Load, ast.Store, ast.Constant, ast.JoinedStr, ast.FormattedValue,
         ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp, ast.comprehension,
@@ -28,12 +28,16 @@ ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
 ALLOWED_CONSTANTS = (str, int, float, type(None))
 
 ALLOWED_METHODS: frozenset[str] = frozenset(
-    {"append", "fromisoformat", "get", "items", "keys", "lower", "strip", "title", "upper", "values"}
+    {
+        *("append", "fromisoformat", "get", "items", "keys", "loads", "lower", "reader", "split", "strip", "title"),
+        *("upper", "values"),
+    }
 )
 # Values a date keeps inside. They are read without parentheses.
 ALLOWED_ATTRIBUTES: frozenset[str] = frozenset({"year", "month", "day", "hour", "minute"})
+OPEN_FUNCTION = "open"
 FORBIDDEN_NAMES: frozenset[str] = frozenset(
-    {"open", "exec", "eval", "compile", "input", "getattr", "setattr", "delattr", "globals", "locals", "vars"}
+    {OPEN_FUNCTION, "exec", "eval", "compile", "input", "getattr", "setattr", "delattr", "globals", "locals", "vars"}
 )
 # `_` alone is a common loop variable; two underscores reach Python's internals and `_dj_` reaches ours.
 FORBIDDEN_NAME_PATTERN = re.compile(r"^(__|_dj_)")
@@ -72,7 +76,7 @@ def _forbidden_import(node: ast.AST, files: Collection[str]) -> ErrorKind | None
 
 
 def _forbidden_kind(node: ast.AST, parent: ast.AST) -> ErrorKind | None:
-    if any(_is_forbidden_name(name) for name in _names_in(node)):
+    if any(_is_forbidden_name(name) for name in _names_in(node)) and not _opens_a_file(node, parent):
         return ErrorKind.NOT_ALLOWED
     if type(node) not in ALLOWED_NODES or _is_unknown_constant(node):
         return ErrorKind.NOT_YET
@@ -100,6 +104,15 @@ def _is_forbidden_name(name: str) -> bool:
     return name in FORBIDDEN_NAMES or FORBIDDEN_NAME_PATTERN.match(name) is not None
 
 
+def _opens_a_file(node: ast.AST, parent: ast.AST) -> bool:
+    """`open(...)` as a call. At run time it only finds the data files of the challenge (`project_files`)."""
+    return isinstance(node, ast.Name) and node.id == OPEN_FUNCTION and _is_called(node, parent)
+
+
+def _is_called(node: ast.AST, parent: ast.AST) -> bool:
+    return isinstance(parent, ast.Call) and parent.func is node
+
+
 def _is_known_value(node: ast.Attribute) -> bool:
     """`moment.hour`, only to read: nothing may be written inside a value."""
     return node.attr in ALLOWED_ATTRIBUTES and isinstance(node.ctx, ast.Load)
@@ -107,7 +120,7 @@ def _is_known_value(node: ast.Attribute) -> bool:
 
 def _is_known_method_call(node: ast.Attribute, parent: ast.AST) -> bool:
     """Only `value.method(...)`: a method kept in a variable would escape the size checks."""
-    return node.attr in ALLOWED_METHODS and isinstance(parent, ast.Call) and parent.func is node
+    return node.attr in ALLOWED_METHODS and _is_called(node, parent)
 
 
 def _has_simple_format(node: ast.FormattedValue) -> bool:

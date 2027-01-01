@@ -15,6 +15,7 @@ from engines.core.contracts import SUPPORTED_LANGUAGES
 from engines.python_runner.errors import MAX_DETAIL_LENGTH, ErrorKind, shorten
 from engines.python_runner.instrument import OPERATOR_SYMBOLS
 from engines.python_runner.operations import OPERATORS, build_builtins
+from engines.python_runner.project_files import importable_names
 from engines.python_runner.runner import MAX_SOURCE_CHARS, run_code
 from engines.python_runner.syntax_rules import ALLOWED_METHODS, FORBIDDEN_NAMES
 from engines.screenplay.python_errors import PYTHON_ERROR_LINES, describe_error
@@ -182,6 +183,43 @@ class SandboxTests(RunnerTestCase):
                 self.assertEqual((error.kind, error.detail), (kind, detail))
         error = run_code("from tools import stuck, double\n\nstuck()", files).error
         self.assertEqual((error.kind, error.line_no), (ErrorKind.ENDLESS, 3))
+
+    def test_open_reads_only_the_data_files_of_the_challenge(self):
+        files = {"players.csv": '"Rei, o Breve",Portugal\nZeca,Brazil\n', "tools": "x = 1"}
+        start = 'import csv\nwith open("players.csv") as file:\n    '
+        rows = run_code(start + "for row in csv.reader(file):\n        print(row[0])", files)
+        self.assertEqual(rows.output, ("Rei, o Breve", "Zeca"))
+        self.assertEqual(run_code(start + 'print([line.split(",")[0] for line in file])', files).error, None)
+        cases = (
+            ('open("/etc/passwd")', ErrorKind.NOT_ALLOWED),
+            ('open("tools")', ErrorKind.NOT_ALLOWED),
+            ('open("players.csv", "w")', ErrorKind.TYPE),
+            ("read = open", ErrorKind.NOT_ALLOWED),
+            ("def open(name): return name", ErrorKind.NOT_ALLOWED),
+            ('open("players.csv").write("x")', ErrorKind.NOT_YET),
+            ("import players.csv", ErrorKind.IMPORT_NAME),
+            ("from csv import writer", ErrorKind.IMPORT_NAME),
+            ("with 3 as file:\n    pass", ErrorKind.TYPE),
+            ('with open("players.csv") as file:\n    while True: pass', ErrorKind.ENDLESS),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(source, files).error.kind, kind)
+
+    def test_a_data_file_is_not_importable(self):
+        names = importable_names({"players.csv": "", "local_time": ""})
+        self.assertEqual(names, ("local_time", "csv", "datetime", "json"))
+
+    def test_json_text_becomes_lists_and_dictionaries(self):
+        self.assertEqual(run_code('import json\nprint(json.loads("[1, 2]")[1])').output, ("2",))
+        for source, kind in (
+            ('json.loads("[1, 2")', ErrorKind.VALUE),
+            ("json.loads([1])", ErrorKind.TYPE),
+            ('json.loads("[1]", parse_int=str)', ErrorKind.TYPE),
+            ("json.dumps([1])", ErrorKind.NOT_YET),
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(run_code("import json\n" + source).error.kind, kind)
 
     def test_a_date_gives_its_parts_and_nothing_else(self):
         start = 'from datetime import datetime\nmoment = datetime.fromisoformat("2026-03-10T03:12:00")\n'

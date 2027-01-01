@@ -18,9 +18,11 @@ from engines.core.mentors import (
 from engines.data.glossary_model import (
     NOTE_COMPREHENSION,
     NOTE_COUNT_GROUP,
+    NOTE_CSV,
     NOTE_DATES,
     NOTE_GET,
     NOTE_IMPORT,
+    NOTE_JSON,
     NOTE_LAMBDA,
     NOTE_MATCH_BY_ID,
     NOTE_SET,
@@ -1119,6 +1121,204 @@ DATES_ENTRY = GlossaryEntry(
     ),
 )
 
+CSV_ENTRY = GlossaryEntry(
+    note_id=NOTE_CSV,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Ler um arquivo CSV",
+        en="Read a CSV File",
+        ja="CSVファイルを読む",
+    ),
+    summary=line(
+        pt_br=(
+            "`csv.reader` separa as colunas de um arquivo e respeita as aspas: a vírgula dentro do nome não corta nada."
+        ),
+        en="`csv.reader` splits a file into columns and respects the quotes: a comma inside a name cuts nothing.",
+        ja="`csv.reader` は、ファイルを列に分ける。引用符の中のコンマでは切らない。",
+    ),
+    key_syntax="csv.reader(<file>)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p41_csv",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O Rei na fita",
+                en="The King on the Ribbon",
+                ja="リボンの上の王さま",
+            ),
+            caption=line(
+                pt_br="A fita tem um gancho em cada vírgula. O Rei tem um no nome. Por isso veio embrulhado.",
+                en="The ribbon has a hook at each comma. The King has one in his name. So he came wrapped.",
+                ja="リボンには、コンマごとにかぎ。王さまの名前にも1つ。だから、包まれて届いた。",
+            ),
+            alt=line(
+                pt_br="Um gato rei sentado numa fita de papel com ganchos, dentro de uma bolha transparente.",
+                en="A king cat sits on a paper ribbon with hooks, inside a clear bubble.",
+                ja="かぎのついた紙のリボンの上、透明な泡の中に王さまネコが座っている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p42_csv",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SHOCK,
+            heading=line(
+                pt_br="A tesoura",
+                en="The Scissors",
+                ja="はさみ",
+            ),
+            caption=line(
+                pt_br="`split` corta em todo gancho. Não olha a bolha. Não olha o Rei.",
+                en="`split` cuts at every hook. It doesn't look at the bubble. Or at the King.",
+                ja="`split` は、かぎを全部切る。泡も、王さまも、見ていない。",
+            ),
+            alt=line(
+                pt_br="A gatinha corta a fita em todos os ganchos, e o corte atravessa a bolha e o rei.",
+                en="The kitten cuts the ribbon at every hook, and the cut goes through the bubble and the king.",
+                ja="子ネコがかぎを全部切り、泡と王さままで切れてしまう。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p43_csv",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SHOCK,
+            heading=line(
+                pt_br="Duas metades",
+                en="Two Halves",
+                ja="半分と半分",
+            ),
+            caption=line(
+                pt_br="Metade virou nome. A outra metade virou país. Ninguém mora em `o Breve`.",
+                en="One half became a name. The other became a country. Nobody lives in `o Breve`.",
+                ja="半分は名前に。もう半分は国になった。`o Breve` に住む人はいない。",
+            ),
+            alt=line(
+                pt_br="As duas metades do rei estão em ilhas separadas, e a gatinha leva as patas à boca.",
+                en="The king's two halves are on separate islands, and the kitten covers her mouth.",
+                ja="王さまの半分ずつが別々の島にいて、子ネコが口をおさえている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p44_csv",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="O cortador com olho",
+                en="The Cutter with an Eye",
+                ja="目のあるカッター",
+            ),
+            caption=line(
+                pt_br="`csv.reader` enxerga as aspas e pula por cima. O Rei passa inteiro. Uma coluna só.",
+                en="`csv.reader` sees the quotes and hops over. The King goes through whole. One single column.",
+                ja="`csv.reader` は引用符を見て、とび越える。王さまは切れない。列は1つ。",
+            ),
+            alt=line(
+                pt_br="Um cortador redondo com um olho salta por cima da bolha, e o rei fica inteiro.",
+                en="A round cutter with an eye hops over the bubble, and the king stays whole.",
+                ja="目のついた丸いカッターが泡をとび越え、王さまは切れていない。",
+            ),
+        ),
+    ),
+)
+
+JSON_ENTRY = GlossaryEntry(
+    note_id=NOTE_JSON,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Abrir um texto JSON",
+        en="Open a JSON Text",
+        ja="JSONの文字を開く",
+    ),
+    summary=line(
+        pt_br="`json.loads` lê um texto e monta listas e dicionários. Depois, cada gaveta abre pela etiqueta.",
+        en="`json.loads` reads a text and builds lists and dictionaries. Then each drawer opens by its label.",
+        ja="`json.loads` は文字を読んで、リストと辞書を作る。あとは、ラベルで引き出しを開ける。",
+    ),
+    key_syntax="json.loads(<text>)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p45_json",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="A carta do servidor",
+                en="The Server's Letter",
+                ja="サーバーからの手紙",
+            ),
+            caption=line(
+                pt_br="O registro chega dobrado. É texto. Passa em qualquer porta.",
+                en="The log arrives folded. It's text. It fits through any door.",
+                ja="記録は、たたまれて届く。文字だから、どのドアも通れる。",
+            ),
+            alt=line(
+                pt_br=("Um gato cinza entrega à gatinha um envelope selado com uma engrenagem, em frente ao elevador."),
+                en="A gray cat hands the kitten an envelope sealed with a gear, in front of the elevator.",
+                ja="エレベーターの前で、灰色のネコが歯車の印のついた封筒を子ネコに渡す。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p46_json",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Abriu, virou armário",
+                en="Open It: a Cabinet",
+                ja="開けば、棚になる",
+            ),
+            caption=line(
+                pt_br="`json.loads` desdobra. Lá dentro: listas e gavetas com etiqueta. Você já conhece as duas.",
+                en="`json.loads` unfolds it. Inside: lists and labelled drawers. You already know both.",
+                ja="`json.loads` で開く。中身は、リストと、ラベルつきの引き出し。どちらも、もう知っている。",
+            ),
+            alt=line(
+                pt_br="O papel se desdobra num armário de gavetas com desenhos, com listas presas dos lados.",
+                en="The paper unfolds into a cabinet of drawers with pictures, with lists on both sides.",
+                ja="紙が開いて、絵のついた引き出しの棚になる。両側にはリスト。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p47_json",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="Uma gaveta",
+                en="One Drawer",
+                ja="引き出しを1つ",
+            ),
+            caption=line(
+                pt_br='Pelo nome da etiqueta: `card["days"]`. Sai só aquela. As outras nem percebem.',
+                en='By the name on the label: `card["days"]`. Only that one comes out. The others don\'t notice.',
+                ja='ラベルの名前で：`card["days"]`。出るのは、それだけ。ほかは、そのまま。',
+            ),
+            alt=line(
+                pt_br="A gatinha puxa uma única gaveta do armário, a que tem o desenho de uma pasta.",
+                en="The kitten pulls a single drawer out of the cabinet, the one with a folder on it.",
+                ja="子ネコが、フォルダーの絵のついた引き出しを1つだけ引き出す。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p48_json",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Um por um",
+                en="One by One",
+                ja="1つずつ",
+            ),
+            caption=line(
+                pt_br="Se dentro tem uma lista, o `for` lê item por item. Igual a sempre.",
+                en="If there's a list inside, the `for` reads it item by item. Same as always.",
+                ja="中がリストなら、`for` で1つずつ読む。いつもと同じ。",
+            ),
+            alt=line(
+                pt_br="A gatinha lê, item por item, a lista que estava na gaveta aberta.",
+                en="The kitten reads, item by item, the list that was in the open drawer.",
+                ja="子ネコが、引き出しに入っていたリストを1つずつ読んでいる。",
+            ),
+        ),
+    ),
+)
+
 CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     TRY_EXCEPT_ENTRY,
     GET_ENTRY,
@@ -1130,4 +1330,6 @@ CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     MATCH_BY_ID_ENTRY,
     IMPORT_ENTRY,
     DATES_ENTRY,
+    CSV_ENTRY,
+    JSON_ENTRY,
 )

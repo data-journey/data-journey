@@ -4,7 +4,6 @@ import ast
 import warnings
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from datetime import datetime
 from types import CodeType, ModuleType
 from typing import Any
 
@@ -19,11 +18,10 @@ from engines.python_runner.instrument import (
 )
 from engines.python_runner.limits import StepCounter, ensure_size
 from engines.python_runner.operations import Printer, build_builtins, calculate, calculate_in_place
+from engines.python_runner.project_files import build_library, build_open, importable_names
 from engines.python_runner.syntax_rules import find_forbidden
 
 MAX_SOURCE_CHARS = 4_000
-# The one part of Python itself that can be imported, and only with what the course uses.
-DATE_FILE = "datetime"
 NO_FILES: Mapping[str, str] = {}
 SIMPLE_TYPES = (str, int, float, bool)
 
@@ -43,10 +41,9 @@ class RunOutcome:
 def run_code(source: str, files: Mapping[str, str] = NO_FILES) -> RunOutcome:
     """Run `source` without disk or network; never raises because of the player's code.
 
-    `files`: the other files of the project, name to source. They and `datetime` are all it can import.
+    `files`: the other files of the project, name to content. See `project_files` for what it can import and open.
     """
-    importable = (*files, DATE_FILE)
-    prepared = _prepare(source, importable)
+    prepared = _prepare(source, importable_names(files))
     if isinstance(prepared, RunError):
         return RunOutcome(error=prepared)
     printer = Printer()
@@ -89,22 +86,21 @@ def _build_namespace(printer: Printer, files: Mapping[str, str]) -> dict[str, An
         NAME_CALCULATE_IN_PLACE: calculate_in_place,
         NAME_ANY_ERROR: Exception,
     }
+    builtins["open"] = build_open(files)
     builtins["__import__"] = _build_importer(dict(names), files)
     return names
 
 
 def _build_importer(names: dict[str, Any], files: Mapping[str, str]) -> Callable[..., ModuleType]:
     """What `import` calls: runs a project file once, with the same brakes and `print` as the player's code."""
-    dates = ModuleType(DATE_FILE)
-    dates.datetime = datetime
-    loaded = {DATE_FILE: dates}
+    loaded = build_library()
 
     def import_file(name: str, *_scope: Any) -> ModuleType:
         if name not in loaded:
             loaded[name] = ModuleType(name)
             loaded[name].__dict__.update(names, __name__=name)
             # Its own file name: an error in there is blamed on the player's line that called it.
-            exec(_prepare(files[name], (*files, DATE_FILE), f"<{name}>"), loaded[name].__dict__)
+            exec(_prepare(files[name], importable_names(files), f"<{name}>"), loaded[name].__dict__)
         return loaded[name]
 
     return import_file

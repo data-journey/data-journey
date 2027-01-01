@@ -168,6 +168,11 @@ class TestCodeDisplay(unittest.TestCase):
         self.assertEqual(highlight_code_line(note, CODE_COLORS), note)
         self.assertEqual(highlight_code_line('"#1"', CODE_COLORS), '{color=#string}"#1"{/color}')
 
+    def test_import_and_with_lines_paint_their_keywords(self):
+        for source, keywords in (("from a import b", ("from", "import")), ('with open("a") as file:', ("with", "as"))):
+            for keyword in keywords:
+                self.assertIn(f"{{color=#keyword}}{keyword}{{/color}}", highlight_code_line(source, CODE_COLORS))
+
     def test_highlight_escapes_subscript(self):
         line = highlight_code_line('item["sell_gold"]', CODE_COLORS)
         self.assertIn('item[[{color=#string}"sell_gold"{/color}]', line)
