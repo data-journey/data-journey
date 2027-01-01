@@ -41,15 +41,17 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | Arquivo como tabela | 4.1 | `ch04_p1_file_table.png` a `ch04_p4_file_table.png` | Falta |
-| 2 | Coluna x linha | 4.1 | `ch04_p5_columnar.png` a `ch04_p8_columnar.png` | Falta |
-| 3 | CTE | 4.2 | `ch04_p9_cte.png` a `ch04_p12_cte.png` | Falta |
-| 4 | ROW_NUMBER | 4.2 | `ch04_p13_row_number.png` a `ch04_p16_row_number.png` | Falta |
-| 5 | LAG | 4.3 | `ch04_p17_lag.png` a `ch04_p20_lag.png` | Falta |
-| 6 | Soma acumulada | 4.3 | `ch04_p21_running_sum.png` a `ch04_p24_running_sum.png` | Falta |
-| 7 | QUALIFY | 4.4 | `ch04_p25_qualify.png` a `ch04_p28_qualify.png` | Falta |
-| 8 | Retenção por período | 4.4 | `ch04_p29_retention.png` a `ch04_p32_retention.png` | Falta |
-| 9 | Ler o plano | 4.5 | `ch04_p33_read_plan.png` a `ch04_p36_read_plan.png` | Falta |
+| 1 | Arquivo como tabela | 4.1 | `ch04_p1_file_table.png` a `ch04_p4_file_table.png` | **Folha pronta** |
+| 2 | Coluna x linha | 4.1 | `ch04_p5_columnar.png` a `ch04_p8_columnar.png` | **Folha pronta** |
+| 3 | CTE | 4.2 | `ch04_p9_cte.png` a `ch04_p12_cte.png` | **Folha pronta** |
+| 4 | ROW_NUMBER | 4.2 | `ch04_p13_row_number.png` a `ch04_p16_row_number.png` | **Folha pronta** |
+| 5 | LAG | 4.3 | `ch04_p17_lag.png` a `ch04_p20_lag.png` | **Folha pronta** |
+| 6 | Soma acumulada | 4.3 | `ch04_p21_running_sum.png` a `ch04_p24_running_sum.png` | **Folha pronta** |
+| 7 | QUALIFY | 4.4 | `ch04_p25_qualify.png` a `ch04_p28_qualify.png` | **Folha pronta** |
+| 8 | Retenção por período | 4.4 | `ch04_p29_retention.png` a `ch04_p32_retention.png` | **Folha pronta** |
+| 9 | Ler o plano | 4.5 | `ch04_p33_read_plan.png` a `ch04_p36_read_plan.png` | **Folha pronta** |
+
+**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 

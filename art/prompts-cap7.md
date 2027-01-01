@@ -42,18 +42,20 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | select (Spark) | 7.1 | `ch07_p1_spark_select.png` a `ch07_p4_spark_select.png` | Falta |
-| 2 | withColumn | 7.1 | `ch07_p5_with_column.png` a `ch07_p8_with_column.png` | Falta |
-| 3 | Preguiçoso x ação | 7.2 | `ch07_p9_lazy_action.png` a `ch07_p12_lazy_action.png` | Falta |
-| 4 | groupBy (Spark) | 7.2 | `ch07_p13_spark_group_by.png` a `ch07_p16_spark_group_by.png` | Falta |
-| 5 | Partição | 7.3 | `ch07_p17_partition.png` a `ch07_p20_partition.png` | Falta |
-| 6 | Skew | 7.3 | `ch07_p21_skew.png` a `ch07_p24_skew.png` | Falta |
-| 7 | Shuffle | 7.4 | `ch07_p25_shuffle.png` a `ch07_p28_shuffle.png` | Falta |
-| 8 | join (Spark) | 7.4 | `ch07_p29_spark_join.png` a `ch07_p32_spark_join.png` | Falta |
-| 9 | Broadcast | 7.5 | `ch07_p33_broadcast.png` a `ch07_p36_broadcast.png` | Falta |
-| 10 | Cache | 7.5 | `ch07_p37_cache.png` a `ch07_p40_cache.png` | Falta |
-| 11 | Ler o explain | 7.6 | `ch07_p41_explain.png` a `ch07_p44_explain.png` | Falta |
-| 12 | Escrita particionada | 7.7 | `ch07_p45_partitioned_write.png` a `ch07_p48_partitioned_write.png` | Falta |
+| 1 | select (Spark) | 7.1 | `ch07_p1_spark_select.png` a `ch07_p4_spark_select.png` | **Folha pronta** |
+| 2 | withColumn | 7.1 | `ch07_p5_with_column.png` a `ch07_p8_with_column.png` | **Folha pronta** |
+| 3 | Preguiçoso x ação | 7.2 | `ch07_p9_lazy_action.png` a `ch07_p12_lazy_action.png` | **Folha pronta** |
+| 4 | groupBy (Spark) | 7.2 | `ch07_p13_spark_group_by.png` a `ch07_p16_spark_group_by.png` | **Folha pronta** |
+| 5 | Partição | 7.3 | `ch07_p17_partition.png` a `ch07_p20_partition.png` | **Folha pronta** |
+| 6 | Skew | 7.3 | `ch07_p21_skew.png` a `ch07_p24_skew.png` | **Folha pronta** |
+| 7 | Shuffle | 7.4 | `ch07_p25_shuffle.png` a `ch07_p28_shuffle.png` | **Folha pronta** |
+| 8 | join (Spark) | 7.4 | `ch07_p29_spark_join.png` a `ch07_p32_spark_join.png` | **Folha pronta** |
+| 9 | Broadcast | 7.5 | `ch07_p33_broadcast.png` a `ch07_p36_broadcast.png` | **Folha pronta** |
+| 10 | Cache | 7.5 | `ch07_p37_cache.png` a `ch07_p40_cache.png` | **Folha pronta** |
+| 11 | Ler o explain | 7.6 | `ch07_p41_explain.png` a `ch07_p44_explain.png` | **Folha pronta** |
+| 12 | Escrita particionada | 7.7 | `ch07_p45_partitioned_write.png` a `ch07_p48_partitioned_write.png` | **Folha pronta** |
+
+**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 

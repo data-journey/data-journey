@@ -41,21 +41,23 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | SELECT | 3.1 | `ch03_p1_select_limit.png` a `ch03_p4_select_limit.png` | Falta |
-| 2 | WHERE | 3.1 | `ch03_p5_where.png` a `ch03_p8_where.png` | Falta |
-| 3 | LIKE | 3.2 | `ch03_p9_in_like.png` a `ch03_p12_in_like.png` | Falta |
-| 4 | ORDER BY | 3.2 | `ch03_p13_order_by.png` a `ch03_p16_order_by.png` | Falta |
-| 5 | NULL | 3.3 | `ch03_p17_null.png` a `ch03_p20_null.png` | Falta |
-| 6 | COUNT e o vazio | 3.3 | `ch03_p21_aggregate.png` a `ch03_p24_aggregate.png` | Falta |
-| 7 | GROUP BY | 3.4 | `ch03_p25_group_by.png` a `ch03_p28_group_by.png` | Falta |
-| 8 | HAVING | 3.4 | `ch03_p29_having.png` a `ch03_p32_having.png` | Falta |
-| 9 | INNER JOIN | 3.5 | `ch03_p33_inner_join.png` a `ch03_p36_inner_join.png` | Falta |
-| 10 | LEFT JOIN | 3.5 | `ch03_p37_left_join.png` a `ch03_p40_left_join.png` | Falta |
-| 11 | JOIN que multiplica linhas | 3.6 | `ch03_p41_join_fanout.png` a `ch03_p44_join_fanout.png` | Falta |
-| 12 | CASE | 3.6 | `ch03_p45_case.png` a `ch03_p48_case.png` | Falta |
-| 13 | Datas em SQL | 3.7 | `ch03_p49_sql_dates.png` a `ch03_p52_sql_dates.png` | Falta |
-| 14 | Subconsulta | 3.7 | `ch03_p53_subquery.png` a `ch03_p56_subquery.png` | Falta |
-| 15 | Chave única | 3.8 | `ch03_p57_create_key.png` a `ch03_p60_create_key.png` | Falta |
+| 1 | SELECT | 3.1 | `ch03_p1_select_limit.png` a `ch03_p4_select_limit.png` | **Folha pronta** |
+| 2 | WHERE | 3.1 | `ch03_p5_where.png` a `ch03_p8_where.png` | **Folha pronta** |
+| 3 | LIKE | 3.2 | `ch03_p9_in_like.png` a `ch03_p12_in_like.png` | **Folha pronta** |
+| 4 | ORDER BY | 3.2 | `ch03_p13_order_by.png` a `ch03_p16_order_by.png` | **Folha pronta** |
+| 5 | NULL | 3.3 | `ch03_p17_null.png` a `ch03_p20_null.png` | **Folha pronta** |
+| 6 | COUNT e o vazio | 3.3 | `ch03_p21_aggregate.png` a `ch03_p24_aggregate.png` | **Folha pronta** |
+| 7 | GROUP BY | 3.4 | `ch03_p25_group_by.png` a `ch03_p28_group_by.png` | **Folha pronta** |
+| 8 | HAVING | 3.4 | `ch03_p29_having.png` a `ch03_p32_having.png` | **Folha pronta** |
+| 9 | INNER JOIN | 3.5 | `ch03_p33_inner_join.png` a `ch03_p36_inner_join.png` | **Folha pronta** |
+| 10 | LEFT JOIN | 3.5 | `ch03_p37_left_join.png` a `ch03_p40_left_join.png` | **Folha pronta** |
+| 11 | JOIN que multiplica linhas | 3.6 | `ch03_p41_join_fanout.png` a `ch03_p44_join_fanout.png` | **Folha pronta** |
+| 12 | CASE | 3.6 | `ch03_p45_case.png` a `ch03_p48_case.png` | **Folha pronta** |
+| 13 | Datas em SQL | 3.7 | `ch03_p49_sql_dates.png` a `ch03_p52_sql_dates.png` | **Folha pronta** |
+| 14 | Subconsulta | 3.7 | `ch03_p53_subquery.png` a `ch03_p56_subquery.png` | **Folha pronta** |
+| 15 | Chave única | 3.8 | `ch03_p57_create_key.png` a `ch03_p60_create_key.png` | **Folha pronta** |
+
+**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 

@@ -41,17 +41,19 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | Dependência | 6.1 | `ch06_p1_dependency.png` a `ch06_p4_dependency.png` | Falta |
-| 2 | Ciclo e ordem | 6.1 | `ch06_p5_cycle_order.png` a `ch06_p8_cycle_order.png` | Falta |
-| 3 | Agenda | 6.2 | `ch06_p9_schedule.png` a `ch06_p12_schedule.png` | Falta |
-| 4 | Nova tentativa | 6.2 | `ch06_p13_retry.png` a `ch06_p16_retry.png` | Falta |
-| 5 | Idempotência | 6.3 | `ch06_p17_idempotency.png` a `ch06_p20_idempotency.png` | Falta |
-| 6 | Carga incremental | 6.3 | `ch06_p21_incremental.png` a `ch06_p24_incremental.png` | Falta |
-| 7 | Bronze | 6.4 | `ch06_p25_bronze.png` a `ch06_p28_bronze.png` | Falta |
-| 8 | Silver | 6.4 | `ch06_p29_silver.png` a `ch06_p32_silver.png` | Falta |
-| 9 | Gold | 6.5 | `ch06_p33_gold.png` a `ch06_p36_gold.png` | Falta |
-| 10 | Teste de qualidade | 6.5 | `ch06_p37_quality_test.png` a `ch06_p40_quality_test.png` | Falta |
-| 11 | Log e alerta | 6.6 | `ch06_p41_log_alert.png` a `ch06_p44_log_alert.png` | Falta |
+| 1 | Dependência | 6.1 | `ch06_p1_dependency.png` a `ch06_p4_dependency.png` | **Folha pronta** |
+| 2 | Ciclo e ordem | 6.1 | `ch06_p5_cycle_order.png` a `ch06_p8_cycle_order.png` | **Folha pronta** |
+| 3 | Agenda | 6.2 | `ch06_p9_schedule.png` a `ch06_p12_schedule.png` | **Folha pronta** |
+| 4 | Nova tentativa | 6.2 | `ch06_p13_retry.png` a `ch06_p16_retry.png` | **Folha pronta** |
+| 5 | Idempotência | 6.3 | `ch06_p17_idempotency.png` a `ch06_p20_idempotency.png` | **Folha pronta** |
+| 6 | Carga incremental | 6.3 | `ch06_p21_incremental.png` a `ch06_p24_incremental.png` | **Folha pronta** |
+| 7 | Bronze | 6.4 | `ch06_p25_bronze.png` a `ch06_p28_bronze.png` | **Folha pronta** |
+| 8 | Silver | 6.4 | `ch06_p29_silver.png` a `ch06_p32_silver.png` | **Folha pronta** |
+| 9 | Gold | 6.5 | `ch06_p33_gold.png` a `ch06_p36_gold.png` | **Folha pronta** |
+| 10 | Teste de qualidade | 6.5 | `ch06_p37_quality_test.png` a `ch06_p40_quality_test.png` | **Folha pronta** |
+| 11 | Log e alerta | 6.6 | `ch06_p41_log_alert.png` a `ch06_p44_log_alert.png` | **Folha pronta** |
+
+**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 
@@ -231,13 +233,13 @@ Pasta final: `game/images/characters/`. Tamanho final: PNG com fundo transparent
 
 | Arquivo final | O que é | Onde aparece | Altura | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| `yara_nophones_neutral.png` | Yara sem fone: neutral | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_neutral.png` | Essencial | Falta |
-| `yara_nophones_smug.png` | Yara sem fone: smug | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_smug.png` | Essencial | Falta |
-| `yara_nophones_blush.png` | Yara sem fone: blush | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_blush.png` | Essencial | Falta |
-| `yara_nophones_shock.png` | Yara sem fone: shock | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_shock.png` | Essencial | Falta |
-| `yara_nophones_explaining.png` | Yara sem fone: explaining | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_explaining.png` | Essencial | Falta |
-| `yara_nophones_happy.png` | Yara sem fone: happy | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_happy.png` | Essencial | Falta |
-| `yara_nophones_sad.png` | Yara sem fone: sad | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_sad.png` | Essencial | Falta |
+| `yara_nophones_neutral.png` | Yara sem fone: neutral | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_neutral.png` | Essencial | **Gerado** |
+| `yara_nophones_smug.png` | Yara sem fone: smug | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_smug.png` | Essencial | **Gerado** |
+| `yara_nophones_blush.png` | Yara sem fone: blush | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_blush.png` | Essencial | **Gerado** |
+| `yara_nophones_shock.png` | Yara sem fone: shock | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_shock.png` | Essencial | **Gerado** |
+| `yara_nophones_explaining.png` | Yara sem fone: explaining | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_explaining.png` | Essencial | **Gerado** |
+| `yara_nophones_happy.png` | Yara sem fone: happy | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_happy.png` | Essencial | **Gerado** |
+| `yara_nophones_sad.png` | Yara sem fone: sad | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_sad.png` | Essencial | **Gerado** |
 
 ### Estilo de sprite
 
