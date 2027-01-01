@@ -60,7 +60,7 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -106,27 +106,27 @@ Arquivos, na ordem: `ch07_p13_spark_group_by.png`, `ch07_p14_spark_group_by.png`
 **Tem de ficar claro sem legenda:** cada máquina junta o seu, e depois tudo se encontra.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: kittens arrive through several gates at different hours. Frame 2: each machine makes small piles by gate and hour. Frame 3: equal piles from all machines are brought together. Frame 4: a bar mountain on the wall shows one bar far taller than all the others.
+Four-frame wordless sheet, 2x2. Frame 1: kittens arrive through several gates at different hours. Frame 2: each machine makes small piles by gate and hour. Frame 3: equal piles from all machines are brought together. Frame 4: the joined piles become a row of bars on the wall, one bar for each gate and hour.
 ```
 
 ### Partição (7.3)
 
 Arquivos, na ordem: `ch07_p17_partition.png`, `ch07_p18_partition.png`, `ch07_p19_partition.png`, `ch07_p20_partition.png`
 
-**Tem de ficar claro sem legenda:** dividir pela etiqueta errada deixa uma máquina com tudo.
+**Tem de ficar claro sem legenda:** dividir por algo quase sempre igual sobrecarrega uma máquina; dividir por algo variado equilibra todas.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: crates are split among six machines by the colour of their flag. Frame 2: almost all go to one machine because most crates have no flag, while five machines nap. Frame 3: the kitten chooses to split them by their individual tag shape instead. Frame 4: all six machines carry equal, comfortable stacks.
+Four-frame wordless sheet, 2x2. Frame 1: crates are split among six machines by the colour of their flag. Frame 2: almost all go to one machine because most crates have no flag, while five machines nap. Frame 3: the kitten compares two sample rows of stickers, one where nearly every sticker looks the same and one where nearly every sticker is different, and leans toward the varied row. Frame 4: all six machines carry equal, comfortable stacks.
 ```
 
 ### Skew (7.3)
 
 Arquivos, na ordem: `ch07_p21_skew.png`, `ch07_p22_skew.png`, `ch07_p23_skew.png`, `ch07_p24_skew.png`
 
-**Tem de ficar claro sem legenda:** o bloco gigante é repartido por cores, e as contas parciais se somam.
+**Tem de ficar claro sem legenda:** o bloco gigante se parte pela etiqueta (etiqueta igual, cor igual), cada máquina conta cada etiqueta uma vez, e depois tudo se soma.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: one groaning machine carries a giant block, with a little desk fan blowing on it. Frame 2: the kitten sticks different small coloured dots all over the block. Frame 3: the block splits by dot colour and the pieces go to all six machines. Frame 4: the partial counts come back and are added up into a single total.
+Four-frame wordless sheet, 2x2. Frame 1: six machines pass their crates around so that crates with the same flag colour end up together, and all the crates without a flag pile into one giant block on a single groaning machine, with a little desk fan blowing on it. Frame 2: the kitten gives each small crate in the block a coloured dot chosen by the shape of its own tag, so crates with the same tag always get the same colour. Frame 3: the block splits by dot colour and the pieces go to all six machines. Frame 4: each machine puts crates with the same tag together and adds just one bead for each different tag, and the kitten joins the beads of all six machines on a single string.
 ```
 
 ### Shuffle (7.4)
@@ -143,10 +143,10 @@ Four-frame wordless sheet, 2x2. Frame 1: every machine swaps every box with ever
 
 Arquivos, na ordem: `ch07_p29_spark_join.png`, `ch07_p30_spark_join.png`, `ch07_p31_spark_join.png`, `ch07_p32_spark_join.png`
 
-**Tem de ficar claro sem legenda:** uma linha para cada conta, com a contagem igual antes e depois.
+**Tem de ficar claro sem legenda:** primeiro deixa-se uma ficha por etiqueta, depois se junta, e a contagem fica igual antes e depois.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a trembling paw hovers above a zip that once made cards explode. Frame 2: a ruler is laid across the desk so that only one line shows for each account. Frame 3: the two sides zip together with one partner each. Frame 4: the counting gate before and the gate after hold the same amount of beads.
+Four-frame wordless sheet, 2x2. Frame 1: one side of a big zip has a single card for each tag shape, the other side has a messy pile with several cards of the same shape, and the kitten's paw trembles above the slider. Frame 2: the kitten lets go of the slider and presses the cards of each shape on the messy side into one single card. Frame 3: the two sides zip together, every card with exactly one partner of the same shape. Frame 4: the counting gate before the zip and the gate after it hold the same amount of beads, and the kitten wipes its forehead.
 ```
 
 ### Broadcast (7.5)
@@ -163,20 +163,20 @@ Four-frame wordless sheet, 2x2. Frame 1: six machines drag a gigantic archive to
 
 Arquivos, na ordem: `ch07_p37_cache.png`, `ch07_p38_cache.png`, `ch07_p39_cache.png`, `ch07_p40_cache.png`
 
-**Tem de ficar claro sem legenda:** a foto poupa trabalho, mas a foto envelhece.
+**Tem de ficar claro sem legenda:** a foto poupa trabalho, mas não acompanha o que muda lá fora.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a machine redraws the same picture of a sleeping cat each time someone asks. Frame 2: the kitten takes an instant photo and pins it on the board. Frame 3: everybody looks at the photo at once and the machines rest. Frame 4: in the photo the cat still sleeps, while in the window right beside it the real cat has opened one eye.
+Four-frame wordless sheet, 2x2. Frame 1: a tired machine looks at a closed flower bud in the window and draws the same picture of it again for every kitten in a line. Frame 2: the calico kitten takes an instant photo of the bud and pins it on the board. Frame 3: all the kittens look at the photo at once and the machine naps. Frame 4: in the photo the bud is still closed, while in the window right beside it the real flower is wide open, and the calico kitten looks from one to the other.
 ```
 
 ### Ler o explain (7.6)
 
 Arquivos, na ordem: `ch07_p41_explain.png`, `ch07_p42_explain.png`, `ch07_p43_explain.png`, `ch07_p44_explain.png`
 
-**Tem de ficar claro sem legenda:** seguindo o cano, descobre-se que o painel olhava uma foto velha.
+**Tem de ficar claro sem legenda:** começa-se pela lâmpada, no alto, e desce-se o cano até a fonte, embaixo.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a dashboard lamp shows all calm while a crowd presses against the door. Frame 2: the kitten unrolls the blueprint behind the lamp. Frame 3: following the pipe from the lamp, it ends at an old photo pinned to a wall. Frame 4: the kitten moves the pipe to the open window beside it.
+Four-frame wordless sheet, 2x2. Frame 1: a dashboard lamp shows a calm light, and the kitten wonders where that light comes from. Frame 2: the kitten unrolls a tall blueprint on the wall, with the same lamp drawn at the very top and a pipe running down from it. Frame 3: starting at the lamp, it follows the pipe downwards, step by step, with one paw on the blueprint. Frame 4: at the very bottom the pipe reaches two possible sources, a window and a wall cabinet, and the kitten shines a flashlight to see which one is really connected.
 ```
 
 ### Escrita particionada (7.7)
@@ -186,7 +186,7 @@ Arquivos, na ordem: `ch07_p45_partitioned_write.png`, `ch07_p46_partitioned_writ
 **Tem de ficar claro sem legenda:** gavetas separadas deixam conferir e refazer só uma.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: one enormous drawer holds every decision mixed together. Frame 2: the kitten splits it into small drawers, each with its own region pictogram. Frame 3: it opens only the smallest drawer and finds a wrong card there, before anything has happened. Frame 4: only that drawer is redone and the others stay closed.
+Four-frame wordless sheet, 2x2. Frame 1: one enormous drawer holds every decision mixed together. Frame 2: the kitten splits it into small drawers, each with its own region pictogram. Frame 3: it opens only the smallest drawer and checks the cards inside one by one with a magnifier. Frame 4: one drawer is emptied and filled again, and all the others stay closed and untouched.
 ```
 
 ## Cenários

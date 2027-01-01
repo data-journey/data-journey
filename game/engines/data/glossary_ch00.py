@@ -421,23 +421,28 @@ CH00_TESTING_ENTRY = GlossaryEntry(
         pt_br=(
             "Um teste é uma entrada conhecida mais o resultado esperado. Um verde sozinho não prova nada: teste "
             "casos diferentes (cheia, sem SSR, vazia). Cada ✗ é uma pista: compare Esperado e Obtido, mude só a "
-            "linha culpada e rode tudo de novo."
+            "linha culpada e rode tudo de novo. No Cap. 1, o `assert` compara sozinho: se for verdade, fica quieto; "
+            "se não for, para o programa com `AssertionError`."
         ),
         en=(
             "A test is a known input plus the expected result. One green alone proves nothing: test different cases "
             "(full, no SSR, empty). Every ✗ is a clue: compare Expected and Got, change only the guilty line and run "
-            "everything again."
+            "everything again. In Ch. 1, `assert` compares for you: if it's true, it stays quiet; if not, it stops "
+            "the program with `AssertionError`."
         ),
         ja=(
             "テストとは、決まった入力と期待する結果のセット。緑が1つだけでは何も証明できないから、"
             "別のケース（全部・SSRなし・空）も試す。✗ はヒント。期待値と実際の値を比べて、犯人の行だけ直し、"
-            "全部もう一度実行する。"
+            "全部もう一度実行する。第1章の `assert` は自分で比べてくれる。正しければ静かなまま、"
+            "ちがえば `AssertionError` でプログラムが止まる。"
         ),
     ),
     key_syntax=(
         "double(2)   # expected 4, got 4   -> PASS\n"
         "double(0)   # expected 0, got 0   -> PASS\n"
-        "double(-1)  # expected -2, got 2  -> FAIL"
+        "double(-1)  # expected -2, got 2  -> FAIL\n\n"
+        "price = 3 + 5\n"
+        "assert price == 8   # True: silent. False: AssertionError"
     ),
     slides=(
         MangaPanelSlide(

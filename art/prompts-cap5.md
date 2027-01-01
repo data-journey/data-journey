@@ -56,7 +56,7 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -72,7 +72,7 @@ Arquivos, na ordem: `ch05_p1_get_status.png`, `ch05_p2_get_status.png`, `ch05_p3
 **Tem de ficar claro sem legenda:** toda pergunta recebe resposta, mas nem toda resposta é boa.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the calico kitten knocks at an apartment building instead of walking in. Frame 2: the calico kitten dressed as a doorkeeper in a flowered shawl sits at the front desk in a folding beach chair and always answers. Frame 3: three answers as pictograms: open stairs, an empty apartment with a cobweb, a broken elevator. Frame 4: the visitor sorts the answers into trays instead of celebrating every one, and only a few are open stairs.
+Four-frame wordless sheet, 2x2. Frame 1: a grey visitor kitten knocks at an apartment building instead of walking in. Frame 2: the calico kitten dressed as a doorkeeper in a flowered shawl sits at the front desk in a folding beach chair and always answers. Frame 3: three answers as pictograms: open stairs, an empty apartment with a cobweb, a broken elevator. Frame 4: the grey kitten sorts the answers into three separate trays instead of celebrating every one.
 ```
 
 ### Parâmetros (5.1)
@@ -82,37 +82,37 @@ Arquivos, na ordem: `ch05_p5_params.png`, `ch05_p6_params.png`, `ch05_p7_params.
 **Tem de ficar claro sem legenda:** pedir com detalhes traz só o necessário.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a visitor shrugs with open paws, and the calico kitten dressed as a doorkeeper in a flowered shawl unloads the contents of the whole building on the pavement. Frame 2: the visitor holds up a card with two pictograms: a gift box and a moon. Frame 3: only gift boxes from the night shift are brought down. Frame 4: they form a short line of identical requests, the last one still warm with steam.
+Four-frame wordless sheet, 2x2. Frame 1: a grey visitor kitten shrugs with open paws, and the calico kitten dressed as a doorkeeper in a flowered shawl unloads the contents of the whole building on the pavement. Frame 2: the grey kitten holds up a card with two pictograms: a gift box and a moon. Frame 3: only gift boxes with a moon sticker are brought down. Frame 4: a short, light delivery reaches the grey kitten, and the rest of the building stays untouched.
 ```
 
 ### JSON aninhado (5.2)
 
 Arquivos, na ordem: `ch05_p9_nested_json.png`, `ch05_p10_nested_json.png`, `ch05_p11_nested_json.png`, `ch05_p12_nested_json.png`
 
-**Tem de ficar claro sem legenda:** abre-se uma caixa por vez, na ordem certa.
+**Tem de ficar claro sem legenda:** com pressa a torre cai; abrindo uma tampa por vez, chega-se ao fundo.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a large cardboard box holds a smaller box, which holds an even smaller one. Frame 2: the kitten opens one lid at a time and sets it aside in order. Frame 3: it once pulled the wrong box, and the whole tower fell while a librarian cat closed her eyes. Frame 4: in the smallest box lies a sender card, its field hidden by a strip of tape.
+Four-frame wordless sheet, 2x2. Frame 1: a large cardboard box holds a smaller box, which holds an even smaller one, and the kitten grabs a middle one in a hurry so the whole tower falls. Frame 2: the kitten starts again and opens only the outer lid, setting it aside. Frame 3: it opens the next lid, then the next, with the lids laid out in order on the floor. Frame 4: in the smallest box lies a single card, and the kitten lifts it with both paws.
 ```
 
 ### Token e 401 (5.2)
 
 Arquivos, na ordem: `ch05_p13_token.png`, `ch05_p14_token.png`, `ch05_p15_token.png`, `ch05_p16_token.png`
 
-**Tem de ficar claro sem legenda:** sem a chave certa não abre, e a chave tem prazo.
+**Tem de ficar claro sem legenda:** sem a chave presa na carta, a portaria não sabe quem você é; a chave vai junto de cada pedido e tem prazo.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the calico kitten dressed as a doorkeeper in a flowered shawl covers the sender card with one paw and shakes her head. Frame 2: the visitor offers a worn plain badge, and it is not enough. Frame 3: a borrowed glowing key with a small hourglass attached opens the lock. Frame 4: the hourglass runs out and the key turns grey, so the visitor asks for a new one.
+Four-frame wordless sheet, 2x2. Frame 1: a grey visitor kitten wants to see the sender card on a parcel, and the calico kitten dressed as a doorkeeper in a flowered shawl covers it with one paw. Frame 2: the grey kitten hands her a letter with an empty key-shaped slot, and she tilts her head with a question mark. Frame 3: the grey kitten clips a glowing key with a small hourglass into the slot of the letter, and the doorkeeper smiles in recognition and uncovers the card. Frame 4: on the next letter the hourglass has run out and the key is grey, so the grey kitten holds out a paw for a fresh glowing one.
 ```
 
 ### 4xx x 5xx (5.3)
 
 Arquivos, na ordem: `ch05_p17_error_families.png`, `ch05_p18_error_families.png`, `ch05_p19_error_families.png`, `ch05_p20_error_families.png`
 
-**Tem de ficar claro sem legenda:** às vezes o erro é da carta, às vezes é do prédio.
+**Tem de ficar claro sem legenda:** se o erro está na carta, corrige-se a carta; se está no prédio, espera-se e manda-se a mesma carta.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a visitor holds a wrongly addressed letter in front of a closed door at night. Frame 2: for a letter with a mistake, the visitor fixes the address at a desk. Frame 3: at another door the building itself has a blackout and the doorkeeper is asleep, so the letter is fine. Frame 4: the visitor stops apologising to the dark building, sits down and waits.
+Four-frame wordless sheet, 2x2. Frame 1: a grey visitor kitten holds a pink letter marked with a moon in front of a door marked with a star, and the door stays shut. Frame 2: the grey kitten sits at a desk and corrects the moon on the pink letter to a star. Frame 3: at another door the grey kitten holds a blue letter that matches the door, but the whole building has a blackout and the doorkeeper cat is asleep. Frame 4: the grey kitten has sat and waited without touching the blue letter, the lights are back, and the doorkeeper cat accepts the very same letter.
 ```
 
 ### while (5.3)
@@ -129,10 +129,10 @@ Four-frame wordless sheet, 2x2. Frame 1: a wind-up toy kitten knocks at a door w
 
 Arquivos, na ordem: `ch05_p25_pagination.png`, `ch05_p26_pagination.png`, `ch05_p27_pagination.png`, `ch05_p28_pagination.png`
 
-**Tem de ficar claro sem legenda:** uma página não é o livro: segue-se a fita até a última.
+**Tem de ficar claro sem legenda:** uma página não é o livro; segue-se a fita até a última, juntando tudo na mesma cesta.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the kitten proudly closes a book after a single page. Frame 2: a small ribbon at the page corner points to the next one. Frame 3: it follows ribbon after ribbon while the calendars on the pages go backwards. Frame 4: the last page has no ribbon, and the first footprint of the story is there.
+Four-frame wordless sheet, 2x2. Frame 1: the kitten proudly closes a thick book after a single page, with just a few picture cards in its basket. Frame 2: a small red ribbon sticks out of the page corner and points to the next page, and the kitten notices it. Frame 3: the kitten follows ribbon after ribbon and drops the cards from every page into the same basket. Frame 4: the last page has no ribbon, so the kitten stops and hugs the basket, now full to the brim.
 ```
 
 ### 429 com espera (5.4)
@@ -142,17 +142,17 @@ Arquivos, na ordem: `ch05_p29_rate_limit.png`, `ch05_p30_rate_limit.png`, `ch05_
 **Tem de ficar claro sem legenda:** pediram para esperar; quem espera de verdade é atendido.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a visitor presses the doorbell again and again in a blur. Frame 2: the calico kitten dressed as a doorkeeper in a flowered shawl raises one paw and turns over an hourglass. Frame 3: the visitor sits on the step and really waits, back straight, proud of its manners. Frame 4: the sand ends and the door opens for the next request.
+Four-frame wordless sheet, 2x2. Frame 1: a grey visitor kitten presses the doorbell again and again in a blur. Frame 2: the calico kitten dressed as a doorkeeper in a flowered shawl raises one paw and turns over an hourglass. Frame 3: the grey kitten sits on the step and really waits, back straight, proud of its manners. Frame 4: the sand ends and the door opens for the next request.
 ```
 
 ### Código único do pedido (5.5)
 
 Arquivos, na ordem: `ch05_p33_post_key.png`, `ch05_p34_post_key.png`, `ch05_p35_post_key.png`, `ch05_p36_post_key.png`
 
-**Tem de ficar claro sem legenda:** o mesmo pedido repetido recebe a mesma resposta, sem segundo presente.
+**Tem de ficar claro sem legenda:** o mesmo pedido gera sempre o mesmo bilhete, e bilhete repetido não ganha outro presente.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the same visitor receives a gift again and again from a counter that never asks anything. Frame 2: each request now carries a ticket cut in a unique shape. Frame 3: the doorkeeper keeps a board where that shape is already hanging. Frame 4: the repeated visitor gets the same kind answer and no second gift, while a new visitor behind gets one.
+Four-frame wordless sheet, 2x2. Frame 1: the same grey visitor kitten receives a gift again and again from a counter that never checks anything, its pile of gifts already taller than itself. Frame 2: a ticket is made of two halves, a grey cat head and a gift box, and when the grey kitten asks again the second ticket comes out identical. Frame 3: the calico kitten dressed as a doorkeeper in a flowered shawl holds the second ticket over the first one, already hanging on her board, and the shapes match exactly. Frame 4: the grey kitten gets the same receipt with a check mark and no second gift, while an orange kitten behind it, with an orange cat-head ticket, gets its first gift.
 ```
 
 ## Cenários

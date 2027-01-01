@@ -143,11 +143,11 @@ PLAYER_CARD = ChallengeLines(
     feedback={
         ERR_BY_POSITION: line(
             pt_br=(
-                '`KeyError: 2`! A ficha procurou uma gaveta chamada 2 e não achou! Aqui ninguém tem número, só '
-                'etiqueta!'
+                "`KeyError`! A ficha procurou uma gaveta com esse número e não achou! Aqui ninguém tem número, só "
+                "etiqueta!"
             ),
-            en="`KeyError: 2`! The card looked for a drawer called 2 and found none! No numbers here, only labels!",
-            ja="`KeyError: 2`！カードが「2」って引き出しを探して、見つからなかった！ここは番号じゃなくてラベルだよ！",
+            en="`KeyError`! The card looked for a drawer with that number: none! No numbers here, only labels!",
+            ja="`KeyError`！カードがその番号の引き出しを探して、見つからなかった！ここは番号じゃなくてラベルだよ！",
         ),
         ERR_CARD_KEY_WITHOUT_QUOTES: line(
             pt_br='Sem aspas, `matches` vira variável, e ela nem existe ainda! A etiqueta é texto: `"matches"`!',

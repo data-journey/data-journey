@@ -125,6 +125,10 @@ def python_error(rows: list[OutputRow]) -> RunError | None:
     return next((row.error for row in rows if row.error), None)
 
 
+# `=>` and `=<`: the symbol typed back to front.
+SWAPPED_SYMBOL = re.compile(r"=[<>]")
+
+
 def code_only(piece: str) -> str:
     """`piece` without its texts and comments, for the checks that look for a symbol or a word."""
     return _TEXT_OR_COMMENT.sub("", piece)

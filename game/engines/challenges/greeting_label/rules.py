@@ -48,6 +48,7 @@ ERR_HARDCODED_NAME = "HARDCODED_NAME"
 ERR_QUOTED_LABEL = "QUOTED_LABEL"
 ERR_OTHER_NAME = "OTHER_NAME"
 ERR_LABEL_NOT_READ = "LABEL_NOT_READ"
+ERR_EXTRA_IN_PRINT = "EXTRA_IN_PRINT"
 ERR_TEXT_DIFFERS = "TEXT_DIFFERS"
 ERR_PYTHON = "PYTHON"
 
@@ -58,6 +59,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_HARDCODED_NAME: (MENTOR_LIA, EXPR_GRIN),
     ERR_QUOTED_LABEL: (MENTOR_LIA, EXPR_EXCITED),
     ERR_OTHER_NAME: (MENTOR_LIA, EXPR_EXPLAINING),
+    ERR_EXTRA_IN_PRINT: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_LABEL_NOT_READ: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_TEXT_DIFFERS: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_PYTHON: (MENTOR_LIA, EXPR_PANIC),
@@ -71,6 +73,7 @@ LINE_BY_ERROR: dict[str, str] = {
     ERR_HARDCODED_NAME: LINE_PRINT,
     ERR_QUOTED_LABEL: LINE_PRINT,
     ERR_LABEL_NOT_READ: LINE_PRINT,
+    ERR_EXTRA_IN_PRINT: LINE_PRINT,
 }
 
 
@@ -94,12 +97,14 @@ def diagnose_output(rows: list[OutputRow], stored: object, player_name: str) -> 
     prints_visitor = greeting_for(VISITOR)
     # Storing the very name of the second test makes both outputs equal, with the label read or not.
     ignores_label = own_row.actual == other_row.actual and stored != other_name(player_name)
+    has_other_text = _loose(own_row.actual) != _loose(own_row.expected)
     checks = (
         (other_row.actual == greeting_for(VARIABLE_NAME), ERR_QUOTED_LABEL),
         (other_row.actual == prints_visitor and (stored != VISITOR or player_name == VISITOR), ERR_ONLY_STORED),
         (prints_visitor in (own_row.actual, other_row.actual), ERR_STILL_VISITOR),
         (ignores_label and own_row.status == STATUS_PASS, ERR_HARDCODED_NAME),
         (ignores_label, ERR_LABEL_NOT_READ),
-        (_loose(own_row.actual) != _loose(own_row.expected), ERR_OTHER_NAME),
+        (has_other_text and stored == player_name, ERR_EXTRA_IN_PRINT),
+        (has_other_text, ERR_OTHER_NAME),
     )
     return first_match(checks, ERR_TEXT_DIFFERS)
