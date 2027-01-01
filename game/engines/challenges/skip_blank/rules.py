@@ -4,7 +4,7 @@ from engines.challenges.shared.named_function import card_lines
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase, reward_expected_error
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_EXCEPT = "line_except"
@@ -138,12 +138,11 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
     """Why the report cannot be trusted, or None when it skips, counts and hides nothing else."""
     if all(row.status == STATUS_PASS for row in rows):
         return None
-    except_line, skip_line = (code_only(piece).strip() for piece in pieces)
     error = python_error(rows)
     surprise = next(row for row in rows if row.case_id == CASE_SURPRISE)
     checks = (
-        (not except_line, ERR_NO_EXCEPT),
-        (not skip_line, ERR_NO_ACTION),
+        (is_blank(pieces[0]), ERR_NO_EXCEPT),
+        (is_blank(pieces[1]), ERR_NO_ACTION),
         (error is not None and error.kind is ErrorKind.VALUE, ERR_OTHER_ERROR),
         (error is not None, ERR_PYTHON),
         (surprise.status != STATUS_PASS, ERR_CATCHES_ALL),

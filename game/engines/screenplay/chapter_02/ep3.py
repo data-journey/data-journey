@@ -90,16 +90,16 @@ COLLECT_IDS = ChallengeLines(
         3: say(
             MENTOR_LIA,
             pt_br=(
-                'Cola do cardápio!\n`[food["name"] for food in menu]`\n'
-                "Troca `food` por `player`, `name` por `id` e `menu` por `players`!"
+                'Cola com buraco!\n`[player["___"] for player in ___]`\n'
+                "Primeiro buraco: o que a Íris pediu! Segundo: a lista onde moram as fichas!"
             ),
             en=(
-                'Menu cheat sheet!\n`[food["name"] for food in menu]`\n'
-                "Swap `food` for `player`, `name` for `id` and `menu` for `players`!"
+                'Cheat sheet with gaps!\n`[player["___"] for player in ___]`\n'
+                "First gap: what Íris asked for! Second: the list where the cards live!"
             ),
             ja=(
-                'メニューのカンペ！\n`[food["name"] for food in menu]`\n'
-                "`food` を `player`、`name` を `id`、`menu` を `players` に変えて！"
+                '穴あきカンペ！\n`[player["___"] for player in ___]`\n'
+                "最初の穴は、イリスがほしいもの！次の穴は、カードのリスト！"
             ),
         ),
     },
@@ -236,9 +236,9 @@ UNIQUE_IDS = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da lanchonete!\n`set(snacks)`\nTroca `snacks` pela lista daqui!",
-            en="Snack bar cheat sheet!\n`set(snacks)`\nSwap `snacks` for the list here!",
-            ja="売店のカンペ！\n`set(snacks)`\n`snacks` をここのリストの名前に変えて！",
+            pt_br=("Cola com buraco!\n`___(ids)`\nTrês letras! É o porteiro que não deixa ninguém entrar duas vezes!"),
+            en=("Cheat sheet with gaps!\n`___(ids)`\nThree letters! It's the doorman who lets nobody in twice!"),
+            ja=("穴あきカンペ！\n`___(ids)`\n3文字！同じ人を2回入れない、門番の名前！"),
         ),
     },
     walkthrough=walkthrough(

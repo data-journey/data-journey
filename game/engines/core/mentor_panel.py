@@ -57,7 +57,9 @@ class MentorPanel:
         if session.showing_hint:
             mentor_id, expression = session.hint_mentor(session.max_hint_tier)
             return mentor_id, expression, session.engine.get_hint(session.max_hint_tier, language)
-        if session.last_result is not None:
+        # A celebration does not survive a change in the code: what was right must be tested again.
+        is_old_praise = session.run_state is RunState.STALE and session.last_result.passed
+        if session.last_result is not None and not is_old_praise:
             result = session.last_result
             return result.mentor_id, result.mentor_expression, self._reaction_text(result, language)
         definition = session.engine.definition

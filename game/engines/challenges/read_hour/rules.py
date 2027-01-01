@@ -6,7 +6,7 @@ from datetime import datetime
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_HOUR = "line_hour"
@@ -91,7 +91,7 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     error = python_error(rows)
     printed = next(row.actual for row in rows if row.case_id == CASE_TUVALU)
     checks = (
-        (not code_only(piece).strip(), ERR_BLANK),
+        (is_blank(piece), ERR_BLANK),
         (_CALLS_THE_HOUR.search(piece) is not None, ERR_CALLED),
         (error is not None and error.kind is ErrorKind.ATTRIBUTE, ERR_ASKED_THE_TEXT),
         (error is not None, ERR_PYTHON),

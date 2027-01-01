@@ -5,7 +5,7 @@ import json
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_LOAD = "line_load"
@@ -23,7 +23,7 @@ CASE_EVERYONE = "everyone"
 # Player id to how many days of the week that account played.
 DAYS_PLAYED: dict[str, dict[int, int]] = {
     CASE_MIXED: {7: 2, 9: 1},
-    CASE_NOBODY: {4: 1, 6: 1},
+    CASE_NOBODY: {4: 1, 6: 0},
     CASE_EVERYONE: {3: 5, 8: 2},
 }
 
@@ -111,7 +111,7 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
     error = python_error(rows)
     printed = next(row.actual for row in rows if row.case_id == CASE_MIXED)
     checks = (
-        (any(not code_only(piece).strip() for piece in pieces), ERR_BLANK),
+        (any(is_blank(piece) for piece in pieces), ERR_BLANK),
         (code_only(pieces[0]).strip() == BLOCK_CODE[BLOCK_TEXT], ERR_STILL_TEXT),
         (error is not None and error.kind is ErrorKind.VALUE, ERR_QUOTED),
         (error is not None and error.kind is ErrorKind.KEY, ERR_WRONG_LABEL),

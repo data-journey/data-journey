@@ -1715,7 +1715,7 @@ SUPER_ENTRY = GlossaryEntry(
         MangaPanelSlide(
             image_tag="manga ch02_p64_super",
             mentor_id=MENTOR_LIA,
-            mentor_expression=EXPR_HAPPY,
+            mentor_expression=EXPR_GRIN,
             heading=line(
                 pt_br="Ficha completa",
                 en="A Complete Card",

@@ -108,9 +108,18 @@ STOP_REPORT = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br='Cola do biscoito!\n`raise ValueError("no cookies left")`\nTroca o recado por um seu!',
-            en='Cookie cheat sheet!\n`raise ValueError("no cookies left")`\nSwap the message for your own!',
-            ja='クッキーのカンペ！\n`raise ValueError("no cookies left")`\nメッセージを、自分の言葉に変えて！',
+            pt_br=(
+                'Cola com buraco!\n`raise ___("totals differ")`\n'
+                "Falta o tipo do erro! É o de valor errado, o mesmo que derrubou a gente na segunda!"
+            ),
+            en=(
+                'Cheat sheet with gaps!\n`raise ___("totals differ")`\n'
+                "The gap is the type of error! The one for a wrong value, the same that knocked us down on Monday!"
+            ),
+            ja=(
+                '穴あきカンペ！\n`raise ___("totals differ")`\n'
+                "穴に入るのは、エラーの種類！値がおかしいときの、月曜に倒れたあれ！"
+            ),
         ),
     },
     walkthrough=walkthrough(
@@ -190,18 +199,20 @@ SAME_SECOND = ChallengeLines(
         pt_br=(
             "Nada novo hoje: é a semana inteira em três linhas. Cada conta traz o horário em que nasceu e os dias "
             "que jogou.\n"
-            "Linha 4: abra o texto. Linha 5: fique só com quem nunca jogou. Linha 6: some 1 no horário dela.\n"
+            "Linha 4: abra o texto. Linha 5: fique só com quem nunca jogou. "
+            "Linha 6: some 1 na contagem daquele horário.\n"
             "Clique em TESTAR: sai quantas suspeitas nasceram em cada segundo."
         ),
         en=(
             "Nothing new today: it's the whole week in three lines. Each account brings the time it was born and "
             "the days it played.\n"
-            "Line 4: open the text. Line 5: keep only those who never played. Line 6: add 1 to its time.\n"
+            "Line 4: open the text. Line 5: keep only those who never played. "
+            "Line 6: add 1 to the count of that time.\n"
             "Click TEST: out comes how many suspects were born in each second."
         ),
         ja=(
             "今日は新しいことなし。この1週間を、3行で。どのアカウントにも、生まれた時刻と、遊んだ日数がある。\n"
-            "4行目：文字を開く。5行目：一度も遊んでいない人だけ残す。6行目：その時刻に1を足す。\n"
+            "4行目：文字を開く。5行目：一度も遊んでいない人だけ残す。6行目：その時刻の数に1を足す。\n"
             "「テスト」をクリック。1秒ごとに、あやしいアカウントがいくつ生まれたか分かる。"
         ),
     ),
@@ -262,19 +273,19 @@ SAME_SECOND = ChallengeLines(
         3: say(
             MENTOR_LIA,
             pt_br=(
-                "Cola dos bichos!\n"
-                "`totals.get(pet, 0) + 1`\n"
-                "Aqui é `counts`, e o bicho é `row[0]`! Linha 4: `json.loads`!"
+                "Cola com buraco!\n`for row in json.loads(___):`\n`if row[1] == ___:`\n"
+                "`counts[row[0]] = counts.get(row[0], 0) + ___`\n"
+                "O texto, os dias de quem nunca jogou e quanto cada conta soma!"
             ),
             en=(
-                "Pet cheat sheet!\n"
-                "`totals.get(pet, 0) + 1`\n"
-                "Here it's `counts`, and the pet is `row[0]`! Line 4: `json.loads`!"
+                "Cheat sheet with gaps!\n`for row in json.loads(___):`\n`if row[1] == ___:`\n"
+                "`counts[row[0]] = counts.get(row[0], 0) + ___`\n"
+                "The text, the days of who never played and how much each account adds!"
             ),
             ja=(
-                "ペットのカンペ！\n"
-                "`totals.get(pet, 0) + 1`\n"
-                "ここでは `counts` で、ペットは `row[0]`！4行目は `json.loads`！"
+                "穴あきカンペ！\n`for row in json.loads(___):`\n`if row[1] == ___:`\n"
+                "`counts[row[0]] = counts.get(row[0], 0) + ___`\n"
+                "文字、一度も遊んでいない人の日数、そして1つ分の数！"
             ),
         ),
     },

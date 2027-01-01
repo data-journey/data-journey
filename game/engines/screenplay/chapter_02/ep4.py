@@ -100,9 +100,18 @@ COUNT_COUNTRIES = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da lanchonete!\n`totals[snack] = 0`\n`totals[snack] = totals[snack] + 1`\nTroca os nomes!",
-            en="Snack bar cheat sheet!\n`totals[snack] = 0`\n`totals[snack] = totals[snack] + 1`\nSwap the names!",
-            ja="売店のカンペ！\n`totals[snack] = 0`\n`totals[snack] = totals[snack] + 1`\n名前を入れ替えて！",
+            pt_br=(
+                "Cola com buraco!\n`counts[country] = ___`\n`counts[country] = counts[country] + ___`\n"
+                "Quantos grãos tem um montinho que acabou de nascer? E quantos chegam por vez?"
+            ),
+            en=(
+                "Cheat sheet with gaps!\n`counts[country] = ___`\n`counts[country] = counts[country] + ___`\n"
+                "How many beans in a pile that was just born? And how many arrive at a time?"
+            ),
+            ja=(
+                "穴あきカンペ！\n`counts[country] = ___`\n`counts[country] = counts[country] + ___`\n"
+                "生まれたばかりの山に、豆はいくつ？1回に来る豆は、いくつ？"
+            ),
         ),
     },
     walkthrough=walkthrough(
@@ -246,9 +255,12 @@ MATCH_IDS = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da festa!\n`name in arrived`\nTroca `name` pelo id, e `arrived` por quem jogou!",
-            en="Party cheat sheet!\n`name in arrived`\nSwap `name` for the id, and `arrived` for who played!",
-            ja="パーティーのカンペ！\n`name in arrived`\n`name` を `id` に、`arrived` を遊んだ人に！",
+            pt_br=("Cola com buraco!\n`player_id in ___`\nFalta a lista de quem jogou! A do país você já tem na mão!"),
+            en=(
+                "Cheat sheet with gaps!\n`player_id in ___`\n"
+                "The gap is the list of who played! The country one is already in your hand!"
+            ),
+            ja=("穴あきカンペ！\n`player_id in ___`\n穴に入るのは、遊んだ人のリスト！国のリストは、もう手の中！"),
         ),
     },
     walkthrough=walkthrough(

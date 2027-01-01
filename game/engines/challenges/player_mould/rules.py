@@ -95,7 +95,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_OTHER_CARD: (MENTOR_LIA, EXPR_PANIC),
 }
 
-_REPLACES_SELF = re.compile(r"^\s*self\s*=")
+_REPLACES_SELF = re.compile(r"^\s*self\s*=(?!=)")
 _KEEPS_IN_SELF = re.compile(r"^\s*self\.\w+\s*=(?!=)")
 _READS_FROM_SELF = re.compile(r"=\s*self\.")
 

@@ -351,10 +351,15 @@ screen quick_menu():
 
 ## Tela de Escolhas (Choice — Contorno tinta + faixa rosa para contrastar no lobby)
 
+## Com ilustração na tela, as opções descem para o lugar da caixa de fala: os rostos ficam livres.
+define DJ_CHOICE_CG_BOTTOM = 972
+
 screen choice(items):
+    $ covers_cg = "cg" in renpy.get_showing_tags()
     vbox:
         xalign 0.5
-        yalign 0.44
+        ypos (DJ_CHOICE_CG_BOTTOM if covers_cg else 0.44)
+        yanchor (1.0 if covers_cg else 0.44)
         spacing gui.choice_spacing
 
         for i in items:
@@ -369,6 +374,13 @@ screen choice(items):
                     spacing 16
                     text "►" font gui.name_text_font size 28 color DJ_PINK_DEEP yalign 0.5
                     text i.caption font gui.text_font size 31 color DJ_INK yalign 0.5
+
+    use dj_floating_quick_menu
+
+## O menu rápido nas telas sem caixa de fala por baixo: precisa de um fundo próprio para ser lido.
+screen dj_floating_quick_menu():
+    add Solid(DJ_PAPER_GLASS) pos DJ_CHAT_QUICK_MENU_POS xysize DJ_CHAT_QUICK_MENU_SIZE
+    use quick_menu
 
 ## Menu Principal (Lobby Real + Coluna Editorial Clara + Mentoras na base) -----
 

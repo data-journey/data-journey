@@ -126,6 +126,31 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
 }
 
 
+# The name Python itself prints, so the player learns to recognise it. Guards of the notebook have none,
+# and an error raised on purpose already carries its own.
+PYTHON_ERROR_NAMES: dict[ErrorKind, str] = {
+    ErrorKind.SYNTAX: "SyntaxError",
+    ErrorKind.SYNTAX_QUOTE: "SyntaxError",
+    ErrorKind.SYNTAX_BRACKET: "SyntaxError",
+    ErrorKind.SYNTAX_COLON: "SyntaxError",
+    ErrorKind.SYNTAX_INDENT: "IndentationError",
+    ErrorKind.NAME: "NameError",
+    ErrorKind.LOCAL_NAME: "UnboundLocalError",
+    ErrorKind.TYPE: "TypeError",
+    ErrorKind.ARGUMENTS: "TypeError",
+    ErrorKind.VALUE: "ValueError",
+    ErrorKind.INDEX: "IndexError",
+    ErrorKind.KEY: "KeyError",
+    ErrorKind.ATTRIBUTE: "AttributeError",
+    ErrorKind.IMPORT_NAME: "ImportError",
+    ErrorKind.ZERO_DIVISION: "ZeroDivisionError",
+    ErrorKind.ASSERTION: "AssertionError",
+}
+NAME_SEPARATOR = " · "
+
+
 def describe_error(error: RunError, language: str | None) -> str:
-    """The sentence of `error` in the active language, without the line number."""
-    return resolve_localized(PYTHON_ERROR_LINES[error.kind], language).format(detail=error.detail)
+    """Python's name for the error and its friendly sentence in the active language, without the line number."""
+    sentence = resolve_localized(PYTHON_ERROR_LINES[error.kind], language).format(detail=error.detail)
+    name = PYTHON_ERROR_NAMES.get(error.kind)
+    return f"{name}{NAME_SEPARATOR}{sentence}" if name else sentence

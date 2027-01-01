@@ -114,16 +114,16 @@ SKIP_BLANK = ChallengeLines(
         3: say(
             MENTOR_LIA,
             pt_br=(
-                "Cola da barraquinha!\n`except ZeroDivisionError:`\n`    lost = lost + 1`\nTroca o erro pelo "
-                "`ValueError` e `lost` pelo nome da conta daqui!"
+                "Cola com buraco!\n`except ___:`\n`    skipped = ___ + 1`\n"
+                "O primeiro buraco é o nome que o terminal gritou! O segundo é a própria conta, que cresce!"
             ),
             en=(
-                "Food stall cheat sheet!\n`except ZeroDivisionError:`\n`    lost = lost + 1`\nSwap the error for "
-                "`ValueError` and `lost` for the name of the count here!"
+                "Cheat sheet with gaps!\n`except ___:`\n`    skipped = ___ + 1`\n"
+                "The first gap is the name the terminal screamed! The second is the count itself, growing!"
             ),
             ja=(
-                "屋台のカンペ！\n`except ZeroDivisionError:`\n`    lost = lost + 1`\nエラーを `ValueError` に、"
-                "`lost` をここの数の名前に変えて！"
+                "穴あきカンペ！\n`except ___:`\n`    skipped = ___ + 1`\n"
+                "最初の穴は、ターミナルがさけんだ名前！次の穴は、ふえていく数そのもの！"
             ),
         ),
     },
@@ -300,16 +300,16 @@ MISSING_LEVEL = ChallengeLines(
         3: say(
             MENTOR_LIA,
             pt_br=(
-                'Cola da copa!\n`snack.get("price", "ask the cook")`\nTroca `snack` por `player`, `price` por '
-                "`level`, e a reserva é `no level`!"
+                'Cola com buraco!\n`level = player.get("___", "no level")`\n'
+                "Falta a etiqueta da gaveta que às vezes não vem!"
             ),
             en=(
-                'Kitchen cheat sheet!\n`snack.get("price", "ask the cook")`\nSwap `snack` for `player`, `price` for '
-                "`level`, and the reserve is `no level`!"
+                'Cheat sheet with gaps!\n`level = player.get("___", "no level")`\n'
+                "The gap is the label of the drawer that sometimes doesn't come!"
             ),
             ja=(
-                '給湯室のカンペ！\n`snack.get("price", "ask the cook")`\n`snack` を `player` に、`price` を '
-                "`level` に。予備は `no level`！"
+                '穴あきカンペ！\n`level = player.get("___", "no level")`\n'
+                "穴に入るのは、ときどき来ない引き出しのラベル！"
             ),
         ),
     },

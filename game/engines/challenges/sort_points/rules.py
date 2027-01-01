@@ -3,7 +3,7 @@
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 
 LINE_ORDER = "line_order"
 PREFIX = "ranking = "
@@ -70,7 +70,7 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
         return None
     printed = next(row.actual for row in rows if row.case_id == CASE_MIXED)
     checks = (
-        (not code_only(piece).strip(), ERR_NO_ORDER),
+        (is_blank(piece), ERR_NO_ORDER),
         (python_error(rows) is not None, ERR_PYTHON),
         (printed == ASCENDING, ERR_ASCENDING),
         (printed == ARRIVAL, ERR_ARRIVAL),

@@ -105,9 +105,14 @@ SUSPECT_ACCOUNT = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola do biscoito!\n`class Cookie(Snack):`\nAqui a mãe se chama `Player`!",
-            en="Cookie cheat sheet!\n`class Cookie(Snack):`\nHere the mother is called `Player`!",
-            ja="クッキーのカンペ！\n`class Cookie(Snack):`\nここでのお母さんは `Player`！",
+            pt_br=(
+                "Cola com buraco!\n`class SuspectAccount(___):`\nFalta o nome da mãe! Ele está na linha do `import`!"
+            ),
+            en=(
+                "Cheat sheet with gaps!\n`class SuspectAccount(___):`\n"
+                "The gap is the mother's name! It's on the `import` line!"
+            ),
+            ja=("穴あきカンペ！\n`class SuspectAccount(___):`\n穴に入るのは、お母さんの名前！`import` の行にある！"),
         ),
     },
     walkthrough=walkthrough(
@@ -246,9 +251,14 @@ CALL_MOTHER = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola do biscoito!\n`super().__init__(price)`\nA mãe daqui pede duas coisas: `name` e `days`!",
-            en="Cookie cheat sheet!\n`super().__init__(price)`\nThis mother asks for two things: `name` and `days`!",
-            ja="クッキーのカンペ！\n`super().__init__(price)`\nここのお母さんは2つほしがる：`name` と `days`！",
+            pt_br=(
+                "Cola com buraco!\n`super().__init__(name, ___)`\nA mãe pede duas coisas! O nome já foi! Falta a outra!"
+            ),
+            en=(
+                "Cheat sheet with gaps!\n`super().__init__(name, ___)`\n"
+                "The mother asks for two things! The name is there! One to go!"
+            ),
+            ja=("穴あきカンペ！\n`super().__init__(name, ___)`\nお母さんがほしいものは2つ！名前はもうある！あと1つ！"),
         ),
     },
     walkthrough=walkthrough(

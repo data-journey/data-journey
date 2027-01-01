@@ -10,8 +10,27 @@ define DJ_TAB_CHALLENGES = "challenges"
 define DJ_TAB_RECAP = "recap"
 
 init python:
+    from itertools import groupby
+
     from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
     from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S
+    from engines.story.free_time import BondEventStatus, bond_event_status
+
+    DJ_BOND_STATUS_TEXTS = {
+        BondEventStatus.INVITING: _("Convite esperando no tempo livre"),
+        BondEventStatus.LATER: _("Próximo Bond Event desbloqueado: chega nos próximos episódios"),
+        BondEventStatus.LOCKED: _("O próximo Bond Event abre no próximo Rank"),
+        BondEventStatus.ALL_SEEN: _("Todos os Bond Events vistos"),
+    }
+
+    def dj_entries_by_arc(entries):
+        """Os conceitos em grupos (arco, lista), na ordem do catálogo."""
+        return [(arc, list(group)) for arc, group in groupby(entries, key=lambda entry: entry.arc)]
+
+    def dj_list_position(note_ids, note_id):
+        """Posição (0.0 a 1.0) do item numa lista com rolagem."""
+        last = len(note_ids) - 1
+        return note_ids.index(note_id) / float(last) if last > 0 and note_id in note_ids else 0.0
 
     def get_rank_badge_color(rank):
         """Retorna a cor oficial da paleta para Maestria S / A / B sobre badge escuro (DJ_INK)."""
@@ -116,14 +135,29 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                 spacing 12
                                 text _("Conceitos Desbloqueados") font gui.name_text_font size 23 color DJ_INK
                                 add Solid(DJ_PAPER_BORDER) ysize 2
-                                for entry in unlocked_entries:
-                                    $ rendered_item = DEFAULT_GLOSSARY.render_entry(entry.note_id, active_lang)
-                                    textbutton dj_message_markup(rendered_item.title):
-                                        style "dj_btn_tab"
+                                ## Abre com o conceito escolhido à vista
+                                viewport:
+                                    xfill True
+                                    yfill True
+                                    yinitial dj_list_position([entry.note_id for entry in unlocked_entries], current_note_id)
+                                    scrollbars "vertical"
+                                    mousewheel True
+                                    draggable True
+
+                                    vbox:
+                                        spacing 12
                                         xfill True
-                                        text_size 22
-                                        selected (current_note_id == entry.note_id)
-                                        action SetScreenVariable("selected_note_id", entry.note_id)
+                                        for arc, arc_entries in dj_entries_by_arc(unlocked_entries):
+                                            $ detail_arc = arc
+                                            text _("ARCO [detail_arc]") font gui.name_text_font size 20 color DJ_PINK_DEEP
+                                            for entry in arc_entries:
+                                                $ rendered_item = DEFAULT_GLOSSARY.render_entry(entry.note_id, active_lang)
+                                                textbutton dj_message_markup(rendered_item.title):
+                                                    style "dj_btn_tab"
+                                                    xfill True
+                                                    text_size 22
+                                                    selected (current_note_id == entry.note_id)
+                                                    action SetScreenVariable("selected_note_id", entry.note_id)
 
                         ## Detalhe do conceito selecionado
                         if current_note_id is not None:
@@ -231,10 +265,8 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
 
                                         add Solid(DJ_PAPER_BORDER) ysize 2
 
-                                        if m_rank >= FIRST_UNLOCKABLE_BOND_RANK:
-                                            text _("Bond Event Rank 1 desbloqueado • disponível no Cap. 1") font gui.name_text_font size 20 color DJ_CYAN_DEEP
-                                        else:
-                                            text _("Interaja nos capítulos para desbloquear Bond Events") size 20 color DJ_INK_MUTED
+                                        $ bond_status = bond_event_status(mentor_id, available_bond_events, completed_bond_events, dj_episode_id, EPISODES)
+                                        text DJ_BOND_STATUS_TEXTS[bond_status] size 20 color (DJ_CYAN_DEEP if bond_status is BondEventStatus.INVITING else DJ_INK_MUTED)
 
             ## ABA 4 — Onde eu parei
             elif active_tab == DJ_TAB_RECAP:

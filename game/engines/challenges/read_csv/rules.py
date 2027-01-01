@@ -5,7 +5,7 @@ import re
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 
 LINE_ROWS = "line_rows"
 PREFIX = "    rows = "
@@ -82,7 +82,7 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
         return None
     printed = next(row.actual for row in rows if row.case_id == CASE_KING)
     checks = (
-        (not code_only(piece).strip(), ERR_BLANK),
+        (is_blank(piece), ERR_BLANK),
         (_READS_A_NAME.search(piece) is not None, ERR_READ_THE_NAME),
         (_READER_ALONE.search(piece) is not None, ERR_NO_CSV),
         (python_error(rows) is not None, ERR_PYTHON),

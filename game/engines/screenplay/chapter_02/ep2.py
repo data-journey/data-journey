@@ -92,9 +92,12 @@ SORT_POINTS = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da lanchonete!\n`sorted(prices, reverse=True)`\nTroca `prices` pela lista daqui!",
-            en="Snack bar cheat sheet!\n`sorted(prices, reverse=True)`\nSwap `prices` for the list here!",
-            ja="売店のカンペ！\n`sorted(prices, reverse=True)`\n`prices` をここのリストの名前に変えて！",
+            pt_br=("Cola com buraco!\n`sorted(points, ___=True)`\nFalta a palavra que vira a fila de ponta-cabeça!"),
+            en=(
+                "Cheat sheet with gaps!\n`sorted(points, ___=True)`\n"
+                "The gap is the word that turns the line upside down!"
+            ),
+            ja=("穴あきカンペ！\n`sorted(points, ___=True)`\n穴に入るのは、列をひっくり返すことば！"),
         ),
     },
     walkthrough=walkthrough(
@@ -233,18 +236,9 @@ SORT_CARDS = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br=(
-                'Cola do cardápio!\n`lambda food: food["price"]`\nTroca `food` por `player` nos dois lugares, e '
-                "`price` por `points`!"
-            ),
-            en=(
-                'Menu cheat sheet!\n`lambda food: food["price"]`\nSwap `food` for `player` in both places, and '
-                "`price` for `points`!"
-            ),
-            ja=(
-                'メニューのカンペ！\n`lambda food: food["price"]`\n`food` を2か所とも `player` に、`price` を '
-                "`points` に変えて！"
-            ),
+            pt_br=('Cola com buraco!\n`lambda player: player["___"]`\nFalta o campo que decide quem ganha!'),
+            en=('Cheat sheet with gaps!\n`lambda player: player["___"]`\nThe gap is the field that decides who wins!'),
+            ja=('穴あきカンペ！\n`lambda player: player["___"]`\n穴に入るのは、勝ち負けを決める項目！'),
         ),
     },
     walkthrough=walkthrough(

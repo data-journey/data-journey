@@ -83,6 +83,10 @@ default dj_chat_messages = []
 
 ## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
 default dj_bgm_silenced = False
+## A cena estava em silêncio quando o desafio abriu
+default dj_was_silent = False
+## Episódio que vem depois do fim do conteúdo pronto
+default dj_waiting_episode = ""
 ## Música da cena: volta a tocar depois de um desafio e ao carregar um save
 default dj_scene_bgm = DJ_BGM_OFFICE
 
@@ -132,7 +136,7 @@ define MENTOR_DISPLAY_NAMES = {
 ## 5. Transformações Expressivas (ATL)
 transform hop:
     yoffset 0
-    easein 0.08 yoffset -22
+    easein 0.08 yoffset (0 if persistent.reduce_motion else -22)
     easeout 0.08 yoffset 0
 
 transform dj_mini_portrait:

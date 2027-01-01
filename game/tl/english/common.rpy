@@ -205,12 +205,6 @@ translate english strings:
     old "Faltam [m_remaining] pts para o próximo Rank"
     new "[m_remaining] pts needed for next Rank"
 
-    old "Bond Event Rank 1 desbloqueado • disponível no Cap. 1"
-    new "Rank 1 Bond Event unlocked • available in Ch. 1"
-
-    old "Interaja nos capítulos para desbloquear Bond Events"
-    new "Interact in chapters to unlock Bond Events"
-
     old "Nenhum desafio concluído ainda. Resolva seu primeiro desafio no Notebook do Estagiário!"
     new "No challenges completed yet. Solve your first task in the Intern Laptop!"
 
@@ -786,9 +780,6 @@ translate english strings:
     old "Dez minutos até a próxima tarefa"
     new "Ten minutes until the next task"
 
-    old "Fim do que já está pronto. O próximo episódio está em produção."
-    new "That's all for now. The next episode is in production."
-
     old "Lobby"
     new "Lobby"
 
@@ -842,3 +833,24 @@ translate english strings:
 
     old "Escreva dentro do campo. Tab recua a linha."
     new "Write inside the field. Tab indents the line."
+
+    old "(ação) [item.caption!t]"
+    new "(action) [item.caption!t]"
+
+    old "  Limite de [MAX_PIECE_CHARS] letras"
+    new "  Limit: [MAX_PIECE_CHARS] letters"
+
+    old "Convite esperando no tempo livre"
+    new "An invitation is waiting in your free time"
+
+    old "Próximo Bond Event desbloqueado: chega nos próximos episódios"
+    new "Next Bond Event unlocked: it comes in the next episodes"
+
+    old "O próximo Bond Event abre no próximo Rank"
+    new "The next Bond Event opens at the next Rank"
+
+    old "Todos os Bond Events vistos"
+    new "All Bond Events seen"
+
+    old "Fim do que já está pronto. O jogo salvou aqui, na página Automático: quando o próximo episódio sair, carregue e siga."
+    new "This is all that is ready for now. The game saved here, on the Automatic page: when the next episode is out, load it and go on."

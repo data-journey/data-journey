@@ -22,7 +22,7 @@ CASE_MIXED = "mixed"
 CASE_ONE_DAY = "one_day"
 CASE_FAITHFUL = "faithful"
 
-WEEKS: dict[str, list[int]] = {CASE_MIXED: [2, 1, 5], CASE_ONE_DAY: [1, 1], CASE_FAITHFUL: [3, 7]}
+WEEKS: dict[str, list[int]] = {CASE_MIXED: [2, 1, 5], CASE_ONE_DAY: [1, 0], CASE_FAITHFUL: [3, 7]}
 
 CASES: tuple[FileCase, ...] = tuple(
     FileCase(case_id, (f"week = {week}",), str([days > 1 for days in week])) for case_id, week in WEEKS.items()

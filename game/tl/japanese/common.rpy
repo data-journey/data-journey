@@ -205,12 +205,6 @@ translate japanese strings:
     old "Faltam [m_remaining] pts para o próximo Rank"
     new "次のランクまであと [m_remaining] pt"
 
-    old "Bond Event Rank 1 desbloqueado • disponível no Cap. 1"
-    new "ランク1絆イベント解放済み • 第1章から再生可能"
-
-    old "Interaja nos capítulos para desbloquear Bond Events"
-    new "チャプターを進めて絆イベントを解放しよう"
-
     old "Nenhum desafio concluído ainda. Resolva seu primeiro desafio no Notebook do Estagiário!"
     new "まだクリアした課題はありません。最初の課題に挑戦しましょう！"
 
@@ -786,9 +780,6 @@ translate japanese strings:
     old "Dez minutos até a próxima tarefa"
     new "次の仕事まで10分"
 
-    old "Fim do que já está pronto. O próximo episódio está em produção."
-    new "今できているのはここまで。次のエピソードは制作中です。"
-
     old "Lobby"
     new "ロビー"
 
@@ -842,3 +833,24 @@ translate japanese strings:
 
     old "Escreva dentro do campo. Tab recua a linha."
     new "欄の中に書いてね。Tabで行を字下げ。"
+
+    old "(ação) [item.caption!t]"
+    new "（行動）[item.caption!t]"
+
+    old "  Limite de [MAX_PIECE_CHARS] letras"
+    new "  [MAX_PIECE_CHARS]文字まで"
+
+    old "Convite esperando no tempo livre"
+    new "自由時間に、おさそいが待っています"
+
+    old "Próximo Bond Event desbloqueado: chega nos próximos episódios"
+    new "次のBond Eventは解放ずみ。これからの話で登場します"
+
+    old "O próximo Bond Event abre no próximo Rank"
+    new "次のBond Eventは、次のランクで開きます"
+
+    old "Todos os Bond Events vistos"
+    new "Bond Eventはすべて見ました"
+
+    old "Fim do que já está pronto. O jogo salvou aqui, na página Automático: quando o próximo episódio sair, carregue e siga."
+    new "今できているのはここまでです。ここで自動保存しました（「オート」ページ）。次の話が出たら、ロードして続きをどうぞ。"

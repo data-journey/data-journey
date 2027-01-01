@@ -54,17 +54,17 @@ IMPORT_HOUR = ChallengeLines(
             pt_br=(
                 "`from arquivo import funcao` abre o outro arquivo e traz a função pelo nome.\n"
                 "O nome do arquivo vai sem o `.py`. A função continua morando lá: consertou lá, consertou aqui.\n"
-                "No arquivo da Lia, `% 24` faz o relógio passar da meia-noite e voltar pro zero."
+                "No seu arquivo, `% 24` faz o relógio passar da meia-noite e voltar pro zero."
             ),
             en=(
                 "`from file import function` opens the other file and brings the function by its name.\n"
                 "The file name goes without `.py`. The function still lives there: fix it there, it's fixed here.\n"
-                "In Lia's file, `% 24` makes the clock pass midnight and go back to zero."
+                "In your file, `% 24` makes the clock pass midnight and go back to zero."
             ),
             ja=(
                 "`from file import function` は、別のファイルを開いて、名前で関数を持ってくる。\n"
                 "ファイル名に `.py` はつけない。関数は向こうに住んだまま。向こうを直せば、こちらも直る。\n"
-                "リアのファイルの `% 24` は、時計が24時をこえたら0に戻すしるし。"
+                "きみのファイルの `% 24` は、時計が24時をこえたら0に戻すしるし。"
             ),
         ),
         example=("# prices.py: def double(price): return price * 2\nfrom prices import double\nprint(double(7))\n# 14"),
@@ -96,9 +96,18 @@ IMPORT_HOUR = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da lojinha!\n`from prices import double`\nTroca `prices` pelo arquivo e `double` pela função!",
-            en="Shop cheat sheet!\n`from prices import double`\n`prices` is the file, `double` the function. Swap!",
-            ja="お店のカンペ！\n`from prices import double`\n`prices` をファイルに、`double` を関数に変えて！",
+            pt_br=(
+                "Cola com buraco!\n`from ___ import local_hour`\n"
+                "Falta o arquivo onde a função mora! O nome está na linha 1, e vai sem o `.py`!"
+            ),
+            en=(
+                "Cheat sheet with gaps!\n`from ___ import local_hour`\n"
+                "The gap is the file where the function lives! Its name is on line 1, and goes without `.py`!"
+            ),
+            ja=(
+                "穴あきカンペ！\n`from ___ import local_hour`\n"
+                "穴に入るのは、関数が住むファイル！名前は1行目。`.py` はなし！"
+            ),
         ),
     },
     walkthrough=walkthrough(
@@ -240,9 +249,15 @@ READ_HOUR = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da festa!\n`party.minute`\nTroca `party` pela data daqui e pede a hora, `hour`!",
-            en="Party cheat sheet!\n`party.minute`\nSwap `party` for the date here and ask for the `hour`!",
-            ja="パーティーのカンペ！\n`party.minute`\n`party` をここの日付に変えて、`hour` を聞いて！",
+            pt_br=(
+                "Cola com buraco!\n`moment.___`\n"
+                "Falta a parte do relógio que você quer, em inglês! Uma palavra, sem parênteses!"
+            ),
+            en=(
+                "Cheat sheet with gaps!\n`moment.___`\n"
+                "The gap is the part of the clock you want! One word, no parentheses!"
+            ),
+            ja=("穴あきカンペ！\n`moment.___`\n穴に入るのは、時計のどこがほしいか！英語で1語、丸かっこなし！"),
         ),
     },
     walkthrough=walkthrough(

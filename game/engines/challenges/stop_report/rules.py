@@ -77,10 +77,12 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     if all(row.status == STATUS_PASS for row in rows):
         return None
     error = python_error(rows)
+    published_first = any(row.error is not None and row.actual for row in rows)
     code = code_only(piece).strip()
     raises_text = code.startswith("raise") and "ValueError" not in code
     checks = (
         (is_blank(piece), ERR_BLANK),
+        (published_first, ERR_STILL_PUBLISHED),
         (error is not None and error.kind is ErrorKind.RAISED, ERR_NO_MESSAGE),
         (error is not None and error.kind is ErrorKind.TYPE and raises_text, ERR_RAISED_TEXT),
         (error is not None, ERR_PYTHON),

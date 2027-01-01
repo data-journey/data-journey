@@ -35,8 +35,8 @@ class FileCase:
 
 
 def reward_expected_error(row: OutputRow, kind: ErrorKind, shown: str) -> OutputRow:
-    """A test whose right ending is Python stopping with an error of this `kind`."""
-    if row.error is None or row.error.kind is not kind:
+    """A test whose right ending is Python stopping with an error of this `kind`, before printing anything."""
+    if row.error is None or row.error.kind is not kind or row.actual:
         return row
     return replace(row, status=STATUS_PASS, actual=shown, error=None)
 

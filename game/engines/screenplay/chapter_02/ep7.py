@@ -113,14 +113,17 @@ PLAYER_MOULD = ChallengeLines(
         3: say(
             MENTOR_LIA,
             pt_br=(
-                "Cola do lanche!\n`self.price = price`\nTroca `price` por `level` numa linha e por `country` na outra!"
+                "Cola com buraco!\n`self.level = ___`\n`self.___ = country`\n"
+                "Um buraco é o que chegou! O outro é o nome da gaveta onde ele mora!"
             ),
             en=(
-                "Snack cheat sheet!\n"
-                "`self.price = price`\n"
-                "Swap `price` for `level` on one line and `country` on the other!"
+                "Cheat sheet with gaps!\n`self.level = ___`\n`self.___ = country`\n"
+                "One gap is what arrived! The other is the name of the drawer where it lives!"
             ),
-            ja="おやつのカンペ！\n`self.price = price`\n`price` を、片方は `level`、もう片方は `country` に変えて！",
+            ja=(
+                "穴あきカンペ！\n`self.level = ___`\n`self.___ = country`\n"
+                "1つは、届いたもの！もう1つは、しまう引き出しの名前！"
+            ),
         ),
     },
     walkthrough=walkthrough(
@@ -283,9 +286,9 @@ PLAYER_ANSWERS = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola do lanche!\n`self.price < 5`\nTroca o preço pelos dias, e o sinal pra 'mais de 1'!",
-            en="Snack cheat sheet!\n`self.price < 5`\nSwap the price for the days, and the sign for 'more than 1'!",
-            ja="おやつのカンペ！\n`self.price < 5`\n値段を日数に、記号を「1より多い」に変えて！",
+            pt_br=("Cola com buraco!\n`return self.___ > 1`\nFalta o dado que a ficha guardou quando nasceu!"),
+            en=("Cheat sheet with gaps!\n`return self.___ > 1`\nThe gap is the data the card kept when it was born!"),
+            ja=("穴あきカンペ！\n`return self.___ > 1`\n穴に入るのは、カードが生まれたとき、しまったデータ！"),
         ),
     },
     walkthrough=walkthrough(

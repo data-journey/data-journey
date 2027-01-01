@@ -3,6 +3,7 @@
 The cards carry an id instead of a name: in the scene, a sticky note covers the names until the rule is ready.
 """
 
+from engines.challenges.shared.chapter_02 import Card, player_card_lines
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
@@ -21,7 +22,6 @@ CASE_TIE = "tie"
 CASE_NO_TIE = "no_tie"
 CASE_ALL_EQUAL = "all_equal"
 
-Card = tuple[str, int]
 # (id, points), in order of arrival. In the tie of the third place, the smaller id arrived first.
 # Five cards each: an error points at the same line in all of them.
 CARDS: dict[str, tuple[Card, ...]] = {
@@ -29,13 +29,6 @@ CARDS: dict[str, tuple[Card, ...]] = {
     CASE_NO_TIE: (("P08", 15), ("P02", 700), ("P19", 3), ("P11", 82), ("P27", 260)),
     CASE_ALL_EQUAL: (("P05", 50), ("P30", 50), ("P17", 50), ("P21", 50), ("P09", 50)),
 }
-CARDS_PER_LINE = 2
-
-
-def _file_lines(cards: tuple[Card, ...]) -> tuple[str, ...]:
-    items = [f'{{"id": "{player_id}", "points": {points}}},' for player_id, points in cards]
-    starts = range(0, len(items), CARDS_PER_LINE)
-    return ("players = [", *("    " + " ".join(items[start : start + CARDS_PER_LINE]) for start in starts), "]")
 
 
 def _points(card: Card) -> int:
@@ -47,7 +40,7 @@ def _printed(cards: list[Card]) -> str:
 
 
 CASES: tuple[FileCase, ...] = tuple(
-    FileCase(case_id, _file_lines(cards), _printed(sorted(cards, key=_points, reverse=True)))
+    FileCase(case_id, player_card_lines(cards), _printed(sorted(cards, key=_points, reverse=True)))
     for case_id, cards in CARDS.items()
 )
 NOT_ORDERED = _printed(list(CARDS[CASE_NO_TIE]))

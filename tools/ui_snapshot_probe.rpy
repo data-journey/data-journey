@@ -68,6 +68,7 @@ init 999 python:
         def __init__(self, caption):
             self.caption = caption
             self.action = NullAction()
+            self.kwargs = {}
 
     class DJSnapshotLine(object):
         """Uma fala do histórico, só com o que a tela lê."""

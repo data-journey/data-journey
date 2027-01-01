@@ -4,6 +4,7 @@ Add each future arc's engine here (1 line per arc) so screens resolve challenges
 purely by `challenge_id`. Each challenge `mode` opens exactly one Notebook screen.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
@@ -130,6 +131,7 @@ from engines.challenges.who_came_back.engine import WhoCameBackEngine
 from engines.challenges.who_came_back.session import WhoCameBackSession
 from engines.core.base import BaseChallengeEngine, ChallengeRegistry
 from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS, MODE_TYPED_PIECE
+from engines.core.fixed_cases import FixedCasesEngine
 from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.completion import ChallengeCompletionService
 from engines.progression.services.mastery import DEFAULT_MASTERY
@@ -139,6 +141,8 @@ from engines.progression.services.training import TrainingService
 FILE_DONE = "done"
 FILE_OPEN = "open"
 FILE_UPCOMING = "upcoming"
+# Read by the open file, not a step of the sequence
+FILE_BESIDE = "beside"
 
 SCREEN_LOGIC_BLOCKS = "laptop_challenge"
 SCREEN_LOOP_BLOCKS = "laptop_loop_challenge"
@@ -199,7 +203,7 @@ CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
 
 # In the order of the story
-_ENGINE_CLASSES: tuple[type[BaseChallengeEngine], ...] = (
+_ENGINE_BUILDERS: tuple[Callable[[], BaseChallengeEngine], ...] = (
     BackpackFilterEngine,
     LoopSumEngine,
     FixFunctionsEngine,
@@ -246,8 +250,8 @@ _ENGINE_CLASSES: tuple[type[BaseChallengeEngine], ...] = (
 
 def build_default_registry() -> ChallengeRegistry:
     registry = ChallengeRegistry()
-    for engine_class in _ENGINE_CLASSES:
-        registry.register(engine_class())
+    for build_engine in _ENGINE_BUILDERS:
+        registry.register(build_engine())
     return registry
 
 
@@ -328,16 +332,23 @@ def _sequence_state(sequence_index: int, open_index: int) -> str:
     return FILE_DONE if sequence_index < open_index else FILE_UPCOMING
 
 
+def _files_beside(engine: BaseChallengeEngine) -> tuple[ProjectFile, ...]:
+    """The other files the player's code opens or imports (`players.csv`, `local_time.py`)."""
+    cases = engine.cases if isinstance(engine, FixedCasesEngine) else ()
+    names = dict.fromkeys(name for case in cases for name, _content in case.files)
+    return tuple(ProjectFile(name if "." in name else f"{name}.py", FILE_BESIDE) for name in names)
+
+
 def list_project_files(
     session: ChallengeSessionBase, is_training: bool = False, registry: ChallengeRegistry = DEFAULT_REGISTRY
 ) -> tuple[ProjectFile, ...]:
     """Files of the chapter sequence and the player's progress in them.
 
     Outside the story (training, replay or a standalone challenge) the order says nothing about
-    what the player has done, so only the open file is listed.
+    what the player has done, so only the open file and the ones it reads are listed.
     """
     if is_training or session.is_replay or session.sequence_position is None:
-        return (ProjectFile(session.file_label, FILE_OPEN),)
+        return (ProjectFile(session.file_label, FILE_OPEN), *_files_beside(session.engine))
     open_definition = session.engine.definition
     siblings = [create_challenge_session(challenge_id, registry=registry) for challenge_id in TRAINING_CHALLENGE_IDS]
     return tuple(

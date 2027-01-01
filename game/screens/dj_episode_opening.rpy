@@ -58,6 +58,8 @@ init -1 python:
 
     def dj_next_episode_label(episode_id):
         """O próximo episódio; se ele ainda não existe nesta versão do jogo, o aviso de fim."""
+        global dj_waiting_episode
+        dj_waiting_episode = episode_id
         return episode_id if renpy.has_label(episode_id) else "dj_end_of_content"
 
 define config.autosave_slots = RECENT_SLOTS
@@ -65,10 +67,15 @@ define config.autosave_slots = RECENT_SLOTS
 label dj_end_of_content:
     scene bg pixelneko_lobby with dissolve
     $ show_vn_hud = False
+    $ renpy.checkpoint()
+    $ renpy.force_autosave(take_screenshot=True, block=True)
     narrator "[DJ_END_OF_CONTENT_TEXT!t]"
+    ## Save feito aqui, aberto numa versão que já tem o episódio seguinte: a história segue.
+    if renpy.has_label(dj_waiting_episode):
+        jump expression dj_waiting_episode
     return
 
-define DJ_END_OF_CONTENT_TEXT = _("Fim do que já está pronto. O próximo episódio está em produção.")
+define DJ_END_OF_CONTENT_TEXT = _("Fim do que já está pronto. O jogo salvou aqui, na página Automático: quando o próximo episódio sair, carregue e siga.")
 
 label dj_run_episode_opening(episode_id):
     $ show_vn_hud = False

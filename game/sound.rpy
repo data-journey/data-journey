@@ -52,6 +52,13 @@ init python:
         dj_bgm_silenced = True
         dj_stop_bgm()
 
+    def dj_leave_challenge_bgm():
+        """Fim do desafio: volta a música da cena, ou o silêncio, se a cena estava em silêncio."""
+        if dj_was_silent:
+            dj_silence_bgm()
+        else:
+            dj_play_bgm(dj_scene_bgm)
+
     def dj_play_ambience(track):
         """Som de fundo do lugar (chuva), em loop, até dj_stop_ambience."""
         if renpy.loadable(track):

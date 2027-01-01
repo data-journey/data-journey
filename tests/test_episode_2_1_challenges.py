@@ -8,14 +8,15 @@ import unittest
 GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game"))
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
+sys.path.insert(0, os.path.dirname(__file__))
+
+from challenge_checks import failures_going_down_the_blocks
 
 import engines.challenges.missing_level.rules as level
 import engines.challenges.skip_blank.rules as skip
 from engines.challenges.missing_level.content import MISSING_LEVEL_DEFINITION
-from engines.challenges.missing_level.engine import MissingLevelEngine
 from engines.challenges.missing_level.session import MissingLevelSession
 from engines.challenges.skip_blank.content import SKIP_BLANK_DEFINITION
-from engines.challenges.skip_blank.engine import SkipBlankEngine
 from engines.challenges.skip_blank.session import SkipBlankSession
 from engines.core.contracts import SUPPORTED_LANGUAGES
 from engines.data.glossary_ch02 import CH02_ENTRIES
@@ -39,21 +40,6 @@ def level_tested(piece):
     return session.run_tests()
 
 
-def failures_before_passing(engine):
-    """Testes reprovados de quem desce as listas de blocos, uma combinação por vez."""
-    slots = engine.slots
-    positions = range(max(len(slot.blocks) for slot in slots))
-    session_class = SkipBlankSession if len(slots) > 1 else MissingLevelSession
-    for failed, position in enumerate(positions):
-        session = session_class()
-        for slot in slots:
-            block = slot.blocks[min(position, len(slot.blocks) - 1)]
-            session.set_piece(slot.line_id, engine.block_codes[block])
-        if session.run_tests().passed:
-            return failed
-    return len(positions)
-
-
 class TestSkipBlank(unittest.TestCase):
     CASES = (
         ("except KeyError:", "pass", skip.ERR_OTHER_ERROR),
@@ -70,6 +56,8 @@ class TestSkipBlank(unittest.TestCase):
         (EXCEPT, "skipped = 1", skip.ERR_WRONG_COUNT),
         (EXCEPT, 'total = "blank"', skip.ERR_PYTHON),
         (EXCEPT, "skiped = skiped + 1", skip.ERR_PYTHON),
+        ('"except"', COUNT, skip.ERR_PYTHON),
+        (EXCEPT, '"skipped"', skip.ERR_NOT_COUNTED),
         ("except ValueError", COUNT, skip.ERR_PYTHON),
         ("except valueError:", COUNT, skip.ERR_PYTHON),
     )
@@ -145,10 +133,9 @@ class TestMissingLevel(unittest.TestCase):
 
 class TestEpisode(unittest.TestCase):
     def test_going_down_the_blocks_costs_the_s_or_never_passes(self):
-        for engine in (SkipBlankEngine(), MissingLevelEngine()):
-            with self.subTest(engine=type(engine).__name__):
-                limit = engine.definition.max_failed_tests_for_s
-                self.assertGreater(failures_before_passing(engine), limit - 1)
+        self.assertIsNone(failures_going_down_the_blocks(SkipBlankSession))
+        limit = MISSING_LEVEL_DEFINITION.max_failed_tests_for_s
+        self.assertGreater(failures_going_down_the_blocks(MissingLevelSession), limit)
 
     def test_the_examples_print_what_they_say(self):
         for definition in (SKIP_BLANK_DEFINITION, MISSING_LEVEL_DEFINITION):
