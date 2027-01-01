@@ -1,4 +1,4 @@
-"""Os episódios do jogo: número, semana, dia e título. Títulos de openspec/specs/story-script/ch01.md.
+"""Os episódios do jogo: número, semana, dia e título. Títulos de openspec/specs/story-script/ch01.md e ch02.md.
 
 EN e JA dos títulos são provisórios até o script freeze.
 """
@@ -13,6 +13,7 @@ _WEEK_1_TUESDAY = line(pt_br="Semana 1 • Terça", en="Week 1 • Tuesday", ja=
 _WEEK_1_WEDNESDAY = line(pt_br="Semana 1 • Quarta", en="Week 1 • Wednesday", ja="第1週 • 水曜日")
 _WEEK_1_THURSDAY = line(pt_br="Semana 1 • Quinta", en="Week 1 • Thursday", ja="第1週 • 木曜日")
 _WEEK_1_FRIDAY = line(pt_br="Semana 1 • Sexta", en="Week 1 • Friday", ja="第1週 • 金曜日")
+_WEEK_2_MONDAY = line(pt_br="Semana 2 • Segunda", en="Week 2 • Monday", ja="第2週 • 月曜日")
 
 _EPISODES = (
     Episode(
@@ -81,6 +82,12 @@ _EPISODES = (
         "1.9",
         line(pt_br="Ninguém queria", en="Nobody Wanted It", ja="誰も望んでいなかった"),
         _WEEK_1_FRIDAY,
+    ),
+    Episode(
+        "ch02_ep1",
+        "2.1",
+        line(pt_br="Terceira linha", en="Third Line", ja="3行目"),
+        _WEEK_2_MONDAY,
     ),
 )
 

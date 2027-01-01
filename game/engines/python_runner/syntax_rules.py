@@ -11,7 +11,7 @@ from engines.python_runner.errors import ErrorKind, RunError, shorten
 ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
     {
         ast.Module, ast.Expr, ast.Assign, ast.AugAssign, ast.Pass, ast.Assert,
-        ast.If, ast.For, ast.While, ast.Break, ast.Continue,
+        ast.If, ast.For, ast.While, ast.Break, ast.Continue, ast.Try, ast.ExceptHandler,
         ast.FunctionDef, ast.Return, ast.arguments, ast.arg, ast.Call, ast.keyword,
         ast.Name, ast.Load, ast.Store, ast.Constant, ast.JoinedStr, ast.FormattedValue,
         ast.List, ast.Tuple, ast.Dict, ast.Subscript, ast.Slice, ast.Attribute, ast.IfExp,
@@ -55,6 +55,9 @@ def _forbidden_kind(node: ast.AST, parent: ast.AST) -> ErrorKind | None:
     if type(node) not in ALLOWED_NODES or _is_unknown_constant(node):
         return ErrorKind.NOT_YET
     if isinstance(node, ast.Attribute) and not _is_known_method_call(node, parent):
+        return ErrorKind.NOT_YET
+    if isinstance(node, ast.Try) and node.finalbody:
+        # `finally: continue` would swallow the brake that stops an endless loop.
         return ErrorKind.NOT_YET
     if isinstance(node, ast.FormattedValue) and not _has_simple_format(node):
         return ErrorKind.NOT_YET

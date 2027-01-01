@@ -25,6 +25,8 @@ NOTE_DICT = "dict"
 NOTE_LIST_OF_DICTS = "list_of_dicts"
 NOTE_FUNCTION = "function"
 NOTE_SCOPE = "scope"
+NOTE_TRY_EXCEPT = "try_except"
+NOTE_GET = "get_default"
 
 
 @dataclass(frozen=True)

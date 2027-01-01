@@ -10,6 +10,9 @@ from engines.python_runner.limits import MAX_INT_BITS, MAX_OUTPUT_CHARS, MAX_WEI
 ADD, MULTIPLY, POWER, MODULO = "+", "*", "**", "%"
 MAX_ROUND_DIGITS = 20
 
+# The errors the player may name in an `except`. Never `BaseException`: it would catch our brakes.
+CATCHABLE_ERRORS = (Exception, IndexError, KeyError, NameError, TypeError, ValueError, ZeroDivisionError)
+
 OPERATORS: dict[str, Callable[[Any, Any], Any]] = {
     ADD: operator.add,
     "-": operator.sub,
@@ -106,5 +109,5 @@ class Printer:
 def build_builtins(printer: Printer) -> dict[str, Any]:
     """Every built-in name the player can use; anything else is a NameError."""
     plain = (abs, bool, dict, enumerate, float, int, len, list, max, min, sorted, str, sum)
-    names = {function.__name__: function for function in plain}
+    names = {item.__name__: item for item in (*plain, *CATCHABLE_ERRORS)}
     return names | {"print": printer.print, "range": limited_range, "round": limited_round, "type": type_of}

@@ -24,7 +24,7 @@ from engines.story.save_pages import (
 RUN, OTHER_RUN = "run-a", "run-b"
 PLAYER = "Samu"
 EPISODE_1, EPISODE_4 = "ch01_ep1", "ch01_ep4"
-CHAPTER_1_OUTLINE = REPO_ROOT / "openspec/specs/story-script/ch01.md"
+CHAPTER_OUTLINES = tuple(REPO_ROOT / f"openspec/specs/story-script/{name}.md" for name in ("ch01", "ch02"))
 OUTLINE_EPISODE = re.compile(r"^## (\d\.\d) · (.+)$\n\*\*(\w+),", re.MULTILINE)
 
 
@@ -98,14 +98,16 @@ class TestSlotToReplace(unittest.TestCase):
 
 
 class TestEpisodeList(unittest.TestCase):
-    def test_chapter_one_matches_the_approved_outline(self):
-        outline = OUTLINE_EPISODE.findall(CHAPTER_1_OUTLINE.read_text(encoding="utf-8"))
+    def test_episodes_match_the_approved_outlines(self):
+        outlines = "\n".join(path.read_text(encoding="utf-8") for path in CHAPTER_OUTLINES)
+        outline = OUTLINE_EPISODE.findall(outlines)
         listed = [
             (episode.code, episode.title[LANG_PT_BR], episode.when[LANG_PT_BR].split()[-1])
             for episode in EPISODES.values()
             if episode.code
         ]
-        self.assertEqual(listed, outline)
+        # O capítulo em produção entra um episódio por vez, sempre na ordem do roteiro.
+        self.assertEqual(listed, outline[: len(listed)])
 
 
 if __name__ == "__main__":

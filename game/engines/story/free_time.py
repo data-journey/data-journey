@@ -11,7 +11,7 @@ BOND_INVITE_EPISODES = {
     "yara_bond_1": "ch01_ep9",
 }
 # Episódios que terminam de dia: as cenas são à noite, então ninguém convida e o evento segue na fila.
-DAYTIME_EPISODES = frozenset({"ch01_ep5", "ch01_ep7", "ch01_ep8"})
+DAYTIME_EPISODES = frozenset({"ch01_ep5", "ch01_ep7", "ch01_ep8", "ch02_ep1"})
 
 
 @dataclass(frozen=True)

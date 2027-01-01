@@ -52,6 +52,7 @@ from engines.challenges.loop_sum.rules import (
     TraceStep,
 )
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.missing_level.session import MissingLevelSession
 from engines.challenges.party_list.session import PartyListSession
 from engines.challenges.player_card.session import PlayerCardSession
 from engines.challenges.player_stack.session import PlayerStackSession
@@ -60,6 +61,7 @@ from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
+from engines.challenges.skip_blank.session import SkipBlankSession
 from engines.challenges.total_gems.session import TotalGemsSession
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
 from engines.challenges.weekly_report.session import WeeklyReportSession
@@ -150,6 +152,8 @@ SAVED_CLASS_MODULES = {
     FunctionResultSession: "engines.challenges.function_result.session",
     FirstAssertSession: "engines.challenges.first_assert.session",
     WeeklyReportSession: "engines.challenges.weekly_report.session",
+    SkipBlankSession: "engines.challenges.skip_blank.session",
+    MissingLevelSession: "engines.challenges.missing_level.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -198,6 +202,10 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.first_assert.session.FirstAssertSession",
     "engines.challenges.weekly_report.engine.WeeklyReportEngine",
     "engines.challenges.weekly_report.session.WeeklyReportSession",
+    "engines.challenges.skip_blank.engine.SkipBlankEngine",
+    "engines.challenges.skip_blank.session.SkipBlankSession",
+    "engines.challenges.missing_level.engine.MissingLevelEngine",
+    "engines.challenges.missing_level.session.MissingLevelSession",
     "engines.challenges.player_status.engine.PlayerStatusEngine",
     "engines.challenges.player_status.session.PlayerStatusSession",
     "engines.challenges.podium.engine.PodiumEngine",

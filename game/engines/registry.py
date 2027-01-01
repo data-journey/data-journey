@@ -42,6 +42,9 @@ from engines.challenges.hourly_total.session import HourlyTotalSession
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.loop_sum.engine import LoopSumEngine
 from engines.challenges.loop_sum.session import LoopSumSession
+from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
+from engines.challenges.missing_level.engine import MissingLevelEngine
+from engines.challenges.missing_level.session import MissingLevelSession
 from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
 from engines.challenges.party_list.engine import PartyListEngine
 from engines.challenges.party_list.session import PartyListSession
@@ -60,6 +63,9 @@ from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.read_error.engine import ReadErrorEngine
 from engines.challenges.read_error.session import ReadErrorSession
+from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
+from engines.challenges.skip_blank.engine import SkipBlankEngine
+from engines.challenges.skip_blank.session import SkipBlankSession
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.total_gems.engine import TotalGemsEngine
 from engines.challenges.total_gems.session import TotalGemsSession
@@ -122,6 +128,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_FUNCTION_RESULT: FunctionResultSession,
     CHALLENGE_ID_FIRST_ASSERT: FirstAssertSession,
     CHALLENGE_ID_WEEKLY_REPORT: WeeklyReportSession,
+    CHALLENGE_ID_SKIP_BLANK: SkipBlankSession,
+    CHALLENGE_ID_MISSING_LEVEL: MissingLevelSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -151,6 +159,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(FunctionResultEngine())
     registry.register(FirstAssertEngine())
     registry.register(WeeklyReportEngine())
+    registry.register(SkipBlankEngine())
+    registry.register(MissingLevelEngine())
     return registry
 
 
