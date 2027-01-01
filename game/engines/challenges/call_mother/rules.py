@@ -12,10 +12,11 @@ from engines.challenges.shared.chapter_02 import (
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_SUPER = "line_super"
+NEXT_ATTRIBUTE = "reason"
 INDENT = "        "
 NOTE_LINE = "# player.py: in Player, __init__(self, name, days) cleans the name"
 LINES_ABOVE: tuple[str, ...] = ("class SuspectAccount(Player):", "    def __init__(self, name, days, reason):")
@@ -30,12 +31,16 @@ CASE_SPACES = "spaces"
 CASE_INNOCENT = "innocent"
 
 
-def _case(case_id: str, name: str, days: int) -> FileCase:
+# The mother keeps the days in another drawer: who calls her follows the change, who copied her lines breaks.
+CHANGED_SOURCE = PLAYER_SOURCE.replace("self.days", "self.days_played")
+
+
+def _case(case_id: str, name: str, days: int, source: str = PLAYER_SOURCE) -> FileCase:
     return FileCase(
         case_id,
         (NOTE_LINE, PLAYER_IMPORT, f'row = ["{name}", {days}]'),
         suspect_line(name, days),
-        files=((PLAYER_FILE, PLAYER_SOURCE),),
+        files=((PLAYER_FILE, source),),
     )
 
 
@@ -43,7 +48,7 @@ def _case(case_id: str, name: str, days: int) -> FileCase:
 CASES: tuple[FileCase, ...] = (
     _case(CASE_NIGHT, "x7", 1),
     _case(CASE_SPACES, "  q2 ", 1),
-    _case(CASE_INNOCENT, "Ana", 3),
+    _case(CASE_INNOCENT, "Ana", 3, CHANGED_SOURCE),
 )
 
 BLOCK_EMPTY_CALL = "empty_call"
@@ -94,14 +99,17 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     """Why the mother's part is missing, or None when the card has name, days and reason."""
     if all(row.status == STATUS_PASS for row in rows):
         return None
+    code = code_only(piece)
     error = python_error(rows)
-    not_ours = (ErrorKind.ARGUMENTS, ErrorKind.TYPE, ErrorKind.ATTRIBUTE)
+    kinds = (ErrorKind.ARGUMENTS, ErrorKind.TYPE, ErrorKind.ATTRIBUTE)
+    # Without `reason` the call was right: something after it, such as a `return`, skipped the next line.
+    is_wrong_data = error is not None and error.kind in kinds and error.detail != NEXT_ATTRIBUTE
     checks = (
-        (not code_only(piece).strip(), ERR_NOT_CALLED),
-        (_KEEPS_IT_HERE.search(piece) is not None, ERR_COPIED),
+        (is_blank(piece), ERR_NOT_CALLED),
+        (_KEEPS_IT_HERE.search(code) is not None and not _CALLS_BIRTH.search(code), ERR_COPIED),
         (_MAKES_A_PLAYER.search(piece) is not None, ERR_ANOTHER_CARD),
         (_ONLY_SUPER.search(piece) is not None, ERR_ONLY_SUPER),
-        (_CALLS_BIRTH.search(piece) is not None and error is not None and error.kind in not_ours, ERR_WRONG_DATA),
+        (_CALLS_BIRTH.search(code) is not None and is_wrong_data, ERR_WRONG_DATA),
         (error is not None, ERR_PYTHON),
     )
     return first_match(checks, ERR_OTHER_CARD)

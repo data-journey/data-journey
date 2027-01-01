@@ -134,6 +134,11 @@ def code_only(piece: str) -> str:
     return _TEXT_OR_COMMENT.sub("", piece)
 
 
+def is_blank(piece: str) -> bool:
+    """Nothing written, or only a comment. A text between quotes is not blank."""
+    return not _TEXT_OR_COMMENT.sub(lambda found: "" if found[0].startswith("#") else found[0], piece).strip()
+
+
 def show_spaces(text: str) -> str:
     """Make every space visible, so "one space too many" can be seen in the result."""
     return text.replace(" ", SPACE_MARK)

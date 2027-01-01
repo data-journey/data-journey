@@ -21,7 +21,8 @@ label lia_bond_2_invite:
 
 label lia_bond_2:
     scene bg corner_bakery_rain with dissolve
-    $ dj_play_bgm(DJ_BGM_OFFICE)
+    $ dj_play_bgm(DJ_BGM_NIGHT)
+    $ dj_play_ambience(DJ_AMBIENCE_RAIN)
     "Seis e dez da manhã. Chuva fina. A padaria é a única luz acesa da rua."
     show lia neutral at left with dissolve
     "A Lia pede dois pães na chapa. Chegam dois pães na chapa. Ela empurra um pra mim e esquece que o outro existe."
@@ -98,4 +99,5 @@ label lia_bond_2:
     show lia neutral
     lia "...Dois arquivos. Agora eles podem conversar."
     "Lá fora, a chuva continua fina. Nenhum de nós dois trouxe guarda-chuva. Ninguém levanta."
+    $ dj_stop_ambience()
     return

@@ -1,9 +1,11 @@
 """Vocabulary of the player-answers challenge: a method that reads the card's own data, blocks and diagnosis."""
 
+import re
+
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_RETURN = "line_return"
@@ -73,11 +75,9 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_OTHER_ANSWER: (MENTOR_YARA, EXPR_SHOCK),
 }
 
-ERROR_OF_KIND: dict[ErrorKind, str] = {
-    ErrorKind.NAME: ERR_NO_SELF,
-    ErrorKind.ATTRIBUTE: ERR_ASKED_THE_MOULD,
-    ErrorKind.TYPE: ERR_WHOLE_CARD,
-}
+LOOSE_NAME = "days"
+_ASKS_THE_MOULD = re.compile(r"\bPlayer\b")
+_WHOLE_CARD = re.compile(r"\bself\b(?!\s*\.)")
 
 
 def diagnose(rows: list[OutputRow], piece: str) -> str | None:
@@ -86,9 +86,14 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
         return None
     error = python_error(rows)
     printed = next(row.actual for row in rows if row.case_id == CASE_MIXED)
+    kind = error.kind if error else None
+    code = code_only(piece)
     checks = (
-        (not code_only(piece).strip(), ERR_BLANK),
-        (error is not None, ERROR_OF_KIND.get(error.kind, ERR_PYTHON) if error else ERR_PYTHON),
+        (is_blank(piece), ERR_BLANK),
+        (kind is ErrorKind.NAME and error.detail == LOOSE_NAME, ERR_NO_SELF),
+        (kind is ErrorKind.ATTRIBUTE and _ASKS_THE_MOULD.search(code) is not None, ERR_ASKED_THE_MOULD),
+        (kind in (None, ErrorKind.TYPE) and _WHOLE_CARD.search(code) is not None, ERR_WHOLE_CARD),
+        (error is not None, ERR_PYTHON),
         (printed == ONLY_NUMBERS, ERR_ONLY_NUMBER),
         (printed == EVERYONE, ERR_EVERYONE),
         (printed == BACKWARDS, ERR_BACKWARDS),

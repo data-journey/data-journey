@@ -1,6 +1,6 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2027-01-01 · **Branch:** `feat/cap2-final` · **Fase:** Vertical Slice; Capítulos 1 e 2 com os 9 episódios montados cada
+**Atualizado em:** 2027-01-01 · **Branch:** `feat/cap2-night-sound` · **Fase:** Vertical Slice; Capítulos 1 e 2 com os 9 episódios montados cada
 
 ## Comece por aqui
 Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o Capítulo 3."**
@@ -39,7 +39,7 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o Capítulo 3
 - **Mapa 8-bit (2026-12-31):** andável no jogo, com rua, casa, padaria e estúdio. Aprovado pelo criador.
 - **Arte do Cap. 1 (`art/prompts-cap1.md`, 2026-12-31):** completa: 9/9 cenários, 2/2 ilustrações, 8/8 avatares do chat e 14/14 folhas do Guia Mangá (56 quadros).
 
-- **Arte do Cap. 2 (`art/prompts-cap2.md`, 2027-01-01):** completa: 2 cenários, 2 ilustrações, 2 objetos e 17 folhas do Guia Mangá (68 quadros). Faltam os sons: música da madrugada, chuva e elevador.
+- **Arte do Cap. 2 (`art/prompts-cap2.md`, 2027-01-01):** completa: 2 cenários, 2 ilustrações, 2 objetos e 17 folhas do Guia Mangá (68 quadros). Mais 4 cenários noturnos: quarto, corredor, copa e sala de reunião. Música da madrugada, chuva e elevador prontos, feitos por código.
 
 - **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 (e de 1.1 B e 1.3 A) e 3 diagnósticos.
 
@@ -54,7 +54,7 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o Capítulo 3
 - [ ] Aprovar as imagens-mestre e expressões geradas de Dalva (`dalva_master.jpg`), Íris (`iris_master.jpg`) e Maya (`maya_master.jpg`)
 
 ## Perguntas abertas para o criador
-Nenhuma. Decididas em 2026-12-29 (P6 a P8 em `plan-python-chapters/tasks.md`): roteiro do Cap. 1 com 1 arquivo por episódio, 5 a 7 escolhas de fala por episódio, teste já com 2 iniciantes.
+P4, G1b, G5b e G5c (acima). Já decididas em 2026-12-29 (P6 a P8 em `plan-python-chapters/tasks.md`): roteiro do Cap. 1 com 1 arquivo por episódio, 5 a 7 escolhas de fala por episódio, teste já com 2 iniciantes.
 
 ## Com o agente
 1. Juntar os ajudantes repetidos dos testes de desafio (`typed`, `DiagnosisCase`).

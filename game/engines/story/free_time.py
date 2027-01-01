@@ -12,9 +12,9 @@ BOND_INVITE_EPISODES = {
     "lia_bond_2": "ch02_ep8",
     "yara_bond_2": "ch02_ep9",
 }
-# Episódios que terminam de dia, ou que emendam no seguinte (2.7): as cenas são à noite, então ninguém convida
+# Episódios com o tempo livre de dia, ou que emendam no seguinte (2.7): as cenas são à noite, então ninguém convida
 # e o evento segue na fila.
-DAYTIME_EPISODES = frozenset({"ch01_ep5", "ch01_ep7", "ch01_ep8", "ch02_ep1", "ch02_ep5", "ch02_ep7"})
+DAYTIME_EPISODES = frozenset({"ch01_ep5", "ch01_ep7", "ch01_ep8", "ch02_ep1", "ch02_ep3", "ch02_ep5", "ch02_ep7"})
 # A madrugada do 2.8 só tem lugar para a padaria das 6h: a pizza fria de Lia 1 não cabe depois da quente.
 ONLY_EVENT_OF_EPISODE = {"ch02_ep8": "lia_bond_2"}
 

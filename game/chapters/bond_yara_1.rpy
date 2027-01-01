@@ -22,7 +22,7 @@ label yara_bond_1_invite:
 
 label yara_bond_1:
     scene bg pixelneko_server_room with dissolve
-    $ dj_play_bgm(DJ_BGM_OFFICE)
+    $ dj_play_bgm(DJ_BGM_NIGHT)
     "É a sala mais fria do prédio. As luzinhas piscam como uma cidade vista de avião."
     "Eu tremo com dignidade. Não funciona. Os dentes fazem barulho de teclado."
     show yara neutral at left with dissolve

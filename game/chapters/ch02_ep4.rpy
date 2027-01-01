@@ -253,8 +253,11 @@ label ch02_ep4:
     $ dj_playtest.start_beat(CH02_EP4_BEAT_HOOK)
     call dj_spend_free_time(_("Terça, fim de tarde"), "ch02_ep4_places") from after_ch02_ep4_free_time
 
+    ## Antes do gancho: o convite é para hoje à noite, e o gancho é às 3h07
+    call dj_play_bond_event from after_ch02_ep4_bond
+
     ## GANCHO
-    scene bg player_bedroom with dissolve
+    scene bg player_bedroom_night with dissolve
     $ dj_silence_bgm()
     "Três e sete da madrugada. O celular treme no criado-mudo até cair."
     "Atendo o chão. Não é ligação. É o Zeca."
@@ -281,7 +284,6 @@ label ch02_ep4:
     mc "{i}(Quem entra num jogo às três da manhã e não fala?){/i}"
 
     $ dj_playtest.finish_chapter()
-    call dj_play_bond_event from after_ch02_ep4_bond
     jump expression dj_next_episode_label("ch02_ep5")
 
 label ch02_ep4_yara_desk:

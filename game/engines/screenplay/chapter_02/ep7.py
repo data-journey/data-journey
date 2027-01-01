@@ -17,6 +17,7 @@ from engines.challenges.player_mould.rules import (
     ERR_BLANK,
     ERR_NOT_KEPT,
     ERR_OTHER_CARD,
+    ERR_OTHER_DRAWER,
     ERR_PYTHON,
     ERR_SAME_FOR_ALL,
     ERR_SELF_LOST,
@@ -162,6 +163,11 @@ PLAYER_MOULD = ChallengeLines(
             pt_br="O dado chegou e não foi guardado! Sem `self.` na frente, ele some no fim da função!",
             en="The data arrived and wasn't kept! Without `self.` in front, it vanishes when the function ends!",
             ja="届いたのに、しまってない！前に `self.` がないと、関数が終わったら消えちゃう！",
+        ),
+        ERR_OTHER_DRAWER: line(
+            pt_br="Guardou! Só que em outra gaveta! A linha 9 procura `level` e `country`, com esses nomes!",
+            en="You kept it! In another drawer, though! Line 9 looks for `level` and `country`, by those names!",
+            ja="しまえてる！でも、ちがう引き出し！9行目がさがすのは `level` と `country` だよ！",
         ),
         ERR_PYTHON: line(
             pt_br="O Python tropeçou! Confere: `self`, ponto, gaveta, `=` e o que chegou!",

@@ -172,6 +172,7 @@ label ch02_ep6:
     show yara neutral at left
     show lia neutral at right
     with dissolve
+    $ dj_play_sfx(DJ_SFX_ELEVATOR)
     "O elevador abre vazio. Ele vai levar o papel sozinho, no chão. Parece pouco."
 
     menu:
@@ -244,7 +245,8 @@ label ch02_ep6:
     show lia panic
     lia "Nossa, olha a hora! Alguém viu a hora? Que hora bonita!"
 
-    scene bg player_bedroom with dissolve
+    scene bg player_bedroom_night with dissolve
+    $ dj_play_bgm(DJ_BGM_NIGHT)
     "Nove e meia da noite. O celular vibra no travesseiro."
     $ dj_open_chat("iris")
     chat_iris "Oitavo. Recibo recebido. Desculpa arquivada. Não vence."

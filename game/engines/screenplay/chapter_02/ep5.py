@@ -53,15 +53,18 @@ IMPORT_HOUR = ChallengeLines(
         concept=line(
             pt_br=(
                 "`from arquivo import funcao` abre o outro arquivo e traz a função pelo nome.\n"
-                "O nome do arquivo vai sem o `.py`. A função continua morando lá: consertou lá, consertou aqui."
+                "O nome do arquivo vai sem o `.py`. A função continua morando lá: consertou lá, consertou aqui.\n"
+                "No arquivo da Lia, `% 24` faz o relógio passar da meia-noite e voltar pro zero."
             ),
             en=(
                 "`from file import function` opens the other file and brings the function by its name.\n"
-                "The file name goes without `.py`. The function still lives there: fix it there, it's fixed here."
+                "The file name goes without `.py`. The function still lives there: fix it there, it's fixed here.\n"
+                "In Lia's file, `% 24` makes the clock pass midnight and go back to zero."
             ),
             ja=(
                 "`from file import function` は、別のファイルを開いて、名前で関数を持ってくる。\n"
-                "ファイル名に `.py` はつけない。関数は向こうに住んだまま。向こうを直せば、こちらも直る。"
+                "ファイル名に `.py` はつけない。関数は向こうに住んだまま。向こうを直せば、こちらも直る。\n"
+                "リアのファイルの `% 24` は、時計が24時をこえたら0に戻すしるし。"
             ),
         ),
         example=("# prices.py: def double(price): return price * 2\nfrom prices import double\nprint(double(7))\n# 14"),

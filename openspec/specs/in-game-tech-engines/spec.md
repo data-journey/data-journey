@@ -150,7 +150,7 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 **Arquivos de dados no executor de Python (2.6, 2027-01-01):** `open` DEVE achar só os arquivos de dados do próprio desafio, em memória e só para leitura; qualquer outro nome é recusado. De `csv` e `json`, existem só `reader` e `loads`, sem opções extras.
 
-**Classes e `raise` no executor de Python (2.7 a 2.9, 2027-01-01):** `class` DEVE aceitar só métodos no corpo e, no máximo, uma classe mãe. `__init__` só existe como método da classe ou em `super().__init__(...)`. Um atributo só pode ser escrito em `self` e só pode ser lido quando o próprio código o cria, e nunca com um nome que já exista nos valores do Python (`format`, `gi_frame`). `raise` mostra o tipo do erro e o recado do jogador. Regras em `python_runner/class_rules.py`.
+**Classes e `raise` no executor de Python (2.7 a 2.9, 2027-01-01):** `class` DEVE aceitar só métodos no corpo e, no máximo, uma classe mãe, que DEVE ser uma classe criada na mesma execução (nunca `int`, `dict` ou `Exception`: uma filha delas enganaria os freios e congelaria o jogo). `__init__` só existe como método da classe ou em `super().__init__(...)`. Um atributo só pode ser escrito em `self` e só pode ser lido quando o próprio código o cria, e nunca com um nome que já exista nos valores do Python (`format`, `gi_frame`). `raise` mostra o tipo do erro e o recado do jogador, medido e guardado na hora do `raise`. Regras em `python_runner/class_rules.py`.
 
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.

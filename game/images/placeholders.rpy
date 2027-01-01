@@ -130,15 +130,6 @@ image bg pixelneko_data_room_night = dj_asset(
     ),
 )
 
-## Corredor e copa à noite: a mesma arte com a luz apagada.
-define DJ_NIGHT_SHADE = 0.7
-
-image bg pixelneko_corridor_night = Composite(
-    (1920, 1080),
-    (0, 0), "bg pixelneko_corridor",
-    (0, 0), Transform(Solid(DJ_INK), alpha=DJ_NIGHT_SHADE),
-)
-
 image bg corner_bakery_rain = dj_asset(
     "images/backgrounds/corner_bakery_rain.png",
     Composite(
@@ -147,10 +138,36 @@ image bg corner_bakery_rain = dj_asset(
     ),
 )
 
-image bg pixelneko_break_room_dim = Composite(
-    (1920, 1080),
-    (0, 0), "bg pixelneko_break_room",
-    (0, 0), Transform(Solid(DJ_INK), alpha=DJ_NIGHT_SHADE),
+image bg pixelneko_corridor_night = dj_asset(
+    "images/backgrounds/pixelneko_corridor_night.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Transform("bg pixelneko_corridor", matrixcolor=TintMatrix(DJ_NIGHT_TINT)),
+    ),
+)
+
+image bg pixelneko_break_room_dim = dj_asset(
+    "images/backgrounds/pixelneko_break_room_dim.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Transform("bg pixelneko_break_room", matrixcolor=TintMatrix(DJ_NIGHT_TINT)),
+    ),
+)
+
+image bg pixelneko_meeting_room_night = dj_asset(
+    "images/backgrounds/pixelneko_meeting_room_night.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Transform("bg pixelneko_meeting_room", matrixcolor=TintMatrix(DJ_NIGHT_TINT)),
+    ),
+)
+
+image bg player_bedroom_night = dj_asset(
+    "images/backgrounds/player_bedroom_night.png",
+    Composite(
+        (1920, 1080),
+        (0, 0), Transform("bg player_bedroom", matrixcolor=TintMatrix(DJ_NIGHT_TINT)),
+    ),
 )
 
 ## Ilustrações (CG) --------------------------------------------------------------

@@ -10,6 +10,7 @@ Uso:
 
 import argparse
 import math
+import random
 import shutil
 import struct
 import subprocess
@@ -36,6 +37,18 @@ EXIT_FAILED = 1
 PURE = (1.0,)
 BELL = (1.0, 0.35, 0.18)
 REED = (1.0, 0.0, 0.33, 0.0, 0.2)
+MOTOR = (0.30, 0.18, 0.12, 0.08)
+
+## Chuva: um chiado grave e contínuo, com gotas soltas por cima. Repete sem emenda.
+RAIN_NAME = "soft_rain"
+RAIN_SECONDS = 12
+RAIN_PEAK = 0.30
+RAIN_SEED = 7
+## Quanto do chiado passa por amostra: menor é mais abafado, como chuva do outro lado do vidro.
+RAIN_SMOOTHING = 0.12
+RAIN_DROPS = 90
+RAIN_DROP_GAIN = 0.25
+RAIN_DROP_PITCHES = (1400.0, 2600.0)
 
 
 @dataclass(frozen=True)
@@ -106,7 +119,17 @@ SOUND_EFFECTS: dict[str, SoundEffect] = {
         ),
         peak=0.25,
     ),
+    # Um sinal só e o motor da porta deslizando.
+    "elevator_ding": SoundEffect(
+        (
+            Note(0.00, 0.90, 1174.66, decay=5.0),
+            Note(0.70, 1.30, 62.0, 48.0, decay=1.5, timbre=MOTOR),
+        ),
+        peak=0.35,
+    ),
 }
+
+EFFECT_NAMES = (*SOUND_EFFECTS, RAIN_NAME)
 
 
 def envelope(elapsed: float, note: Note) -> float:
@@ -139,6 +162,27 @@ def render(effect: SoundEffect) -> list[float]:
     return [sample * effect.peak / loudest for sample in mix]
 
 
+def render_rain() -> list[float]:
+    """Chuva em loop: o chiado dá duas voltas no filtro e as gotas do fim continuam no começo."""
+    source = random.Random(RAIN_SEED)
+    noise = [source.uniform(-1.0, 1.0) for _ in range(RAIN_SECONDS * SAMPLE_RATE)]
+    mix, level = [0.0] * len(noise), 0.0
+    for index, sample in enumerate(noise * 2):
+        level += RAIN_SMOOTHING * (sample - level)
+        mix[index % len(mix)] = level
+    for _ in range(RAIN_DROPS):
+        first, gain = source.randrange(len(mix)), source.uniform(0.0, RAIN_DROP_GAIN)
+        drop = Note(0.0, 0.05, source.uniform(*RAIN_DROP_PITCHES), decay=90.0, timbre=PURE)
+        for offset, sample in enumerate(note_samples(drop)):
+            mix[(first + offset) % len(mix)] += sample * gain
+    loudest = max(abs(sample) for sample in mix)
+    return [sample * RAIN_PEAK / loudest for sample in mix]
+
+
+def render_by_name(name: str) -> list[float]:
+    return render_rain() if name == RAIN_NAME else render(SOUND_EFFECTS[name])
+
+
 def encode_ogg(samples: list[float], output: Path, ffmpeg: str) -> None:
     """Grava as amostras (mono, 16 bits) em OGG Vorbis."""
     pcm = struct.pack(f"<{len(samples)}h", *(round(sample * MAX_SAMPLE) for sample in samples))
@@ -150,16 +194,16 @@ def encode_ogg(samples: list[float], output: Path, ffmpeg: str) -> None:
 
 def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Gera os efeitos sonoros do jogo")
-    parser.add_argument("--only", choices=SOUND_EFFECTS, action="append", help="só este efeito (pode repetir)")
+    parser.add_argument("--only", choices=EFFECT_NAMES, action="append", help="só este efeito (pode repetir)")
     options = parser.parse_args(arguments)
     ffmpeg = shutil.which("ffmpeg")
     if ffmpeg is None:
         print("ffmpeg não encontrado no PATH", file=sys.stderr)
         return EXIT_FAILED
     SFX_DIR.mkdir(parents=True, exist_ok=True)
-    for name in options.only or SOUND_EFFECTS:
+    for name in options.only or EFFECT_NAMES:
         output = SFX_DIR / f"{name}.ogg"
-        encode_ogg(render(SOUND_EFFECTS[name]), output, ffmpeg)
+        encode_ogg(render_by_name(name), output, ffmpeg)
         print(f"{output.relative_to(REPO_ROOT)}: {output.stat().st_size} bytes")
     return EXIT_OK
 

@@ -23,7 +23,7 @@
 
 ## Cena
 
-**Cenário:** `pixelneko_meeting_room`
+**Cenário:** `pixelneko_meeting_room_night`
 
 - narrator "O andar já esvaziou. A porta da sala de reunião está encostada. Tem uma voz lá dentro. Uma só."
 - narrator "A Yara está de pé, na frente de uma cadeira vazia. Fala com a cadeira."
