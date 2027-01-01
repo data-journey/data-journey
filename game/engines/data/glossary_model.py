@@ -33,6 +33,8 @@ NOTE_COMPREHENSION = "comprehension"
 NOTE_SET = "set"
 NOTE_COUNT_GROUP = "count_group"
 NOTE_MATCH_BY_ID = "match_by_id"
+NOTE_IMPORT = "import"
+NOTE_DATES = "dates"
 
 
 @dataclass(frozen=True)

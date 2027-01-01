@@ -21,6 +21,7 @@ from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RES
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.import_hour.content import CHALLENGE_ID_IMPORT_HOUR
 from engines.challenges.match_ids.content import CHALLENGE_ID_MATCH_IDS
 from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
 from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
@@ -29,6 +30,7 @@ from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+from engines.challenges.read_hour.content import CHALLENGE_ID_READ_HOUR
 from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
 from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
 from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
@@ -44,10 +46,12 @@ from engines.data.glossary_model import (
     NOTE_COMPARISON,
     NOTE_COMPREHENSION,
     NOTE_COUNT_GROUP,
+    NOTE_DATES,
     NOTE_DICT,
     NOTE_F_STRING,
     NOTE_FUNCTION,
     NOTE_GET,
+    NOTE_IMPORT,
     NOTE_LAMBDA,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
@@ -102,6 +106,7 @@ class TestSaveLabels(unittest.TestCase):
             "ch02_ep2": (NOTE_SORTED, CHALLENGE_ID_SORT_POINTS, NOTE_LAMBDA, CHALLENGE_ID_SORT_CARDS),
             "ch02_ep3": (NOTE_COMPREHENSION, CHALLENGE_ID_COLLECT_IDS, NOTE_SET, CHALLENGE_ID_UNIQUE_IDS),
             "ch02_ep4": (NOTE_COUNT_GROUP, CHALLENGE_ID_COUNT_COUNTRIES, NOTE_MATCH_BY_ID, CHALLENGE_ID_MATCH_IDS),
+            "ch02_ep5": (NOTE_IMPORT, CHALLENGE_ID_IMPORT_HOUR, NOTE_DATES, CHALLENGE_ID_READ_HOUR),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

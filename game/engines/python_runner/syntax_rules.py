@@ -5,6 +5,7 @@ A new chapter widens these tables, always with a test in `tests/test_python_runn
 
 import ast
 import re
+from collections.abc import Collection
 
 from engines.python_runner.errors import ErrorKind, RunError, shorten
 
@@ -12,6 +13,7 @@ ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
     {
         ast.Module, ast.Expr, ast.Assign, ast.AugAssign, ast.Pass, ast.Assert,
         ast.If, ast.For, ast.While, ast.Break, ast.Continue, ast.Try, ast.ExceptHandler,
+        ast.Import, ast.ImportFrom, ast.alias,
         ast.FunctionDef, ast.Lambda, ast.Return, ast.arguments, ast.arg, ast.Call, ast.keyword,
         ast.Name, ast.Load, ast.Store, ast.Constant, ast.JoinedStr, ast.FormattedValue,
         ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp, ast.comprehension,
@@ -26,22 +28,28 @@ ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
 ALLOWED_CONSTANTS = (str, int, float, type(None))
 
 ALLOWED_METHODS: frozenset[str] = frozenset(
-    {"append", "get", "items", "keys", "lower", "strip", "title", "upper", "values"}
+    {"append", "fromisoformat", "get", "items", "keys", "lower", "strip", "title", "upper", "values"}
 )
+# Values a date keeps inside. They are read without parentheses.
+ALLOWED_ATTRIBUTES: frozenset[str] = frozenset({"year", "month", "day", "hour", "minute"})
 FORBIDDEN_NAMES: frozenset[str] = frozenset(
     {"open", "exec", "eval", "compile", "input", "getattr", "setattr", "delattr", "globals", "locals", "vars"}
 )
 # `_` alone is a common loop variable; two underscores reach Python's internals and `_dj_` reaches ours.
 FORBIDDEN_NAME_PATTERN = re.compile(r"^(__|_dj_)")
+EVERYTHING = "*"
 # A width such as `{x:9999999}` builds a giant text.
 LONG_NUMBER_PATTERN = re.compile(r"\d{3,}")
 
 
-def find_forbidden(tree: ast.AST, source: str) -> RunError | None:
-    """First construct outside the allow-list, or None when the whole code may run."""
+def find_forbidden(tree: ast.AST, source: str, files: Collection[str] = ()) -> RunError | None:
+    """First construct outside the allow-list, or None when the whole code may run.
+
+    `files`: the project files this code may import. Any other import is refused here, before running.
+    """
     for parent in ast.walk(tree):
         for node in ast.iter_child_nodes(parent):
-            kind = _forbidden_kind(node, parent)
+            kind = _forbidden_import(node, files) or _forbidden_kind(node, parent)
             if kind is not None:
                 # Operators have no position of their own: blame the expression around them.
                 located = node if hasattr(node, "lineno") else parent
@@ -50,12 +58,25 @@ def find_forbidden(tree: ast.AST, source: str) -> RunError | None:
     return None
 
 
+def _forbidden_import(node: ast.AST, files: Collection[str]) -> ErrorKind | None:
+    """An import of something that is not a project file, or of everything at once (`*`)."""
+    if isinstance(node, ast.Import):
+        names = [alias.name for alias in node.names]
+    elif isinstance(node, ast.ImportFrom):
+        names = [node.module or ""]
+    else:
+        return None
+    if set(names) <= set(files) and not any(alias.name == EVERYTHING for alias in node.names):
+        return None
+    return ErrorKind.IMPORT_NAME
+
+
 def _forbidden_kind(node: ast.AST, parent: ast.AST) -> ErrorKind | None:
     if any(_is_forbidden_name(name) for name in _names_in(node)):
         return ErrorKind.NOT_ALLOWED
     if type(node) not in ALLOWED_NODES or _is_unknown_constant(node):
         return ErrorKind.NOT_YET
-    if isinstance(node, ast.Attribute) and not _is_known_method_call(node, parent):
+    if isinstance(node, ast.Attribute) and not (_is_known_value(node) or _is_known_method_call(node, parent)):
         return ErrorKind.NOT_YET
     if isinstance(node, ast.Try) and node.finalbody:
         # `finally: continue` would swallow the brake that stops an endless loop.
@@ -70,13 +91,18 @@ def _is_unknown_constant(node: ast.AST) -> bool:
 
 
 def _names_in(node: ast.AST) -> tuple[str, ...]:
-    """Identifiers written in `node` itself (variable, attribute, function or argument)."""
-    values = (getattr(node, field, None) for field in ("id", "attr", "name", "arg"))
+    """Identifiers written in `node` itself (variable, attribute, function, argument or imported name)."""
+    values = (getattr(node, field, None) for field in ("id", "attr", "name", "asname", "arg"))
     return tuple(value for value in values if isinstance(value, str))
 
 
 def _is_forbidden_name(name: str) -> bool:
     return name in FORBIDDEN_NAMES or FORBIDDEN_NAME_PATTERN.match(name) is not None
+
+
+def _is_known_value(node: ast.Attribute) -> bool:
+    """`moment.hour`, only to read: nothing may be written inside a value."""
+    return node.attr in ALLOWED_ATTRIBUTES and isinstance(node.ctx, ast.Load)
 
 
 def _is_known_method_call(node: ast.Attribute, parent: ast.AST) -> bool:

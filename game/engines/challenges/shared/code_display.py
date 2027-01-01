@@ -8,9 +8,10 @@ challenge code is full of `item["rarity"]`. Every engine string that reaches a
 import re
 from dataclasses import dataclass
 
-PYTHON_KEYWORDS: tuple[str, ...] = ("def", "for", "in", "if", "elif", "else", "return")
+PYTHON_KEYWORDS: tuple[str, ...] = ("def", "for", "in", "if", "elif", "else", "return", "from", "import")
 
-_STRING_LITERAL = re.compile(r'("[^"]*")')
+# A `#` outside quotes starts a comment, which stays unpainted: it is a note, not code that runs.
+_STRING_OR_COMMENT = re.compile(r'("[^"]*"|#.*)')
 # The group name is the `CodeColors` field that paints it.
 _CODE_TOKEN = re.compile(
     r"\b(?:(?P<keyword>" + "|".join(PYTHON_KEYWORDS) + r")\b|(?P<function>[A-Za-z_]\w*)(?=\()|(?P<number>\d+)\b)"
@@ -43,11 +44,11 @@ def _paint(text: str, color: str) -> str:
 def highlight_code_line(line: str, colors: CodeColors) -> str:
     """Escape a code line and color its keywords, function names, numbers and string literals."""
     rendered: list[str] = []
-    for index, part in enumerate(_STRING_LITERAL.split(str(line))):
+    for index, part in enumerate(_STRING_OR_COMMENT.split(str(line))):
         escaped = escape_renpy_text(part)
-        is_string_literal = index % 2 == 1
-        if is_string_literal:
-            rendered.append(_paint(escaped, colors.string))
+        is_string_or_comment = index % 2 == 1
+        if is_string_or_comment:
+            rendered.append(escaped if part.startswith("#") else _paint(escaped, colors.string))
             continue
         rendered.append(_CODE_TOKEN.sub(lambda match: _paint(match.group(), getattr(colors, match.lastgroup)), escaped))
     return "".join(rendered)

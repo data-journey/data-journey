@@ -41,6 +41,7 @@ from engines.challenges.function_result.session import FunctionResultSession
 from engines.challenges.goal_check.session import GoalCheckSession
 from engines.challenges.greeting_label.session import GreetingLabelSession
 from engines.challenges.hourly_total.session import HourlyTotalSession
+from engines.challenges.import_hour.session import ImportHourSession
 from engines.challenges.loop_sum.content import LOOP_SUM_VARIANT
 from engines.challenges.loop_sum.rules import (
     ENTERED_NO,
@@ -62,6 +63,7 @@ from engines.challenges.player_stack.session import PlayerStackSession
 from engines.challenges.player_status.session import PlayerStatusSession
 from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_error.session import ReadErrorSession
+from engines.challenges.read_hour.session import ReadHourSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.skip_blank.session import SkipBlankSession
@@ -166,6 +168,8 @@ SAVED_CLASS_MODULES = {
     UniqueIdsSession: "engines.challenges.unique_ids.session",
     CountCountriesSession: "engines.challenges.count_countries.session",
     MatchIdsSession: "engines.challenges.match_ids.session",
+    ImportHourSession: "engines.challenges.import_hour.session",
+    ReadHourSession: "engines.challenges.read_hour.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -230,6 +234,10 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.count_countries.session.CountCountriesSession",
     "engines.challenges.match_ids.engine.MatchIdsEngine",
     "engines.challenges.match_ids.session.MatchIdsSession",
+    "engines.challenges.import_hour.engine.ImportHourEngine",
+    "engines.challenges.import_hour.session.ImportHourSession",
+    "engines.challenges.read_hour.engine.ReadHourEngine",
+    "engines.challenges.read_hour.session.ReadHourSession",
     "engines.challenges.player_status.engine.PlayerStatusEngine",
     "engines.challenges.player_status.session.PlayerStatusSession",
     "engines.challenges.podium.engine.PodiumEngine",

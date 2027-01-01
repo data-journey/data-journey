@@ -153,9 +153,50 @@ class SandboxTests(RunnerTestCase):
     """Nada do jogador chega ao disco, à rede ou ao interior do Python."""
 
     def test_imports_and_later_chapters_are_refused_before_running(self):
-        for source in ("import os", "from os import path", "class A:\n    pass"):
+        refused = (
+            ("import os", ErrorKind.IMPORT_NAME),
+            ("from os import path", ErrorKind.IMPORT_NAME),
+            ("from datetime import *", ErrorKind.IMPORT_NAME),
+            ("from . import datetime", ErrorKind.IMPORT_NAME),
+            ("class A:\n    pass", ErrorKind.NOT_YET),
+        )
+        for source, kind in refused:
             outcome = run_code('print("ran")\n' + source)
-            self.assertEqual((outcome.error.kind, outcome.output), (ErrorKind.NOT_YET, ()), source)
+            self.assertEqual((outcome.error.kind, outcome.output), (kind, ()), source)
+
+    def test_import_reaches_only_the_project_files(self):
+        files = {"tools": "def double(n):\n    return n * 2\n\ndef stuck():\n    while True:\n        pass"}
+        self.assertEqual(run_code("from tools import double\nprint(double(4))", files).output, ("8",))
+        self.assertEqual(run_code("from tools import double as twice\nprint(twice(4))", files).output, ("8",))
+        cases = (
+            ("from tools import triple", ErrorKind.IMPORT_NAME, "triple"),
+            ("from tool import double", ErrorKind.IMPORT_NAME, "from tool import double"),
+            ("import os", ErrorKind.IMPORT_NAME, "import os"),
+            ("from tools import __builtins__", ErrorKind.NOT_ALLOWED, "__builtins__"),
+            ("from tools import double as open", ErrorKind.NOT_ALLOWED, "double as open"),
+            ("import tools\ntools.double", ErrorKind.NOT_YET, "tools.double"),
+        )
+        for source, kind, detail in cases:
+            with self.subTest(source=source):
+                error = run_code(source, files).error
+                self.assertEqual((error.kind, error.detail), (kind, detail))
+        error = run_code("from tools import stuck, double\n\nstuck()", files).error
+        self.assertEqual((error.kind, error.line_no), (ErrorKind.ENDLESS, 3))
+
+    def test_a_date_gives_its_parts_and_nothing_else(self):
+        start = 'from datetime import datetime\nmoment = datetime.fromisoformat("2026-03-10T03:12:00")\n'
+        self.assertEqual(run_code(start + "print(moment.hour, moment.minute, moment.year)").output, ("3 12 2026",))
+        cases = (
+            ("moment.hour()", ErrorKind.TYPE),
+            ('"03:12".hour', ErrorKind.ATTRIBUTE),
+            ("moment.hour = 4", ErrorKind.NOT_YET),
+            ("moment.tzinfo", ErrorKind.NOT_YET),
+            ('moment.strftime("%H")', ErrorKind.NOT_YET),
+            ('datetime.fromisoformat("today")', ErrorKind.VALUE),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(start + source).error.kind, kind)
 
     def test_dangerous_names_are_refused(self):
         for name in FORBIDDEN_NAMES:
@@ -296,7 +337,7 @@ class SaveSafetyTests(unittest.TestCase):
             {
                 *("syntax", "syntax_quote", "syntax_bracket", "syntax_colon", "syntax_indent", "name", "local_name"),
                 *("type", "value", "index", "key", "zero_division", "assertion", "not_yet", "not_allowed"),
-                *("endless", "slow", "too_big", "other"),
+                *("endless", "slow", "too_big", "other", "attribute", "import_name"),
             },
         )
 

@@ -179,4 +179,16 @@ RECAPS = {
             ja="国ごとの人数を数えて、ドラのランキングに国旗をつけたい。",
         ),
     ),
+    "ch02_ep5": Recap(
+        happened=line(
+            pt_br="4.100 contas dizem morar numa ilha pequena. Nenhuma jogou. O chat enche às 3 da manhã, calado.",
+            en="4,100 accounts claim a tiny island. None of them played. The chat fills up at 3 a.m., silent.",
+            ja="小さな島に4,100人分のアカウント。だれも遊んでいない。午前3時、チャットは満員で無言。",
+        ),
+        wants=line(
+            pt_br="Provar que na ilha já é fim de tarde, e que por isso tanta gente entra às três da manhã.",
+            en="Prove it's late afternoon on the island, and that's why so many people log in at 3 a.m.",
+            ja="島ではもう夕方。だから午前3時に人が集まるのだと、証明したい。",
+        ),
+    ),
 }

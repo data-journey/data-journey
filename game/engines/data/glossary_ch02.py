@@ -18,7 +18,9 @@ from engines.core.mentors import (
 from engines.data.glossary_model import (
     NOTE_COMPREHENSION,
     NOTE_COUNT_GROUP,
+    NOTE_DATES,
     NOTE_GET,
+    NOTE_IMPORT,
     NOTE_LAMBDA,
     NOTE_MATCH_BY_ID,
     NOTE_SET,
@@ -906,6 +908,217 @@ MATCH_BY_ID_ENTRY = GlossaryEntry(
     ),
 )
 
+IMPORT_ENTRY = GlossaryEntry(
+    note_id=NOTE_IMPORT,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Trazer de outro arquivo",
+        en="Bring It from Another File",
+        ja="別のファイルから持ってくる",
+    ),
+    summary=line(
+        pt_br=(
+            "`from arquivo import funcao` usa uma função que mora em outro arquivo. "
+            "Ela existe num lugar só: consertou lá, consertou para todos."
+        ),
+        en=(
+            "`from file import function` uses a function that lives in another file. "
+            "It exists in one place: fix it there and it's fixed for all."
+        ),
+        ja="`from file import function` で、別のファイルの関数を使う。置き場所は1つだけ。そこを直せば、全員分が直る。",
+    ),
+    key_syntax="from <file> import <function>",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p33_import",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SHOCK,
+            heading=line(
+                pt_br="A cópia",
+                en="The Copy",
+                ja="コピー",
+            ),
+            caption=line(
+                pt_br="Copiou a máquina. A rachadura foi junto. Agora são cinco rachaduras.",
+                en="You copied the machine. The crack came along. Now there are five cracks.",
+                ja="機械をコピーした。ひびも一緒に。これで、ひびは5つ。",
+            ),
+            alt=line(
+                pt_br="A gatinha usa uma copiadora rachada, e quatro máquinas iguais aparecem com a mesma rachadura.",
+                en="The kitten uses a cracked copier, and four identical machines appear with the same crack.",
+                ja="子ネコがひびの入ったコピー機を使うと、同じひびのある機械が4台出てくる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p34_import",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O conserto",
+                en="The Repair",
+                ja="修理",
+            ),
+            caption=line(
+                pt_br="Consertou uma. As outras continuam quebradas, e ninguém lembra que elas existem.",
+                en="You fixed one. The others are still broken, and nobody remembers they exist.",
+                ja="1台は直した。ほかは壊れたまま。あることさえ、だれも覚えていない。",
+            ),
+            alt=line(
+                pt_br=("A gatinha conserta uma máquina com ferramentas. As cópias rachadas juntam poeira."),
+                en="The kitten repairs one machine with tools while the cracked copies gather dust on shelves.",
+                ja="子ネコが1台を工具で直す。棚の上では、ひびの入ったコピーがほこりをかぶっている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p35_import",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Uma só, dois cabos",
+                en="Just One, Two Cables",
+                ja="1台と、2本のケーブル",
+            ),
+            caption=line(
+                pt_br="Uma máquina. Cada mesa puxa um cabo até ela. O `import` é o cabo.",
+                en="One machine. Each desk runs a cable to it. `import` is the cable.",
+                ja="機械は1台。どの机からも、ケーブルでつなぐ。`import` は、このケーブル。",
+            ),
+            alt=line(
+                pt_br="Duas mesas com computador estão ligadas por cabos à mesma máquina, que tem uma rachadura.",
+                en="Two desks with computers are wired to the same machine, which has a crack.",
+                ja="2つの机のパソコンが、ひびのある1台の機械にケーブルでつながっている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p36_import",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="Um conserto, todo mundo",
+                en="One Repair, Everyone",
+                ja="直すのは1回、全員分",
+            ),
+            caption=line(
+                pt_br="Consertou ali, acendeu nas duas mesas. E a caneca fica em cima do botão de copiar.",
+                en="Fixed it there, and both desks lit up. And the mug stays on the copy button.",
+                ja="そこを直せば、両方の机が光る。マグカップは、コピーのボタンの上。",
+            ),
+            alt=line(
+                pt_br="A máquina está inteira, com uma caneca em cima, e as duas telas ligadas a ela ficam verdes.",
+                en="The machine is whole, with a mug on top, and both screens wired to it turn green.",
+                ja="直った機械の上にマグカップ。つながった2つの画面が緑に光っている。",
+            ),
+        ),
+    ),
+)
+
+DATES_ENTRY = GlossaryEntry(
+    note_id=NOTE_DATES,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Perguntar a hora à data",
+        en="Ask a Date for the Hour",
+        ja="日付に時間を聞く",
+    ),
+    summary=line(
+        pt_br=(
+            "Data em arquivo é texto. `datetime.fromisoformat` a transforma em data. "
+            "Depois, `.hour` lê a hora, sem parênteses."
+        ),
+        en=(
+            "A date in a file is text. `datetime.fromisoformat` turns it into a date. "
+            "Then `.hour` reads the hour, no parentheses."
+        ),
+        ja=(
+            "ファイルの日付は文字。`datetime.fromisoformat` で日付に変える。"
+            "あとは `.hour` で時間を読む。丸かっこはなし。"
+        ),
+    ),
+    key_syntax="<date>.hour",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p37_dates",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Data congelada",
+                en="Frozen Date",
+                ja="こおった日付",
+            ),
+            caption=line(
+                pt_br="Parece data. É um bloco de letras. Você bate, e ela não responde.",
+                en="It looks like a date. It's a block of letters. You knock, and it doesn't answer.",
+                ja="日付に見える。でも、文字のかたまり。たたいても、答えない。",
+            ),
+            alt=line(
+                pt_br="A gatinha bate num bloco de gelo com um calendário e um relógio presos dentro.",
+                en="The kitten knocks on a block of ice with a calendar and a clock stuck inside.",
+                ja="カレンダーと時計が閉じこめられた氷を、子ネコがたたいている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p38_dates",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O gelo abre",
+                en="The Ice Opens",
+                ja="氷がわれる",
+            ),
+            caption=line(
+                pt_br="`datetime.fromisoformat` derrete o gelo. Sobram as partes: o dia, a hora, os minutos.",
+                en="`datetime.fromisoformat` melts the ice. The parts are left: the day, the hour, the minutes.",
+                ja="`datetime.fromisoformat` で氷がとける。残るのは部品。日、時、分。",
+            ),
+            alt=line(
+                pt_br=("O gelo se abre em três partes: calendário, relógio do ponteiro curto e relógio do longo."),
+                en=("The ice opens into three parts: a calendar, a short-hand dial and a long-hand dial."),
+                ja="氷がわれて3つの部品に。カレンダー、短い針だけの時計、長い針だけの時計。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p39_dates",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="Só a hora",
+                en="Only the Hour",
+                ja="「時」だけ",
+            ),
+            caption=line(
+                pt_br="Um ponto, e o nome da parte. `.hour` tira só o ponteiro curto. O resto fica onde estava.",
+                en="A dot, and the name of the part. `.hour` takes only the short hand. The rest stays.",
+                ja="点と、部品の名前。`.hour` は短い針だけを取る。残りは、そのまま。",
+            ),
+            alt=line(
+                pt_br="A gatinha levanta o relógio do ponteiro curto. O calendário e o outro relógio ficam na mesa.",
+                en="The kitten lifts the short-hand dial. The calendar and the other dial stay on the table.",
+                ja="子ネコが短い針の時計を持ち上げる。カレンダーともう一つの時計は机に残る。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p40_dates",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Cada ficha, a sua hora",
+                en="Each Card, Its Hour",
+                ja="カードごとの時間",
+            ),
+            caption=line(
+                pt_br="Agora cada ficha responde. Pergunta pra todas. Às vezes a resposta se repete demais.",
+                en="Now each card answers. Ask all of them. Sometimes the same answer comes up too often.",
+                ja="これで、どのカードも答える。全員に聞いて。同じ答えが、多すぎることもある。",
+            ),
+            alt=line(
+                pt_br="Quatro fichas em fila mostram relógios só com o ponteiro curto, cada um numa direção.",
+                en="Four cards in a row show dials with only the short hand, each pointing a different way.",
+                ja="4枚のカードに、短い針だけの時計。針の向きは、どれも違う。",
+            ),
+        ),
+    ),
+)
+
 CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     TRY_EXCEPT_ENTRY,
     GET_ENTRY,
@@ -915,4 +1128,6 @@ CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     SET_ENTRY,
     COUNT_GROUP_ENTRY,
     MATCH_BY_ID_ENTRY,
+    IMPORT_ENTRY,
+    DATES_ENTRY,
 )

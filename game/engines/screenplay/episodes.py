@@ -15,6 +15,7 @@ _WEEK_1_THURSDAY = line(pt_br="Semana 1 • Quinta", en="Week 1 • Thursday", j
 _WEEK_1_FRIDAY = line(pt_br="Semana 1 • Sexta", en="Week 1 • Friday", ja="第1週 • 金曜日")
 _WEEK_2_MONDAY = line(pt_br="Semana 2 • Segunda", en="Week 2 • Monday", ja="第2週 • 月曜日")
 _WEEK_2_TUESDAY = line(pt_br="Semana 2 • Terça", en="Week 2 • Tuesday", ja="第2週 • 火曜日")
+_WEEK_2_WEDNESDAY = line(pt_br="Semana 2 • Quarta", en="Week 2 • Wednesday", ja="第2週 • 水曜日")
 
 _EPISODES = (
     Episode(
@@ -107,6 +108,12 @@ _EPISODES = (
         "2.4",
         line(pt_br="Todo mundo mora na ilha", en="Everyone Lives on the Island", ja="みんな島に住んでいる"),
         _WEEK_2_TUESDAY,
+    ),
+    Episode(
+        "ch02_ep5",
+        "2.5",
+        line(pt_br="Onze fusos", en="Eleven Time Zones", ja="11のタイムゾーン"),
+        _WEEK_2_WEDNESDAY,
     ),
 )
 
