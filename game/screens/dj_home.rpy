@@ -1,5 +1,5 @@
 ## Casa: hoje abre os Desafios de treino; a área de Estudos entra aqui quando existir.
-## Spec: openspec/changes/add-city-map/proposal.md
+## Spec: openspec/changes/archive/2026-12-31-add-city-map/proposal.md
 
 screen dj_home():
     vbox:

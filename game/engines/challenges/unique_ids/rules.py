@@ -6,7 +6,7 @@ A `set` has no order of its own, and it changes from run to run: the last line o
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 
 LINE_UNIQUE = "line_unique"
 PREFIX = "unique = "
@@ -66,7 +66,7 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
         return None
     printed = next(row.actual for row in rows if row.case_id == CASE_TWICE)
     checks = (
-        (not code_only(piece).strip(), ERR_NO_SET),
+        (is_blank(piece), ERR_NO_SET),
         (python_error(rows) is not None, ERR_PYTHON),
         (printed == REPEATED, ERR_REPEATED),
     )

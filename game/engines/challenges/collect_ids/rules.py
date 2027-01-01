@@ -2,10 +2,11 @@
 
 import re
 
+from engines.challenges.shared.chapter_02 import Card, player_card_lines
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, is_blank, python_error
 
 LINE_IDS = "line_ids"
 PREFIX = "ids = "
@@ -17,24 +18,15 @@ CASE_TODAY = "today"
 CASE_YESTERDAY = "yesterday"
 CASE_FRIDAY = "friday"
 
-Card = tuple[str, int]
 # (id, points), one card for each match: in the first case the same player appears twice, as challenge B will show.
 CARDS: dict[str, tuple[Card, ...]] = {
     CASE_TODAY: (("P12", 8450), ("P31", 9120), ("P12", 300), ("P04", 40)),
     CASE_YESTERDAY: (("P25", 8790), ("P08", 15), ("P40", 8450), ("P19", 3)),
     CASE_FRIDAY: (("P02", 700), ("P27", 260), ("P11", 82), ("P30", 50)),
 }
-CARDS_PER_LINE = 2
-
-
-def _file_lines(cards: tuple[Card, ...]) -> tuple[str, ...]:
-    items = [f'{{"id": "{player_id}", "points": {points}}},' for player_id, points in cards]
-    starts = range(0, len(items), CARDS_PER_LINE)
-    return ("players = [", *("    " + " ".join(items[start : start + CARDS_PER_LINE]) for start in starts), "]")
-
 
 CASES: tuple[FileCase, ...] = tuple(
-    FileCase(case_id, _file_lines(cards), str([player_id for player_id, _points in cards]))
+    FileCase(case_id, player_card_lines(cards), str([player_id for player_id, _points in cards]))
     for case_id, cards in CARDS.items()
 )
 WHOLE_CARDS = str([{"id": player_id, "points": points} for player_id, points in CARDS[CASE_TODAY]])
@@ -82,7 +74,7 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     has_for = FOR_WORD.search(code) is not None
     printed = next(row.actual for row in rows if row.case_id == CASE_TODAY)
     checks = (
-        (not code, ERR_NO_LIST),
+        (is_blank(piece), ERR_NO_LIST),
         (printed == WHOLE_CARDS, ERR_WHOLE_CARDS),
         (not has_for, ERR_NO_FOR),
         (not code.startswith(LIST_START), ERR_NO_BRACKETS),

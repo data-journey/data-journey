@@ -1,6 +1,6 @@
 ## Bond Event Lia 2 — Pasta feia
 ## Texto: openspec/specs/story-script/dialogue/bond-lia-2.md. O convite pode vir em qualquer tempo livre noturno a partir
-## do 2.8, e a cena toca no fim da noite: por isso ela não cita o dia da semana.
+## do 2.9, e a cena toca às 6h10 da manhã seguinte: por isso ela não cita o dia da semana.
 
 label lia_bond_2_invite:
     show lia neutral
@@ -34,6 +34,7 @@ label lia_bond_2:
     "São quarenta e um arquivos. Um embaixo do outro. Nenhum fora de ordem."
     show lia explaining
     lia "Este aqui ela mudou inteiro! Sobrou uma vírgula! Este ela devolveu com um 'não'! Só 'não'! Minúsculo!"
+    mc "Até os 'não' têm data. Eu não sei nem o aniversário da minha mãe tão bem assim."
 
     menu:
         "Qual é o seu favorito?":
@@ -43,14 +44,14 @@ label lia_bond_2:
             show lia grin
             lia "É a maior coleção de Yara do mundo! Um dia vai valer dinheiro!"
         "Morder o pão e continuar lendo." (is_action=True):
-            "O pão estala. Ela espera, quase sem respirar, como quem mostrou um álbum de família."
+            "O pão estala. Ela espera, quase sem respirar."
 
     "Desço até o fim. Subo de novo."
     mc "E os que funcionaram?"
     show lia neutral
     lia "Hã?"
     mc "Cadê a pasta dos que funcionaram?"
-    "Ela abre a boca. A piada não vem. A chuva ocupa o lugar dela.{w=0.5}"
+    "Era a hora da piada. A piada não vem.{w=0.5} Só a chuva."
     show lia grin
     lia "Quando funciona, eu acho que o computador ficou com pena!"
     "Eu não rio. Ela para de rir um segundo depois."
@@ -85,7 +86,7 @@ label lia_bond_2:
     "Ela empurra com dois dedos. Crio uma pasta nova, do lado da outra."
     on_screen "works"
     "Arrasto um arquivo pra dentro. Um só. O script que a gente virou a noite montando."
-    "Ela lê o nome da pasta. Lê de novo. Não diz nada por tanto tempo que o moço do balcão vem ver se está tudo bem."
+    "Ela lê o nome da pasta. Não diz nada por tanto tempo que a Dalva vem do balcão ver se está tudo bem."
     lia "Uma pasta com um arquivo só é a coisa mais triste que eu já vi."
     mc "Então põe mais."
     show lia blush
@@ -94,7 +95,7 @@ label lia_bond_2:
     mc "Qual foi?"
     show lia grin
     lia "Segredo! Nem é bom! É só... ele funcionou."
-    "Ela fecha a tampa e põe as duas mãos em cima, como quem segura passarinho."
+    "Ela fecha a tampa e põe as duas mãos em cima."
     "Aí morde o pão. Inteiro. Frio."
     show lia neutral
     lia "...Dois arquivos. Agora eles podem conversar."

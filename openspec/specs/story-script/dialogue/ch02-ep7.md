@@ -58,7 +58,7 @@
   - mc "Um. Dois."
   - narrator "No dois, ela segura a minha mão no lugar. Ficamos parados no dois por um tempo."
 
-- narrator "Ela puxa. Devagar, como quem tira curativo de outra pessoa. O gato sai inteiro, menos uma orelha."
+- narrator "Ela puxa. Um milímetro por vez. O gato sai inteiro, menos uma orelha."
 - narrator "A tampa abre."
 - narrator "Quatro listas soltas. Nomes, níveis, países, datas. O primeiro nome é do primeiro nível, que é do primeiro país. Enquanto ninguém respirar perto."
 - mc "E se faltar um item numa delas?"
@@ -101,7 +101,7 @@
 - *se `ch00_lia_reply` for `CH00_LIA_REPLY_COVER`:*
 - lia (grin) "No primeiro dia você falou 'que bug?'. Agora são vários."
 - *se `ch00_lia_reply` for `CH00_LIA_REPLY_CURIOUS`:*
-- lia (grin) "No primeiro dia você quis saber. Pronto. O Ctrl+V. Satisfeito?"
+- lia (grin) "No primeiro dia você quis saber! Taí! O Ctrl+V em pessoa! Não precisa aplaudir!"
 - *se `ch00_lia_reply` for `CH00_LIA_REPLY_KIND`:*
 - lia (neutral) "No primeiro dia você disse que todo mundo tem um. Esse é o meu."
 - lia (neutral) "Era noite de entrega. A pizza já tava fria. Eu achei uma resposta num fórum."
@@ -119,7 +119,7 @@
 - yara (neutral) "Eu leio até o fim. Sempre."
 - narrator "O dedo desce. Linha um. Linha dois. Passa pelas listas. Passa pela soma. Para no `limit`. Continua."
 - narrator "A Lia assiste à própria sentença. Com um biscoito na mão, parado a meio caminho da boca."
-- narrator "Última linha. A Yara abre a boca."
+- narrator "Última linha. A Yara respira pra falar."
 - lia (panic) "É meu! Fui eu! Era de noite! Eu sei!"
 - yara "Não perguntei de quem é. Perguntei quanto tempo."
 - mc "Você ainda não tinha perguntado."
@@ -183,7 +183,7 @@
 
 ## Cena 4 · A ficha responde
 
-- narrator "A Lia volta. O copo está ainda mais cheio. Ela anda como quem carrega uma bomba."
+- narrator "A Lia volta. O copo está ainda mais cheio. Atrás dela, uma trilha de pinguinhos até o bebedouro."
 - yara (neutral) "Três relatórios usam isto. Como cada um decide quem voltou?"
 - lia (explaining) "Um conta mais de um dia! O outro conta a partir de um! O terceiro..."
 - narrator "Ela abre o terceiro. Lê. Fecha."
@@ -238,7 +238,7 @@
 
 ### Tempo livre · Copa
 
-**Cenário:** `pixelneko_break_room`
+**Cenário:** `pixelneko_break_room_day`
 
 - narrator "A Lia está sentada numa cadeira virada pra parede. A um palmo da parede."
 - mc "O que você tá fazendo?"
@@ -262,7 +262,7 @@
 - yara "Aqui ela evita ler a lista duas vezes. Ninguém pediu. Poupou metade do tempo."
 - mc "Isso é bom?"
 - yara (blush) "É engenhoso."
-- narrator "Ela diz a palavra como quem devolve uma carteira achada na rua."
+- narrator "Ela diz isso pra linha quarenta."
 - mc "Posso contar pra ela?"
 - yara (neutral) "Não. Ela vai enfeitar."
 - narrator "Ela fecha o arquivo. Antes, marca a linha quarenta. Com um gatinho de asteriscos."

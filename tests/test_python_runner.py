@@ -148,6 +148,12 @@ class FriendlyErrorTests(RunnerTestCase):
         error = self.assert_stops('print(f"{1:99999}")', ErrorKind.NOT_YET)
         self.assertIn("{1:99999}", describe_error(error, "pt_br"))
 
+    def test_the_terminal_shows_the_name_python_gives_the_error(self):
+        names = {'int("")': "ValueError", '{}["a"]': "KeyError", "print(x)": "NameError", "if": "SyntaxError"}
+        for code, name in names.items():
+            with self.subTest(code=code):
+                self.assertTrue(describe_error(run_code(code).error, "pt_br").startswith(f"{name} · "))
+
     def test_long_detail_is_cut(self):
         self.assertEqual(len(shorten("x" * 100)), MAX_DETAIL_LENGTH)
 

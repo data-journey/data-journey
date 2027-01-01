@@ -5,7 +5,7 @@ from collections import Counter
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_OPEN = "line_open"
@@ -96,7 +96,7 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
     error = python_error(rows)
     printed = next(row.actual for row in rows if row.case_id == CASE_HANDFUL)
     checks = (
-        (any(not code_only(piece).strip() for piece in pieces), ERR_BLANK),
+        (any(is_blank(piece) for piece in pieces), ERR_BLANK),
         (error is not None and error.kind is ErrorKind.TYPE, ERR_NOT_A_NUMBER),
         (error is not None, ERR_PYTHON),
         (printed == ALWAYS_ONE, ERR_ALWAYS_ONE),

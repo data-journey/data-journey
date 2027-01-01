@@ -23,8 +23,10 @@ screen dj_chat_reply(items):
                     hover_background dj_accent_box(DJ_DARK_HOVER, DJ_CYAN, DJ_CYAN, border=2, accent_width=6)
                     padding (24, 13, 16, 13)
                     action item.action
-                    text item.caption size 25 color DJ_LIGHT_TEXT hover_color DJ_CYAN
+                    ## O que ele faz, em vez de escrever: não pode parecer mensagem.
+                    if item.kwargs.get("is_action"):
+                        text _("(ação) [item.caption!t]") size 25 italic True color DJ_SOFT_ON_DARK hover_color DJ_CYAN
+                    else:
+                        text item.caption size 25 color DJ_LIGHT_TEXT hover_color DJ_CYAN
 
-    ## Sem a caixa de fala por baixo, o menu rápido precisa de um fundo para ser lido.
-    add Solid(DJ_PAPER_GLASS) pos DJ_CHAT_QUICK_MENU_POS xysize DJ_CHAT_QUICK_MENU_SIZE
-    use quick_menu
+    use dj_floating_quick_menu

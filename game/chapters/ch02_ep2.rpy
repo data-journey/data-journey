@@ -80,7 +80,7 @@ label ch02_ep2:
             yara "Faltou metade da regra."
             show lia neutral
             lia "Faltou metade da graça."
-            "Elas se olham. Acho que acabaram de concordar. Ninguém comenta."
+            "Elas se olham. Acho que acabaram de concordar."
 
     "Uma em cada ouvido. Faço as perguntas olhando pro monitor, que é neutro."
     call dj_ask_questions("ch02_ep2_both_wheel", "Pegar o papel e o teclado") from after_ch02_ep2_both_wheel
@@ -96,7 +96,6 @@ label ch02_ep2:
     mc "Pronto. O primeiro lugar é o... 9120."
     show lia neutral
     lia "Parabéns, 9120. Sobe aqui pra pegar o seu prêmio, 9120."
-    "Ninguém sobe. Um número não sobe em lugar nenhum."
 
     ## CENA 2 — O post-it
     $ dj_playtest.start_beat(CH02_EP2_BEAT_TIE)
@@ -205,7 +204,7 @@ label ch02_ep2:
     hide yara
     hide lia
     with dissolve
-    "O celular treme em cima da mesa. Ele anda sozinho uns dois centímetros, de tanta raiva."
+    "O celular treme em cima da mesa. Três vezes seguidas."
     on_screen "ZecaPudim: quarto??"
     on_screen "ZecaPudim: QUEM fez essa regra"
     "Na quarta passada eu escrevi uma resposta pra ele e apaguei. De trás pra frente, letra por letra."
@@ -216,7 +215,7 @@ label ch02_ep2:
     "Digitando."
     on_screen "ZecaPudim: vc trabalha NO JOGO"
     on_screen "ZecaPudim: e me conta me TIRANDO do podio"
-    "Não respondo. Não tem resposta. Um minuto inteiro. Eu já matei chefe em menos."
+    "Não respondo. Não tem resposta. Um minuto inteiro olhando pro cursor, e ele não dropa nada."
     on_screen "ZecaPudim: q orgulho. te odeio"
 
     menu:

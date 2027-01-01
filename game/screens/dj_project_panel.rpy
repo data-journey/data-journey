@@ -21,7 +21,7 @@ screen dj_project_panel(session, project_files):
                 xfill True
                 ysize DJ_IDE_TAB_HEIGHT
                 xpadding 18
-                if len(project_files) > 1:
+                if sequence is not None and len(project_files) > 1:
                     $ seq_index, seq_total = sequence
                     text _("DESAFIO [seq_index] DE [seq_total]") font gui.name_text_font size 18 color DJ_IDE_MUTED yalign 0.5
                 elif session.is_replay:

@@ -22,10 +22,21 @@ PYTHON_KEYWORDS: tuple[str, ...] = (
     "as",
     "class",
     "raise",
+    "try",
+    "except",
+    "pass",
+    "assert",
+    "lambda",
+    "not",
+    "and",
+    "or",
+    "True",
+    "False",
+    "None",
 )
 
-# A `#` outside quotes starts a comment, which stays unpainted: it is a note, not code that runs.
-_STRING_OR_COMMENT = re.compile(r'("[^"]*"|#.*)')
+# A `#` outside quotes starts a comment: a note, not code that runs. Whichever quote opens first rules.
+_STRING_OR_COMMENT = re.compile(r"""("[^"]*"|'[^']*'|#.*)""")
 # The group name is the `CodeColors` field that paints it.
 _CODE_TOKEN = re.compile(
     r"\b(?:(?P<keyword>" + "|".join(PYTHON_KEYWORDS) + r")\b|(?P<function>[A-Za-z_]\w*)(?=\()|(?P<number>\d+)\b)"
@@ -44,6 +55,7 @@ class CodeColors:
     string: str
     function: str
     number: str
+    comment: str
 
 
 def escape_renpy_text(text: str) -> str:
@@ -62,7 +74,7 @@ def highlight_code_line(line: str, colors: CodeColors) -> str:
         escaped = escape_renpy_text(part)
         is_string_or_comment = index % 2 == 1
         if is_string_or_comment:
-            rendered.append(escaped if part.startswith("#") else _paint(escaped, colors.string))
+            rendered.append(_paint(escaped, colors.comment if part.startswith("#") else colors.string))
             continue
         rendered.append(_CODE_TOKEN.sub(lambda match: _paint(match.group(), getattr(colors, match.lastgroup)), escaped))
     return "".join(rendered)

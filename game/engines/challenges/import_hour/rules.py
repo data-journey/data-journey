@@ -76,7 +76,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_PYTHON: (MENTOR_YARA, EXPR_EXPLAINING),
 }
 
-_DEFINES_IT_HERE = re.compile(rf"\bdef\s+{FUNCTION_NAME}\b|\b{FUNCTION_NAME}\s*=")
+_DEFINES_IT_HERE = re.compile(rf"\bdef\s+{FUNCTION_NAME}\b|\b{FUNCTION_NAME}\s*=(?!\s*{SOURCE_FILE}\.)")
 _FUNCTION_AS_FILE = re.compile(rf"^\s*(from|import)\s+{FUNCTION_NAME}\b")
 _WHOLE_FILE = re.compile(rf"^\s*import\s+{SOURCE_FILE}\b")
 

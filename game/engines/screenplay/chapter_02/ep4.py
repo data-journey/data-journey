@@ -29,7 +29,7 @@ COUNT_COUNTRIES = ChallengeLines(
     title=line(pt_br="Um montinho por país", en="One Pile per Country", ja="国ごとに、ひと山"),
     prompt=line(
         pt_br=(
-            "A Dora quer saber quantos jogadores há por bandeira. Hoje, todo país termina com 1.\n"
+            "A Dora quer saber quantos jogadores há por bandeira. Do jeito que está, todo país termina com 1.\n"
             "Linha 5: país novo começa com o montinho vazio. Linha 6: some 1 ao que o montinho já tem.\n"
             "Clique em TESTAR: cada país sai com o total dele."
         ),
@@ -46,9 +46,9 @@ COUNT_COUNTRIES = ChallengeLines(
     ),
     briefing=briefing(
         situation=line(
-            pt_br="Cada grão é um jogador! Caiu num país novo? Abre um montinho! Já tem montinho? Mais um grão!",
-            en="Each bean is a player! Landed on a new country? Open a pile! Already has one? One more bean!",
-            ja="豆1つが、プレイヤー1人！新しい国なら山を作る！もう山がある？じゃあ、もう1つ！",
+            pt_br="Aqui cada grão é um jogador só! Caiu num país novo? Abre um montinho! Já tem? Mais um grão!",
+            en="Here each bean is just one player! New country? Open a pile! Already has one? One more bean!",
+            ja="ここでは豆1つが、プレイヤー1人だけ！新しい国なら山を作る！もう山がある？じゃあ、もう1つ！",
         ),
         concept=line(
             pt_br=(
@@ -100,9 +100,18 @@ COUNT_COUNTRIES = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da lanchonete!\n`totals[snack] = 0`\n`totals[snack] = totals[snack] + 1`\nTroca os nomes!",
-            en="Snack bar cheat sheet!\n`totals[snack] = 0`\n`totals[snack] = totals[snack] + 1`\nSwap the names!",
-            ja="売店のカンペ！\n`totals[snack] = 0`\n`totals[snack] = totals[snack] + 1`\n名前を入れ替えて！",
+            pt_br=(
+                "Cola com buraco!\n`counts[country] = ___`\n`counts[country] = counts[country] + ___`\n"
+                "Quantos grãos tem um montinho que acabou de nascer? E quantos chegam por vez?"
+            ),
+            en=(
+                "Cheat sheet with gaps!\n`counts[country] = ___`\n`counts[country] = counts[country] + ___`\n"
+                "How many beans in a pile that was just born? And how many arrive at a time?"
+            ),
+            ja=(
+                "穴あきカンペ！\n`counts[country] = ___`\n`counts[country] = counts[country] + ___`\n"
+                "生まれたばかりの山に、豆はいくつ？1回に来る豆は、いくつ？"
+            ),
         ),
     },
     walkthrough=walkthrough(
@@ -132,9 +141,9 @@ COUNT_COUNTRIES = ChallengeLines(
             ja="`=` のあとが空っぽの行がある！5行目は最初の数、6行目は足したあとの数！",
         ),
         ERR_NOT_A_NUMBER: line(
-            pt_br="O Python só soma 1 com número! `counts` é a mesa inteira! O montinho é `counts[country]`!",
-            en="Python can only add 1 to a number! `counts` is the whole table! The pile is `counts[country]`!",
-            ja="1を足せるのは数だけ！`counts` はテーブル全部！山1つは `counts[country]`！",
+            pt_br="Só dá pra somar 1 com número, e sem aspas! O montinho é `counts[country]`, não a mesa toda!",
+            en="You can only add 1 to a number, without quotes! The pile is `counts[country]`, not the table!",
+            ja="1を足せるのは数だけ！数に引用符はいらない！山1つは `counts[country]`。テーブル全部じゃないよ！",
         ),
         ERR_COUNT_PYTHON: line(
             pt_br="O Python parou! Confere os nomes, `counts` e `country`, e se os colchetes abrem e fecham!",
@@ -246,9 +255,12 @@ MATCH_IDS = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola da festa!\n`name in arrived`\nTroca `name` pelo id, e `arrived` por quem jogou!",
-            en="Party cheat sheet!\n`name in arrived`\nSwap `name` for the id, and `arrived` for who played!",
-            ja="パーティーのカンペ！\n`name in arrived`\n`name` を `id` に、`arrived` を遊んだ人に！",
+            pt_br=("Cola com buraco!\n`player_id in ___`\nFalta a lista de quem jogou! A do país você já tem na mão!"),
+            en=(
+                "Cheat sheet with gaps!\n`player_id in ___`\n"
+                "The gap is the list of who played! The country one is already in your hand!"
+            ),
+            ja=("穴あきカンペ！\n`player_id in ___`\n穴に入るのは、遊んだ人のリスト！国のリストは、もう手の中！"),
         ),
     },
     walkthrough=walkthrough(

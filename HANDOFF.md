@@ -1,6 +1,6 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2027-01-01 · **Branch:** `develop` · **Fase:** Vertical Slice; Capítulos 1 e 2 com os 9 episódios montados cada
+**Atualizado em:** 2027-01-01 · **Branch:** `fix/cap2-review` (ainda sem PR) · **Fase:** Vertical Slice; Capítulos 1 e 2 com os 9 episódios montados cada
 
 ## Comece por aqui
 Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o Capítulo 3."**
@@ -31,7 +31,7 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o Capítulo 3
 | 2.9 | `raise`, incidente da semana | `develop` | Montado, falta o criador aprovar |
 
 - **Sistemas prontos:** editor digitado, executor seguro de Python, roda de perguntas, NekoSlack, save por episódio, mapa da cidade com o café, tempo livre com convite, "Onde eu parei".
-- **Bond Events:** os de Rank 1 da Lia (convite a partir do 1.4) e da Yara (a partir do 1.9) e os de Rank 2 da Lia (2.8) e da Yara (2.9) estão no jogo.
+- **Bond Events:** os de Rank 1 da Lia (convite a partir do 1.4) e da Yara (a partir do 1.9) e os de Rank 2 da Lia e da Yara (os dois no 2.9) estão no jogo.
 - **Revisão de 2026-12-28:** `python-senior-reviewer` e `game-process-auditor` passaram por 1.1 a 1.6. Corrigido: código lento que congelava o jogo por até 4 s, 8 diagnósticos que acusavam o erro errado, Rank S por descer a lista de blocos (limite de 3 para 2 e posições variadas), relógio do 1.1, 4 falhas de continuidade, licença dos glossários e classes de save sem teste.
 - **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
 - **Provisório:** o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
@@ -41,10 +41,14 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o Capítulo 3
 
 - **Arte do Cap. 2 (`art/prompts-cap2.md`, 2027-01-01):** completa: 2 cenários, 2 ilustrações, 2 objetos e 17 folhas do Guia Mangá (68 quadros). Mais 4 cenários noturnos: quarto, corredor, copa e sala de reunião. Música da madrugada, chuva e elevador prontos, feitos por código.
 
+- **Revisão do Cap. 2 (2027-01-01):** seis agentes revisaram 2.1 a 2.9; as correções estão em `openspec/changes/fix-ch02-review/`. Imagens refeitas pelo Codex CLI, música do incidente por código. `python tools/autopilot.py` joga 2.1 a 2.9 sozinho em 3 percursos.
+
 - **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 (e de 1.1 B e 1.3 A) e 3 diagnósticos.
 
 ## Com o criador
 - [ ] Jogar 1.1 a 2.9 na história principal, marcar o tempo e aprovar
+- [ ] Aprovar as imagens refeitas do Cap. 2 (lista em `art/prompts-cap2.md`)
+- [ ] Conferir os termos comerciais dos geradores de imagem
 - [ ] Ler o texto dos Bond Events: `bond-lia-1.md`, `bond-yara-1.md`, `bond-lia-2.md` e `bond-yara-2.md`, em `openspec/specs/story-script/dialogue/`
 - [x] Gerar as imagens do Cap. 1 com `art/prompts-cap1.md`
 - [x] Gerar as folhas do Guia Mangá dos Caps. 2 a 7: 73 folhas conferidas em `art/raw/manga_panels/` (2027-01-01). Cada folha é cortada em 4 e entra no jogo com o seu episódio
@@ -68,7 +72,7 @@ Siga o último como molde: `openspec/changes/add-ch02-ep7-to-ep9/`, `game/chapte
 
 ## Regras combinadas
 - Commit local e decisão claramente recomendada não precisam de OK. Push, PR, merge e versão alpha precisam.
-- Nada de escopo é cortado, e não há alpha novo até o Cap. 1 ficar pronto.
+- Nada de escopo é cortado, e não há alpha novo até o criador jogar o Cap. 2 e a página do jogo dizer "Alpha" (`plan-python-chapters/gate.md`). A próxima versão é `0.3.0-alpha`.
 - Nunca direto em `main` ou `develop`.
 - Decisões vêm em texto, não em caixa de perguntas.
 - Subagente só quando o criador pedir. Falas passam pelo `light-novel-writer`.

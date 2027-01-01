@@ -1,15 +1,15 @@
 """Desafios do fim do Capítulo 2: classe e método (2.7), herança e `super()` (2.8), `raise` e o incidente (2.9)."""
 
 import os
-import pickle
 import sys
 import unittest
-from collections.abc import Mapping
-from types import MappingProxyType
 
 GAME_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "game"))
 if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
+sys.path.insert(0, os.path.dirname(__file__))
+
+from challenge_checks import ChallengeChecks, tested
 
 import engines.challenges.call_mother.rules as mother
 import engines.challenges.player_answers.rules as answers
@@ -36,51 +36,11 @@ from engines.screenplay.chapter_02.ep8 import CALL_MOTHER, SUSPECT_ACCOUNT
 from engines.screenplay.chapter_02.ep9 import SAME_SECOND, STOP_REPORT
 
 
-def tested(session_class, pieces):
-    session = session_class()
-    for slot, piece in zip(session.engine.slots, pieces, strict=True):
-        session.set_piece(slot.line_id, piece)
-    return session.run_tests()
-
-
-class ChallengeChecks:
-    """Cada classe filha diz a Session, as regras, as falas, os erros e as respostas certas."""
-
-    example_files: Mapping[str, str] = MappingProxyType({})
-
-    def test_each_mistake_has_its_error(self):
-        for pieces, error_code in self.cases:
-            with self.subTest(pieces=pieces):
-                self.assertEqual(tested(self.session_class, pieces).error_code, error_code)
-
-    def test_every_error_is_covered_and_has_its_line(self):
-        self.assertEqual({error_code for _pieces, error_code in self.cases}, set(self.rules.ERROR_MENTOR_DISPATCH))
-        self.assertLessEqual(set(self.rules.ERROR_MENTOR_DISPATCH), set(self.lines.feedback))
-
-    def test_right_answers_pass(self):
-        for pieces in self.right_answers:
-            with self.subTest(pieces=pieces):
-                self.assertTrue(tested(self.session_class, pieces).passed)
-
-    def test_the_fields_are_the_lines_the_prompt_names(self):
-        editable = [line.line_no for line in self.session_class().code_lines() if line.line_id]
-        self.assertEqual(editable, self.line_numbers)
-
-    def test_the_example_prints_what_it_says(self):
-        example = self.definition.briefing.example
-        said = tuple(text[2:] for text in example.rpartition(")\n")[2].splitlines())
-        self.assertEqual(run_code(example, self.example_files).output, said)
-
-    def test_the_session_survives_a_save(self):
-        session = self.session_class()
-        session.run_tests()
-        self.assertEqual(pickle.loads(pickle.dumps(session)).file_label, session.file_label)
-
-
 class TestPlayerMould(ChallengeChecks, unittest.TestCase):
     session_class, rules, lines = PlayerMouldSession, mould, PLAYER_MOULD
     definition, line_numbers = PLAYER_MOULD_DEFINITION, [5, 6]
     cases = (
+        (("self == level", "self.country = country"), mould.ERR_NOT_KEPT),
         (("", "self.country = country"), mould.ERR_BLANK),
         (("self = level", "self.country = country"), mould.ERR_SELF_LOST),
         (("level = self.level", "self.country = country"), mould.ERR_BACKWARDS),
@@ -119,12 +79,13 @@ class TestPlayerAnswers(ChallengeChecks, unittest.TestCase):
         (("self.days >= 1",), answers.ERR_EVERYONE),
         (("self.days == 1",), answers.ERR_BACKWARDS),
         (("self.days > 2",), answers.ERR_OTHER_ANSWER),
+        (("not self.days == 1",), answers.ERR_OTHER_ANSWER),
+        (("self.days != 1",), answers.ERR_OTHER_ANSWER),
     )
     right_answers = (
         ("self.days > 1",),
         ("self.days >= 2",),
         ("1 < self.days",),
-        ("not self.days == 1",),
     )
 
 
@@ -187,6 +148,7 @@ class TestStopReport(ChallengeChecks, unittest.TestCase):
     session_class, rules, lines = StopReportSession, stop, STOP_REPORT
     definition, line_numbers = STOP_REPORT_DEFINITION, [4]
     cases = (
+        (('print(total); raise ValueError("x")',), stop.ERR_STILL_PUBLISHED),
         (("",), stop.ERR_BLANK),
         (('raise "totals differ"',), stop.ERR_RAISED_TEXT),
         (("raise ValueError",), stop.ERR_NO_MESSAGE),
@@ -202,6 +164,7 @@ class TestStopReport(ChallengeChecks, unittest.TestCase):
         ('raise ValueError("totals differ")',),
         ("raise ValueError(f'{total} x {expected}')",),
         ('raise Exception("no")',),
+        ('print("no"); raise ValueError("no")',),
     )
 
     def test_the_example_prints_what_it_says(self):

@@ -50,6 +50,7 @@ init 999 python:
     from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
     from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
     from engines.challenges.loop_sum.session import LoopSumSession
+    from engines.data.glossary import DEFAULT_GLOSSARY
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
     from engines.data.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL
@@ -68,6 +69,7 @@ init 999 python:
         def __init__(self, caption):
             self.caption = caption
             self.action = NullAction()
+            self.kwargs = {}
 
     class DJSnapshotLine(object):
         """Uma fala do histórico, só com o que a tela lê."""
@@ -432,4 +434,30 @@ label dj_snapshots:
             dj_shoot_screen("84_carregar_" + dj_page, "load")
         challenge_mastery = {dj_id: {"rank": RANK_S, "affinity_awarded": 2} for dj_id in CH00_TRIO_CHALLENGE_IDS}
         dj_shoot_screen("61_card_final_tudo_s", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS)
+    ## Revisão do Cap. 2: Caderno cheio, estados do Vínculo, escolha sobre o CG e chat do Zeca
+    python:
+        unlocked_notes = list(DEFAULT_GLOSSARY._entries)
+        dj_shoot_screen("160_caderno_cheio", "notebook_glossary", initial_note_id=NOTE_RAISE)
+        dj_episode_id = "ch02_ep8"
+        affinity_points[CH00_MENTOR_LIA] = 12
+        available_bond_events = ["lia_bond_2"]
+        completed_bond_events = ["lia_bond_1"]
+        dj_shoot_screen("161_vinculos", "notebook_glossary", initial_tab=DJ_TAB_BONDS)
+        dj_bond_tonight = "lia_bond_2"
+        dj_shoot_screen("166_convite_aceito", "notebook_glossary", initial_tab=DJ_TAB_BONDS)
+        dj_bond_tonight = ""
+        quick_menu = True
+        dj_shoot_screen("163_roda_quick_menu", "dj_question_wheel", wheel_name="ch02_ep8_lia_wheel", exit_caption="Voltar pro código")
+        dj_chat_channel = "zeca"
+        dj_post_message("zeca", "bom dia")
+        renpy.show_screen("dj_chat")
+        dj_shoot_screen("165_chat_zeca", "dj_chat_line", who="ZecaPudim", what="bom dia")
+        dj_action = DJSnapshotChoice("Apagar a mensagem.")
+        dj_action.kwargs = {"is_action": True}
+        dj_shoot_screen("164_chat_acao", "dj_chat_reply", items=[dj_action, DJSnapshotChoice("Bom dia, Zeca.")])
+        dj_close_chat()
+    scene cg ch02_cg1
+    python:
+        dj_cg_actions = [DJSnapshotChoice(text) for text in ("Acenar a cada dez minutos, bem devagar.", "Deixar no escuro e digitar com a luz da tela.", "Acenar com o pé, sem parar de digitar.")]
+        dj_shoot_screen("162_escolha_no_cg", "choice", items=dj_cg_actions)
     $ renpy.quit()

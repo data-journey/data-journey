@@ -7,7 +7,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "game"))
 
 from engines.screenplay.episodes import EPISODES
-from engines.story.free_time import BOND_INVITE_EPISODES, DAYTIME_EPISODES, bond_invite, next_bond_event
+from engines.story.free_time import (
+    BOND_INVITE_EPISODES,
+    NO_INVITE_EPISODES,
+    BondEventStatus,
+    bond_event_status,
+    bond_invite,
+    has_reached,
+    next_bond_event,
+)
 
 LIA, YARA = "lia", "yara"
 LIA_1, LIA_2, YARA_1 = "lia_bond_1", "lia_bond_2", "yara_bond_1"
@@ -37,20 +45,19 @@ class TestBondInvite(unittest.TestCase):
         self.assertIsNone(bond_invite(YARA_1, "ch01_ep8", EPISODES))
         self.assertEqual(bond_invite(YARA_1, "ch01_ep9", EPISODES), YARA_1)
 
-    def test_nobody_invites_to_a_night_scene_when_the_episode_ends_by_day(self):
-        self.assertLessEqual(DAYTIME_EPISODES, set(EPISODES))
-        for episode_id in DAYTIME_EPISODES:
+    def test_nobody_invites_when_the_scene_does_not_fit_the_episode(self):
+        self.assertLessEqual(NO_INVITE_EPISODES, set(EPISODES))
+        for episode_id in NO_INVITE_EPISODES:
             with self.subTest(episode_id=episode_id):
                 self.assertIsNone(bond_invite(LIA_1, episode_id, EPISODES))
 
     def test_second_events_start_at_the_end_of_week_two(self):
-        self.assertIsNone(bond_invite(LIA_2, "ch02_ep6", EPISODES))
-        self.assertEqual(bond_invite(LIA_2, "ch02_ep8", EPISODES), LIA_2)
+        self.assertIsNone(bond_invite(LIA_2, "ch02_ep8", EPISODES))
         self.assertEqual(bond_invite(LIA_2, "ch02_ep9", EPISODES), LIA_2)
         self.assertIsNone(bond_invite("yara_bond_2", "ch02_ep8", EPISODES))
         self.assertEqual(bond_invite("yara_bond_2", "ch02_ep9", EPISODES), "yara_bond_2")
 
-    def test_the_pizza_night_only_has_room_for_the_bakery(self):
+    def test_the_pizza_night_has_no_room_for_another_one(self):
         self.assertIsNone(bond_invite(LIA_1, "ch02_ep8", EPISODES))
         self.assertEqual(bond_invite(LIA_1, "ch02_ep9", EPISODES), LIA_1)
 
@@ -61,6 +68,28 @@ class TestBondInvite(unittest.TestCase):
 
     def test_every_invite_points_to_a_real_episode(self):
         self.assertLessEqual(set(BOND_INVITE_EPISODES.values()), set(EPISODES))
+
+
+class TestBondEventStatus(unittest.TestCase):
+    def status(self, available, completed, episode_id="ch02_ep9"):
+        return bond_event_status(LIA, available, completed, episode_id, EPISODES)
+
+    def test_the_notebook_tells_what_comes_next(self):
+        self.assertIs(self.status([], []), BondEventStatus.LOCKED)
+        self.assertIs(self.status([LIA_1], [], "ch01_ep2"), BondEventStatus.LATER)
+        self.assertIs(self.status([LIA_1], []), BondEventStatus.INVITING)
+        self.assertIs(self.status([], [LIA_1]), BondEventStatus.LOCKED)
+        self.assertIs(self.status(["lia_bond_3"], [LIA_1, LIA_2]), BondEventStatus.LATER)
+        self.assertIs(self.status([], [f"lia_bond_{rank}" for rank in range(1, 6)]), BondEventStatus.ALL_SEEN)
+
+    def test_an_episode_without_invites_does_not_promise_one(self):
+        self.assertIs(self.status([LIA_1], [], "ch02_ep8"), BondEventStatus.LATER)
+
+    def test_reaching_an_episode(self):
+        self.assertTrue(has_reached("ch02_ep7", "ch02_ep7", EPISODES))
+        self.assertTrue(has_reached("ch02_ep7", "ch02_ep9", EPISODES))
+        self.assertFalse(has_reached("ch02_ep7", "ch02_ep6", EPISODES))
+        self.assertFalse(has_reached("ch02_ep7", "", EPISODES))
 
 
 if __name__ == "__main__":

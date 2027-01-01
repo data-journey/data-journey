@@ -11,7 +11,7 @@
 
 ## 3. Prova
 - [x] 3.1 Jogado por piloto automático (2026-12-30): 5 percursos, com e sem café, salvar e carregar no chat e no meio do 1.7 B, voltar atrás numa escolha, e Tab e Shift+Tab de verdade nos 2 modos do editor
-- [ ] 3.2 Criador joga "Protótipos > Episódio 1.7 inteiro" e aprova (dono: criador)
+- [ ] 3.2 Criador joga o episódio 1.7 em "Novo Jogo" e aprova (dono: criador)
 - [ ] 3.3 Tempo do episódio entre 15 e 25 minutos, medido com uma pessoa lendo (dono: criador)
 
 ## 4. Achados da revisão de 2026-12-30

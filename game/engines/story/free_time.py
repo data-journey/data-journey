@@ -4,19 +4,22 @@ Spec: openspec/changes/add-free-time/proposal.md
 """
 
 from dataclasses import dataclass
+from enum import Enum, auto
+
+from engines.progression.services.bond import MAX_BOND_RANK
 
 # Primeiro episódio em que o convite de cada Bond Event pode aparecer (openspec/specs/story-script/ch01.md)
 BOND_INVITE_EPISODES = {
     "lia_bond_1": "ch01_ep4",
     "yara_bond_1": "ch01_ep9",
-    "lia_bond_2": "ch02_ep8",
+    "lia_bond_2": "ch02_ep9",
     "yara_bond_2": "ch02_ep9",
 }
-# Episódios com o tempo livre de dia, ou que emendam no seguinte (2.7): as cenas são à noite, então ninguém convida
-# e o evento segue na fila.
-DAYTIME_EPISODES = frozenset({"ch01_ep5", "ch01_ep7", "ch01_ep8", "ch02_ep1", "ch02_ep3", "ch02_ep5", "ch02_ep7"})
-# A madrugada do 2.8 só tem lugar para a padaria das 6h: a pizza fria de Lia 1 não cabe depois da quente.
-ONLY_EVENT_OF_EPISODE = {"ch02_ep8": "lia_bond_2"}
+# Episódios sem convite: o tempo livre é de dia, a história emenda no seguinte (2.7) ou a noite já é com a Lia e a
+# pizza (2.8). As cenas dos Bond Events são à noite ou no sábado, e o evento segue na fila.
+NO_INVITE_EPISODES = frozenset(
+    {"ch01_ep5", "ch01_ep7", "ch01_ep8", "ch02_ep1", "ch02_ep3", "ch02_ep5", "ch02_ep7", "ch02_ep8"}
+)
 
 
 @dataclass(frozen=True)
@@ -42,12 +45,34 @@ def bond_invite(event_id, episode_id, episode_ids):
     """O próprio evento, se este episódio já pode fazer o convite; senão None.
 
     `episode_ids` traz os episódios na ordem da história. Evento sem data marcada não convida,
-    e episódio que termina de dia também não.
+    e os episódios de `NO_INVITE_EPISODES` também não.
     """
     first_episode_id = BOND_INVITE_EPISODES.get(event_id)
-    if first_episode_id is None or episode_id not in episode_ids or episode_id in DAYTIME_EPISODES:
+    if first_episode_id is None or episode_id not in episode_ids or episode_id in NO_INVITE_EPISODES:
         return None
-    if ONLY_EVENT_OF_EPISODE.get(episode_id, event_id) != event_id:
-        return None
+    return event_id if has_reached(first_episode_id, episode_id, episode_ids) else None
+
+
+def has_reached(target_id, episode_id, episode_ids):
+    """True se a história já está em `target_id` ou depois dele. Episódio desconhecido ainda não chegou a nada."""
     order = list(episode_ids)
-    return event_id if order.index(episode_id) >= order.index(first_episode_id) else None
+    return episode_id in order and order.index(episode_id) >= order.index(target_id)
+
+
+class BondEventStatus(Enum):
+    """O que o Caderno diz sobre o próximo Bond Event de uma mentora."""
+
+    ACCEPTED = auto()
+    INVITING = auto()
+    LATER = auto()
+    LOCKED = auto()
+    ALL_SEEN = auto()
+
+
+def bond_event_status(mentor_id, available_events, completed_events, episode_id, episode_ids):
+    """Situação do próximo evento: convida agora, espera um episódio que ainda vem, depende de Rank ou acabou."""
+    event_id = next_bond_event(mentor_id, available_events, completed_events)
+    if event_id is None:
+        seen = [done for done in completed_events if done.startswith(f"{mentor_id}_bond_")]
+        return BondEventStatus.ALL_SEEN if len(seen) == MAX_BOND_RANK else BondEventStatus.LOCKED
+    return BondEventStatus.INVITING if bond_invite(event_id, episode_id, episode_ids) else BondEventStatus.LATER

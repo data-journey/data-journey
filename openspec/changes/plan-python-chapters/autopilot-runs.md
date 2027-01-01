@@ -34,3 +34,6 @@ Um script joga o episódio de verdade no Ren'Py, sem teclado nem pessoa. Ele pro
 - **2.6:** também sem janela. Só a pausa do café paga, 1 ponto. O E começa no 2.5 e passa sozinho para o 2.6. O D salva e carrega no chat e no desafio A.
 - **2.7 a 2.9:** também sem janela, os três episódios em sequência. Nenhuma escolha mudou os pontos; a Lia ganha os 2 fixos em todos. O E começa no 2.6 e passa sozinho para o 2.7. O D salva e carrega no chat e no desafio 2.8 A. A e B aceitam Lia 2 no 2.8 e Yara 2 no 2.9; C aceita só Lia 2. Os Bond Events foram liberados pelo piloto, e não por pontos ganhos desde o Cap. 0. Repetido depois das correções da revisão, com registro da música e da chuva em cada cena. Um sexto percurso, F, aceita Lia 2 só no 2.9 e vê a padaria no sábado, depois do gancho.
 - Não medido: teclado de verdade e duração com uma pessoa lendo.
+
+## 2027-01-01 · `tools/autopilot.py`
+O piloto virou ferramenta do repositório. Do 2.1 ao fim do conteúdo, 3 percursos (um por coluna de opções), 18 desafios resolvidos pelos blocos em cada um, todas as perguntas das rodas. Os 3 chegaram ao fim. Lia 2 toca no sábado às 6h10 e a mensagem "Segunda-feira eu desço" é a última cena. Não cobre salvar e carregar no meio nem voltar atrás: isso foi provado nos percursos C, D e E acima.

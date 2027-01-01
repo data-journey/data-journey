@@ -102,9 +102,12 @@ READ_CSV = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br="Cola dos bichinhos!\n`csv.reader(pets)`\nAqui o arquivo aberto se chama `file`!",
-            en="Pet cheat sheet!\n`csv.reader(pets)`\nHere the open file is called `file`!",
-            ja="ペットのカンペ！\n`csv.reader(pets)`\nここでは、開いたファイルの名前は `file`！",
+            pt_br=("Cola com buraco!\n`csv.___(file)`\nFalta quem lê! É `read` com um sufixo de gente que trabalha!"),
+            en=(
+                "Cheat sheet with gaps!\n`csv.___(file)`\n"
+                "The gap is whoever reads! It's `read` with the ending of a job!"
+            ),
+            ja=("穴あきカンペ！\n`csv.___(file)`\n穴に入るのは、読む係！`read` に、「〜する人」のおしりをつけて！"),
         ),
     },
     walkthrough=walkthrough(
@@ -178,7 +181,7 @@ READ_CSV = ChallengeLines(
 
 # Desafio 2.6 B -------------------------------------------------------------------------
 WHO_CAME_BACK = ChallengeLines(
-    title=line(pt_br="Quem ficou?", en="Who Stayed?", ja="残ったのは、だれ？"),
+    title=line(pt_br="Mais de um dia", en="More Than One Day", ja="1日より多く"),
     prompt=line(
         pt_br=(
             "O servidor manda o registro em texto. `days` diz em quantos dias a conta jogou.\n"
@@ -248,9 +251,18 @@ WHO_CAME_BACK = ChallengeLines(
         ),
         3: say(
             MENTOR_LIA,
-            pt_br='Cola da gatinha!\n`json.loads(letter)`\n`pet["age"] > 2`\nTroca carta, bicho, etiqueta e número!',
-            en='Kitten cheat sheet!\n`json.loads(letter)`\n`pet["age"] > 2`\nSwap letter, pet, label and number!',
-            ja='子ネコのカンペ！\n`json.loads(letter)`\n`pet["age"] > 2`\n手紙、ペット、ラベル、数字を変えて！',
+            pt_br=(
+                'Cola com buraco!\n`players = json.loads(___)`\n`if player["___"] > 1:`\n'
+                "Primeiro o texto dobrado, sem aspas! Depois a gaveta que conta os dias!"
+            ),
+            en=(
+                'Cheat sheet with gaps!\n`players = json.loads(___)`\n`if player["___"] > 1:`\n'
+                "First the folded text, no quotes! Then the drawer that counts the days!"
+            ),
+            ja=(
+                '穴あきカンペ！\n`players = json.loads(___)`\n`if player["___"] > 1:`\n'
+                "まず、たたまれた文字。引用符なし！次に、日数の引き出し！"
+            ),
         ),
     },
     walkthrough=walkthrough(
@@ -320,9 +332,9 @@ WHO_CAME_BACK = ChallengeLines(
             ja="リストが記録と合わない。質問は1つだけ。`days` は1より大きいか。",
         ),
         FEEDBACK_PASS_HIGH: line(
-            pt_br="Quem ficou. ...É uma pergunta melhor que a de ontem.",
-            en="Who stayed. ...That's a better question than yesterday's.",
-            ja="残った人。...きのうの質問より、いい質問。",
+            pt_br="A conta 7 passou. A de um dia só, não. Corte certo.",
+            en="Account 7 got through. The one-day one didn't. Right cut.",
+            ja="アカウント7は通った。1日だけのは通らない。正しい線引き。",
         ),
         FEEDBACK_PASS_B: line(
             pt_br="Abriu, olhou a gaveta, separou. O resto do JSON é isso de novo.",

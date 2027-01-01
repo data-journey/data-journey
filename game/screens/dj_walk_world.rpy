@@ -1,6 +1,6 @@
 ## Mapa andável, de manhã: a rua, a casa, a padaria e o estúdio.
 ## Uso no capítulo: `call dj_run_city_morning("<episódio que dá o dia>", "<label do café>")` antes do cartão de abertura.
-## Regras (colisão, portas, caminho) em engines/story/city_map.py. Spec: openspec/changes/add-city-map/proposal.md
+## Regras (colisão, portas, caminho) em engines/story/city_map.py. Spec: openspec/changes/archive/2026-12-31-add-city-map/proposal.md
 
 define DJ_WALK_CELL = (72, 104)
 ## Linha dos pés dentro do quadro da folha.

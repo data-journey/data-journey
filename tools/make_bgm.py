@@ -96,6 +96,7 @@ REST: MelodyBar = ()
 F_MAJ7, G_6 = (41, 57, 60, 64), (43, 59, 62, 64)
 E_MIN7, A_MIN7 = (40, 59, 62, 67), (45, 60, 64, 67)
 C_MAJ7, D_MIN7 = (36, 59, 64, 67), (38, 60, 65, 69)
+A_MIN = (45, 57, 60, 64)
 
 OFFICE_THEME: tuple[MelodyBar, ...] = (
     ((0, 69, 1), (1.5, 72, 0.5), (2, 76, 1.5)),
@@ -133,6 +134,18 @@ NIGHT_ANSWER: tuple[MelodyBar, ...] = (
     ((1.5, 74, 1), (3, 72, 1)),
     ((0.5, 69, 3),),
     REST,
+)
+INCIDENT_THEME: tuple[MelodyBar, ...] = (
+    ((0.5, 69, 0.5), (1.5, 72, 0.5), (2.5, 71, 1.5)),
+    ((0.5, 69, 0.5), (1.5, 74, 0.5), (2.5, 72, 1.5)),
+    ((0.5, 69, 0.5), (1.5, 72, 0.5), (2.5, 77, 1.5)),
+    ((1, 76, 2.5),),
+)
+INCIDENT_ANSWER: tuple[MelodyBar, ...] = (
+    ((2, 64, 1.5),),
+    ((2, 65, 1.5),),
+    ((1, 69, 0.5), (2, 72, 1.5)),
+    ((0.5, 71, 1), (2, 67, 1.5)),
 )
 
 TRACKS: dict[str, Track] = {
@@ -192,6 +205,24 @@ TRACKS: dict[str, Track] = {
         kick_beats=(),
         hat_beats=(),
         peak=0.5,
+    ),
+    # Incidente da sexta: pulso de relógio em tom menor, tenso e baixo, sem virar perigo.
+    "friday_incident": Track(
+        bpm=92,
+        chords=(A_MIN, D_MIN7, F_MAJ7, E_MIN7),
+        melody=(
+            *INCIDENT_THEME,
+            *FOUR_BARS_OF_REST,
+            *INCIDENT_ANSWER,
+            *INCIDENT_THEME,
+            *FOUR_BARS_OF_REST,
+            *INCIDENT_ANSWER,
+        ),
+        comp_beats=((0, 3.2),),
+        bass_beats=((0, 0, 0.4), (1, 0, 0.4), (2, 0, 0.4), (3, 0, 0.4)),
+        kick_beats=(0,),
+        hat_beats=(0.5, 1.5, 2.5, 3.5),
+        peak=0.6,
     ),
 }
 

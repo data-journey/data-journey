@@ -24,9 +24,10 @@ init -1 python:
 
     def dj_close_chat():
         global dj_chat_channel, dj_chat_messages
+        ## Primeiro esconde: ao sair, a tela pode se redesenhar e ainda precisa saber qual é o canal.
+        renpy.hide_screen("dj_chat")
         dj_chat_channel = ""
         dj_chat_messages = []
-        renpy.hide_screen("dj_chat")
 
     def dj_post_message(member_id, text):
         global dj_chat_messages
@@ -74,7 +75,7 @@ define DJ_CHAT_MEMBERS = {
         ChatMember("yara", _("Yara"), DJ_PINK, "images/avatars/avatar_yara.png"),
         ChatMember("dora", _("Dora"), DJ_IDE_KEYWORD, "images/avatars/avatar_dora.png"),
         ChatMember("iris", _("Íris"), DJ_IDE_NUMBER, "images/avatars/avatar_iris.png"),
-        ChatMember("zeca", "ZecaPudim", DJ_CYAN),
+        ChatMember("zeca", "ZecaPudim", DJ_LIGHT_TEXT, "images/avatars/avatar_zeca.png"),
         ChatMember("gamer", _("Jogador"), DJ_SOFT_ON_DARK),
         ChatMember("alert_bot", _("Alerta"), DJ_FAIL),
         ChatMember("building", _("Prédio"), DJ_SOFT_ON_DARK),
@@ -146,3 +147,4 @@ screen dj_chat():
                         null height 8
                         for row in chat_rows(dj_chat_messages):
                             use dj_chat_message(row)
+                        null height 12

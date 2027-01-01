@@ -13,6 +13,7 @@
 
 - narrator "Quarta, nove da manhã. Dormi três horas. Foram as três horas mais produtivas da minha vida."
 - narrator "Tenho uma teoria. Ela é tão boa que eu escrevi antes que fugisse. O papel mais perto era eu."
+- narrator "No elevador, ainda mandei um pedido pra Íris: 'Bom dia! Quem é novo?'. Curto, pra caber na pressa."
 - narrator "A Yara olha pra minha cara. Depois pro meu braço. Depois pro café que eu estou segurando com a outra mão, com muito cuidado."
 - yara (neutral) "O que você tem na mão?"
 
@@ -33,7 +34,8 @@
 - mc "Três da manhã aqui. Que horas são em Tuvalu?"
 - narrator "Ninguém responde. Eu sabia que ninguém ia responder. Ensaiei a pausa no ônibus."
 - mc "Seis da tarde! Seis da tarde, Yara! Eles saem do trabalho e vão direto pro Abismo!"
-- lia (excited) "O chat do Zeca! É o povo da ilha chegando em casa!"
+- mc "O Zeca escreveu de madrugada! A praça dele enche às três!"
+- lia (excited) "É o povo da ilha chegando em casa!"
 - yara (neutral) "Ninguém de lá jogou."
 - mc "Ninguém jogou o evento. Mas entrou! Eles entram pra... passear. Depois do expediente."
 - yara (explaining) "Dá pra testar. Você precisa da hora de lá a partir da hora daqui."
@@ -94,10 +96,10 @@
 - narrator "Olho pra Yara. Ela está quase sorrindo. Eu vou lembrar desse 'quase'."
 - yara (neutral) "Faz com as outras."
 - mc "Que outras?"
-- yara "As 611 sem nível. Elas também têm país."
+- yara "As 611 [CH02_MISSING_NAMES[ch02_missing_name]!t]. Elas também têm país."
 - mc "Mas a teoria é da ilha."
 - yara "Então não vai doer."
-- narrator "Abro o arquivo das 611. Cada uma tem a data em que foi criada. Tento pegar a hora, e o Python me devolve a data inteira, como quem devolve um prato que eu não pedi."
+- narrator "Abro o arquivo das 611. Cada uma tem a data em que foi criada. Tento pegar a hora, e o Python me devolve a data inteira."
 - yara (explaining) "Isso é texto. Ainda não é data."
 
 **→ Guia Mangá: `dates`**
@@ -181,8 +183,8 @@
 
 1. **"Quem trabalha às três da manhã?"**
    - lia (grin) "Eu!"
-   - yara (neutral) "Você trabalha às três porque dorme às nove da manhã."
-   - lia "Trabalho!"
+   - yara (neutral) "Às três você joga."
+   - lia "Com muita dedicação!"
 2. **"O que mais acontece às três da manhã?"**
    - yara (explaining) "Aqui? Manutenção. Backup. Nada que crie conta."
    - narrator "Ela para de escrever no meio da palavra 'nada'. Depois termina."
@@ -225,37 +227,37 @@
 
 - narrator "Duas e meia da tarde. A Yara está parada na frente dos servidores, com o bloquinho aberto na página nova."
 - yara (neutral) "Elas chegaram de madrugada. Alguma voltou no dia seguinte?"
-- mc "A Íris deve saber."
-- yara "O banco da Íris guarda quem elas são. Não guarda quando elas vêm."
-- mc "E quem guarda?"
-- narrator "Ela encosta dois dedos na porta do rack. Lá dentro, uma luzinha verde pisca sem parar, como se estivesse anotando a conversa."
+- mc "Pedi a lista pra Íris hoje cedo."
+- yara "Então pergunta pro servidor também. Duas fontes."
+- mc "Pro servidor? Ele responde?"
+- narrator "Ela encosta dois dedos na porta do rack. Lá dentro, uma luzinha verde pisca sem parar."
 - yara (explaining) "O servidor do jogo. Ele anota todo mundo que entra."
 - mc "Tipo um porteiro?"
 - yara (smug) "Um porteiro que nunca resumiu nada na vida."
 - narrator "Olho pra minha mão. Ainda dá pra ler 'Tuvalu'."
-- narrator "Eu tinha uma teoria na mão. Literalmente. Ficou lá até quinta."
+- narrator "Esfreguei mais três vezes. A teoria só saiu na quinta."
 
 ### Tempo livre · Terraço, com a Lia
 
 **Cenário:** `pixelneko_rooftop`
 
 - lia (explaining) "Tirar tinta da mão é fácil! Você precisa de guardanapo e fé!"
-- narrator "Ela molha o guardanapo no café, pega a minha mão e esfrega como quem lustra uma lâmpada mágica."
+- narrator "Ela molha o guardanapo no café, pega a minha mão e esfrega até sair espuma de café."
 - mc "Tá saindo?"
 - lia (neutral) "Tá espalhando. Mas com fé."
 - narrator "Ela para no 'seis da tarde', bem no meio da palma. Passa em volta. Não esfrega em cima."
 - mc "Faltou ali."
 - lia (grin) "Essa parte tava certa! Lá eram seis da tarde mesmo!"
-- narrator "Vou andar o resto do dia com um horário tatuado na mão. Foi a única coisa que sobreviveu."
+- narrator "Vou andar o resto do dia com um horário tatuado na mão."
 
 ### Tempo livre · Sala de servidores, com a Yara
 
 **Cenário:** `pixelneko_server_room`
 
-- narrator "Atrás do último rack tem uma parede que eu nunca tinha visto. São onze relógios. Cada um com uma etiqueta: Tóquio, Lima, Helsinque."
+- narrator "Atrás do último rack tem uma parede que eu nunca tinha visto. São três relógios. Dois têm etiqueta: Tóquio e Lima."
 - mc "Você pendurou isso hoje?"
 - yara (neutral) "Estavam aqui. Da época em que alguém achou que ia ficar bonito."
-- narrator "Comparo com o celular. Tóquio está atrasado. Lima parou. Helsinque anda pra trás."
+- narrator "Comparo com o celular. Tóquio parou. Lima anda pra trás."
 - mc "Algum tá certo?"
 - yara (smug) "Um."
 - mc "Qual?"

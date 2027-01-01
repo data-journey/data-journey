@@ -13,6 +13,7 @@ COLOR_TOKEN_PATTERN = re.compile(r'^define (DJ_\w+) = "#([0-9A-Fa-f]{6})"', re.M
 
 MIN_CONTRAST_TEXT = 4.5
 MIN_CONTRAST_LARGE_TEXT = 3.0
+MIN_CONTRAST_EDGE = 3.0
 
 ON_DARK_ACCENTS = (
     "DJ_LIGHT_TEXT",
@@ -27,6 +28,8 @@ ON_DARK_ACCENTS = (
 
 # Tema One Dark do NekoCode: texto e cores de sintaxe
 IDE_TEXTS = ("DJ_IDE_TEXT", "DJ_IDE_SOFT", "DJ_IDE_MUTED", "DJ_IDE_ACCENT", "DJ_IDE_WARNING", "DJ_IDE_ERROR")
+# Contorno de campo e de botão: a WCAG pede 3:1 contra o fundo em volta
+EDGE_PAIRS = {"DJ_IDE_BG": ("DJ_IDE_MUTED", "DJ_IDE_ACCENT"), "DJ_IDE_PANEL": ("DJ_IDE_MUTED", "DJ_IDE_ACCENT")}
 IDE_SYNTAX = ("DJ_IDE_KEYWORD", "DJ_IDE_STRING", "DJ_IDE_FUNCTION", "DJ_IDE_NUMBER")
 
 # fundo -> textos usados sobre ele
@@ -39,7 +42,8 @@ TEXT_PAIRS = {
     "DJ_CYAN_PALE": ("DJ_INK", "DJ_CYAN_DEEP", "DJ_PINK_DEEP"),
     "DJ_CYAN_DEEP": ("DJ_PAPER",),
     # Modo IDE Escuro
-    "DJ_DARK_BG": ON_DARK_ACCENTS,
+    # As duas cores do NekoCode pintam nomes no NekoSlack
+    "DJ_DARK_BG": (*ON_DARK_ACCENTS, "DJ_IDE_KEYWORD", "DJ_IDE_NUMBER"),
     "DJ_DARK_SURFACE": ON_DARK_ACCENTS,
     "DJ_INK": (*ON_DARK_ACCENTS, "DJ_PAPER"),
     "DJ_DARK_ELEVATED": ("DJ_LIGHT_TEXT", "DJ_SOFT_ON_DARK", "DJ_MUTED_ON_DARK", "DJ_CYAN", "DJ_PINK", "DJ_GOLD"),
@@ -104,6 +108,9 @@ class TestTextContrast(unittest.TestCase):
 
     def test_running_text_is_aa(self):
         self._assert_pairs(TEXT_PAIRS, MIN_CONTRAST_TEXT)
+
+    def test_edges_are_visible(self):
+        self._assert_pairs(EDGE_PAIRS, MIN_CONTRAST_EDGE)
 
     def test_large_bold_text_is_aa(self):
         self._assert_pairs(LARGE_BOLD_TEXT_PAIRS, MIN_CONTRAST_LARGE_TEXT)

@@ -158,9 +158,18 @@ def _check_change(change_dir, archived, repo_root, errors):
         errors += [f"{name}/{GATE_FILE}: {problem}" for problem in gate_problems(read_text(gate_path), closing, exists)]
 
 
+def finished_change_warning(change_dir, repo_root):
+    """Lista com o aviso de mudança ativa sem tarefa aberta (ela já pode ir para `archive/`), ou vazia."""
+    tasks_path = change_dir / TASKS_FILE
+    tasks = parse_tasks(read_text(tasks_path)) if tasks_path.is_file() else []
+    if not tasks or any(not done for _, done, _ in tasks):
+        return []
+    return [f"{relative(change_dir, repo_root)}: sem tarefa aberta, mova para {CHANGES_DIR}/{ARCHIVE_DIR_NAME}/"]
+
+
 def check(repo_root):
     """Valida todas as mudanças ativas e arquivadas do OpenSpec."""
-    errors = []
+    errors, warnings = [], []
     changes_root = Path(repo_root) / CHANGES_DIR
     for change_dir in sorted(path for path in changes_root.iterdir() if path.is_dir()):
         if change_dir.name == ARCHIVE_DIR_NAME:
@@ -168,7 +177,8 @@ def check(repo_root):
                 _check_change(archived_dir, True, repo_root, errors)
             continue
         _check_change(change_dir, False, repo_root, errors)
-    return CheckResult(errors, [])
+        warnings += finished_change_warning(change_dir, repo_root)
+    return CheckResult(errors, warnings)
 
 
 def main(arguments=None):

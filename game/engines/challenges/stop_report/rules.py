@@ -18,15 +18,19 @@ CASE_MATCH = "match"
 CASE_MISSING = "missing"
 
 
-def _case(case_id: str, total: int, expected: int) -> FileCase:
-    answer = f"published: {total}" if total == expected else STOPPED
-    return FileCase(case_id, (f"total = {total}", f"expected = {expected}"), answer)
+EXPECTED_TOTAL = "4812"
+TOTAL_BY_CASE: dict[str, str] = {CASE_TOO_MANY: "5152", CASE_MATCH: "4812", CASE_MISSING: "4800"}
+
+
+def _case(case_id: str, total: str) -> FileCase:
+    answer = f"published: {total}" if total == EXPECTED_TOTAL else STOPPED
+    return FileCase(case_id, (f"total = {total}", f"expected = {EXPECTED_TOTAL}"), answer)
 
 
 CASES: tuple[FileCase, ...] = (
-    _case(CASE_TOO_MANY, 5152, 4812),
-    _case(CASE_MATCH, 4812, 4812),
-    _case(CASE_MISSING, 4800, 4812),
+    _case(CASE_TOO_MANY, TOTAL_BY_CASE[CASE_TOO_MANY]),
+    _case(CASE_MATCH, TOTAL_BY_CASE[CASE_MATCH]),
+    _case(CASE_MISSING, TOTAL_BY_CASE[CASE_MISSING]),
 )
 
 BLOCK_LOOSE_ERROR = "loose_error"
@@ -66,10 +70,16 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
 }
 
 
+def has_published(row: OutputRow) -> bool:
+    """The total of this test went out, even if the program stopped afterwards."""
+    return TOTAL_BY_CASE[row.case_id] in row.actual
+
+
 def reward_stop(row: OutputRow) -> OutputRow:
     """A wrong total is right when the program stops by itself and says why."""
     has_message = row.error is not None and MESSAGE_SEPARATOR in row.error.detail
-    return reward_expected_error(row, ErrorKind.RAISED, STOPPED) if has_message and row.expected == STOPPED else row
+    is_right_stop = has_message and row.expected == STOPPED and not has_published(row)
+    return reward_expected_error(row, ErrorKind.RAISED, STOPPED) if is_right_stop else row
 
 
 def diagnose(rows: list[OutputRow], piece: str) -> str | None:
@@ -77,10 +87,12 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     if all(row.status == STATUS_PASS for row in rows):
         return None
     error = python_error(rows)
+    published_first = any(row.error is not None and has_published(row) for row in rows)
     code = code_only(piece).strip()
     raises_text = code.startswith("raise") and "ValueError" not in code
     checks = (
         (is_blank(piece), ERR_BLANK),
+        (published_first, ERR_STILL_PUBLISHED),
         (error is not None and error.kind is ErrorKind.RAISED, ERR_NO_MESSAGE),
         (error is not None and error.kind is ErrorKind.TYPE and raises_text, ERR_RAISED_TEXT),
         (error is not None, ERR_PYTHON),

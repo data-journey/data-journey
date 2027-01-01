@@ -2,7 +2,7 @@
 
 **Situação:** versão 1, escrita pelo agente a partir do resumo aprovado em `ch01.md`; o criador ainda não leu.
 **Pontos:** nada aqui paga pontos.
-**Limite:** ela não conta que o trecho era colado. Isso só sai em 2.7.
+**Limite:** ela não conta que o trecho era colado. Isso só sai em 2.7. Quem vê a cena depois do 2.7 ouve a variante: ela já contou do fórum, e o segredo passa a ser "a carta era pra outra pessoa".
 
 ---
 
@@ -45,6 +45,7 @@
 - mc "Eu tô aqui."
 - lia (neutral) "...É. Tem um primeiro teste pra tudo."
 - mc "Aquele relatório que eu consertei no Open House. De onde ele veio?"
+  - *se a história já passou do 2.7:* mc "Você me contou do fórum. Não contou o dia seguinte."
 - narrator "Ela para de mastigar. Olha a minha fatia."
 - lia (neutral) "Quantas azeitonas você tem?"
 - narrator "Quatro. Ponho a primeira na frente dela."
@@ -54,15 +55,22 @@
 - narrator "Terceira."
 - lia (neutral) "E aí rodou."
 - mc "Rodou como?"
+- *se a história já passou do 2.7:*
+  - lia (explaining) "A Yara ia ler às nove. Eu cheguei às sete e meia! Eu nunca cheguei às sete e meia!"
+  - lia (panic) "Ela leu sentada! Inteiro! Eu contei os azulejos daqui! São noventa e dois!"
+  - lia (neutral) "E aí ela levantou."
+  - mc "E disse o quê?"
 - narrator "Ela pega a última azeitona do meu prato e estende pra mim, como se fosse dela."
 - lia (grin) "Foi UMA noite! Uma! Tem gente que faz coisa pior numa noite, tem gente que corta a própria franja!"
 - narrator "Eu não pego a azeitona. Ela fica com a mão no ar."
 - lia (neutral) "No dia seguinte a Yara leu e falou 'funciona'. Eu agradeci."
-- lia (neutral) "Ela falou 'funciona'. Da Yara isso é tipo carta de amor. E eu fiquei achando que a carta era pra outra pessoa, sabe?"
+  - *se a história já passou do 2.7:* lia (neutral) "'Funciona.' Eu agradeci."
+- lia (neutral) "Da Yara, 'funciona' é tipo carta de amor. E eu fiquei achando que a carta era pra outra pessoa, sabe?"
 - lia (grin) "Essa é a parte engraçada!"
 - narrator "Ela ri. A geladeira ri junto, um pouco, e para.{w=0.5} Aí é só ela."
 - narrator "Empurro a azeitona de volta pro lado dela da mesa."
-- narrator "Ela mexe no gato descolado do notebook. Abre a boca.{w=0.5} Fecha."
+- narrator "Ela mexe no gato descolado do notebook. Começa uma palavra.{w=0.5} Desiste."
+  - *se a história já passou do 2.7:* narrator "Ela passa a unha na marca que o gato deixou no notebook. Começa uma palavra.{w=0.5} Desiste."
 - lia (excited) "Mas e franja, hein? Você teria coragem de cortar a sua?"
 
 ### RESPONDER
@@ -79,6 +87,7 @@
   - mc "Tá bom. Ela espera."
 
 - narrator "O que falta contar fica no meio da mesa, junto da pizza. Nenhum de nós dois esbarra nele."
+  - *se a história já passou do 2.7:* narrator "A carta fica no meio da mesa, junto da pizza. Nenhum de nós dois abre."
 - mc "Daquele código eu já cuidei. Então me ensina um que seja teu."
 - narrator "Ela me olha como se eu tivesse pedido o copo dela emprestado. O preferido."
 - lia (neutral) "...Tá. Mas a pizza esquenta, que esse vai demorar."

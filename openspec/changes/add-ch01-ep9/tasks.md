@@ -10,6 +10,6 @@
 
 ## 3. Prova
 - [x] 3.1 Jogado por piloto automático (2026-12-30): 5 percursos, salvar e carregar no chat, voltar atrás numa escolha, e o Bond Event da Yara aceito
-- [ ] 3.2 Criador joga "Protótipos > Episódio 1.9 inteiro" e aprova (dono: criador)
+- [ ] 3.2 Criador joga o episódio 1.9 em "Novo Jogo" e aprova (dono: criador)
 - [ ] 3.3 Tempo do episódio entre 15 e 25 minutos, medido com uma pessoa lendo (dono: criador)
 - [ ] 3.4 Criador lê e ajusta `openspec/specs/story-script/dialogue/bond-yara-1.md` (dono: criador)

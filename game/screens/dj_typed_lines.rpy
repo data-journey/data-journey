@@ -92,7 +92,7 @@ screen dj_typed_lines(session, active_lang):
                             xminimum DJ_FIELD_MIN_WIDTH
                             yalign 0.5
                             padding (8, 2)
-                            background dj_bordered_box(DJ_IDE_PANEL, DJ_IDE_ACCENT if is_active else DJ_IDE_BORDER, border=2)
+                            background dj_bordered_box(DJ_IDE_PANEL, DJ_IDE_ACCENT if is_active else DJ_IDE_MUTED, border=2)
                             hover_background dj_bordered_box(DJ_IDE_HOVER, DJ_IDE_ACCENT, border=2)
                             alt describe_typed_line(line)
                             action DJInvoke(dj_focus_field, session, line.line_id)
@@ -106,6 +106,8 @@ screen dj_typed_lines(session, active_lang):
                                 color DJ_IDE_TEXT
                                 caret Solid(DJ_IDE_ACCENT, xysize=(DJ_FIELD_CARET_WIDTH, metrics.code_size))
                         text dj_code_markup(line.suffix) font DJ_CODE_FONT size metrics.code_size color DJ_IDE_TEXT yalign 0.5
+                        if len(line.piece) >= MAX_PIECE_CHARS:
+                            text _("  Limite de [MAX_PIECE_CHARS] letras") font gui.name_text_font size 18 color DJ_IDE_WARNING yalign 0.5
                     if line.can_indent:
                         null width 12
                         use dj_indent_buttons(session, line)

@@ -22,6 +22,8 @@ label lia_bond_1_invite:
             return False
 
 label lia_bond_1:
+    $ renpy.dynamic("lia_told_forum")
+    $ lia_told_forum = has_reached("ch02_ep7", dj_episode_id, EPISODES)
     scene bg pixelneko_break_room_dim with dissolve
     $ dj_play_bgm(DJ_BGM_NIGHT)
     "A copa está com as luzes apagadas. Quem ilumina é a geladeira aberta."
@@ -50,32 +52,52 @@ label lia_bond_1:
     mc "Eu tô aqui."
     show lia neutral
     lia "...É. Tem um primeiro teste pra tudo."
-    mc "Aquele relatório que eu consertei no Open House. De onde ele veio?"
+    if lia_told_forum:
+        mc "Você me contou do fórum. Não contou o dia seguinte."
+    else:
+        mc "Aquele relatório que eu consertei no Open House. De onde ele veio?"
     "Ela para de mastigar. Olha a minha fatia."
     lia "Quantas azeitonas você tem?"
     "Quatro. Ponho a primeira na frente dela."
-    show lia explaining
-    lia "Era noite de entrega. Tava tudo pronto, menos a parte que fazia funcionar."
-    "Segunda azeitona."
-    show lia panic
-    lia "Faltavam quarenta minutos! Nada rodava! Eu já tava conversando com a cafeteira, e ela me dando razão!"
-    "Terceira."
-    show lia neutral
-    lia "E aí rodou."
-    mc "Rodou como?"
+    if lia_told_forum:
+        show lia explaining
+        lia "A Yara ia ler às nove. Eu cheguei às sete e meia! Eu nunca cheguei às sete e meia!"
+        "Segunda azeitona."
+        show lia panic
+        lia "Ela leu sentada! Inteiro! Eu contei os azulejos daqui! São noventa e dois!"
+        "Terceira."
+        show lia neutral
+        lia "E aí ela levantou."
+        mc "E disse o quê?"
+    else:
+        show lia explaining
+        lia "Era noite de entrega. Tava tudo pronto, menos a parte que fazia funcionar."
+        "Segunda azeitona."
+        show lia panic
+        lia "Faltavam quarenta minutos! Nada rodava! Eu já tava conversando com a cafeteira, e ela me dando razão!"
+        "Terceira."
+        show lia neutral
+        lia "E aí rodou."
+        mc "Rodou como?"
     "Ela pega a última azeitona do meu prato e estende pra mim, como se fosse dela."
     show lia grin
     lia "Foi UMA noite! Uma! Tem gente que faz coisa pior numa noite, tem gente que corta a própria franja!"
     "Eu não pego a azeitona. Ela fica com a mão no ar."
     show lia neutral
-    lia "No dia seguinte a Yara leu e falou 'funciona'. Eu agradeci."
-    lia "Ela falou 'funciona'. Da Yara isso é tipo carta de amor. E eu fiquei achando que a carta era pra outra pessoa, sabe?"
+    if lia_told_forum:
+        lia "'Funciona.' Eu agradeci."
+    else:
+        lia "No dia seguinte a Yara leu e falou 'funciona'. Eu agradeci."
+    lia "Da Yara, 'funciona' é tipo carta de amor. E eu fiquei achando que a carta era pra outra pessoa, sabe?"
     show lia grin
     lia "Essa é a parte engraçada!"
     "Ela ri. A geladeira ri junto, um pouco, e para.{w=0.5} Aí é só ela."
     "Empurro a azeitona de volta pro lado dela da mesa."
     show lia neutral
-    "Ela mexe no gato descolado do notebook. Abre a boca.{w=0.5} Fecha."
+    if lia_told_forum:
+        "Ela passa a unha na marca que o gato deixou no notebook. Começa uma palavra.{w=0.5} Desiste."
+    else:
+        "Ela mexe no gato descolado do notebook. Começa uma palavra.{w=0.5} Desiste."
     show lia excited
     lia "Mas e franja, hein? Você teria coragem de cortar a sua?"
 
@@ -96,7 +118,10 @@ label lia_bond_1:
             mc "Tá bom. Ela espera."
 
     show lia neutral
-    "O que falta contar fica no meio da mesa, junto da pizza. Nenhum de nós dois esbarra nele."
+    if lia_told_forum:
+        "A carta fica no meio da mesa, junto da pizza. Nenhum de nós dois abre."
+    else:
+        "O que falta contar fica no meio da mesa, junto da pizza. Nenhum de nós dois esbarra nele."
     mc "Daquele código eu já cuidei. Então me ensina um que seja teu."
     "Ela me olha como se eu tivesse pedido o copo dela emprestado. O preferido."
     lia "...Tá. Mas a pizza esquenta, que esse vai demorar."

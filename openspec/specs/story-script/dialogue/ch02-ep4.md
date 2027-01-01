@@ -11,9 +11,9 @@
 
 **Cenário:** `pixelneko_corridor`
 
-- narrator "Terça, três da tarde. Tem um mapa-múndi de papel no chão do corredor, embaixo do pôster do jogo."
+- narrator "Terça, três da tarde. Tem um mapa-múndi de papel no chão do corredor."
 - narrator "É meu. Quer dizer, é da sala de reunião. Eu peguei emprestado da parede."
-- narrator "A Íris mandou dois arquivos. O que eu pedi, com o pessoal do ranking. E outro, 'para conferência', com o país de todas as contas do jogo."
+- narrator "A Íris mandou dois arquivos. O que eu pedi, com o pessoal do ranking. E outro, 'para conferência', com o país de todas as contas que entraram na semana."
 - mc "{i}(Ela disse pra contar antes. Ela disse fora de numeração. Eu vou contar.){/i}"
 - lia (excited) "Trouxe os jogadores!"
 - narrator "É um pacote de café em grão. Meio quilo. Ela já está rasgando com os dentes."
@@ -45,7 +45,7 @@
 - tela `Mexico: 5300`
 - mc "Tudo normal. Os grandes são grandes. O próximo deve ser..."
 - tela `Tuvalu: 4100`
-- narrator "Leio de novo. Aproximo o rosto da tela, como se o problema fosse a distância."
+- narrator "Aproximo o rosto da tela, como se o problema fosse a distância."
 - mc "Onde fica Tuvalu?"
 - narrator "A Lia percorre o Pacífico com o nariz quase no papel. Para. Aponta um pontinho menor que a unha dela."
 - lia (neutral) "Aqui. Acho. Ou é migalha."
@@ -53,7 +53,7 @@
 - mc "Dez mil moradores. E 4.100 jogam o nosso jogo."
 - lia (panic) "São quarenta e um grãos! Num lugar que não cabe UM!"
 - narrator "Ela tenta. O primeiro grão cobre o país. O segundo cobre o mar em volta. No sexto ela desiste do chão e começa a empilhar."
-- narrator "Uma torre de café no meio do Pacífico. Treme quando alguém respira. Ninguém respira."
+- narrator "Uma torre de café no meio do Pacífico. Ninguém respira."
 - mc "Lia. É a maior guilda da história."
 - mc "Quase metade do país! Imagina o porteiro jogando. O prefeito. O prefeito tem uma SSR!"
 - lia (excited) "O avião pousa e todo mundo desce fazendo a dancinha da Luna!"
@@ -155,7 +155,7 @@
    - lia "Esse aqui gosta."
 2. **"Tá. Ninguém gosta de um jogo sem apertar nada."**
    - yara (neutral) "Não."
-   - narrator "Ela diz isso baixo. É o 'não' mais gentil que eu já ouvi dela."
+   - narrator "Ela diz isso baixo. E não corrige o resto."
 3. **"E se eles jogam escondido?"**
    - yara "De quem?"
    - narrator "Olho pra ilha. São dez mil pessoas. Todo mundo ali é primo de alguém. Não tem onde esconder."
@@ -224,7 +224,7 @@
 2. **"Pregar no vidro do corredor."**
    - yara (neutral) "Por quê?"
    - mc "Pra ilha não achar que a culpa foi dela."
-   - narrator "Ela tira um rolo de fita do bolso e alinha o canto de cima. Não comenta."
+   - narrator "Ela tira um rolo de fita do bolso e alinha o canto de cima."
 3. **"Dar para a Lia."**
    - lia (excited) "Sério?! Vou embrulhar meu sanduíche no Pacífico!"
    - mc "Lia."

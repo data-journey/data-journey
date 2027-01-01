@@ -13,9 +13,9 @@ init python:
     from engines.core.mentor_panel import PANEL_TONE_ERROR, PANEL_TONE_HINT, PANEL_TONE_PASS, PANEL_TONE_STALE
     from engines.core.mentors import MENTOR_YARA, SCAFFOLD_HINT_TIER
 
-    from engines.registry import FILE_DONE, FILE_OPEN, FILE_UPCOMING, list_project_files
+    from engines.registry import FILE_BESIDE, FILE_DONE, FILE_OPEN, FILE_UPCOMING, list_project_files
 
-    DJ_CODE_COLORS = CodeColors(keyword=DJ_IDE_KEYWORD, string=DJ_IDE_STRING, function=DJ_IDE_FUNCTION, number=DJ_IDE_NUMBER)
+    DJ_CODE_COLORS = CodeColors(keyword=DJ_IDE_KEYWORD, string=DJ_IDE_STRING, function=DJ_IDE_FUNCTION, number=DJ_IDE_NUMBER, comment=DJ_IDE_MUTED)
     DJ_ROW_ANIM_STAGGER = 0.05
     DJ_TRACE_ANIM_STAGGER = 0.12
 
@@ -51,6 +51,7 @@ init python:
         FILE_DONE: ("✓", DJ_IDE_SUCCESS),
         FILE_OPEN: ("●", DJ_IDE_TEXT),
         FILE_UPCOMING: ("", DJ_IDE_MUTED),
+        FILE_BESIDE: ("", DJ_IDE_MUTED),
     }
     DJ_MENTOR_TONE_COLORS = {
         PANEL_TONE_ERROR: DJ_IDE_ERROR,

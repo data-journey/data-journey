@@ -110,7 +110,7 @@ CODE_LINE_COUNT_FIX = 13
 MAX_CODE_LINE_CHARS = 44
 MAX_TITLE_CHARS = 28
 S_RANK_FAILED_TESTS_LIMIT = 5
-CODE_COLORS = CodeColors(keyword="#keyword", string="#string", function="#function", number="#number")
+CODE_COLORS = CodeColors("#keyword", "#string", "#function", "#number", "#comment")
 MONO_FONT = "mono.ttf"
 ALL_LANGUAGES = (LANG_PT_BR, LANG_EN, LANG_JA)
 FULL_BACKPACK_ITEM_COUNT = 5
@@ -163,10 +163,14 @@ class TestCodeDisplay(unittest.TestCase):
         self.assertIn("{color=#keyword}in{/color} (", highlight_code_line('rarity in ("R", "SR")', CODE_COLORS))
         self.assertIn("{color=#keyword}if{/color}(", highlight_code_line("if(items)", CODE_COLORS))
 
-    def test_a_comment_is_not_painted_as_code(self):
+    def test_a_comment_has_one_color(self):
         note = "# local_time.py: def local_hour(hour): return 1"
-        self.assertEqual(highlight_code_line(note, CODE_COLORS), note)
+        self.assertEqual(highlight_code_line(note, CODE_COLORS), f"{{color=#comment}}{note}{{/color}}")
         self.assertEqual(highlight_code_line('"#1"', CODE_COLORS), '{color=#string}"#1"{/color}')
+
+    def test_single_quotes_keep_the_json_in_one_color(self):
+        source = """text = '[{"id": 7}]'"""
+        self.assertIn("""{color=#string}'[[{{"id": 7}]'{/color}""", highlight_code_line(source, CODE_COLORS))
 
     def test_import_and_with_lines_paint_their_keywords(self):
         for source, keywords in (("from a import b", ("from", "import")), ('with open("a") as file:', ("with", "as"))):

@@ -195,9 +195,9 @@ RECAPS = {
             ja="島の説は消えた。11か国のアカウントが、こちらの午前3時台に作られていた。",
         ),
         wants=line(
-            pt_br="Saber se alguém voltou no dia seguinte. A Íris diz um número; o servidor, outro. Qual errou?",
-            en="Find out if anyone came back the next day. Íris says one number, the server another. Who's wrong?",
-            ja="次の日も来た人はいるのか。イリスとサーバーの数字が違う。間違いはどっち？",
+            pt_br="Saber se alguém voltou no dia seguinte.",
+            en="Find out if anyone came back the next day.",
+            ja="次の日も来た人がいるのか、知りたい。",
         ),
     ),
     "ch02_ep7": Recap(
@@ -214,9 +214,9 @@ RECAPS = {
     ),
     "ch02_ep8": Recap(
         happened=line(
-            pt_br="O script era da Lia. Ela prometeu outro para amanhã às nove, e ele disse: a gente.",
-            en="The script was Lia's. She promised a new one by nine tomorrow, and he said: we will.",
-            ja="スクリプトはリアのものだった。「明日の9時」と約束したリアに、彼は「2人で」と言った。",
+            pt_br="O script era da Lia. Ela prometeu outro para amanhã às nove, e eu disse: a gente.",
+            en="The script was Lia's. She promised a new one by nine tomorrow, and I said: we will.",
+            ja="スクリプトはリアのものだった。「明日の9時」と約束したリアに、僕は「2人で」と言った。",
         ),
         wants=line(
             pt_br="Terminar antes das nove da manhã. E descobrir quem chamou o elevador às onze da noite.",

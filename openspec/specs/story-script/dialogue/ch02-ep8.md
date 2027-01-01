@@ -22,14 +22,14 @@
 - narrator "Ela abre a caixa em cima do teclado. Morde antes de eu achar os guardanapos."
 - lia (panic) "Ai! Ai, ai, ai!"
 - mc "Queimou?"
-- narrator "Ela faz que sim, com os olhos cheios d'água. Não é de dor."
+- narrator "Ela faz que não, com os olhos cheios d'água. Dá outra mordida."
 - lia (blush) "Tá quente."
 - lia "Pizza quente às onze da noite! Eu nem sei programar nessas condições!"
 - narrator "A gente come em pé. Lá embaixo, o prédio vai apagando andar por andar."
 - narrator "Aí apaga o nosso."
 - *imagem:* `lights_out`
 - lia "É o sensor! Se ninguém se mexe por dez minutos, ele acha que a gente morreu!"
-- narrator "Levanto um braço. Abano. A luz volta, desconfiada."
+- narrator "Levanto um braço. Abano. A luz volta."
 - lia (grin) "A gente reveza! Um digita, o outro acena pro teto!"
 - narrator "Dez minutos depois, é a minha vez. A Lia exige originalidade."
 
@@ -70,8 +70,8 @@
   - lia (grin) "Tem que pôr! Se for pra ser igual, usa a mãe!"
 - **"Pra que chamar o `super()`?"** (abre `alone`)
   - lia (explaining) "É ligar pra mãe antes de sair de casa! 'Mãe, já pôs meu nome? E a data?'"
-  - mc "E se eu pular a ligação, como eu pulo tutorial?"
-  - lia (neutral) "Sai com o bolso cheio de motivo e sem documento."
+  - mc "E se eu pular a ligação?"
+  - lia (neutral) "Aí ela chega na festa sem nome e sem dias. Só com o motivo, parada na porta."
 - **"Por que a filha não arruma tudo sozinha?"** (`alone`, só depois de aberta)
   - lia (explaining) "Porque a mãe já sabe! E se um dia ela mudar o jeito, muda num lugar só!"
   - mc "Sem cópia."
@@ -114,7 +114,7 @@
    - narrator "Olho pra porta. Olho embaixo da mesa. Não tem Yara em lugar nenhum."
    - yara (chat) "Come."
 2. **"Obrigado, Y."**
-   - narrator "O 'digitando' acende e apaga duas vezes."
+   - narrator "Três pontinhos. Somem. Três pontinhos."
    - yara (chat) "Não sei do que você está falando. Come."
 3. **"A Lia separou as azeitonas e sujou a mesa."**
    - yara (chat) "Eu avisei."
@@ -154,7 +154,7 @@
 - **"Quem é Y.?"**
   - lia (grin) "Yuri! Yolanda! Um iogurte muito rico!"
   - mc "Que sabe das suas azeitonas."
-  - narrator "Ela pega a nota do pedido e lê a observação. Já tinha lido duas vezes."
+  - narrator "Ela pega a nota do pedido e lê a observação."
   - lia (neutral) "...Eu não sabia que ela reparava na mesa."
 - **"Tá com medo das nove?"** (abre `seventh`)
   - lia (grin) "Eu tô ótima! Tão ótima que já conferi a mesma linha seis vezes!"
@@ -168,10 +168,10 @@
 ## Cena 5 · Três e sete
 
 - narrator "Três da manhã. O script novo roda sozinho, do começo ao fim. Num canto da tela, um contador de suspeitas."
-- tela `suspects: 118`
+- tela `suspects this week: 118`
 - lia (grin) "Olha ele! Ele conta sozinho! Ele atualiza sozinho! Ele nem pergunta se eu tô bem!"
 - narrator "Minha vez de acenar. Levanto o braço. Abaixo o braço."
-- tela `suspects: 458`
+- tela `suspects this week: 458`
 - lia (panic) "Ué."
 - mc "Não era cento e dezoito?"
 - narrator "O relógio do canto marca 3h07. Ela procura uma caneta. Procura um papel. Acha a tampa da pizza."
@@ -188,11 +188,11 @@
 2. **"E se não for bug?"**
    - lia "Sempre é. Eu me conheço."
    - narrator "Ela diz isso com carinho. É a pior parte."
-3. **"Guardar a tampa sem dizer nada."** *(ação, não vira mensagem)*
-   - narrator "Encosto a tampa no meu monitor, de pé. Ela vê."
+3. **"Pôr a tampa de pé, sem dizer nada."** *(ação, não vira mensagem)*
+   - narrator "Encosto a tampa entre o monitor dela e o meu, de pé. Ela vê."
    - lia (neutral) "É lixo, isso."
    - mc "Tá limpo desse lado."
-- narrator "Eu devia pensar melhor nisso. Estou pensando com a parte do cérebro que sobrou, e ela quer uma cama."
+- narrator "Ela já está procurando o erro. Nem esperou a minha resposta."
 - narrator "Falta uma coisa. Ela sobe até o topo do arquivo. `limit = None`. Três palavras depois do `#`."
 - narrator "Seleciona. Apaga."
 - lia (neutral) "Pronto. Um a menos."
@@ -209,7 +209,8 @@
 ### RESPONDER
 
 1. **"Acenar a cada dez minutos, bem devagar."** *(ação, não vira mensagem)*
-   - narrator "Aceno como quem se despede de um navio. Um navio que está dormindo."
+   - *ilustração:* `ch02_cg1_wave`
+   - narrator "Aceno pra um navio que está dormindo."
 2. **"Deixar no escuro e digitar com a luz da tela."** *(ação, não vira mensagem)*
    - *imagem:* `lights_out`
    - narrator "A luz apaga. Sobra a tela, azul, e o barulho do teclado. Digito as vogais mais baixo."

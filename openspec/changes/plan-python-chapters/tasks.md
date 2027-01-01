@@ -33,7 +33,7 @@
 - [ ] D7 Lista de arte e prompts do mapa: mapa, boneco, retrato da pessoa do café, quarto de dia; padaria passa a Essencial no Cap. 1; refazer os totais de `story-script/assets.md` (dono: agente, depois do G4b)
 - [ ] D8 Cenas do café dos Caps. 2 a 7, cada uma com o seu capítulo (as do Cap. 2, depois do teste com jogadores: decidido em 2027-01-01); as 5 do Cap. 1 estão prontas (dono: agente)
 - [x] D9 Mudança própria para as telas do bloco 4: roda de perguntas, NekoSlack, histórico, saves e mapa (dono: agente)
-- [ ] D10 Próxima versão alpha só com o Cap. 1 pronto; o playtest do Cap. 0 roda pelo Launcher (dono: criador)
+- [ ] D10 Próxima versão alpha segue a regra única de publicação de `gate.md` (criador jogou o Cap. 2 e a página diz "Alpha"); o playtest do Cap. 0 roda pelo Launcher (dono: criador)
 - [ ] D11 Termos comerciais da NovelAI e do Nano Banana conferidos no plano usado e anotados em `CREDITS.md` (dono: criador)
 
 ## Fechamento

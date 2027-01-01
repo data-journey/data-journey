@@ -64,6 +64,8 @@ default ch01_function_name = ""
 
 ## Como ele montou o ranking no 2.2 (constantes CH02_METHOD_* em game/chapters/ch02_ep2.rpy); 2.8 e 6.1 lembram
 default ch02_method = ""
+## O nome que ele deu às 611 no 2.1 (constantes CH02_MISSING_* em game/chapters/ch02_ep1.rpy); 2.5 e 2.9 repetem
+default ch02_missing_name = CH02_MISSING_NO_LEVEL
 ## De quem ele disse que foi a ideia no 2.9 (constantes CH02_CREDIT_* em game/chapters/ch02_ep9.rpy)
 default ch02_credit = ""
 
@@ -83,6 +85,10 @@ default dj_chat_messages = []
 
 ## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
 default dj_bgm_silenced = False
+## A cena estava em silêncio quando o desafio abriu
+default dj_was_silent = False
+## Episódio que vem depois do fim do conteúdo pronto
+default dj_waiting_episode = ""
 ## Música da cena: volta a tocar depois de um desafio e ao carregar um save
 default dj_scene_bgm = DJ_BGM_OFFICE
 
@@ -132,7 +138,7 @@ define MENTOR_DISPLAY_NAMES = {
 ## 5. Transformações Expressivas (ATL)
 transform hop:
     yoffset 0
-    easein 0.08 yoffset -22
+    easein 0.08 yoffset (0 if persistent.reduce_motion else -22)
     easeout 0.08 yoffset 0
 
 transform dj_mini_portrait:

@@ -10,6 +10,7 @@ init offset = -2
 define DJ_BGM_OFFICE = "audio/bgm/office_slice_of_life.ogg"
 define DJ_BGM_CHALLENGE = "audio/bgm/challenge_focus.ogg"
 define DJ_BGM_NIGHT = "audio/bgm/quiet_night.ogg"
+define DJ_BGM_INCIDENT = "audio/bgm/friday_incident.ogg"
 define DJ_BGM_FADE_SECONDS = 1.0
 
 define DJ_SFX_CLICK = "audio/sfx/click.ogg"
@@ -51,6 +52,13 @@ init python:
         global dj_bgm_silenced
         dj_bgm_silenced = True
         dj_stop_bgm()
+
+    def dj_leave_challenge_bgm():
+        """Fim do desafio: volta a música da cena, ou o silêncio, se a cena estava em silêncio."""
+        if dj_was_silent:
+            dj_silence_bgm()
+        else:
+            dj_play_bgm(dj_scene_bgm)
 
     def dj_play_ambience(track):
         """Som de fundo do lugar (chuva), em loop, até dj_stop_ambience."""

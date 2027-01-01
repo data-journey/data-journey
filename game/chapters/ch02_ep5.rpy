@@ -37,6 +37,7 @@ label ch02_ep5:
     scene bg pixelneko_server_room with dissolve
     "Quarta, nove da manhã. Dormi três horas. Foram as três horas mais produtivas da minha vida."
     "Tenho uma teoria. Ela é tão boa que eu escrevi antes que fugisse. O papel mais perto era eu."
+    "No elevador, ainda mandei um pedido pra Íris: 'Bom dia! Quem é novo?'. Curto, pra caber na pressa."
     show yara neutral at left
     show lia neutral at right
     with dissolve
@@ -66,8 +67,9 @@ label ch02_ep5:
     mc "Três da manhã aqui. Que horas são em Tuvalu?"
     "Ninguém responde. Eu sabia que ninguém ia responder. Ensaiei a pausa no ônibus."
     mc "Seis da tarde! Seis da tarde, Yara! Eles saem do trabalho e vão direto pro Abismo!"
+    mc "O Zeca escreveu de madrugada! A praça dele enche às três!"
     show lia excited
-    lia "O chat do Zeca! É o povo da ilha chegando em casa!"
+    lia "É o povo da ilha chegando em casa!"
     yara "Ninguém de lá jogou."
     mc "Ninguém jogou o evento. Mas entrou! Eles entram pra... passear. Depois do expediente."
     show yara explaining
@@ -112,10 +114,10 @@ label ch02_ep5:
     show yara neutral
     yara "Faz com as outras."
     mc "Que outras?"
-    yara "As 611 sem nível. Elas também têm país."
+    yara "As 611 [CH02_MISSING_NAMES[ch02_missing_name]!t]. Elas também têm país."
     mc "Mas a teoria é da ilha."
     yara "Então não vai doer."
-    "Abro o arquivo das 611. Cada uma tem a data em que foi criada. Tento pegar a hora, e o Python me devolve a data inteira, como quem devolve um prato que eu não pedi."
+    "Abro o arquivo das 611. Cada uma tem a data em que foi criada. Tento pegar a hora, e o Python me devolve a data inteira."
     show yara explaining
     yara "Isso é texto. Ainda não é data."
     hide lia with dissolve
@@ -197,8 +199,8 @@ label ch02_ep5:
         "Quem trabalha às três da manhã?":
             show lia grin
             lia "Eu!"
-            yara "Você trabalha às três porque dorme às nove da manhã."
-            lia "Trabalho!"
+            yara "Às três você joga."
+            lia "Com muita dedicação!"
         "O que mais acontece às três da manhã?":
             show yara explaining
             yara "Aqui? Manutenção. Backup. Nada que crie conta."
@@ -249,17 +251,17 @@ label ch02_ep5:
     show yara neutral at left with dissolve
     "Duas e meia da tarde. A Yara está parada na frente dos servidores, com o bloquinho aberto na página nova."
     yara "Elas chegaram de madrugada. Alguma voltou no dia seguinte?"
-    mc "A Íris deve saber."
-    yara "O banco da Íris guarda quem elas são. Não guarda quando elas vêm."
-    mc "E quem guarda?"
-    "Ela encosta dois dedos na porta do rack. Lá dentro, uma luzinha verde pisca sem parar, como se estivesse anotando a conversa."
+    mc "Pedi a lista pra Íris hoje cedo."
+    yara "Então pergunta pro servidor também. Duas fontes."
+    mc "Pro servidor? Ele responde?"
+    "Ela encosta dois dedos na porta do rack. Lá dentro, uma luzinha verde pisca sem parar."
     show yara explaining
     yara "O servidor do jogo. Ele anota todo mundo que entra."
     mc "Tipo um porteiro?"
     show yara smug
     yara "Um porteiro que nunca resumiu nada na vida."
     "Olho pra minha mão. Ainda dá pra ler 'Tuvalu'."
-    "Eu tinha uma teoria na mão. Literalmente. Ficou lá até quinta."
+    "Esfreguei mais três vezes. A teoria só saiu na quinta."
 
     $ dj_playtest.finish_chapter()
     call dj_play_bond_event from after_ch02_ep5_bond
@@ -269,7 +271,7 @@ label ch02_ep5_rooftop:
     scene bg pixelneko_rooftop with dissolve
     show lia explaining at left with dissolve
     lia "Tirar tinta da mão é fácil! Você precisa de guardanapo e fé!"
-    "Ela molha o guardanapo no café, pega a minha mão e esfrega como quem lustra uma lâmpada mágica."
+    "Ela molha o guardanapo no café, pega a minha mão e esfrega até sair espuma de café."
     mc "Tá saindo?"
     show lia neutral
     lia "Tá espalhando. Mas com fé."
@@ -277,16 +279,16 @@ label ch02_ep5_rooftop:
     mc "Faltou ali."
     show lia grin
     lia "Essa parte tava certa! Lá eram seis da tarde mesmo!"
-    "Vou andar o resto do dia com um horário tatuado na mão. Foi a única coisa que sobreviveu."
+    "Vou andar o resto do dia com um horário tatuado na mão."
     return
 
 label ch02_ep5_servers:
     scene bg pixelneko_server_room with dissolve
     show yara neutral at left with dissolve
-    "Atrás do último rack tem uma parede que eu nunca tinha visto. São onze relógios. Cada um com uma etiqueta: Tóquio, Lima, Helsinque."
+    "Atrás do último rack tem uma parede que eu nunca tinha visto. São três relógios. Dois têm etiqueta: Tóquio e Lima."
     mc "Você pendurou isso hoje?"
     yara "Estavam aqui. Da época em que alguém achou que ia ficar bonito."
-    "Comparo com o celular. Tóquio está atrasado. Lima parou. Helsinque anda pra trás."
+    "Comparo com o celular. Tóquio parou. Lima anda pra trás."
     mc "Algum tá certo?"
     show yara smug
     yara "Um."

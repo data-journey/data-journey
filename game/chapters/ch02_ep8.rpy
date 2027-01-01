@@ -53,7 +53,7 @@ label ch02_ep8:
     show lia panic
     lia "Ai! Ai, ai, ai!"
     mc "Queimou?"
-    "Ela faz que sim, com os olhos cheios d'água. Não é de dor."
+    "Ela faz que não, com os olhos cheios d'água. Dá outra mordida."
     show lia blush
     lia "Tá quente."
     lia "Pizza quente às onze da noite! Eu nem sei programar nessas condições!"
@@ -61,7 +61,7 @@ label ch02_ep8:
     "Aí apaga o nosso."
     show lights_out zorder 50 with dissolve
     lia "É o sensor! Se ninguém se mexe por dez minutos, ele acha que a gente morreu!"
-    "Levanto um braço. Abano. A luz volta, desconfiada."
+    "Levanto um braço. Abano. A luz volta."
     hide lights_out with dissolve
     show lia grin
     lia "A gente reveza! Um digita, o outro acena pro teto!"
@@ -132,7 +132,7 @@ label ch02_ep8:
             "Olho pra porta. Olho embaixo da mesa. Não tem Yara em lugar nenhum."
             chat_yara "Come."
         "Obrigado, Y.":
-            "O 'digitando' acende e apaga duas vezes."
+            "Três pontinhos. Somem. Três pontinhos."
             chat_yara "Não sei do que você está falando. Come."
         "A Lia separou as azeitonas e sujou a mesa.":
             chat_yara "Eu avisei."
@@ -167,11 +167,11 @@ label ch02_ep8:
     $ dj_playtest.start_beat(CH02_EP8_BEAT_JUMP)
     show lia grin
     "Três da manhã. O script novo roda sozinho, do começo ao fim. Num canto da tela, um contador de suspeitas."
-    on_screen "suspects: 118"
+    on_screen "suspects this week: 118"
     lia "Olha ele! Ele conta sozinho! Ele atualiza sozinho! Ele nem pergunta se eu tô bem!"
     "Minha vez de acenar. Levanto o braço. Abaixo o braço."
     $ dj_silence_bgm()
-    on_screen "suspects: 458"
+    on_screen "suspects this week: 458"
     show lia panic
     lia "Ué."
     mc "Não era cento e dezoito?"
@@ -191,13 +191,13 @@ label ch02_ep8:
         "E se não for bug?":
             lia "Sempre é. Eu me conheço."
             "Ela diz isso com carinho. É a pior parte."
-        "Guardar a tampa sem dizer nada." (is_action=True):
-            "Encosto a tampa no meu monitor, de pé. Ela vê."
+        "Pôr a tampa de pé, sem dizer nada." (is_action=True):
+            "Encosto a tampa entre o monitor dela e o meu, de pé. Ela vê."
             show lia neutral
             lia "É lixo, isso."
             mc "Tá limpo desse lado."
 
-    "Eu devia pensar melhor nisso. Estou pensando com a parte do cérebro que sobrou, e ela quer uma cama."
+    "Ela já está procurando o erro. Nem esperou a minha resposta."
     show lia neutral
     "Falta uma coisa. Ela sobe até o topo do arquivo. `limit = None`. Três palavras depois do `#`."
     "Seleciona. Apaga."
@@ -212,7 +212,9 @@ label ch02_ep8:
     menu:
         "Acenar a cada dez minutos, bem devagar." (is_action=True):
             $ ch02_ep8_light = CH02_LIGHT_WAVE
-            "Aceno como quem se despede de um navio. Um navio que está dormindo."
+            scene cg ch02_cg1_wave with dissolve
+            "Aceno pra um navio que está dormindo."
+            scene cg ch02_cg1 with dissolve
         "Deixar no escuro e digitar com a luz da tela." (is_action=True):
             $ ch02_ep8_light = CH02_LIGHT_DARK
             show lights_out zorder 50 with dissolve
@@ -239,9 +241,6 @@ label ch02_ep8:
             "Passo quatro minutos sem mexer nem o rosto."
 
     "Três e meia. Salvo o arquivo. Salvo de novo, porque a Yara salvaria."
-
-    ## A noite de Lia 2 cabe aqui: a padaria abre às seis, e o gancho é às nove
-    call dj_play_bond_event from after_ch02_ep8_bond
 
     ## GANCHO
     $ dj_playtest.start_beat(CH02_EP8_BEAT_HOOK)
@@ -280,7 +279,9 @@ label ch02_ep8_break_room:
     scene bg pixelneko_break_room_dim with dissolve
     show lia grin at left with dissolve
     "A copa está meio apagada. A Lia entra na área proibida, liga a cafeteira e faz uma reverência pra ela."
+    show tape_arc night at prop_center with dissolve
     "Eu paro na fita. A ponta do tênis encosta no dois."
+    hide tape_arc with dissolve
     lia "Ninguém tá vendo! Pode pisar!"
     mc "A cafeteira tá."
     show lia neutral
@@ -317,9 +318,9 @@ label ch02_ep8_q_what_inherits:
 label ch02_ep8_q_why_super:
     show lia explaining
     lia "É ligar pra mãe antes de sair de casa! 'Mãe, já pôs meu nome? E a data?'"
-    mc "E se eu pular a ligação, como eu pulo tutorial?"
+    mc "E se eu pular a ligação?"
     show lia neutral
-    lia "Sai com o bolso cheio de motivo e sem documento."
+    lia "Aí ela chega na festa sem nome e sem dias. Só com o motivo, parada na porta."
     return
 
 label ch02_ep8_q_alone:
@@ -359,7 +360,7 @@ label ch02_ep8_q_who_is_y:
     show lia grin
     lia "Yuri! Yolanda! Um iogurte muito rico!"
     mc "Que sabe das suas azeitonas."
-    "Ela pega a nota do pedido e lê a observação. Já tinha lido duas vezes."
+    "Ela pega a nota do pedido e lê a observação."
     show lia neutral
     lia "...Eu não sabia que ela reparava na mesa."
     return

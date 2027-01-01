@@ -81,6 +81,8 @@ screen dj_question_wheel(wheel_name, exit_caption, hidden_ids=()):
                 text "►" font gui.name_text_font size 28 min_width 28 color DJ_GOLD yalign 0.5
                 text "[exit_caption!t]" font gui.text_font size 29 color DJ_LIGHT_TEXT yalign 0.5
 
+    use dj_floating_quick_menu
+
 style dj_question_button is default:
     xsize gui.choice_button_width
     padding (42, 16, 32, 16)

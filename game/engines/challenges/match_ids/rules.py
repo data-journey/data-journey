@@ -3,7 +3,7 @@
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 
 LINE_MATCH = "line_match"
 PREFIX = "    if "
@@ -96,7 +96,7 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
         return None
     printed = next(row.actual for row in rows if row.case_id == CASE_BRAZIL)
     checks = (
-        (not code_only(piece).strip(), ERR_NO_QUESTION),
+        (is_blank(piece), ERR_NO_QUESTION),
         (python_error(rows) is not None, ERR_PYTHON),
         (printed == EVERYONE, ERR_EVERYONE),
         (printed == NOBODY, ERR_NOBODY),
