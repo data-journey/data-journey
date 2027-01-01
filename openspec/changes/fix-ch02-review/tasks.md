@@ -47,7 +47,7 @@ Cada tarefa cita o requisito de `specs/ch02-review-fixes/spec.md`.
 ## 7. Validação
 - [x] 7.1 QA Gate completo com lint (dono: agente)
 - [x] 7.2 Capturas das telas mudadas e partida automática de 2.1 a 2.9 (dono: agente)
-- [ ] 7.3 `python-senior-reviewer` e `game-process-auditor` sobre o resultado (dono: agente)
+- [x] 7.3 `python-senior-reviewer` e `game-process-auditor` sobre o resultado (dono: agente)
 - [ ] 7.4 Jogar 2.1 a 2.9 marcando o tempo (dono: criador)
 - [ ] 7.5 Testar o Cap. 0 com 2 iniciantes (dono: criador)
 - [ ] 7.6 Conferir os termos comerciais dos geradores de imagem (dono: criador)

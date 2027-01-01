@@ -1,7 +1,7 @@
 # Stage Gate — plan-python-chapters
 
 **Fase atual:** 3 — Vertical Slice
-**Gate em jogo:** entrada do Capítulo 1 (só planejamento; a produção espera o Gate 3B)
+**Gate em jogo:** entrada do Capítulo 1 (Caps. 1 e 2 produzidos antes do Gate 3B, pela exceção abaixo; publicar continua travado)
 
 Regras deste arquivo: validadas por `tools/openspec_check.py` (critério marcado exige evidência; Fechamento só com tudo marcado).
 

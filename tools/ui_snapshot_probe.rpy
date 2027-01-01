@@ -443,6 +443,9 @@ label dj_snapshots:
         available_bond_events = ["lia_bond_2"]
         completed_bond_events = ["lia_bond_1"]
         dj_shoot_screen("161_vinculos", "notebook_glossary", initial_tab=DJ_TAB_BONDS)
+        dj_bond_tonight = "lia_bond_2"
+        dj_shoot_screen("166_convite_aceito", "notebook_glossary", initial_tab=DJ_TAB_BONDS)
+        dj_bond_tonight = ""
         quick_menu = True
         dj_shoot_screen("163_roda_quick_menu", "dj_question_wheel", wheel_name="ch02_ep8_lia_wheel", exit_caption="Voltar pro código")
         dj_chat_channel = "zeca"
