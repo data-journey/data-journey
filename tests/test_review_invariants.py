@@ -21,6 +21,7 @@ from engines.challenges.backpack_filter.rules import FilterRow
 from engines.challenges.backpack_filter.session import BackpackFilterSession
 from engines.challenges.champion.session import ChampionSession
 from engines.challenges.clean_name.session import CleanNameSession
+from engines.challenges.collect_ids.session import CollectIdsSession
 from engines.challenges.first_assert.session import FirstAssertSession
 from engines.challenges.first_function.session import FirstFunctionSession
 from engines.challenges.fix_functions.rules import (
@@ -66,6 +67,7 @@ from engines.challenges.sort_cards.session import SortCardsSession
 from engines.challenges.sort_points.session import SortPointsSession
 from engines.challenges.total_gems.session import TotalGemsSession
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
+from engines.challenges.unique_ids.session import UniqueIdsSession
 from engines.challenges.weekly_report.session import WeeklyReportSession
 from engines.challenges.welcome_message.session import WelcomeMessageSession
 from engines.core.code_editor import EditorLine, LineMove
@@ -158,6 +160,8 @@ SAVED_CLASS_MODULES = {
     MissingLevelSession: "engines.challenges.missing_level.session",
     SortPointsSession: "engines.challenges.sort_points.session",
     SortCardsSession: "engines.challenges.sort_cards.session",
+    CollectIdsSession: "engines.challenges.collect_ids.session",
+    UniqueIdsSession: "engines.challenges.unique_ids.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -214,6 +218,10 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.sort_points.session.SortPointsSession",
     "engines.challenges.sort_cards.engine.SortCardsEngine",
     "engines.challenges.sort_cards.session.SortCardsSession",
+    "engines.challenges.collect_ids.engine.CollectIdsEngine",
+    "engines.challenges.collect_ids.session.CollectIdsSession",
+    "engines.challenges.unique_ids.engine.UniqueIdsEngine",
+    "engines.challenges.unique_ids.session.UniqueIdsSession",
     "engines.challenges.player_status.engine.PlayerStatusEngine",
     "engines.challenges.player_status.session.PlayerStatusSession",
     "engines.challenges.podium.engine.PodiumEngine",

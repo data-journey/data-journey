@@ -73,6 +73,7 @@ define DJ_CHAT_MEMBERS = {
         ChatMember("lia", _("Lia"), DJ_GOLD, "images/avatars/avatar_lia.png"),
         ChatMember("yara", _("Yara"), DJ_PINK, "images/avatars/avatar_yara.png"),
         ChatMember("dora", _("Dora"), DJ_IDE_KEYWORD, "images/avatars/avatar_dora.png"),
+        ChatMember("iris", _("Íris"), DJ_IDE_NUMBER, "images/avatars/avatar_iris.png"),
         ChatMember("gamer", _("Jogador"), DJ_SOFT_ON_DARK),
         ChatMember("alert_bot", _("Alerta"), DJ_FAIL),
         ChatMember("building", _("Prédio"), DJ_SOFT_ON_DARK),
@@ -85,6 +86,7 @@ define chat_bento = DJChatCharacter(DJ_CHAT_MEMBERS["bento"])
 define chat_lia = DJChatCharacter(DJ_CHAT_MEMBERS["lia"])
 define chat_yara = DJChatCharacter(DJ_CHAT_MEMBERS["yara"])
 define chat_dora = DJChatCharacter(DJ_CHAT_MEMBERS["dora"])
+define chat_iris = DJChatCharacter(DJ_CHAT_MEMBERS["iris"])
 define chat_gamer = DJChatCharacter(DJ_CHAT_MEMBERS["gamer"])
 define chat_alert = DJChatCharacter(DJ_CHAT_MEMBERS["alert_bot"])
 define chat_building = DJChatCharacter(DJ_CHAT_MEMBERS["building"])
@@ -130,13 +132,15 @@ screen dj_chat():
                     text dj_chat_title() font gui.name_text_font size 22 color DJ_SOFT_ON_DARK substitute False
 
             ## A mensagem mais nova fica sempre à vista; as antigas saem por cima e continuam no Histórico.
-            viewport:
-                ysize DJ_CHAT_SIZE[1] - DJ_CHAT_HEADER_HEIGHT - replies_height
-                yadjustment ui.adjustment(value=DJ_CHAT_BOTTOM)
+            ## Uma janela nova a cada mensagem ou troca de altura: na mesma, o Ren'Py repõe a rolagem antiga por cima.
+            for view_key index view_key in [(len(dj_chat_messages), replies_height)]:
+                viewport:
+                    ysize DJ_CHAT_SIZE[1] - DJ_CHAT_HEADER_HEIGHT - replies_height
+                    yadjustment ui.adjustment(value=DJ_CHAT_BOTTOM)
 
-                vbox:
-                    xfill True
-                    spacing 10
-                    null height 8
-                    for row in chat_rows(dj_chat_messages):
-                        use dj_chat_message(row)
+                    vbox:
+                        xfill True
+                        spacing 10
+                        null height 8
+                        for row in chat_rows(dj_chat_messages):
+                            use dj_chat_message(row)

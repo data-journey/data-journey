@@ -29,6 +29,8 @@ NOTE_TRY_EXCEPT = "try_except"
 NOTE_GET = "get_default"
 NOTE_SORTED = "sorted"
 NOTE_LAMBDA = "lambda"
+NOTE_COMPREHENSION = "comprehension"
+NOTE_SET = "set"
 
 
 @dataclass(frozen=True)

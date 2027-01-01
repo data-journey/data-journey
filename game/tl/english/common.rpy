@@ -684,6 +684,9 @@ translate english strings:
     old "Dora"
     new "Dora"
 
+    old "Íris"
+    new "Íris"
+
     old "Jogador"
     new "Player"
 

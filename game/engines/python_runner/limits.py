@@ -17,7 +17,7 @@ MAX_INT_BITS = 4_096
 MAX_OUTPUT_CHARS = 10_000
 
 DICT_VIEWS = (type({}.keys()), type({}.values()), type({}.items()))
-SEQUENCES = (list, tuple, *DICT_VIEWS)
+SEQUENCES = (list, set, tuple, *DICT_VIEWS)
 
 
 class StepCounter:

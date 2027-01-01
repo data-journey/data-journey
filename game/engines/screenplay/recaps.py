@@ -152,4 +152,19 @@ RECAPS = {
             ja="イベントのランキングを、16時47分までに止まらない形で届けたい。",
         ),
     ),
+    "ch02_ep3": Recap(
+        happened=line(
+            pt_br=(
+                "O ranking saiu, com a regra antes dos nomes. O Zeca ficou em quarto. A Dora quer "
+                "bandeirinhas."
+            ),
+            en="The ranking is out, rule first, names later. Zeca came fourth. Dora wants little flags.",
+            ja="名前を見る前にルールを書いて、ランキングが完成。ゼカは4位。ドラは国旗をつけたいと言う。",
+        ),
+        wants=line(
+            pt_br="Pedir à Íris, do banco de dados, o país de cada jogador do ranking.",
+            en="Ask Íris, who runs the database, for the country of each player in the ranking.",
+            ja="データベース担当のイリスに、ランキングの人たちの国を教えてもらいたい。",
+        ),
+    ),
 }

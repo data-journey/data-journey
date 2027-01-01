@@ -144,6 +144,8 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 **`lambda` no executor de Python (2.2, 2027-01-01):** cada chamada de uma `lambda` DEVE contar um passo, como a de uma função, para nenhum código travar o jogo.
 
+**Comprehension e `set` no executor de Python (2.3, 2027-01-01):** cada volta de uma *comprehension* DEVE contar um passo, e a lista, o conjunto ou o dicionário pronto DEVE passar pela medida de tamanho. A ordem de um `set` muda a cada execução: desafio que mostra um `set` DEVE ordenar antes de imprimir.
+
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
 - No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.

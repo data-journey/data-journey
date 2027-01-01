@@ -684,6 +684,9 @@ translate japanese strings:
     old "Dora"
     new "ドラ"
 
+    old "Íris"
+    new "イリス"
+
     old "Jogador"
     new "プレイヤー"
 

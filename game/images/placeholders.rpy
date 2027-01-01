@@ -1529,3 +1529,91 @@ image manga ch02_p16_lambda = dj_asset(
         (60, 180), Text('ordem de chegada', size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch02_p17_comprehension = dj_asset(
+    "images/manga_panels/ch02_p17_comprehension.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPREHENSION 1/4: O SACO INTEIRO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('fichas inteiras', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p18_comprehension = dj_asset(
+    "images/manga_panels/ch02_p18_comprehension.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPREHENSION 2/4: SÓ A ETIQUETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('o que eu quero', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p19_comprehension = dj_asset(
+    "images/manga_panels/ch02_p19_comprehension.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPREHENSION 3/4: UMA POR UMA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('for player in players', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p20_comprehension = dj_asset(
+    "images/manga_panels/ch02_p20_comprehension.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • COMPREHENSION 4/4: ENTREGA LEVE", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('[id, id, id]', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p21_set = dj_asset(
+    "images/manga_panels/ch02_p21_set.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SET 1/4: DOIS DE CADA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('lista com repetidos', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p22_set = dj_asset(
+    "images/manga_panels/ch02_p22_set.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SET 2/4: UM FURO POR FORMATO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('set(ids)', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p23_set = dj_asset(
+    "images/manga_panels/ch02_p23_set.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SET 3/4: O SEGUNDO VOLTA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('sem ordem', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p24_set = dj_asset(
+    "images/manga_panels/ch02_p24_set.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SET 4/4: PODE PASSAR", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('uma vez cada', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
