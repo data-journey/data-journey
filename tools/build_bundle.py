@@ -13,6 +13,7 @@ Os arquivos que entram/saem do bundle são definidos por `build.classify` em `ga
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -26,6 +27,8 @@ DEFAULT_PACKAGE = "pc"
 PACKAGES = ("pc", "win", "linux", "mac", "market")
 DEFAULT_DESTINATION = REPO_ROOT / "dist"
 DISTRIBUTE_TIMEOUT_SECONDS = 1800
+OPTIONS_FILE = "game/options.rpy"
+VERSION_PATTERN = re.compile(r'^define config\.version = "([^"]+)"', re.M)
 EXIT_OK = 0
 EXIT_FAILED = 1
 
@@ -50,6 +53,24 @@ def built_packages(destination, package):
     return sorted(path for path in Path(destination).iterdir() if f"-{package}" in path.name)
 
 
+def version_tag_warning(version, tags):
+    """Aviso quando a versão do jogo já saiu: dois pacotes diferentes teriam o mesmo nome. None se é nova."""
+    tag = f"v{version}"
+    if tag not in tags:
+        return None
+    return f"AVISO: a versão {version} já tem a tag {tag}. Suba `config.version` em game/options.rpy antes de publicar."
+
+
+def warn_if_version_was_released():
+    """Lê a versão do jogo e as tags do git. Sem git (pacote do código), não há o que avisar."""
+    options_text = (REPO_ROOT / OPTIONS_FILE).read_text(encoding="utf-8")
+    version = VERSION_PATTERN.search(options_text).group(1)
+    listed = subprocess.run(["git", "tag"], check=False, cwd=REPO_ROOT, capture_output=True, text=True)
+    warning = version_tag_warning(version, listed.stdout.split())
+    if warning:
+        print(warning, file=sys.stderr)
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Gera o bundle do Data Journey")
     parser.add_argument(
@@ -71,6 +92,7 @@ def main(arguments=None):
         print("Bundle cancelado: QA Gate reprovado.", file=sys.stderr)
         return EXIT_FAILED
 
+    warn_if_version_was_released()
     # o launcher roda com cwd no SDK: um destino relativo iria parar dentro do SDK
     destination = Path(options.destination).resolve()
     destination.mkdir(parents=True, exist_ok=True)

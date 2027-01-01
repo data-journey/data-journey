@@ -13,6 +13,7 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+from engines.challenges.import_hour.content import CHALLENGE_ID_IMPORT_HOUR
 from engines.challenges.loop_sum.content import CHALLENGE_ID_LOOP_SUM
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
 from engines.core.base import BaseChallengeEngine, ChallengeRegistry
@@ -41,6 +42,7 @@ from engines.core.run_state import RunState
 from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.mastery import RANK_A, RANK_B, RANK_S, combine_mastery_ranks, compute_mastery_rank
 from engines.registry import (
+    FILE_BESIDE,
     FILE_DONE,
     FILE_OPEN,
     FILE_UPCOMING,
@@ -148,6 +150,15 @@ class TestChallengeSessionBase(unittest.TestCase):
         session.run_tests()
         self.assertTrue(session.can_complete)
         self.assertEqual(session.last_result.mastery_rank, RANK_S)
+
+    def test_praise_leaves_the_card_when_the_code_changes(self):
+        session = FakeAnswerSession()
+        pretest = session.mentor_panel.content(LANG_EN)
+        session.set_answer(CORRECT_ANSWER)
+        session.run_tests()
+        self.assertNotEqual(session.mentor_panel.content(LANG_EN), pretest)
+        session.set_answer(CORRECT_ANSWER)
+        self.assertEqual(session.mentor_panel.content(LANG_EN), pretest)
 
     def test_edit_after_passing_test_blocks_complete(self):
         session = FakeAnswerSession()
@@ -300,6 +311,11 @@ class TestProjectFiles(unittest.TestCase):
     def test_training_shows_only_its_own_file(self):
         files = list_project_files(create_challenge_session(CHALLENGE_ID_EXTRA_SR_STOCK))
         self.assertEqual([(file.name, file.state) for file in files], [("sr_stock.py", FILE_OPEN)])
+
+    def test_files_opened_or_imported_by_the_code_are_listed(self):
+        files = list_project_files(create_challenge_session(CHALLENGE_ID_IMPORT_HOUR))
+        beside = [file.name for file in files if file.state == FILE_BESIDE]
+        self.assertIn("local_time.py", beside)
 
     def test_outside_the_story_the_panel_claims_no_progress(self):
         in_training = list_project_files(create_challenge_session(CHALLENGE_ID_LOOP_SUM), is_training=True)

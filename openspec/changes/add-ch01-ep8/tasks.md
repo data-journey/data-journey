@@ -11,5 +11,5 @@
 
 ## 3. Prova
 - [x] 3.1 Jogado por piloto automático (2026-12-30): 5 percursos, os 3 nomes, com e sem café, salvar e carregar no meio do 1.8 A
-- [ ] 3.2 Criador joga "Protótipos > Episódio 1.8 inteiro" e aprova (dono: criador)
+- [ ] 3.2 Criador joga o episódio 1.8 em "Novo Jogo" e aprova (dono: criador)
 - [ ] 3.3 Tempo do episódio entre 15 e 25 minutos, medido com uma pessoa lendo (dono: criador)

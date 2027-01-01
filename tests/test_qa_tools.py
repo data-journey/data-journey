@@ -10,6 +10,7 @@ TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+import autopilot
 import build_bundle
 import openspec_check
 import qa_gate
@@ -214,6 +215,14 @@ class TestOpenSpecCheck(unittest.TestCase):
         self.assertEqual(openspec_check.gate_problems(gate, False, lambda path: True), [])
         self.assertEqual(len(openspec_check.gate_problems(gate, True, lambda path: True)), 1)
 
+    def test_finished_active_change_asks_to_be_archived(self):
+        root, change_dir = self._change(None)
+        tasks = change_dir / openspec_check.TASKS_FILE
+        tasks.write_text("- [x] feita\n", encoding="utf-8")
+        self.assertEqual(len(openspec_check.finished_change_warning(change_dir, root)), 1)
+        tasks.write_text("- [x] feita\n- [ ] falta (dono: criador)\n", encoding="utf-8")
+        self.assertEqual(openspec_check.finished_change_warning(change_dir, root), [])
+
     def _change(self, gate_text, folder="openspec/changes/demo"):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -334,7 +343,22 @@ class TestSdkResolution(unittest.TestCase):
             self.assertIsNone(qa_gate.resolve_sdk_dir(empty_repo, {}))
 
 
+class TestAutopilot(unittest.TestCase):
+    def test_only_a_log_that_closes_with_the_mark_reached_the_end(self):
+        self.assertTrue(autopilot.reached_the_end("ch02_ep9 | lobby | Lia: oi\nch02_ep9 | lobby | FIM\n"))
+        self.assertFalse(autopilot.reached_the_end("ch02_ep9 | lobby | FIM\nch02_ep9 | lobby | Lia: oi\n"))
+        self.assertFalse(autopilot.reached_the_end(""))
+
+
 class TestBuildBundle(unittest.TestCase):
+    def test_released_version_gets_a_warning(self):
+        self.assertIn("v0.2.1-alpha", build_bundle.version_tag_warning("0.2.1-alpha", ["v0.2.1-alpha"]))
+        self.assertIsNone(build_bundle.version_tag_warning("0.3.0-alpha", ["v0.2.1-alpha"]))
+
+    def test_game_version_is_readable(self):
+        options_text = (REPO_ROOT / build_bundle.OPTIONS_FILE).read_text(encoding="utf-8")
+        self.assertRegex(build_bundle.VERSION_PATTERN.search(options_text).group(1), r"^\d+\.\d+\.\d+")
+
     def test_distribute_command(self):
         command = build_bundle.distribute_command("sdk", "proj", "out", "pc")
         self.assertEqual(Path(command[0]).name, qa_gate.renpy_launcher("sdk").name)

@@ -7,6 +7,7 @@ Regras deste arquivo: validadas por `tools/openspec_check.py` (critério marcado
 
 ## Exceção registrada
 - **Produção antes do Gate 3B (2026-12-28):** o criador pediu para montar os episódios do Cap. 1 um a um, com o playtest do Cap. 0 ainda aberto. O playtest e a aprovação dele continuam sendo condição para publicar qualquer versão com o Cap. 1.
+- **Regra única de publicação (2027-01-01, substitui a frase acima):** nenhuma versão nova vai para o itch.io até o criador jogar o Cap. 2 inteiro e a página do jogo dizer "Alpha". Como toda tag `-alpha` é enviada sozinha pelo CI, a trava é não criar a tag antes disso.
 
 ## Critérios de saída
 - [ ] Decisões P1..P5 respondidas pelo criador — evidência:

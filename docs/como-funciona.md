@@ -82,6 +82,7 @@ python tools/qa_gate.py         # completo: OpenSpec, ruff, testes e renpy lint
 python tools/qa_gate.py --fast  # sem o renpy lint
 python -m unittest discover -s tests
 python tools/ui_snapshots.py    # fotografa as telas nos 3 idiomas (à mão, antes de um Stage Gate)
+python tools/autopilot.py       # joga do 2.1 ao fim em 3 percursos, sem janela (--start ch01_ep1 começa antes)
 ```
 
 - Branch `feat|fix|chore|docs/<descricao>` a partir de `develop`, PR para `develop`, nunca commit direto em

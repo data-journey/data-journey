@@ -108,7 +108,7 @@ O convite DEVE sair só a partir do 2.9. A cena toca no sábado às 6h10, antes 
 | CH2-D4 | O pedido "quem é novo?" à Íris acontece em cena antes do 2.6 |
 | CH2-D5 | No 2.4, as fichas contadas são as da semana, não as do jogo inteiro (200 mil) |
 | CH2-D6 | O contador do 2.8 diz `suspects this week`, para não conflitar com as 611 |
-| CH2-D7 | A tampa fica no mesmo lugar entre o 2.8 e o 2.9 |
+| CH2-D7 | A tampa fica no mesmo lugar entre o 2.8 e o 2.9: de pé na mesa, entre os dois monitores |
 | CH2-D8 | Em Yara 2, o ensaio é revisão depois do fato |
 | CH2-D9 | No 2.9, a Yara pergunta quem assina o relatório |
 | CH2-D10 | O Bento conta as semanas que faltam, no 2.1 e no 2.9 |
@@ -135,11 +135,11 @@ As 30 falas apontadas pela revisão DEVEM ser trocadas. Finais de 2.1, 2.5, 2.6 
 | ID | Requisito | Como |
 | :-- | :-- | :-- |
 | CH2-F1 | `118 → 458` aparece na tampa das duas ilustrações | Código |
-| CH2-F2 | A fita aparece na copa do 2.8, e a posição dela no 2.3 cerca a cafeteira | Código |
-| CH2-F3 | `p59`, `p62` e `p63` mostram a mãe sem o bolso, e `p61` mostra o calendário vazio | Edição local da imagem |
+| CH2-F2 | A fita aparece na copa do 2.3 e do 2.8, vista de perto no chão: a cafeteira fica na borda do cenário, e a caixa de texto cobriria a fita em volta dela | Código |
+| CH2-F3 | `p59`, `p62` e `p63` mostram a mãe sem o bolso, e `p61` mostra o calendário vazio | Codex CLI |
 | CH2-F4 | A linha dos jogadores aparece no telão do lobby à noite | Código |
 | CH2-F5 | O incidente do 2.9 tem música própria | `tools/make_bgm.py` |
-| CH2-F6 | Tampa e caixa da ilustração 1 iguais ao objeto; copa de dia; mapa no chão; projetor; `p4`, `p5`, `p8`, `p51`, `p52`, `p57`; relógio do quarto; janelas da padaria | Gerador de imagem, com brief em `art/prompts-cap2.md` |
+| CH2-F6 | Tampa e caixa da ilustração 1 iguais ao objeto; copa de dia; mapa no chão; projetor; `p4`, `p5`, `p8`, `p51`, `p52`, `p57`; relógio do quarto; janelas da padaria | Codex CLI (pedido do criador em 2027-01-01), com os pedidos em `art/prompts-cap2.md` |
 
 Enquanto CH2-F6 não chega, nenhum arquivo falta e nada trava.
 
@@ -156,4 +156,4 @@ Enquanto CH2-F6 não chega, nenhum arquivo falta e nada trava.
 ## Depende só do criador
 - Jogar 2.1 a 2.9 marcando o tempo, e testar o Cap. 0 com 2 iniciantes (Gates 3A e 3B).
 - Conferir os termos comerciais dos geradores de imagem (`CREDITS.md`).
-- Gerar as imagens de CH2-F6.
+- Aprovar as imagens de CH2-F6, feitas pelo Codex CLI.
