@@ -130,7 +130,7 @@ class TestPlayerAnswers(ChallengeChecks, unittest.TestCase):
 
 class TestSuspectAccount(ChallengeChecks, unittest.TestCase):
     def test_the_expected_lines_are_what_the_real_class_prints(self):
-        for name, days in (("x7", 1), ("  q2 ", 1), ("Ana", 3)):
+        for name, days in (("x7", 0), ("  q2 ", 0), ("Ana", 3)):
             code = f"from player import Player\nx = Player('{name}', {days})\n"
             code += "print(f'{x.name}: {x.came_back()}, no level')"
             self.assertEqual(run_code(code, {PLAYER_FILE: PLAYER_SOURCE}).output, (suspect_line(name, days),))

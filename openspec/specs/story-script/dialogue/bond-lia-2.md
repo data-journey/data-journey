@@ -72,7 +72,7 @@
 - mc "Me empresta o notebook?"
 - narrator "Ela empurra com dois dedos. Crio uma pasta nova, do lado da outra."
 - tela `works`
-- narrator "Arrasto um arquivo pra dentro. Um só. O script que a gente terminou de madrugada."
+- narrator "Arrasto um arquivo pra dentro. Um só. O script que a gente virou a noite montando."
 - narrator "Ela lê o nome da pasta. Lê de novo. Não diz nada por tanto tempo que o moço do balcão vem ver se está tudo bem."
 - lia (neutral) "Uma pasta com um arquivo só é a coisa mais triste que eu já vi."
 - mc "Então põe mais."

@@ -141,9 +141,9 @@ label ch02_ep6:
     $ dj_silence_bgm()
     $ dj_open_chat("iris")
     chat_iris "Primeiro. Meu arquivo não está errado. Ele está ouvindo."
-    chat_iris "Segundo. Foi gerado na segunda, às 9h02, e conferido às 9h04."
+    chat_iris "Segundo. Foi gerado hoje, às 9h02, e conferido às 9h04."
     chat_iris "Terceiro. Impresso na HP do segundo andar. O nome dela é Marlene."
-    chat_iris "Quarto. 4.812 pessoas criaram conta nesta semana. Uma por linha."
+    chat_iris "Quarto. 4.812 contas criadas em sete dias, até as 9h02 de hoje. Uma por linha."
     chat_iris "Quinto. O senhor perguntou: 'quem é novo?'. Está no seu pedido, com a pontuação antiga."
     chat_iris "Sexto. Ninguém perguntou quem voltou."
     chat_iris "Sétimo. Ela sabe quem chegou. O senhor quer saber quem ficou. Seja gentil com ela."

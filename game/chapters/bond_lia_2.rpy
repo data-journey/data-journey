@@ -84,7 +84,7 @@ label lia_bond_2:
     show lia neutral
     "Ela empurra com dois dedos. Crio uma pasta nova, do lado da outra."
     on_screen "works"
-    "Arrasto um arquivo pra dentro. Um só. O script que a gente terminou de madrugada."
+    "Arrasto um arquivo pra dentro. Um só. O script que a gente virou a noite montando."
     "Ela lê o nome da pasta. Lê de novo. Não diz nada por tanto tempo que o moço do balcão vem ver se está tudo bem."
     lia "Uma pasta com um arquivo só é a coisa mais triste que eu já vi."
     mc "Então põe mais."

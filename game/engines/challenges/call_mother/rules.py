@@ -46,8 +46,8 @@ def _case(case_id: str, name: str, days: int, source: str = PLAYER_SOURCE) -> Fi
 
 # The name with spaces tells a copy of the two lines from a real call: only `Player` cleans it.
 CASES: tuple[FileCase, ...] = (
-    _case(CASE_NIGHT, "x7", 1),
-    _case(CASE_SPACES, "  q2 ", 1),
+    _case(CASE_NIGHT, "x7", 0),
+    _case(CASE_SPACES, "  q2 ", 0),
     _case(CASE_INNOCENT, "Ana", 3, CHANGED_SOURCE),
 )
 

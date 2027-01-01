@@ -129,9 +129,9 @@
 **NekoSlack:** `iris`
 
 - iris (chat) "Primeiro. Meu arquivo não está errado. Ele está ouvindo."
-- iris (chat) "Segundo. Foi gerado na segunda, às 9h02, e conferido às 9h04."
+- iris (chat) "Segundo. Foi gerado hoje, às 9h02, e conferido às 9h04."
 - iris (chat) "Terceiro. Impresso na HP do segundo andar. O nome dela é Marlene."
-- iris (chat) "Quarto. 4.812 pessoas criaram conta nesta semana. Uma por linha."
+- iris (chat) "Quarto. 4.812 contas criadas em sete dias, até as 9h02 de hoje. Uma por linha."
 - iris (chat) "Quinto. O senhor perguntou: 'quem é novo?'. Está no seu pedido, com a pontuação antiga."
 - iris (chat) "Sexto. Ninguém perguntou quem voltou."
 - iris (chat) "Sétimo. Ela sabe quem chegou. O senhor quer saber quem ficou. Seja gentil com ela."
