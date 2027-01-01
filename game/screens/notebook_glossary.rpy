@@ -14,9 +14,10 @@ init python:
 
     from engines.progression.services.bond import DEFAULT_BOND, MAX_BOND_RANK
     from engines.progression.services.mastery import DEFAULT_MASTERY, RANK_A, RANK_B, RANK_S
-    from engines.story.free_time import BondEventStatus, bond_event_status
+    from engines.story.free_time import BondEventStatus, bond_event_status, next_bond_event
 
     DJ_BOND_STATUS_TEXTS = {
+        BondEventStatus.ACCEPTED: _("Convite aceito: a cena já vem"),
         BondEventStatus.INVITING: _("Convite esperando no tempo livre"),
         BondEventStatus.LATER: _("Próximo Bond Event desbloqueado: chega nos próximos episódios"),
         BondEventStatus.LOCKED: _("O próximo Bond Event abre no próximo Rank"),
@@ -266,6 +267,8 @@ screen notebook_glossary(initial_tab=DJ_TAB_CONCEPTS, in_challenge=False, initia
                                         add Solid(DJ_PAPER_BORDER) ysize 2
 
                                         $ bond_status = bond_event_status(mentor_id, available_bond_events, completed_bond_events, dj_episode_id, EPISODES)
+                                        if dj_bond_tonight and dj_bond_tonight == next_bond_event(mentor_id, available_bond_events, completed_bond_events):
+                                            $ bond_status = BondEventStatus.ACCEPTED
                                         text DJ_BOND_STATUS_TEXTS[bond_status] size 20 color (DJ_CYAN_DEEP if bond_status is BondEventStatus.INVITING else DJ_INK_MUTED)
 
             ## ABA 4 — Onde eu parei

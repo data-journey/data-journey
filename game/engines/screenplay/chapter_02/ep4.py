@@ -141,9 +141,9 @@ COUNT_COUNTRIES = ChallengeLines(
             ja="`=` のあとが空っぽの行がある！5行目は最初の数、6行目は足したあとの数！",
         ),
         ERR_NOT_A_NUMBER: line(
-            pt_br="O Python só soma 1 com número! `counts` é a mesa inteira! O montinho é `counts[country]`!",
-            en="Python can only add 1 to a number! `counts` is the whole table! The pile is `counts[country]`!",
-            ja="1を足せるのは数だけ！`counts` はテーブル全部！山1つは `counts[country]`！",
+            pt_br="Só dá pra somar 1 com número, e sem aspas! O montinho é `counts[country]`, não a mesa toda!",
+            en="You can only add 1 to a number, without quotes! The pile is `counts[country]`, not the table!",
+            ja="1を足せるのは数だけ！数に引用符はいらない！山1つは `counts[country]`。テーブル全部じゃないよ！",
         ),
         ERR_COUNT_PYTHON: line(
             pt_br="O Python parou! Confere os nomes, `counts` e `country`, e se os colchetes abrem e fecham!",

@@ -62,6 +62,7 @@ def has_reached(target_id, episode_id, episode_ids):
 class BondEventStatus(Enum):
     """O que o Caderno diz sobre o próximo Bond Event de uma mentora."""
 
+    ACCEPTED = auto()
     INVITING = auto()
     LATER = auto()
     LOCKED = auto()
@@ -74,7 +75,4 @@ def bond_event_status(mentor_id, available_events, completed_events, episode_id,
     if event_id is None:
         seen = [done for done in completed_events if done.startswith(f"{mentor_id}_bond_")]
         return BondEventStatus.ALL_SEEN if len(seen) == MAX_BOND_RANK else BondEventStatus.LOCKED
-    first_episode_id = BOND_INVITE_EPISODES.get(event_id)
-    if first_episode_id is not None and has_reached(first_episode_id, episode_id, episode_ids):
-        return BondEventStatus.INVITING
-    return BondEventStatus.LATER
+    return BondEventStatus.INVITING if bond_invite(event_id, episode_id, episode_ids) else BondEventStatus.LATER

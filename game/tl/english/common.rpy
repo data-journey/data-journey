@@ -840,6 +840,9 @@ translate english strings:
     old "  Limite de [MAX_PIECE_CHARS] letras"
     new "  Limit: [MAX_PIECE_CHARS] letters"
 
+    old "Convite aceito: a cena já vem"
+    new "Invite accepted: the scene is coming"
+
     old "Convite esperando no tempo livre"
     new "An invitation is waiting in your free time"
 

@@ -7,7 +7,7 @@ init -1 python:
 
     from engines.core.contracts import resolve_localized
     from engines.screenplay.episodes import EPISODES
-    from engines.story.episodes import save_label, save_metadata
+    from engines.story.episodes import next_episode_id, save_label, save_metadata
     from engines.story.save_pages import AUTOMATIC_PAGES, EPISODE_PAGE, RECENT_SLOTS, next_page, previous_page, slot_to_replace
 
     ## O "_" inicial esconde este save provisório da lista e do botão Continuar.
@@ -71,6 +71,8 @@ label dj_end_of_content:
     $ renpy.force_autosave(take_screenshot=True, block=True)
     narrator "[DJ_END_OF_CONTENT_TEXT!t]"
     ## Save feito aqui, aberto numa versão que já tem o episódio seguinte: a história segue.
+    ## Save da v0.2.1-alpha não guardava qual era: é o seguinte ao último episódio aberto.
+    $ dj_waiting_episode = dj_waiting_episode or next_episode_id(dj_episode_id, EPISODES)
     if renpy.has_label(dj_waiting_episode):
         jump expression dj_waiting_episode
     return

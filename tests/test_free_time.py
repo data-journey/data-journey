@@ -82,6 +82,9 @@ class TestBondEventStatus(unittest.TestCase):
         self.assertIs(self.status(["lia_bond_3"], [LIA_1, LIA_2]), BondEventStatus.LATER)
         self.assertIs(self.status([], [f"lia_bond_{rank}" for rank in range(1, 6)]), BondEventStatus.ALL_SEEN)
 
+    def test_an_episode_without_invites_does_not_promise_one(self):
+        self.assertIs(self.status([LIA_1], [], "ch02_ep8"), BondEventStatus.LATER)
+
     def test_reaching_an_episode(self):
         self.assertTrue(has_reached("ch02_ep7", "ch02_ep7", EPISODES))
         self.assertTrue(has_reached("ch02_ep7", "ch02_ep9", EPISODES))

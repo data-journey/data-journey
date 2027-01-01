@@ -257,7 +257,7 @@ label ch02_ep9:
             mc "Só a prova."
             "Ela desce no ponto seguinte."
 
-    "No quadro branco tem a semana inteira em números. 9.888. 611 [ch02_missing_name!t]. 4.100. Uma tela vermelha, desenhada com carinho demais."
+    "No quadro branco tem a semana inteira em números. 9.888. 611 [CH02_MISSING_NAMES[ch02_missing_name]!t]. 4.100. Uma tela vermelha, desenhada com carinho demais."
     "A Yara põe mais um ponto: '340'. Me passa a caneta."
     "Escrevo embaixo: 'vistas pela Lia'. A linha sobe. A Yara não apaga."
     "A Yara põe o fone. A Lia leva a caneca vazia pra copa."

@@ -242,11 +242,11 @@ image pizza_lid_marked = Fixed(
 init python:
     def dj_tape_closeup(floor_path):
         """A fita vista de perto, no chão da copa: um quadro com o piso do próprio cenário."""
-        floor = Transform(floor_path, crop=(900, 850, 550, 225), xysize=(1100, 450))
+        floor = Transform(dj_asset(floor_path, Solid(DJ_PAPER_BORDER, xysize=(1920, 1080))), crop=(900, 850, 550, 225), xysize=(1100, 450))
         return Fixed(
             Solid(DJ_INK),
             Transform(floor, pos=(6, 6)),
-            Transform("images/props/tape_arc.png", pos=(76, 48)),
+            Transform(dj_asset("images/props/tape_arc.png", Solid(DJ_INK, xysize=(960, 80))), pos=(76, 48)),
             Transform(Text("2 m", size=40, bold=True, color=DJ_INK, substitute=False), rotate=-9, anchor=(0.5, 0.5), pos=(928, 368)),
             xysize=(1112, 462),
         )

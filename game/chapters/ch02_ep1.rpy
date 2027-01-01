@@ -22,9 +22,14 @@ define ch02_ep1_places = (
 )
 
 ## O nome que ele deu às 611 (`ch02_missing_name`): 2.5 e 2.9 repetem
-define CH02_MISSING_INCOMPLETE = _("incompletas")
-define CH02_MISSING_SHY = _("tímidas")
-define CH02_MISSING_NO_LEVEL = _("sem nível")
+define CH02_MISSING_INCOMPLETE = "incomplete"
+define CH02_MISSING_SHY = "shy"
+define CH02_MISSING_NO_LEVEL = "no_level"
+define CH02_MISSING_NAMES = {
+    CH02_MISSING_INCOMPLETE: _("incompletas"),
+    CH02_MISSING_SHY: _("tímidas"),
+    CH02_MISSING_NO_LEVEL: _("sem nível"),
+}
 
 ## Batidas do log de tempo do playtest
 define CH02_EP1_BEAT_RED = "2.1 Tela vermelha e desafio A"

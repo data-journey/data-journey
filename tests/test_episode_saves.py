@@ -11,7 +11,7 @@ sys.path.insert(0, str(REPO_ROOT / "game"))
 
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR
 from engines.screenplay.episodes import EPISODE_CH00, EPISODES
-from engines.story.episodes import save_label, save_metadata
+from engines.story.episodes import next_episode_id, save_label, save_metadata
 from engines.story.save_pages import (
     AUTO_PAGE,
     EPISODE_PAGE,
@@ -51,6 +51,15 @@ class TestSaveLabel(unittest.TestCase):
 
     def test_episode_from_a_newer_version_still_shows_the_player(self):
         self.assertEqual(save_label(save_metadata(RUN, "ch09_ep1", PLAYER), EPISODES, LANG_PT_BR), PLAYER)
+
+
+class TestNextEpisode(unittest.TestCase):
+    def test_an_old_save_finds_the_episode_after_the_one_it_played(self):
+        self.assertEqual(next_episode_id("ch01_ep9", EPISODES), "ch02_ep1")
+
+    def test_last_and_unknown_episodes_have_no_next(self):
+        self.assertEqual(next_episode_id(list(EPISODES)[-1], EPISODES), "")
+        self.assertEqual(next_episode_id("ch99_ep1", EPISODES), "")
 
 
 class TestPages(unittest.TestCase):

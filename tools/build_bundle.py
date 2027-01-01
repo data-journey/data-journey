@@ -14,6 +14,7 @@ Os arquivos que entram/saem do bundle são definidos por `build.classify` em `ga
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +30,7 @@ DEFAULT_DESTINATION = REPO_ROOT / "dist"
 DISTRIBUTE_TIMEOUT_SECONDS = 1800
 OPTIONS_FILE = "game/options.rpy"
 VERSION_PATTERN = re.compile(r'^define config\.version = "([^"]+)"', re.M)
+CI_TAG_VAR = "GITHUB_REF_NAME"
 EXIT_OK = 0
 EXIT_FAILED = 1
 
@@ -62,12 +64,14 @@ def version_tag_warning(version, tags):
 
 
 def warn_if_version_was_released():
-    """Lê a versão do jogo e as tags do git. Sem git (pacote do código), não há o que avisar."""
+    """Lê a versão do jogo e as tags do git. Sem git, ou no release da própria tag no CI, não há o que avisar."""
+    if shutil.which("git") is None:
+        return
     options_text = (REPO_ROOT / OPTIONS_FILE).read_text(encoding="utf-8")
     version = VERSION_PATTERN.search(options_text).group(1)
     listed = subprocess.run(["git", "tag"], check=False, cwd=REPO_ROOT, capture_output=True, text=True)
     warning = version_tag_warning(version, listed.stdout.split())
-    if warning:
+    if warning and os.environ.get(CI_TAG_VAR) != f"v{version}":
         print(warning, file=sys.stderr)
 
 

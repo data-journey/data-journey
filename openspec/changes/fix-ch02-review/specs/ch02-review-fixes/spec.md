@@ -75,7 +75,7 @@ As linhas de fichas de `collect_ids` e `sort_cards` DEVEM vir de `challenges/sha
 | CH2-C2 | `try`, `except`, `pass`, `lambda`, `not`, `and`, `or`, `assert`, `True`, `False`, `None` têm cor de palavra-chave; comentário usa a cor apagada | Teste de `highlight_code_line` |
 | CH2-C3 | Saída longa do terminal termina em `…` e pode ser lida inteira | No 2.3 A, o valor completo aparece ao focar a célula |
 | CH2-C4 | Com ilustração na tela, o menu de escolhas fica embaixo | No 2.8, o rosto da Lia fica visível durante os dois menus |
-| CH2-C5 | A aba Vínculos mostra o estado real do próximo Bond Event | Rank 2 com evento na fila mostra "Convite esperando no tempo livre" |
+| CH2-C5 | A aba Vínculos mostra o estado real do próximo Bond Event | Rank 2 com evento na fila mostra "Convite esperando no tempo livre" só em episódio que convida; depois do sim, "Convite aceito: a cena já vem" |
 | CH2-C6 | O fim do conteúdo salva sozinho e diz que salvou | Quem termina o 2.9 e fecha o jogo continua do fim do 2.9 |
 | CH2-C7 | O contorno do campo inativo tem contraste de 3:1 ou mais | Teste em `tests/test_contrast.py`, com os pares do chat |
 | CH2-C8 | O Zeca tem avatar e cor diferentes dos do jogador | Conversa do 2.4 |

@@ -96,7 +96,7 @@
 - narrator "Olho pra Yara. Ela está quase sorrindo. Eu vou lembrar desse 'quase'."
 - yara (neutral) "Faz com as outras."
 - mc "Que outras?"
-- yara "As 611 [ch02_missing_name!t]. Elas também têm país."
+- yara "As 611 [CH02_MISSING_NAMES[ch02_missing_name]!t]. Elas também têm país."
 - mc "Mas a teoria é da ilha."
 - yara "Então não vai doer."
 - narrator "Abro o arquivo das 611. Cada uma tem a data em que foi criada. Tento pegar a hora, e o Python me devolve a data inteira."

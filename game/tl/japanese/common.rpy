@@ -840,6 +840,9 @@ translate japanese strings:
     old "  Limite de [MAX_PIECE_CHARS] letras"
     new "  [MAX_PIECE_CHARS]文字まで"
 
+    old "Convite aceito: a cena já vem"
+    new "約束済み：もうすぐイベント"
+
     old "Convite esperando no tempo livre"
     new "自由時間に、おさそいが待っています"
 

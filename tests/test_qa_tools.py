@@ -70,6 +70,11 @@ class TestRepoRules(unittest.TestCase):
         resume = state.partition("def resume_bgm_after_load")[2]
         self.assertLess(resume.index("if dj_bgm_silenced"), resume.index("dj_play_bgm("))
 
+    def test_challenge_remembers_the_silence_before_its_own_music(self):
+        bridge = (REPO_ROOT / "game/screens/dj_screen_bridge.rpy").read_text(encoding="utf-8")
+        run = bridge.partition("label dj_run_challenge(")[2]
+        self.assertLess(run.index("dj_was_silent = dj_bgm_silenced"), run.index("dj_play_bgm(DJ_BGM_CHALLENGE)"))
+
     def test_hex_colors(self):
         text = 'text "a" color "#FAF6EE"\nadd Solid(DJ_INK)\n$ c = \'#abc\'\n'
         self.assertEqual(repo_rules.find_hex_colors(text), [1, 3])

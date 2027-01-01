@@ -164,6 +164,7 @@ class TestStopReport(ChallengeChecks, unittest.TestCase):
         ('raise ValueError("totals differ")',),
         ("raise ValueError(f'{total} x {expected}')",),
         ('raise Exception("no")',),
+        ('print("no"); raise ValueError("no")',),
     )
 
     def test_the_example_prints_what_it_says(self):

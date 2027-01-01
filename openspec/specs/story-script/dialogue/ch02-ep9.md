@@ -234,7 +234,7 @@
    - narrator "Mais tarde, no ônibus, vou com ela no colo. Uma senhora pergunta se sobrou pizza."
    - mc "Só a prova."
    - narrator "Ela desce no ponto seguinte."
-- narrator "No quadro branco tem a semana inteira em números. 9.888. 611 [ch02_missing_name!t]. 4.100. Uma tela vermelha, desenhada com carinho demais."
+- narrator "No quadro branco tem a semana inteira em números. 9.888. 611 [CH02_MISSING_NAMES[ch02_missing_name]!t]. 4.100. Uma tela vermelha, desenhada com carinho demais."
 - narrator "A Yara põe mais um ponto: '340'. Me passa a caneta."
 - narrator "Escrevo embaixo: 'vistas pela Lia'. A linha sobe. A Yara não apaga."
 - narrator "A Yara põe o fone. A Lia leva a caneca vazia pra copa."
