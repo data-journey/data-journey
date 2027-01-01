@@ -10,8 +10,8 @@
 *No fim da cena do tempo livre com a mentora, em qualquer episódio noturno a partir do 2.9, depois do Bond Event 1 dela.*
 - narrator "Estou indo embora quando ela fala, sem virar."
 - yara (neutral) "Seu carregador ficou na sala de reunião."
-- mc "Eu pego amanhã."
-- yara "Amanhã a sala está reservada. Hoje, não. Eu vou estar lá mais tarde. Por outro motivo."
+- mc "Eu pego outro dia."
+- yara "Outro dia a sala está reservada. Hoje, não. Eu vou estar lá mais tarde. Por outro motivo."
 
 ### RESPONDER
 
@@ -63,16 +63,16 @@
 
 1. **"Nenhum dos dois. Ela gostou."**
    - yara (neutral) "Como você sabe?"
-   - mc "Porque ela passou o resto do dia repetindo baixinho. Com a sua voz."
+   - mc "Porque ela ficou repetindo baixinho. Com a sua voz."
 2. **"Você também contou os quarenta?"**
    - yara (blush) "Eu cronometro tudo."
-   - mc "Ela passou o resto do dia repetindo. Baixinho. Com a sua voz."
+   - mc "Ela ficou repetindo. Baixinho. Com a sua voz."
 3. **"Ela contou pra cafeteira."**
    - yara (shock) "O quê?"
-   - mc "As duas palavras. O dia inteiro. Com a sua voz."
+   - mc "As duas palavras. Mais de uma vez. Com a sua voz."
 - narrator "Ela fica quieta."
 - yara (neutral) "Com a minha voz."
-- mc "Com fone e tudo. O fone era imaginário."
+- mc "Com a pausa e tudo."
 - narrator "Ela vira pro quadro. Escolhe um canto vazio. Escreve uma palavra, pequena, do tamanho de um recado pra si mesma."
 - tela `funcionou`
 - narrator "Não comento o rosto dela. Ele dura pouco, e eu quero que dure."

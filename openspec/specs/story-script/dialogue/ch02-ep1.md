@@ -152,6 +152,7 @@
   - narrator "Na próxima eu começo pela última linha. Ela lê isso na minha cara e vai guardar o cabo."
 
 - narrator "Seguro o projetor enquanto ela fecha a tampa. Ele ainda está quente."
+- narrator "Antes de sair, ela copia o 611 num papelzinho. De tarde ele já está no quadro da sala de dados, na mesma letra pequena."
 - narrator "A Lia passa pano na mesa, no lugar exato em que o café ia cair. Está seco."
 
 ### PERGUNTAR · Lia (saída: "Devolver o pano")

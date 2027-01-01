@@ -90,7 +90,7 @@ label ch02_ep8:
     ## CENA 2 — Suspeita
     show lia explaining
     "Meia-noite. Trinta pedaços do script já voltaram pro lugar. O trigésimo primeiro é esquisito."
-    "São contas. Têm tudo o que um jogador tem: nome, dias, país. E têm mais. Sem nível. Nascidas às três da manhã. Nunca voltaram."
+    "São contas. Têm tudo o que um jogador tem: nome, dias, país. E têm mais. Sem nível. Nascidas às três da manhã. Zero dia de jogo."
     show lia neutral
     lia "Fantasma! Vou chamar de fantasma!"
     mc "Fantasma já morreu. A gente não sabe nem se é culpado."
@@ -265,7 +265,8 @@ label ch02_ep8:
     "O script roda. Do começo ao fim. Verde. A Lia segura a minha manga."
     on_screen "total: 5152"
     yara "A Íris contou quantas?"
-    mc "4.812."
+    mc "4.812. Recontou hoje, às oito. A lista do relatório fechou na quarta."
+    "Quem chegou depois de quarta fica pro próximo relatório. O script sabe disso: ele olha o primeiro dia de jogo de cada um."
     show lia neutral
     "A Yara faz a conta sem olhar pro papel. Eu faço a conta olhando pra ela."
     yara "Trezentas e quarenta a mais."

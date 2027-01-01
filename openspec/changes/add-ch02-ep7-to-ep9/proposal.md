@@ -34,6 +34,9 @@ Lia +2 fixos no "Boa, Lia", para todo jogador. Nenhuma escolha dos três episód
 | E5 | O total do script é 5.152 contra 4.812 da Íris | A diferença é 340, a mesma de 458 menos 118 |
 | E7 | No terceiro teste do 2.8 B, `player.py` guarda os dias em outra gaveta | Copiar as linhas da mãe, mesmo limpando o nome, quebra; `super()` acompanha |
 | E8 | Rank S aceita 4 testes reprovados com 2 linhas e 5 com 3 linhas | Mesma regra dos outros desafios |
+| E9 | A lista da Íris é de quarta, e ela reconta na sexta; as 340 passam pelo corte por não terem primeiro dia de jogo (aprovado em 2027-01-01) | Com o arquivo de segunda, a diferença se explicava por arquivo velho |
+| E10 | Lia 2 aceita no 2.9 toca depois do gancho, no sábado às 6h10 (aprovado em 2027-01-01) | Antes do gancho, a manhã vinha antes da noite |
+| E11 | Mapa e café nas manhãs, editor livre e treinos de `None` e `with open` ficam para depois do teste com jogadores; a tradução das cenas espera o PT-BR aprovado (aprovado em 2027-01-01) | Nada obrigatório depende deles |
 | E6 | Os sprites da Lia saem nas duas ilustrações | A arte já traz as personagens |
 
 ## Fora desta mudança

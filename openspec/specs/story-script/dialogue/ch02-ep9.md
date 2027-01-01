@@ -134,7 +134,9 @@
 - narrator "Rolo. Segunda, um montinho. Quarta, outro. Sempre de madrugada, sempre no mesmo segundo. Sempre alguém que nunca voltou."
 - yara (explaining) "O bônus caiu no mesmo segundo."
 - lia (explaining) "O serviço de boas-vindas é rápido, ué! Esse nunca deu um erro!"
-- narrator "Elas ganham as gemas e ficam paradas. Não entram na missão um. Não abrem o mapa. Eu já vi isso."
+- narrator "Elas ganham as gemas e ficam paradas. Não entram na missão um. Não abrem o mapa."
+- mc "Nenhum primeiro dia de jogo. Foi por aí que elas passaram pelo corte."
+- narrator "Eu já vi isso."
 - mc "Em arena. O adversário que nasce do seu lado, pega o prêmio e anda contra a parede."
 - mc "São bots."
 - narrator "A palavra fica no meio da mesa. Trezentas e quarenta. Sem rosto."
@@ -233,6 +235,8 @@
 - narrator "No quadro branco tem a semana inteira em números. 611. 4.100. Uma tela vermelha, desenhada com carinho demais."
 - narrator "A Yara põe mais um ponto: '340'. Me passa a caneta."
 - narrator "Escrevo embaixo: 'vistas pela Lia'. A linha sobe. A Yara não apaga."
+- narrator "A Yara põe o fone. A Lia leva a caneca vazia pra copa."
+- narrator "Pela porta, ouço duas palavras, bem baixinho, com a voz da Yara. A cafeteira não responde."
 
 ## Tempo livre
 
@@ -261,6 +265,8 @@
 - iris (chat) "Segunda-feira eu desço."
 - narrator "Leio três vezes. A Íris nunca desce. Tem gente que trabalha aqui há um ano e acha que ela é um programa."
 - narrator "Apago a luz. Em algum lugar do prédio, um elevador ganhou um compromisso."
+
+**Sábado, 6h10:** se ele aceitou o convite da Lia nesta sexta, toca aqui o Bond Event Lia 2 (`bond-lia-2.md`).
 
 ### Tempo livre · Copa
 

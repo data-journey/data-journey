@@ -159,7 +159,9 @@ label ch02_ep9:
     yara "O bônus caiu no mesmo segundo."
     show lia explaining
     lia "O serviço de boas-vindas é rápido, ué! Esse nunca deu um erro!"
-    "Elas ganham as gemas e ficam paradas. Não entram na missão um. Não abrem o mapa. Eu já vi isso."
+    "Elas ganham as gemas e ficam paradas. Não entram na missão um. Não abrem o mapa."
+    mc "Nenhum primeiro dia de jogo. Foi por aí que elas passaram pelo corte."
+    "Eu já vi isso."
     mc "Em arena. O adversário que nasce do seu lado, pega o prêmio e anda contra a parede."
     mc "São bots."
     "A palavra fica no meio da mesa. Trezentas e quarenta. Sem rosto."
@@ -254,12 +256,15 @@ label ch02_ep9:
     "No quadro branco tem a semana inteira em números. 611. 4.100. Uma tela vermelha, desenhada com carinho demais."
     "A Yara põe mais um ponto: '340'. Me passa a caneta."
     "Escrevo embaixo: 'vistas pela Lia'. A linha sobe. A Yara não apaga."
+    "A Yara põe o fone. A Lia leva a caneca vazia pra copa."
+    "Pela porta, ouço duas palavras, bem baixinho, com a voz da Yara. A cafeteira não responde."
 
     ## TEMPO LIVRE
     call dj_spend_free_time(_("Sexta, seis da tarde"), "ch02_ep9_places") from after_ch02_ep9_free_time
 
-    ## Antes do gancho: as noites com a Yara e com a Lia acontecem antes de ele voltar pra casa
-    call dj_play_bond_event from after_ch02_ep9_bond
+    ## Antes do gancho: a noite acontece antes de ele voltar pra casa. Lia 2 é às 6h10 da manhã: fica pro sábado
+    if dj_bond_tonight != "lia_bond_2":
+        call dj_play_bond_event from after_ch02_ep9_bond
 
     ## GANCHO
     scene bg player_bedroom_night with dissolve
@@ -285,6 +290,9 @@ label ch02_ep9:
     $ dj_close_chat()
     "Leio três vezes. A Íris nunca desce. Tem gente que trabalha aqui há um ano e acha que ela é um programa."
     "Apago a luz. Em algum lugar do prédio, um elevador ganhou um compromisso."
+
+    ## SÁBADO, 6h10 — só Lia 2 ainda pode estar esperando aqui
+    call dj_play_bond_event from after_ch02_ep9_bond_morning
 
     $ dj_playtest.finish_chapter()
     jump expression dj_next_episode_label("ch03_ep1")

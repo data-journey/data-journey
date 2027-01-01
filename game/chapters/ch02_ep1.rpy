@@ -170,6 +170,7 @@ label ch02_ep1:
     call dj_ask_questions("ch02_ep1_yara_wheel", "Ajudar com o projetor") from after_ch02_ep1_yara_wheel
 
     "Seguro o projetor enquanto ela fecha a tampa. Ele ainda está quente."
+    "Antes de sair, ela copia o 611 num papelzinho. De tarde ele já está no quadro da sala de dados, na mesma letra pequena."
     hide yara
     show lia neutral at left
     with dissolve

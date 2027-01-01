@@ -159,8 +159,8 @@ Do Cap. 1 em diante, pontos vêm só de cenas; o Rank do desafio muda a fala e o
 
 | Conceito de apoio | Onde aparece | Treino |
 | :-- | :-- | :-- |
-| `None` | 2.1 B, na explicação | fim do Cap. 2 |
-| `with open` | 2.6, pergunta à Yara e código pronto | fim do Cap. 2 |
+| `None` | 2.1 B, na explicação | depois do teste com jogadores (decidido em 2027-01-01) |
+| `with open` | 2.6, pergunta à Yara e código pronto | depois do teste com jogadores (decidido em 2027-01-01) |
 | `LIMIT` · `IN` | 3.1 A · 3.2 A, código pronto | fim do Cap. 3 |
 | `SUM`, `AVG`, `MIN`, `MAX` | 3.3 B e 3.4 A, código pronto | fim do Cap. 3 |
 | `COUNT(DISTINCT)` | 3.4, pergunta à Íris | fim do Cap. 3 |

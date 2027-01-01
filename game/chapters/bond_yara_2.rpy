@@ -6,8 +6,8 @@ label yara_bond_2_invite:
     "Estou indo embora quando ela fala, sem virar."
     show yara neutral
     yara "Seu carregador ficou na sala de reunião."
-    mc "Eu pego amanhã."
-    yara "Amanhã a sala está reservada. Hoje, não. Eu vou estar lá mais tarde. Por outro motivo."
+    mc "Eu pego outro dia."
+    yara "Outro dia a sala está reservada. Hoje, não. Eu vou estar lá mais tarde. Por outro motivo."
 
     menu:
         "Então eu passo lá mais tarde.":
@@ -70,20 +70,20 @@ label yara_bond_2:
         "Nenhum dos dois. Ela gostou.":
             show yara neutral
             yara "Como você sabe?"
-            mc "Porque ela passou o resto do dia repetindo baixinho. Com a sua voz."
+            mc "Porque ela ficou repetindo baixinho. Com a sua voz."
         "Você também contou os quarenta?":
             show yara blush
             yara "Eu cronometro tudo."
-            mc "Ela passou o resto do dia repetindo. Baixinho. Com a sua voz."
+            mc "Ela ficou repetindo. Baixinho. Com a sua voz."
         "Ela contou pra cafeteira.":
             show yara shock
             yara "O quê?"
-            mc "As duas palavras. O dia inteiro. Com a sua voz."
+            mc "As duas palavras. Mais de uma vez. Com a sua voz."
 
     show yara neutral
     "Ela fica quieta."
     yara "Com a minha voz."
-    mc "Com fone e tudo. O fone era imaginário."
+    mc "Com a pausa e tudo."
     "Ela vira pro quadro. Escolhe um canto vazio. Escreve uma palavra, pequena, do tamanho de um recado pra si mesma."
     on_screen "funcionou"
     show yara happy

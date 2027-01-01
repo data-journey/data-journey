@@ -40,8 +40,8 @@ def _case(case_id: str, name: str, days: int) -> FileCase:
 
 
 CASES: tuple[FileCase, ...] = (
-    _case(CASE_NIGHT, "x7", 1),
-    _case(CASE_OTHER_NIGHT, "q2", 1),
+    _case(CASE_NIGHT, "x7", 0),
+    _case(CASE_OTHER_NIGHT, "q2", 0),
     _case(CASE_INNOCENT, "Ana", 3),
 )
 

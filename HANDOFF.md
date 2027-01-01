@@ -1,6 +1,6 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2027-01-01 · **Branch:** `feat/cap2-night-sound` · **Fase:** Vertical Slice; Capítulos 1 e 2 com os 9 episódios montados cada
+**Atualizado em:** 2027-01-01 · **Branch:** `develop` · **Fase:** Vertical Slice; Capítulos 1 e 2 com os 9 episódios montados cada
 
 ## Comece por aqui
 Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e comece o Capítulo 3."**

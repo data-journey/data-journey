@@ -154,7 +154,7 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
-- No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.
+- No Cap. 1, cada linha digitada DEVE ser um campo próprio. O Cap. 2 segue a mesma regra; o editor livre de várias linhas fica para depois do teste com jogadores (decidido em 2027-01-01).
 
 **Montar com blocos (aprovado em 2026-12-28):** todo desafio digitado DEVE ter esse botão desde o começo.
 - Os blocos montam o mesmo código, que passa pelo mesmo teste e pode dar Rank S.
