@@ -14,6 +14,7 @@ from engines.challenges.champion.rules import CASE_YESTERDAY as CASE_RANKING_YES
 from engines.challenges.collect_ids.rules import CASE_FRIDAY
 from engines.challenges.collect_ids.rules import CASE_TODAY as CASE_IDS_TODAY
 from engines.challenges.collect_ids.rules import CASE_YESTERDAY as CASE_IDS_YESTERDAY
+from engines.challenges.count_countries.rules import CASE_HANDFUL, CASE_ISLAND, CASE_ONE_EACH
 from engines.challenges.first_assert.rules import CASE_COUNTS_EVERYONE, CASE_RIGHT, CASE_SKIPS_ONE_MATCH
 from engines.challenges.first_function.rules import CASE_SERVER_1, CASE_SERVER_4, CASE_SERVER_7
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
@@ -28,6 +29,7 @@ from engines.challenges.loop_sum.rules import (
     ENTERED_SKIPPED,
     ENTERED_YES,
 )
+from engines.challenges.match_ids.rules import CASE_BRAZIL, CASE_JAPAN, CASE_TUVALU
 from engines.challenges.missing_level.rules import CASE_BLANK as CASE_LEVEL_BLANK
 from engines.challenges.missing_level.rules import CASE_COMPLETE as CASE_LEVEL_COMPLETE
 from engines.challenges.missing_level.rules import CASE_MISSING as CASE_LEVEL_MISSING
@@ -217,6 +219,16 @@ UNIQUE_IDS_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_MANY: line(pt_br="vários", en="many", ja="何回も"),
     CASE_NO_REPEAT: line(pt_br="sem repetir", en="no repeat", ja="重複なし"),
 }
+COUNT_COUNTRIES_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_HANDFUL: line(pt_br="um punhado", en="a handful", ja="ひとつかみ"),
+    CASE_ISLAND: line(pt_br="a ilha", en="the island", ja="島"),
+    CASE_ONE_EACH: line(pt_br="um de cada", en="one each", ja="1人ずつ"),
+}
+MATCH_IDS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_BRAZIL: line(pt_br="Brasil", en="Brazil", ja="ブラジル"),
+    CASE_JAPAN: line(pt_br="Japão", en="Japan", ja="日本"),
+    CASE_TUVALU: line(pt_br="Tuvalu, a ilha", en="Tuvalu island", ja="ツバル（島）"),
+}
 WEEKLY_REPORT_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_WEEKLY_SERVER_1: line(pt_br="servidor 1", en="server 1", ja="サーバー1"),
     CASE_WEEKLY_SERVER_2: line(pt_br="servidor 2", en="server 2", ja="サーバー2"),
@@ -353,6 +365,16 @@ UNIQUE_IDS_EXPECTED = line(
     pt_br="Cada id uma vez só: `['P04', 'P12', 'P31']`.",
     en="Each id only once: `['P04', 'P12', 'P31']`.",
     ja="どの `id` も1回だけ：`['P04', 'P12', 'P31']`。",
+)
+COUNT_COUNTRIES_EXPECTED = line(
+    pt_br="O total de cada país: `{'Brazil': 3, 'Tuvalu': 1}`.",
+    en="The total of each country: `{'Brazil': 3, 'Tuvalu': 1}`.",
+    ja="国ごとの合計：`{'Brazil': 3, 'Tuvalu': 1}`。",
+)
+MATCH_IDS_EXPECTED = line(
+    pt_br="Quantos jogaram, de quantos moram lá, e os ids: `2 of 3: ['P12', 'P31']`.",
+    en="How many played, out of how many live there, and the ids: `2 of 3: ['P12', 'P31']`.",
+    ja="その国の何人中、何人が遊んだかと、その `id`：`2 of 3: ['P12', 'P31']`。",
 )
 WEEKLY_REPORT_EXPECTED = line(
     pt_br="Quantos jogaram e os nomes limpos deles: `Active: 2 ['zeca', 'lia']`.",

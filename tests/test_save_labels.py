@@ -14,12 +14,14 @@ from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
 from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
 from engines.challenges.collect_ids.content import CHALLENGE_ID_COLLECT_IDS
+from engines.challenges.count_countries.content import CHALLENGE_ID_COUNT_COUNTRIES
 from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
 from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
 from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.match_ids.content import CHALLENGE_ID_MATCH_IDS
 from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
 from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
 from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
@@ -41,6 +43,7 @@ from engines.data.glossary_model import (
     NOTE_APPEND,
     NOTE_COMPARISON,
     NOTE_COMPREHENSION,
+    NOTE_COUNT_GROUP,
     NOTE_DICT,
     NOTE_F_STRING,
     NOTE_FUNCTION,
@@ -49,6 +52,7 @@ from engines.data.glossary_model import (
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
     NOTE_LOOP_ACCUMULATOR,
+    NOTE_MATCH_BY_ID,
     NOTE_READ_ERROR,
     NOTE_SCOPE,
     NOTE_SET,
@@ -97,6 +101,7 @@ class TestSaveLabels(unittest.TestCase):
             "ch02_ep1": (NOTE_TRY_EXCEPT, CHALLENGE_ID_SKIP_BLANK, NOTE_GET, CHALLENGE_ID_MISSING_LEVEL),
             "ch02_ep2": (NOTE_SORTED, CHALLENGE_ID_SORT_POINTS, NOTE_LAMBDA, CHALLENGE_ID_SORT_CARDS),
             "ch02_ep3": (NOTE_COMPREHENSION, CHALLENGE_ID_COLLECT_IDS, NOTE_SET, CHALLENGE_ID_UNIQUE_IDS),
+            "ch02_ep4": (NOTE_COUNT_GROUP, CHALLENGE_ID_COUNT_COUNTRIES, NOTE_MATCH_BY_ID, CHALLENGE_ID_MATCH_IDS),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

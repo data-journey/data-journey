@@ -102,6 +102,12 @@ _EPISODES = (
         line(pt_br="Primeiro. Segundo.", en="First. Second.", ja="第一に。第二に。"),
         _WEEK_2_TUESDAY,
     ),
+    Episode(
+        "ch02_ep4",
+        "2.4",
+        line(pt_br="Todo mundo mora na ilha", en="Everyone Lives on the Island", ja="みんな島に住んでいる"),
+        _WEEK_2_TUESDAY,
+    ),
 )
 
 EPISODES = {episode.episode_id: episode for episode in _EPISODES}
