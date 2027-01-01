@@ -23,7 +23,7 @@ CASE_ZECA = "zeca"
 CREATED_AT: dict[str, str] = {
     CASE_TUVALU: "2026-03-10T03:12:00",
     CASE_PERU: "2026-03-10T03:47:00",
-    CASE_ZECA: "2023-05-06T21:05:00",
+    CASE_ZECA: "2025-05-06T21:05:00",
 }
 
 

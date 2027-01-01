@@ -5,7 +5,7 @@ import re
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_LEVEL = "line_level"
@@ -77,6 +77,7 @@ ERR_BLANK = "BLANK"
 ERR_SELF_LOST = "SELF_LOST"
 ERR_BACKWARDS = "BACKWARDS"
 ERR_NOT_KEPT = "NOT_KEPT"
+ERR_OTHER_DRAWER = "OTHER_DRAWER"
 ERR_PYTHON = "PYTHON"
 ERR_SWAPPED = "SWAPPED"
 ERR_SAME_FOR_ALL = "SAME_FOR_ALL"
@@ -87,6 +88,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_SELF_LOST: (MENTOR_LIA, EXPR_PANIC),
     ERR_BACKWARDS: (MENTOR_LIA, EXPR_GRIN),
     ERR_NOT_KEPT: (MENTOR_LIA, EXPR_EXPLAINING),
+    ERR_OTHER_DRAWER: (MENTOR_LIA, EXPR_PANIC),
     ERR_PYTHON: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_SWAPPED: (MENTOR_LIA, EXPR_PANIC),
     ERR_SAME_FOR_ALL: (MENTOR_LIA, EXPR_GRIN),
@@ -94,6 +96,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
 }
 
 _REPLACES_SELF = re.compile(r"^\s*self\s*=")
+_KEEPS_IN_SELF = re.compile(r"^\s*self\.\w+\s*=(?!=)")
 _READS_FROM_SELF = re.compile(r"=\s*self\.")
 
 
@@ -103,11 +106,13 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
         return None
     error = python_error(rows)
     first = next(row for row in rows if row.case_id == CASE_ANA)
+    is_missing = error is not None and error.kind is ErrorKind.ATTRIBUTE
     checks = (
-        (any(not code_only(piece).strip() for piece in pieces), ERR_BLANK),
+        (any(is_blank(piece) for piece in pieces), ERR_BLANK),
         (any(_REPLACES_SELF.search(piece) for piece in pieces), ERR_SELF_LOST),
         (any(_READS_FROM_SELF.search(piece) for piece in pieces), ERR_BACKWARDS),
-        (error is not None and error.kind is ErrorKind.ATTRIBUTE, ERR_NOT_KEPT),
+        (is_missing and all(_KEEPS_IN_SELF.search(piece) for piece in pieces), ERR_OTHER_DRAWER),
+        (is_missing, ERR_NOT_KEPT),
         (error is not None, ERR_PYTHON),
         (first.actual == SWAPPED, ERR_SWAPPED),
         (first.status == STATUS_PASS, ERR_SAME_FOR_ALL),

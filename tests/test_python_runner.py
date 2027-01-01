@@ -257,6 +257,24 @@ class SandboxTests(RunnerTestCase):
         names = created_attributes([ast.parse("class A:\n    def level(self):\n        self.format = self.days")])
         self.assertEqual(names, {"level"})
 
+    def test_a_class_cannot_hide_its_size_from_the_brakes(self):
+        """Cada um destes códigos congelava o jogo."""
+        grow = "for i in range(40):\n    x = {}\nprint(x)"
+        rows = "rows = [[] for i in range(40)]\ne = ValueError(rows[0])\nfor i in range(39):\n"
+        rows += "    rows[i].append(rows[i + 1])\n    rows[i].append(rows[i + 1])\n"
+        view = "class A:\n    def go(self):\n        self.mapping = 1\nx = 1\n"
+        cases = (
+            ("class I(int):\n    def bit_length(self): return 0\nI(9) ** I(999999999)", ErrorKind.NOT_YET),
+            ("class D(dict):\n    def keys(self): return []\nx = 1\n" + grow.format("D(a=x, b=x)"), ErrorKind.NOT_YET),
+            ("class L(list):\n    def go(self): pass\nx = 1\n" + grow.format("L([x, x]).go"), ErrorKind.NOT_YET),
+            ("class L(Exception):\n    def go(self): pass\nx = 1\n" + grow.format("L(x, x).go"), ErrorKind.NOT_YET),
+            (view + grow.format("{1: x, 2: x}.keys().mapping"), ErrorKind.NOT_YET),
+            (rows + "raise e", ErrorKind.TOO_BIG),
+        )
+        for code, kind in cases:
+            with self.subTest(code=code):
+                self.assertEqual(run_code(code).error.kind, kind)
+
     def test_raise_stops_the_program_and_shows_its_message(self):
         for source, detail in (
             ('raise ValueError("totals differ")', "ValueError: totals differ"),

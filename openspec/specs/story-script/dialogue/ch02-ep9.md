@@ -238,7 +238,7 @@
 
 ## Gancho
 
-**Cenário:** `player_bedroom`
+**Cenário:** `player_bedroom_night`
 
 - narrator "Dez da noite. A Semana 2 acabou. Estou deitado, tentando pensar em nada, e o nada tem trezentas e quarenta contas."
 

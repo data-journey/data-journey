@@ -252,6 +252,10 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | `pixelneko_data_room_night.png` | Sala de dados, de madrugada | 2.8; volta em 6.5, 7.6, 7.7 e no fim | `game/images/backgrounds/pixelneko_data_room.png` | Essencial | **No jogo** (2027-01-01) |
 | `corner_bakery_rain.png` | Padaria da esquina, chuva às 6h10 | Bond da Lia, Rank 2 | `game/images/backgrounds/corner_bakery.png` | Bom ter | **No jogo** (2027-01-01) |
+| `pixelneko_corridor_night.png` | Corredor às 23h, mesma arte de dia com a luz trocada | 2.8, cena 1 | `game/images/backgrounds/pixelneko_corridor.png` | Essencial | **No jogo** (2027-01-01) |
+| `pixelneko_break_room_dim.png` | Copa apagada, mesma arte de dia com a luz trocada | 2.8, tempo livre | `game/images/backgrounds/pixelneko_break_room.png` | Essencial | **No jogo** (2027-01-01) |
+| `pixelneko_meeting_room_night.png` | Sala de reunião à noite, mesma arte de dia com a luz trocada | Bond da Yara, Rank 2 | `game/images/backgrounds/pixelneko_meeting_room.png` | Essencial | **No jogo** (2027-01-01) |
+| `player_bedroom_night.png` | Quarto dele à noite, mesma arte de dia com a luz trocada | 2.4, 2.6 e 2.9 | `game/images/backgrounds/player_bedroom.png` | Essencial | **No jogo** (2027-01-01) |
 
 ### Estilo de cenário
 

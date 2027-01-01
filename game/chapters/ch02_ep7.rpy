@@ -253,6 +253,7 @@ label ch02_ep7:
 
     ## GANCHO
     scene bg pixelneko_data_room_night with dissolve
+    $ dj_play_bgm(DJ_BGM_NIGHT)
     show lia neutral at left with dissolve
     "Onze da noite. A Yara foi pra casa às oito, depois de ajeitar a minha cadeira, a da Lia e uma que estava vazia."
     "O script está em pedaços na tela. Trinta e um pedaços. A gente numerou."
@@ -260,6 +261,7 @@ label ch02_ep7:
     mc "Agora ele é feio em partes. É mais fácil de carregar."
     "Ela vai responder. Não responde."
     $ dj_silence_bgm()
+    $ dj_play_sfx(DJ_SFX_ELEVATOR)
     "No fim do corredor, o elevador apita. Ninguém chamou."
     show lia panic
     lia "...Você pediu alguma coisa?"

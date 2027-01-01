@@ -75,11 +75,13 @@ Todo asset necessário para o Capítulo 0 DEVE obedecer aos caminhos definitivos
 | **Painéis Guia Mangá · Laço `for` (4)** | `images/manga_panels/ch00_p5_loop.png`<br>`images/manga_panels/ch00_p6_accumulator.png`<br>`images/manga_panels/ch00_p7_loop_trap.png`<br>`images/manga_panels/ch00_p8_filter_sum.png` | `1280x720` estilo página de mangá | Must Have | Placeholder (arte MVP no jogo) |
 | **Painéis Guia Mangá · Testes (4)** | `images/manga_panels/ch00_p9_test_case.png`<br>`images/manga_panels/ch00_p10_edge_cases.png`<br>`images/manga_panels/ch00_p11_read_failure.png`<br>`images/manga_panels/ch00_p12_minimal_fix.png` | `1280x720` estilo página de mangá | Must Have | Placeholder (arte MVP no jogo) |
 | **Tipografia (1)** | `fonts/MPLUS1p-Regular.ttf` (+ `Bold.ttf`) | Google Fonts (OFL) | Must Have | Final |
-| **BGM / SFX** | `audio/bgm/office_slice_of_life.ogg`, `challenge_focus.ogg`<br>`audio/sfx/alert.ogg`, `click.ogg`, `pass.ogg`, `fail.ogg`, `affinity.ogg`, `chat_message.ogg` | OGG Vorbis. SFX: prontos, sintetizados por `tools/make_sfx.py`. BGM: 2 faixas provisórias, compostas por `tools/make_bgm.py`; o criador pode trocar (DOVA-SYNDROME / Freesound / Pixabay) | Should Have | Placeholder (músicas por síntese); SFX prontos |
+| **BGM / SFX** | `audio/bgm/office_slice_of_life.ogg`, `challenge_focus.ogg`, `quiet_night.ogg`<br>`audio/sfx/alert.ogg`, `click.ogg`, `pass.ogg`, `fail.ogg`, `affinity.ogg`, `chat_message.ogg`, `elevator_ding.ogg`, `soft_rain.ogg` | OGG Vorbis. SFX: prontos, sintetizados por `tools/make_sfx.py`. BGM: 3 faixas provisórias, compostas por `tools/make_bgm.py`; o criador pode trocar (DOVA-SYNDROME / Freesound / Pixabay) | Should Have | Placeholder (músicas por síntese); SFX prontos |
 | **Vozes JP (Clipes)** | `audio/voice/yara_<tag>.ogg` (10 tags)<br>`audio/voice/lia_<tag>.ogg` (10 tags) | OGG Vorbis (VOICEVOX no protótipo, com créditos em `CREDITS.md`) | Should Have | Falta |
 
 **Uso do som (`game/sound.rpy`):**
-- `dj_play_bgm(DJ_BGM_OFFICE)` no início do capítulo e no menu principal; `dj_run_challenge` e o treino trocam para `DJ_BGM_CHALLENGE` com fade e voltam depois. O replay não troca a música.
+- `dj_play_bgm(DJ_BGM_OFFICE)` no início do capítulo e no menu principal; `dj_run_challenge` e o treino trocam para `DJ_BGM_CHALLENGE` com fade e voltam depois para a música da cena (`dj_scene_bgm`), que também é a que toca ao carregar um save.
+- Cena de madrugada usa `DJ_BGM_NIGHT`. Som de lugar, como a chuva, toca em loop no canal `ambience` com `dj_play_ambience` e para com `dj_stop_ambience`.
+- O replay não troca a música.
 - Sem o `.ogg` da música, a faixa anterior para e o jogo DEVE seguir em silêncio, sem erro; Preferências só mostra os volumes de Música e Vozes quando há arquivo: basta colocar o arquivo no caminho da tabela para ele tocar.
 - `click` toca em todo botão pelos estilos (`activate_sound`); Testar toca `pass` ou `fail` no lugar do clique; `affinity` toca junto com o aviso `+N ♪`; `alert` toca no incidente da sala de dados.
 - Os efeitos ficam com volume próximo entre si: pico de 0,25 em `fail` e 0,40 em `affinity` (`tools/make_sfx.py`).

@@ -10,6 +10,8 @@ from collections.abc import Collection, Iterable
 from datetime import datetime
 from types import CodeType, FrameType, FunctionType, GeneratorType, MethodType, ModuleType, TracebackType
 
+from engines.python_runner.limits import DICT_VIEWS
+
 INIT_METHOD = "__init__"
 SUPER_FUNCTION = "super"
 SELF_NAME = "self"
@@ -18,6 +20,7 @@ MAX_MOTHERS = 1
 _PYTHON_TYPES: tuple[type, ...] = (
     *(str, int, float, bool, list, tuple, dict, set, range, type, slice, Exception, datetime, io.StringIO),
     *(CodeType, FrameType, FunctionType, GeneratorType, MethodType, ModuleType, TracebackType),
+    *DICT_VIEWS,
 )
 PYTHON_ATTRIBUTES: frozenset[str] = frozenset(name for python_type in _PYTHON_TYPES for name in dir(python_type))
 

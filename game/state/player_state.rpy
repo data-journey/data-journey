@@ -83,6 +83,8 @@ default dj_chat_messages = []
 
 ## Cena em silêncio de propósito (dj_silence_bgm); o próximo dj_play_bgm desfaz
 default dj_bgm_silenced = False
+## Música da cena: volta a tocar depois de um desafio e ao carregar um save
+default dj_scene_bgm = DJ_BGM_OFFICE
 
 ## 2. Estado Persistente entre Playthroughs e Acessibilidade
 default persistent.unlocked_endings = set()
@@ -349,7 +351,7 @@ init python:
         """Saves feitos antes de a faixa existir não guardam música: sem isto, a história seguiria muda."""
         if dj_bgm_silenced:
             return
-        dj_play_bgm(DJ_BGM_OFFICE if dj_active_session is None else DJ_BGM_CHALLENGE)
+        dj_play_bgm(dj_scene_bgm if dj_active_session is None else DJ_BGM_CHALLENGE)
 
     config.after_load_callbacks.append(resume_bgm_after_load)
 

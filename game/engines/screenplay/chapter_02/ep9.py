@@ -3,6 +3,7 @@
 from engines.challenges.same_second.rules import (
     ERR_ALWAYS_ONE,
     ERR_EVERYONE,
+    ERR_NEVER_ADDS,
     ERR_NO_RESERVE,
     ERR_ONLY_PEOPLE,
     ERR_OTHER_COUNTS,
@@ -332,6 +333,11 @@ SAME_SECOND = ChallengeLines(
             pt_br="Cada segundo parou em 1. Você escreve por cima em vez de somar ao que já tinha.",
             en="Every second stopped at 1. You're writing over it instead of adding to what was there.",
             ja="どの時刻も1で止まる。前の数に足さないで、上から書いている。",
+        ),
+        ERR_NEVER_ADDS: line(
+            pt_br="Todos ficaram em zero. Você leu quanto já tinha, mas não somou esta conta.",
+            en="They all stayed at zero. You read what was there, but never added this account.",
+            ja="全部0のまま。今の数は読めている。でも、このアカウントの分を足していない。",
         ),
         ERR_OTHER_COUNTS: line(
             pt_br="A conta não fecha com a lista. Confira: horário é `row[0]`, dias é `row[1]`.",

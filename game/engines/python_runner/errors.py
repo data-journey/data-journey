@@ -106,14 +106,20 @@ def syntax_error(error: SyntaxError) -> RunError:
     return RunError(kind, error.lineno)
 
 
+def raised_message(error: Exception) -> str:
+    """What the terminal shows for an error raised on purpose: its type and its message."""
+    text, name = str(error), type(error).__name__
+    return shorten(f"{name}: {text}" if text else name, MAX_MESSAGE_LENGTH)
+
+
 def runtime_error(error: BaseException) -> RunError:
     """Classify an exception raised while the player's code was running."""
     line_no = _player_line(error)
     if isinstance(error, CodeStopped):
         return RunError(error.kind, line_no, error.detail)
-    if getattr(error, RAISED_MARK, False):
-        message = f"{type(error).__name__}: {error}" if str(error) else type(error).__name__
-        return RunError(ErrorKind.RAISED, line_no, shorten(message, MAX_MESSAGE_LENGTH))
+    message = getattr(error, RAISED_MARK, "")
+    if message:
+        return RunError(ErrorKind.RAISED, line_no, message)
     if isinstance(error, TypeError) and WRONG_ARGUMENTS.search(str(error)):
         return RunError(ErrorKind.ARGUMENTS, line_no, _detail(error))
     kind = next((kind for exception, kind in EXCEPTION_KINDS if isinstance(error, exception)), ErrorKind.OTHER)

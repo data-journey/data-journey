@@ -188,6 +188,7 @@ Use os caminhos definitivos de `openspec/specs/manga-assets-pipeline/spec.md`, m
 - sprites `yara <expressão>` / `lia <expressão>`;
 - voz em `game/audio/voice/<personagem>_<tag>.ogg`;
 - música com `$ dj_play_bgm(DJ_BGM_OFFICE)` e efeito com `$ dj_play_sfx(DJ_SFX_ALERT)`: caminhos em `game/sound.rpy`.
+  De madrugada, use `DJ_BGM_NIGHT`; chuva em loop, `$ dj_play_ambience(DJ_AMBIENCE_RAIN)` e, no fim da cena, `$ dj_stop_ambience()`.
   Os desafios já trocam a música sozinhos. Som novo: acrescente as notas em `tools/make_sfx.py` e rode o arquivo.
   As músicas são provisórias (`tools/make_bgm.py`): para trocar, ponha outro `.ogg` no mesmo caminho e atualize o `CREDITS.md`.
 

@@ -442,7 +442,7 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 | Asset | Tipo | Episódio | Caminho definitivo (dentro de `game/`) | Situação | Prioridade |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Sala de dados (dia e noite) · **reuso do Cap. 1** | cenário | cena comum; final B (noite) | `images/backgrounds/pixelneko_data_room.png`<br>`images/backgrounds/pixelneko_data_room_night.png` | placeholder (1 de 2 arquivos no disco) | Essencial |
-| Copa (dia e penumbra) · **reuso do Cap. 1** | cenário | o segundo café; final E | `images/backgrounds/pixelneko_break_room.png`<br>`images/backgrounds/pixelneko_break_room_dim.png` | falta | Essencial |
+| Copa (dia e penumbra) · **reuso do Cap. 1** | cenário | o segundo café; final E | `images/backgrounds/pixelneko_break_room.png`<br>`images/backgrounds/pixelneko_break_room_dim.png` | existe | Essencial |
 | Terraço (dia, noite e amanhecer) · **reuso do Cap. 1** | cenário | final A (amanhecer) | `images/backgrounds/pixelneko_terrace.png`<br>`images/backgrounds/pixelneko_terrace_night.png`<br>`images/backgrounds/pixelneko_terrace_dawn.png` | falta | Essencial |
 | Arquivo da Íris (dia e noite) · **reuso do Cap. 3** | cenário | final C (noite) | `images/backgrounds/pixelneko_archive.png`<br>`images/backgrounds/pixelneko_archive_night.png` | falta | Essencial |
 | Calçada e ponto de ônibus (fim de tarde e chuva à noite) · **reuso do Cap. 3** | cenário | final D (chuva) | `images/backgrounds/street_bus_stop.png`<br>`images/backgrounds/street_bus_stop_rain.png` | falta | Essencial |
@@ -450,7 +450,7 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 | Lobby com o telão apagado (dia e noite) · **reuso do Cap. 1** | cenário | último quadro | `images/backgrounds/pixelneko_lobby_blank.png`<br>`images/backgrounds/pixelneko_lobby_blank_night.png` | falta | Essencial |
 | Yara sem o fone (7 expressões) · **reuso do Cap. 6** | sprite/expressão nova | todos | `images/characters/` `yara_nophones_neutral.png`, `yara_nophones_smug.png`, `yara_nophones_blush.png`, `yara_nophones_shock.png`, `yara_nophones_explaining.png`, `yara_nophones_happy.png`, `yara_nophones_sad.png` | falta | Essencial |
 | Lia, 5 expressões do Cap. 0 · **reuso do Cap. 1** | sprite/expressão nova | todos | `images/characters/` `lia_neutral.png`, `lia_excited.png`, `lia_grin.png`, `lia_panic.png`, `lia_explaining.png` | placeholder | Essencial |
-| Lia corada e Lia quieta · **reuso do Cap. 2** | sprite/expressão nova | final B | `images/characters/lia_blush.png`<br>`images/characters/lia_sad.png` | falta | Essencial |
+| Lia corada e Lia quieta · **reuso do Cap. 2** | sprite/expressão nova | final B | `images/characters/lia_blush.png`<br>`images/characters/lia_sad.png` | existe | Essencial |
 | Íris, 6 expressões · **reuso do Cap. 3** | sprite/expressão nova | todos | `images/characters/` `iris_neutral.png`, `iris_explaining.png`, `iris_happy.png`, `iris_panic.png`, `iris_blush.png`, `iris_sad.png` | falta | Essencial |
 | Maya, 6 expressões · **reuso do Cap. 4** | sprite/expressão nova | todos | `images/characters/` `maya_neutral.png`, `maya_explaining.png`, `maya_happy.png`, `maya_shock.png`, `maya_blush.png`, `maya_sad.png` | falta | Essencial |
 | Crachá provisório (3 estados) · **reuso do Cap. 3** | objeto/ícone | cena comum, final C | `images/props/badge_plain.png`<br>`images/props/badge_label.png`<br>`images/props/badge_junior.png` | falta | Essencial |
@@ -459,7 +459,7 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 | Caneca etiquetada · **reuso do Cap. 3** | objeto/ícone | final C | `images/props/labelled_mug.png` | falta | Bom ter |
 | Dragão da sala de espera (dormindo e espirrando) · **reuso do Cap. 7** | objeto/ícone | final B | `images/props/waiting_dragon_sleep.png`<br>`images/props/waiting_dragon_sneeze.png` | falta | Essencial |
 | Música do escritório · **reuso do Cap. 1** | som/música | último quadro | `audio/bgm/office_slice_of_life.ogg` | placeholder | Essencial |
-| Chuva fina e elevador · **reuso do Cap. 2** | som/música | final D | `audio/sfx/soft_rain.ogg`<br>`audio/sfx/elevator_ding.ogg` | falta | Bom ter |
+| Chuva fina e elevador · **reuso do Cap. 2** | som/música | final D | `audio/sfx/soft_rain.ogg`<br>`audio/sfx/elevator_ding.ogg` | existe | Bom ter |
 
 ### Prompts de CG
 

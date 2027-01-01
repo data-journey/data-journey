@@ -1,6 +1,6 @@
 """Challenge 2.6 B: definition. Every text lives in `engines/screenplay/chapter_02/`."""
 
-from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01, CH01_ONE_LINE_MAX_FAILED_TESTS_FOR_S
+from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01, CH01_TWO_LINES_MAX_FAILED_TESTS_FOR_S
 from engines.core.contracts import MODE_TYPED_PIECE, ChallengeDefinition
 from engines.core.mentors import EXPR_EXPLAINING, MENTOR_YARA
 from engines.screenplay.chapter_02.ep6 import WHO_CAME_BACK
@@ -20,7 +20,7 @@ WHO_CAME_BACK_DEFINITION = ChallengeDefinition(
     pretest_message=WHO_CAME_BACK.pretest,
     awards_affinity=False,
     clock="16:05",
-    max_failed_tests_for_s=CH01_ONE_LINE_MAX_FAILED_TESTS_FOR_S,
+    max_failed_tests_for_s=CH01_TWO_LINES_MAX_FAILED_TESTS_FOR_S,
     walkthrough=WHO_CAME_BACK.walkthrough,
     briefing=WHO_CAME_BACK.briefing,
 )

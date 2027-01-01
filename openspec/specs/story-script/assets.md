@@ -252,6 +252,8 @@ O projeto não prevê sprite dele, e o nome é editável. Por isso o rosto nunca
 
 ## 7. Totais
 
+> Contagem de antes da arte dos Caps. 1 e 2. A situação atual de cada arquivo está nas tabelas de cada capítulo.
+
 Contados a partir das tabelas "Assets novos" dos capítulos. Reaproveitados não entram. **1 asset** é uma linha da tabela; **arquivos** é quantos PNG ou OGG ela pede.
 
 ### Por tipo

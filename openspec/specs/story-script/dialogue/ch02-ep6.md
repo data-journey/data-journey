@@ -230,7 +230,7 @@
 - narrator "A Yara olha pra Lia. A Lia olha pra um biscoito."
 - lia (panic) "Nossa, olha a hora! Alguém viu a hora? Que hora bonita!"
 
-**Cenário:** `player_bedroom`
+**Cenário:** `player_bedroom_night`
 
 - narrator "Nove e meia da noite. O celular vibra no travesseiro."
 

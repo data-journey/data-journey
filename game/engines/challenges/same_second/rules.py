@@ -6,7 +6,7 @@ from collections import Counter
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_OPEN = "line_open"
@@ -40,6 +40,7 @@ _FIRST_NIGHT = ACCOUNTS[CASE_ONE_NIGHT]
 EVERYONE = _count([time for time, _days in _FIRST_NIGHT])
 ONLY_PEOPLE = _count([time for time, days in _FIRST_NIGHT if days > 0])
 ALWAYS_ONE = str({"3:07:07": 1})
+ALWAYS_ZERO = str({"3:07:07": 0})
 
 BLOCK_LOADS = "loads"
 BLOCK_TEXT = "text"
@@ -86,6 +87,7 @@ ERR_PYTHON = "PYTHON"
 ERR_EVERYONE = "EVERYONE"
 ERR_ONLY_PEOPLE = "ONLY_PEOPLE"
 ERR_ALWAYS_ONE = "ALWAYS_ONE"
+ERR_NEVER_ADDS = "NEVER_ADDS"
 ERR_OTHER_COUNTS = "OTHER_COUNTS"
 
 ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
@@ -96,6 +98,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_EVERYONE: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_ONLY_PEOPLE: (MENTOR_YARA, EXPR_SMUG),
     ERR_ALWAYS_ONE: (MENTOR_YARA, EXPR_EXPLAINING),
+    ERR_NEVER_ADDS: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_OTHER_COUNTS: (MENTOR_YARA, EXPR_SHOCK),
 }
 
@@ -108,12 +111,13 @@ def diagnose(rows: list[OutputRow], pieces: tuple[str, ...]) -> str | None:
     printed = next(row.actual for row in rows if row.case_id == CASE_ONE_NIGHT)
     keeps_everyone = code_only(pieces[1]).strip() == BLOCK_CODE[BLOCK_ROW] or printed == EVERYONE
     checks = (
-        (any(not code_only(piece).strip() for piece in pieces), ERR_BLANK),
+        (any(is_blank(piece) for piece in pieces), ERR_BLANK),
         (code_only(pieces[0]).strip() == BLOCK_CODE[BLOCK_TEXT], ERR_STILL_TEXT),
         (error is not None and error.kind is ErrorKind.KEY, ERR_NO_RESERVE),
         (error is not None, ERR_PYTHON),
         (keeps_everyone, ERR_EVERYONE),
         (printed == ONLY_PEOPLE, ERR_ONLY_PEOPLE),
         (printed == ALWAYS_ONE, ERR_ALWAYS_ONE),
+        (printed == ALWAYS_ZERO, ERR_NEVER_ADDS),
     )
     return first_match(checks, ERR_OTHER_COUNTS)

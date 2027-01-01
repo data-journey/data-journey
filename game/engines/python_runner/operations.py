@@ -5,7 +5,7 @@ import operator
 from collections.abc import Callable
 from typing import Any
 
-from engines.python_runner.errors import RAISED_MARK, CodeStopped, ErrorKind
+from engines.python_runner.errors import RAISED_MARK, CodeStopped, ErrorKind, raised_message
 from engines.python_runner.limits import MAX_INT_BITS, MAX_OUTPUT_CHARS, MAX_WEIGHT, ensure_size
 
 ADD, MULTIPLY, POWER, MODULO = "+", "*", "**", "%"
@@ -90,8 +90,26 @@ def mark_raised(error: Any) -> Any:
     if isinstance(error, type) and issubclass(error, Exception):
         error = error()
     if isinstance(error, Exception):
-        setattr(error, RAISED_MARK, True)
+        # Measured and written down now: later the player could make it grow without limit.
+        setattr(error, RAISED_MARK, raised_message(ensure_size(error)))
     return error
+
+
+def class_builder() -> Callable[..., type]:
+    """What `class` calls: the mother must be a class made in this same run.
+
+    A daughter of `int` or `dict` could answer our brakes with a lie about its own size.
+    """
+    made: set[type] = set()
+
+    def build(body: Callable[..., Any], name: str, *mothers: Any) -> type:
+        if any(mother not in made for mother in mothers):
+            raise CodeStopped(ErrorKind.NOT_YET, name)
+        created = builtins.__build_class__(body, name, *mothers)
+        made.add(created)
+        return created
+
+    return build
 
 
 def type_of(value: Any) -> type:
@@ -120,5 +138,5 @@ def build_builtins(printer: Printer) -> dict[str, Any]:
     """Every built-in name the player can use; anything else is a NameError."""
     plain = (abs, bool, dict, enumerate, float, int, len, list, max, min, set, sorted, str, sum)
     names = {item.__name__: item for item in (*plain, *CATCHABLE_ERRORS)}
-    names |= {"super": super, "__build_class__": builtins.__build_class__}
+    names |= {"super": super, "__build_class__": class_builder()}
     return names | {"print": printer.print, "range": limited_range, "round": limited_round, "type": type_of}

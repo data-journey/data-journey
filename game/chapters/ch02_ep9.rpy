@@ -262,7 +262,8 @@ label ch02_ep9:
     call dj_play_bond_event from after_ch02_ep9_bond
 
     ## GANCHO
-    scene bg player_bedroom with dissolve
+    scene bg player_bedroom_night with dissolve
+    $ dj_play_bgm(DJ_BGM_NIGHT)
     "Dez da noite. A Semana 2 acabou. Estou deitado, tentando pensar em nada, e o nada tem trezentas e quarenta contas."
     $ dj_open_chat("iris")
     chat_iris "O saldo das 340 é zero."

@@ -5,7 +5,7 @@ O fim de cada nota que passa do último compasso volta para o começo: por isso 
 Precisa do `ffmpeg` (com libvorbis) no PATH.
 
 Uso:
-    python tools/make_bgm.py                          # as duas (cerca de 10 s)
+    python tools/make_bgm.py                          # todas (cerca de 15 s)
     python tools/make_bgm.py --only challenge_focus   # só uma
 """
 
@@ -122,6 +122,18 @@ FOCUS_ANSWER: tuple[MelodyBar, ...] = (
     REST,
 )
 FOUR_BARS_OF_REST = (REST,) * 4
+NIGHT_THEME: tuple[MelodyBar, ...] = (
+    ((1, 72, 2.5),),
+    ((2, 71, 1.5),),
+    ((0.5, 67, 3),),
+    REST,
+)
+NIGHT_ANSWER: tuple[MelodyBar, ...] = (
+    ((1, 76, 2.5),),
+    ((1.5, 74, 1), (3, 72, 1)),
+    ((0.5, 69, 3),),
+    REST,
+)
 
 TRACKS: dict[str, Track] = {
     # Escritório e menu principal: leve, com balanço, para tocar atrás dos diálogos.
@@ -162,6 +174,24 @@ TRACKS: dict[str, Track] = {
         kick_beats=(0, 2.5),
         hat_beats=(1, 3),
         peak=0.78,
+    ),
+    # Madrugada: muito espaço entre as notas, morna, sem bateria.
+    "quiet_night": Track(
+        bpm=60,
+        chords=(F_MAJ7, C_MAJ7, A_MIN7, G_6),
+        melody=(
+            *NIGHT_THEME,
+            *FOUR_BARS_OF_REST,
+            *NIGHT_ANSWER,
+            *NIGHT_THEME,
+            *FOUR_BARS_OF_REST,
+            *NIGHT_ANSWER,
+        ),
+        comp_beats=((0, 3.5),),
+        bass_beats=((0, 0, 3.5),),
+        kick_beats=(),
+        hat_beats=(),
+        peak=0.5,
     ),
 }
 

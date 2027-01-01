@@ -3,7 +3,7 @@
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase, reward_expected_error
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SHOCK, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_STOP = "line_stop"
@@ -78,10 +78,11 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
         return None
     error = python_error(rows)
     code = code_only(piece).strip()
+    raises_text = code.startswith("raise") and "ValueError" not in code
     checks = (
-        (not code, ERR_BLANK),
+        (is_blank(piece), ERR_BLANK),
         (error is not None and error.kind is ErrorKind.RAISED, ERR_NO_MESSAGE),
-        (error is not None and error.kind is ErrorKind.TYPE and code.startswith("raise"), ERR_RAISED_TEXT),
+        (error is not None and error.kind is ErrorKind.TYPE and raises_text, ERR_RAISED_TEXT),
         (error is not None, ERR_PYTHON),
         (code.startswith("ValueError"), ERR_LOOSE_ERROR),
     )

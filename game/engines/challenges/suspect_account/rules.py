@@ -10,7 +10,7 @@ from engines.challenges.shared.chapter_02 import (
 from engines.core.contracts import STATUS_PASS, MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_GRIN, EXPR_PANIC, MENTOR_LIA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
+from engines.core.typed_engine import OutputRow, PieceSlot, first_match, is_blank, python_error
 from engines.python_runner.errors import ErrorKind
 
 LINE_CLASS = "line_class"
@@ -82,9 +82,9 @@ def diagnose(rows: list[OutputRow], piece: str) -> str | None:
     if all(row.status == STATUS_PASS for row in rows):
         return None
     error = python_error(rows)
-    written = "".join(code_only(piece).split())
+    written = "".join(piece.split())
     checks = (
-        (written in ("", PARENTHESES), ERR_NO_MOTHER),
+        (is_blank(piece) or written.partition("#")[0] == PARENTHESES, ERR_NO_MOTHER),
         (not written.startswith(PARENTHESES[0]), ERR_NO_PARENTHESES),
         (error is not None and error.kind is ErrorKind.NAME, ERR_WRONG_NAME),
     )

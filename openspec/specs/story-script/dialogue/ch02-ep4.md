@@ -243,7 +243,7 @@
 
 ## Gancho
 
-**Cenário:** `player_bedroom`
+**Cenário:** `player_bedroom_night`
 
 - narrator "Três e sete da madrugada. O celular treme no criado-mudo até cair."
 - narrator "Atendo o chão. Não é ligação. É o Zeca."

@@ -36,7 +36,7 @@ label ch02_ep8:
     $ renpy.dynamic("ch02_ep8_light")
     call dj_run_episode_opening("ch02_ep8") from after_ch02_ep8
     $ dj_playtest.start_chapter(CH02_EP8_BEAT_PIZZA)
-    $ dj_play_bgm(DJ_BGM_OFFICE)
+    $ dj_play_bgm(DJ_BGM_NIGHT)
 
     ## CENA 1 — Y.
     scene bg pixelneko_corridor_night with dissolve

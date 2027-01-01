@@ -21,8 +21,8 @@ label yara_bond_2_invite:
             return False
 
 label yara_bond_2:
-    scene bg pixelneko_meeting_room with dissolve
-    $ dj_play_bgm(DJ_BGM_OFFICE)
+    scene bg pixelneko_meeting_room_night with dissolve
+    $ dj_play_bgm(DJ_BGM_NIGHT)
     "O andar já esvaziou. A porta da sala de reunião está encostada. Tem uma voz lá dentro. Uma só."
     show yara neutral at right with dissolve
     "A Yara está de pé, na frente de uma cadeira vazia. Fala com a cadeira."
