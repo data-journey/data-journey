@@ -18,6 +18,9 @@ from engines.challenges.champion.session import ChampionSession
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
 from engines.challenges.clean_name.engine import CleanNameEngine
 from engines.challenges.clean_name.session import CleanNameSession
+from engines.challenges.collect_ids.content import CHALLENGE_ID_COLLECT_IDS
+from engines.challenges.collect_ids.engine import CollectIdsEngine
+from engines.challenges.collect_ids.session import CollectIdsSession
 from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
 from engines.challenges.first_assert.engine import FirstAssertEngine
 from engines.challenges.first_assert.session import FirstAssertSession
@@ -80,6 +83,9 @@ from engines.challenges.training_extras.event_filter import (
     build_extra_event_filter_engine,
 )
 from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK, build_extra_sr_stock_engine
+from engines.challenges.unique_ids.content import CHALLENGE_ID_UNIQUE_IDS
+from engines.challenges.unique_ids.engine import UniqueIdsEngine
+from engines.challenges.unique_ids.session import UniqueIdsSession
 from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
 from engines.challenges.weekly_report.engine import WeeklyReportEngine
 from engines.challenges.weekly_report.session import WeeklyReportSession
@@ -138,6 +144,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_MISSING_LEVEL: MissingLevelSession,
     CHALLENGE_ID_SORT_POINTS: SortPointsSession,
     CHALLENGE_ID_SORT_CARDS: SortCardsSession,
+    CHALLENGE_ID_COLLECT_IDS: CollectIdsSession,
+    CHALLENGE_ID_UNIQUE_IDS: UniqueIdsSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -171,6 +179,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(MissingLevelEngine())
     registry.register(SortPointsEngine())
     registry.register(SortCardsEngine())
+    registry.register(CollectIdsEngine())
+    registry.register(UniqueIdsEngine())
     return registry
 
 

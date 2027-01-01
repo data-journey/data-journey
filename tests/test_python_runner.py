@@ -153,7 +153,7 @@ class SandboxTests(RunnerTestCase):
     """Nada do jogador chega ao disco, à rede ou ao interior do Python."""
 
     def test_imports_and_later_chapters_are_refused_before_running(self):
-        for source in ("import os", "from os import path", "class A:\n    pass", "[x for x in [1]]"):
+        for source in ("import os", "from os import path", "class A:\n    pass"):
             outcome = run_code('print("ran")\n' + source)
             self.assertEqual((outcome.error.kind, outcome.output), (ErrorKind.NOT_YET, ()), source)
 
@@ -185,7 +185,7 @@ class SandboxTests(RunnerTestCase):
     def test_builtins_are_only_the_listed_ones(self):
         expected = {
             "abs", "bool", "dict", "enumerate", "float", "int", "len", "list", "max", "min",
-            "print", "range", "round", "sorted", "str", "sum", "type",
+            "print", "range", "round", "set", "sorted", "str", "sum", "type",
             "Exception", "IndexError", "KeyError", "NameError", "TypeError", "ValueError", "ZeroDivisionError",
         }  # fmt: skip
         self.assertEqual(set(build_builtins(mock.Mock())), expected)
@@ -216,6 +216,22 @@ class BrakeTests(RunnerTestCase):
         self.assert_stops("f = lambda: f()\nf()", ErrorKind.ENDLESS, 1)
         self.assert_stops("f = lambda n: f(n - 1) + f(n - 1) if n else 1\nf(40)", ErrorKind.ENDLESS, 1)
         self.assert_stops("f = lambda: open('x')\nf()", ErrorKind.NOT_ALLOWED, 1)
+
+    def test_comprehension_and_set_run_and_cannot_escape_the_brakes(self):
+        self.assertEqual(run_code("print([n * 2 for n in [1, 2, 3] if n > 1])").output, ("[4, 6]",))
+        self.assertEqual(run_code('print(sorted(set(["b", "a", "b"])))').output, ("['a', 'b']",))
+        self.assertEqual(run_code("print(len({n % 2 for n in range(9)}), {n: n for n in [1]})").output, ("2 {1: 1}",))
+        self.assertEqual(run_code("print(sum(n for n in [1, 2]))").output, ("3",))
+        sources = (
+            "[a for a in range(9000) for b in range(9000)]",
+            "set(a for a in range(9000) for b in range(9000))",
+            "values = [1]\n[values.append(n) for n in values]",
+        )
+        for source in sources:
+            with self.subTest(source=source), mock.patch("engines.python_runner.limits.MAX_SECONDS", 60.0):
+                self.assertEqual(run_code(source).error.kind, ErrorKind.ENDLESS)
+        self.assert_stops('x = "a" * 1000\nprint({x + str(n) for n in range(100)})', ErrorKind.TOO_BIG, 2)
+        self.assert_stops("[open('x') for n in [1]]", ErrorKind.NOT_ALLOWED, 1)
 
     def test_clock_stops_slow_steps(self):
         with mock.patch("engines.python_runner.limits.MAX_SECONDS", -1.0):

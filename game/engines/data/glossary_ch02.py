@@ -8,6 +8,7 @@ from engines.core.mentors import (
     EXPR_EXCITED,
     EXPR_EXPLAINING,
     EXPR_GRIN,
+    EXPR_HAPPY,
     EXPR_PANIC,
     EXPR_SHOCK,
     EXPR_SMUG,
@@ -15,8 +16,10 @@ from engines.core.mentors import (
     MENTOR_YARA,
 )
 from engines.data.glossary_model import (
+    NOTE_COMPREHENSION,
     NOTE_GET,
     NOTE_LAMBDA,
+    NOTE_SET,
     NOTE_SORTED,
     NOTE_TRY_EXCEPT,
     GlossaryEntry,
@@ -462,4 +465,242 @@ LAMBDA_ENTRY = GlossaryEntry(
     ),
 )
 
-CH02_ENTRIES: tuple[GlossaryEntry, ...] = (TRY_EXCEPT_ENTRY, GET_ENTRY, SORTED_ENTRY, LAMBDA_ENTRY)
+COMPREHENSION_ENTRY = GlossaryEntry(
+    note_id=NOTE_COMPREHENSION,
+    arc=ARC_INDEX_CH01,
+    title=line(pt_br="Lista em uma linha", en="One-line List", ja="1行で作るリスト"),
+    summary=line(
+        pt_br=(
+            "A comprehension monta uma lista nova com um `for` dentro de colchetes: o que eu quero, e de onde "
+            "vem. A ordem fica, e a lista original não muda."
+        ),
+        en=(
+            "A comprehension builds a new list with a `for` inside brackets: what I want, and where it comes "
+            "from. The order stays, and the original list doesn't change."
+        ),
+        ja=(
+            "「内包表記」は、角かっこの中の `for` で新しいリストを作る。ほしいものと、その出どころを書く。"
+            "順番はそのまま、もとのリストも変わらない。"
+        ),
+    ),
+    key_syntax='[<item>["<field>"] for <item> in <list>]',
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p17_comprehension",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="O saco inteiro",
+                en="The Whole Sack",
+                ja="袋まるごと",
+            ),
+            caption=line(
+                pt_br="A Íris pediu os ids, e a gente ia subir a escada com todas as fichas! Inteiras! Nas costas!",
+                en=(
+                    "Íris asked for the ids, and we were about to climb the stairs with every card! Whole! "
+                    "On our backs!"
+                ),
+                ja="イリスが頼んだのは `id` だけ！なのに、カードを全部かついで階段をのぼるところだった！",
+            ),
+            alt=line(
+                pt_br="A gatinha arrasta escada acima um saco enorme, cheio de fichas com etiquetas coloridas.",
+                en="The kitten drags a huge sack full of cards with coloured tags up a staircase.",
+                ja="子ネコが、色つきの名札がついたカードでいっぱいの大きな袋を、階段の上へ引っぱっている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p18_comprehension",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Só a etiqueta",
+                en="Just the Tag",
+                ja="名札だけ",
+            ),
+            caption=line(
+                pt_br=(
+                    '`player["id"]` é o que eu quero de cada uma! A etiqueta sai copiada, e a ficha continua inteira!'
+                ),
+                en='`player["id"]` is what I want from each one! The tag comes out copied, and the card stays whole!',
+                ja='`player["id"]` が、1枚ごとにほしいもの！名札はコピー、カードはもとのまま！',
+            ),
+            alt=line(
+                pt_br=(
+                    "A gatinha põe uma ficha numa máquina: uma cópia da etiqueta rosa cai na bandeja, e a ficha sai "
+                    "inteira."
+                ),
+                en=(
+                    "The kitten feeds a card into a machine: a copy of the pink tag drops on a tray and the card rolls "
+                    "out whole."
+                ),
+                ja="子ネコがカードを機械に入れると、ピンクの名札のコピーが皿に落ち、カードはそのまま出てくる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p19_comprehension",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Uma por uma, sozinha",
+                en="One by One, by Itself",
+                ja="1枚ずつ、自動で",
+            ),
+            caption=line(
+                pt_br="`for player in players` é a esteira! Passa todo mundo, e a bandeja enche na mesma ordem!",
+                en="`for player in players` is the belt! Everyone goes through, and the tray fills in the same order!",
+                ja="`for player in players` がベルトコンベア！全員が通って、皿には同じ順番でたまる！",
+            ),
+            alt=line(
+                pt_br=(
+                    "Três fichas passam pela máquina numa esteira, e a bandeja tem três etiquetas: azul, "
+                    "rosa e amarela, "
+                    "na mesma ordem."
+                ),
+                en=(
+                    "Three cards go through the machine on a belt, and the tray holds three tags: blue, pink "
+                    "and yellow, "
+                    "in the same order."
+                ),
+                ja="3枚のカードがベルトで機械を通り、皿には青、ピンク、黄色の名札が同じ順番で並ぶ。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p20_comprehension",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="Entrega leve",
+                en="A Light Delivery",
+                ja="身軽なお届け",
+            ),
+            caption=line(
+                pt_br="Os colchetes são a bandeja! Uma linha, uma lista pronta! O saco fica em paz!",
+                en="The brackets are the tray! One line, one finished list! The sack rests in peace!",
+                ja="角かっこがお皿！1行で、リストのできあがり！袋はゆっくりお休み！",
+            ),
+            alt=line(
+                pt_br=(
+                    "A gatinha entrega a bandeja de etiquetas a uma gata de óculos e cardigã mostarda, que aprova. O "
+                    "saco ficou atrás."
+                ),
+                en=(
+                    "The kitten hands the tray of tags to a cat in glasses and a mustard cardigan, who approves. The "
+                    "sack stays behind."
+                ),
+                ja=(
+                    "子ネコが名札の皿を、めがねとからし色のカーディガンのネコに渡し、うなずいてもらう。"
+                    "袋は後ろに残っている。"
+                ),
+            ),
+        ),
+    ),
+)
+
+SET_ENTRY = GlossaryEntry(
+    note_id=NOTE_SET,
+    arc=ARC_INDEX_CH01,
+    title=line(pt_br="Sem repetidos com set", en="No Repeats with set", ja="setで重複なし"),
+    summary=line(
+        pt_br=(
+            "O `set` guarda cada valor uma vez só. Ele não lembra a ordem nem quantas vezes o valor apareceu. "
+            "Para mostrar em ordem, use `sorted`."
+        ),
+        en=(
+            "A `set` keeps each value only once. It doesn't remember the order, or how many times a value "
+            "appeared. To show them in order, use `sorted`."
+        ),
+        ja="`set` は、同じ値を1回だけ持つ。順番も、何回あったかも覚えていない。順番に見せたいときは `sorted` を使う。",
+    ),
+    key_syntax="set(<list>)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p21_set",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Dois de cada",
+                en="Two of Each",
+                ja="2つずつ",
+            ),
+            caption=line(
+                pt_br="Quem jogou duas vezes veio duas vezes. A lista aceita. A Íris, não.",
+                en="Whoever played twice came twice. The list accepts that. Íris doesn't.",
+                ja="2回遊んだ人は、2回来る。リストは受け取る。イリスは受け取らない。",
+            ),
+            alt=line(
+                pt_br="Uma bandeja tem duas estrelas, duas bolas e dois triângulos diante da gatinha.",
+                en="A tray holds two stars, two circles and two triangles in front of the kitten.",
+                ja="子ネコの前の皿に、星が2つ、丸が2つ、三角が2つある。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p22_set",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Um furo por formato",
+                en="One Hole per Shape",
+                ja="形ごとに穴は1つ",
+            ),
+            caption=line(
+                pt_br="O `set` é esta caixa. Cada formato tem um furo só.",
+                en="`set` is this box. Each shape has only one hole.",
+                ja="`set` はこの箱。1つの形に、穴は1つだけ。",
+            ),
+            alt=line(
+                pt_br="A gatinha olha uma caixa amarela com três furos: um de estrela, um redondo e um de triângulo.",
+                en="The kitten looks at a yellow box with three holes: a star, a circle and a triangle.",
+                ja="子ネコが、星、丸、三角の穴が1つずつある黄色い箱を見ている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p23_set",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="O segundo volta",
+                en="The Second Bounces",
+                ja="2つ目は戻る",
+            ),
+            caption=line(
+                pt_br="O repetido bate e volta. Dentro fica um de cada, sem ordem. Ele não sabe quem chegou antes.",
+                en="The repeat bounces off. Inside there is one of each, in no order. It doesn't know who came first.",
+                ja="同じものは、はね返る。中には1つずつ、順番なし。だれが先に来たかは、知らない。",
+            ),
+            alt=line(
+                pt_br="Dentro da caixa há um triângulo, uma estrela e uma bola. As peças repetidas quicam para fora.",
+                en="Inside the box there are a triangle, a star and a circle. The repeated pieces bounce away.",
+                ja="箱の中には三角、星、丸が1つずつ。同じ形の2つ目は外へはね返っている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p24_set",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="Pode passar",
+                en="You May Pass",
+                ja="お通りください",
+            ),
+            caption=line(
+                pt_br="Uma vez cada. A porta abre. Se alguém pedir ordem, aí você chama o `sorted`.",
+                en="Once each. The gate opens. If someone asks for order, then you call `sorted`.",
+                ja="一人一回。扉が開く。順番がほしいと言われたら、そこで `sorted` を呼ぶ。",
+            ),
+            alt=line(
+                pt_br="A gata de cardigã mostarda abre o portão, e a gatinha passa carregando a caixa.",
+                en="The cat in the mustard cardigan opens the gate and the kitten walks through with the box.",
+                ja="からし色のカーディガンのネコが扉を開け、子ネコが箱を持って通る。",
+            ),
+        ),
+    ),
+)
+
+CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
+    TRY_EXCEPT_ENTRY,
+    GET_ENTRY,
+    SORTED_ENTRY,
+    LAMBDA_ENTRY,
+    COMPREHENSION_ENTRY,
+    SET_ENTRY,
+)

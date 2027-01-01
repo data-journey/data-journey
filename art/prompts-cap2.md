@@ -44,8 +44,8 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 | 2 | .get | 2.1 | `ch02_p5_none_get.png` a `ch02_p8_none_get.png` | **No jogo** (2027-01-01) |
 | 3 | Ordenar | 2.2 | `ch02_p9_sort.png` a `ch02_p12_sort.png` | **No jogo** (2027-01-01) |
 | 4 | lambda | 2.2 | `ch02_p13_lambda.png` a `ch02_p16_lambda.png` | **No jogo** (2027-01-01) |
-| 5 | Comprehension | 2.3 | `ch02_p17_comprehension.png` a `ch02_p20_comprehension.png` | **Folha pronta** |
-| 6 | set | 2.3 | `ch02_p21_set.png` a `ch02_p24_set.png` | **Folha pronta** |
+| 5 | Comprehension | 2.3 | `ch02_p17_comprehension.png` a `ch02_p20_comprehension.png` | **No jogo** (2027-01-01) |
+| 6 | set | 2.3 | `ch02_p21_set.png` a `ch02_p24_set.png` | **No jogo** (2027-01-01) |
 | 7 | Contar por grupo | 2.4 | `ch02_p25_count_group.png` a `ch02_p28_count_group.png` | **Folha pronta** |
 | 8 | Cruzar por id | 2.4 | `ch02_p29_match_by_id.png` a `ch02_p32_match_by_id.png` | **Folha pronta** |
 | 9 | Módulo e import | 2.5 | `ch02_p33_import.png` a `ch02_p36_import.png` | **Folha pronta** |

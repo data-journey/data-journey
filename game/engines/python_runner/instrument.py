@@ -54,12 +54,21 @@ class Instrumenter(ast.NodeTransformer):
         return node
 
     def _with_size(self, node: ast.expr) -> ast.expr:
-        """Lists, tuples, dicts and f-strings being built (not the names on the left of `=`)."""
+        """Lists, sets, tuples, dicts and f-strings being built (not the names on the left of `=`)."""
         self.generic_visit(node)
         is_target = isinstance(getattr(node, "ctx", None), ast.Store)
         return node if is_target else _sized(node)
 
-    visit_List = visit_Tuple = visit_Dict = visit_JoinedStr = _with_size  # noqa: N815
+    visit_List = visit_Set = visit_Tuple = visit_Dict = visit_JoinedStr = _with_size  # noqa: N815
+
+    visit_ListComp = visit_SetComp = visit_DictComp = _with_size  # noqa: N815
+
+    def visit_comprehension(self, node: ast.comprehension) -> ast.comprehension:
+        """`for x in values` becomes `for x in values if not tick()`: the tick gives None, so every item stays."""
+        self.generic_visit(node)
+        tick = _call(NAME_TICK, [], node.iter)
+        node.ifs.insert(0, ast.copy_location(ast.UnaryOp(op=ast.Not(), operand=tick), node.iter))
+        return node
 
     def visit_FormattedValue(self, node: ast.FormattedValue) -> ast.FormattedValue:
         """Only the value: the format after `:` must stay a plain f-string piece."""

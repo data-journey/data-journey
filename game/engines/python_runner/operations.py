@@ -108,6 +108,6 @@ class Printer:
 
 def build_builtins(printer: Printer) -> dict[str, Any]:
     """Every built-in name the player can use; anything else is a NameError."""
-    plain = (abs, bool, dict, enumerate, float, int, len, list, max, min, sorted, str, sum)
+    plain = (abs, bool, dict, enumerate, float, int, len, list, max, min, set, sorted, str, sum)
     names = {item.__name__: item for item in (*plain, *CATCHABLE_ERRORS)}
     return names | {"print": printer.print, "range": limited_range, "round": limited_round, "type": type_of}

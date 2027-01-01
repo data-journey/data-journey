@@ -13,6 +13,7 @@ if str(GAME_DIR) not in sys.path:
 from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
 from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+from engines.challenges.collect_ids.content import CHALLENGE_ID_COLLECT_IDS
 from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
 from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
 from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
@@ -30,6 +31,7 @@ from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
 from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
 from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
+from engines.challenges.unique_ids.content import CHALLENGE_ID_UNIQUE_IDS
 from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.data.glossary_ch00 import CH00_ENTRIES
@@ -38,6 +40,7 @@ from engines.data.glossary_model import (
     NOTE_AND_OR_NOT,
     NOTE_APPEND,
     NOTE_COMPARISON,
+    NOTE_COMPREHENSION,
     NOTE_DICT,
     NOTE_F_STRING,
     NOTE_FUNCTION,
@@ -48,6 +51,7 @@ from engines.data.glossary_model import (
     NOTE_LOOP_ACCUMULATOR,
     NOTE_READ_ERROR,
     NOTE_SCOPE,
+    NOTE_SET,
     NOTE_SLICE,
     NOTE_SORTED,
     NOTE_TESTING,
@@ -80,9 +84,7 @@ class TestSaveLabels(unittest.TestCase):
 
     def test_each_challenge_of_the_python_chapters_comes_right_after_its_note(self):
         steps_by_episode = {
-            "ch01_ep1": (
-                NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE
-            ),
+            "ch01_ep1": (NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE),
             "ch01_ep2": (NOTE_TEXT_METHODS, CHALLENGE_ID_CLEAN_NAME, NOTE_READ_ERROR, CHALLENGE_ID_READ_ERROR),
             "ch01_ep3": (NOTE_TYPES_INT, CHALLENGE_ID_TOTAL_GEMS, NOTE_COMPARISON, CHALLENGE_ID_GOAL_CHECK),
             "ch01_ep4": (NOTE_ALGO_IF_ELSE, CHALLENGE_ID_PLAYER_STATUS, NOTE_AND_OR_NOT, CHALLENGE_ID_ACTIVE_PLAYER),
@@ -94,6 +96,7 @@ class TestSaveLabels(unittest.TestCase):
             "ch01_ep9": (NOTE_TESTING, CHALLENGE_ID_FIRST_ASSERT, CHALLENGE_ID_WEEKLY_REPORT),
             "ch02_ep1": (NOTE_TRY_EXCEPT, CHALLENGE_ID_SKIP_BLANK, NOTE_GET, CHALLENGE_ID_MISSING_LEVEL),
             "ch02_ep2": (NOTE_SORTED, CHALLENGE_ID_SORT_POINTS, NOTE_LAMBDA, CHALLENGE_ID_SORT_CARDS),
+            "ch02_ep3": (NOTE_COMPREHENSION, CHALLENGE_ID_COLLECT_IDS, NOTE_SET, CHALLENGE_ID_UNIQUE_IDS),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

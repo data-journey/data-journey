@@ -11,6 +11,9 @@ from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.champion.rules import CASE_MONDAY
 from engines.challenges.champion.rules import CASE_TODAY as CASE_RANKING_TODAY
 from engines.challenges.champion.rules import CASE_YESTERDAY as CASE_RANKING_YESTERDAY
+from engines.challenges.collect_ids.rules import CASE_FRIDAY
+from engines.challenges.collect_ids.rules import CASE_TODAY as CASE_IDS_TODAY
+from engines.challenges.collect_ids.rules import CASE_YESTERDAY as CASE_IDS_YESTERDAY
 from engines.challenges.first_assert.rules import CASE_COUNTS_EVERYONE, CASE_RIGHT, CASE_SKIPS_ONE_MATCH
 from engines.challenges.first_function.rules import CASE_SERVER_1, CASE_SERVER_4, CASE_SERVER_7
 from engines.challenges.fix_functions.content import CHALLENGE_ID_FIX_FUNCTIONS
@@ -43,6 +46,7 @@ from engines.challenges.sort_cards.rules import CASE_TIE as CASE_CARDS_TIE
 from engines.challenges.sort_points.rules import CASE_MIXED, CASE_READY
 from engines.challenges.sort_points.rules import CASE_TIE as CASE_POINTS_TIE
 from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
+from engines.challenges.unique_ids.rules import CASE_MANY, CASE_NO_REPEAT, CASE_TWICE
 from engines.challenges.weekly_report.rules import CASE_SERVER_1 as CASE_WEEKLY_SERVER_1
 from engines.challenges.weekly_report.rules import CASE_SERVER_2 as CASE_WEEKLY_SERVER_2
 from engines.challenges.weekly_report.rules import CASE_SERVER_7 as CASE_WEEKLY_SERVER_7
@@ -203,6 +207,16 @@ SORT_CARDS_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_NO_TIE: line(pt_br="sem empate", en="no tie", ja="同点なし"),
     CASE_ALL_EQUAL: line(pt_br="tudo igual", en="all equal", ja="全員同じ"),
 }
+COLLECT_IDS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_IDS_TODAY: line(pt_br="hoje", en="today", ja="今日"),
+    CASE_IDS_YESTERDAY: line(pt_br="ontem", en="yesterday", ja="昨日"),
+    CASE_FRIDAY: line(pt_br="sexta", en="Friday", ja="金曜"),
+}
+UNIQUE_IDS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_TWICE: line(pt_br="um repetido", en="one repeat", ja="1人が2回"),
+    CASE_MANY: line(pt_br="vários", en="many", ja="何回も"),
+    CASE_NO_REPEAT: line(pt_br="sem repetir", en="no repeat", ja="重複なし"),
+}
 WEEKLY_REPORT_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_WEEKLY_SERVER_1: line(pt_br="servidor 1", en="server 1", ja="サーバー1"),
     CASE_WEEKLY_SERVER_2: line(pt_br="servidor 2", en="server 2", ja="サーバー2"),
@@ -329,6 +343,16 @@ SORT_CARDS_EXPECTED = line(
     pt_br="Um código por linha, de quem tem mais pontos para quem tem menos. No empate, o `P12` chegou antes do `P40`.",
     en="One code per line, from most points to fewest. In the tie, `P12` arrived before `P40`.",
     ja="点の多い順に、1行に1つのコード。同点では、`P12` が `P40` より先に来ていた。",
+)
+COLLECT_IDS_EXPECTED = line(
+    pt_br="Um id por ficha, na mesma ordem: `['P12', 'P31', 'P12', 'P04']`.",
+    en="One id per card, in the same order: `['P12', 'P31', 'P12', 'P04']`.",
+    ja="カード1枚に `id` が1つ、同じ順番：`['P12', 'P31', 'P12', 'P04']`。",
+)
+UNIQUE_IDS_EXPECTED = line(
+    pt_br="Cada id uma vez só: `['P04', 'P12', 'P31']`.",
+    en="Each id only once: `['P04', 'P12', 'P31']`.",
+    ja="どの `id` も1回だけ：`['P04', 'P12', 'P31']`。",
 )
 WEEKLY_REPORT_EXPECTED = line(
     pt_br="Quantos jogaram e os nomes limpos deles: `Active: 2 ['zeca', 'lia']`.",
