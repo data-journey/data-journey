@@ -30,9 +30,11 @@ init 999 python:
     from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
     from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
     from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
-    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_DICT, NOTE_F_STRING, NOTE_FUNCTION, NOTE_GET, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_SCOPE, NOTE_TEXT_METHODS, NOTE_TRY_EXCEPT, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
+    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_DICT, NOTE_F_STRING, NOTE_FUNCTION, NOTE_GET, NOTE_LAMBDA, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_SCOPE, NOTE_SORTED, NOTE_TEXT_METHODS, NOTE_TRY_EXCEPT, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
     from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
     from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
+    from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
+    from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
     from engines.challenges.loop_sum.session import LoopSumSession
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
@@ -339,7 +341,16 @@ label dj_snapshots:
             ("_2_sem_reserva", ('player.get("level")',)),
             ("_4_sucesso", ('player.get("level", "no level")',)),
         ))
-        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS), (117, NOTE_FUNCTION), (119, NOTE_SCOPE), (123, NOTE_TRY_EXCEPT), (125, NOTE_GET)):
+        dj_shoot_typed("126_ordenar", CHALLENGE_ID_SORT_POINTS, (
+            ("_2_menor_primeiro", ("sorted(points)",)),
+            ("_4_sucesso", ("sorted(points, reverse=True)",)),
+        ))
+        dj_shoot_typed("128_lambda", CHALLENGE_ID_SORT_CARDS, (
+            ("_2_texto", ('"points"',)),
+            ("_2_outro_campo", ('lambda player: player["id"]',)),
+            ("_4_sucesso", ('lambda player: player["points"]',)),
+        ))
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS), (117, NOTE_FUNCTION), (119, NOTE_SCOPE), (123, NOTE_TRY_EXCEPT), (125, NOTE_GET), (127, NOTE_SORTED), (129, NOTE_LAMBDA)):
             dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay

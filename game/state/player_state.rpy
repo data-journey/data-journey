@@ -62,6 +62,9 @@ default ch01_bad_news = ""
 ## O nome que ele deu à primeira função no 1.8 (constantes CH01_FUNCTION_* em game/chapters/ch01_ep8.rpy); 1.9, 2.1 e 7.7 lembram
 default ch01_function_name = ""
 
+## Como ele montou o ranking no 2.2 (constantes CH02_METHOD_* em game/chapters/ch02_ep2.rpy); 2.8 e 6.1 lembram
+default ch02_method = ""
+
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""
 

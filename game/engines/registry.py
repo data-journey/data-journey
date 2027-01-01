@@ -66,6 +66,12 @@ from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
 from engines.challenges.skip_blank.engine import SkipBlankEngine
 from engines.challenges.skip_blank.session import SkipBlankSession
+from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
+from engines.challenges.sort_cards.engine import SortCardsEngine
+from engines.challenges.sort_cards.session import SortCardsSession
+from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
+from engines.challenges.sort_points.engine import SortPointsEngine
+from engines.challenges.sort_points.session import SortPointsSession
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.total_gems.engine import TotalGemsEngine
 from engines.challenges.total_gems.session import TotalGemsSession
@@ -130,6 +136,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_WEEKLY_REPORT: WeeklyReportSession,
     CHALLENGE_ID_SKIP_BLANK: SkipBlankSession,
     CHALLENGE_ID_MISSING_LEVEL: MissingLevelSession,
+    CHALLENGE_ID_SORT_POINTS: SortPointsSession,
+    CHALLENGE_ID_SORT_CARDS: SortCardsSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -161,6 +169,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(WeeklyReportEngine())
     registry.register(SkipBlankEngine())
     registry.register(MissingLevelEngine())
+    registry.register(SortPointsEngine())
+    registry.register(SortCardsEngine())
     return registry
 
 

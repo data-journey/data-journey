@@ -1441,3 +1441,91 @@ image manga ch02_p8_none_get = dj_asset(
         (60, 180), Text('reserva ou None', size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch02_p9_sort = dj_asset(
+    "images/manga_panels/ch02_p9_sort.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SORTED 1/4: TUDO MISTURADO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('40, 9120, 3', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p10_sort = dj_asset(
+    "images/manga_panels/ch02_p10_sort.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SORTED 2/4: O MENOR NA FRENTE", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('sorted(points)', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p11_sort = dj_asset(
+    "images/manga_panels/ch02_p11_sort.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SORTED 3/4: A ALAVANCA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('reverse=True', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p12_sort = dj_asset(
+    "images/manga_panels/ch02_p12_sort.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • SORTED 4/4: DE QUEM É?", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('só números', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p13_lambda = dj_asset(
+    "images/manga_panels/ch02_p13_lambda.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAMBDA 1/4: FICHAS COM PERNAS", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('ficha inteira', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p14_lambda = dj_asset(
+    "images/manga_panels/ch02_p14_lambda.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAMBDA 2/4: A JANELINHA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('key=lambda ficha: campo', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p15_lambda = dj_asset(
+    "images/manga_panels/ch02_p15_lambda.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAMBDA 3/4: A FICHA VAI JUNTO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('compara o campo', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p16_lambda = dj_asset(
+    "images/manga_panels/ch02_p16_lambda.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • LAMBDA 4/4: E NO EMPATE?", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('ordem de chegada', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

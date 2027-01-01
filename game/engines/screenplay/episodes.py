@@ -89,6 +89,12 @@ _EPISODES = (
         line(pt_br="Terceira linha", en="Third Line", ja="3行目"),
         _WEEK_2_MONDAY,
     ),
+    Episode(
+        "ch02_ep2",
+        "2.2",
+        line(pt_br="O empate", en="The Tie", ja="同点"),
+        _WEEK_2_MONDAY,
+    ),
 )
 
 EPISODES = {episode.episode_id: episode for episode in _EPISODES}

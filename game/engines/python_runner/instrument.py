@@ -46,6 +46,13 @@ class Instrumenter(ast.NodeTransformer):
 
     visit_For = visit_While = visit_FunctionDef = _with_tick  # noqa: N815 (names set by `ast`)
 
+    def visit_Lambda(self, node: ast.Lambda) -> ast.Lambda:
+        """`lambda x: value` becomes `lambda x: tick() or value`: the tick gives None, so `value` is the answer."""
+        self.generic_visit(node)
+        values = [_call(NAME_TICK, [], node), node.body]
+        node.body = ast.copy_location(ast.BoolOp(op=ast.Or(), values=values), node)
+        return node
+
     def _with_size(self, node: ast.expr) -> ast.expr:
         """Lists, tuples, dicts and f-strings being built (not the names on the left of `=`)."""
         self.generic_visit(node)

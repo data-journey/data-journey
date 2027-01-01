@@ -13,6 +13,7 @@ Um script joga o episódio de verdade no Ren'Py, sem teclado nem pessoa. Ele pro
 | 1.7 | A, B, C, D, E | 2 com Rank S | 0 / 2 |
 | 1.8 e 1.9, em sequência | A, B, C, D, E | 4 com Rank S | 2 / 2 (começa com 2 / 2) |
 | 2.1 | A, B, C, D, E | 2 com Rank S | 2 / 2 (começa com 2 / 2) |
+| 2.2 | A, B, C, D, E | 2 com Rank S | A e E 4 / 2 · B e D 2 / 4 · C 3 / 3 (começa com 2 / 2) |
 
 - **A e B:** escolhas diferentes. **C:** salva no meio do chat. **D:** carrega esse save e vai até o fim. **E:** volta atrás numa escolha, para conferir que nada soma duas vezes.
 - Nos episódios 1.4 a 1.7 o percurso começa com 2 pontos da Lia, para o convite do Bond Event poder aparecer.
@@ -21,4 +22,5 @@ Um script joga o episódio de verdade no Ren'Py, sem teclado nem pessoa. Ele pro
 - **1.7:** o percurso D também salva e carrega no meio do desafio B, e o texto e o recuo voltam iguais. O A aperta Tab e Shift+Tab de verdade nos 2 modos do editor.
 - **1.8 e 1.9:** os 3 nomes da função aparecem nos desafios. O D salva e carrega no meio do 1.8 A, e o texto, o recuo e o nome voltam iguais. B, C e D passam no café e A e E vão direto ao trabalho. O cargo termina em Estagiário Sobrevivente. O A aceita o Bond Event da Yara e o E, o da Lia.
 - **2.1:** o percurso D salva e carrega no chat e no meio do desafio A, e o texto digitado volta igual. Nenhuma escolha mudou os pontos. A e B passam na copa; C, D e E, na sala de servidores.
+- **2.2:** as 3 opções de `ch02_method` pagam 2 pontos. O D salva e carrega no chat e no desafio A. O A aceita o Bond Event da Yara e o E, o da Lia.
 - Não medido: teclado de verdade e duração com uma pessoa lendo.

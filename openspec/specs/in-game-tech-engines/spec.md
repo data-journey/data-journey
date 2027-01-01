@@ -142,6 +142,8 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - Os nomes de erro liberados são os de `CATCHABLE_ERRORS` (`engines/python_runner/operations.py`).
 - Um caso de teste PODE exigir que o arquivo pare com um erro certo: `reward_expected_error` (`engines/core/fixed_cases.py`), usado no 1.9 A e no 2.1 A.
 
+**`lambda` no executor de Python (2.2, 2027-01-01):** cada chamada de uma `lambda` DEVE contar um passo, como a de uma função, para nenhum código travar o jogo.
+
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
 - No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.

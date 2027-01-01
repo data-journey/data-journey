@@ -140,4 +140,16 @@ RECAPS = {
             ja="契約がまぐれではなかったと見せたい。",
         ),
     ),
+    "ch02_ep2": Recap(
+        happened=line(
+            pt_br="A minha função caiu na frente de todo mundo. Agora ela pula a ficha ruim e conta quantas pulou.",
+            en="My function crashed in front of everyone. Now it skips the bad card and counts how many it skipped.",
+            ja="みんなの前で、自分の関数が止まった。今は、だめなカードをとばして、その数を数える。",
+        ),
+        wants=line(
+            pt_br="Entregar o ranking do evento até 16h47, sem ele cair.",
+            en="Deliver the event ranking by 4:47 pm without it crashing.",
+            ja="イベントのランキングを、16時47分までに止まらない形で届けたい。",
+        ),
+    ),
 }
