@@ -26,6 +26,8 @@ label dj_prototypes:
             jump dj_prototype_episode_9
         "Episódio 2.1 inteiro (a tela vermelha e as 611)":
             jump dj_prototype_episode_2_1
+        "Episódio 2.2 inteiro (o post-it e o Zeca)":
+            jump dj_prototype_episode_2_2
 
 ## Só o mapa, com as quatro passeando no estúdio para conferir os bonecos. Trabalho volta a este menu.
 define DJ_PROTOTYPE_STUDIO_PEOPLE = (
@@ -124,3 +126,14 @@ label dj_prototype_episode_2_1:
     $ add_affinity("yara", 2)
     $ ch01_function_name = CH01_FUNCTION_COUNT
     jump ch02_ep1
+
+label dj_prototype_episode_2_2:
+    scene bg pixelneko_lobby
+    $ player_name = sanitize_player_name(renpy.call_screen("name_badge"))
+    $ known_mentors = [CH00_MENTOR_YARA, CH00_MENTOR_LIA]
+    $ unlocked_notes = ["algo_if_else", "loop_accumulator", "testing_debugging", "variable_text", "f_string", "text_methods", "read_error", "types_int", "comparison", "and_or_not", "list_index", "slice", "append", "dict", "list_of_dicts", "function", "scope"]
+    $ set_player_role(CH01_ROLE_INTERN)
+    $ add_affinity("lia", 2)
+    $ add_affinity("yara", 2)
+    $ ch01_function_name = CH01_FUNCTION_COUNT
+    jump ch02_ep2

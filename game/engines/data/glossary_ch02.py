@@ -5,6 +5,7 @@ Pure data, as in `engines.data.glossary_ch01`. Each `alt` describes the sheet ma
 
 from engines.challenges.shared.chapter_01 import ARC_INDEX_CH01
 from engines.core.mentors import (
+    EXPR_EXCITED,
     EXPR_EXPLAINING,
     EXPR_GRIN,
     EXPR_PANIC,
@@ -13,7 +14,14 @@ from engines.core.mentors import (
     MENTOR_LIA,
     MENTOR_YARA,
 )
-from engines.data.glossary_model import NOTE_GET, NOTE_TRY_EXCEPT, GlossaryEntry, MangaPanelSlide
+from engines.data.glossary_model import (
+    NOTE_GET,
+    NOTE_LAMBDA,
+    NOTE_SORTED,
+    NOTE_TRY_EXCEPT,
+    GlossaryEntry,
+    MangaPanelSlide,
+)
 from engines.screenplay.lines import line
 
 TRY_EXCEPT_ENTRY = GlossaryEntry(
@@ -65,8 +73,7 @@ TRY_EXCEPT_ENTRY = GlossaryEntry(
             heading=line(pt_br="A rede", en="The Net", ja="網を張る"),
             caption=line(
                 pt_br=(
-                    "O `try` é o trecho que pode cair. O `except` é a rede "
-                    "embaixo, com o nome do erro que ela segura."
+                    "O `try` é o trecho que pode cair. O `except` é a rede embaixo, com o nome do erro que ela segura."
                 ),
                 en=(
                     "`try` is the stretch that may fall. `except` is the net "
@@ -173,8 +180,7 @@ GET_ENTRY = GlossaryEntry(
             heading=line(pt_br="Pedir com reserva", en="Ask with a Reserve", ja="予備つきで頼む"),
             caption=line(
                 pt_br=(
-                    "Com `.get`, você fala o que quer e já deixa uma caixinha "
-                    "de reserva! Assim ninguém volta sem nada!"
+                    "Com `.get`, você fala o que quer e já deixa uma caixinha de reserva! Assim ninguém volta sem nada!"
                 ),
                 en=(
                     "With `.get`, you say what you want and leave a spare box "
@@ -220,8 +226,7 @@ GET_ENTRY = GlossaryEntry(
             heading=line(pt_br="Não tem gaveta", en="No Drawer", ja="引き出しがない"),
             caption=line(
                 pt_br=(
-                    "Não existe? Volta a reserva, e ninguém cai! Se você não "
-                    "deixou nenhuma, volta `None`: a mão vazia!"
+                    "Não existe? Volta a reserva, e ninguém cai! Se você não deixou nenhuma, volta `None`: a mão vazia!"
                 ),
                 en=(
                     "It doesn't exist? You get the reserve and nobody falls! If "
@@ -238,4 +243,223 @@ GET_ENTRY = GlossaryEntry(
     ),
 )
 
-CH02_ENTRIES: tuple[GlossaryEntry, ...] = (TRY_EXCEPT_ENTRY, GET_ENTRY)
+SORTED_ENTRY = GlossaryEntry(
+    note_id=NOTE_SORTED,
+    arc=ARC_INDEX_CH01,
+    title=line(pt_br="Ordenar com sorted", en="Sorting with sorted", ja="sortedで並べる"),
+    summary=line(
+        pt_br=(
+            "O `sorted` devolve uma lista nova, do menor para o maior. Com `reverse=True`, do maior para o menor. A "
+            "lista original fica como estava."
+        ),
+        en=(
+            "`sorted` gives back a new list, from smallest to biggest. With `reverse=True`, biggest to smallest. The "
+            "original list stays as it was."
+        ),
+        ja="`sorted` は小さい順の新しいリストを返す。`reverse=True` なら大きい順。もとのリストは変わらない。",
+    ),
+    key_syntax="sorted(<list>, reverse=True)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p9_sort",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Tudo misturado",
+                en="All Mixed Up",
+                ja="ばらばら",
+            ),
+            caption=line(
+                pt_br="Os pontos chegam na ordem em que as pessoas jogaram. Isso não é ranking. É uma fila.",
+                en="Points arrive in the order people played. That isn't a ranking. It's a line.",
+                ja="点は、遊んだ順に届く。それはランキングではない。ただの列。",
+            ),
+            alt=line(
+                pt_br="Colunas coloridas de alturas diferentes estão fora de ordem diante da gatinha.",
+                en="Coloured columns of different heights stand out of order in front of the kitten.",
+                ja="高さのちがう色つきの柱が、ばらばらに並んでいる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p10_sort",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="O menor na frente",
+                en="Smallest in Front",
+                ja="小さい順",
+            ),
+            caption=line(
+                pt_br="O `sorted` põe em ordem. Do menor para o maior. A coroa ia parar em quem fez menos pontos.",
+                en="`sorted` puts them in order. Smallest to biggest. The crown would land on the lowest score.",
+                ja="`sorted` は順番に並べる。小さい順に。このままだと、王冠は最下位に。",
+            ),
+            alt=line(
+                pt_br=(
+                    "As colunas formam uma escada do menor para o maior, e a gatinha segura uma coroa sobre a menor."
+                ),
+                en=(
+                    "The columns form a staircase from shortest to tallest, and "
+                    "the kitten holds a crown over the shortest."
+                ),
+                ja="柱が低い順に並び、子ネコがいちばん低い柱に王冠をのせようとしている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p11_sort",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="A alavanca",
+                en="The Lever",
+                ja="レバー",
+            ),
+            caption=line(
+                pt_br="`reverse=True` é a alavanca. A mesma fila, virada. O maior vai para o começo.",
+                en="`reverse=True` is the lever. The same line, turned around. The biggest goes first.",
+                ja="`reverse=True` がレバー。同じ列が、逆になる。いちばん大きい数が先頭へ。",
+            ),
+            alt=line(
+                pt_br="A gatinha puxa uma alavanca, e a escada vira: agora a coluna mais alta vem primeiro.",
+                en="The kitten pulls a lever and the staircase turns around: the tallest column now comes first.",
+                ja="子ネコがレバーを引くと、階段が逆になり、いちばん高い柱が先頭に来る。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p12_sort",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SHOCK,
+            heading=line(
+                pt_br="De quem é?",
+                en="Whose Is It?",
+                ja="だれの点？",
+            ),
+            caption=line(
+                pt_br="A coroa está no lugar certo. Só que a lista tem números, e número não diz de quem é.",
+                en=(
+                    "The crown is in the right place. But the list has only "
+                    "numbers, and a number doesn't say whose it is."
+                ),
+                ja="王冠の場所は正しい。でも、リストにあるのは数だけ。だれの点かは、わからない。",
+            ),
+            alt=line(
+                pt_br="A coroa está na coluna mais alta, e um grupo de gatinhos olha sem saber de quem é cada coluna.",
+                en="The crown sits on the tallest column while a group of kittens wonders whose column is whose.",
+                ja="いちばん高い柱に王冠。でも子ネコたちは、どれがだれの柱かわからない。",
+            ),
+        ),
+    ),
+)
+
+LAMBDA_ENTRY = GlossaryEntry(
+    note_id=NOTE_LAMBDA,
+    arc=ARC_INDEX_CH01,
+    title=line(pt_br="A função lambda", en="The lambda Function", ja="lambda関数"),
+    summary=line(
+        pt_br=(
+            "A `lambda` é uma função curta e sem nome. No `key` do `sorted`, ela recebe uma ficha e devolve o campo "
+            "que vale na comparação. Em empate, a ordem de chegada fica."
+        ),
+        en=(
+            "A `lambda` is a short function with no name. In the `key` of `sorted`, it takes a card and gives back "
+            "the field that counts. In a tie, the order of arrival stays."
+        ),
+        ja=(
+            "`lambda` は名前のない短い関数。`sorted` の `key` では、カードを受け取り、比べる項目を返す。"
+            "同点なら、来た順のまま。"
+        ),
+    ),
+    key_syntax='sorted(<list>, key=lambda <card>: <card>["<field>"])',
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p13_lambda",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Fichas com pernas",
+                en="Cards with Legs",
+                ja="足のあるカード",
+            ),
+            caption=line(
+                pt_br=(
+                    "Agora é a ficha inteira que entra na fila! Com retrato, estrelas, tudo! Por onde o Python compara?"
+                ),
+                en="Now the whole card gets in line! Portrait, stars, everything! Which part should Python compare?",
+                ja="今度はカードまるごと並ぶ！顔も星も全部！Pythonはどこを比べるの？",
+            ),
+            alt=line(
+                pt_br="Quatro fichas com pernas esperam fora de ordem: uma tem 1 estrela, duas têm 3 e uma tem 5.",
+                en="Four cards with legs wait out of order: one has 1 star, two have 3 and one has 5.",
+                ja="足のあるカードが4枚。星は1つ、3つ、3つ、5つで、まだ順番になっていない。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p14_lambda",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="A janelinha",
+                en="The Little Window",
+                ja="小さな窓",
+            ),
+            caption=line(
+                pt_br="A `lambda` é uma janelinha de papelão! Entra a ficha, aparece só um campo! Nem nome ela tem!",
+                en=(
+                    "A `lambda` is a little cardboard window! A card goes in, one "
+                    "field shows! It doesn't even have a name!"
+                ),
+                ja="`lambda` は段ボールの小窓！カードを入れると、見えるのは1か所だけ！名前もないの！",
+            ),
+            alt=line(
+                pt_br="A gatinha põe uma moldura de papelão na frente da ficha, e só as estrelas aparecem na janela.",
+                en="The kitten holds a cardboard frame over a card, and only the stars show through its window.",
+                ja="子ネコが段ボールの枠をカードに当てると、窓から星だけが見える。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p15_lambda",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="A ficha vai junto",
+                en="The Whole Card Moves",
+                ja="カードごと動く",
+            ),
+            caption=line(
+                pt_br="Ele compara as estrelas, mas quem anda é a ficha inteira! Cada um leva o próprio retrato!",
+                en="It compares the stars, but the whole card does the walking! Everyone keeps their own portrait!",
+                ja="比べるのは星、でも歩くのはカードまるごと！顔もちゃんとついてくる！",
+            ),
+            alt=line(
+                pt_br=(
+                    "As fichas agora estão em ordem de estrelas, da que tem 5 "
+                    "até a que tem 1, cada uma com o seu retrato."
+                ),
+                en="The cards now stand in order of stars, from 5 down to 1, each with its own portrait.",
+                ja="カードが星の多い順、5つから1つへ並んだ。顔はそれぞれのまま。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p16_lambda",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="E no empate?",
+                en="What About a Tie?",
+                ja="同点のときは？",
+            ),
+            caption=line(
+                pt_br="Empatou? O Python não inventa! Quem já estava na frente continua na frente!",
+                en="A tie? Python doesn't make things up! Whoever was ahead stays ahead!",
+                ja="同点？Pythonは勝手に決めない！前にいた人が、前のまま！",
+            ),
+            alt=line(
+                pt_br="A ficha vermelha e a azul têm 3 estrelas, e a vermelha continua na frente, como antes.",
+                en="The red and blue cards both have 3 stars, and the red one stays ahead, as before.",
+                ja="赤と青のカードは同じ3つ星。前と同じで、赤が先のまま。",
+            ),
+        ),
+    ),
+)
+
+CH02_ENTRIES: tuple[GlossaryEntry, ...] = (TRY_EXCEPT_ENTRY, GET_ENTRY, SORTED_ENTRY, LAMBDA_ENTRY)

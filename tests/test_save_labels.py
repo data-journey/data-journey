@@ -27,6 +27,8 @@ from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
+from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
+from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
@@ -40,12 +42,14 @@ from engines.data.glossary_model import (
     NOTE_F_STRING,
     NOTE_FUNCTION,
     NOTE_GET,
+    NOTE_LAMBDA,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
     NOTE_LOOP_ACCUMULATOR,
     NOTE_READ_ERROR,
     NOTE_SCOPE,
     NOTE_SLICE,
+    NOTE_SORTED,
     NOTE_TESTING,
     NOTE_TEXT_METHODS,
     NOTE_TRY_EXCEPT,
@@ -89,6 +93,7 @@ class TestSaveLabels(unittest.TestCase):
             # O desafio de fechamento não tem conceito novo, por isso não tem nota antes.
             "ch01_ep9": (NOTE_TESTING, CHALLENGE_ID_FIRST_ASSERT, CHALLENGE_ID_WEEKLY_REPORT),
             "ch02_ep1": (NOTE_TRY_EXCEPT, CHALLENGE_ID_SKIP_BLANK, NOTE_GET, CHALLENGE_ID_MISSING_LEVEL),
+            "ch02_ep2": (NOTE_SORTED, CHALLENGE_ID_SORT_POINTS, NOTE_LAMBDA, CHALLENGE_ID_SORT_CARDS),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

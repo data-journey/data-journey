@@ -15,8 +15,9 @@ TRACEBACK_NAME_ERROR = "NameError: name '{name}' is not defined"
 
 
 def shown_expected(row: OutputRow, is_stale: bool) -> str:
-    """Only a failed row marks its spaces, so the two texts can be compared."""
-    return show_spaces(row.expected) if row.status == STATUS_FAIL and not is_stale else row.expected
+    """Only a failed row marks its spaces, so the two texts can be compared. Always one line, like the output."""
+    shown = show_spaces(row.expected) if row.status == STATUS_FAIL and not is_stale else row.expected
+    return shown.replace("\n", LINE_BREAK_MARK)
 
 
 def shown_actual(row: OutputRow, is_stale: bool) -> str | None:

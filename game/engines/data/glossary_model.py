@@ -27,6 +27,8 @@ NOTE_FUNCTION = "function"
 NOTE_SCOPE = "scope"
 NOTE_TRY_EXCEPT = "try_except"
 NOTE_GET = "get_default"
+NOTE_SORTED = "sorted"
+NOTE_LAMBDA = "lambda"
 
 
 @dataclass(frozen=True)

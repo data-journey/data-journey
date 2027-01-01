@@ -38,6 +38,10 @@ from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, C
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.skip_blank.rules import CASE_COMPLETE as CASE_SKIP_COMPLETE
 from engines.challenges.skip_blank.rules import CASE_ONE_BLANK, CASE_SURPRISE, CASE_TWO_BLANKS
+from engines.challenges.sort_cards.rules import CASE_ALL_EQUAL, CASE_NO_TIE
+from engines.challenges.sort_cards.rules import CASE_TIE as CASE_CARDS_TIE
+from engines.challenges.sort_points.rules import CASE_MIXED, CASE_READY
+from engines.challenges.sort_points.rules import CASE_TIE as CASE_POINTS_TIE
 from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
 from engines.challenges.weekly_report.rules import CASE_SERVER_1 as CASE_WEEKLY_SERVER_1
 from engines.challenges.weekly_report.rules import CASE_SERVER_2 as CASE_WEEKLY_SERVER_2
@@ -189,6 +193,16 @@ MISSING_LEVEL_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_LEVEL_COMPLETE: line(pt_br="completas", en="complete", ja="全部あり"),
     CASE_LEVEL_BLANK: line(pt_br="em branco", en="blank", ja="空っぽ"),
 }
+SORT_POINTS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_MIXED: line(pt_br="misturada", en="mixed", ja="ばらばら"),
+    CASE_POINTS_TIE: line(pt_br="empate", en="tie", ja="同点あり"),
+    CASE_READY: line(pt_br="já pronta", en="ready", ja="もう順番"),
+}
+SORT_CARDS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_CARDS_TIE: line(pt_br="empate", en="tie", ja="同点あり"),
+    CASE_NO_TIE: line(pt_br="sem empate", en="no tie", ja="同点なし"),
+    CASE_ALL_EQUAL: line(pt_br="tudo igual", en="all equal", ja="全員同じ"),
+}
 WEEKLY_REPORT_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_WEEKLY_SERVER_1: line(pt_br="servidor 1", en="server 1", ja="サーバー1"),
     CASE_WEEKLY_SERVER_2: line(pt_br="servidor 2", en="server 2", ja="サーバー2"),
@@ -305,6 +319,16 @@ MISSING_LEVEL_EXPECTED = line(
     pt_br="O nível de cada ficha, e `no level` para quem não tem: `['12', 'no level', '41']`.",
     en="The level of each card, and `no level` for those without one: `['12', 'no level', '41']`.",
     ja="それぞれのレベル。ない人は `no level`：`['12', 'no level', '41']`。",
+)
+SORT_POINTS_EXPECTED = line(
+    pt_br="Os pontos do maior para o menor: `[9120, 8450, 40, 3]`.",
+    en="The points from biggest to smallest: `[9120, 8450, 40, 3]`.",
+    ja="点が大きい順：`[9120, 8450, 40, 3]`。",
+)
+SORT_CARDS_EXPECTED = line(
+    pt_br="Um código por linha, de quem tem mais pontos para quem tem menos. No empate, o `P12` chegou antes do `P40`.",
+    en="One code per line, from most points to fewest. In the tie, `P12` arrived before `P40`.",
+    ja="点の多い順に、1行に1つのコード。同点では、`P12` が `P40` より先に来ていた。",
 )
 WEEKLY_REPORT_EXPECTED = line(
     pt_br="Quantos jogaram e os nomes limpos deles: `Active: 2 ['zeca', 'lia']`.",

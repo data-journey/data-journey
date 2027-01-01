@@ -153,7 +153,7 @@ class SandboxTests(RunnerTestCase):
     """Nada do jogador chega ao disco, à rede ou ao interior do Python."""
 
     def test_imports_and_later_chapters_are_refused_before_running(self):
-        for source in ("import os", "from os import path", "class A:\n    pass", "f = lambda: 1", "[x for x in [1]]"):
+        for source in ("import os", "from os import path", "class A:\n    pass", "[x for x in [1]]"):
             outcome = run_code('print("ran")\n' + source)
             self.assertEqual((outcome.error.kind, outcome.output), (ErrorKind.NOT_YET, ()), source)
 
@@ -207,6 +207,15 @@ class BrakeTests(RunnerTestCase):
         self.assert_stops("while True:\n    pass", ErrorKind.ENDLESS)
         self.assert_stops("a = [1]\nfor x in a:\n    a.append(x)", ErrorKind.ENDLESS, 2)
         self.assert_stops("def f():\n    f()\nf()", ErrorKind.ENDLESS)
+
+    def test_lambda_runs_and_cannot_escape_the_brakes(self):
+        cards = 'cards = [{"id": "a", "points": 1}, {"id": "b", "points": 0}, {"id": "c", "points": 1}]\n'
+        ordered = 'for card in sorted(cards, key=lambda card: card["points"], reverse=True):\n    print(card["id"])'
+        self.assertEqual(run_code(cards + ordered).output, ("a", "c", "b"))
+        self.assertEqual(run_code("f = lambda: 0\nprint(f())").output, ("0",))
+        self.assert_stops("f = lambda: f()\nf()", ErrorKind.ENDLESS, 1)
+        self.assert_stops("f = lambda n: f(n - 1) + f(n - 1) if n else 1\nf(40)", ErrorKind.ENDLESS, 1)
+        self.assert_stops("f = lambda: open('x')\nf()", ErrorKind.NOT_ALLOWED, 1)
 
     def test_clock_stops_slow_steps(self):
         with mock.patch("engines.python_runner.limits.MAX_SECONDS", -1.0):
