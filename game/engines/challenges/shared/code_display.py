@@ -8,7 +8,21 @@ challenge code is full of `item["rarity"]`. Every engine string that reaches a
 import re
 from dataclasses import dataclass
 
-PYTHON_KEYWORDS: tuple[str, ...] = ("def", "for", "in", "if", "elif", "else", "return", "from", "import", "with", "as")
+PYTHON_KEYWORDS: tuple[str, ...] = (
+    "def",
+    "for",
+    "in",
+    "if",
+    "elif",
+    "else",
+    "return",
+    "from",
+    "import",
+    "with",
+    "as",
+    "class",
+    "raise",
+)
 
 # A `#` outside quotes starts a comment, which stays unpainted: it is a note, not code that runs.
 _STRING_OR_COMMENT = re.compile(r'("[^"]*"|#.*)')

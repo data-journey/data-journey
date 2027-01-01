@@ -36,8 +36,10 @@ label ch02_ep3:
     ## CENA 1 — Quatro itens
     scene bg pixelneko_break_room with dissolve
     "Terça, nove e vinte. Tem uma fita isolante nova no chão da copa. Preta, em arco."
+    show tape_arc at prop_floor with dissolve
     "Uma etiqueta diz: `2 m`."
     "Na segunda passada eram três. Fui promovido em um metro."
+    hide tape_arc
     show lia grin at left
     show yara neutral at right
     with dissolve

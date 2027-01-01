@@ -1,5 +1,6 @@
 """Executor do Python digitado: o que roda, o que é barrado e como o erro volta."""
 
+import ast
 import copy
 import os
 import pickle
@@ -12,6 +13,7 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.core.contracts import SUPPORTED_LANGUAGES
+from engines.python_runner.class_rules import created_attributes
 from engines.python_runner.errors import MAX_DETAIL_LENGTH, ErrorKind, shorten
 from engines.python_runner.instrument import OPERATOR_SYMBOLS
 from engines.python_runner.operations import OPERATORS, build_builtins
@@ -159,7 +161,7 @@ class SandboxTests(RunnerTestCase):
             ("from os import path", ErrorKind.IMPORT_NAME),
             ("from datetime import *", ErrorKind.IMPORT_NAME),
             ("from . import datetime", ErrorKind.IMPORT_NAME),
-            ("class A:\n    pass", ErrorKind.NOT_YET),
+            ("class A:\n    x = 1", ErrorKind.NOT_YET),
         )
         for source, kind in refused:
             outcome = run_code('print("ran")\n' + source)
@@ -193,7 +195,7 @@ class SandboxTests(RunnerTestCase):
         cases = (
             ('open("/etc/passwd")', ErrorKind.NOT_ALLOWED),
             ('open("tools")', ErrorKind.NOT_ALLOWED),
-            ('open("players.csv", "w")', ErrorKind.TYPE),
+            ('open("players.csv", "w")', ErrorKind.ARGUMENTS),
             ("read = open", ErrorKind.NOT_ALLOWED),
             ("def open(name): return name", ErrorKind.NOT_ALLOWED),
             ('open("players.csv").write("x")', ErrorKind.NOT_YET),
@@ -206,6 +208,71 @@ class SandboxTests(RunnerTestCase):
             with self.subTest(source=source):
                 self.assertEqual(run_code(source, files).error.kind, kind)
 
+    def test_a_class_makes_cards_with_their_own_data(self):
+        player = (
+            "class Player:\n    def __init__(self, name, days):\n        self.name = name\n        self.days = days\n"
+            "    def came_back(self):\n        return self.days > 1\n"
+        )
+        ana = player + 'ana = Player("Ana", 2)\n'
+        self.assertEqual(run_code(ana + "print(ana.name, ana.came_back())").output, ("Ana True",))
+        suspect = (
+            "from player import Player\nclass Suspect(Player):\n    def __init__(self, name, days, reason):\n"
+            "        super().__init__(name, days)\n        self.reason = reason\n"
+            'x7 = Suspect("x7", 1, "no level")\nprint(x7.name, x7.came_back(), x7.reason)'
+        )
+        self.assertEqual(run_code(suspect, {"player": player}).output, ("x7 False no level",))
+        cases = (
+            ("ana.level", ErrorKind.ATTRIBUTE),
+            ("ana.format", ErrorKind.NOT_YET),
+            ("ana.name = 3", ErrorKind.NOT_YET),
+            ("ana.__class__", ErrorKind.NOT_ALLOWED),
+            ("ana.__init__(1, 2)", ErrorKind.NOT_ALLOWED),
+            ("Player()", ErrorKind.ARGUMENTS),
+            ("ana.came_back(1)", ErrorKind.ARGUMENTS),
+            ("ana + 1", ErrorKind.TYPE),
+            ('"text".days', ErrorKind.ATTRIBUTE),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(ana + source).error.kind, kind)
+
+    def test_a_class_never_opens_a_way_around_the_brakes(self):
+        cases = (
+            ("class A:\n    def format(self): pass\nf = '{:9999999}'.format", ErrorKind.NOT_YET),
+            ("class A:\n    def go(self):\n        self.gi_frame = 1\n(x for x in [1]).gi_frame", ErrorKind.NOT_YET),
+            ("class A:\n    def go(self):\n        self.mro = 1\nA.mro()", ErrorKind.NOT_YET),
+            ("class A(metaclass=print):\n    pass", ErrorKind.NOT_YET),
+            ("@print\nclass A:\n    pass", ErrorKind.NOT_YET),
+            ("class A:\n    print(1)", ErrorKind.NOT_YET),
+            ("class A:\n    def __del__(self): pass", ErrorKind.NOT_ALLOWED),
+            ("def __init__(self): pass", ErrorKind.NOT_ALLOWED),
+            ("class A:\n    def __init__(self):\n        self.__init__()\nA()", ErrorKind.NOT_ALLOWED),
+            ("class A:\n    def go(self):\n        self.go()\nA().go()", ErrorKind.ENDLESS),
+            ("class A:\n    def go(self):\n        while True: pass\nA().go()", ErrorKind.ENDLESS),
+            ("class A:\n    def go(self, other):\n        other.x = 1", ErrorKind.NOT_YET),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(source).error.kind, kind)
+        names = created_attributes([ast.parse("class A:\n    def level(self):\n        self.format = self.days")])
+        self.assertEqual(names, {"level"})
+
+    def test_raise_stops_the_program_and_shows_its_message(self):
+        for source, detail in (
+            ('raise ValueError("totals differ")', "ValueError: totals differ"),
+            ("raise ValueError", "ValueError"),
+            ("raise ValueError()", "ValueError"),
+            ('def f():\n    raise ValueError("x" * 90)\nf()', f"ValueError: {'x' * 47}…"),
+        ):
+            with self.subTest(source=source):
+                error = run_code(source + '\nprint("after")').error
+                self.assertEqual((error.kind, error.detail), (ErrorKind.RAISED, detail))
+        self.assert_stops('raise "text"', ErrorKind.TYPE, 1)
+        self.assert_stops("raise", ErrorKind.OTHER, 1)
+        caught = 'try:\n    raise ValueError("no")\nexcept ValueError:\n    print("caught")'
+        self.assertEqual(run_code(caught).output, ("caught",))
+        self.assert_stops('try:\n    while True: pass\nexcept:\n    raise ValueError("no")', ErrorKind.ENDLESS, 2)
+
     def test_a_data_file_is_not_importable(self):
         names = importable_names({"players.csv": "", "local_time": ""})
         self.assertEqual(names, ("local_time", "csv", "datetime", "json"))
@@ -215,7 +282,7 @@ class SandboxTests(RunnerTestCase):
         for source, kind in (
             ('json.loads("[1, 2")', ErrorKind.VALUE),
             ("json.loads([1])", ErrorKind.TYPE),
-            ('json.loads("[1]", parse_int=str)', ErrorKind.TYPE),
+            ('json.loads("[1]", parse_int=str)', ErrorKind.ARGUMENTS),
             ("json.dumps([1])", ErrorKind.NOT_YET),
         ):
             with self.subTest(source=source):
@@ -250,7 +317,7 @@ class SandboxTests(RunnerTestCase):
         self.assert_stops("a = []\nadd = a.append", ErrorKind.NOT_YET, 2)
 
     def test_type_does_not_create_classes(self):
-        self.assert_stops('type("A", (), {})', ErrorKind.TYPE)
+        self.assert_stops('type("A", (), {})', ErrorKind.ARGUMENTS)
 
     def test_type_of_a_type_does_not_reach_the_metaclass(self):
         source = 'T = type(type(1))\nN = T("N", (type(1),), {})\nx = N(9)'
@@ -264,7 +331,7 @@ class SandboxTests(RunnerTestCase):
     def test_builtins_are_only_the_listed_ones(self):
         expected = {
             "abs", "bool", "dict", "enumerate", "float", "int", "len", "list", "max", "min",
-            "print", "range", "round", "set", "sorted", "str", "sum", "type",
+            "print", "range", "round", "set", "sorted", "str", "sum", "super", "type", "__build_class__",
             "Exception", "IndexError", "KeyError", "NameError", "TypeError", "ValueError", "ZeroDivisionError",
         }  # fmt: skip
         self.assertEqual(set(build_builtins(mock.Mock())), expected)
@@ -375,7 +442,7 @@ class SaveSafetyTests(unittest.TestCase):
             {
                 *("syntax", "syntax_quote", "syntax_bracket", "syntax_colon", "syntax_indent", "name", "local_name"),
                 *("type", "value", "index", "key", "zero_division", "assertion", "not_yet", "not_allowed"),
-                *("endless", "slow", "too_big", "other", "attribute", "import_name"),
+                *("endless", "slow", "too_big", "other", "attribute", "import_name", "raised", "arguments"),
             },
         )
 

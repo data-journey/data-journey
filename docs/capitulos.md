@@ -116,7 +116,8 @@ define ch01_ep4_places = (
 
 A `★` aparece sozinha quando o evento está na fila, o episódio já permite (`BOND_INVITE_EPISODES`, em
 `game/engines/story/free_time.py`) e os 2 labels existem, em `game/chapters/bond_lia_1.rpy`: `lia_bond_1` (a cena) e `lia_bond_1_invite` (o convite, que
-termina em `return True` ou `return False`).
+termina em `return True` ou `return False`). Episódio que termina de dia entra em
+`DAYTIME_EPISODES`, e a noite em que só um evento cabe (o 2.8), em `ONLY_EVENT_OF_EPISODE`.
 
 Roda de perguntas (o jogador pergunta quanto quiser e sai quando quiser):
 

@@ -16,6 +16,8 @@ _WEEK_1_FRIDAY = line(pt_br="Semana 1 • Sexta", en="Week 1 • Friday", ja="�
 _WEEK_2_MONDAY = line(pt_br="Semana 2 • Segunda", en="Week 2 • Monday", ja="第2週 • 月曜日")
 _WEEK_2_TUESDAY = line(pt_br="Semana 2 • Terça", en="Week 2 • Tuesday", ja="第2週 • 火曜日")
 _WEEK_2_WEDNESDAY = line(pt_br="Semana 2 • Quarta", en="Week 2 • Wednesday", ja="第2週 • 水曜日")
+_WEEK_2_THURSDAY = line(pt_br="Semana 2 • Quinta", en="Week 2 • Thursday", ja="第2週 • 木曜日")
+_WEEK_2_FRIDAY = line(pt_br="Semana 2 • Sexta", en="Week 2 • Friday", ja="第2週 • 金曜日")
 
 _EPISODES = (
     Episode(
@@ -120,6 +122,24 @@ _EPISODES = (
         "2.6",
         line(pt_br="Recibo", en="Receipt", ja="受け取りのサイン"),
         _WEEK_2_WEDNESDAY,
+    ),
+    Episode(
+        "ch02_ep7",
+        "2.7",
+        line(pt_br="# depois eu arrumo", en="# I'll fix it later", ja="# あとで直す"),
+        _WEEK_2_THURSDAY,
+    ),
+    Episode(
+        "ch02_ep8",
+        "2.8",
+        line(pt_br="Pizza quente", en="Hot Pizza", ja="あつあつのピザ"),
+        _WEEK_2_THURSDAY,
+    ),
+    Episode(
+        "ch02_ep9",
+        "2.9",
+        line(pt_br="Boa, Lia", en="Good One, Lia", ja="リア、よくやった"),
+        _WEEK_2_FRIDAY,
     ),
 )
 

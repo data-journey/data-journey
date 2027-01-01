@@ -64,6 +64,8 @@ default ch01_function_name = ""
 
 ## Como ele montou o ranking no 2.2 (constantes CH02_METHOD_* em game/chapters/ch02_ep2.rpy); 2.8 e 6.1 lembram
 default ch02_method = ""
+## De quem ele disse que foi a ideia no 2.9 (constantes CH02_CREDIT_* em game/chapters/ch02_ep9.rpy)
+default ch02_credit = ""
 
 ## Último Guia Mangá ou desafio concluído na história: diz onde um save de versão antiga continua
 default dj_last_step = ""

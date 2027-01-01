@@ -7,6 +7,7 @@ import ast
 import re
 from collections.abc import Collection
 
+from engines.python_runner.class_rules import is_birth_method, is_kept_in_self, is_never_created, is_plain_class
 from engines.python_runner.errors import ErrorKind, RunError, shorten
 
 ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
@@ -14,7 +15,7 @@ ALLOWED_NODES: frozenset[type[ast.AST]] = frozenset(
         ast.Module, ast.Expr, ast.Assign, ast.AugAssign, ast.Pass, ast.Assert,
         ast.If, ast.For, ast.While, ast.Break, ast.Continue, ast.Try, ast.ExceptHandler,
         ast.Import, ast.ImportFrom, ast.alias, ast.With, ast.withitem,
-        ast.FunctionDef, ast.Lambda, ast.Return, ast.arguments, ast.arg, ast.Call, ast.keyword,
+        ast.ClassDef, ast.Raise, ast.FunctionDef, ast.Lambda, ast.Return, ast.arguments, ast.arg, ast.Call, ast.keyword,
         ast.Name, ast.Load, ast.Store, ast.Constant, ast.JoinedStr, ast.FormattedValue,
         ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp, ast.comprehension,
         ast.List, ast.Set, ast.Tuple, ast.Dict, ast.Subscript, ast.Slice, ast.Attribute, ast.IfExp,
@@ -46,14 +47,19 @@ EVERYTHING = "*"
 LONG_NUMBER_PATTERN = re.compile(r"\d{3,}")
 
 
-def find_forbidden(tree: ast.AST, source: str, files: Collection[str] = ()) -> RunError | None:
+def find_forbidden(
+    tree: ast.AST, source: str, files: Collection[str] = (), attributes: Collection[str] = ()
+) -> RunError | None:
     """First construct outside the allow-list, or None when the whole code may run.
 
     `files`: the project files this code may import. Any other import is refused here, before running.
+    `attributes`: what the code keeps inside its own cards (`class_rules.created_attributes`).
     """
     for parent in ast.walk(tree):
         for node in ast.iter_child_nodes(parent):
-            kind = _forbidden_import(node, files) or _forbidden_kind(node, parent)
+            kind = _forbidden_import(node, files) or _forbidden_kind(node, parent, attributes)
+            if kind is ErrorKind.NOT_YET and is_never_created(node, attributes):
+                return RunError(ErrorKind.ATTRIBUTE, node.lineno, node.attr)
             if kind is not None:
                 # Operators have no position of their own: blame the expression around them.
                 located = node if hasattr(node, "lineno") else parent
@@ -75,19 +81,25 @@ def _forbidden_import(node: ast.AST, files: Collection[str]) -> ErrorKind | None
     return ErrorKind.IMPORT_NAME
 
 
-def _forbidden_kind(node: ast.AST, parent: ast.AST) -> ErrorKind | None:
-    if any(_is_forbidden_name(name) for name in _names_in(node)) and not _opens_a_file(node, parent):
+def _forbidden_kind(node: ast.AST, parent: ast.AST, attributes: Collection[str]) -> ErrorKind | None:
+    is_taught = _opens_a_file(node, parent) or is_birth_method(node, parent)
+    if any(_is_forbidden_name(name) for name in _names_in(node)) and not is_taught:
         return ErrorKind.NOT_ALLOWED
+    return None if is_taught or _is_in_the_course(node, parent, attributes) else ErrorKind.NOT_YET
+
+
+def _is_in_the_course(node: ast.AST, parent: ast.AST, attributes: Collection[str]) -> bool:
+    """False for anything of Python that no chapter has taught yet."""
     if type(node) not in ALLOWED_NODES or _is_unknown_constant(node):
-        return ErrorKind.NOT_YET
-    if isinstance(node, ast.Attribute) and not (_is_known_value(node) or _is_known_method_call(node, parent)):
-        return ErrorKind.NOT_YET
-    if isinstance(node, ast.Try) and node.finalbody:
+        return False
+    if isinstance(node, ast.Attribute):
+        return _is_known_attribute(node, parent, attributes)
+    if isinstance(node, ast.ClassDef):
+        return is_plain_class(node)
+    if isinstance(node, ast.Try):
         # `finally: continue` would swallow the brake that stops an endless loop.
-        return ErrorKind.NOT_YET
-    if isinstance(node, ast.FormattedValue) and not _has_simple_format(node):
-        return ErrorKind.NOT_YET
-    return None
+        return not node.finalbody
+    return not isinstance(node, ast.FormattedValue) or _has_simple_format(node)
 
 
 def _is_unknown_constant(node: ast.AST) -> bool:
@@ -111,6 +123,11 @@ def _opens_a_file(node: ast.AST, parent: ast.AST) -> bool:
 
 def _is_called(node: ast.AST, parent: ast.AST) -> bool:
     return isinstance(parent, ast.Call) and parent.func is node
+
+
+def _is_known_attribute(node: ast.Attribute, parent: ast.AST, attributes: Collection[str]) -> bool:
+    is_own = node.attr in attributes and (isinstance(node.ctx, ast.Load) or is_kept_in_self(node))
+    return is_own or _is_known_value(node) or _is_known_method_call(node, parent)
 
 
 def _is_known_value(node: ast.Attribute) -> bool:

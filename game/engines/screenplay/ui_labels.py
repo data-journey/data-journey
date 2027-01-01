@@ -8,6 +8,9 @@ hold the ids these tables are keyed by.
 from engines.challenges.active_player.rules import CASE_ONE_MATCH, CASE_PHOTO, CASE_VETERAN
 from engines.challenges.active_player.rules import CASE_YESTERDAY as CASE_PLAYED_YESTERDAY
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
+from engines.challenges.call_mother.rules import CASE_INNOCENT as CASE_CALL_MOTHER_INNOCENT
+from engines.challenges.call_mother.rules import CASE_NIGHT as CASE_CALL_MOTHER_NIGHT
+from engines.challenges.call_mother.rules import CASE_SPACES as CASE_CALL_MOTHER_SPACES
 from engines.challenges.champion.rules import CASE_MONDAY
 from engines.challenges.champion.rules import CASE_TODAY as CASE_RANKING_TODAY
 from engines.challenges.champion.rules import CASE_YESTERDAY as CASE_RANKING_YESTERDAY
@@ -37,7 +40,13 @@ from engines.challenges.missing_level.rules import CASE_BLANK as CASE_LEVEL_BLAN
 from engines.challenges.missing_level.rules import CASE_COMPLETE as CASE_LEVEL_COMPLETE
 from engines.challenges.missing_level.rules import CASE_MISSING as CASE_LEVEL_MISSING
 from engines.challenges.party_list.rules import CASE_EVERYONE, CASE_FIVE_ACCOUNTS, CASE_NOBODY
+from engines.challenges.player_answers.rules import CASE_FAITHFUL as CASE_PLAYER_ANSWERS_FAITHFUL
+from engines.challenges.player_answers.rules import CASE_MIXED as CASE_PLAYER_ANSWERS_MIXED
+from engines.challenges.player_answers.rules import CASE_ONE_DAY as CASE_PLAYER_ANSWERS_ONE_DAY
 from engines.challenges.player_card.rules import CASE_KIKO, CASE_TWIN, CASE_ZECA
+from engines.challenges.player_mould.rules import CASE_ANA as CASE_PLAYER_MOULD_ANA
+from engines.challenges.player_mould.rules import CASE_KING as CASE_PLAYER_MOULD_KING
+from engines.challenges.player_mould.rules import CASE_ZECA as CASE_PLAYER_MOULD_ZECA
 from engines.challenges.player_stack.rules import CASE_RANKING, CASE_TERRACE, CASE_TWINS
 from engines.challenges.player_status.rules import CASE_EIGHT_DAYS, CASE_ONE_WEEK, CASE_THIRTY_DAYS, CASE_TWO_DAYS
 from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODAY
@@ -47,6 +56,9 @@ from engines.challenges.read_csv.rules import CASE_ZECA as CASE_ROW_ZECA
 from engines.challenges.read_hour.rules import CASE_PERU as CASE_CARD_PERU
 from engines.challenges.read_hour.rules import CASE_TUVALU as CASE_CARD_TUVALU
 from engines.challenges.read_hour.rules import CASE_ZECA as CASE_CARD_ZECA
+from engines.challenges.same_second.rules import CASE_ONE_NIGHT as CASE_SAME_SECOND_ONE_NIGHT
+from engines.challenges.same_second.rules import CASE_PEOPLE as CASE_SAME_SECOND_PEOPLE
+from engines.challenges.same_second.rules import CASE_TWO_NIGHTS as CASE_SAME_SECOND_TWO_NIGHTS
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.skip_blank.rules import CASE_COMPLETE as CASE_SKIP_COMPLETE
@@ -55,6 +67,12 @@ from engines.challenges.sort_cards.rules import CASE_ALL_EQUAL, CASE_NO_TIE
 from engines.challenges.sort_cards.rules import CASE_TIE as CASE_CARDS_TIE
 from engines.challenges.sort_points.rules import CASE_MIXED, CASE_READY
 from engines.challenges.sort_points.rules import CASE_TIE as CASE_POINTS_TIE
+from engines.challenges.stop_report.rules import CASE_MATCH as CASE_STOP_REPORT_MATCH
+from engines.challenges.stop_report.rules import CASE_MISSING as CASE_STOP_REPORT_MISSING
+from engines.challenges.stop_report.rules import CASE_TOO_MANY as CASE_STOP_REPORT_TOO_MANY
+from engines.challenges.suspect_account.rules import CASE_INNOCENT as CASE_SUSPECT_ACCOUNT_INNOCENT
+from engines.challenges.suspect_account.rules import CASE_NIGHT as CASE_SUSPECT_ACCOUNT_NIGHT
+from engines.challenges.suspect_account.rules import CASE_OTHER_NIGHT as CASE_SUSPECT_ACCOUNT_OTHER_NIGHT
 from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
 from engines.challenges.unique_ids.rules import CASE_MANY, CASE_NO_REPEAT, CASE_TWICE
 from engines.challenges.weekly_report.rules import CASE_SERVER_1 as CASE_WEEKLY_SERVER_1
@@ -240,6 +258,36 @@ MATCH_IDS_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_JAPAN: line(pt_br="Japão", en="Japan", ja="日本"),
     CASE_TUVALU: line(pt_br="Tuvalu, a ilha", en="Tuvalu island", ja="ツバル（島）"),
 }
+PLAYER_MOULD_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_PLAYER_MOULD_ANA: line(pt_br="a Ana", en="Ana", ja="アナ"),
+    CASE_PLAYER_MOULD_ZECA: line(pt_br="o Zeca", en="Zeca", ja="ゼカ"),
+    CASE_PLAYER_MOULD_KING: line(pt_br="o Rei", en="the King", ja="王さま"),
+}
+PLAYER_ANSWERS_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_PLAYER_ANSWERS_MIXED: line(pt_br="uma não voltou", en="one is missing", ja="1人来ない"),
+    CASE_PLAYER_ANSWERS_ONE_DAY: line(pt_br="só um dia", en="one day only", ja="1日だけ"),
+    CASE_PLAYER_ANSWERS_FAITHFUL: line(pt_br="todas voltaram", en="all came back", ja="全員戻った"),
+}
+SUSPECT_ACCOUNT_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_SUSPECT_ACCOUNT_NIGHT: line(pt_br="conta x7", en="account x7", ja="アカウントx7"),
+    CASE_SUSPECT_ACCOUNT_OTHER_NIGHT: line(pt_br="conta q2", en="account q2", ja="アカウントq2"),
+    CASE_SUSPECT_ACCOUNT_INNOCENT: line(pt_br="a Ana", en="Ana", ja="アナ"),
+}
+CALL_MOTHER_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_CALL_MOTHER_NIGHT: line(pt_br="conta x7", en="account x7", ja="アカウントx7"),
+    CASE_CALL_MOTHER_SPACES: line(pt_br="com espaço", en="with spaces", ja="空白つき"),
+    CASE_CALL_MOTHER_INNOCENT: line(pt_br="a Ana", en="Ana", ja="アナ"),
+}
+STOP_REPORT_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_STOP_REPORT_TOO_MANY: line(pt_br="sobraram 340", en="340 too many", ja="340多い"),
+    CASE_STOP_REPORT_MATCH: line(pt_br="bateu", en="they match", ja="合う"),
+    CASE_STOP_REPORT_MISSING: line(pt_br="faltaram 12", en="12 missing", ja="12足りない"),
+}
+SAME_SECOND_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_SAME_SECOND_ONE_NIGHT: line(pt_br="uma madrugada", en="one night", ja="一晩"),
+    CASE_SAME_SECOND_TWO_NIGHTS: line(pt_br="duas horas", en="two times", ja="2つの時刻"),
+    CASE_SAME_SECOND_PEOPLE: line(pt_br="só gente", en="only people", ja="人間だけ"),
+}
 READ_CSV_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_KING: line(pt_br="o Rei", en="the King", ja="王さま"),
     CASE_ROW_ZECA: line(pt_br="o Zeca", en="Zeca", ja="ゼカ"),
@@ -406,6 +454,36 @@ MATCH_IDS_EXPECTED = line(
     pt_br="Quantos jogaram, de quantos moram lá, e os ids: `2 of 3: ['P12', 'P31']`.",
     en="How many played, out of how many live there, and the ids: `2 of 3: ['P12', 'P31']`.",
     ja="その国の何人中、何人が遊んだかと、その `id`：`2 of 3: ['P12', 'P31']`。",
+)
+PLAYER_MOULD_EXPECTED = line(
+    pt_br="Nome, nível e país de cada ficha: `Ana, 12, Peru`.",
+    en="Each card's name, level and country: `Ana, 12, Peru`.",
+    ja="カードごとの名前、レベル、国：`Ana, 12, Peru`。",
+)
+PLAYER_ANSWERS_EXPECTED = line(
+    pt_br="Uma resposta por ficha: `[True, False, True]`.",
+    en="One answer per card: `[True, False, True]`.",
+    ja="カードごとに答えが1つ：`[True, False, True]`。",
+)
+SUSPECT_ACCOUNT_EXPECTED = line(
+    pt_br="Nome, se voltou e o motivo: `x7: False, no level`.",
+    en="Name, whether it came back and the reason: `x7: False, no level`.",
+    ja="名前、戻ったか、理由：`x7: False, no level`。",
+)
+CALL_MOTHER_EXPECTED = line(
+    pt_br="A ficha completa, com o nome limpo: `q2: False, no level`.",
+    en="The complete card, with a clean name: `q2: False, no level`.",
+    ja="名前がきれいな、完成したカード：`q2: False, no level`。",
+)
+STOP_REPORT_EXPECTED = line(
+    pt_br="Total certo sai. Total errado para, com um recado.",
+    en="The right total goes out. The wrong one stops, with a message.",
+    ja="正しい合計は出る。間違った合計は、メッセージを出して止まる。",
+)
+SAME_SECOND_EXPECTED = line(
+    pt_br="Suspeitas por segundo: `{'3:07:07': 2}`.",
+    en="Suspects per second: `{'3:07:07': 2}`.",
+    ja="1秒ごとの、あやしいアカウント：`{'3:07:07': 2}`。",
 )
 READ_CSV_EXPECTED = line(
     pt_br="O nome inteiro e o país: `Rei, o Breve: Portugal`.",

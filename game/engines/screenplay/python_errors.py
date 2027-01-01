@@ -83,6 +83,16 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
         en="The test expected another answer.",
         ja="テストは別の答えを期待していたよ。",
     ),
+    ErrorKind.RAISED: line(
+        pt_br="O raise parou o programa: {detail}",
+        en="raise stopped the program: {detail}",
+        ja="raise がプログラムを止めたよ：{detail}",
+    ),
+    ErrorKind.ARGUMENTS: line(
+        pt_br="Os parênteses entregaram coisa demais ou de menos para quem foi chamado.",
+        en="The parentheses handed over too much or too little to what was called.",
+        ja="丸かっこで渡したものと、受け取る側がほしいものの数が合わないよ。",
+    ),
     ErrorKind.NOT_YET: line(
         pt_br="Este notebook ainda não entende: {detail}. Confira se escreveu certo.",
         en="This notebook does not understand this yet: {detail}. Check the spelling.",

@@ -43,6 +43,17 @@ class TestBondInvite(unittest.TestCase):
             with self.subTest(episode_id=episode_id):
                 self.assertIsNone(bond_invite(LIA_1, episode_id, EPISODES))
 
+    def test_second_events_start_at_the_end_of_week_two(self):
+        self.assertIsNone(bond_invite(LIA_2, "ch02_ep6", EPISODES))
+        self.assertEqual(bond_invite(LIA_2, "ch02_ep8", EPISODES), LIA_2)
+        self.assertEqual(bond_invite(LIA_2, "ch02_ep9", EPISODES), LIA_2)
+        self.assertIsNone(bond_invite("yara_bond_2", "ch02_ep8", EPISODES))
+        self.assertEqual(bond_invite("yara_bond_2", "ch02_ep9", EPISODES), "yara_bond_2")
+
+    def test_the_pizza_night_only_has_room_for_the_bakery(self):
+        self.assertIsNone(bond_invite(LIA_1, "ch02_ep8", EPISODES))
+        self.assertEqual(bond_invite(LIA_1, "ch02_ep9", EPISODES), LIA_1)
+
     def test_no_event_unknown_event_or_unknown_episode(self):
         self.assertIsNone(bond_invite(None, "ch01_ep4", EPISODES))
         self.assertIsNone(bond_invite("lia_bond_5", "ch01_ep4", EPISODES))
