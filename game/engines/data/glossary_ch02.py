@@ -16,17 +16,22 @@ from engines.core.mentors import (
     MENTOR_YARA,
 )
 from engines.data.glossary_model import (
+    NOTE_CLASS,
     NOTE_COMPREHENSION,
     NOTE_COUNT_GROUP,
     NOTE_CSV,
     NOTE_DATES,
     NOTE_GET,
     NOTE_IMPORT,
+    NOTE_INHERITANCE,
     NOTE_JSON,
     NOTE_LAMBDA,
     NOTE_MATCH_BY_ID,
+    NOTE_METHOD,
+    NOTE_RAISE,
     NOTE_SET,
     NOTE_SORTED,
+    NOTE_SUPER,
     NOTE_TRY_EXCEPT,
     GlossaryEntry,
     MangaPanelSlide,
@@ -1319,6 +1324,515 @@ JSON_ENTRY = GlossaryEntry(
     ),
 )
 
+CLASS_ENTRY = GlossaryEntry(
+    note_id=NOTE_CLASS,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Criar uma classe",
+        en="Make a Class",
+        ja="クラスを作る",
+    ),
+    summary=line(
+        pt_br=(
+            "`class` é o molde de uma ficha. "
+            "O `__init__` roda quando a ficha nasce e guarda nela os dados, com `self.`."
+        ),
+        en=(
+            "`class` is the mould of a card. "
+            "`__init__` runs when the card is born and keeps its data in it, with `self.`."
+        ),
+        ja="`class` はカードの型。`__init__` はカードが生まれるときに動き、`self.` でデータをしまう。",
+    ),
+    key_syntax="class <Name>:",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p49_class",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Quatro fitas",
+                en="Four Ribbons",
+                ja="4本のリボン",
+            ),
+            caption=line(
+                pt_br="Nomes, níveis, países, datas! Uma fita escorrega, e todo mundo ganha a ilha do vizinho!",
+                en="Names, levels, countries, dates! One ribbon slips, and everyone gets their neighbor's island!",
+                ja="名前、レベル、国、日付！リボンが1本ずれたら、みんな、となりの島になっちゃう！",
+            ),
+            alt=line(
+                pt_br="Dois gatos olham quatro fitas coloridas lado a lado, e uma delas está fora do lugar.",
+                en="Two cats look at four colored ribbons side by side, and one of them is out of place.",
+                ja="2匹のネコが4本の色つきリボンを見ている。1本だけ、ずれている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p50_class",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="O molde",
+                en="The Mould",
+                ja="カードの型",
+            ),
+            caption=line(
+                pt_br="`class Player` desenha a ficha! Ainda não tem ninguém nela, só o lugar de cada coisa!",
+                en="`class Player` draws the card! Nobody's in it yet, only the place for each thing!",
+                ja="`class Player` でカードを描く！まだだれもいない。あるのは、入れる場所だけ！",
+            ),
+            alt=line(
+                pt_br="A gatinha desenrola uma planta azul com lugares vazios para rosto, estrela e data.",
+                en="The kitten unrolls a blueprint with empty places for face, star and date.",
+                ja="子ネコが青い設計図を広げる。顔、星、日付の場所は、まだ空。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p51_class",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Nasceu!",
+                en="It's Born!",
+                ja="生まれた！",
+            ),
+            caption=line(
+                pt_br="O `__init__` roda sozinho! `self.level = level` guarda o nível dentro desta ficha!",
+                en="`__init__` runs by itself! `self.level = level` keeps the level inside this card!",
+                ja="`__init__` は自動で動く！`self.level = level` で、このカードにレベルをしまう！",
+            ),
+            alt=line(
+                pt_br="A gatinha aperta um carimbo, e saem quatro fichas preenchidas, cada uma diferente.",
+                en="The kitten presses a stamp, and out come four filled cards, each one different.",
+                ja="子ネコがスタンプを押すと、中身の違うカードが4枚出てくる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p52_class",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="Cada um com a sua",
+                en="Everyone Has Their Own",
+                ja="自分の荷物",
+            ),
+            caption=line(
+                pt_br="Agora cada jogador anda com a própria mochila! Mudou o nível de um? Os outros nem percebem!",
+                en=("Now each player walks with their own backpack! One level changed? The others don't even notice!"),
+                ja="みんな自分のリュックを背負って歩く！1人のレベルが変わっても、ほかの人はそのまま！",
+            ),
+            alt=line(
+                pt_br="Quatro fichas de mochila caminham em fila, cada uma com os próprios dados.",
+                en="Four cards with backpacks walk in a line, each with its own data.",
+                ja="リュックを背負ったカードが4枚、並んで歩く。データはそれぞれ違う。",
+            ),
+        ),
+    ),
+)
+
+METHOD_ENTRY = GlossaryEntry(
+    note_id=NOTE_METHOD,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Criar um método",
+        en="Make a Method",
+        ja="メソッドを作る",
+    ),
+    summary=line(
+        pt_br=(
+            "Método é uma função que mora na ficha. Você chama com um ponto, e ela lê os próprios dados com `self.`."
+        ),
+        en=(
+            "A method is a function that lives in the card. "
+            "You call it with a dot, and it reads its own data with `self.`."
+        ),
+        ja="メソッドは、カードに住んでいる関数。点で呼ぶと、`self.` で自分のデータを読む。",
+    ),
+    key_syntax="def <method>(self):",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p53_method",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Três réguas",
+                en="Three Rulers",
+                ja="3つのものさし",
+            ),
+            caption=line(
+                pt_br="Três relatórios medem a mesma ficha. Cada um com a sua régua. Três respostas.",
+                en="Three reports measure the same card. Each with its own ruler. Three answers.",
+                ja="3つのレポートが、同じカードを測る。ものさしは別々。答えも3つ。",
+            ),
+            alt=line(
+                pt_br="Três gatos com réguas diferentes discutem diante da mesma ficha, que tem duas patinhas.",
+                en="Three cats with different rulers argue over the same card, which has two paw prints.",
+                ja="違うものさしを持った3匹のネコが、足あと2つの同じカードを前に言い合う。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p54_method",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="A regra no molde",
+                en="The Rule in the Mould",
+                ja="型に決まりを入れる",
+            ),
+            caption=line(
+                pt_br="`def came_back(self):` dentro da classe. A regra passa a morar na ficha.",
+                en="`def came_back(self):` inside the class. Now the rule lives in the card.",
+                ja="クラスの中に `def came_back(self):`。決まりは、カードに住む。",
+            ),
+            alt=line(
+                pt_br="A gatinha esculpe no molde um botão redondo e uma lampadinha.",
+                en="The kitten carves a round button and a little lamp into the mould.",
+                ja="子ネコが型に、丸いボタンと小さなランプを彫っている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p55_method",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="Ela se olha",
+                en="It Looks at Itself",
+                ja="自分を見る",
+            ),
+            caption=line(
+                pt_br="`self` é a ficha em que você apertou. Ela lê os próprios dados e responde.",
+                en="`self` is the card you pressed. It reads its own data and answers.",
+                ja="`self` は、押されたカード。自分のデータを読んで、答える。",
+            ),
+            alt=line(
+                pt_br="A gatinha aperta o botão de duas fichas: a que tem patinhas acende, a outra não.",
+                en=(
+                    "The kitten presses the button on two cards: the one with paw prints lights up, the other doesn't."
+                ),
+                ja="子ネコが2枚のカードのボタンを押す。足あとのあるほうだけ、ランプがつく。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p56_method",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Uma resposta",
+                en="One Answer",
+                ja="答えは1つ",
+            ),
+            caption=line(
+                pt_br="`ana.came_back()`. Ponto, nome, parênteses. As réguas podem descansar.",
+                en="`ana.came_back()`. Dot, name, parentheses. The rulers can rest.",
+                ja="`ana.came_back()`。点、名前、丸かっこ。ものさしは、もう休んでいい。",
+            ),
+            alt=line(
+                pt_br="Os três gatos sorriem e guardam as réguas em caixas: as fichas respondem sozinhas.",
+                en="The three cats smile and put their rulers away in boxes: the cards answer by themselves.",
+                ja="3匹のネコが笑って、ものさしを箱にしまう。カードが自分で答えている。",
+            ),
+        ),
+    ),
+)
+
+INHERITANCE_ENTRY = GlossaryEntry(
+    note_id=NOTE_INHERITANCE,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Herdar de outra classe",
+        en="Inherit from Another Class",
+        ja="別のクラスを受けつぐ",
+    ),
+    summary=line(
+        pt_br=(
+            "`class Filha(Mae):` cria um molde que já nasce com os dados e os métodos do outro. "
+            "Você só escreve o que é novo."
+        ),
+        en=(
+            "`class Child(Parent):` makes a mould born with the other one's data and "
+            "methods. You only write what's new."
+        ),
+        ja="`class Child(Parent):` は、親のデータとメソッドを持って生まれる型。書くのは、新しいものだけ。",
+    ),
+    key_syntax="class <Child>(<Parent>):",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p57_inheritance",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Quase iguais",
+                en="Almost the Same",
+                ja="ほとんど同じ",
+            ),
+            caption=line(
+                pt_br="Duas fichas! Iguais em tudo! Só que uma tem uma lupa em cima!",
+                en="Two cards! Same in everything! Except one has a magnifying glass on it!",
+                ja="カードが2枚！全部同じ！でも、片方には虫めがね！",
+            ),
+            alt=line(
+                pt_br="Dois gatos comparam duas fichas brancas à noite; uma delas tem uma lupa.",
+                en="Two cats compare two white cards at night; one of them has a magnifying glass.",
+                ja="夜、2匹のネコが白いカードを2枚くらべる。1枚には虫めがね。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p58_inheritance",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Do zero, não!",
+                en="Not from Scratch!",
+                ja="一から作らない！",
+            ),
+            caption=line(
+                pt_br="Esculpir tudo de novo?! Não! Usa o molde que já existe!",
+                en="Carve it all again?! No! Use the mould that already exists!",
+                ja="また全部彫るの？！だめ！もうある型を使おう！",
+            ),
+            alt=line(
+                pt_br="A gatinha escolhe o molde pronto em vez de esculpir outro do zero.",
+                en="The kitten picks the ready mould instead of carving another one from scratch.",
+                ja="子ネコは新しく彫らずに、できている型を選ぶ。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p59_inheritance",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXCITED,
+            heading=line(
+                pt_br="Encaixa em cima",
+                en="Snap It on Top",
+                ja="上にはめる",
+            ),
+            caption=line(
+                pt_br="`class SuspectAccount(Player)`! A filha vem com tudo da mãe, mais um bolso novo!",
+                en="`class SuspectAccount(Player)`! The child comes with all the mother has, plus a new pocket!",
+                ja="`class SuspectAccount(Player)`！お母さんの全部と、新しいポケット！",
+            ),
+            alt=line(
+                pt_br="Um molde com um bolso extra desce e se encaixa sobre o molde original.",
+                en="A mould with an extra pocket comes down and snaps onto the original mould.",
+                ja="ポケットのついた型が下りてきて、元の型にはまる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p60_inheritance",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_GRIN,
+            heading=line(
+                pt_br="As duas passam",
+                en="Both Get Through",
+                ja="どちらも通れる",
+            ),
+            caption=line(
+                pt_br="A suspeita também é um `Player`! Passa na mesma porta e responde às mesmas perguntas!",
+                en="The suspect is a `Player` too! It fits the same door and answers the same questions!",
+                ja="あやしい子も `Player`！同じドアを通って、同じ質問に答えられる！",
+            ),
+            alt=line(
+                pt_br=("Duas fichas felizes atravessam o mesmo portão; uma leva um bolso e um laço com interrogação."),
+                en=("Two happy cards walk through the same gate; one has a pocket and a ribbon with a question mark."),
+                ja="2枚のカードが同じゲートを通る。片方には、ポケットと「？」のリボン。",
+            ),
+        ),
+    ),
+)
+
+SUPER_ENTRY = GlossaryEntry(
+    note_id=NOTE_SUPER,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Chamar a classe mãe",
+        en="Call the Parent Class",
+        ja="親クラスを呼ぶ",
+    ),
+    summary=line(
+        pt_br="`super().__init__(dados)` pede que a classe mãe preencha a parte dela antes da parte nova.",
+        en="`super().__init__(data)` asks the parent class to fill in its part before the new part.",
+        ja="`super().__init__(data)` で、新しい部分の前に、親クラスの分を書いてもらう。",
+    ),
+    key_syntax="super().__init__(<data>)",
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p61_super",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_PANIC,
+            heading=line(
+                pt_br="Cadê o nome?",
+                en="Where's the Name?",
+                ja="名前がない！",
+            ),
+            caption=line(
+                pt_br="Ela tem um monte de motivo e não tem rosto! O `__init__` novo tomou o lugar do antigo!",
+                en="It has plenty of reasons and no face! The new `__init__` took the old one's place!",
+                ja="理由はいっぱい、でも顔がない！新しい `__init__` が、前のと入れかわった！",
+            ),
+            alt=line(
+                pt_br="A gatinha olha uma ficha com o bolso cheio de papéis e o lugar do rosto vazio.",
+                en="The kitten looks at a card with a pocket full of papers and an empty spot for the face.",
+                ja="子ネコが見ているカードは、ポケットに紙がいっぱい。でも、顔の場所は空。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p62_super",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Puxa o sino",
+                en="Ring the Bell",
+                ja="ベルを鳴らす",
+            ),
+            caption=line(
+                pt_br="`super()` chama a mãe! O molde de baixo acorda!",
+                en="`super()` calls the mother! The mould below wakes up!",
+                ja="`super()` でお母さんを呼ぶ！下の型が目を覚ます！",
+            ),
+            alt=line(
+                pt_br="A gatinha puxa a corda de um sino dourado ao lado de uma prensa.",
+                en="The kitten pulls the rope of a golden bell next to a press.",
+                ja="子ネコが、プレス機の横で金色のベルのひもを引く。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p63_super",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="A mãe primeiro",
+                en="Mother First",
+                ja="お母さんが先",
+            ),
+            caption=line(
+                pt_br="Com `.__init__(name, days)`, a mãe preenche a parte dela! Depois vem o bolso novo!",
+                en="With `.__init__(name, days)`, the mother fills in her part! Then comes the new pocket!",
+                ja="`.__init__(name, days)` で、先にお母さんの分！そのあと、新しいポケット！",
+            ),
+            alt=line(
+                pt_br="A prensa trabalha em três etapas: vazia, com rosto e data, e por fim com o bolso cheio.",
+                en="The press works in three steps: empty, with face and date, and finally with the pocket full.",
+                ja="プレス機が3段階で動く。空、顔と日付、最後にポケットの中身。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p64_super",
+            mentor_id=MENTOR_LIA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="Ficha completa",
+                en="A Complete Card",
+                ja="カードの完成",
+            ),
+            caption=line(
+                pt_br="Nome, data e motivo! Ninguém é acusado pela metade! E sobrou pizza!",
+                en="Name, date and reason! Nobody gets half accused! And there's pizza left!",
+                ja="名前、日付、理由！半分だけで犯人にはしない！ピザも残ってる！",
+            ),
+            alt=line(
+                pt_br="A ficha completa, com rosto, data e papéis, sob um abajur, ao lado de uma fatia de pizza.",
+                en="The complete card, with face, date and papers, under a lamp, next to a slice of pizza.",
+                ja="ランプの下に、顔も日付も紙もそろったカード。横にピザが1切れ。",
+            ),
+        ),
+    ),
+)
+
+RAISE_ENTRY = GlossaryEntry(
+    note_id=NOTE_RAISE,
+    arc=ARC_INDEX_CH01,
+    title=line(
+        pt_br="Parar de propósito",
+        en="Stop on Purpose",
+        ja="わざと止める",
+    ),
+    summary=line(
+        pt_br='`raise ValueError("recado")` para o programa e mostra o motivo. O que vem depois não roda.',
+        en=('`raise ValueError("message")` stops the program and shows the reason. Whatever comes after doesn\'t run.'),
+        ja='`raise ValueError("message")` は、プログラムを止めて理由を見せる。その先は動かない。',
+    ),
+    key_syntax='raise ValueError("<message>")',
+    slides=(
+        MangaPanelSlide(
+            image_tag="manga ch02_p65_raise",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_SMUG,
+            heading=line(
+                pt_br="Bonito e errado",
+                en="Pretty and Wrong",
+                ja="きれいで、間違い",
+            ),
+            caption=line(
+                pt_br="O gráfico sai dourado. Atrás, o cano vaza. Ninguém olha atrás.",
+                en="The chart comes out golden. Behind it, the pipe leaks. Nobody looks behind.",
+                ja="金色のグラフが出てくる。後ろでは、水がもれている。だれも後ろを見ない。",
+            ),
+            alt=line(
+                pt_br="A gatinha admira um gráfico dourado saindo da impressora, e um cano pinga ao fundo.",
+                en="The kitten admires a golden chart coming out of the printer while a pipe drips behind.",
+                ja="子ネコがプリンターから出る金色のグラフに見とれる。奥で水がもれている。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p66_raise",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="A balança",
+                en="The Scale",
+                ja="てんびん",
+            ),
+            caption=line(
+                pt_br="Os dois totais deviam pesar igual. `if total != expected:` percebe a diferença.",
+                en="The two totals should weigh the same. `if total != expected:` notices the difference.",
+                ja="2つの合計は、同じ重さのはず。`if total != expected:` が違いに気づく。",
+            ),
+            alt=line(
+                pt_br="A gatinha estranha uma balança torta, com mais maçãs de um lado.",
+                en="The kitten puzzles over a tilted scale with more apples on one side.",
+                ja="片方のリンゴが多くて傾いたてんびんに、子ネコが首をかしげる。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p67_raise",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_HAPPY,
+            heading=line(
+                pt_br="A alavanca",
+                en="The Lever",
+                ja="レバーを引く",
+            ),
+            caption=line(
+                pt_br="`raise` para tudo. De propósito. Nada errado sai da impressora.",
+                en="`raise` stops everything. On purpose. Nothing wrong leaves the printer.",
+                ja="`raise` で全部止める。わざと。間違ったものは、もう出ない。",
+            ),
+            alt=line(
+                pt_br="A gatinha puxa uma alavanca vermelha, e a impressora para, sem papel nenhum.",
+                en="The kitten pulls a red lever, and the printer stops with no paper in it.",
+                ja="子ネコが赤いレバーを引くと、プリンターが止まる。紙は出ない。",
+            ),
+        ),
+        MangaPanelSlide(
+            image_tag="manga ch02_p68_raise",
+            mentor_id=MENTOR_YARA,
+            mentor_expression=EXPR_EXPLAINING,
+            heading=line(
+                pt_br="Diga por quê",
+                en="Say Why",
+                ja="理由を言う",
+            ),
+            caption=line(
+                pt_br="O recado entre aspas é a sua bandeira. Parar sem explicar só assusta.",
+                en="The message in quotes is your flag. Stopping without explaining only scares people.",
+                ja="引用符の中のメッセージが、君の旗。理由なしで止めても、こわいだけ。",
+            ),
+            alt=line(
+                pt_br="A gatinha ergue uma bandeira com o desenho da balança torta, e três gatos entendem.",
+                en="The kitten raises a flag with the tilted scale drawn on it, and three cats understand.",
+                ja="子ネコが傾いたてんびんの旗を上げ、3匹のネコが納得する。",
+            ),
+        ),
+    ),
+)
+
 CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     TRY_EXCEPT_ENTRY,
     GET_ENTRY,
@@ -1332,4 +1846,9 @@ CH02_ENTRIES: tuple[GlossaryEntry, ...] = (
     DATES_ENTRY,
     CSV_ENTRY,
     JSON_ENTRY,
+    CLASS_ENTRY,
+    METHOD_ENTRY,
+    INHERITANCE_ENTRY,
+    SUPER_ENTRY,
+    RAISE_ENTRY,
 )

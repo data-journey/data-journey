@@ -154,10 +154,7 @@ RECAPS = {
     ),
     "ch02_ep3": Recap(
         happened=line(
-            pt_br=(
-                "O ranking saiu, com a regra antes dos nomes. O Zeca ficou em quarto. A Dora quer "
-                "bandeirinhas."
-            ),
+            pt_br=("O ranking saiu, com a regra antes dos nomes. O Zeca ficou em quarto. A Dora quer bandeirinhas."),
             en="The ranking is out, rule first, names later. Zeca came fourth. Dora wants little flags.",
             ja="名前を見る前にルールを書いて、ランキングが完成。ゼカは4位。ドラは国旗をつけたいと言う。",
         ),
@@ -201,6 +198,42 @@ RECAPS = {
             pt_br="Saber se alguém voltou no dia seguinte. A Íris diz um número; o servidor, outro. Qual errou?",
             en="Find out if anyone came back the next day. Íris says one number, the server another. Who's wrong?",
             ja="次の日も来た人はいるのか。イリスとサーバーの数字が違う。間違いはどっち？",
+        ),
+    ),
+    "ch02_ep7": Recap(
+        happened=line(
+            pt_br="Quem chegou e quem ficou são dois números. Um script antigo somou os dois e chamou de relatório.",
+            en="Who arrived and who stayed are two numbers. An old script added them up and called it a report.",
+            ja="来た人と、残った人は、別の数。古いスクリプトが足して、レポートにしていた。",
+        ),
+        wants=line(
+            pt_br="Abrir o script que ninguém abre. A Lia sabe de quem ele é. Ela quer que falte luz.",
+            en="Open the script nobody opens. Lia knows whose it is. She's hoping for a blackout.",
+            ja="だれも開かないスクリプトを開きたい。だれのものか、リアは知っている。停電を祈っている。",
+        ),
+    ),
+    "ch02_ep8": Recap(
+        happened=line(
+            pt_br="O script era da Lia. Ela prometeu outro para amanhã às nove, e ele disse: a gente.",
+            en="The script was Lia's. She promised a new one by nine tomorrow, and he said: we will.",
+            ja="スクリプトはリアのものだった。「明日の9時」と約束したリアに、彼は「2人で」と言った。",
+        ),
+        wants=line(
+            pt_br="Terminar antes das nove da manhã. E descobrir quem chamou o elevador às onze da noite.",
+            en="Finish before nine in the morning. And find out who called the elevator at eleven at night.",
+            ja="朝9時までに終わらせたい。あと、夜11時にエレベーターを呼んだのがだれか、知りたい。",
+        ),
+    ),
+    "ch02_ep9": Recap(
+        happened=line(
+            pt_br="O script novo roda. Mas o total passa do número da Íris em 340 contas, e a Lia acha que errou.",
+            en="The new script runs. But its total beats Íris's number by 340, and Lia thinks it's her mistake.",
+            ja="新しいスクリプトは動いた。でも、イリスの数より340多い。リアは自分のミスだと思っている。",
+        ),
+        wants=line(
+            pt_br="Um relatório que não minta. O Bento já anunciou, e a Dora quer um uau às 17h31.",
+            en="A report that doesn't lie. Bento already announced it, and Dora wants a wow at 5:31 p.m.",
+            ja="うそをつかないレポート。ベントはもう発表した。ドーラは17時31分に「わあ」がほしい。",
         ),
     ),
 }

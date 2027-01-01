@@ -19,6 +19,7 @@ if GAME_DIR not in sys.path:
 from engines.challenges.active_player.session import ActivePlayerSession
 from engines.challenges.backpack_filter.rules import FilterRow
 from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.call_mother.session import CallMotherSession
 from engines.challenges.champion.session import ChampionSession
 from engines.challenges.clean_name.session import CleanNameSession
 from engines.challenges.collect_ids.session import CollectIdsSession
@@ -58,18 +59,23 @@ from engines.challenges.loop_sum.session import LoopSumSession
 from engines.challenges.match_ids.session import MatchIdsSession
 from engines.challenges.missing_level.session import MissingLevelSession
 from engines.challenges.party_list.session import PartyListSession
+from engines.challenges.player_answers.session import PlayerAnswersSession
 from engines.challenges.player_card.session import PlayerCardSession
+from engines.challenges.player_mould.session import PlayerMouldSession
 from engines.challenges.player_stack.session import PlayerStackSession
 from engines.challenges.player_status.session import PlayerStatusSession
 from engines.challenges.podium.session import PodiumSession
 from engines.challenges.read_csv.session import ReadCsvSession
 from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.read_hour.session import ReadHourSession
+from engines.challenges.same_second.session import SameSecondSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
 from engines.challenges.skip_blank.session import SkipBlankSession
 from engines.challenges.sort_cards.session import SortCardsSession
 from engines.challenges.sort_points.session import SortPointsSession
+from engines.challenges.stop_report.session import StopReportSession
+from engines.challenges.suspect_account.session import SuspectAccountSession
 from engines.challenges.total_gems.session import TotalGemsSession
 from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
 from engines.challenges.unique_ids.session import UniqueIdsSession
@@ -174,6 +180,12 @@ SAVED_CLASS_MODULES = {
     ReadHourSession: "engines.challenges.read_hour.session",
     ReadCsvSession: "engines.challenges.read_csv.session",
     WhoCameBackSession: "engines.challenges.who_came_back.session",
+    PlayerMouldSession: "engines.challenges.player_mould.session",
+    PlayerAnswersSession: "engines.challenges.player_answers.session",
+    SuspectAccountSession: "engines.challenges.suspect_account.session",
+    CallMotherSession: "engines.challenges.call_mother.session",
+    StopReportSession: "engines.challenges.stop_report.session",
+    SameSecondSession: "engines.challenges.same_second.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -246,6 +258,18 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.read_csv.session.ReadCsvSession",
     "engines.challenges.who_came_back.engine.WhoCameBackEngine",
     "engines.challenges.who_came_back.session.WhoCameBackSession",
+    "engines.challenges.player_mould.engine.PlayerMouldEngine",
+    "engines.challenges.player_mould.session.PlayerMouldSession",
+    "engines.challenges.player_answers.engine.PlayerAnswersEngine",
+    "engines.challenges.player_answers.session.PlayerAnswersSession",
+    "engines.challenges.suspect_account.engine.SuspectAccountEngine",
+    "engines.challenges.suspect_account.session.SuspectAccountSession",
+    "engines.challenges.call_mother.engine.CallMotherEngine",
+    "engines.challenges.call_mother.session.CallMotherSession",
+    "engines.challenges.stop_report.engine.StopReportEngine",
+    "engines.challenges.stop_report.session.StopReportSession",
+    "engines.challenges.same_second.engine.SameSecondEngine",
+    "engines.challenges.same_second.session.SameSecondSession",
     "engines.challenges.player_status.engine.PlayerStatusEngine",
     "engines.challenges.player_status.session.PlayerStatusSession",
     "engines.challenges.podium.engine.PodiumEngine",

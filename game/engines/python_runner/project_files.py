@@ -4,6 +4,7 @@ Nothing here touches the disk. A name with an extension (`players.csv`) is a dat
 a name without one (`local_time`) is a Python file, brought with `import`.
 """
 
+import ast
 import csv
 import io
 import json
@@ -38,6 +39,11 @@ LIBRARY: dict[str, dict[str, Any]] = {
 def importable_names(files: Mapping[str, str]) -> tuple[str, ...]:
     """Everything `import` may name: the Python files of the project and the library parts."""
     return (*(name for name in files if EXTENSION_DOT not in name), *LIBRARY)
+
+
+def python_trees(files: Mapping[str, str]) -> list[ast.AST]:
+    """The Python files of the project, parsed."""
+    return [ast.parse(source) for name, source in files.items() if EXTENSION_DOT not in name]
 
 
 def build_library() -> dict[str, ModuleType]:

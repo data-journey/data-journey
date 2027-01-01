@@ -24,6 +24,10 @@ EPISODES_BY_DAY = (
     ("ch02_ep1", "ch02_ep2"),
     ("ch02_ep3", "ch02_ep4"),
     ("ch02_ep5", "ch02_ep6"),
+    ("ch02_ep7",),
+    # O 2.8 atravessa a meia-noite: o relógio recomeça
+    ("ch02_ep8",),
+    ("ch02_ep9",),
 )
 
 

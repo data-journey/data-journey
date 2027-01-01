@@ -3,11 +3,16 @@
 The sentences live in `engines.screenplay.python_errors`; here an error is only its kind, line and detail.
 """
 
+import re
 from dataclasses import dataclass
 from enum import StrEnum
 
 PLAYER_FILE = "<player>"
 MAX_DETAIL_LENGTH = 30
+MAX_MESSAGE_LENGTH = 60
+RAISED_MARK = "raised_by_player"
+# What Python says when the parentheses hand over too much or too little
+WRONG_ARGUMENTS = re.compile(r"takes .*arguments?|missing \d+ required|unexpected keyword argument")
 ELLIPSIS = "…"
 
 
@@ -29,6 +34,8 @@ class ErrorKind(StrEnum):
     IMPORT_NAME = "import_name"
     ZERO_DIVISION = "zero_division"
     ASSERTION = "assertion"
+    RAISED = "raised"
+    ARGUMENTS = "arguments"
     NOT_YET = "not_yet"
     NOT_ALLOWED = "not_allowed"
     ENDLESS = "endless"
@@ -82,12 +89,12 @@ SYNTAX_MESSAGE_KINDS: tuple[tuple[str, ErrorKind], ...] = (
 )
 
 
-def shorten(text: str) -> str:
+def shorten(text: str, limit: int = MAX_DETAIL_LENGTH) -> str:
     """First line of `text`, cut to fit inside an error sentence."""
     first_line = text.strip().partition("\n")[0]
-    if len(first_line) <= MAX_DETAIL_LENGTH:
+    if len(first_line) <= limit:
         return first_line
-    return first_line[: MAX_DETAIL_LENGTH - 1] + ELLIPSIS
+    return first_line[: limit - 1] + ELLIPSIS
 
 
 def syntax_error(error: SyntaxError) -> RunError:
@@ -104,6 +111,11 @@ def runtime_error(error: BaseException) -> RunError:
     line_no = _player_line(error)
     if isinstance(error, CodeStopped):
         return RunError(error.kind, line_no, error.detail)
+    if getattr(error, RAISED_MARK, False):
+        message = f"{type(error).__name__}: {error}" if str(error) else type(error).__name__
+        return RunError(ErrorKind.RAISED, line_no, shorten(message, MAX_MESSAGE_LENGTH))
+    if isinstance(error, TypeError) and WRONG_ARGUMENTS.search(str(error)):
+        return RunError(ErrorKind.ARGUMENTS, line_no, _detail(error))
     kind = next((kind for exception, kind in EXCEPTION_KINDS if isinstance(error, exception)), ErrorKind.OTHER)
     return RunError(kind, line_no, _detail(error))
 

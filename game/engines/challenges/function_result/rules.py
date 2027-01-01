@@ -88,7 +88,7 @@ def _diagnose_python(rows: list[OutputRow], piece: str, function_name: str) -> s
     unknown_name = error.detail if error.kind is ErrorKind.NAME else ""
     checks = (
         (unknown_name == VARIABLE_OUTSIDE and calls and _STORES.match(piece) is None, ERR_RESULT_DROPPED),
-        (error.kind is ErrorKind.TYPE and _EMPTY_PARENTHESES.search(piece) is not None, ERR_NO_ARGUMENT),
+        (error.kind is ErrorKind.ARGUMENTS and _EMPTY_PARENTHESES.search(piece) is not None, ERR_NO_ARGUMENT),
     )
     return first_match(checks, ERROR_BY_UNKNOWN_NAME.get(unknown_name, ERR_PYTHON))
 

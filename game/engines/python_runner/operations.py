@@ -1,10 +1,11 @@
 """Operators and built-ins the player's code really calls, each one unable to freeze the game."""
 
+import builtins
 import operator
 from collections.abc import Callable
 from typing import Any
 
-from engines.python_runner.errors import CodeStopped, ErrorKind
+from engines.python_runner.errors import RAISED_MARK, CodeStopped, ErrorKind
 from engines.python_runner.limits import MAX_INT_BITS, MAX_OUTPUT_CHARS, MAX_WEIGHT, ensure_size
 
 ADD, MULTIPLY, POWER, MODULO = "+", "*", "**", "%"
@@ -84,6 +85,15 @@ def limited_round(number: Any, ndigits: int | None = None) -> Any:
     return round(number, ndigits)
 
 
+def mark_raised(error: Any) -> Any:
+    """What follows `raise`: an error ready to be told apart from Python's own ones."""
+    if isinstance(error, type) and issubclass(error, Exception):
+        error = error()
+    if isinstance(error, Exception):
+        setattr(error, RAISED_MARK, True)
+    return error
+
+
 def type_of(value: Any) -> type:
     """`type(value)`, without the ways to create classes: 3 arguments, or `type` of a type."""
     if isinstance(value, type):
@@ -110,4 +120,5 @@ def build_builtins(printer: Printer) -> dict[str, Any]:
     """Every built-in name the player can use; anything else is a NameError."""
     plain = (abs, bool, dict, enumerate, float, int, len, list, max, min, set, sorted, str, sum)
     names = {item.__name__: item for item in (*plain, *CATCHABLE_ERRORS)}
+    names |= {"super": super, "__build_class__": builtins.__build_class__}
     return names | {"print": printer.print, "range": limited_range, "round": limited_round, "type": type_of}

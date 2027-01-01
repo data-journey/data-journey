@@ -11,6 +11,7 @@ NAME_SIZE = "_dj_size"
 NAME_CALCULATE = "_dj_calculate"
 NAME_CALCULATE_IN_PLACE = "_dj_calculate_in_place"
 NAME_ANY_ERROR = "_dj_any_error"
+NAME_RAISED = "_dj_raised"
 
 # `len` never walks its argument; measuring it would make `while len(values) < n` slow.
 UNMEASURED_FUNCTIONS = frozenset({"len"})
@@ -80,6 +81,13 @@ class Instrumenter(ast.NodeTransformer):
         self.generic_visit(node)
         if node.type is None:
             node.type = ast.copy_location(ast.Name(id=NAME_ANY_ERROR, ctx=ast.Load()), node)
+        return node
+
+    def visit_Raise(self, node: ast.Raise) -> ast.Raise:
+        """Marks the error the player raised on purpose: its message is shown, as in a terminal."""
+        self.generic_visit(node)
+        if node.exc is not None:
+            node.exc = _call(NAME_RAISED, [node.exc], node)
         return node
 
     def visit_BinOp(self, node: ast.BinOp) -> ast.Call:

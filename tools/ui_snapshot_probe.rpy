@@ -30,7 +30,7 @@ init 999 python:
     from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
     from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
     from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
-    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_COMPREHENSION, NOTE_COUNT_GROUP, NOTE_MATCH_BY_ID, NOTE_IMPORT, NOTE_DATES, NOTE_CSV, NOTE_JSON, NOTE_DICT, NOTE_F_STRING, NOTE_FUNCTION, NOTE_GET, NOTE_LAMBDA, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_SCOPE, NOTE_SET, NOTE_SORTED, NOTE_TEXT_METHODS, NOTE_TRY_EXCEPT, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
+    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_COMPREHENSION, NOTE_COUNT_GROUP, NOTE_MATCH_BY_ID, NOTE_IMPORT, NOTE_DATES, NOTE_CSV, NOTE_JSON, NOTE_CLASS, NOTE_METHOD, NOTE_INHERITANCE, NOTE_SUPER, NOTE_RAISE, NOTE_DICT, NOTE_F_STRING, NOTE_FUNCTION, NOTE_GET, NOTE_LAMBDA, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_SCOPE, NOTE_SET, NOTE_SORTED, NOTE_TEXT_METHODS, NOTE_TRY_EXCEPT, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
     from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
     from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
     from engines.challenges.collect_ids.content import CHALLENGE_ID_COLLECT_IDS
@@ -40,6 +40,12 @@ init 999 python:
     from engines.challenges.import_hour.content import CHALLENGE_ID_IMPORT_HOUR
     from engines.challenges.read_hour.content import CHALLENGE_ID_READ_HOUR
     from engines.challenges.read_csv.content import CHALLENGE_ID_READ_CSV
+    from engines.challenges.player_mould.content import CHALLENGE_ID_PLAYER_MOULD
+    from engines.challenges.player_answers.content import CHALLENGE_ID_PLAYER_ANSWERS
+    from engines.challenges.suspect_account.content import CHALLENGE_ID_SUSPECT_ACCOUNT
+    from engines.challenges.call_mother.content import CHALLENGE_ID_CALL_MOTHER
+    from engines.challenges.stop_report.content import CHALLENGE_ID_STOP_REPORT
+    from engines.challenges.same_second.content import CHALLENGE_ID_SAME_SECOND
     from engines.challenges.who_came_back.content import CHALLENGE_ID_WHO_CAME_BACK
     from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
     from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
@@ -396,7 +402,16 @@ label dj_snapshots:
             ("_2_todo_mundo", ("json.loads(text)", "player")),
             ("_4_sucesso", ("json.loads(text)", 'player["days"] > 1')),
         ))
-        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS), (117, NOTE_FUNCTION), (119, NOTE_SCOPE), (123, NOTE_TRY_EXCEPT), (125, NOTE_GET), (127, NOTE_SORTED), (129, NOTE_LAMBDA), (131, NOTE_COMPREHENSION), (133, NOTE_SET), (135, NOTE_COUNT_GROUP), (137, NOTE_MATCH_BY_ID), (139, NOTE_IMPORT), (141, NOTE_DATES), (143, NOTE_CSV), (145, NOTE_JSON)):
+        for dj_prefix, dj_id, dj_attempts in (
+            ("146_classe", CHALLENGE_ID_PLAYER_MOULD, (("_2_sem_self", ("level = level", "country = country")), ("_4_sucesso", ("self.level = level", "self.country = country")))),
+            ("148_metodo", CHALLENGE_ID_PLAYER_ANSWERS, (("_2_sem_self", ("days > 1",)), ("_4_sucesso", ("self.days > 1",)))),
+            ("150_heranca", CHALLENGE_ID_SUSPECT_ACCOUNT, (("_2_sem_mae", ("",)), ("_4_sucesso", ("(Player)",)))),
+            ("152_super", CHALLENGE_ID_CALL_MOTHER, (("_2_copiou", ("self.name = name; self.days = days",)), ("_4_sucesso", ("super().__init__(name, days)",)))),
+            ("154_raise", CHALLENGE_ID_STOP_REPORT, (("_2_sem_recado", ("raise ValueError",)), ("_4_sucesso", ('raise ValueError("totals differ")',)))),
+            ("156_segundo", CHALLENGE_ID_SAME_SECOND, (("_2_todo_mundo", ("json.loads(text)", "row", "counts.get(row[0], 0) + 1")), ("_4_sucesso", ("json.loads(text)", "row[1] == 0", "counts.get(row[0], 0) + 1")))),
+        ):
+            dj_shoot_typed(dj_prefix, dj_id, dj_attempts)
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS), (117, NOTE_FUNCTION), (119, NOTE_SCOPE), (123, NOTE_TRY_EXCEPT), (125, NOTE_GET), (127, NOTE_SORTED), (129, NOTE_LAMBDA), (131, NOTE_COMPREHENSION), (133, NOTE_SET), (135, NOTE_COUNT_GROUP), (137, NOTE_MATCH_BY_ID), (139, NOTE_IMPORT), (141, NOTE_DATES), (143, NOTE_CSV), (145, NOTE_JSON), (147, NOTE_CLASS), (149, NOTE_METHOD), (151, NOTE_INHERITANCE), (153, NOTE_SUPER), (155, NOTE_RAISE)):
             dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay

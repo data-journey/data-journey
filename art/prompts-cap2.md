@@ -52,13 +52,13 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 | 10 | Datas | 2.5 | `ch02_p37_dates.png` a `ch02_p40_dates.png` | **No jogo** (2027-01-01) |
 | 11 | CSV | 2.6 | `ch02_p41_csv.png` a `ch02_p44_csv.png` | **No jogo** (2027-01-01) |
 | 12 | JSON | 2.6 | `ch02_p45_json.png` a `ch02_p48_json.png` | **No jogo** (2027-01-01) |
-| 13 | Classe | 2.7 | `ch02_p49_class.png` a `ch02_p52_class.png` | **Folha pronta** |
-| 14 | Método | 2.7 | `ch02_p53_method.png` a `ch02_p56_method.png` | **Folha pronta** |
-| 15 | Herança | 2.8 | `ch02_p57_inheritance.png` a `ch02_p60_inheritance.png` | **Folha pronta** |
-| 16 | super() | 2.8 | `ch02_p61_super.png` a `ch02_p64_super.png` | **Folha pronta** |
-| 17 | raise | 2.9 | `ch02_p65_raise.png` a `ch02_p68_raise.png` | **Folha pronta** |
+| 13 | Classe | 2.7 | `ch02_p49_class.png` a `ch02_p52_class.png` | **No jogo** (2027-01-01) |
+| 14 | Método | 2.7 | `ch02_p53_method.png` a `ch02_p56_method.png` | **No jogo** (2027-01-01) |
+| 15 | Herança | 2.8 | `ch02_p57_inheritance.png` a `ch02_p60_inheritance.png` | **No jogo** (2027-01-01) |
+| 16 | super() | 2.8 | `ch02_p61_super.png` a `ch02_p64_super.png` | **No jogo** (2027-01-01) |
+| 17 | raise | 2.9 | `ch02_p65_raise.png` a `ch02_p68_raise.png` | **No jogo** (2027-01-01) |
 
-**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
+**No jogo** (2027-01-01) quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 
@@ -250,8 +250,8 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pixelneko_data_room_night.png` | Sala de dados, de madrugada | 2.8; volta em 6.5, 7.6, 7.7 e no fim | `game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
-| `corner_bakery_rain.png` | Padaria da esquina, chuva às 6h10 | Bond da Lia, Rank 2 | `game/images/backgrounds/corner_bakery.png` | Bom ter | Falta |
+| `pixelneko_data_room_night.png` | Sala de dados, de madrugada | 2.8; volta em 6.5, 7.6, 7.7 e no fim | `game/images/backgrounds/pixelneko_data_room.png` | Essencial | **No jogo** (2027-01-01) |
+| `corner_bakery_rain.png` | Padaria da esquina, chuva às 6h10 | Bond da Lia, Rank 2 | `game/images/backgrounds/corner_bakery.png` | Bom ter | **No jogo** (2027-01-01) |
 
 ### Estilo de cenário
 
@@ -291,8 +291,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ch02_cg1.png` | A luz apaga a cada dez minutos | 2.8, cena 3 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Bom ter | Falta |
-| `ch02_cg2.png` | A tampa da pizza | 2.9, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
+| `ch02_cg1.png` | A luz apaga a cada dez minutos | 2.8, cena 3 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Bom ter | **No jogo** (2027-01-01) |
+| `ch02_cg2.png` | A tampa da pizza | 2.9, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | **No jogo** (2027-01-01) |
 
 ### Estilo de ilustração
 
@@ -332,8 +332,8 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pizza_lid.png` | Tampa da pizza | 2.8 e 2.9 | nenhuma | Essencial | Falta |
-| `tape_arc.png` | Arco de fita isolante no chão | 2.3, na copa | `game/images/backgrounds/pixelneko_break_room.png` | Bom ter | Falta |
+| `pizza_lid.png` | Tampa da pizza | 2.8 e 2.9 | nenhuma | Essencial | **No jogo** (2027-01-01) |
+| `tape_arc.png` | Arco de fita isolante no chão | 2.3, na copa | `game/images/backgrounds/pixelneko_break_room.png` | Bom ter | **No jogo** (2027-01-01) |
 
 ### Estilo de objeto
 

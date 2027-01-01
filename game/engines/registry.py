@@ -12,6 +12,9 @@ from engines.challenges.active_player.session import ActivePlayerSession
 from engines.challenges.backpack_filter.content import CHALLENGE_ID_CH00
 from engines.challenges.backpack_filter.engine import BackpackFilterEngine
 from engines.challenges.backpack_filter.session import BackpackFilterSession
+from engines.challenges.call_mother.content import CHALLENGE_ID_CALL_MOTHER
+from engines.challenges.call_mother.engine import CallMotherEngine
+from engines.challenges.call_mother.session import CallMotherSession
 from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
 from engines.challenges.champion.engine import ChampionEngine
 from engines.challenges.champion.session import ChampionSession
@@ -60,9 +63,15 @@ from engines.challenges.missing_level.session import MissingLevelSession
 from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
 from engines.challenges.party_list.engine import PartyListEngine
 from engines.challenges.party_list.session import PartyListSession
+from engines.challenges.player_answers.content import CHALLENGE_ID_PLAYER_ANSWERS
+from engines.challenges.player_answers.engine import PlayerAnswersEngine
+from engines.challenges.player_answers.session import PlayerAnswersSession
 from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
 from engines.challenges.player_card.engine import PlayerCardEngine
 from engines.challenges.player_card.session import PlayerCardSession
+from engines.challenges.player_mould.content import CHALLENGE_ID_PLAYER_MOULD
+from engines.challenges.player_mould.engine import PlayerMouldEngine
+from engines.challenges.player_mould.session import PlayerMouldSession
 from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
 from engines.challenges.player_stack.engine import PlayerStackEngine
 from engines.challenges.player_stack.session import PlayerStackSession
@@ -81,6 +90,9 @@ from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.read_hour.content import CHALLENGE_ID_READ_HOUR
 from engines.challenges.read_hour.engine import ReadHourEngine
 from engines.challenges.read_hour.session import ReadHourSession
+from engines.challenges.same_second.content import CHALLENGE_ID_SAME_SECOND
+from engines.challenges.same_second.engine import SameSecondEngine
+from engines.challenges.same_second.session import SameSecondSession
 from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
 from engines.challenges.skip_blank.engine import SkipBlankEngine
 from engines.challenges.skip_blank.session import SkipBlankSession
@@ -90,6 +102,12 @@ from engines.challenges.sort_cards.session import SortCardsSession
 from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
 from engines.challenges.sort_points.engine import SortPointsEngine
 from engines.challenges.sort_points.session import SortPointsSession
+from engines.challenges.stop_report.content import CHALLENGE_ID_STOP_REPORT
+from engines.challenges.stop_report.engine import StopReportEngine
+from engines.challenges.stop_report.session import StopReportSession
+from engines.challenges.suspect_account.content import CHALLENGE_ID_SUSPECT_ACCOUNT
+from engines.challenges.suspect_account.engine import SuspectAccountEngine
+from engines.challenges.suspect_account.session import SuspectAccountSession
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.total_gems.engine import TotalGemsEngine
 from engines.challenges.total_gems.session import TotalGemsSession
@@ -110,7 +128,7 @@ from engines.challenges.welcome_message.session import WelcomeMessageSession
 from engines.challenges.who_came_back.content import CHALLENGE_ID_WHO_CAME_BACK
 from engines.challenges.who_came_back.engine import WhoCameBackEngine
 from engines.challenges.who_came_back.session import WhoCameBackSession
-from engines.core.base import ChallengeRegistry
+from engines.core.base import BaseChallengeEngine, ChallengeRegistry
 from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS, MODE_TYPED_PIECE
 from engines.core.session_base import ChallengeSessionBase
 from engines.progression.services.completion import ChallengeCompletionService
@@ -170,47 +188,66 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_READ_HOUR: ReadHourSession,
     CHALLENGE_ID_READ_CSV: ReadCsvSession,
     CHALLENGE_ID_WHO_CAME_BACK: WhoCameBackSession,
+    CHALLENGE_ID_PLAYER_MOULD: PlayerMouldSession,
+    CHALLENGE_ID_PLAYER_ANSWERS: PlayerAnswersSession,
+    CHALLENGE_ID_SUSPECT_ACCOUNT: SuspectAccountSession,
+    CHALLENGE_ID_CALL_MOTHER: CallMotherSession,
+    CHALLENGE_ID_STOP_REPORT: StopReportSession,
+    CHALLENGE_ID_SAME_SECOND: SameSecondSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
 
+# In the order of the story
+_ENGINE_CLASSES: tuple[type[BaseChallengeEngine], ...] = (
+    BackpackFilterEngine,
+    LoopSumEngine,
+    FixFunctionsEngine,
+    build_extra_event_filter_engine,
+    build_extra_sr_stock_engine,
+    GreetingLabelEngine,
+    WelcomeMessageEngine,
+    CleanNameEngine,
+    ReadErrorEngine,
+    TotalGemsEngine,
+    GoalCheckEngine,
+    PlayerStatusEngine,
+    ActivePlayerEngine,
+    ChampionEngine,
+    PodiumEngine,
+    HourlyTotalEngine,
+    PartyListEngine,
+    PlayerCardEngine,
+    PlayerStackEngine,
+    FirstFunctionEngine,
+    FunctionResultEngine,
+    FirstAssertEngine,
+    WeeklyReportEngine,
+    SkipBlankEngine,
+    MissingLevelEngine,
+    SortPointsEngine,
+    SortCardsEngine,
+    CollectIdsEngine,
+    UniqueIdsEngine,
+    CountCountriesEngine,
+    MatchIdsEngine,
+    ImportHourEngine,
+    ReadHourEngine,
+    ReadCsvEngine,
+    WhoCameBackEngine,
+    PlayerMouldEngine,
+    PlayerAnswersEngine,
+    SuspectAccountEngine,
+    CallMotherEngine,
+    StopReportEngine,
+    SameSecondEngine,
+)
+
+
 def build_default_registry() -> ChallengeRegistry:
     registry = ChallengeRegistry()
-    registry.register(BackpackFilterEngine())
-    registry.register(LoopSumEngine())
-    registry.register(FixFunctionsEngine())
-    registry.register(build_extra_event_filter_engine())
-    registry.register(build_extra_sr_stock_engine())
-    registry.register(GreetingLabelEngine())
-    registry.register(WelcomeMessageEngine())
-    registry.register(CleanNameEngine())
-    registry.register(ReadErrorEngine())
-    registry.register(TotalGemsEngine())
-    registry.register(GoalCheckEngine())
-    registry.register(PlayerStatusEngine())
-    registry.register(ActivePlayerEngine())
-    registry.register(ChampionEngine())
-    registry.register(PodiumEngine())
-    registry.register(HourlyTotalEngine())
-    registry.register(PartyListEngine())
-    registry.register(PlayerCardEngine())
-    registry.register(PlayerStackEngine())
-    registry.register(FirstFunctionEngine())
-    registry.register(FunctionResultEngine())
-    registry.register(FirstAssertEngine())
-    registry.register(WeeklyReportEngine())
-    registry.register(SkipBlankEngine())
-    registry.register(MissingLevelEngine())
-    registry.register(SortPointsEngine())
-    registry.register(SortCardsEngine())
-    registry.register(CollectIdsEngine())
-    registry.register(UniqueIdsEngine())
-    registry.register(CountCountriesEngine())
-    registry.register(MatchIdsEngine())
-    registry.register(ImportHourEngine())
-    registry.register(ReadHourEngine())
-    registry.register(ReadCsvEngine())
-    registry.register(WhoCameBackEngine())
+    for engine_class in _ENGINE_CLASSES:
+        registry.register(engine_class())
     return registry
 
 

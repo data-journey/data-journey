@@ -37,6 +37,11 @@ NOTE_IMPORT = "import"
 NOTE_DATES = "dates"
 NOTE_CSV = "csv"
 NOTE_JSON = "json"
+NOTE_CLASS = "class"
+NOTE_METHOD = "method"
+NOTE_INHERITANCE = "inheritance"
+NOTE_SUPER = "super"
+NOTE_RAISE = "raise"
 
 
 @dataclass(frozen=True)
