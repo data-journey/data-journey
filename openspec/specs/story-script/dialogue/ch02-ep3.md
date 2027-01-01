@@ -9,7 +9,7 @@
 
 ## Cena 1 · Quatro itens
 
-**Cenário:** `pixelneko_break_room`
+**Cenário:** `pixelneko_break_room_day`
 
 - narrator "Terça, nove e vinte. Tem uma fita isolante nova no chão da copa. Preta, em arco."
 - narrator "Uma etiqueta diz: `2 m`."
@@ -131,7 +131,7 @@
    - iris (chat) "Um segundo item honesto. São raros."
 2. **"O que faltou?"**
    - iris (chat) "Nada faltou. Sobrou."
-   - narrator "Leio três vezes. É a correção mais curta que eu já recebi, e eu preciso sentar. Eu já estou sentado."
+   - narrator "É a correção mais curta que eu já recebi, e eu preciso sentar. Eu já estou sentado."
 3. **"Mandar uma figurinha de gato."** *(ação, não vira mensagem)*
    - narrator "Um gato de gravata, batendo continência. Foi no impulso. O dedo já estava lá."
    - iris (chat) "Recebida. Arquivada em 'gatos'."
@@ -157,7 +157,7 @@
 - yara "Ela já estava com isso pronto na segunda."
 - mc "O pedido é de hoje."
 - yara (smug) "Ela conhece a Dora."
-- narrator "Fecho o arquivo. Abro de novo, só pra ver a linha. Ela é muito educada. Dá um pouco de medo, e dá vontade de ser amigo."
+- narrator "Fecho o arquivo. Abro de novo, só pra ver a linha. Fico pensando em qual é a medida do possível."
 - narrator "E tem uma coisa que ninguém contou pra ela. Ela cuida da casa onde eles moram. Ela devia saber."
 - mc (chat) "Na sexta a gente contou quem jogou na semana. Deu menos gente do que o painel dizia."
 - narrator "Digitando."
@@ -178,7 +178,7 @@
 
 1. **"9.888."**
    - iris (chat) "Obrigada. O senhor não arredondou."
-   - narrator "Parece pouco. A Lia balança a cabeça, séria: não é pouco. É tipo um abraço."
+   - narrator "A Lia põe a mão no peito, como se a medalha fosse dela."
 2. **"9.888. E eu também me assustei."**
    - narrator "Digitando. Some."
    - iris (chat) "Anotei o número."
@@ -186,7 +186,7 @@
 3. **"Você está sentada?"**
    - iris (chat) "Estou sempre sentada. O número, por favor."
    - mc (chat) "9.888."
-   - narrator "Três andares de silêncio. E olha que só tem um andar entre a gente."
+   - narrator "Três andares de silêncio."
    - iris (chat) "Foi bom estar sentada."
 - narrator "Ela não pergunta mais nada sobre isso. Só que o nome dela continua ali em cima, com a bolinha acesa."
 - lia (grin) "Ela é um doce! Um doce com índice!"
@@ -299,7 +299,7 @@
 
 ### Tempo livre · Copa, com a Lia
 
-**Cenário:** `pixelneko_break_room`
+**Cenário:** `pixelneko_break_room_day`
 
 - narrator "A Lia pôs os óculos de sol e abotoou a camisa xadrez até o queixo."
 - lia (grin) "Adivinha quem eu sou! Primeiro! Bom dia! Segundo! Hã... Bom dia de novo!"

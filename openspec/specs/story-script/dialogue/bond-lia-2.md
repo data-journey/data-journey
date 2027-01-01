@@ -7,7 +7,7 @@
 ---
 
 ## Convite
-*No fim da cena do tempo livre com a mentora, em qualquer episódio noturno a partir do 2.8, depois do Bond Event 1 dela.*
+*No fim da cena do tempo livre com a mentora, em qualquer episódio noturno a partir do 2.9, depois do Bond Event 1 dela.*
 - narrator "Ela puxa a manga da minha camisa. Fala com a manga, não comigo."
 - lia (neutral) "A padaria da esquina abre às seis. Hoje eu não vou dormir direito mesmo."
 - lia (grin) "Tem pão na chapa! Eu pago! E eu te mostro uma coisa feia!"
@@ -31,6 +31,7 @@
 - lia (grin) "É a minha coleção! Todo código meu que a Yara já reescreveu! Com data!"
 - narrator "São quarenta e um arquivos. Um embaixo do outro. Nenhum fora de ordem."
 - lia (explaining) "Este aqui ela mudou inteiro! Sobrou uma vírgula! Este ela devolveu com um 'não'! Só 'não'! Minúsculo!"
+- mc "Até os 'não' têm data. Eu não sei nem o aniversário da minha mãe tão bem assim."
 
 ### RESPONDER
 
@@ -39,12 +40,12 @@
 2. **"Quarenta e um é bastante."**
    - lia (grin) "É a maior coleção de Yara do mundo! Um dia vai valer dinheiro!"
 3. **"Morder o pão e continuar lendo."** *(ação, não vira mensagem)*
-   - narrator "O pão estala. Ela espera, quase sem respirar, como quem mostrou um álbum de família."
+   - narrator "O pão estala. Ela espera, quase sem respirar."
 - narrator "Desço até o fim. Subo de novo."
 - mc "E os que funcionaram?"
 - lia (neutral) "Hã?"
 - mc "Cadê a pasta dos que funcionaram?"
-- narrator "Ela abre a boca. A piada não vem. A chuva ocupa o lugar dela.{w=0.5}"
+- narrator "Era a hora da piada. A piada não vem.{w=0.5} Só a chuva."
 - lia (grin) "Quando funciona, eu acho que o computador ficou com pena!"
 - narrator "Eu não rio. Ela para de rir um segundo depois."
 - lia (sad) "...Não tem. Nunca fiz."
@@ -73,14 +74,14 @@
 - narrator "Ela empurra com dois dedos. Crio uma pasta nova, do lado da outra."
 - tela `works`
 - narrator "Arrasto um arquivo pra dentro. Um só. O script que a gente virou a noite montando."
-- narrator "Ela lê o nome da pasta. Lê de novo. Não diz nada por tanto tempo que o moço do balcão vem ver se está tudo bem."
+- narrator "Ela lê o nome da pasta. Não diz nada por tanto tempo que a Dalva vem do balcão ver se está tudo bem."
 - lia (neutral) "Uma pasta com um arquivo só é a coisa mais triste que eu já vi."
 - mc "Então põe mais."
 - lia (blush) "Não é assim! Tem que merecer! Tem critério! Tem..."
 - narrator "Ela puxa o notebook de volta. Dobra a tela pra eu não ver. Ouço um clique. Um arrastar. Um soltar."
 - mc "Qual foi?"
 - lia (grin) "Segredo! Nem é bom! É só... ele funcionou."
-- narrator "Ela fecha a tampa e põe as duas mãos em cima, como quem segura passarinho."
+- narrator "Ela fecha a tampa e põe as duas mãos em cima."
 - narrator "Aí morde o pão. Inteiro. Frio."
 - lia (neutral) "...Dois arquivos. Agora eles podem conversar."
 - narrator "Lá fora, a chuva continua fina. Nenhum de nós dois trouxe guarda-chuva. Ninguém levanta."

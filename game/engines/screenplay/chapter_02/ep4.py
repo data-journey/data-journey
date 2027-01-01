@@ -29,7 +29,7 @@ COUNT_COUNTRIES = ChallengeLines(
     title=line(pt_br="Um montinho por país", en="One Pile per Country", ja="国ごとに、ひと山"),
     prompt=line(
         pt_br=(
-            "A Dora quer saber quantos jogadores há por bandeira. Hoje, todo país termina com 1.\n"
+            "A Dora quer saber quantos jogadores há por bandeira. Do jeito que está, todo país termina com 1.\n"
             "Linha 5: país novo começa com o montinho vazio. Linha 6: some 1 ao que o montinho já tem.\n"
             "Clique em TESTAR: cada país sai com o total dele."
         ),
@@ -46,9 +46,9 @@ COUNT_COUNTRIES = ChallengeLines(
     ),
     briefing=briefing(
         situation=line(
-            pt_br="Cada grão é um jogador! Caiu num país novo? Abre um montinho! Já tem montinho? Mais um grão!",
-            en="Each bean is a player! Landed on a new country? Open a pile! Already has one? One more bean!",
-            ja="豆1つが、プレイヤー1人！新しい国なら山を作る！もう山がある？じゃあ、もう1つ！",
+            pt_br="Aqui cada grão é um jogador só! Caiu num país novo? Abre um montinho! Já tem? Mais um grão!",
+            en="Here each bean is just one player! New country? Open a pile! Already has one? One more bean!",
+            ja="ここでは豆1つが、プレイヤー1人だけ！新しい国なら山を作る！もう山がある？じゃあ、もう1つ！",
         ),
         concept=line(
             pt_br=(

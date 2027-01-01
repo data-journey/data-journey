@@ -52,9 +52,9 @@ SKIP_BLANK = ChallengeLines(
     ),
     briefing=briefing(
         situation=line(
-            pt_br="Na sexta ela só viu ficha preenchida. Hoje veio uma em branco. Ela não pode cair por causa de uma.",
-            en="On Friday it only saw filled cards. Today a blank one came. It can't fall because of one.",
-            ja="金曜は、全部うまったカードだけ。今日は空っぽが1枚。1枚のために倒れてはいけない。",
+            pt_br="Na sexta só tinha ficha preenchida. Hoje veio uma em branco. Uma ficha não derruba o relatório.",
+            en="On Friday every card was filled. Today a blank one came. One card can't bring down the report.",
+            ja="金曜、関数が見たのは全部うまったカードだけ。今日は空っぽが1枚。1枚でレポートを倒すわけにはいかない。",
         ),
         concept=line(
             pt_br=(

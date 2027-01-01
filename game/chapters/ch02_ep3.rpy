@@ -34,9 +34,9 @@ label ch02_ep3:
     $ dj_play_bgm(DJ_BGM_OFFICE)
 
     ## CENA 1 — Quatro itens
-    scene bg pixelneko_break_room with dissolve
+    scene bg pixelneko_break_room_day with dissolve
     "Terça, nove e vinte. Tem uma fita isolante nova no chão da copa. Preta, em arco."
-    show tape_arc at prop_floor with dissolve
+    show tape_arc at prop_center with dissolve
     "Uma etiqueta diz: `2 m`."
     "Na segunda passada eram três. Fui promovido em um metro."
     hide tape_arc
@@ -156,7 +156,7 @@ label ch02_ep3:
             chat_iris "Um segundo item honesto. São raros."
         "O que faltou?":
             chat_iris "Nada faltou. Sobrou."
-            "Leio três vezes. É a correção mais curta que eu já recebi, e eu preciso sentar. Eu já estou sentado."
+            "É a correção mais curta que eu já recebi, e eu preciso sentar. Eu já estou sentado."
         "Mandar uma figurinha de gato." (is_action=True):
             "Um gato de gravata, batendo continência. Foi no impulso. O dedo já estava lá."
             chat_iris "Recebida. Arquivada em 'gatos'."
@@ -188,7 +188,7 @@ label ch02_ep3:
     mc "O pedido é de hoje."
     show yara smug
     yara "Ela conhece a Dora."
-    "Fecho o arquivo. Abro de novo, só pra ver a linha. Ela é muito educada. Dá um pouco de medo, e dá vontade de ser amigo."
+    "Fecho o arquivo. Abro de novo, só pra ver a linha. Fico pensando em qual é a medida do possível."
     "E tem uma coisa que ninguém contou pra ela. Ela cuida da casa onde eles moram. Ela devia saber."
     $ dj_post_message(MEMBER_PLAYER, __("Na sexta a gente contou quem jogou na semana. Deu menos gente do que o painel dizia."))
     $ dj_silence_bgm()
@@ -213,7 +213,7 @@ label ch02_ep3:
     menu:
         "9.888.":
             chat_iris "Obrigada. O senhor não arredondou."
-            "Parece pouco. A Lia balança a cabeça, séria: não é pouco. É tipo um abraço."
+            "A Lia põe a mão no peito, como se a medalha fosse dela."
         "9.888. E eu também me assustei.":
             "Digitando. Some."
             chat_iris "Anotei o número."
@@ -221,7 +221,7 @@ label ch02_ep3:
         "Você está sentada?":
             chat_iris "Estou sempre sentada. O número, por favor."
             $ dj_post_message(MEMBER_PLAYER, __("9.888."))
-            "Três andares de silêncio. E olha que só tem um andar entre a gente."
+            "Três andares de silêncio."
             chat_iris "Foi bom estar sentada."
 
     "Ela não pergunta mais nada sobre isso. Só que o nome dela continua ali em cima, com a bolinha acesa."
@@ -322,7 +322,7 @@ label ch02_ep3_stairwell:
     return
 
 label ch02_ep3_break_room:
-    scene bg pixelneko_break_room with dissolve
+    scene bg pixelneko_break_room_day with dissolve
     show lia grin at left with dissolve
     "A Lia pôs os óculos de sol e abotoou a camisa xadrez até o queixo."
     lia "Adivinha quem eu sou! Primeiro! Bom dia! Segundo! Hã... Bom dia de novo!"

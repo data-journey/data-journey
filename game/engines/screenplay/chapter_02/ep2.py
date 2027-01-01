@@ -132,9 +132,9 @@ SORT_POINTS = ChallengeLines(
             ja="Pythonに伝わっていない。コンマと `reverse`、大文字のTで始まる `True` を確認。",
         ),
         ERR_ASCENDING: line(
-            pt_br="Está em ordem. Na ordem errada. Quem fez 3 pontos já está ligando pra família.",
-            en="It is in order. The wrong order. The one with 3 points is already calling the family.",
-            ja="順番には、なっている。逆の順番。3点の人が、もう家族に電話している。",
+            pt_br="Está em ordem. Na ordem errada. Quem fez 3 pontos já está comemorando com a família.",
+            en="It is in order. The wrong order. The one with 3 points is already celebrating with the family.",
+            ja="順番には、なっている。逆の順番。3点の人が、もう家族とお祝いしている。",
         ),
         ERR_ARRIVAL: line(
             pt_br="Essa é a lista do jeito que chegou. Ninguém ordenou nada. Falta o `sorted`.",

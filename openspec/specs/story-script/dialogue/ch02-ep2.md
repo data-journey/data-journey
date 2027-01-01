@@ -43,7 +43,7 @@
    - narrator "Escrevo meia regra. Rodo meio código. Nenhuma das duas metades fica de pé sozinha."
    - yara (neutral) "Faltou metade da regra."
    - lia (neutral) "Faltou metade da graça."
-   - narrator "Elas se olham. Acho que acabaram de concordar. Ninguém comenta."
+   - narrator "Elas se olham. Acho que acabaram de concordar."
 - narrator "Uma em cada ouvido. Faço as perguntas olhando pro monitor, que é neutro."
 
 ### PERGUNTAR (saída: "Pegar o papel e o teclado")
@@ -81,7 +81,6 @@
 - tela `[9120, 8790, 8450, 8450, 40]`
 - mc "Pronto. O primeiro lugar é o... 9120."
 - lia (neutral) "Parabéns, 9120. Sobe aqui pra pegar o seu prêmio, 9120."
-- narrator "Ninguém sobe. Um número não sobe em lugar nenhum."
 
 ## Cena 2 · O post-it
 
@@ -191,7 +190,7 @@
 
 ## Cena 4 · Quarto
 
-- narrator "O celular treme em cima da mesa. Ele anda sozinho uns dois centímetros, de tanta raiva."
+- narrator "O celular treme em cima da mesa. Três vezes seguidas."
 - tela `ZecaPudim: quarto??`
 - tela `ZecaPudim: QUEM fez essa regra`
 - narrator "Na quarta passada eu escrevi uma resposta pra ele e apaguei. De trás pra frente, letra por letra."
@@ -202,7 +201,7 @@
 - narrator "Digitando."
 - tela `ZecaPudim: vc trabalha NO JOGO`
 - tela `ZecaPudim: e me conta me TIRANDO do podio`
-- narrator "Não respondo. Não tem resposta. Um minuto inteiro. Eu já matei chefe em menos."
+- narrator "Não respondo. Não tem resposta. Um minuto inteiro olhando pro cursor, e ele não dropa nada."
 - tela `ZecaPudim: q orgulho. te odeio`
 
 ### RESPONDER

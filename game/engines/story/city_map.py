@@ -1,7 +1,7 @@
 """Mapa andável da cidade: cenários, portas, colisão, caminho do clique e passo do boneco.
 
 Coordenadas em pixels da tela (1920x1080); a posição de um boneco é a dos pés.
-Spec: openspec/changes/add-city-map/proposal.md
+Spec: openspec/changes/archive/2026-12-31-add-city-map/proposal.md
 """
 
 from collections import deque

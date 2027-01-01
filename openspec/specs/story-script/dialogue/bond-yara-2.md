@@ -38,8 +38,8 @@
 
 ### RESPONDER
 
-1. **"Você ensaiou."**
-   - yara (neutral) "Testei."
+1. **"Você está ensaiando?"**
+   - yara (neutral) "Testando."
    - mc "Com uma cadeira."
    - yara "Ela não interrompe."
 2. **"Sentar na cadeira."** *(ação, não vira mensagem)*
@@ -48,13 +48,13 @@
 3. **"Pegar o carregador bem devagar."** *(ação, não vira mensagem)*
    - narrator "Enrolo o fio. Desenrolo. Enrolo de novo, com capricho. O quadro continua lá."
    - yara (neutral) "Pode perguntar."
-- yara (explaining) "Elogio é mudança em produção. Você sobe uma vez, e todo mundo usa. Eu testo antes."
+- yara (explaining) "Elogio é mudança em produção. Você sobe uma vez, e todo mundo usa. Eu testo antes. Daquela vez não deu tempo. Estou testando as outras agora."
 - mc "E as riscadas?"
 - yara "A primeira parece carta de demissão. A segunda parece exame de sangue. A terceira..."
 - narrator "Ela lê a terceira."
 - yara (neutral) "A terceira foi pior em voz alta."
-- yara "Fiz três versões. Subi a menor. Menor quebra menos."
-- narrator "Ela tampa a caneta. Destampa. É a primeira vez que vejo ela fazer uma coisa sem motivo."
+- yara "Subi a menor. Sem teste. Menor quebra menos."
+- narrator "Ela tampa a caneta. Destampa. Tampa. Se fosse código, ela reprovava."
 - yara (sad) "Mas quebrou."
 - mc "Quebrou o quê?"
 - yara "Ela travou por quarenta segundos. Eu devo desculpa ou monitor novo?"

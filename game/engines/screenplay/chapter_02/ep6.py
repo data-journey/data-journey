@@ -181,7 +181,7 @@ READ_CSV = ChallengeLines(
 
 # Desafio 2.6 B -------------------------------------------------------------------------
 WHO_CAME_BACK = ChallengeLines(
-    title=line(pt_br="Quem ficou?", en="Who Stayed?", ja="残ったのは、だれ？"),
+    title=line(pt_br="Mais de um dia", en="More Than One Day", ja="1日より多く"),
     prompt=line(
         pt_br=(
             "O servidor manda o registro em texto. `days` diz em quantos dias a conta jogou.\n"
@@ -332,9 +332,9 @@ WHO_CAME_BACK = ChallengeLines(
             ja="リストが記録と合わない。質問は1つだけ。`days` は1より大きいか。",
         ),
         FEEDBACK_PASS_HIGH: line(
-            pt_br="Quem ficou. ...É uma pergunta melhor que a de ontem.",
-            en="Who stayed. ...That's a better question than yesterday's.",
-            ja="残った人。...きのうの質問より、いい質問。",
+            pt_br="A conta 7 passou. A de um dia só, não. Corte certo.",
+            en="Account 7 got through. The one-day one didn't. Right cut.",
+            ja="アカウント7は通った。1日だけのは通らない。正しい線引き。",
         ),
         FEEDBACK_PASS_B: line(
             pt_br="Abriu, olhou a gaveta, separou. O resto do JSON é isso de novo.",

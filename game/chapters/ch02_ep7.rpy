@@ -73,7 +73,7 @@ label ch02_ep7:
     call dj_ask_questions("ch02_ep7_lia_wheel", "Esperar ela puxar") from after_ch02_ep7_lia_wheel
 
     show lia neutral
-    "Ela puxa. Devagar, como quem tira curativo de outra pessoa. O gato sai inteiro, menos uma orelha."
+    "Ela puxa. Um milímetro por vez. O gato sai inteiro, menos uma orelha."
     "A tampa abre."
     "Quatro listas soltas. Nomes, níveis, países, datas. O primeiro nome é do primeiro nível, que é do primeiro país. Enquanto ninguém respirar perto."
     mc "E se faltar um item numa delas?"
@@ -125,7 +125,7 @@ label ch02_ep7:
         lia "No primeiro dia você falou 'que bug?'. Agora são vários."
     elif ch00_lia_reply == CH00_LIA_REPLY_CURIOUS:
         show lia grin
-        lia "No primeiro dia você quis saber. Pronto. O Ctrl+V. Satisfeito?"
+        lia "No primeiro dia você quis saber! Taí! O Ctrl+V em pessoa! Não precisa aplaudir!"
     elif ch00_lia_reply == CH00_LIA_REPLY_KIND:
         show lia neutral
         lia "No primeiro dia você disse que todo mundo tem um. Esse é o meu."
@@ -152,7 +152,7 @@ label ch02_ep7:
     yara "Eu leio até o fim. Sempre."
     "O dedo desce. Linha um. Linha dois. Passa pelas listas. Passa pela soma. Para no `limit`. Continua."
     "A Lia assiste à própria sentença. Com um biscoito na mão, parado a meio caminho da boca."
-    "Última linha. A Yara abre a boca."
+    "Última linha. A Yara respira pra falar."
     show lia panic
     lia "É meu! Fui eu! Era de noite! Eu sei!"
     yara "Não perguntei de quem é. Perguntei quanto tempo."
@@ -209,7 +209,7 @@ label ch02_ep7:
     show yara neutral at left
     show lia neutral at right
     with dissolve
-    "A Lia volta. O copo está ainda mais cheio. Ela anda como quem carrega uma bomba."
+    "A Lia volta. O copo está ainda mais cheio. Atrás dela, uma trilha de pinguinhos até o bebedouro."
     yara "Três relatórios usam isto. Como cada um decide quem voltou?"
     show lia explaining
     lia "Um conta mais de um dia! O outro conta a partir de um! O terceiro..."
@@ -273,7 +273,7 @@ label ch02_ep7:
     jump expression dj_next_episode_label("ch02_ep8")
 
 label ch02_ep7_break_room:
-    scene bg pixelneko_break_room with dissolve
+    scene bg pixelneko_break_room_day with dissolve
     show lia neutral at center with dissolve
     "A Lia está sentada numa cadeira virada pra parede. A um palmo da parede."
     mc "O que você tá fazendo?"
@@ -300,7 +300,7 @@ label ch02_ep7_yara_desk:
     mc "Isso é bom?"
     show yara blush
     yara "É engenhoso."
-    "Ela diz a palavra como quem devolve uma carteira achada na rua."
+    "Ela diz isso pra linha quarenta."
     mc "Posso contar pra ela?"
     show yara neutral
     yara "Não. Ela vai enfeitar."

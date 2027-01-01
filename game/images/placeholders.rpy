@@ -93,7 +93,9 @@ image bg pixelneko_break_room = dj_asset(
     ),
 )
 
-## Até a arte da noite existir, o mesmo lobby com a luz baixa e a noite pintada nos vidros.
+image bg pixelneko_break_room_day = dj_asset("images/backgrounds/pixelneko_break_room_day.png", "bg pixelneko_break_room")
+
+## O telão vem apagado na arte da noite: a linha dos jogadores (`lobby_player_line`) entra por cima.
 image bg pixelneko_lobby_night = dj_asset(
     "images/backgrounds/pixelneko_lobby_blank_night.png",
     Composite(
@@ -200,46 +202,72 @@ image cg ch01_elevator_door = dj_asset(
     ),
 )
 
-## Nas duas ilustrações do Capítulo 2 as personagens já aparecem: nenhum sprite entra por cima.
-image cg ch02_cg1 = dj_asset(
-    "images/cg/ch02_cg1.png",
-    Composite(
-        (1920, 1080),
-        (0, 0), Solid(DJ_INK),
-        (120, 120), Text("CG PLACEHOLDER • A LUZ APAGA A CADA DEZ MINUTOS", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
-    ),
-)
+## Nas ilustrações do Capítulo 2 as personagens já aparecem: nenhum sprite entra por cima.
+## A conta que a Lia anotou às 3h07 é escrita pelo jogo, para ser a mesma em todas as imagens.
+define DJ_LID_NOTE = "118 → 458"
 
-image cg ch02_cg2 = dj_asset(
-    "images/cg/ch02_cg2.png",
-    Composite(
-        (1920, 1080),
-        (0, 0), Solid(DJ_INK),
-        (120, 120), Text("CG PLACEHOLDER • A TAMPA DA PIZZA", size=44, color=DJ_PAPER, xsize=1640, substitute=False),
-    ),
-)
+init python:
+    def dj_lid_note(size, center, tilt):
+        """A anotação da tampa, centrada em `center` e inclinada junto com o papelão."""
+        note = Text(DJ_LID_NOTE, size=size, bold=True, color=DJ_INK, substitute=False)
+        return Transform(note, rotate=tilt, anchor=(0.5, 0.5), pos=center)
+
+    def dj_ch02_cg(file_name, placeholder_text, note):
+        """Ilustração do Capítulo 2 com a anotação da tampa por cima."""
+        placeholder = Composite(
+            (1920, 1080),
+            (0, 0), Solid(DJ_INK),
+            (120, 120), Text("CG PLACEHOLDER • " + placeholder_text, size=44, color=DJ_PAPER, xsize=1640, substitute=False),
+        )
+        return Fixed(dj_asset("images/cg/" + file_name, placeholder), note, xysize=(1920, 1080))
+
+image cg ch02_cg1 = dj_ch02_cg("ch02_cg1.png", "A LUZ APAGA A CADA DEZ MINUTOS", dj_lid_note(28, (1010, 640), -4))
+image cg ch02_cg1_wave = dj_ch02_cg("ch02_cg1_wave.png", "A LUZ APAGA A CADA DEZ MINUTOS (ACENANDO)", dj_lid_note(28, (1087, 648), 4))
+image cg ch02_cg2 = dj_ch02_cg("ch02_cg2.png", "A TAMPA DA PIZZA", dj_lid_note(34, (430, 640), -9))
 
 ## Objetos ----------------------------------------------------------------------
 
 transform prop_center:
     align (0.5, 0.3)
 
-transform prop_floor:
-    anchor (0.5, 1.0)
-    pos (0.66, 0.74)
-    xzoom 0.34
-    yzoom 0.17
-
 image pizza_lid = dj_asset("images/props/pizza_lid.png", Solid(DJ_PAPER_BORDER, xsize=560, ysize=600))
 
 ## A conta que a Lia anotou às 3h07: o jogo escreve por cima da tampa em branco.
 image pizza_lid_marked = Fixed(
     "pizza_lid",
-    Text("118 → 458", size=84, color=DJ_INK, align=(0.5, 0.45), substitute=False),
+    Text(DJ_LID_NOTE, size=84, color=DJ_INK, align=(0.5, 0.45), substitute=False),
     fit_first=True,
 )
 
-image tape_arc = dj_asset("images/props/tape_arc.png", Solid(DJ_INK, xsize=900, ysize=60))
+init python:
+    def dj_tape_closeup(floor_path):
+        """A fita vista de perto, no chão da copa: um quadro com o piso do próprio cenário."""
+        floor = Transform(floor_path, crop=(900, 850, 550, 225), xysize=(1100, 450))
+        return Fixed(
+            Solid(DJ_INK),
+            Transform(floor, pos=(6, 6)),
+            Transform("images/props/tape_arc.png", pos=(76, 48)),
+            Transform(Text("2 m", size=40, bold=True, color=DJ_INK, substitute=False), rotate=-9, anchor=(0.5, 0.5), pos=(928, 368)),
+            xysize=(1112, 462),
+        )
+
+image tape_arc = dj_tape_closeup("images/backgrounds/pixelneko_break_room_day.png")
+image tape_arc night = dj_tape_closeup("images/backgrounds/pixelneko_break_room_dim.png")
+
+image projector = dj_asset("images/props/projector.png", Solid(DJ_PAPER_BORDER, xsize=620, ysize=340))
+
+image world_map_floor = dj_asset("images/props/world_map_floor.png", Solid(DJ_PAPER, xsize=1100, ysize=700))
+
+## A linha dos jogadores no telão do lobby à noite: lisa, sem subir nem descer.
+image lobby_player_line = Solid(DJ_CYAN, xsize=298, ysize=4)
+
+## Em cima da mesa da sala de reunião
+transform projector_on_table:
+    pos (900, 560)
+    zoom 0.4
+
+transform lobby_screen_line:
+    pos (1110, 470)
 
 ## A luz do lobby apagada: cobre o cenário e as personagens, nunca a caixa de texto.
 image lights_out = Transform(Solid(DJ_INK), alpha=0.88)

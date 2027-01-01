@@ -5,7 +5,6 @@ define ch02_ep6_yara_wheel = QuestionWheel(
     Question("csv_or_json", "CSV ou JSON: qual é o certo?", "ch02_ep6_q_csv_or_json", opens=("why_text",)),
     Question("why_text", "E por que os dois chegam como texto?", "ch02_ep6_q_why_text"),
     Question("fought_iris", "Você já brigou com a Íris?", "ch02_ep6_q_fought_iris"),
-    Question("both_right", "As duas podem estar certas?", "ch02_ep6_q_both_right"),
     Question("with_open", "O que faz esse `with open` no começo?", "ch02_ep6_q_with_open"),
     Question("sorry_now", "Peço desculpa agora ou espero?", "ch02_ep6_q_sorry_now"),
 )
@@ -30,11 +29,13 @@ label ch02_ep6:
     $ dj_play_bgm(DJ_BGM_OFFICE)
 
     ## CENA 1 — O país de "o Breve"
-    scene bg pixelneko_data_room with dissolve
-    "Quarta, três da tarde. Volto do banheiro e tem uma pasta parda na minha mesa."
+    scene bg pixelneko_corridor with dissolve
+    $ dj_play_sfx(DJ_SFX_ELEVATOR)
+    "Quarta, três da tarde. O elevador apita e abre. Vazio. No chão, bem no meio, uma pasta parda com o meu nome."
     "Dentro, um recibo impresso. 'Entregue: 1 arquivo digital. Assine.'"
-    "Olho em volta. Ninguém. Só o elevador, fechando a porta bem devagar, como quem não quer ser notado."
+    "Olho em volta. Ninguém. A porta do elevador fecha bem devagar."
     mc "{i}(Finalmente. Um uso pra caneta.){/i}"
+    scene bg pixelneko_data_room
     show lia neutral at left
     show yara neutral at right
     with dissolve
@@ -63,7 +64,7 @@ label ch02_ep6:
         "É erro meu. Conserto em dez minutos.":
             chat_dora "obrigada! 15h38 então"
             yara "São 15h31."
-            mc "Eu falei dez do jeito que jogo promete fim de manutenção: com fé."
+            mc "Eu falei dez do jeito que jogo promete fim de manutenção."
         "É o resto do nome de um rei.":
             chat_dora "que rei"
             "Eu explico a vírgula. Ela demora pra responder."
@@ -115,7 +116,7 @@ label ch02_ep6:
     "Abro a conversa com ela. Digito. Apago. Digito a pior frase possível."
     $ dj_play_sfx(DJ_SFX_CHAT)
     "'Acho que o seu arquivo está errado.' Enviado."
-    "O 'digitando' acende e não apaga. Passa um minuto inteiro. É uma tela de carregamento, só que com consequência."
+    "Três pontinhos acendem e não apagam. Passa um minuto inteiro."
     show lia panic
     lia "O que você escreveu pra ela?!"
     mc "Que o arquivo dela está errado. Mas eu pus um 'acho'."
@@ -127,7 +128,7 @@ label ch02_ep6:
     yara "Mil, trezentas e setenta e sete."
     mc "O servidor."
     show lia grin
-    lia "Uuuh pro servidor! Eu torço pra quem numera!"
+    lia "Vaia pro servidor! Eu sou torcida organizada da Íris!"
     yara "Sem torcida."
     yara "Você perguntou a mesma coisa pros dois?"
     "Abro a boca pra responder. Não tem nada lá dentro. Fecho."
@@ -137,7 +138,7 @@ label ch02_ep6:
     "Enquanto a Íris digita, a juíza aceita perguntas. Ela não disse isso. Só não levantou da cadeira."
     call dj_ask_questions("ch02_ep6_yara_wheel", "Olhar a tela") from after_ch02_ep6_yara_wheel
 
-    "O 'digitando' apaga."
+    "Os três pontinhos apagam."
     $ dj_silence_bgm()
     $ dj_open_chat("iris")
     chat_iris "Primeiro. Meu arquivo não está errado. Ele está ouvindo."
@@ -147,7 +148,7 @@ label ch02_ep6:
     chat_iris "Quinto. O senhor perguntou: 'quem é novo?'. Está no seu pedido, com a pontuação antiga."
     chat_iris "Sexto. Ninguém perguntou quem voltou."
     chat_iris "Sétimo. Ela sabe quem chegou. O senhor quer saber quem ficou. Seja gentil com ela."
-    "Leio o sétimo duas vezes. 'Ela' é a tabela."
+    "'Ela' é a tabela."
     "Quem chegou: 4.812. Quem ficou: 1.377. Os dois números olham pra mim. Nenhum dos dois pisca."
     yara "As duas estão certas."
     "E a diferença entre as duas é gente que veio uma vez só. Três mil, quatrocentas e trinta e cinco."
@@ -209,7 +210,7 @@ label ch02_ep6:
         "Ajudar a Yara com o quadro.":
             $ add_affinity(CH00_MENTOR_YARA, 1)
             hide lia with dissolve
-            "Ela escreve 'QUEM CHEGOU'. Me passa a caneta. Eu escrevo 'QUEM FICOU' do lado, e a linha sobe como se tivesse pressa."
+            "Ela escreve 'QUEM CHEGOU'. Me passa a caneta. Eu escrevo 'QUEM FICOU' do lado, e a linha sobe."
             "Ela olha pra inclinação. Olha pra mim. Não apaga."
             show yara smug
             yara "Está torto."
@@ -258,16 +259,16 @@ label ch02_ep6:
             chat_iris "Décimo. Eu escolhi o tamanho pensando no senhor."
         "Obrigado, Íris. Boa noite.":
             chat_iris "Nono. O expediente terminou às dezoito horas."
-            "São nove e meia. Nenhum dos dois comenta."
+            "São nove e meia."
             chat_iris "Décimo. Boa noite."
         "E o recibo da minha desculpa?":
             chat_iris "Nono. Justo."
-            "De manhã vai ter um papel na minha mesa: 'Recebi: 1 desculpa. Estado: boa.'"
+            "De manhã vai ter um papel no chão do elevador: 'Recebi: 1 desculpa. Estado: boa.'"
             "Não vai ter lugar pra eu assinar. Eu tenho uma caneta. Vou assinar."
 
     $ dj_close_chat()
-    "Apago a luz. Duas fontes certas, um relatório errado."
-    "E um script velho de que a Lia, que fala de tudo, não quis falar."
+    "Apago a luz. A tela acende de novo. É a Lia, no canal de memes: uma foto de biscoito, sem legenda."
+    "A Lia nunca manda nada sem legenda."
 
     $ dj_playtest.finish_chapter()
     call dj_play_bond_event from after_ch02_ep6_bond
@@ -276,7 +277,7 @@ label ch02_ep6:
 label ch02_ep6_q_csv_or_json:
     show yara explaining
     yara "CSV é corredor: uma linha atrás da outra, tudo no mesmo piso. JSON é prédio: tem andar, sala e gaveta dentro da sala."
-    mc "E qual eu escolho, como arma no começo do jogo?"
+    mc "E qual eu escolho?"
     show yara neutral
     yara "Você recebe. Só não entra no prédio achando que é corredor."
     return
@@ -296,14 +297,6 @@ label ch02_ep6_q_fought_iris:
     yara "Ela arquivou os dois lados. E elogiou a minha margem."
     return
 
-label ch02_ep6_q_both_right:
-    show yara neutral
-    yara "Que horas são? Que dia é hoje?"
-    mc "São... duas perguntas."
-    show yara smug
-    yara "E alguma das respostas está errada?"
-    return
-
 label ch02_ep6_q_with_open:
     show yara explaining
     yara "Abre o arquivo e fecha quando o bloco acaba. Mesmo se der erro no meio."
@@ -317,7 +310,7 @@ label ch02_ep6_q_sorry_now:
     lia "Agora!"
     show yara neutral
     yara "Espera ela terminar."
-    "O 'digitando' pisca, como se tivesse escutado."
+    "Os três pontinhos continuam."
     return
 
 label ch02_ep6_q_why_comma:

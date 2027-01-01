@@ -93,9 +93,9 @@ PLAYER_MOULD = ChallengeLines(
     ),
     pretest=say(
         MENTOR_LIA,
-        pt_br="Roda! Ela vai dizer que não tem `level` dentro! Chegou na porta e ninguém guardou!",
-        en="Run it! It'll say there's no `level` inside! It got to the door and nobody put it away!",
-        ja="実行！「中に `level` がない」って言われるよ！玄関まで来たのに、だれもしまってない！",
+        pt_br="Roda! A ficha vai dizer que não tem `level`! O nível chegou na porta e ninguém guardou!",
+        en="Run it! The card will say it has no `level`! The level got to the door and nobody put it away!",
+        ja="実行！カードが「`level` がない」って言うよ！レベルは玄関まで来たのに、だれもしまってない！",
     ),
     hints={
         1: say(

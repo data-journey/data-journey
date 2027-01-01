@@ -16,9 +16,9 @@
 
 **NekoSlack:** `general`
 
-- bento (chat) "HOJE TEM RELATÓRIO DA VIRADA!!! 🚀 eu já contei pra todo mundo!!!"
+- bento (chat) "HOJE TEM RELATÓRIO DA VIRADA!!! 🚀 faltam CINCO semanas!!! eu já contei pra todo mundo!!!"
 - dora (chat) "preciso de um *uau* às 17h31. pode ser um uau pequeno"
-- narrator "A tampa da pizza está encostada na lixeira, de pé. Ninguém teve coragem de empurrar."
+- narrator "A tampa da pizza continua de pé, entre o monitor da Lia e o meu. Ninguém teve coragem de jogar fora."
 - mc "Dá pra publicar. O total sai bonito. Ninguém ia reparar na diferença."
 - narrator "A Yara não diz nada. Gira a cadeira um pouco. Só um pouco."
 - mc "...Eu ia."
@@ -36,7 +36,7 @@
 - tela `ValueError: totals differ`
 - narrator "Vermelha. Inteira. De propósito."
 - narrator "Na segunda, uma tela dessa cor, com dois metros, quase me matou. Hoje fui eu que escrevi o recado."
-- yara (smug) "Pediram um número bonito. O script disse não. Gostei dele."
+- yara (smug) "Recusou um número errado no primeiro dia. Contrata ele."
 - narrator "Ela puxa a cadeira pra perto. Do script, eu acho."
 - yara (neutral) "Desta vez foi você que mandou parar. Tem três minutos de perguntas."
 
@@ -99,14 +99,14 @@
 2. **"Antes me conta o que você viu."**
    - lia "O número pulou. Entre um aceno e outro."
    - yara (neutral) "Que número?"
-   - narrator "A Lia abre a boca. Olha pra lixeira."
+   - narrator "A Lia olha pra tampa."
 3. **"Empurrar um biscoito até ela."** *(ação, não vira mensagem)*
    - narrator "O biscoito atravessa a mesa e passa bem na frente da Yara. Ela deixa passar."
    - lia "...É de chocolate."
    - mc "Come primeiro. Depois você tira o que quiser."
 - narrator "Ela abre o arquivo. Acha a linha que conta. Seleciona. O dedo fica em cima da tecla."
 - narrator "Não desce."
-- narrator "Ela levanta. Vai até a lixeira. Volta com a tampa."
+- narrator "Ela solta o mouse. Estica o braço. Pega a tampa."
 - *imagem:* `pizza_lid_marked`
 - lia "Quatrocentas e cinquenta e oito menos cento e dezoito."
 - mc "Trezentas e quarenta."
@@ -117,7 +117,7 @@
 - yara "Repete."
 - lia "...E se a gente comparar o segundo? O segundo em que cada uma nasceu."
 - narrator "Ninguém fala. A Yara já está abrindo os dados."
-- yara "Você tem tudo o que precisa. Abrir, separar, contar. Nada novo."
+- yara "Abrir, separar, contar. Você já fez os três. Nunca no mesmo dia."
 
 **→ Desafio `ch02_same_second`**
 
@@ -131,21 +131,23 @@
 - mc "Gente não faz isso."
 - narrator "Ninguém combina de criar conta às 3h07 e sete segundos. Nem casal. Nem gêmeo."
 - yara (neutral) "Outras madrugadas?"
-- narrator "Rolo. Segunda, um montinho. Quarta, outro. Sempre de madrugada, sempre no mesmo segundo. Sempre alguém que nunca voltou."
+- narrator "Rolo. Segunda, um montinho. Quarta, outro. Sempre de madrugada, sempre no mesmo segundo."
+- yara "Era a pergunta de quarta. Alguma voltou?"
+- narrator "Cruzo com o registro do servidor. Nenhuma voltou."
 - yara (explaining) "O bônus caiu no mesmo segundo."
 - lia (explaining) "O serviço de boas-vindas é rápido, ué! Esse nunca deu um erro!"
 - narrator "Elas ganham as gemas e ficam paradas. Não entram na missão um. Não abrem o mapa."
-- mc "Nenhum primeiro dia de jogo. Foi por aí que elas passaram pelo corte."
+- mc "O corte olha o primeiro dia de jogo. Elas nunca jogaram. Passaram direto."
 - narrator "Eu já vi isso."
 - mc "Em arena. O adversário que nasce do seu lado, pega o prêmio e anda contra a parede."
 - mc "São bots."
-- narrator "A palavra fica no meio da mesa. Trezentas e quarenta. Sem rosto."
+- narrator "A palavra fica no meio da mesa, do lado da tampa. Ninguém quer encostar nela."
 - narrator "A Yara para de digitar. Tira os olhos do monitor. Os dois, ao mesmo tempo."
-- yara "De quem foi a ideia?"
+- yara "Quem assina isto no relatório?"
 
 ### RESPONDER
 
-1. **"Da Lia."**
+1. **"A Lia."**
    - narrator "E mais nada. Fecho a boca enquanto está certo."
    - narrator "A Lia olha pra trás. Procura outra Lia. Não tem."
 2. **"Ela viu o número pular. Anotou. Está na tampa."**
@@ -191,7 +193,7 @@
   - lia (excited) "Aí trezentas e quarenta contas apertam juntas? De onze países? Ensaiaram onde?"
 - **"E como a gente conta por segundo?"** (`per_second`, só depois de aberta)
   - lia (explaining) "Igual aos grãos! Só que é um montinho por segundo, em vez de um por país!"
-  - narrator "Olho pro meu sapato. Ainda tem um pedacinho de Tuvalu na sola."
+  - narrator "Ponho a mão no bolso. Ainda tem um grão. Acho que é do Brasil."
 - **"Quer que eu repita as duas palavras?"**
   - mc "Boa, Lia."
   - lia (blush) "Não vale! Tem que ser com cara de quem tá lendo contrato!"
@@ -199,7 +201,7 @@
   - lia "Para! Para, que eu tô sentada numa mesa e ela tem rodinha!"
 - **"O que um bot ganha com isso?"**
   - lia (neutral) "O bônus de boas-vindas. Umas geminhas."
-  - mc "E depois? Nem o primeiro monstro ele enfrenta?"
+  - mc "E depois?"
   - lia "Some. Quem é que vai numa festa, pega um brigadeiro e vai embora?"
   - narrator "Da mesa dela, sem virar a cabeça, a Yara responde."
   - yara "Não sei. Anota essa pergunta."
@@ -229,10 +231,10 @@
    - narrator "Não cabe. A gaveta fica um palmo aberta, com uma ponta de papelão pra fora."
    - lia (neutral) "...Parece que ela tá espiando."
 3. **"Eu. Levo pra casa e trago na segunda."**
-   - narrator "Mais tarde, no ônibus, vou com ela no colo, como quem escolta item de missão. Uma senhora pergunta se sobrou pizza."
+   - narrator "Mais tarde, no ônibus, vou com ela no colo. Uma senhora pergunta se sobrou pizza."
    - mc "Só a prova."
    - narrator "Ela desce no ponto seguinte."
-- narrator "No quadro branco tem a semana inteira em números. 611. 4.100. Uma tela vermelha, desenhada com carinho demais."
+- narrator "No quadro branco tem a semana inteira em números. 9.888. 611 [ch02_missing_name!t]. 4.100. Uma tela vermelha, desenhada com carinho demais."
 - narrator "A Yara põe mais um ponto: '340'. Me passa a caneta."
 - narrator "Escrevo embaixo: 'vistas pela Lia'. A linha sobe. A Yara não apaga."
 - narrator "A Yara põe o fone. A Lia leva a caneca vazia pra copa."
@@ -244,7 +246,7 @@
 
 **Cenário:** `player_bedroom_night`
 
-- narrator "Dez da noite. A Semana 2 acabou. Estou deitado, tentando pensar em nada, e o nada tem trezentas e quarenta contas."
+- narrator "Sábado, dez da noite. A Semana 2 acabou. Estou deitado, tentando pensar em nada, e o nada tem trezentas e quarenta contas."
 
 **NekoSlack:** `iris`
 
@@ -256,14 +258,14 @@
    - iris (chat) "Não há compra. Não há item. Não há uso."
 2. **"Zero? Mas elas ganharam o bônus."**
    - iris (chat) "Ganharam. Tenho os 340 recibos."
-3. **"São dez da noite, Íris."**
+3. **"É sábado à noite, Íris."**
    - iris (chat) "Sim. Ela também não conseguiu dormir."
    - narrator "'Ela' é a tabela. Eu acho."
 - iris (chat) "Ganharam gemas e não gastaram no jogo. Mesmo assim, as gemas não estão mais lá."
 - iris (chat) "Eu sei onde tudo fica guardado. Isso, não."
-- narrator "O 'digitando' acende. Apaga. Acende."
+- narrator "Três pontinhos. Somem. Voltam."
 - iris (chat) "Segunda-feira eu desço."
-- narrator "Leio três vezes. A Íris nunca desce. Tem gente que trabalha aqui há um ano e acha que ela é um programa."
+- narrator "A Íris nunca desce. Tem gente que trabalha aqui há um ano e acha que ela é um programa."
 - narrator "Apago a luz. Em algum lugar do prédio, um elevador ganhou um compromisso."
 
 **Sábado, 6h10:** se ele aceitou o convite da Lia nesta sexta, toca aqui o Bond Event Lia 2 (`bond-lia-2.md`).

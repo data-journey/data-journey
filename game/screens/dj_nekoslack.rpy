@@ -24,9 +24,10 @@ init -1 python:
 
     def dj_close_chat():
         global dj_chat_channel, dj_chat_messages
+        ## Primeiro esconde: ao sair, a tela pode se redesenhar e ainda precisa saber qual é o canal.
+        renpy.hide_screen("dj_chat")
         dj_chat_channel = ""
         dj_chat_messages = []
-        renpy.hide_screen("dj_chat")
 
     def dj_post_message(member_id, text):
         global dj_chat_messages

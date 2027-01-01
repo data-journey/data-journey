@@ -38,9 +38,9 @@ label yara_bond_2:
     yara "Seu carregador está ali."
 
     menu:
-        "Você ensaiou.":
+        "Você está ensaiando?":
             show yara neutral
-            yara "Testei."
+            yara "Testando."
             mc "Com uma cadeira."
             yara "Ela não interrompe."
         "Sentar na cadeira." (is_action=True):
@@ -53,14 +53,14 @@ label yara_bond_2:
             yara "Pode perguntar."
 
     show yara explaining
-    yara "Elogio é mudança em produção. Você sobe uma vez, e todo mundo usa. Eu testo antes."
+    yara "Elogio é mudança em produção. Você sobe uma vez, e todo mundo usa. Eu testo antes. Daquela vez não deu tempo. Estou testando as outras agora."
     mc "E as riscadas?"
     yara "A primeira parece carta de demissão. A segunda parece exame de sangue. A terceira..."
     "Ela lê a terceira."
     show yara neutral
     yara "A terceira foi pior em voz alta."
-    yara "Fiz três versões. Subi a menor. Menor quebra menos."
-    "Ela tampa a caneta. Destampa. É a primeira vez que vejo ela fazer uma coisa sem motivo."
+    yara "Subi a menor. Sem teste. Menor quebra menos."
+    "Ela tampa a caneta. Destampa. Tampa. Se fosse código, ela reprovava."
     show yara sad
     yara "Mas quebrou."
     mc "Quebrou o quê?"

@@ -371,6 +371,24 @@ A wide semicircle of black electrical tape stuck on a floor, seen in the same lo
 
 **Conferir:** perspectiva deitada, combinando com o chão da copa.
 
+## Edições da revisão (2027-01-01, Codex CLI)
+
+Cada edição partiu do arquivo do jogo como referência e pediu para manter traço, luz e enquadramento.
+
+| Arquivo | Pedido |
+| :-- | :-- |
+| `ch02_cg1.png` e `ch02_cg1_wave.png` | Caixa parda igual a `pizza_lid.png`, tampa limpa de pé entre os dois monitores. Uma versão com os braços no teclado e outra com um braço erguido |
+| `player_bedroom_night.png` | Relógio marcando meia-noite |
+| `corner_bakery_rain.png` | Chuva fina nas janelas, manhã cinza |
+| `pixelneko_break_room_day.png` | A mesma copa, com luz da manhã |
+| `projector.png` | Projetor de mesa antigo, lente acesa, sem marca |
+| `world_map_floor.png` | Mapa-múndi de papel dobrado, visto de cima, com grãos de café em 5 lugares |
+| `ch02_p59`, `p62`, `p63` | A ficha mãe sem o bolso de anotações |
+| `ch02_p61` | Calendário vazio |
+| `ch02_p4`, `p5`, `p8`, `p51`, `p52`, `p57` | Detalhes que contradiziam a explicação do quadro |
+
+O `118 → 458` não está nas imagens: o jogo escreve por cima (`DJ_LID_NOTE`, em `game/images/placeholders.rpy`).
+
 ## Antes de entregar
 
 - Conferir mãos, número de pessoas e letras falsas em telas, placas e papéis. Corrigir por edição local, sem gerar tudo de novo.

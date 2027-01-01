@@ -35,11 +35,14 @@ label ch02_ep4:
 
     ## CENA 1 — O mapa
     scene bg pixelneko_corridor with dissolve
-    "Terça, três da tarde. Tem um mapa-múndi de papel no chão do corredor, embaixo do pôster do jogo."
+    show world_map_floor at prop_center with dissolve
+    "Terça, três da tarde. Tem um mapa-múndi de papel no chão do corredor."
     "É meu. Quer dizer, é da sala de reunião. Eu peguei emprestado da parede."
-    "A Íris mandou dois arquivos. O que eu pedi, com o pessoal do ranking. E outro, 'para conferência', com o país de todas as contas do jogo."
+    "A Íris mandou dois arquivos. O que eu pedi, com o pessoal do ranking. E outro, 'para conferência', com o país de todas as contas que entraram na semana."
     mc "{i}(Ela disse pra contar antes. Ela disse fora de numeração. Eu vou contar.){/i}"
-    show lia excited at left with dissolve
+    hide world_map_floor
+    show lia excited at left
+    with dissolve
     lia "Trouxe os jogadores!"
     "É um pacote de café em grão. Meio quilo. Ela já está rasgando com os dentes."
     mc "A cafeteira sabe disso?"
@@ -73,7 +76,7 @@ label ch02_ep4:
     on_screen "Mexico: 5300"
     mc "Tudo normal. Os grandes são grandes. O próximo deve ser..."
     on_screen "Tuvalu: 4100"
-    "Leio de novo. Aproximo o rosto da tela, como se o problema fosse a distância."
+    "Aproximo o rosto da tela, como se o problema fosse a distância."
     mc "Onde fica Tuvalu?"
     show lia neutral
     "A Lia percorre o Pacífico com o nariz quase no papel. Para. Aponta um pontinho menor que a unha dela."
@@ -83,7 +86,7 @@ label ch02_ep4:
     show lia panic
     lia "São quarenta e um grãos! Num lugar que não cabe UM!"
     "Ela tenta. O primeiro grão cobre o país. O segundo cobre o mar em volta. No sexto ela desiste do chão e começa a empilhar."
-    "Uma torre de café no meio do Pacífico. Treme quando alguém respira. Ninguém respira."
+    "Uma torre de café no meio do Pacífico. Ninguém respira."
     mc "Lia. É a maior guilda da história."
     mc "Quase metade do país! Imagina o porteiro jogando. O prefeito. O prefeito tem uma SSR!"
     show lia excited
@@ -173,7 +176,7 @@ label ch02_ep4:
             lia "Esse aqui gosta."
         "Tá. Ninguém gosta de um jogo sem apertar nada.":
             yara "Não."
-            "Ela diz isso baixo. É o 'não' mais gentil que eu já ouvi dela."
+            "Ela diz isso baixo. E não corrige o resto."
         "E se eles jogam escondido?":
             yara "De quem?"
             "Olho pra ilha. São dez mil pessoas. Todo mundo ali é primo de alguém. Não tem onde esconder."
@@ -231,7 +234,7 @@ label ch02_ep4:
         "Pregar no vidro do corredor.":
             yara "Por quê?"
             mc "Pra ilha não achar que a culpa foi dela."
-            "Ela tira um rolo de fita do bolso e alinha o canto de cima. Não comenta."
+            "Ela tira um rolo de fita do bolso e alinha o canto de cima."
         "Dar para a Lia.":
             show lia excited
             lia "Sério?! Vou embrulhar meu sanduíche no Pacífico!"

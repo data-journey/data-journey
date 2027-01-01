@@ -14,7 +14,7 @@
 - narrator "O meu crachá ainda é o provisório. O contrato está na pasta. No bolso da camisa, uma caneta nova, comprada pra assinar coisas."
 - narrator "Ninguém me pediu pra assinar nada. Mas ela está aqui."
 - narrator "A caixinha de som pisca no meio da mesa. Do outro lado estão o Bento e a Dora, que cuida dos eventos."
-- bento "Bom dia, família! Cadê o meu relatório novo? O que se escreve sozinho!"
+- bento "Bom dia, família! Faltam seis semanas! Cadê o meu relatório novo? O que se escreve sozinho!"
 - yara (neutral) "Ele roda sozinho. A função se chama `[ch01_function_name]`."
 - narrator "Ela disse em voz alta. Sem piscar. Numa reunião. O nome que eu escolhi na quinta."
 - narrator "Arrumo a postura. A cadeira range por mim."
@@ -24,7 +24,7 @@
 - narrator "Linha dois, certa. A Lia me cutuca com o pé, por baixo da mesa."
 - tela `server_3: ValueError`
 - narrator "A parede inteira fica vermelha. São dois metros de vermelho."
-- narrator "O meu nome não aparece no erro. Procurei duas vezes."
+- narrator "O meu nome não aparece no erro. Procurei."
 
 ### RESPONDER
 
@@ -96,7 +96,7 @@
 - mc "Isso é outro erro. Este tem nome."
 - lia (explaining) "Esse é pior que bilhete em branco! Nessa ficha o campo `level` nem existe! Não tem nem a gaveta!"
 - mc "Quem entra no jogo sem ganhar um nível?"
-- narrator "Ela abre a boca. Fecha. Olha pra Yara."
+- narrator "Ela vai responder. Olha pra Yara."
 - yara (neutral) "Primeiro a gente vê quantas são. Depois pergunta quem."
 
 **→ Guia Mangá: `get_default`**
@@ -125,7 +125,7 @@
 
 ## Depois da chamada
 
-- narrator "A Yara fica. Enrola o cabo do projetor em oito, como quem guarda uma cobra."
+- narrator "A Yara fica. Enrola o cabo do projetor em oito, bem apertado."
 
 ### PERGUNTAR · Yara (saída: "Ajudar com o projetor")
 
@@ -139,7 +139,7 @@
   - yara (neutral) "Alguém anota. Rede sem contagem é tapete."
 - **"E se eu puser rede em tudo?"** (`net_everywhere`, só depois de aberta)
   - yara (neutral) "Aí você nunca mais descobre quem não sabe voar."
-  - narrator "Ela olha pro cabo, como se ele é que tivesse falado."
+  - narrator "Ela dá um nó no cabo e puxa."
 - **"Você ficou brava?"**
   - narrator "Ela dá mais uma volta no cabo. O cabo já tinha acabado."
   - yara (neutral) "Eu ficaria brava se tivesse saído verde."
@@ -216,13 +216,13 @@
 
 **Cenário:** `pixelneko_data_room`
 
-- narrator "Volto pra minha mesa. Encosto a caneta no monitor, à vista. Vai que atrai."
+- narrator "Volto pra minha mesa. Encosto a caneta no monitor, à vista."
 - dora (chat) "oi! amei o vermelho. preciso do ranking do evento até 16h47"
 - mc "Dezesseis e quarenta e sete. Quem marca hora quebrada?"
 - dora (chat) "mandei a lista! só falta pôr em ordem 💛"
 - narrator "Abro a lista. Tem gente com quarenta pontos em cima de gente com nove mil."
 - narrator "Não está por pontos. Não está por nome. Não está por nada."
-- mc "{i}(Parece a fila do banheiro da raid.){/i}"
+- mc "{i}(Em algum lugar desta lista tem alguém com quarenta pontos ligando pra mãe.){/i}"
 
 ### Tempo livre · Sala de servidores, com a Yara
 
@@ -236,7 +236,7 @@
 - mc "Quem escreve 'muitas'?"
 - yara (explaining) "Eu. Agora há pouco. Alguém ia escrever um dia."
 - tela `total: 0 skipped: 3`
-- narrator "Ela lê o resultado duas vezes."
+- narrator "Ela lê até o fim."
 - yara (smug) "Pulou as três. E contou."
 - mc "Isso foi um elogio?"
 - yara (neutral) "Foi um log."
@@ -244,7 +244,7 @@
 
 ### Tempo livre · Copa, com a Lia
 
-**Cenário:** `pixelneko_break_room`
+**Cenário:** `pixelneko_break_room_day`
 
 - narrator "A cafeteira está fazendo o barulho de sempre, de quem reclama e obedece."
 - lia (grin) "Fecha os olhos e estende a mão!"

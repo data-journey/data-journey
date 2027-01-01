@@ -10,6 +10,7 @@ init offset = -2
 define DJ_BGM_OFFICE = "audio/bgm/office_slice_of_life.ogg"
 define DJ_BGM_CHALLENGE = "audio/bgm/challenge_focus.ogg"
 define DJ_BGM_NIGHT = "audio/bgm/quiet_night.ogg"
+define DJ_BGM_INCIDENT = "audio/bgm/friday_incident.ogg"
 define DJ_BGM_FADE_SECONDS = 1.0
 
 define DJ_SFX_CLICK = "audio/sfx/click.ogg"

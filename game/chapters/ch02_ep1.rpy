@@ -21,6 +21,11 @@ define ch02_ep1_places = (
     FreeTimePlace(_("Copa"), "lia", "ch02_ep1_break_room"),
 )
 
+## O nome que ele deu às 611 (`ch02_missing_name`): 2.5 e 2.9 repetem
+define CH02_MISSING_INCOMPLETE = _("incompletas")
+define CH02_MISSING_SHY = _("tímidas")
+define CH02_MISSING_NO_LEVEL = _("sem nível")
+
 ## Batidas do log de tempo do playtest
 define CH02_EP1_BEAT_RED = "2.1 Tela vermelha e desafio A"
 define CH02_EP1_BEAT_MISSING = "2.1 As 611 e desafio B"
@@ -34,6 +39,7 @@ label ch02_ep1:
 
     ## CENA 1 — Linha três
     scene bg pixelneko_meeting_room with dissolve
+    show projector at projector_on_table
     "Segunda, nove horas. O projetor ronca em cima da mesa e cheira a poeira quente."
     "O meu crachá ainda é o provisório. O contrato está na pasta. No bolso da camisa, uma caneta nova, comprada pra assinar coisas."
     "Ninguém me pediu pra assinar nada. Mas ela está aqui."
@@ -41,7 +47,7 @@ label ch02_ep1:
     show lia neutral at right
     with dissolve
     "A caixinha de som pisca no meio da mesa. Do outro lado estão o Bento e a Dora, que cuida dos eventos."
-    bento "Bom dia, família! Cadê o meu relatório novo? O que se escreve sozinho!"
+    bento "Bom dia, família! Faltam seis semanas! Cadê o meu relatório novo? O que se escreve sozinho!"
     yara "Ele roda sozinho. A função se chama `[ch01_function_name]`."
     "Ela disse em voz alta. Sem piscar. Numa reunião. O nome que eu escolhi na quinta."
     "Arrumo a postura. A cadeira range por mim."
@@ -52,7 +58,7 @@ label ch02_ep1:
     show lia panic at right, hop
     on_screen "server_3: ValueError"
     "A parede inteira fica vermelha. São dois metros de vermelho."
-    "O meu nome não aparece no erro. Procurei duas vezes."
+    "O meu nome não aparece no erro. Procurei."
 
     menu:
         "A função é minha. O erro também.":
@@ -130,7 +136,7 @@ label ch02_ep1:
     show lia explaining
     lia "Esse é pior que bilhete em branco! Nessa ficha o campo `level` nem existe! Não tem nem a gaveta!"
     mc "Quem entra no jogo sem ganhar um nível?"
-    "Ela abre a boca. Fecha. Olha pra Yara."
+    "Ela vai responder. Olha pra Yara."
     show yara neutral
     yara "Primeiro a gente vê quantas são. Depois pergunta quem."
 
@@ -145,14 +151,17 @@ label ch02_ep1:
 
     menu:
         "Incompletas.":
+            $ ch02_missing_name = CH02_MISSING_INCOMPLETE
             "Ela escreve. `611 incompletas`. Letra pequena, no canto."
             yara "Serve. Diz o que falta e não inventa motivo."
         "Tímidas.":
+            $ ch02_missing_name = CH02_MISSING_SHY
             show yara smug
             "Ela escreve. `611 \"tímidas\"`. As aspas são maiores que a palavra."
             show lia grin
             lia "Oi, tímidas! Aqui ninguém morde! Só a função!"
         "Sem nível.":
+            $ ch02_missing_name = CH02_MISSING_NO_LEVEL
             "Ela escreve. `611 sem nível`. Letra pequena, no canto."
             show lia neutral
             lia "Parece nome de time que perde e é feliz."
@@ -166,7 +175,7 @@ label ch02_ep1:
     hide lia
     show yara neutral at left
     with dissolve
-    "A Yara fica. Enrola o cabo do projetor em oito, como quem guarda uma cobra."
+    "A Yara fica. Enrola o cabo do projetor em oito, bem apertado."
     call dj_ask_questions("ch02_ep1_yara_wheel", "Ajudar com o projetor") from after_ch02_ep1_yara_wheel
 
     "Seguro o projetor enquanto ela fecha a tampa. Ele ainda está quente."
@@ -232,7 +241,7 @@ label ch02_ep1:
 
     ## GANCHO
     scene bg pixelneko_data_room with dissolve
-    "Volto pra minha mesa. Encosto a caneta no monitor, à vista. Vai que atrai."
+    "Volto pra minha mesa. Encosto a caneta no monitor, à vista."
     $ dj_open_chat("general")
     chat_dora "oi! amei o vermelho. preciso do ranking do evento até 16h47"
     mc "Dezesseis e quarenta e sete. Quem marca hora quebrada?"
@@ -240,7 +249,7 @@ label ch02_ep1:
     $ dj_close_chat()
     "Abro a lista. Tem gente com quarenta pontos em cima de gente com nove mil."
     "Não está por pontos. Não está por nome. Não está por nada."
-    mc "{i}(Parece a fila do banheiro da raid.){/i}"
+    mc "{i}(Em algum lugar desta lista tem alguém com quarenta pontos ligando pra mãe.){/i}"
 
     $ dj_playtest.finish_chapter()
     call dj_play_bond_event from after_ch02_ep1_bond
@@ -258,7 +267,7 @@ label ch02_ep1_servers:
     show yara explaining
     yara "Eu. Agora há pouco. Alguém ia escrever um dia."
     on_screen "total: 0 skipped: 3"
-    "Ela lê o resultado duas vezes."
+    "Ela lê até o fim."
     show yara smug
     yara "Pulou as três. E contou."
     mc "Isso foi um elogio?"
@@ -268,7 +277,7 @@ label ch02_ep1_servers:
     return
 
 label ch02_ep1_break_room:
-    scene bg pixelneko_break_room with dissolve
+    scene bg pixelneko_break_room_day with dissolve
     show lia grin at left with dissolve
     "A cafeteira está fazendo o barulho de sempre, de quem reclama e obedece."
     lia "Fecha os olhos e estende a mão!"
@@ -305,7 +314,7 @@ label ch02_ep1_q_hide_error:
 label ch02_ep1_q_net_everywhere:
     show yara neutral
     yara "Aí você nunca mais descobre quem não sabe voar."
-    "Ela olha pro cabo, como se ele é que tivesse falado."
+    "Ela dá um nó no cabo e puxa."
     return
 
 label ch02_ep1_q_angry:

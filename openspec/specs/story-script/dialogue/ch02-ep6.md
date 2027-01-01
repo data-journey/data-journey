@@ -11,9 +11,9 @@
 
 **Cenário:** `pixelneko_data_room`
 
-- narrator "Quarta, três da tarde. Volto do banheiro e tem uma pasta parda na minha mesa."
+- narrator "Quarta, três da tarde. O elevador apita e abre. Vazio. No chão, bem no meio, uma pasta parda com o meu nome."
 - narrator "Dentro, um recibo impresso. 'Entregue: 1 arquivo digital. Assine.'"
-- narrator "Olho em volta. Ninguém. Só o elevador, fechando a porta bem devagar, como quem não quer ser notado."
+- narrator "Olho em volta. Ninguém. A porta do elevador fecha bem devagar."
 - mc "{i}(Finalmente. Um uso pra caneta.){/i}"
 - lia (neutral) "Quem trouxe?"
 - mc "Ninguém."
@@ -40,7 +40,7 @@
 2. **"É erro meu. Conserto em dez minutos."**
    - dora (chat) "obrigada! 15h38 então"
    - yara "São 15h31."
-   - mc "Eu falei dez do jeito que jogo promete fim de manutenção: com fé."
+   - mc "Eu falei dez do jeito que jogo promete fim de manutenção."
 3. **"É o resto do nome de um rei."**
    - dora (chat) "que rei"
    - narrator "Eu explico a vírgula. Ela demora pra responder."
@@ -80,7 +80,7 @@
 - narrator "Mil, trezentas e setenta e sete. Olho pro número da Íris. Olho pro do servidor. Um deles está mentindo, e o do servidor tem menos bula."
 - narrator "Abro a conversa com ela. Digito. Apago. Digito a pior frase possível."
 - narrator "'Acho que o seu arquivo está errado.' Enviado."
-- narrator "O 'digitando' acende e não apaga. Passa um minuto inteiro. É uma tela de carregamento, só que com consequência."
+- narrator "Três pontinhos acendem e não apagam. Passa um minuto inteiro."
 - lia (panic) "O que você escreveu pra ela?!"
 - mc "Que o arquivo dela está errado. Mas eu pus um 'acho'."
 - lia (neutral) "O 'acho' é o lacinho no tijolo."
@@ -89,7 +89,7 @@
 - mc "A Íris."
 - yara "Mil, trezentas e setenta e sete."
 - mc "O servidor."
-- lia (grin) "Uuuh pro servidor! Eu torço pra quem numera!"
+- lia (grin) "Vaia pro servidor! Eu sou torcida organizada da Íris!"
 - yara "Sem torcida."
 - yara "Você perguntou a mesma coisa pros dois?"
 - narrator "Abro a boca pra responder. Não tem nada lá dentro. Fecho."
@@ -100,7 +100,7 @@
 
 - **"CSV ou JSON: qual é o certo?"** (abre `why_text`)
   - yara (explaining) "CSV é corredor: uma linha atrás da outra, tudo no mesmo piso. JSON é prédio: tem andar, sala e gaveta dentro da sala."
-  - mc "E qual eu escolho, como arma no começo do jogo?"
+  - mc "E qual eu escolho?"
   - yara (neutral) "Você recebe. Só não entra no prédio achando que é corredor."
 - **"E por que os dois chegam como texto?"** (`why_text`, só depois de aberta)
   - yara (explaining) "Texto passa em qualquer porta. Do outro lado, alguém monta de novo."
@@ -110,10 +110,6 @@
   - yara (neutral) "Nós não brigamos. Trocamos documentos."
   - mc "Quem ganhou?"
   - yara "Ela arquivou os dois lados. E elogiou a minha margem."
-- **"As duas podem estar certas?"**
-  - yara (neutral) "Que horas são? Que dia é hoje?"
-  - mc "São... duas perguntas."
-  - yara (smug) "E alguma das respostas está errada?"
 - **"O que faz esse `with open` no começo?"**
   - yara (explaining) "Abre o arquivo e fecha quando o bloco acaba. Mesmo se der erro no meio."
   - mc "E se eu abrir sem o `with`?"
@@ -122,9 +118,9 @@
   - narrator "Lá do bebedouro, com a boca cheia d'água, vem uma resposta."
   - lia "Agora!"
   - yara (neutral) "Espera ela terminar."
-  - narrator "O 'digitando' pisca, como se tivesse escutado."
+  - narrator "Os três pontinhos continuam."
 
-- narrator "O 'digitando' apaga."
+- narrator "Os três pontinhos apagam."
 
 **NekoSlack:** `iris`
 
@@ -135,7 +131,7 @@
 - iris (chat) "Quinto. O senhor perguntou: 'quem é novo?'. Está no seu pedido, com a pontuação antiga."
 - iris (chat) "Sexto. Ninguém perguntou quem voltou."
 - iris (chat) "Sétimo. Ela sabe quem chegou. O senhor quer saber quem ficou. Seja gentil com ela."
-- narrator "Leio o sétimo duas vezes. 'Ela' é a tabela."
+- narrator "'Ela' é a tabela."
 - narrator "Quem chegou: 4.812. Quem ficou: 1.377. Os dois números olham pra mim. Nenhum dos dois pisca."
 - yara "As duas estão certas."
 - narrator "E a diferença entre as duas é gente que veio uma vez só. Três mil, quatrocentas e trinta e cinco."
@@ -204,7 +200,7 @@
 ### RESPONDER
 
 1. **"Ajudar a Yara com o quadro."**
-   - narrator "Ela escreve 'QUEM CHEGOU'. Me passa a caneta. Eu escrevo 'QUEM FICOU' do lado, e a linha sobe como se tivesse pressa."
+   - narrator "Ela escreve 'QUEM CHEGOU'. Me passa a caneta. Eu escrevo 'QUEM FICOU' do lado, e a linha sobe."
    - narrator "Ela olha pra inclinação. Olha pra mim. Não apaga."
    - yara (smug) "Está torto."
    - mc "Quer que eu refaça?"
@@ -246,11 +242,11 @@
    - iris (chat) "Décimo. Eu escolhi o tamanho pensando no senhor."
 2. **"Obrigado, Íris. Boa noite."**
    - iris (chat) "Nono. O expediente terminou às dezoito horas."
-   - narrator "São nove e meia. Nenhum dos dois comenta."
+   - narrator "São nove e meia."
    - iris (chat) "Décimo. Boa noite."
 3. **"E o recibo da minha desculpa?"**
    - iris (chat) "Nono. Justo."
-   - narrator "De manhã vai ter um papel na minha mesa: 'Recebi: 1 desculpa. Estado: boa.'"
+   - narrator "De manhã vai ter um papel no chão do elevador: 'Recebi: 1 desculpa. Estado: boa.'"
    - narrator "Não vai ter lugar pra eu assinar. Eu tenho uma caneta. Vou assinar."
-- narrator "Apago a luz. Duas fontes certas, um relatório errado."
-- narrator "E um script velho de que a Lia, que fala de tudo, não quis falar."
+- narrator "Apago a luz. A tela acende de novo. É a Lia, no canal de memes: uma foto de biscoito, sem legenda."
+- narrator "A Lia nunca manda nada sem legenda."

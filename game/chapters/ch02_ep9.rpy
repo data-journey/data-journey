@@ -38,20 +38,20 @@ define CH02_EP9_BEAT_HOOK = "2.9 Tampa, tempo livre e gancho"
 label ch02_ep9:
     call dj_run_episode_opening("ch02_ep9") from after_ch02_ep9
     $ dj_playtest.start_chapter(CH02_EP9_BEAT_REFUSE)
-    $ dj_play_bgm(DJ_BGM_OFFICE)
+    $ dj_play_bgm(DJ_BGM_INCIDENT)
 
     ## CENA 1 — Um número bonito
     scene bg pixelneko_data_room with dissolve
     "Sexta, cinco da tarde. Toda sexta, às cinco, este andar prende a respiração. Hoje ele tem motivo."
     "Trezentas e quarenta contas a mais. Procurei o erro o dia inteiro. Encontrei dois meus, um da Lia e nenhum que some 340."
     $ dj_open_chat("general")
-    chat_bento "HOJE TEM RELATÓRIO DA VIRADA!!! 🚀 eu já contei pra todo mundo!!!"
+    chat_bento "HOJE TEM RELATÓRIO DA VIRADA!!! 🚀 faltam CINCO semanas!!! eu já contei pra todo mundo!!!"
     chat_dora "preciso de um *uau* às 17h31. pode ser um uau pequeno"
     $ dj_close_chat()
     show yara neutral at left
     show lia sad at right
     with dissolve
-    "A tampa da pizza está encostada na lixeira, de pé. Ninguém teve coragem de empurrar."
+    "A tampa da pizza continua de pé, entre o monitor da Lia e o meu. Ninguém teve coragem de jogar fora."
     mc "Dá pra publicar. O total sai bonito. Ninguém ia reparar na diferença."
     "A Yara não diz nada. Gira a cadeira um pouco. Só um pouco."
     mc "...Eu ia."
@@ -71,7 +71,7 @@ label ch02_ep9:
     on_screen "ValueError: totals differ"
     "Vermelha. Inteira. De propósito."
     "Na segunda, uma tela dessa cor, com dois metros, quase me matou. Hoje fui eu que escrevi o recado."
-    yara "Pediram um número bonito. O script disse não. Gostei dele."
+    yara "Recusou um número errado no primeiro dia. Contrata ele."
     "Ela puxa a cadeira pra perto. Do script, eu acho."
     show yara neutral
     yara "Desta vez foi você que mandou parar. Tem três minutos de perguntas."
@@ -115,7 +115,7 @@ label ch02_ep9:
         "Antes me conta o que você viu.":
             lia "O número pulou. Entre um aceno e outro."
             yara "Que número?"
-            "A Lia abre a boca. Olha pra lixeira."
+            "A Lia olha pra tampa."
         "Empurrar um biscoito até ela." (is_action=True):
             "O biscoito atravessa a mesa e passa bem na frente da Yara. Ela deixa passar."
             lia "...É de chocolate."
@@ -124,7 +124,7 @@ label ch02_ep9:
     "Ela abre o arquivo. Acha a linha que conta. Seleciona. O dedo fica em cima da tecla."
     "Não desce."
     $ dj_silence_bgm()
-    "Ela levanta. Vai até a lixeira. Volta com a tampa."
+    "Ela solta o mouse. Estica o braço. Pega a tampa."
     show pizza_lid_marked at prop_center with dissolve
     lia "Quatrocentas e cinquenta e oito menos cento e dezoito."
     mc "Trezentas e quarenta."
@@ -137,7 +137,7 @@ label ch02_ep9:
     yara "Repete."
     lia "...E se a gente comparar o segundo? O segundo em que cada uma nasceu."
     "Ninguém fala. A Yara já está abrindo os dados."
-    yara "Você tem tudo o que precisa. Abrir, separar, contar. Nada novo."
+    yara "Abrir, separar, contar. Você já fez os três. Nunca no mesmo dia."
 
     call dj_run_challenge("ch02_same_second") from after_ch02_same_second
 
@@ -153,23 +153,27 @@ label ch02_ep9:
     "Uma linha. Trezentas e quarenta contas. Um segundo."
     mc "Gente não faz isso."
     "Ninguém combina de criar conta às 3h07 e sete segundos. Nem casal. Nem gêmeo."
+    $ dj_play_bgm(DJ_BGM_INCIDENT)
     yara "Outras madrugadas?"
-    "Rolo. Segunda, um montinho. Quarta, outro. Sempre de madrugada, sempre no mesmo segundo. Sempre alguém que nunca voltou."
+    "Rolo. Segunda, um montinho. Quarta, outro. Sempre de madrugada, sempre no mesmo segundo."
+    yara "Era a pergunta de quarta. Alguma voltou?"
+    "Cruzo com o registro do servidor. Nenhuma voltou."
     show yara explaining
     yara "O bônus caiu no mesmo segundo."
     show lia explaining
     lia "O serviço de boas-vindas é rápido, ué! Esse nunca deu um erro!"
     "Elas ganham as gemas e ficam paradas. Não entram na missão um. Não abrem o mapa."
-    mc "Nenhum primeiro dia de jogo. Foi por aí que elas passaram pelo corte."
+    mc "O corte olha o primeiro dia de jogo. Elas nunca jogaram. Passaram direto."
     "Eu já vi isso."
     mc "Em arena. O adversário que nasce do seu lado, pega o prêmio e anda contra a parede."
     mc "São bots."
-    "A palavra fica no meio da mesa. Trezentas e quarenta. Sem rosto."
+    "A palavra fica no meio da mesa, do lado da tampa. Ninguém quer encostar nela."
     "A Yara para de digitar. Tira os olhos do monitor. Os dois, ao mesmo tempo."
-    yara "De quem foi a ideia?"
+    $ dj_silence_bgm()
+    yara "Quem assina isto no relatório?"
 
     menu:
-        "Da Lia.":
+        "A Lia.":
             $ ch02_credit = CH02_CREDIT_LIA
             "E mais nada. Fecho a boca enquanto está certo."
             show lia panic
@@ -249,11 +253,11 @@ label ch02_ep9:
             show lia neutral
             lia "...Parece que ela tá espiando."
         "Eu. Levo pra casa e trago na segunda.":
-            "Mais tarde, no ônibus, vou com ela no colo, como quem escolta item de missão. Uma senhora pergunta se sobrou pizza."
+            "Mais tarde, no ônibus, vou com ela no colo. Uma senhora pergunta se sobrou pizza."
             mc "Só a prova."
             "Ela desce no ponto seguinte."
 
-    "No quadro branco tem a semana inteira em números. 611. 4.100. Uma tela vermelha, desenhada com carinho demais."
+    "No quadro branco tem a semana inteira em números. 9.888. 611 [ch02_missing_name!t]. 4.100. Uma tela vermelha, desenhada com carinho demais."
     "A Yara põe mais um ponto: '340'. Me passa a caneta."
     "Escrevo embaixo: 'vistas pela Lia'. A linha sobe. A Yara não apaga."
     "A Yara põe o fone. A Lia leva a caneca vazia pra copa."
@@ -262,14 +266,13 @@ label ch02_ep9:
     ## TEMPO LIVRE
     call dj_spend_free_time(_("Sexta, seis da tarde"), "ch02_ep9_places") from after_ch02_ep9_free_time
 
-    ## Antes do gancho: a noite acontece antes de ele voltar pra casa. Lia 2 é às 6h10 da manhã: fica pro sábado
-    if dj_bond_tonight != "lia_bond_2":
-        call dj_play_bond_event from after_ch02_ep9_bond
+    ## Antes do gancho: o convite é para hoje à noite ou, em Lia 2, para sábado às 6h10. A Íris escreve às 22h de sábado
+    call dj_play_bond_event from after_ch02_ep9_bond
 
     ## GANCHO
     scene bg player_bedroom_night with dissolve
     $ dj_play_bgm(DJ_BGM_NIGHT)
-    "Dez da noite. A Semana 2 acabou. Estou deitado, tentando pensar em nada, e o nada tem trezentas e quarenta contas."
+    "Sábado, dez da noite. A Semana 2 acabou. Estou deitado, tentando pensar em nada, e o nada tem trezentas e quarenta contas."
     $ dj_open_chat("iris")
     chat_iris "O saldo das 340 é zero."
 
@@ -278,21 +281,18 @@ label ch02_ep9:
             chat_iris "Não há compra. Não há item. Não há uso."
         "Zero? Mas elas ganharam o bônus.":
             chat_iris "Ganharam. Tenho os 340 recibos."
-        "São dez da noite, Íris.":
+        "É sábado à noite, Íris.":
             chat_iris "Sim. Ela também não conseguiu dormir."
             "'Ela' é a tabela. Eu acho."
 
     $ dj_silence_bgm()
     chat_iris "Ganharam gemas e não gastaram no jogo. Mesmo assim, as gemas não estão mais lá."
     chat_iris "Eu sei onde tudo fica guardado. Isso, não."
-    "O 'digitando' acende. Apaga. Acende."
+    "Três pontinhos. Somem. Voltam."
     chat_iris "Segunda-feira eu desço."
     $ dj_close_chat()
-    "Leio três vezes. A Íris nunca desce. Tem gente que trabalha aqui há um ano e acha que ela é um programa."
+    "A Íris nunca desce. Tem gente que trabalha aqui há um ano e acha que ela é um programa."
     "Apago a luz. Em algum lugar do prédio, um elevador ganhou um compromisso."
-
-    ## SÁBADO, 6h10 — só Lia 2 ainda pode estar esperando aqui
-    call dj_play_bond_event from after_ch02_ep9_bond_morning
 
     $ dj_playtest.finish_chapter()
     jump expression dj_next_episode_label("ch03_ep1")
@@ -315,7 +315,9 @@ label ch02_ep9_break_room:
     return
 
 label ch02_ep9_lobby:
-    scene bg pixelneko_lobby_night with dissolve
+    scene bg pixelneko_lobby_night
+    show lobby_player_line at lobby_screen_line
+    with dissolve
     show yara neutral at left with dissolve
     "A Yara está parada diante do telão. A linha dos jogadores atravessa a tela, lisa. Não sobe. Não desce."
     mc "Tá bonita."
@@ -377,7 +379,7 @@ label ch02_ep9_q_the_second:
 label ch02_ep9_q_per_second:
     show lia explaining
     lia "Igual aos grãos! Só que é um montinho por segundo, em vez de um por país!"
-    "Olho pro meu sapato. Ainda tem um pedacinho de Tuvalu na sola."
+    "Ponho a mão no bolso. Ainda tem um grão. Acho que é do Brasil."
     return
 
 label ch02_ep9_q_say_again:
@@ -391,7 +393,7 @@ label ch02_ep9_q_say_again:
 label ch02_ep9_q_bot_gains:
     show lia neutral
     lia "O bônus de boas-vindas. Umas geminhas."
-    mc "E depois? Nem o primeiro monstro ele enfrenta?"
+    mc "E depois?"
     lia "Some. Quem é que vai numa festa, pega um brigadeiro e vai embora?"
     "Da mesa dela, sem virar a cabeça, a Yara responde."
     yara "Não sei. Anota essa pergunta."

@@ -20,7 +20,7 @@ COLLECT_IDS = ChallengeLines(
     title=line(pt_br="Só os ids, por favor", en="Just the ids, Please", ja="idだけ、お願いします"),
     prompt=line(
         pt_br=(
-            "A Íris só quer os ids. Hoje, `ids` leva as fichas inteiras, com pontos e tudo.\n"
+            "A Íris só quer os ids. Do jeito que está, `ids` leva as fichas inteiras, com pontos e tudo.\n"
             'Linha 5: monte uma lista com o `player["id"]` de cada `player` em `players`, numa linha só.\n'
             "Clique em TESTAR: sai um id por ficha, na mesma ordem."
         ),
