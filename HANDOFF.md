@@ -25,8 +25,8 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - **Bond Events:** os de Rank 1 da Lia (convite a partir do 1.4) e da Yara (a partir do 1.9) estão no jogo.
 - **Revisão de 2026-12-28:** `python-senior-reviewer` e `game-process-auditor` passaram por 1.1 a 1.6. Corrigido: código lento que congelava o jogo por até 4 s, 8 diagnósticos que acusavam o erro errado, Rank S por descer a lista de blocos (limite de 3 para 2 e posições variadas), relógio do 1.1, 4 falhas de continuidade, licença dos glossários e classes de save sem teste.
 - **Testes:** todos passando, lint do Ren'Py limpo, cada episódio jogado por piloto automático. Não testado: teclado de verdade e o tempo de cada episódio com uma pessoa lendo.
-- **Provisório:** cenários/painéis do Cap. 1, as 7 edições `yara_nophones_*` (Cap. 6.6+) e o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
-- **Sprites (2026-12-30):** todas as 5 imagens-mestre prontas em `tools/masters/` (`yara`, `lia`, `dalva`, `iris`, `maya`) e **31/38 sprites no jogo**: Yara com fone (7/7), Lia (7/7), Dalva (4/4), Íris (6/6), Maya (6/6) e `visitor_back` (1/1). Todos os 38 caminhos já declarados em `game/images/placeholders.rpy`. Faltam apenas as **7 edições da Yara sem fone** (`yara_nophones_*`, Cap. 6.6+, pausadas por cota de imagem).
+- **Provisório:** o EN/JA das cenas (só desafios, guia e telas estão nos 3 idiomas).
+- **Sprites (2026-12-30):** todas as 5 imagens-mestre prontas em `tools/masters/` (`yara`, `lia`, `dalva`, `iris`, `maya`) e **38/38 sprites no jogo**: Yara com fone (7/7), Yara sem fone (7/7, 2027-01-01, feitos com o Codex CLI), Lia (7/7), Dalva (4/4), Íris (6/6), Maya (6/6) e `visitor_back` (1/1). Todos os 38 caminhos já declarados em `game/images/placeholders.rpy`.
 - **Mapa 8-bit (2026-12-31):** andável no jogo, com rua, casa, padaria e estúdio. Aprovado pelo criador.
 - **Arte do Cap. 1 (`art/prompts-cap1.md`, 2026-12-31):** completa: 9/9 cenários, 2/2 ilustrações, 8/8 avatares do chat e 14/14 folhas do Guia Mangá (56 quadros).
 
@@ -36,10 +36,11 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - [ ] Jogar 1.1 a 1.9 pelo menu "Protótipos", marcar o tempo e aprovar
 - [ ] Ler o texto dos Bond Events: `bond-lia-1.md` e `bond-yara-1.md`, em `openspec/specs/story-script/dialogue/`
 - [x] Gerar as imagens do Cap. 1 com `art/prompts-cap1.md`
-- [ ] Gerar as folhas do Guia Mangá dos Caps. 2 a 7 (`art/prompts-cap2.md` a `art/prompts-cap7.md`); cenários, ilustrações e finais (`art/prompts-finais.md`) só depois das falas
+- [x] Gerar as folhas do Guia Mangá dos Caps. 2 a 7: 73 folhas conferidas em `art/raw/manga_panels/` (2027-01-01). Cada folha é cortada em 4 e entra no jogo com o seu episódio
+- [ ] Gerar cenários, ilustrações e finais (`art/prompts-finais.md`) só depois das falas
 - [ ] Testar já o Cap. 0 e o desafio 1.1 A com 2 iniciantes (decidido em 2026-12-29), depois o Cap. 0 com 5
 - [ ] Confirmar P4 (a Lia conduz a Semana 1), G1b, G5b e G5c
-- [ ] Aprovar as imagens-mestre e expressões geradas de Dalva (`dalva_master.jpg`), Íris (`iris_master.jpg`) e Maya (`maya_master.jpg`), e gerar as 7 edições `yara_nophones_*` (Cap. 6.6+) + cenários quando a cota de imagem zerar
+- [ ] Aprovar as imagens-mestre e expressões geradas de Dalva (`dalva_master.jpg`), Íris (`iris_master.jpg`) e Maya (`maya_master.jpg`)
 
 ## Perguntas abertas para o criador
 Nenhuma. Decididas em 2026-12-29 (P6 a P8 em `plan-python-chapters/tasks.md`): roteiro do Cap. 1 com 1 arquivo por episódio, 5 a 7 escolhas de fala por episódio, teste já com 2 iniciantes.

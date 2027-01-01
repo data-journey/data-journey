@@ -40,23 +40,25 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | try / except | 2.1 | `ch02_p1_try_except.png` a `ch02_p4_try_except.png` | Falta |
-| 2 | .get | 2.1 | `ch02_p5_none_get.png` a `ch02_p8_none_get.png` | Falta |
-| 3 | Ordenar | 2.2 | `ch02_p9_sort.png` a `ch02_p12_sort.png` | Falta |
-| 4 | lambda | 2.2 | `ch02_p13_lambda.png` a `ch02_p16_lambda.png` | Falta |
-| 5 | Comprehension | 2.3 | `ch02_p17_comprehension.png` a `ch02_p20_comprehension.png` | Falta |
-| 6 | set | 2.3 | `ch02_p21_set.png` a `ch02_p24_set.png` | Falta |
-| 7 | Contar por grupo | 2.4 | `ch02_p25_count_group.png` a `ch02_p28_count_group.png` | Falta |
-| 8 | Cruzar por id | 2.4 | `ch02_p29_match_by_id.png` a `ch02_p32_match_by_id.png` | Falta |
-| 9 | Módulo e import | 2.5 | `ch02_p33_import.png` a `ch02_p36_import.png` | Falta |
-| 10 | Datas | 2.5 | `ch02_p37_dates.png` a `ch02_p40_dates.png` | Falta |
-| 11 | CSV | 2.6 | `ch02_p41_csv.png` a `ch02_p44_csv.png` | Falta |
-| 12 | JSON | 2.6 | `ch02_p45_json.png` a `ch02_p48_json.png` | Falta |
-| 13 | Classe | 2.7 | `ch02_p49_class.png` a `ch02_p52_class.png` | Falta |
-| 14 | Método | 2.7 | `ch02_p53_method.png` a `ch02_p56_method.png` | Falta |
-| 15 | Herança | 2.8 | `ch02_p57_inheritance.png` a `ch02_p60_inheritance.png` | Falta |
-| 16 | super() | 2.8 | `ch02_p61_super.png` a `ch02_p64_super.png` | Falta |
-| 17 | raise | 2.9 | `ch02_p65_raise.png` a `ch02_p68_raise.png` | Falta |
+| 1 | try / except | 2.1 | `ch02_p1_try_except.png` a `ch02_p4_try_except.png` | **Folha pronta** |
+| 2 | .get | 2.1 | `ch02_p5_none_get.png` a `ch02_p8_none_get.png` | **Folha pronta** |
+| 3 | Ordenar | 2.2 | `ch02_p9_sort.png` a `ch02_p12_sort.png` | **Folha pronta** |
+| 4 | lambda | 2.2 | `ch02_p13_lambda.png` a `ch02_p16_lambda.png` | **Folha pronta** |
+| 5 | Comprehension | 2.3 | `ch02_p17_comprehension.png` a `ch02_p20_comprehension.png` | **Folha pronta** |
+| 6 | set | 2.3 | `ch02_p21_set.png` a `ch02_p24_set.png` | **Folha pronta** |
+| 7 | Contar por grupo | 2.4 | `ch02_p25_count_group.png` a `ch02_p28_count_group.png` | **Folha pronta** |
+| 8 | Cruzar por id | 2.4 | `ch02_p29_match_by_id.png` a `ch02_p32_match_by_id.png` | **Folha pronta** |
+| 9 | Módulo e import | 2.5 | `ch02_p33_import.png` a `ch02_p36_import.png` | **Folha pronta** |
+| 10 | Datas | 2.5 | `ch02_p37_dates.png` a `ch02_p40_dates.png` | **Folha pronta** |
+| 11 | CSV | 2.6 | `ch02_p41_csv.png` a `ch02_p44_csv.png` | **Folha pronta** |
+| 12 | JSON | 2.6 | `ch02_p45_json.png` a `ch02_p48_json.png` | **Folha pronta** |
+| 13 | Classe | 2.7 | `ch02_p49_class.png` a `ch02_p52_class.png` | **Folha pronta** |
+| 14 | Método | 2.7 | `ch02_p53_method.png` a `ch02_p56_method.png` | **Folha pronta** |
+| 15 | Herança | 2.8 | `ch02_p57_inheritance.png` a `ch02_p60_inheritance.png` | **Folha pronta** |
+| 16 | super() | 2.8 | `ch02_p61_super.png` a `ch02_p64_super.png` | **Folha pronta** |
+| 17 | raise | 2.9 | `ch02_p65_raise.png` a `ch02_p68_raise.png` | **Folha pronta** |
+
+**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 

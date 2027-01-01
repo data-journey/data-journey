@@ -41,15 +41,17 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | GET e status | 5.1 | `ch05_p1_get_status.png` a `ch05_p4_get_status.png` | Falta |
-| 2 | Parâmetros | 5.1 | `ch05_p5_params.png` a `ch05_p8_params.png` | Falta |
-| 3 | JSON aninhado | 5.2 | `ch05_p9_nested_json.png` a `ch05_p12_nested_json.png` | Falta |
-| 4 | Token e 401 | 5.2 | `ch05_p13_token.png` a `ch05_p16_token.png` | Falta |
-| 5 | 4xx x 5xx | 5.3 | `ch05_p17_error_families.png` a `ch05_p20_error_families.png` | Falta |
-| 6 | while | 5.3 | `ch05_p21_while.png` a `ch05_p24_while.png` | Falta |
-| 7 | Paginação | 5.4 | `ch05_p25_pagination.png` a `ch05_p28_pagination.png` | Falta |
-| 8 | 429 com espera | 5.4 | `ch05_p29_rate_limit.png` a `ch05_p32_rate_limit.png` | Falta |
-| 9 | Código único do pedido | 5.5 | `ch05_p33_post_key.png` a `ch05_p36_post_key.png` | Falta |
+| 1 | GET e status | 5.1 | `ch05_p1_get_status.png` a `ch05_p4_get_status.png` | **Folha pronta** |
+| 2 | Parâmetros | 5.1 | `ch05_p5_params.png` a `ch05_p8_params.png` | **Folha pronta** |
+| 3 | JSON aninhado | 5.2 | `ch05_p9_nested_json.png` a `ch05_p12_nested_json.png` | **Folha pronta** |
+| 4 | Token e 401 | 5.2 | `ch05_p13_token.png` a `ch05_p16_token.png` | **Folha pronta** |
+| 5 | 4xx x 5xx | 5.3 | `ch05_p17_error_families.png` a `ch05_p20_error_families.png` | **Folha pronta** |
+| 6 | while | 5.3 | `ch05_p21_while.png` a `ch05_p24_while.png` | **Folha pronta** |
+| 7 | Paginação | 5.4 | `ch05_p25_pagination.png` a `ch05_p28_pagination.png` | **Folha pronta** |
+| 8 | 429 com espera | 5.4 | `ch05_p29_rate_limit.png` a `ch05_p32_rate_limit.png` | **Folha pronta** |
+| 9 | Código único do pedido | 5.5 | `ch05_p33_post_key.png` a `ch05_p36_post_key.png` | **Folha pronta** |
+
+**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 

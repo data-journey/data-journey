@@ -206,6 +206,7 @@ label dj_snapshots:
         for dj_number, dj_note_id in enumerate((CH00_NOTE_ALGO, CH00_NOTE_LOOP, CH00_NOTE_TESTING), 1):
             unlock_note(dj_note_id)
             dj_shoot_guide("3{}_guia_manga".format(dj_number), dj_note_id)
+        dj_shoot_screen("34_caderno_nota_longa", "notebook_glossary", initial_note_id=CH00_NOTE_TESTING)
 
     $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="ch01_ep1_lia_wheel", exit_caption="Vamos digitar")
     $ dj_questions_asked = {"ch01_ep1_lia_wheel": ["python"]}
