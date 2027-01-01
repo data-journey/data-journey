@@ -80,6 +80,33 @@ class ChapterOneCodeTests(RunnerTestCase):
         self.assert_prints('print("a")\nprint()\nprint("b")', "a", "", "b")
 
 
+class TryExceptTests(RunnerTestCase):
+    """O `try/except` de 2.1: pega o erro do dado, nunca os freios do executor."""
+
+    def test_only_the_named_error_is_caught(self):
+        source = 'try:\n    x = int("")\nexcept {}:\n    print("skipped")'
+        self.assert_prints(source.format("ValueError"), "skipped")
+        self.assert_prints(source.format("(KeyError, ValueError) as error"), "skipped")
+        self.assert_stops(source.format("KeyError"), ErrorKind.VALUE, 2)
+
+    def test_bare_except_catches_every_python_error(self):
+        self.assert_prints('try:\n    print(1 / 0)\nexcept:\n    print("hidden")', "hidden")
+
+    def test_no_except_swallows_the_brakes(self):
+        for clause in ("except:", "except Exception:"):
+            self.assert_stops(f"while True:\n    try:\n        pass\n    {clause}\n        pass", ErrorKind.ENDLESS)
+            inner = f"try:\n    while True:\n        pass\n{clause}\n    pass"
+            self.assert_stops(inner, ErrorKind.ENDLESS, 2)
+            self.assert_stops(f'try:\n    x = "a" * 10 ** 9\n{clause}\n    pass', ErrorKind.TOO_BIG, 2)
+
+    def test_what_could_swallow_a_brake_is_refused(self):
+        self.assert_stops("try:\n    pass\nfinally:\n    pass", ErrorKind.NOT_YET)
+        self.assert_stops("try:\n    print(nope)\nexcept BaseException:\n    pass", ErrorKind.NAME, 3)
+
+    def test_errors_inside_errors_are_measured(self):
+        self.assert_stops("e = ValueError(1)\nfor i in range(60):\n    e = ValueError(e, e)", ErrorKind.TOO_BIG, 3)
+
+
 class FriendlyErrorTests(RunnerTestCase):
     def test_syntax_errors_point_at_the_line(self):
         self.assert_stops('print("oi)', ErrorKind.SYNTAX_QUOTE)
@@ -159,6 +186,7 @@ class SandboxTests(RunnerTestCase):
         expected = {
             "abs", "bool", "dict", "enumerate", "float", "int", "len", "list", "max", "min",
             "print", "range", "round", "sorted", "str", "sum", "type",
+            "Exception", "IndexError", "KeyError", "NameError", "TypeError", "ValueError", "ZeroDivisionError",
         }  # fmt: skip
         self.assertEqual(set(build_builtins(mock.Mock())), expected)
 

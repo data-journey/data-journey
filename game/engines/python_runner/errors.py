@@ -45,7 +45,7 @@ class RunError:
 
 
 class CodeStopped(BaseException):
-    """Raised by our own guards. A `BaseException`, so a future player `except Exception` cannot swallow it."""
+    """Raised by our own guards. A `BaseException`, so the player's `except Exception` cannot swallow it."""
 
     def __init__(self, kind: ErrorKind, detail: str = "") -> None:
         super().__init__(kind.value)

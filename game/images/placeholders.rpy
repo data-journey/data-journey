@@ -1353,3 +1353,91 @@ image manga ch01_p56_scope = dj_asset(
         (60, 180), Text('clean = wash()', size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch02_p1_try_except = dj_asset(
+    "images/manga_panels/ch02_p1_try_except.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TRY / EXCEPT 1/4: UMA FICHA PARA TUDO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('ValueError', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p2_try_except = dj_asset(
+    "images/manga_panels/ch02_p2_try_except.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TRY / EXCEPT 2/4: A REDE", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('try / except', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p3_try_except = dj_asset(
+    "images/manga_panels/ch02_p3_try_except.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TRY / EXCEPT 3/4: A ESTEIRA NÃO PARA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('except ValueError', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p4_try_except = dj_asset(
+    "images/manga_panels/ch02_p4_try_except.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • TRY / EXCEPT 4/4: REDE SE CONTA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('skipped = 1', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p5_none_get = dj_asset(
+    "images/manga_panels/ch02_p5_none_get.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • .GET 1/4: O BURACO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('KeyError', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p6_none_get = dj_asset(
+    "images/manga_panels/ch02_p6_none_get.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • .GET 2/4: PEDIR COM RESERVA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('.get(campo, reserva)', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p7_none_get = dj_asset(
+    "images/manga_panels/ch02_p7_none_get.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • .GET 3/4: TEM GAVETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('valor do campo', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p8_none_get = dj_asset(
+    "images/manga_panels/ch02_p8_none_get.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • .GET 4/4: NÃO TEM GAVETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('reserva ou None', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

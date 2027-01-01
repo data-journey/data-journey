@@ -19,12 +19,14 @@ from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RES
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
 from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
 from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
 from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
@@ -37,6 +39,7 @@ from engines.data.glossary_model import (
     NOTE_DICT,
     NOTE_F_STRING,
     NOTE_FUNCTION,
+    NOTE_GET,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
     NOTE_LOOP_ACCUMULATOR,
@@ -45,6 +48,7 @@ from engines.data.glossary_model import (
     NOTE_SLICE,
     NOTE_TESTING,
     NOTE_TEXT_METHODS,
+    NOTE_TRY_EXCEPT,
     NOTE_TYPES_INT,
     NOTE_VARIABLE_TEXT,
 )
@@ -70,7 +74,7 @@ class TestSaveLabels(unittest.TestCase):
         expected = [step for pair in zip(notes, challenges, strict=True) for step in pair]
         self.assertEqual(labels, expected)
 
-    def test_each_challenge_of_chapter_1_comes_right_after_its_note(self):
+    def test_each_challenge_of_the_python_chapters_comes_right_after_its_note(self):
         steps_by_episode = {
             "ch01_ep1": (
                 NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE
@@ -84,6 +88,7 @@ class TestSaveLabels(unittest.TestCase):
             "ch01_ep8": (NOTE_FUNCTION, CHALLENGE_ID_FIRST_FUNCTION, NOTE_SCOPE, CHALLENGE_ID_FUNCTION_RESULT),
             # O desafio de fechamento não tem conceito novo, por isso não tem nota antes.
             "ch01_ep9": (NOTE_TESTING, CHALLENGE_ID_FIRST_ASSERT, CHALLENGE_ID_WEEKLY_REPORT),
+            "ch02_ep1": (NOTE_TRY_EXCEPT, CHALLENGE_ID_SKIP_BLANK, NOTE_GET, CHALLENGE_ID_MISSING_LEVEL),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

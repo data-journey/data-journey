@@ -137,6 +137,11 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - Quando o mesmo arquivo roda uma vez por caso, o motor herda `FixedCasesEngine` (`engines/core/fixed_cases.py`): cada caso troca só as linhas prontas do alto e diz o texto exato esperado. Os casos DEVEM reprovar uma resposta escrita direto.
 - O terminal mostra uma frase simples no idioma do jogador. No 1.2 B, que ensina a ler o erro, um `NameError` aparece como o Python escreve, em inglês (`traceback_lines`), e o editor NÃO DEVE marcar a linha.
 
+**`try/except` no executor de Python (2.1, 2027-01-01):** o código do jogador pode usar `try`, `except` e `else`; `finally` é recusado.
+- Os freios de tempo, passos e memória NÃO DEVEM ser capturados pelo código do jogador: um `except:` sozinho segura só `Exception`.
+- Os nomes de erro liberados são os de `CATCHABLE_ERRORS` (`engines/python_runner/operations.py`).
+- Um caso de teste PODE exigir que o arquivo pare com um erro certo: `reward_expected_error` (`engines/core/fixed_cases.py`), usado no 1.9 A e no 2.1 A.
+
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
 - No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.

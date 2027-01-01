@@ -1,11 +1,11 @@
 # HANDOFF — continuar daqui
 
-**Atualizado em:** 2026-12-30 · **Branch:** `feat/cap1-ep8` · **Fase:** Vertical Slice; Capítulo 1 com os 9 episódios montados
+**Atualizado em:** 2027-01-01 · **Branch:** `feat/cap2-ep1` · **Fase:** Vertical Slice; Capítulo 1 com os 9 episódios montados, Capítulo 2 começado
 
 ## Comece por aqui
-Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo 1."**
+Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo 2."**
 
-1. **Criador joga e aprova 1.1 a 1.9** pelo menu "Protótipos".
+1. **Criador joga e aprova 1.1 a 2.1** pelo menu "Protótipos".
 2. **Arte do Cap. 1:** `art/prompts-cap1.md`. **Caps. 2 a 7 e finais:** `art/prompts-cap2.md` a `art/prompts-cap7.md`, `art/prompts-finais.md`. **Mapa 8-bit:** `art/prompts-8bit.md`.
 
 ## Onde estamos
@@ -18,8 +18,9 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 | 1.5 | lista e índice, fatia | `37a7624` | Montado, falta o criador aprovar |
 | 1.6 | `for` somando, `append` | `eb3a18f` | Montado, falta o criador aprovar |
 | 1.7 | dicionário, lista de dicionários | `develop` | Montado, falta o criador aprovar |
-| 1.8 | função e `return`, escopo | branch `feat/cap1-ep8` | Montado, falta o criador aprovar |
-| 1.9 | `assert`, revisão da semana | branch `feat/cap1-ep8` | Montado, falta o criador aprovar |
+| 1.8 | função e `return`, escopo | `develop` | Montado, falta o criador aprovar |
+| 1.9 | `assert`, revisão da semana | `develop` | Montado, falta o criador aprovar |
+| 2.1 | `try/except`, `.get` | `develop` | Montado, falta o criador aprovar |
 
 - **Sistemas prontos:** editor digitado, executor seguro de Python, roda de perguntas, NekoSlack, save por episódio, mapa da cidade com o café, tempo livre com convite, "Onde eu parei".
 - **Bond Events:** os de Rank 1 da Lia (convite a partir do 1.4) e da Yara (a partir do 1.9) estão no jogo.
@@ -33,7 +34,7 @@ Frase para abrir a próxima sessão: **"Leia o HANDOFF.md e continue o Capítulo
 - **Revisão do 1.7 (2026-12-30):** corrigidos o save antigo que quebrava no meio de um desafio digitado, o recuo que faltava em "Montar com blocos", o Rank S às cegas do 1.7 (e de 1.1 B e 1.3 A) e 3 diagnósticos.
 
 ## Com o criador
-- [ ] Jogar 1.1 a 1.9 pelo menu "Protótipos", marcar o tempo e aprovar
+- [ ] Jogar 1.1 a 2.1 pelo menu "Protótipos", marcar o tempo e aprovar
 - [ ] Ler o texto dos Bond Events: `bond-lia-1.md` e `bond-yara-1.md`, em `openspec/specs/story-script/dialogue/`
 - [x] Gerar as imagens do Cap. 1 com `art/prompts-cap1.md`
 - [x] Gerar as folhas do Guia Mangá dos Caps. 2 a 7: 73 folhas conferidas em `art/raw/manga_panels/` (2027-01-01). Cada folha é cortada em 4 e entra no jogo com o seu episódio
@@ -53,7 +54,7 @@ Nenhuma. Decididas em 2026-12-29 (P6 a P8 em `plan-python-chapters/tasks.md`): r
 5. D1, D4, D6, D7 e D8. Lista completa: `openspec/changes/plan-python-chapters/tasks.md`.
 
 ## Como montar um episódio
-Siga o último como molde: `openspec/changes/add-ch01-ep9/`, `game/chapters/ch01_ep9.rpy` e `game/engines/challenges/{first_assert,weekly_report}/`. A receita dos desafios está na skill `challenge-engine`. Todo desafio diz a hora da cena em `clock`, e o dia novo entra em `tests/test_scene_clock.py`.
+Siga o último como molde: `openspec/changes/add-ch02-ep1/`, `game/chapters/ch02_ep1.rpy` e `game/engines/challenges/{skip_blank,missing_level}/`. A receita dos desafios está na skill `challenge-engine`. Todo desafio diz a hora da cena em `clock`, e o dia novo entra em `tests/test_scene_clock.py`.
 
 ## Regras combinadas
 - Commit local e decisão claramente recomendada não precisam de OK. Push, PR, merge e versão alpha precisam.

@@ -25,6 +25,9 @@ from engines.challenges.loop_sum.rules import (
     ENTERED_SKIPPED,
     ENTERED_YES,
 )
+from engines.challenges.missing_level.rules import CASE_BLANK as CASE_LEVEL_BLANK
+from engines.challenges.missing_level.rules import CASE_COMPLETE as CASE_LEVEL_COMPLETE
+from engines.challenges.missing_level.rules import CASE_MISSING as CASE_LEVEL_MISSING
 from engines.challenges.party_list.rules import CASE_EVERYONE, CASE_FIVE_ACCOUNTS, CASE_NOBODY
 from engines.challenges.player_card.rules import CASE_KIKO, CASE_TWIN, CASE_ZECA
 from engines.challenges.player_stack.rules import CASE_RANKING, CASE_TERRACE, CASE_TWINS
@@ -33,6 +36,8 @@ from engines.challenges.player_status.rules import CASE_TODAY as CASE_LOGIN_TODA
 from engines.challenges.podium.rules import CASE_FIVE, CASE_FOUR, CASE_THREE
 from engines.challenges.shared.crooked_names import CASE_BIA, CASE_BREAD_KING, CASE_LUNA
 from engines.challenges.shared.item_code import POSITION_AFTER_LOOP, POSITION_BEFORE_LOOP, POSITION_INSIDE_LOOP
+from engines.challenges.skip_blank.rules import CASE_COMPLETE as CASE_SKIP_COMPLETE
+from engines.challenges.skip_blank.rules import CASE_ONE_BLANK, CASE_SURPRISE, CASE_TWO_BLANKS
 from engines.challenges.total_gems.rules import CASE_ONE_SALE, CASE_TODAY, CASE_YESTERDAY
 from engines.challenges.weekly_report.rules import CASE_SERVER_1 as CASE_WEEKLY_SERVER_1
 from engines.challenges.weekly_report.rules import CASE_SERVER_2 as CASE_WEEKLY_SERVER_2
@@ -173,6 +178,17 @@ FIRST_ASSERT_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_COUNTS_EVERYONE: line(pt_br="quebrada 1", en="broken 1", ja="故障1"),
     CASE_SKIPS_ONE_MATCH: line(pt_br="quebrada 2", en="broken 2", ja="故障2"),
 }
+SKIP_BLANK_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_ONE_BLANK: line(pt_br="1 em branco", en="1 blank", ja="空っぽ1枚"),
+    CASE_SKIP_COMPLETE: line(pt_br="completas", en="complete", ja="全部あり"),
+    CASE_TWO_BLANKS: line(pt_br="2 em branco", en="2 blank", ja="空っぽ2枚"),
+    CASE_SURPRISE: line(pt_br="surpresa", en="surprise", ja="想定外"),
+}
+MISSING_LEVEL_CASE_LABELS: dict[str, LocalizedText] = {
+    CASE_LEVEL_MISSING: line(pt_br="falta 1", en="1 missing", ja="1人なし"),
+    CASE_LEVEL_COMPLETE: line(pt_br="completas", en="complete", ja="全部あり"),
+    CASE_LEVEL_BLANK: line(pt_br="em branco", en="blank", ja="空っぽ"),
+}
 WEEKLY_REPORT_CASE_LABELS: dict[str, LocalizedText] = {
     CASE_WEEKLY_SERVER_1: line(pt_br="servidor 1", en="server 1", ja="サーバー1"),
     CASE_WEEKLY_SERVER_2: line(pt_br="servidor 2", en="server 2", ja="サーバー2"),
@@ -279,6 +295,16 @@ FIRST_ASSERT_EXPECTED = line(
     pt_br="A função certa passa: `1 passed`. As duas quebradas param no teste: `AssertionError`.",
     en="The right function passes: `1 passed`. The two broken ones stop at the test: `AssertionError`.",
     ja="正しい関数は通る：`1 passed`。こわれた2つはテストで止まる：`AssertionError`。",
+)
+SKIP_BLANK_EXPECTED = line(
+    pt_br="Quantos jogaram e quantas fichas pulou: `2 skipped: 1`. A ficha surpresa para o arquivo: `KeyError`.",
+    en="How many played and how many cards were skipped: `2 skipped: 1`. The surprise card stops the file: `KeyError`.",
+    ja="遊んだ人数と、とばした枚数：`2 skipped: 1`。想定外のカードでは止まる：`KeyError`。",
+)
+MISSING_LEVEL_EXPECTED = line(
+    pt_br="O nível de cada ficha, e `no level` para quem não tem: `['12', 'no level', '41']`.",
+    en="The level of each card, and `no level` for those without one: `['12', 'no level', '41']`.",
+    ja="それぞれのレベル。ない人は `no level`：`['12', 'no level', '41']`。",
 )
 WEEKLY_REPORT_EXPECTED = line(
     pt_br="Quantos jogaram e os nomes limpos deles: `Active: 2 ['zeca', 'lia']`.",

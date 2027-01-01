@@ -10,6 +10,7 @@ NAME_TICK = "_dj_tick"
 NAME_SIZE = "_dj_size"
 NAME_CALCULATE = "_dj_calculate"
 NAME_CALCULATE_IN_PLACE = "_dj_calculate_in_place"
+NAME_ANY_ERROR = "_dj_any_error"
 
 # `len` never walks its argument; measuring it would make `while len(values) < n` slow.
 UNMEASURED_FUNCTIONS = frozenset({"len"})
@@ -56,6 +57,13 @@ class Instrumenter(ast.NodeTransformer):
     def visit_FormattedValue(self, node: ast.FormattedValue) -> ast.FormattedValue:
         """Only the value: the format after `:` must stay a plain f-string piece."""
         node.value = _sized(self.visit(node.value))
+        return node
+
+    def visit_ExceptHandler(self, node: ast.ExceptHandler) -> ast.ExceptHandler:
+        """A bare `except:` catches every Python error, never the brakes (`CodeStopped`)."""
+        self.generic_visit(node)
+        if node.type is None:
+            node.type = ast.copy_location(ast.Name(id=NAME_ANY_ERROR, ctx=ast.Load()), node)
         return node
 
     def visit_BinOp(self, node: ast.BinOp) -> ast.Call:

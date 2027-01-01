@@ -128,4 +128,16 @@ RECAPS = {
             ja="契約を勝ち取りたい。",
         ),
     ),
+    "ch02_ep1": Recap(
+        happened=line(
+            pt_br="Contei 40 mil jogadores de verdade, e não os 50 mil da festa. Mesmo assim, ganhei o contrato.",
+            en="I counted 40 thousand real players, not the 50 thousand of the party. I got the contract anyway.",
+            ja="本当に遊んだのは4万人。お祝いの5万人ではなかった。それでも、契約をもらえた。",
+        ),
+        wants=line(
+            pt_br="Mostrar que o contrato não foi sorte.",
+            en="Show that the contract wasn't luck.",
+            ja="契約がまぐれではなかったと見せたい。",
+        ),
+    ),
 }

@@ -1,11 +1,10 @@
 """Vocabulary of the first-assert challenge: the test line, blocks, functions under test and diagnosis."""
 
 import re
-from dataclasses import replace
 
 from engines.challenges.shared.named_function import FUNCTION_LINES, NAME_MARK, card_lines
 from engines.core.contracts import STATUS_PASS, MentorPose
-from engines.core.fixed_cases import FileCase
+from engines.core.fixed_cases import FileCase, reward_expected_error
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SMUG, MENTOR_YARA
 from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match, python_error
 from engines.python_runner.errors import ErrorKind
@@ -94,10 +93,7 @@ _TEXT_NUMBER = re.compile(r"""["']\s*\d+\s*["']""")
 
 def reward_caught_bug(row: OutputRow) -> OutputRow:
     """A broken function stopped by the `assert` is a test that did its job."""
-    was_caught = row.error is not None and row.error.kind is ErrorKind.ASSERTION
-    if row.case_id == CASE_RIGHT or not was_caught:
-        return row
-    return replace(row, status=STATUS_PASS, actual=CAUGHT, error=None)
+    return row if row.case_id == CASE_RIGHT else reward_expected_error(row, ErrorKind.ASSERTION, CAUGHT)
 
 
 def diagnose(rows: list[OutputRow], piece: str) -> str | None:

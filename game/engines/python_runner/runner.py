@@ -8,6 +8,7 @@ from typing import Any
 
 from engines.python_runner.errors import PLAYER_FILE, ErrorKind, RunError, runtime_error, syntax_error
 from engines.python_runner.instrument import (
+    NAME_ANY_ERROR,
     NAME_CALCULATE,
     NAME_CALCULATE_IN_PLACE,
     NAME_SIZE,
@@ -76,6 +77,7 @@ def _build_namespace(printer: Printer) -> dict[str, Any]:
         NAME_SIZE: ensure_size,
         NAME_CALCULATE: calculate,
         NAME_CALCULATE_IN_PLACE: calculate_in_place,
+        NAME_ANY_ERROR: Exception,
     }
 
 

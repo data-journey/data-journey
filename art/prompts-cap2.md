@@ -40,8 +40,8 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | try / except | 2.1 | `ch02_p1_try_except.png` a `ch02_p4_try_except.png` | **Folha pronta** |
-| 2 | .get | 2.1 | `ch02_p5_none_get.png` a `ch02_p8_none_get.png` | **Folha pronta** |
+| 1 | try / except | 2.1 | `ch02_p1_try_except.png` a `ch02_p4_try_except.png` | **No jogo** (2027-01-01) |
+| 2 | .get | 2.1 | `ch02_p5_none_get.png` a `ch02_p8_none_get.png` | **No jogo** (2027-01-01) |
 | 3 | Ordenar | 2.2 | `ch02_p9_sort.png` a `ch02_p12_sort.png` | **Folha pronta** |
 | 4 | lambda | 2.2 | `ch02_p13_lambda.png` a `ch02_p16_lambda.png` | **Folha pronta** |
 | 5 | Comprehension | 2.3 | `ch02_p17_comprehension.png` a `ch02_p20_comprehension.png` | **Folha pronta** |
