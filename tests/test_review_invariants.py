@@ -62,6 +62,7 @@ from engines.challenges.player_card.session import PlayerCardSession
 from engines.challenges.player_stack.session import PlayerStackSession
 from engines.challenges.player_status.session import PlayerStatusSession
 from engines.challenges.podium.session import PodiumSession
+from engines.challenges.read_csv.session import ReadCsvSession
 from engines.challenges.read_error.session import ReadErrorSession
 from engines.challenges.read_hour.session import ReadHourSession
 from engines.challenges.shared.chapter_00 import ARC_INDEX_CH00, CH00_MAX_FAILED_TESTS_FOR_S, CH00_SEQUENCE_TOTAL
@@ -74,6 +75,7 @@ from engines.challenges.training_extras.sr_stock import EXTRA_SR_STOCK_VARIANT
 from engines.challenges.unique_ids.session import UniqueIdsSession
 from engines.challenges.weekly_report.session import WeeklyReportSession
 from engines.challenges.welcome_message.session import WelcomeMessageSession
+from engines.challenges.who_came_back.session import WhoCameBackSession
 from engines.core.code_editor import EditorLine, LineMove
 from engines.core.code_editor import LineOption as EditorLineOption
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR, ROW_ANIM_NONE, STATUS_PENDING
@@ -170,6 +172,8 @@ SAVED_CLASS_MODULES = {
     MatchIdsSession: "engines.challenges.match_ids.session",
     ImportHourSession: "engines.challenges.import_hour.session",
     ReadHourSession: "engines.challenges.read_hour.session",
+    ReadCsvSession: "engines.challenges.read_csv.session",
+    WhoCameBackSession: "engines.challenges.who_came_back.session",
     EditMode: "engines.core.typed_editor",
     TypedLine: "engines.core.typed_editor",
     OutputRow: "engines.core.typed_engine",
@@ -238,6 +242,10 @@ CLASSES_IN_CHALLENGE_SAVES = {
     "engines.challenges.import_hour.session.ImportHourSession",
     "engines.challenges.read_hour.engine.ReadHourEngine",
     "engines.challenges.read_hour.session.ReadHourSession",
+    "engines.challenges.read_csv.engine.ReadCsvEngine",
+    "engines.challenges.read_csv.session.ReadCsvSession",
+    "engines.challenges.who_came_back.engine.WhoCameBackEngine",
+    "engines.challenges.who_came_back.session.WhoCameBackSession",
     "engines.challenges.player_status.engine.PlayerStatusEngine",
     "engines.challenges.player_status.session.PlayerStatusSession",
     "engines.challenges.podium.engine.PodiumEngine",

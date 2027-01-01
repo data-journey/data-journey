@@ -115,6 +115,12 @@ _EPISODES = (
         line(pt_br="Onze fusos", en="Eleven Time Zones", ja="11のタイムゾーン"),
         _WEEK_2_WEDNESDAY,
     ),
+    Episode(
+        "ch02_ep6",
+        "2.6",
+        line(pt_br="Recibo", en="Receipt", ja="受け取りのサイン"),
+        _WEEK_2_WEDNESDAY,
+    ),
 )
 
 EPISODES = {episode.episode_id: episode for episode in _EPISODES}

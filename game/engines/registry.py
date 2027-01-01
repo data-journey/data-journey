@@ -72,6 +72,9 @@ from engines.challenges.player_status.session import PlayerStatusSession
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
 from engines.challenges.podium.engine import PodiumEngine
 from engines.challenges.podium.session import PodiumSession
+from engines.challenges.read_csv.content import CHALLENGE_ID_READ_CSV
+from engines.challenges.read_csv.engine import ReadCsvEngine
+from engines.challenges.read_csv.session import ReadCsvSession
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.read_error.engine import ReadErrorEngine
 from engines.challenges.read_error.session import ReadErrorSession
@@ -104,6 +107,9 @@ from engines.challenges.weekly_report.session import WeeklyReportSession
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
 from engines.challenges.welcome_message.engine import WelcomeMessageEngine
 from engines.challenges.welcome_message.session import WelcomeMessageSession
+from engines.challenges.who_came_back.content import CHALLENGE_ID_WHO_CAME_BACK
+from engines.challenges.who_came_back.engine import WhoCameBackEngine
+from engines.challenges.who_came_back.session import WhoCameBackSession
 from engines.core.base import ChallengeRegistry
 from engines.core.contracts import MODE_CODE_FIX, MODE_LOGIC_BLOCKS, MODE_LOOP_BLOCKS, MODE_TYPED_PIECE
 from engines.core.session_base import ChallengeSessionBase
@@ -162,6 +168,8 @@ SESSION_BY_CHALLENGE: dict[str, type[ChallengeSessionBase]] = {
     CHALLENGE_ID_MATCH_IDS: MatchIdsSession,
     CHALLENGE_ID_IMPORT_HOUR: ImportHourSession,
     CHALLENGE_ID_READ_HOUR: ReadHourSession,
+    CHALLENGE_ID_READ_CSV: ReadCsvSession,
+    CHALLENGE_ID_WHO_CAME_BACK: WhoCameBackSession,
 }
 CHALLENGE_SCREENS: tuple[str, ...] = tuple(CHALLENGE_SCREEN_BY_MODE.values())
 
@@ -201,6 +209,8 @@ def build_default_registry() -> ChallengeRegistry:
     registry.register(MatchIdsEngine())
     registry.register(ImportHourEngine())
     registry.register(ReadHourEngine())
+    registry.register(ReadCsvEngine())
+    registry.register(WhoCameBackEngine())
     return registry
 
 

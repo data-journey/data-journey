@@ -1793,3 +1793,91 @@ image manga ch02_p40_dates = dj_asset(
         (60, 180), Text('uma hora por ficha', size=30, color=DJ_INK, xsize=1140, substitute=False),
     ),
 )
+
+image manga ch02_p41_csv = dj_asset(
+    "images/manga_panels/ch02_p41_csv.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CSV 1/4: O REI NA FITA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('"Rei, o Breve",Portugal,7', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p42_csv = dj_asset(
+    "images/manga_panels/ch02_p42_csv.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CSV 2/4: A TESOURA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('line.split(",")', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p43_csv = dj_asset(
+    "images/manga_panels/ch02_p43_csv.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CSV 3/4: DUAS METADES", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('nome: Rei / país: o Breve', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p44_csv = dj_asset(
+    "images/manga_panels/ch02_p44_csv.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • CSV 4/4: O CORTADOR COM OLHO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('csv.reader(file)', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p45_json = dj_asset(
+    "images/manga_panels/ch02_p45_json.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • JSON 1/4: A CARTA DO SERVIDOR", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('texto que veio do servidor', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p46_json = dj_asset(
+    "images/manga_panels/ch02_p46_json.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • JSON 2/4: ABRIU, VIROU ARMÁRIO", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('json.loads(text)', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p47_json = dj_asset(
+    "images/manga_panels/ch02_p47_json.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • JSON 3/4: UMA GAVETA", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('card["days"]', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)
+
+image manga ch02_p48_json = dj_asset(
+    "images/manga_panels/ch02_p48_json.png",
+    Composite(
+        (1280, 720),
+        (0, 0), Solid(DJ_INK),
+        (12, 12), Solid(DJ_PAPER),
+        (60, 60), Text("GUIA MANGÁ • JSON 4/4: UM POR UM", size=38, color=DJ_INK, xsize=1140, substitute=False),
+        (60, 180), Text('for item in lista', size=30, color=DJ_INK, xsize=1140, substitute=False),
+    ),
+)

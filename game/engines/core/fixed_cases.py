@@ -30,7 +30,7 @@ class FileCase:
     case_id: str
     given_lines: tuple[str, ...]
     expected: str
-    # The other files of the project in this test, as (name, source): what `import` finds.
+    # The other files of the project in this test, as (name, content): what `import` and `open` find.
     files: tuple[tuple[str, str], ...] = ()
 
 

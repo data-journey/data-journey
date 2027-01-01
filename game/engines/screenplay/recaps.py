@@ -191,4 +191,16 @@ RECAPS = {
             ja="島ではもう夕方。だから午前3時に人が集まるのだと、証明したい。",
         ),
     ),
+    "ch02_ep6": Recap(
+        happened=line(
+            pt_br="A teoria da ilha morreu: onze países criaram contas na mesma hora, às 3 da nossa madrugada.",
+            en="The island theory died: eleven countries made accounts in the same hour, at our 3 a.m.",
+            ja="島の説は消えた。11か国のアカウントが、こちらの午前3時台に作られていた。",
+        ),
+        wants=line(
+            pt_br="Saber se alguém voltou no dia seguinte. A Íris diz um número; o servidor, outro. Qual errou?",
+            en="Find out if anyone came back the next day. Íris says one number, the server another. Who's wrong?",
+            ja="次の日も来た人はいるのか。イリスとサーバーの数字が違う。間違いはどっち？",
+        ),
+    ),
 }

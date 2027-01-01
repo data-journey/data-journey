@@ -29,6 +29,7 @@ from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
 from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
+from engines.challenges.read_csv.content import CHALLENGE_ID_READ_CSV
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
 from engines.challenges.read_hour.content import CHALLENGE_ID_READ_HOUR
 from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
@@ -38,6 +39,7 @@ from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
 from engines.challenges.unique_ids.content import CHALLENGE_ID_UNIQUE_IDS
 from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
+from engines.challenges.who_came_back.content import CHALLENGE_ID_WHO_CAME_BACK
 from engines.data.glossary_ch00 import CH00_ENTRIES
 from engines.data.glossary_model import (
     NOTE_ALGO_IF_ELSE,
@@ -46,12 +48,14 @@ from engines.data.glossary_model import (
     NOTE_COMPARISON,
     NOTE_COMPREHENSION,
     NOTE_COUNT_GROUP,
+    NOTE_CSV,
     NOTE_DATES,
     NOTE_DICT,
     NOTE_F_STRING,
     NOTE_FUNCTION,
     NOTE_GET,
     NOTE_IMPORT,
+    NOTE_JSON,
     NOTE_LAMBDA,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
@@ -107,6 +111,7 @@ class TestSaveLabels(unittest.TestCase):
             "ch02_ep3": (NOTE_COMPREHENSION, CHALLENGE_ID_COLLECT_IDS, NOTE_SET, CHALLENGE_ID_UNIQUE_IDS),
             "ch02_ep4": (NOTE_COUNT_GROUP, CHALLENGE_ID_COUNT_COUNTRIES, NOTE_MATCH_BY_ID, CHALLENGE_ID_MATCH_IDS),
             "ch02_ep5": (NOTE_IMPORT, CHALLENGE_ID_IMPORT_HOUR, NOTE_DATES, CHALLENGE_ID_READ_HOUR),
+            "ch02_ep6": (NOTE_CSV, CHALLENGE_ID_READ_CSV, NOTE_JSON, CHALLENGE_ID_WHO_CAME_BACK),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):
