@@ -134,6 +134,7 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - O que foi digitado mora na Session, então entra no save.
 - Linhas prontas e só de leitura podem abrir o arquivo (`given_lines`), ficar entre as linhas do jogador (`PieceSlot.lines_above`, como o `for` do 1.6) ou fechar o arquivo (`closing_lines`).
 - **Recuo pelo jogador (decisão S1, 2026-12-29):** uma linha com `PieceSlot.max_indent` maior que 0 começa sem recuo; `TypedEditorSession.indent_line` move de 0 até o limite, em níveis de 4 espaços (`INDENT`), e pede teste novo só quando muda. O recuo vale para os 2 modos (digitar e blocos) e entra no código enviado. Na tela, Tab recua a linha ativa (numa linha sem recuo, segue indo para o próximo campo), Shift+Tab desfaz, e os botões `→`/`←` fazem o mesmo; cada nível aparece como uma guia `│`. Primeiro uso: desafio 1.7 B (`player_stack/`).
+- **Enter ao digitar:** Enter DEVE confirmar a linha (na última, testar), mesmo com o mouse parado sobre um botão.
 - Quando o mesmo arquivo roda uma vez por caso, o motor herda `FixedCasesEngine` (`engines/core/fixed_cases.py`): cada caso troca só as linhas prontas do alto e diz o texto exato esperado. Os casos DEVEM reprovar uma resposta escrita direto.
 - O terminal mostra uma frase simples no idioma do jogador. No 1.2 B, que ensina a ler o erro, um `NameError` aparece como o Python escreve, em inglês (`traceback_lines`), e o editor NÃO DEVE marcar a linha.
 

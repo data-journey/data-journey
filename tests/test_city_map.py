@@ -81,6 +81,12 @@ class TestScenes(unittest.TestCase):
         for scene_id in WALK_SCENES:
             self.assertTrue((GAME_DIR / "images" / "map" / f"{scene_id}.png").is_file(), scene_id)
 
+    def test_enter_reaches_the_spot_before_the_shortcuts(self):
+        """No Ren'Py, o último filho da tela recebe a tecla primeiro; antes, o Enter no balcão abria a Casa."""
+        screen = (GAME_DIR / "screens" / "dj_walk_world.rpy").read_text(encoding="utf-8")
+        use_key = 'key ["K_RETURN", "K_KP_ENTER", "K_SPACE"] action Function(world.use_near)'
+        self.assertGreater(screen.index(use_key), screen.index("action Return(place_id)"))
+
 
 class TestWalker(unittest.TestCase):
     def test_walks_and_faces_each_direction(self):

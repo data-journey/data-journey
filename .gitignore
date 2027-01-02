@@ -224,6 +224,8 @@ __marimo__/
 
 # Ren'Py compiled scripts, cache, logs, and local saves
 *.rpyc
+# Identificadores das falas da última versão: sem eles, save antigo abre antes do ponto em que foi feito
+!old-game/**/*.rpyc
 *.rpyb
 *.rpymc
 *.rpa
