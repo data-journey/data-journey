@@ -51,6 +51,15 @@ NAME = "Ana"
 RIGHT_PIECES = ('"Ana"', "player_name")
 
 
+class TestEnterKey(unittest.TestCase):
+    def test_enter_reaches_the_field_before_the_mentor_buttons(self):
+        """No Ren'Py, o último filho da tela recebe a tecla primeiro: o mouse parado na mentora roubava o Enter."""
+        with open(os.path.join(GAME_DIR, "screens", "dj_ide_window.rpy"), encoding="utf-8") as file:
+            screen = file.read()
+        confirm_key = 'key ["K_RETURN", "K_KP_ENTER"] action DJInvoke(dj_confirm_field, session, active_lang)'
+        self.assertGreater(screen.index(confirm_key), screen.index("use dj_mentor_card"))
+
+
 def typed(name_piece, print_piece, player_name=NAME):
     session = GreetingLabelSession()
     session.set_player_name(player_name)
