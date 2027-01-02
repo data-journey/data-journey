@@ -18,7 +18,7 @@ No Capítulo 6 eles automatizam o trabalho, pagam dez giros a mais sem querer e 
 4. Ilustrações, de cima para baixo na tabela.
 5. Objetos, de cima para baixo na tabela.
 
-Itens "Bom ter" ficam para o fim da lista deles.
+As listas seguem a ordem em que as imagens aparecem na história.
 
 ## Como montar cada prompt
 
@@ -41,17 +41,17 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | Dependência | 6.1 | `ch06_p1_dependency.png` a `ch06_p4_dependency.png` | **Folha pronta** |
-| 2 | Ciclo e ordem | 6.1 | `ch06_p5_cycle_order.png` a `ch06_p8_cycle_order.png` | **Folha pronta** |
-| 3 | Agenda | 6.2 | `ch06_p9_schedule.png` a `ch06_p12_schedule.png` | **Folha pronta** |
-| 4 | Nova tentativa | 6.2 | `ch06_p13_retry.png` a `ch06_p16_retry.png` | **Folha pronta** |
-| 5 | Idempotência | 6.3 | `ch06_p17_idempotency.png` a `ch06_p20_idempotency.png` | **Folha pronta** |
-| 6 | Carga incremental | 6.3 | `ch06_p21_incremental.png` a `ch06_p24_incremental.png` | **Folha pronta** |
-| 7 | Bronze | 6.4 | `ch06_p25_bronze.png` a `ch06_p28_bronze.png` | **Folha pronta** |
-| 8 | Silver | 6.4 | `ch06_p29_silver.png` a `ch06_p32_silver.png` | **Folha pronta** |
-| 9 | Gold | 6.5 | `ch06_p33_gold.png` a `ch06_p36_gold.png` | **Folha pronta** |
-| 10 | Teste de qualidade | 6.5 | `ch06_p37_quality_test.png` a `ch06_p40_quality_test.png` | **Folha pronta** |
-| 11 | Log e alerta | 6.6 | `ch06_p41_log_alert.png` a `ch06_p44_log_alert.png` | **Folha pronta** |
+| 1 | Dependência | 6.1 | `ch06_p1_dependency.png` a `ch06_p4_dependency.png` | **No jogo** (2027-01-02) |
+| 2 | Ciclo e ordem | 6.1 | `ch06_p5_cycle_order.png` a `ch06_p8_cycle_order.png` | **No jogo** (2027-01-02) |
+| 3 | Agenda | 6.2 | `ch06_p9_schedule.png` a `ch06_p12_schedule.png` | **No jogo** (2027-01-02) |
+| 4 | Nova tentativa | 6.2 | `ch06_p13_retry.png` a `ch06_p16_retry.png` | **No jogo** (2027-01-02) |
+| 5 | Idempotência | 6.3 | `ch06_p17_idempotency.png` a `ch06_p20_idempotency.png` | **No jogo** (2027-01-02) |
+| 6 | Carga incremental | 6.3 | `ch06_p21_incremental.png` a `ch06_p24_incremental.png` | **No jogo** (2027-01-02) |
+| 7 | Bronze | 6.4 | `ch06_p25_bronze.png` a `ch06_p28_bronze.png` | **No jogo** (2027-01-02) |
+| 8 | Silver | 6.4 | `ch06_p29_silver.png` a `ch06_p32_silver.png` | **No jogo** (2027-01-02) |
+| 9 | Gold | 6.5 | `ch06_p33_gold.png` a `ch06_p36_gold.png` | **No jogo** (2027-01-02) |
+| 10 | Teste de qualidade | 6.5 | `ch06_p37_quality_test.png` a `ch06_p40_quality_test.png` | **No jogo** (2027-01-02) |
+| 11 | Log e alerta | 6.6 | `ch06_p41_log_alert.png` a `ch06_p44_log_alert.png` | **No jogo** (2027-01-02) |
 
 **Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
@@ -185,9 +185,9 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `city_bus_interior.png` | Ônibus por dentro, manhã | 6.3 | nenhuma | Essencial | Falta |
-| `city_bus_interior_night.png` | Ônibus por dentro, noite | 6.4, Bond da Yara 5 e final D | a versão de manhã, depois de aprovada | Essencial | Falta |
-| `small_arcade.png` | Fliperama | Bond da Lia, Rank 4 | nenhuma | Bom ter | Falta |
+| `city_bus_interior.png` | Ônibus por dentro, manhã | 6.3 | nenhuma | Essencial | **Gerado** (2027-01-02) |
+| `city_bus_interior_night.png` | Ônibus por dentro, noite | 6.4, Bond da Yara 5 e final D | a versão de manhã, depois de aprovada | Essencial | **Gerado** (2027-01-02) |
+| `small_arcade.png` | Fliperama | Bond da Lia, Rank 4 | nenhuma | Bom ter | **Gerado** (2027-01-02) |
 
 ### Estilo de cenário
 
@@ -315,8 +315,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ch06_cg1.png` | Cinco noites | 6.2, cena 4 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg` | Bom ter | Falta |
-| `ch06_cg2.png` | Responsável(is) | 6.6, cenas 1 a 4 | `game/images/characters/yara_nophones_happy.png`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_corridor.png`<br>`game/images/backgrounds/pixelneko_meeting_room.png` | Essencial | Falta |
+| `ch06_cg1.png` | Cinco noites | 6.2, cena 4 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg` | Bom ter | **Gerado** (2027-01-02) |
+| `ch06_cg2.png` | Responsável(is) | 6.6, cenas 1 a 4 | `game/images/characters/yara_nophones_happy.png`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_corridor.png`<br>`game/images/backgrounds/pixelneko_meeting_room.png` | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de ilustração
 
@@ -356,8 +356,8 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `two_coffees.png`<br>`two_coffees_clean.png` | Dois cafés e um parafuso | 6.2 e o menu do segundo café, nos finais | nenhuma | Bom ter | Falta |
-| `forum_fanart.png` | Desenho do Santo Bug, do fórum | 6.4 | nenhuma | Bom ter | Falta |
+| `two_coffees.png`<br>`two_coffees_clean.png` | Dois cafés e um parafuso | 6.2 e o menu do segundo café, nos finais | nenhuma | Bom ter | **Gerado** (2027-01-02) |
+| `forum_fanart.png` | Desenho do Santo Bug, do fórum | 6.4 | nenhuma | Bom ter | **Gerado** (2027-01-02) |
 
 ### Estilo de objeto
 

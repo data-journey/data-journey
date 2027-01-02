@@ -17,7 +17,7 @@ São cinco finais (A Yara, B Lia, C Íris, D Maya, E equipe) e um último quadro
 3. Ilustrações, de cima para baixo na tabela.
 4. Objetos, de cima para baixo na tabela.
 
-Itens "Bom ter" ficam para o fim da lista deles.
+As listas seguem a ordem em que as imagens aparecem na história.
 
 ## Como montar cada prompt
 
@@ -44,7 +44,7 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pixelneko_rooftop_dawn.png` | Terraço, 5h40 da manhã | final A | `game/images/backgrounds/pixelneko_rooftop.png`<br>`game/images/backgrounds/pixelneko_rooftop_night.png` | Essencial | Falta |
+| `pixelneko_rooftop_dawn.png` | Terraço, 5h40 da manhã | final A | `game/images/backgrounds/pixelneko_rooftop.png`<br>`game/images/backgrounds/pixelneko_rooftop_night.png` | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de cenário
 
@@ -74,7 +74,7 @@ Pasta final: `game/images/characters/`. Tamanho final: PNG com fundo transparent
 
 | Arquivo final | O que é | Onde aparece | Altura | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| `newcomer_back.png` | Visitante novo, de costas | último quadro | 920 | `game/images/characters/visitor_back.png` | Essencial | Falta |
+| `newcomer_back.png` | Visitante novo, de costas | último quadro | 920 | `game/images/characters/visitor_back.png` | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de sprite
 
@@ -104,11 +104,11 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `end_cg1.png` | O fio curto | final A | `game/images/characters/yara_nophones_happy.png`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_rooftop.png` | Essencial | Falta |
-| `end_cg2.png` | Linha 31 | final B | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
-| `end_cg3.png` | A gaveta aberta | final C | `tools/masters/iris_master.jpg`<br>`game/images/characters/visitor_back.png`<br>a imagem do arquivo à noite | Essencial | Falta |
-| `end_cg4.png` | O notebook fechado | final D | `tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>a imagem da calçada com chuva | Essencial | Falta |
-| `end_cg5.png` | Causa raiz | final E | `game/images/characters/yara_nophones_happy.png`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_break_room.png` | Essencial | Falta |
+| `end_cg1.png` | O fio curto | final A | `game/images/characters/yara_nophones_happy.png`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_rooftop.png` | Essencial | **Gerado** (2027-01-02) |
+| `end_cg2.png` | Linha 31 | final B | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | **Gerado** (2027-01-02) |
+| `end_cg3.png` | A gaveta aberta | final C | `tools/masters/iris_master.jpg`<br>`game/images/characters/visitor_back.png`<br>a imagem do arquivo à noite | Essencial | **Gerado** (2027-01-02) |
+| `end_cg4.png` | O notebook fechado | final D | `tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>a imagem da calçada com chuva | Essencial | **Gerado** (2027-01-02) |
+| `end_cg5.png` | Causa raiz | final E | `game/images/characters/yara_nophones_happy.png`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_break_room.png` | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de ilustração
 
@@ -178,7 +178,7 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `last_detail_1.png`<br>`last_detail_2.png`<br>`last_detail_3.png`<br>`last_detail_4.png`<br>`last_detail_5.png` | Detalhe do último quadro (5 objetos) | último quadro, um por final | `game/images/props/labelled_mug.png` | Bom ter | Falta |
+| `last_detail_1.png`<br>`last_detail_2.png`<br>`last_detail_3.png`<br>`last_detail_4.png`<br>`last_detail_5.png` | Detalhe do último quadro (5 objetos) | último quadro, um por final | `game/images/props/labelled_mug.png` | Bom ter | **Gerado** (2027-01-02) |
 
 ### Estilo de objeto
 

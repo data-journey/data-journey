@@ -133,11 +133,15 @@ Mudam falas, nunca o caminho. As do Cap. 0 (`ch00_*`) continuam valendo.
 | `ch01_function_name` | 1.8 | 3 nomes para a primeira função | 1.9, 2.1, 7.7 |
 | `ch02_method` | 2.2 | jeito da Yara / da Lia / meio a meio | 2.8, 6.1 |
 | `ch02_credit` | 2.9 | como ele dá o crédito à Lia | 5.4, 5.5 |
+| `ch03_case_name` | 3.1 | nome que ele dá ao caso | 3.4 |
+| `ch03_file_name` | 3.5 | nome do arquivo da lista errada | 3.6, Bond Íris 4 |
 | `ch03_apology` | 3.7 | o que diz ao ZecaPudim | 7.5 |
 | `ch04_truth` | 4.5 | ele conta / abre espaço para a Yara | 6.5, finais |
 | `ch05_copa` | 5.5 | senta em silêncio / leva café / mostra o código | 6.6, final da Lia |
 | `ch06_signature` | 6.6 | assina primeiro / por último / ao lado da Yara | 7.6, finais |
-| `ch07_eve` | 7.4 | com quem passa a véspera | 7.7, final |
+| `ch07_server_name` | 7.1 | nome da sexta máquina | 7.3 |
+| `ch07_eve` | 7.4 | com quem passa a véspera | 7.5, 7.7, final |
+| `ch07_file_name` | 7.4 | nome do arquivo da véspera | 7.7 |
 
 ## 7. Afinidade
 Do Cap. 1 em diante, pontos vêm só de cenas; o Rank do desafio muda a fala e o selo (aprovado em 2026-12-27). Máximo por capítulo: Yara e Lia +3; Íris +5 a partir do Cap. 3; Maya +6 a partir do Cap. 4. Fora do teto, cada mentora dá **+2 fixos** uma vez, para todo jogador: Lia em 2.9, Íris em 3.8, Yara em 4.4 e Maya em 5.4. Assim, duas mentoras quaisquer podem chegar juntas ao Rank 4. Máximos no jogo: Yara 29, Lia 27, Íris 27, Maya 26. Toda escolha com pontos paga o mesmo total em cada opção. **Bond Events:** Yara e Lia nos Caps. 1, 2, 4, 6 e 7; Íris 3, 4, 5, 6 e 7; Maya 4, 5, 6, 7 e 7. Ficam na fila e nunca se perdem. O Rank dá o direito e o capítulo dá a janela. A cena começa por um convite no tempo livre e acontece no fim do episódio (`office-life-hub/spec.md`). Cada mentora segue a ordem de 1 a 5, e cena vista tarde precisa de uma fala que reconheça o que já passou. Os de Rank 5 acontecem na semana seguinte ao evento.

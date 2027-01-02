@@ -2,10 +2,24 @@
 
 **Situação:** versão 1, para o criador ajustar. Segue `spec.md` (a bíblia) e vem depois de `ch07.md`.
 
-**Ordem:** semana sem incidentes (Bond Events da fila) → efetivação → o segundo café (escolha) → 1 dos 5 finais → último quadro.
+**Ordem:** semana sem incidentes (Bond Events da fila e a cena da Dalva) → efetivação → o segundo café (escolha) → 1 dos 5 finais → último quadro.
 **Tom:** romance por gesto, sem declaração e sem beijo. Todo final tem uma piada, um silêncio e uma mudança que se vê em um objeto.
 
 ---
+
+## Ajustes aprovados em 2027-01-02
+
+Valem sobre o texto abaixo, e as falas em [dialogue/](dialogue/) já os seguem. Quem programar usa as falas.
+
+- **Antes da efetivação:** cena curta da Dalva, na manhã da mesma sexta, igual nos cinco finais ([dialogue/ending-dalva.md](dialogue/ending-dalva.md)).
+- **Etiqueta "provisório":** a Íris a recolou duas vezes (3.8 e 7.7).
+- **4.5:** ele empurrou o microfone até a Yara, não puxou a cadeira. Mudam a mensagem dos investidores, a resposta da Yara e o brinde.
+- **Currículo:** a Íris guarda a cópia; a Yara devolveu o original no Cap. 0.
+- **Cadeira 14:** perdeu a etiqueta e mora na copa.
+- **Gaveta da Íris:** a embalagem de bolacha é da véspera (7.4), e o rascunho é da ata do 4.5.
+- **Final da Maya:** ele lê 4 motivos e sobram 37. A cena abre com garoa; a chuva forte cai no Enter.
+- **ZecaPudim:** sem voz gravada na primeira versão. As falas `(voz)` aparecem como texto.
+- **`old_menu_theme`:** música própria. O final da Yara só entra no jogo com ela pronta.
 
 ## 1. A cena comum: efetivação
 **Sexta, uma semana depois do evento, 16h58, sala de dados.**
@@ -425,13 +439,13 @@ Os CGs dos finais usam as letras A a E e números neutros nos arquivos, para nã
 
 | Asset | Tipo | Episódio | Caminho definitivo (dentro de `game/`) | Situação | Prioridade |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| CG final A · O fio curto | CG | final da Yara | `images/cg/end_cg1.png` | falta | Essencial |
-| CG final B · Linha 31 | CG | final da Lia | `images/cg/end_cg2.png` | falta | Essencial |
-| CG final C · A gaveta aberta | CG | final da Íris | `images/cg/end_cg3.png` | falta | Essencial |
-| CG final D · O notebook fechado | CG | final da Maya | `images/cg/end_cg4.png` | falta | Essencial |
-| CG final E · Causa raiz | CG | final de equipe | `images/cg/end_cg5.png` | falta | Essencial |
-| Visitante de costas | sprite/expressão nova | último quadro | `images/characters/newcomer_back.png` | falta | Essencial |
-| Detalhe do último quadro (5 objetos) | objeto/ícone | último quadro | `images/props/` `last_detail_1.png`, `last_detail_2.png`, `last_detail_3.png`, `last_detail_4.png`, `last_detail_5.png` | falta | Bom ter |
+| CG final A · O fio curto | CG | final da Yara | `images/cg/end_cg1.png` | no jogo (2027-01-02) | Essencial |
+| CG final B · Linha 31 | CG | final da Lia | `images/cg/end_cg2.png` | no jogo (2027-01-02) | Essencial |
+| CG final C · A gaveta aberta | CG | final da Íris | `images/cg/end_cg3.png` | no jogo (2027-01-02) | Essencial |
+| CG final D · O notebook fechado | CG | final da Maya | `images/cg/end_cg4.png` | no jogo (2027-01-02) | Essencial |
+| CG final E · Causa raiz | CG | final de equipe | `images/cg/end_cg5.png` | no jogo (2027-01-02) | Essencial |
+| Visitante de costas | sprite/expressão nova | último quadro | `images/characters/newcomer_back.png` | no jogo (2027-01-02) | Essencial |
+| Detalhe do último quadro (5 objetos) | objeto/ícone | último quadro | `images/props/` `last_detail_1.png`, `last_detail_2.png`, `last_detail_3.png`, `last_detail_4.png`, `last_detail_5.png` | no jogo (2027-01-02) | Bom ter |
 | Música do menu antigo de Starlight | som/música | final da Yara | `audio/bgm/old_menu_theme.ogg` | falta | Essencial |
 | Música dos créditos | som/música | tela final | `audio/bgm/credits.ogg` | falta | Bom ter |
 
@@ -443,21 +457,21 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Sala de dados (dia e noite) · **reuso do Cap. 1** | cenário | cena comum; final B (noite) | `images/backgrounds/pixelneko_data_room.png`<br>`images/backgrounds/pixelneko_data_room_night.png` | placeholder (1 de 2 arquivos no disco) | Essencial |
 | Copa (dia e penumbra) · **reuso do Cap. 1** | cenário | o segundo café; final E | `images/backgrounds/pixelneko_break_room.png`<br>`images/backgrounds/pixelneko_break_room_dim.png` | existe | Essencial |
-| Terraço (dia, noite e amanhecer) · **reuso do Cap. 1** | cenário | final A (amanhecer) | `images/backgrounds/pixelneko_terrace.png`<br>`images/backgrounds/pixelneko_terrace_night.png`<br>`images/backgrounds/pixelneko_terrace_dawn.png` | falta | Essencial |
-| Arquivo da Íris (dia e noite) · **reuso do Cap. 3** | cenário | final C (noite) | `images/backgrounds/pixelneko_archive.png`<br>`images/backgrounds/pixelneko_archive_night.png` | falta | Essencial |
-| Calçada e ponto de ônibus (fim de tarde e chuva à noite) · **reuso do Cap. 3** | cenário | final D (chuva) | `images/backgrounds/street_bus_stop.png`<br>`images/backgrounds/street_bus_stop_rain.png` | falta | Essencial |
-| Ônibus por dentro (manhã e noite) · **reuso do Cap. 6** | cenário | final D (noite) | `images/backgrounds/city_bus_interior.png`<br>`images/backgrounds/city_bus_interior_night.png` | falta | Essencial |
-| Lobby com o telão apagado (dia e noite) · **reuso do Cap. 1** | cenário | último quadro | `images/backgrounds/pixelneko_lobby_blank.png`<br>`images/backgrounds/pixelneko_lobby_blank_night.png` | falta | Essencial |
-| Yara sem o fone (7 expressões) · **reuso do Cap. 6** | sprite/expressão nova | todos | `images/characters/` `yara_nophones_neutral.png`, `yara_nophones_smug.png`, `yara_nophones_blush.png`, `yara_nophones_shock.png`, `yara_nophones_explaining.png`, `yara_nophones_happy.png`, `yara_nophones_sad.png` | falta | Essencial |
+| Terraço (dia, noite e amanhecer) · **reuso do Cap. 1** | cenário | final A (amanhecer) | `images/backgrounds/pixelneko_rooftop.png`<br>`images/backgrounds/pixelneko_rooftop_night.png`<br>`images/backgrounds/pixelneko_rooftop_dawn.png` | no jogo (2027-01-02) | Essencial |
+| Arquivo da Íris (dia e noite) · **reuso do Cap. 3** | cenário | final C (noite) | `images/backgrounds/pixelneko_archive.png`<br>`images/backgrounds/pixelneko_archive_night.png` | no jogo (2027-01-02) | Essencial |
+| Calçada e ponto de ônibus (fim de tarde e chuva à noite) · **reuso do Cap. 3** | cenário | final D (chuva) | `images/backgrounds/street_bus_stop.png`<br>`images/backgrounds/street_bus_stop_rain.png` | no jogo (2027-01-02) | Essencial |
+| Ônibus por dentro (manhã e noite) · **reuso do Cap. 6** | cenário | final D (noite) | `images/backgrounds/city_bus_interior.png`<br>`images/backgrounds/city_bus_interior_night.png` | no jogo (2027-01-02) | Essencial |
+| Lobby com o telão apagado (dia e noite) · **reuso do Cap. 1** | cenário | último quadro | `images/backgrounds/pixelneko_lobby_blank.png`<br>`images/backgrounds/pixelneko_lobby_blank_night.png` | no jogo (2027-01-02) | Essencial |
+| Yara sem o fone (7 expressões) · **reuso do Cap. 6** | sprite/expressão nova | todos | `images/characters/` `yara_nophones_neutral.png`, `yara_nophones_smug.png`, `yara_nophones_blush.png`, `yara_nophones_shock.png`, `yara_nophones_explaining.png`, `yara_nophones_happy.png`, `yara_nophones_sad.png` | no jogo (2027-01-02) | Essencial |
 | Lia, 5 expressões do Cap. 0 · **reuso do Cap. 1** | sprite/expressão nova | todos | `images/characters/` `lia_neutral.png`, `lia_excited.png`, `lia_grin.png`, `lia_panic.png`, `lia_explaining.png` | placeholder | Essencial |
 | Lia corada e Lia quieta · **reuso do Cap. 2** | sprite/expressão nova | final B | `images/characters/lia_blush.png`<br>`images/characters/lia_sad.png` | existe | Essencial |
-| Íris, 6 expressões · **reuso do Cap. 3** | sprite/expressão nova | todos | `images/characters/` `iris_neutral.png`, `iris_explaining.png`, `iris_happy.png`, `iris_panic.png`, `iris_blush.png`, `iris_sad.png` | falta | Essencial |
-| Maya, 6 expressões · **reuso do Cap. 4** | sprite/expressão nova | todos | `images/characters/` `maya_neutral.png`, `maya_explaining.png`, `maya_happy.png`, `maya_shock.png`, `maya_blush.png`, `maya_sad.png` | falta | Essencial |
-| Crachá provisório (3 estados) · **reuso do Cap. 3** | objeto/ícone | cena comum, final C | `images/props/badge_plain.png`<br>`images/props/badge_label.png`<br>`images/props/badge_junior.png` | falta | Essencial |
-| Print do ranking com dois furos de grampo · **reuso do Cap. 4** | objeto/ícone | final A | `images/props/ranking_print.png` | falta | Essencial |
-| Dois cafés e um parafuso · **reuso do Cap. 6** | objeto/ícone | o segundo café | `images/props/two_coffees.png` | falta | Bom ter |
-| Caneca etiquetada · **reuso do Cap. 3** | objeto/ícone | final C | `images/props/labelled_mug.png` | falta | Bom ter |
-| Dragão da sala de espera (dormindo e espirrando) · **reuso do Cap. 7** | objeto/ícone | final B | `images/props/waiting_dragon_sleep.png`<br>`images/props/waiting_dragon_sneeze.png` | falta | Essencial |
+| Íris, 6 expressões · **reuso do Cap. 3** | sprite/expressão nova | todos | `images/characters/` `iris_neutral.png`, `iris_explaining.png`, `iris_happy.png`, `iris_panic.png`, `iris_blush.png`, `iris_sad.png` | no jogo (2027-01-02) | Essencial |
+| Maya, 6 expressões · **reuso do Cap. 4** | sprite/expressão nova | todos | `images/characters/` `maya_neutral.png`, `maya_explaining.png`, `maya_happy.png`, `maya_shock.png`, `maya_blush.png`, `maya_sad.png` | no jogo (2027-01-02) | Essencial |
+| Crachá provisório (3 estados) · **reuso do Cap. 3** | objeto/ícone | cena comum, final C | `images/props/badge_plain.png`<br>`images/props/badge_label.png`<br>`images/props/badge_junior.png` | no jogo (2027-01-02) | Essencial |
+| Print do ranking com dois furos de grampo · **reuso do Cap. 4** | objeto/ícone | final A | `images/props/ranking_print.png` | no jogo (2027-01-02) | Essencial |
+| Dois cafés e um parafuso · **reuso do Cap. 6** | objeto/ícone | o segundo café | `images/props/two_coffees.png` | no jogo (2027-01-02) | Bom ter |
+| Caneca etiquetada · **reuso do Cap. 3** | objeto/ícone | final C | `images/props/labelled_mug.png` | no jogo (2027-01-02) | Bom ter |
+| Dragão da sala de espera (dormindo e espirrando) · **reuso do Cap. 7** | objeto/ícone | final B | `images/props/waiting_dragon_sleep.png`<br>`images/props/waiting_dragon_sneeze.png` | no jogo (2027-01-02) | Essencial |
 | Música do escritório · **reuso do Cap. 1** | som/música | último quadro | `audio/bgm/office_slice_of_life.ogg` | placeholder | Essencial |
 | Chuva fina e elevador · **reuso do Cap. 2** | som/música | final D | `audio/sfx/soft_rain.ogg`<br>`audio/sfx/elevator_ding.ogg` | existe | Bom ter |
 
@@ -524,7 +538,7 @@ Não contam de novo no total. O prompt fica no capítulo de origem.
 ## Dúvidas e riscos
 1. **Regra da escolha (resolvido em 2026-12-27).** `progression-and-affinity` abre o menu para todas com Rank 4 ou mais.
 2. **Equipe por vontade própria (aprovado em 2026-12-27).** Dá para escolher a equipe mesmo com Rank 4.
-3. **Voz do ZecaPudim.** A bíblia permite voz de fundo. Se não houver gravação, a chamada vira texto, e a primeira conversa perde um pouco.
+3. **Voz do ZecaPudim.** Decidido em 2027-01-02: sem gravação na primeira versão; a chamada vira texto.
 4. **Música do beta fechado.** É preciso ter uma faixa curta própria ou com licença livre, registrada em `CREDITS.md`. É a única cena que depende de áudio.
 5. **Salto de três meses.** Serve para haver outro Open House. Se parecer longo, "um mês depois" funciona igual.
 6. **Rank 4 e 5 com a mesma cena.** O final não muda entre os dois; o Rank 5 já ganhou o Bond Event 5. Se quiser diferença, sugiro 1 fala a mais, não outro final.

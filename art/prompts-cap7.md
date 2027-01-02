@@ -17,7 +17,7 @@ No Capítulo 7 chega o Mega Evento: dez vezes mais jogadores, trinta e oito mil 
 3. Ilustrações, de cima para baixo na tabela.
 4. Objetos, de cima para baixo na tabela.
 
-Itens "Bom ter" ficam para o fim da lista deles.
+As listas seguem a ordem em que as imagens aparecem na história.
 
 ## Como montar cada prompt
 
@@ -42,18 +42,18 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | select (Spark) | 7.1 | `ch07_p1_spark_select.png` a `ch07_p4_spark_select.png` | **Folha pronta** |
-| 2 | withColumn | 7.1 | `ch07_p5_with_column.png` a `ch07_p8_with_column.png` | **Folha pronta** |
-| 3 | Preguiçoso x ação | 7.2 | `ch07_p9_lazy_action.png` a `ch07_p12_lazy_action.png` | **Folha pronta** |
-| 4 | groupBy (Spark) | 7.2 | `ch07_p13_spark_group_by.png` a `ch07_p16_spark_group_by.png` | **Folha pronta** |
-| 5 | Partição | 7.3 | `ch07_p17_partition.png` a `ch07_p20_partition.png` | **Folha pronta** |
-| 6 | Skew | 7.3 | `ch07_p21_skew.png` a `ch07_p24_skew.png` | **Folha pronta** |
-| 7 | Shuffle | 7.4 | `ch07_p25_shuffle.png` a `ch07_p28_shuffle.png` | **Folha pronta** |
-| 8 | join (Spark) | 7.4 | `ch07_p29_spark_join.png` a `ch07_p32_spark_join.png` | **Folha pronta** |
-| 9 | Broadcast | 7.5 | `ch07_p33_broadcast.png` a `ch07_p36_broadcast.png` | **Folha pronta** |
-| 10 | Cache | 7.5 | `ch07_p37_cache.png` a `ch07_p40_cache.png` | **Folha pronta** |
-| 11 | Ler o explain | 7.6 | `ch07_p41_explain.png` a `ch07_p44_explain.png` | **Folha pronta** |
-| 12 | Escrita particionada | 7.7 | `ch07_p45_partitioned_write.png` a `ch07_p48_partitioned_write.png` | **Folha pronta** |
+| 1 | select (Spark) | 7.1 | `ch07_p1_spark_select.png` a `ch07_p4_spark_select.png` | **No jogo** (2027-01-02) |
+| 2 | withColumn | 7.1 | `ch07_p5_with_column.png` a `ch07_p8_with_column.png` | **No jogo** (2027-01-02) |
+| 3 | Preguiçoso x ação | 7.2 | `ch07_p9_lazy_action.png` a `ch07_p12_lazy_action.png` | **No jogo** (2027-01-02) |
+| 4 | groupBy (Spark) | 7.2 | `ch07_p13_spark_group_by.png` a `ch07_p16_spark_group_by.png` | **No jogo** (2027-01-02) |
+| 5 | Partição | 7.3 | `ch07_p17_partition.png` a `ch07_p20_partition.png` | **No jogo** (2027-01-02) |
+| 6 | Skew | 7.3 | `ch07_p21_skew.png` a `ch07_p24_skew.png` | **No jogo** (2027-01-02) |
+| 7 | Shuffle | 7.4 | `ch07_p25_shuffle.png` a `ch07_p28_shuffle.png` | **No jogo** (2027-01-02) |
+| 8 | join (Spark) | 7.4 | `ch07_p29_spark_join.png` a `ch07_p32_spark_join.png` | **No jogo** (2027-01-02) |
+| 9 | Broadcast | 7.5 | `ch07_p33_broadcast.png` a `ch07_p36_broadcast.png` | **No jogo** (2027-01-02) |
+| 10 | Cache | 7.5 | `ch07_p37_cache.png` a `ch07_p40_cache.png` | **No jogo** (2027-01-02) |
+| 11 | Ler o explain | 7.6 | `ch07_p41_explain.png` a `ch07_p44_explain.png` | **No jogo** (2027-01-02) |
+| 12 | Escrita particionada | 7.7 | `ch07_p45_partitioned_write.png` a `ch07_p48_partitioned_write.png` | **No jogo** (2027-01-02) |
 
 **Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
@@ -197,8 +197,8 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pixelneko_rooftop_night.png` | Terraço, à noite | 7.4 (véspera com a Maya) | `game/images/backgrounds/pixelneko_rooftop.png` | Essencial | Falta |
-| `karaoke_room.png` | Karaokê da esquina | Bond da Maya, Rank 4 | nenhuma | Bom ter | Falta |
+| `pixelneko_rooftop_night.png` | Terraço, à noite | 7.4 (véspera com a Maya) | `game/images/backgrounds/pixelneko_rooftop.png` | Essencial | **Gerado** (2027-01-02) |
+| `karaoke_room.png` | Karaokê da esquina | Bond da Maya, Rank 4 | nenhuma | Bom ter | **Gerado** (2027-01-02) |
 
 ### Estilo de cenário
 
@@ -236,8 +236,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ch07_cg1.png` | O notebook preto | 7.6, cena 7 | `game/images/characters/yara_nophones_neutral.png`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
-| `ch07_cg2.png` | Um pixel | 7.7, cena 9 | `game/images/characters/yara_nophones_happy.png`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_lobby_blank_night.png` | Essencial | Falta |
+| `ch07_cg1.png` | O notebook preto | 7.6, cena 7 | `game/images/characters/yara_nophones_neutral.png`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | **Gerado** (2027-01-02) |
+| `ch07_cg2.png` | Um pixel | 7.7, cena 9 | `game/images/characters/yara_nophones_happy.png`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_lobby_blank_night.png` | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de ilustração
 
@@ -277,7 +277,7 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `waiting_dragon_sleep.png`<br>`waiting_dragon_sneeze.png` | Dragão da sala de espera | 7.6 e final B | nenhuma | Essencial | Falta |
+| `waiting_dragon_sleep.png`<br>`waiting_dragon_sneeze.png` | Dragão da sala de espera | 7.6 e final B | nenhuma | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de objeto
 

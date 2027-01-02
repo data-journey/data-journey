@@ -17,7 +17,7 @@ No Capítulo 5 eles descobrem que a porta aberta aos bots é um código da Lia. 
 3. Ilustrações, de cima para baixo na tabela.
 4. Objetos, de cima para baixo na tabela.
 
-Itens "Bom ter" ficam para o fim da lista deles.
+As listas seguem a ordem em que as imagens aparecem na história.
 
 ## Como montar cada prompt
 
@@ -41,15 +41,15 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | GET e status | 5.1 | `ch05_p1_get_status.png` a `ch05_p4_get_status.png` | **Folha pronta** |
-| 2 | Parâmetros | 5.1 | `ch05_p5_params.png` a `ch05_p8_params.png` | **Folha pronta** |
-| 3 | JSON aninhado | 5.2 | `ch05_p9_nested_json.png` a `ch05_p12_nested_json.png` | **Folha pronta** |
-| 4 | Token e 401 | 5.2 | `ch05_p13_token.png` a `ch05_p16_token.png` | **Folha pronta** |
-| 5 | 4xx x 5xx | 5.3 | `ch05_p17_error_families.png` a `ch05_p20_error_families.png` | **Folha pronta** |
-| 6 | while | 5.3 | `ch05_p21_while.png` a `ch05_p24_while.png` | **Folha pronta** |
-| 7 | Paginação | 5.4 | `ch05_p25_pagination.png` a `ch05_p28_pagination.png` | **Folha pronta** |
-| 8 | 429 com espera | 5.4 | `ch05_p29_rate_limit.png` a `ch05_p32_rate_limit.png` | **Folha pronta** |
-| 9 | Código único do pedido | 5.5 | `ch05_p33_post_key.png` a `ch05_p36_post_key.png` | **Folha pronta** |
+| 1 | GET e status | 5.1 | `ch05_p1_get_status.png` a `ch05_p4_get_status.png` | **No jogo** (2027-01-02) |
+| 2 | Parâmetros | 5.1 | `ch05_p5_params.png` a `ch05_p8_params.png` | **No jogo** (2027-01-02) |
+| 3 | JSON aninhado | 5.2 | `ch05_p9_nested_json.png` a `ch05_p12_nested_json.png` | **No jogo** (2027-01-02) |
+| 4 | Token e 401 | 5.2 | `ch05_p13_token.png` a `ch05_p16_token.png` | **No jogo** (2027-01-02) |
+| 5 | 4xx x 5xx | 5.3 | `ch05_p17_error_families.png` a `ch05_p20_error_families.png` | **No jogo** (2027-01-02) |
+| 6 | while | 5.3 | `ch05_p21_while.png` a `ch05_p24_while.png` | **No jogo** (2027-01-02) |
+| 7 | Paginação | 5.4 | `ch05_p25_pagination.png` a `ch05_p28_pagination.png` | **No jogo** (2027-01-02) |
+| 8 | 429 com espera | 5.4 | `ch05_p29_rate_limit.png` a `ch05_p32_rate_limit.png` | **No jogo** (2027-01-02) |
+| 9 | Código único do pedido | 5.5 | `ch05_p33_post_key.png` a `ch05_p36_post_key.png` | **No jogo** (2027-01-02) |
 
 **Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
@@ -163,9 +163,9 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `player_bedroom_night.png` | Quarto do protagonista, 2h50 da madrugada | 5.3 e 6.2 | `game/images/backgrounds/player_bedroom.png` | Essencial | Falta |
-| `pixelneko_break_room_dim.png` | Copa apagada | 5.5 e 7.4 | `game/images/backgrounds/pixelneko_break_room.png` | Essencial | Falta |
-| `station_photo_booth.png` | Cabine de fotos da estação | Bond da Maya, Rank 2 | nenhuma | Bom ter | Falta |
+| `player_bedroom_night.png` | Quarto do protagonista, 2h50 da madrugada | 5.3 e 6.2 | `game/images/backgrounds/player_bedroom.png` | Essencial | **Gerado** (2027-01-02) |
+| `pixelneko_break_room_dim.png` | Copa apagada | 5.5 e 7.4 | `game/images/backgrounds/pixelneko_break_room.png` | Essencial | **Gerado** (2027-01-02) |
+| `station_photo_booth.png` | Cabine de fotos da estação | Bond da Maya, Rank 2 | nenhuma | Bom ter | **Gerado** (2027-01-02) |
 
 ### Estilo de cenário
 
@@ -213,8 +213,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ch05_cg1.png` | Trinta segundos | 5.4, cena 3 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
-| `ch05_cg2.png` | O chão da copa | 5.5, cenas 1 e 2 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_break_room.png` | Essencial | Falta |
+| `ch05_cg1.png` | Trinta segundos | 5.4, cena 3 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | **Gerado** (2027-01-02) |
+| `ch05_cg2.png` | O chão da copa | 5.5, cenas 1 e 2 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_break_room.png` | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de ilustração
 
@@ -254,7 +254,7 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `blank_note.png` | Post-it em branco no monitor | 5.5 e 6.5 | nenhuma | Bom ter | Falta |
+| `blank_note.png` | Post-it em branco no monitor | 5.5 e 6.5 | nenhuma | Bom ter | **Gerado** (2027-01-02) |
 
 ### Estilo de objeto
 

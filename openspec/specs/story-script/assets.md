@@ -298,6 +298,8 @@ Contados a partir das tabelas "Assets novos" dos capítulos. Reaproveitados não
 
 O Cap. 1 parece maior porque recebe o que já existe do Cap. 0 e os cenários usados até o fim. Uma linha só conta como "placeholder" mesmo quando parte dos arquivos dela falta (ex.: a sala de dados tem o dia, falta a noite). Os 12 painéis do Cap. 0 ficam fora desta conta.
 
+**Atualização (2027-01-02):** todas as imagens de cenário, ilustração, sprite e objeto dos Caps. 3 a 7 e dos finais, e os quadros do Guia Mangá, estão em `game/images/`. As contagens acima são de 2026-12-27; vale a coluna Situação de cada capítulo.
+
 **Só o Essencial que falta:** 10 cenários; 15 CGs; 6 linhas de sprite; 5 objetos; 82 guias; 5 sons.
 
 ## 8. Escopo e pontos abertos
