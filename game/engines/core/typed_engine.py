@@ -125,9 +125,18 @@ def python_error(rows: list[OutputRow]) -> RunError | None:
     return next((row.error for row in rows if row.error), None)
 
 
+# `=>` and `=<`: the symbol typed back to front.
+SWAPPED_SYMBOL = re.compile(r"=[<>]")
+
+
 def code_only(piece: str) -> str:
     """`piece` without its texts and comments, for the checks that look for a symbol or a word."""
     return _TEXT_OR_COMMENT.sub("", piece)
+
+
+def is_blank(piece: str) -> bool:
+    """Nothing written, or only a comment. A text between quotes is not blank."""
+    return not _TEXT_OR_COMMENT.sub(lambda found: "" if found[0].startswith("#") else found[0], piece).strip()
 
 
 def show_spaces(text: str) -> str:

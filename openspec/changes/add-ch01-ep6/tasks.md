@@ -11,5 +11,5 @@
 
 ## 3. Prova
 - [x] 3.1 Jogado por piloto automático (2026-12-28): 5 percursos, com a Yara chamada, a Lia chamada, o gato antes, salvar e carregar no chat, e voltar atrás na escolha que dá ponto
-- [ ] 3.2 Criador joga "Protótipos > Episódio 1.6 inteiro" e aprova (dono: criador)
+- [ ] 3.2 Criador joga o episódio 1.6 em "Novo Jogo" e aprova (dono: criador)
 - [ ] 3.3 Tempo do episódio entre 15 e 25 minutos, medido com uma pessoa lendo (dono: criador)

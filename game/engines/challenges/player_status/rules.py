@@ -5,7 +5,7 @@ import re
 from engines.core.contracts import MentorPose
 from engines.core.fixed_cases import FileCase
 from engines.core.mentors import EXPR_EXPLAINING, EXPR_SMUG, MENTOR_YARA
-from engines.core.typed_engine import OutputRow, PieceSlot, code_only, first_match
+from engines.core.typed_engine import SWAPPED_SYMBOL, OutputRow, PieceSlot, code_only, first_match
 from engines.python_runner.errors import ErrorKind
 
 LINE_CONDITION = "line_condition"
@@ -22,6 +22,7 @@ CASE_TWO_DAYS = "two_days"
 CASE_TODAY = "today"
 CASE_ONE_WEEK = "one_week"
 CASE_EIGHT_DAYS = "eight_days"
+CASE_THIRTY_DAYS = "thirty_days"
 
 # Days away and the right answer. The first account is his own: two nights without opening the game.
 ACCOUNTS: dict[str, tuple[int, str]] = {
@@ -29,6 +30,7 @@ ACCOUNTS: dict[str, tuple[int, str]] = {
     CASE_TODAY: (0, ACTIVE),
     CASE_ONE_WEEK: (7, RESTING),
     CASE_EIGHT_DAYS: (8, LOST),
+    CASE_THIRTY_DAYS: (30, LOST),
 }
 CASES: tuple[FileCase, ...] = tuple(
     FileCase(case_id, (f"days_away = {days}", *FIRST_BRANCH), PRINTED_STATUS.format(status=status))
@@ -73,6 +75,7 @@ ERR_NO_CONDITION = "NO_CONDITION"
 ERR_NO_STATUS = "NO_STATUS"
 ERR_ELSE_WITH_QUESTION = "ELSE_WITH_QUESTION"
 ERR_NO_COLON = "NO_COLON"
+ERR_SWAPPED_SYMBOL = "SWAPPED_SYMBOL"
 ERR_COMPARED = "COMPARED"
 ERR_NO_QUOTES = "NO_QUOTES"
 ERR_PYTHON = "PYTHON"
@@ -88,6 +91,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_NO_STATUS: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_ELSE_WITH_QUESTION: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_NO_COLON: (MENTOR_YARA, EXPR_SMUG),
+    ERR_SWAPPED_SYMBOL: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_COMPARED: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_NO_QUOTES: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_PYTHON: (MENTOR_YARA, EXPR_EXPLAINING),
@@ -98,11 +102,11 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_WRONG_RANGE: (MENTOR_YARA, EXPR_EXPLAINING),
 }
 
-# Answers in the order of `ACCOUNTS` (2, 0, 7 and 8 days) -> the mistake in the condition.
+# Answers in the order of `ACCOUNTS` (2, 0, 7, 8 and 30 days) -> the mistake in the condition.
 ERROR_BY_STATUSES: dict[tuple[str, ...], str] = {
-    (RESTING, ACTIVE, LOST, LOST): ERR_SEVEN_MISSED,
-    (LOST, ACTIVE, RESTING, RESTING): ERR_REVERSED,
-    (LOST, ACTIVE, LOST, RESTING): ERR_REVERSED,
+    (RESTING, ACTIVE, LOST, LOST, LOST): ERR_SEVEN_MISSED,
+    (LOST, ACTIVE, RESTING, RESTING, RESTING): ERR_REVERSED,
+    (LOST, ACTIVE, LOST, RESTING, RESTING): ERR_REVERSED,
 }
 
 
@@ -118,6 +122,7 @@ def diagnose_python(rows: list[OutputRow], pieces: tuple[str, ...]) -> str:
         (not status, ERR_NO_STATUS),
         (not condition, ERR_NO_CONDITION),
         (condition.startswith("else"), ERR_ELSE_WITH_QUESTION),
+        (SWAPPED_SYMBOL.search(code_only(condition)) is not None, ERR_SWAPPED_SYMBOL),
         (not code_only(condition).rstrip().endswith(":"), ERR_NO_COLON),
         (_COMPARES_STATUS.match(status) is not None, ERR_COMPARED),
         (is_bare_word, ERR_NO_QUOTES),

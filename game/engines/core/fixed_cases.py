@@ -5,11 +5,12 @@ must work for all of them. Each challenge adds its tables and `find_error`.
 """
 
 from abc import abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from engines.core.contracts import (
     DEFAULT_LANGUAGE,
     NO_HINT,
+    STATUS_PASS,
     STATUS_PENDING,
     ChallengeResult,
     LocalizedText,
@@ -29,6 +30,15 @@ class FileCase:
     case_id: str
     given_lines: tuple[str, ...]
     expected: str
+    # The other files of the project in this test, as (name, content): what `import` and `open` find.
+    files: tuple[tuple[str, str], ...] = ()
+
+
+def reward_expected_error(row: OutputRow, kind: ErrorKind, shown: str) -> OutputRow:
+    """A test whose right ending is Python stopping with an error of this `kind`."""
+    if row.error is None or row.error.kind is not kind:
+        return row
+    return replace(row, status=STATUS_PASS, actual=shown, error=None)
 
 
 class FixedCasesEngine(TypedPieceEngine):
@@ -69,7 +79,7 @@ class FixedCasesEngine(TypedPieceEngine):
         rows: list[OutputRow] = []
         slow_run: RunOutcome | None = None
         for row, case in zip(self.pending_rows(), self.cases, strict=True):
-            outcome = slow_run or run_code("\n".join((*case.given_lines, *lines_below)))
+            outcome = slow_run or run_code("\n".join((*case.given_lines, *lines_below)), dict(case.files))
             if outcome.error is not None and outcome.error.kind is ErrorKind.SLOW:
                 slow_run = outcome
             rows.append(tested_row(row, outcome))

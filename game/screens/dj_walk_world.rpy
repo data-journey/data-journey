@@ -1,6 +1,6 @@
 ## Mapa andável, de manhã: a rua, a casa, a padaria e o estúdio.
 ## Uso no capítulo: `call dj_run_city_morning("<episódio que dá o dia>", "<label do café>")` antes do cartão de abertura.
-## Regras (colisão, portas, caminho) em engines/story/city_map.py. Spec: openspec/changes/add-city-map/proposal.md
+## Regras (colisão, portas, caminho) em engines/story/city_map.py. Spec: openspec/changes/archive/2026-12-31-add-city-map/proposal.md
 
 define DJ_WALK_CELL = (72, 104)
 ## Linha dos pés dentro do quadro da folha.
@@ -20,7 +20,6 @@ init -1 python:
         pygame.K_RIGHT: FACING_RIGHT, pygame.K_d: FACING_RIGHT,
         pygame.K_UP: FACING_UP, pygame.K_w: FACING_UP,
     }
-    DJ_WALK_USE_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
     ## De quanto em quanto tempo a tela confere se o boneco pisou numa porta.
     DJ_WALK_CHECK_SECONDS = 0.05
     DJ_WALK_PROMPT_GAP = 14
@@ -111,12 +110,13 @@ init -1 python:
             if ev.type == pygame.KEYUP and ev.key in DJ_WALK_KEYS:
                 self.held = [key for key in self.held if key != DJ_WALK_KEYS[ev.key]]
                 raise renpy.IgnoreEvent()
-            if ev.type == pygame.KEYDOWN and ev.key in DJ_WALK_USE_KEYS:
-                return self.use(self.near())
             if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
                 self.click(x, y)
                 raise renpy.IgnoreEvent()
             return self.arrive()
+
+        def use_near(self):
+            return self.use(self.near())
 
         def use(self, spot):
             if spot is None or not self.is_open(spot):
@@ -230,6 +230,9 @@ screen dj_walk_world(day_episode_id, scene_id, start, facing, visited, people):
                 sensitive is_open
                 action Return(place_id)
                 alt "{}. {}".format(__(name), __(note))
+
+    ## Depois dos atalhos, para receber a tecla antes deles: andar com as setas pode deixar o foco em "Casa".
+    key ["K_RETURN", "K_KP_ENTER", "K_SPACE"] action Function(world.use_near)
 
     frame:
         align (0.0, 1.0)

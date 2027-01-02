@@ -64,6 +64,7 @@ ERR_GLUED = "GLUED"
 ERR_CONVERTED_LATE = "CONVERTED_LATE"
 ERR_HALF_CONVERTED = "HALF_CONVERTED"
 ERR_NOT_A_NUMBER = "NOT_A_NUMBER"
+ERR_SQUARE_BRACKETS = "SQUARE_BRACKETS"
 ERR_FIXED_TOTAL = "FIXED_TOTAL"
 ERR_TOTAL_DIFFERS = "TOTAL_DIFFERS"
 ERR_PYTHON = "PYTHON"
@@ -73,6 +74,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_CONVERTED_LATE: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_HALF_CONVERTED: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_NOT_A_NUMBER: (MENTOR_LIA, EXPR_PANIC),
+    ERR_SQUARE_BRACKETS: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_FIXED_TOTAL: (MENTOR_LIA, EXPR_PANIC),
     ERR_TOTAL_DIFFERS: (MENTOR_LIA, EXPR_EXPLAINING),
     ERR_PYTHON: (MENTOR_LIA, EXPR_EXPLAINING),
@@ -81,12 +83,15 @@ ERROR_BY_KIND: dict[ErrorKind, str] = {ErrorKind.TYPE: ERR_HALF_CONVERTED, Error
 
 
 _CONVERTS = re.compile(r"\bint\s*\(")
+_SQUARE_BRACKETS = re.compile(r"\bint\s*\[")
 
 
 def diagnose(rows: list[OutputRow], piece: str) -> str:
     """Why the total is wrong, from what Python said or from the number that came out."""
     error = python_error(rows)
     if error is not None:
+        if _SQUARE_BRACKETS.search(piece):
+            return ERR_SQUARE_BRACKETS
         if "," in piece:
             return ERR_PYTHON
         return ERROR_BY_KIND.get(error.kind, ERR_PYTHON)

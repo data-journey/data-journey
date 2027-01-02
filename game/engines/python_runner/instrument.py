@@ -10,6 +10,8 @@ NAME_TICK = "_dj_tick"
 NAME_SIZE = "_dj_size"
 NAME_CALCULATE = "_dj_calculate"
 NAME_CALCULATE_IN_PLACE = "_dj_calculate_in_place"
+NAME_ANY_ERROR = "_dj_any_error"
+NAME_RAISED = "_dj_raised"
 
 # `len` never walks its argument; measuring it would make `while len(values) < n` slow.
 UNMEASURED_FUNCTIONS = frozenset({"len"})
@@ -45,17 +47,47 @@ class Instrumenter(ast.NodeTransformer):
 
     visit_For = visit_While = visit_FunctionDef = _with_tick  # noqa: N815 (names set by `ast`)
 
+    def visit_Lambda(self, node: ast.Lambda) -> ast.Lambda:
+        """`lambda x: value` becomes `lambda x: tick() or value`: the tick gives None, so `value` is the answer."""
+        self.generic_visit(node)
+        values = [_call(NAME_TICK, [], node), node.body]
+        node.body = ast.copy_location(ast.BoolOp(op=ast.Or(), values=values), node)
+        return node
+
     def _with_size(self, node: ast.expr) -> ast.expr:
-        """Lists, tuples, dicts and f-strings being built (not the names on the left of `=`)."""
+        """Lists, sets, tuples, dicts and f-strings being built (not the names on the left of `=`)."""
         self.generic_visit(node)
         is_target = isinstance(getattr(node, "ctx", None), ast.Store)
         return node if is_target else _sized(node)
 
-    visit_List = visit_Tuple = visit_Dict = visit_JoinedStr = _with_size  # noqa: N815
+    visit_List = visit_Set = visit_Tuple = visit_Dict = visit_JoinedStr = _with_size  # noqa: N815
+
+    visit_ListComp = visit_SetComp = visit_DictComp = _with_size  # noqa: N815
+
+    def visit_comprehension(self, node: ast.comprehension) -> ast.comprehension:
+        """`for x in values` becomes `for x in values if not tick()`: the tick gives None, so every item stays."""
+        self.generic_visit(node)
+        tick = _call(NAME_TICK, [], node.iter)
+        node.ifs.insert(0, ast.copy_location(ast.UnaryOp(op=ast.Not(), operand=tick), node.iter))
+        return node
 
     def visit_FormattedValue(self, node: ast.FormattedValue) -> ast.FormattedValue:
         """Only the value: the format after `:` must stay a plain f-string piece."""
         node.value = _sized(self.visit(node.value))
+        return node
+
+    def visit_ExceptHandler(self, node: ast.ExceptHandler) -> ast.ExceptHandler:
+        """A bare `except:` catches every Python error, never the brakes (`CodeStopped`)."""
+        self.generic_visit(node)
+        if node.type is None:
+            node.type = ast.copy_location(ast.Name(id=NAME_ANY_ERROR, ctx=ast.Load()), node)
+        return node
+
+    def visit_Raise(self, node: ast.Raise) -> ast.Raise:
+        """Marks the error the player raised on purpose: its message is shown, as in a terminal."""
+        self.generic_visit(node)
+        if node.exc is not None:
+            node.exc = _call(NAME_RAISED, [node.exc], node)
         return node
 
     def visit_BinOp(self, node: ast.BinOp) -> ast.Call:

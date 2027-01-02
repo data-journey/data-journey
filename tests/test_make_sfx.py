@@ -12,7 +12,8 @@ if str(TOOLS_DIR) not in sys.path:
 import make_sfx
 from qa_common import REPO_ROOT
 
-MAX_EFFECT_SECONDS = 1.0
+MAX_EFFECT_SECONDS = 2.1
+MAX_SEAM = 0.1
 SILENCE = 0.001
 OGG_MAGIC = b"OggS"
 
@@ -33,10 +34,15 @@ class TestMakeSfx(unittest.TestCase):
                 self.assertLess(abs(samples[0]), SILENCE)
                 self.assertLess(abs(samples[-1]), SILENCE)
 
+    def test_rain_repeats_without_a_seam(self):
+        rain = make_sfx.render_rain()
+        self.assertAlmostEqual(max(abs(sample) for sample in rain), make_sfx.RAIN_PEAK)
+        self.assertLess(abs(rain[-1] - rain[0]), MAX_SEAM)
+
     def test_game_paths_match_the_generated_files(self):
         script = (REPO_ROOT / "game" / "sound.rpy").read_text(encoding="utf-8")
         used = set(re.findall(r'"audio/sfx/(\w+)\.ogg"', script))
-        self.assertEqual(used, set(make_sfx.SOUND_EFFECTS))
+        self.assertEqual(used, set(make_sfx.EFFECT_NAMES))
         for name in used:
             with self.subTest(effect=name):
                 self.assertEqual((make_sfx.SFX_DIR / f"{name}.ogg").read_bytes()[:4], OGG_MAGIC)

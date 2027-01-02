@@ -7,7 +7,7 @@ init -1 python:
 
     from engines.core.contracts import resolve_localized
     from engines.screenplay.episodes import EPISODES
-    from engines.story.episodes import save_label, save_metadata
+    from engines.story.episodes import next_episode_id, save_label, save_metadata
     from engines.story.save_pages import AUTOMATIC_PAGES, EPISODE_PAGE, RECENT_SLOTS, next_page, previous_page, slot_to_replace
 
     ## O "_" inicial esconde este save provisório da lista e do botão Continuar.
@@ -58,6 +58,8 @@ init -1 python:
 
     def dj_next_episode_label(episode_id):
         """O próximo episódio; se ele ainda não existe nesta versão do jogo, o aviso de fim."""
+        global dj_waiting_episode
+        dj_waiting_episode = episode_id
         return episode_id if renpy.has_label(episode_id) else "dj_end_of_content"
 
 define config.autosave_slots = RECENT_SLOTS
@@ -65,10 +67,17 @@ define config.autosave_slots = RECENT_SLOTS
 label dj_end_of_content:
     scene bg pixelneko_lobby with dissolve
     $ show_vn_hud = False
+    $ renpy.checkpoint()
+    $ renpy.force_autosave(take_screenshot=True, block=True)
     narrator "[DJ_END_OF_CONTENT_TEXT!t]"
+    ## Save feito aqui, aberto numa versão que já tem o episódio seguinte: a história segue.
+    ## Save da v0.2.1-alpha não guardava qual era: é o seguinte ao último episódio aberto.
+    $ dj_waiting_episode = dj_waiting_episode or next_episode_id(dj_episode_id, EPISODES)
+    if renpy.has_label(dj_waiting_episode):
+        jump expression dj_waiting_episode
     return
 
-define DJ_END_OF_CONTENT_TEXT = _("Fim do que já está pronto. O próximo episódio está em produção.")
+define DJ_END_OF_CONTENT_TEXT = _("Fim do que já está pronto. O jogo salvou aqui, na página Automático: quando o próximo episódio sair, carregue e siga.")
 
 label dj_run_episode_opening(episode_id):
     $ show_vn_hud = False

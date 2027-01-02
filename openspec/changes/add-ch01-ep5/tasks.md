@@ -10,7 +10,7 @@
 
 ## 3. Prova
 - [x] 3.1 Jogado por piloto automático (2026-12-28): 5 percursos, com convite da Lia aceito e recusado, salvar e carregar no chat, e voltar na escolha do convite
-- [ ] 3.2 Criador joga "Protótipos > Episódio 1.5 inteiro" e aprova (dono: criador)
+- [ ] 3.2 Criador joga o episódio 1.5 em "Novo Jogo" e aprova (dono: criador)
 - [ ] 3.3 Tempo do episódio entre 15 e 25 minutos, medido com uma pessoa lendo (dono: criador)
 
 ## 4. Depois

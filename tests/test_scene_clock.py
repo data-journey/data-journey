@@ -12,15 +12,22 @@ if GAME_DIR not in sys.path:
 from engines.registry import DEFAULT_REGISTRY
 
 CHAPTERS_DIR = os.path.join(GAME_DIR, "chapters")
-CHALLENGE_CALL = re.compile(r'call dj_run_challenge\("(ch01_\w+)"\)')
+CHALLENGE_CALL = re.compile(r'call dj_run_challenge\("(ch0[12]_\w+)"\)')
 CLOCK = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
-# Dias da Semana 1 que já têm episódio
+# Dias que já têm episódio, da Semana 1 em diante
 EPISODES_BY_DAY = (
     ("ch01_ep1", "ch01_ep2"),
     ("ch01_ep3", "ch01_ep4"),
     ("ch01_ep5", "ch01_ep6"),
     ("ch01_ep7", "ch01_ep8"),
     ("ch01_ep9",),
+    ("ch02_ep1", "ch02_ep2"),
+    ("ch02_ep3", "ch02_ep4"),
+    ("ch02_ep5", "ch02_ep6"),
+    ("ch02_ep7",),
+    # O 2.8 atravessa a meia-noite: o relógio recomeça
+    ("ch02_ep8",),
+    ("ch02_ep9",),
 )
 
 

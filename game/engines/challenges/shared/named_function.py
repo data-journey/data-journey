@@ -12,7 +12,7 @@ FUNCTION_BODY: tuple[str, ...] = (
 FUNCTION_LINES: tuple[str, ...] = (f"def {NAME_MARK}(players):", *FUNCTION_BODY, "    return total")
 
 
-def card_lines(list_name: str, cards: tuple[tuple[str, int], ...], per_line: int = 1) -> tuple[str, ...]:
+def card_lines(list_name: str, cards: tuple[tuple[str, int | str], ...], per_line: int = 1) -> tuple[str, ...]:
     """A list of cards, `per_line` in each line. The matches are text, as they come from the server."""
     items = [f'{{"name": "{name}", "matches": "{matches}"}},' for name, matches in cards]
     lines = (" ".join(items[start : start + per_line]) for start in range(0, len(items), per_line))

@@ -63,6 +63,16 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
         en="The dictionary has no key {detail}.",
         ja="辞書に {detail} というキーがないよ。",
     ),
+    ErrorKind.ATTRIBUTE: line(
+        pt_br="Este valor não tem {detail} dentro dele.",
+        en="This value has no {detail} inside it.",
+        ja="この値の中に {detail} はないよ。",
+    ),
+    ErrorKind.IMPORT_NAME: line(
+        pt_br="Não deu para importar: {detail}. Confira o nome do arquivo e o da função.",
+        en="Could not import this: {detail}. Check the name of the file and of the function.",
+        ja="インポートできなかったよ：{detail}。ファイルと関数の名前を確かめよう。",
+    ),
     ErrorKind.ZERO_DIVISION: line(
         pt_br="Não dá para dividir por zero.",
         en="You cannot divide by zero.",
@@ -72,6 +82,16 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
         pt_br="O teste esperava outra resposta.",
         en="The test expected another answer.",
         ja="テストは別の答えを期待していたよ。",
+    ),
+    ErrorKind.RAISED: line(
+        pt_br="O raise parou o programa: {detail}",
+        en="raise stopped the program: {detail}",
+        ja="raise がプログラムを止めたよ：{detail}",
+    ),
+    ErrorKind.ARGUMENTS: line(
+        pt_br="Os parênteses entregaram coisa demais ou de menos para quem foi chamado.",
+        en="The parentheses handed over too much or too little to what was called.",
+        ja="丸かっこで渡したものと、受け取る側がほしいものの数が合わないよ。",
     ),
     ErrorKind.NOT_YET: line(
         pt_br="Este notebook ainda não entende: {detail}. Confira se escreveu certo.",
@@ -106,6 +126,31 @@ PYTHON_ERROR_LINES: dict[ErrorKind, LocalizedText] = {
 }
 
 
+# The name Python itself prints, so the player learns to recognise it. Guards of the notebook have none,
+# and an error raised on purpose already carries its own.
+PYTHON_ERROR_NAMES: dict[ErrorKind, str] = {
+    ErrorKind.SYNTAX: "SyntaxError",
+    ErrorKind.SYNTAX_QUOTE: "SyntaxError",
+    ErrorKind.SYNTAX_BRACKET: "SyntaxError",
+    ErrorKind.SYNTAX_COLON: "SyntaxError",
+    ErrorKind.SYNTAX_INDENT: "IndentationError",
+    ErrorKind.NAME: "NameError",
+    ErrorKind.LOCAL_NAME: "UnboundLocalError",
+    ErrorKind.TYPE: "TypeError",
+    ErrorKind.ARGUMENTS: "TypeError",
+    ErrorKind.VALUE: "ValueError",
+    ErrorKind.INDEX: "IndexError",
+    ErrorKind.KEY: "KeyError",
+    ErrorKind.ATTRIBUTE: "AttributeError",
+    ErrorKind.IMPORT_NAME: "ImportError",
+    ErrorKind.ZERO_DIVISION: "ZeroDivisionError",
+    ErrorKind.ASSERTION: "AssertionError",
+}
+NAME_SEPARATOR = " · "
+
+
 def describe_error(error: RunError, language: str | None) -> str:
-    """The sentence of `error` in the active language, without the line number."""
-    return resolve_localized(PYTHON_ERROR_LINES[error.kind], language).format(detail=error.detail)
+    """Python's name for the error and its friendly sentence in the active language, without the line number."""
+    sentence = resolve_localized(PYTHON_ERROR_LINES[error.kind], language).format(detail=error.detail)
+    name = PYTHON_ERROR_NAMES.get(error.kind)
+    return f"{name}{NAME_SEPARATOR}{sentence}" if name else sentence

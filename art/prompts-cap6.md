@@ -41,24 +41,26 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | Dependência | 6.1 | `ch06_p1_dependency.png` a `ch06_p4_dependency.png` | Falta |
-| 2 | Ciclo e ordem | 6.1 | `ch06_p5_cycle_order.png` a `ch06_p8_cycle_order.png` | Falta |
-| 3 | Agenda | 6.2 | `ch06_p9_schedule.png` a `ch06_p12_schedule.png` | Falta |
-| 4 | Nova tentativa | 6.2 | `ch06_p13_retry.png` a `ch06_p16_retry.png` | Falta |
-| 5 | Idempotência | 6.3 | `ch06_p17_idempotency.png` a `ch06_p20_idempotency.png` | Falta |
-| 6 | Carga incremental | 6.3 | `ch06_p21_incremental.png` a `ch06_p24_incremental.png` | Falta |
-| 7 | Bronze | 6.4 | `ch06_p25_bronze.png` a `ch06_p28_bronze.png` | Falta |
-| 8 | Silver | 6.4 | `ch06_p29_silver.png` a `ch06_p32_silver.png` | Falta |
-| 9 | Gold | 6.5 | `ch06_p33_gold.png` a `ch06_p36_gold.png` | Falta |
-| 10 | Teste de qualidade | 6.5 | `ch06_p37_quality_test.png` a `ch06_p40_quality_test.png` | Falta |
-| 11 | Log e alerta | 6.6 | `ch06_p41_log_alert.png` a `ch06_p44_log_alert.png` | Falta |
+| 1 | Dependência | 6.1 | `ch06_p1_dependency.png` a `ch06_p4_dependency.png` | **Folha pronta** |
+| 2 | Ciclo e ordem | 6.1 | `ch06_p5_cycle_order.png` a `ch06_p8_cycle_order.png` | **Folha pronta** |
+| 3 | Agenda | 6.2 | `ch06_p9_schedule.png` a `ch06_p12_schedule.png` | **Folha pronta** |
+| 4 | Nova tentativa | 6.2 | `ch06_p13_retry.png` a `ch06_p16_retry.png` | **Folha pronta** |
+| 5 | Idempotência | 6.3 | `ch06_p17_idempotency.png` a `ch06_p20_idempotency.png` | **Folha pronta** |
+| 6 | Carga incremental | 6.3 | `ch06_p21_incremental.png` a `ch06_p24_incremental.png` | **Folha pronta** |
+| 7 | Bronze | 6.4 | `ch06_p25_bronze.png` a `ch06_p28_bronze.png` | **Folha pronta** |
+| 8 | Silver | 6.4 | `ch06_p29_silver.png` a `ch06_p32_silver.png` | **Folha pronta** |
+| 9 | Gold | 6.5 | `ch06_p33_gold.png` a `ch06_p36_gold.png` | **Folha pronta** |
+| 10 | Teste de qualidade | 6.5 | `ch06_p37_quality_test.png` a `ch06_p40_quality_test.png` | **Folha pronta** |
+| 11 | Log e alerta | 6.6 | `ch06_p41_log_alert.png` a `ch06_p44_log_alert.png` | **Folha pronta** |
+
+**Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -101,20 +103,20 @@ Four-frame wordless sheet, 2x2. Frame 1: a sleepy kitten sits up at night watchi
 
 Arquivos, na ordem: `ch06_p13_retry.png`, `ch06_p14_retry.png`, `ch06_p15_retry.png`, `ch06_p16_retry.png`
 
-**Tem de ficar claro sem legenda:** tentar de novo resolve, mas pode entregar duas vezes.
+**Tem de ficar claro sem legenda:** esperar um pouco e tentar de novo resolve, com número certo de tentativas.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a robot knocks at a door where the partner has dozed off. Frame 2: it waits a little by an hourglass and knocks again. Frame 3: a token with three small lights shows how many tries it has left. Frame 4: the door opens on the second try, and in the background the robot, unnoticed, already carries a second gift.
+Four-frame wordless sheet, 2x2. Frame 1: a robot knocks at a door where the partner has dozed off. Frame 2: it waits a little by an hourglass and knocks again. Frame 3: a token with three small lights shows how many tries it has left. Frame 4: the door opens on the second try, the robot delivers its parcel and stops knocking, one light still on.
 ```
 
 ### Idempotência (6.3)
 
 Arquivos, na ordem: `ch06_p17_idempotency.png`, `ch06_p18_idempotency.png`, `ch06_p19_idempotency.png`, `ch06_p20_idempotency.png`
 
-**Tem de ficar claro sem legenda:** com a marca na porta, repetir não muda nada.
+**Tem de ficar claro sem legenda:** as marcas nascem do que já foi entregue, e o robô confere a marca antes de cada porta; repetir não muda nada.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a robot pays gifts, trips before writing it down and starts again, leaving every house with two gifts. Frame 2: the kitten gives it a board with one hook for each house. Frame 3: the robot hangs a mark at the same moment it delivers, and checks the hook first. Frame 4: it runs the whole street again and nothing changes, every house with its mark.
+Four-frame wordless sheet, 2x2. Frame 1: a robot pays gifts, trips halfway down the street and starts again from the first house, leaving the first houses with two gifts and the last one with none. Frame 2: the kitten reads the robot's pile of delivery receipts and hangs a gift-shaped mark on a board, on the hook of each house already served. Frame 3: the robot looks at the board before each door, walks past the marked houses and, at the only bare hook, hands over one gift and hangs the mark at the same moment. Frame 4: the robot runs the whole street again, finds every hook marked and comes home with its bag still full.
 ```
 
 ### Carga incremental (6.3)
@@ -154,27 +156,27 @@ Arquivos, na ordem: `ch06_p33_gold.png`, `ch06_p34_gold.png`, `ch06_p35_gold.png
 **Tem de ficar claro sem legenda:** de milhares de cartas saem quatro respostas simples.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a silver tray is full of thousands of tidy letters and a visitor looks lost. Frame 2: the kitten presses them through a small golden press. Frame 3: only four clean pictograms come out: a kitten, a gift, a calendar, a closed door. Frame 4: the visitor understands everything at a glance on one golden page.
+Four-frame wordless sheet, 2x2. Frame 1: a silver tray is full of thousands of tidy letters and a grey visitor kitten looks lost. Frame 2: the calico kitten presses them through a small golden press. Frame 3: only four clean pictograms come out: a kitten, a gift, a calendar, a closed door. Frame 4: the grey kitten understands everything at a glance on one golden page.
 ```
 
 ### Teste de qualidade (6.5)
 
 Arquivos, na ordem: `ch06_p37_quality_test.png`, `ch06_p38_quality_test.png`, `ch06_p39_quality_test.png`, `ch06_p40_quality_test.png`
 
-**Tem de ficar claro sem legenda:** bonito não basta: o portão confere antes de deixar sair.
+**Tem de ficar claro sem legenda:** bonito não basta; a página reprovada volta para conserto e só depois sai.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a beautiful framed page is about to leave through a gate. Frame 2: a guard kitten checks three things: a level scale, no holes, matching paw prints. Frame 3: the gate turns red because one paw print was copied into every field. Frame 4: five different paw prints take their places and the lamp turns green.
+Four-frame wordless sheet, 2x2. Frame 1: a beautiful framed page is about to leave through a gate. Frame 2: a guard kitten checks three things: a level scale, no holes, matching paw prints. Frame 3: the gate turns red because the page has one empty hole, and the page is stopped however pretty it is. Frame 4: the page has gone back to the workshop, where the kitten finds the missing piece and sets it in place, and an arrow leads the whole page to the gate, now open with all three checks green.
 ```
 
 ### Log e alerta (6.6)
 
 Arquivos, na ordem: `ch06_p41_log_alert.png`, `ch06_p42_log_alert.png`, `ch06_p43_log_alert.png`, `ch06_p44_log_alert.png`
 
-**Tem de ficar claro sem legenda:** a máquina deixa pegadas, e o alarme toca para cinco, não para um.
+**Tem de ficar claro sem legenda:** cada passo deixa rastro; o alarme só toca em problema de verdade e passa ao próximo se ninguém atender.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a machine breaks at night and nobody knows, until a happy crowd on a bus points at it in the morning. Frame 2: the machine now leaves a footprint at each step on a paper roll. Frame 3: a single bell on one exhausted kitten's head is replaced by five smaller bells, one for each friend. Frame 4: a real problem rings the bells, while a passing butterfly does not.
+Four-frame wordless sheet, 2x2. Frame 1: a machine breaks at night and nobody knows, until a bus full of cats points at it in the morning. Frame 2: the repaired machine now leaves a footprint at each step on a long paper roll, and the kitten reads the trail. Frame 3: five kittens sleep in a row of beds, each with a bell: the first bell rings, its kitten snores on, and an arrow passes the ringing to the second kitten, who jumps up. Frame 4: on the left the machine stumbles and gets up by itself, leaving only a smudged footprint while the bells stay silent; on the right it lies broken and smoking, and a bell rings.
 ```
 
 ## Cenários
@@ -231,13 +233,13 @@ Pasta final: `game/images/characters/`. Tamanho final: PNG com fundo transparent
 
 | Arquivo final | O que é | Onde aparece | Altura | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| `yara_nophones_neutral.png` | Yara sem fone: neutral | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_neutral.png` | Essencial | Falta |
-| `yara_nophones_smug.png` | Yara sem fone: smug | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_smug.png` | Essencial | Falta |
-| `yara_nophones_blush.png` | Yara sem fone: blush | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_blush.png` | Essencial | Falta |
-| `yara_nophones_shock.png` | Yara sem fone: shock | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_shock.png` | Essencial | Falta |
-| `yara_nophones_explaining.png` | Yara sem fone: explaining | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_explaining.png` | Essencial | Falta |
-| `yara_nophones_happy.png` | Yara sem fone: happy | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_happy.png` | Essencial | Falta |
-| `yara_nophones_sad.png` | Yara sem fone: sad | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_sad.png` | Essencial | Falta |
+| `yara_nophones_neutral.png` | Yara sem fone: neutral | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_neutral.png` | Essencial | **Gerado** |
+| `yara_nophones_smug.png` | Yara sem fone: smug | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_smug.png` | Essencial | **Gerado** |
+| `yara_nophones_blush.png` | Yara sem fone: blush | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_blush.png` | Essencial | **Gerado** |
+| `yara_nophones_shock.png` | Yara sem fone: shock | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_shock.png` | Essencial | **Gerado** |
+| `yara_nophones_explaining.png` | Yara sem fone: explaining | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_explaining.png` | Essencial | **Gerado** |
+| `yara_nophones_happy.png` | Yara sem fone: happy | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_happy.png` | Essencial | **Gerado** |
+| `yara_nophones_sad.png` | Yara sem fone: sad | 6.6, Cap. 7 e finais | 950 | `game/images/characters/yara_sad.png` | Essencial | **Gerado** |
 
 ### Estilo de sprite
 

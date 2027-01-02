@@ -56,7 +56,11 @@ screen laptop_typed_challenge(challenge_id, is_replay=False):
                     use dj_terminal_cell(session.case_labels[row.case_id][active_lang], col_case, DJ_IDE_SOFT, False)
                     use dj_terminal_cell(shown_expected(row, is_stale), col_expected, DJ_IDE_SOFT)
                     use dj_terminal_cell(shown_actual(row, is_stale) or PENDING_MARK, col_actual, resolve_actual_color(row, is_stale))
-            if traceback_lines:
+            $ full_value = GetTooltip()
+            if full_value:
+                null height 8
+                text escape_renpy_text(full_value) font DJ_CODE_FONT size DJ_TERMINAL_TEXT_SIZE color DJ_IDE_TEXT
+            elif traceback_lines:
                 null height 8
                 for traceback_line in traceback_lines:
                     text escape_renpy_text(traceback_line) font DJ_CODE_FONT size 19 color DJ_IDE_ERROR

@@ -1,5 +1,6 @@
 """Executor do Python digitado: o que roda, o que é barrado e como o erro volta."""
 
+import ast
 import copy
 import os
 import pickle
@@ -12,9 +13,11 @@ if GAME_DIR not in sys.path:
     sys.path.insert(0, GAME_DIR)
 
 from engines.core.contracts import SUPPORTED_LANGUAGES
+from engines.python_runner.class_rules import created_attributes
 from engines.python_runner.errors import MAX_DETAIL_LENGTH, ErrorKind, shorten
 from engines.python_runner.instrument import OPERATOR_SYMBOLS
 from engines.python_runner.operations import OPERATORS, build_builtins
+from engines.python_runner.project_files import importable_names
 from engines.python_runner.runner import MAX_SOURCE_CHARS, run_code
 from engines.python_runner.syntax_rules import ALLOWED_METHODS, FORBIDDEN_NAMES
 from engines.screenplay.python_errors import PYTHON_ERROR_LINES, describe_error
@@ -80,6 +83,33 @@ class ChapterOneCodeTests(RunnerTestCase):
         self.assert_prints('print("a")\nprint()\nprint("b")', "a", "", "b")
 
 
+class TryExceptTests(RunnerTestCase):
+    """O `try/except` de 2.1: pega o erro do dado, nunca os freios do executor."""
+
+    def test_only_the_named_error_is_caught(self):
+        source = 'try:\n    x = int("")\nexcept {}:\n    print("skipped")'
+        self.assert_prints(source.format("ValueError"), "skipped")
+        self.assert_prints(source.format("(KeyError, ValueError) as error"), "skipped")
+        self.assert_stops(source.format("KeyError"), ErrorKind.VALUE, 2)
+
+    def test_bare_except_catches_every_python_error(self):
+        self.assert_prints('try:\n    print(1 / 0)\nexcept:\n    print("hidden")', "hidden")
+
+    def test_no_except_swallows_the_brakes(self):
+        for clause in ("except:", "except Exception:"):
+            self.assert_stops(f"while True:\n    try:\n        pass\n    {clause}\n        pass", ErrorKind.ENDLESS)
+            inner = f"try:\n    while True:\n        pass\n{clause}\n    pass"
+            self.assert_stops(inner, ErrorKind.ENDLESS, 2)
+            self.assert_stops(f'try:\n    x = "a" * 10 ** 9\n{clause}\n    pass', ErrorKind.TOO_BIG, 2)
+
+    def test_what_could_swallow_a_brake_is_refused(self):
+        self.assert_stops("try:\n    pass\nfinally:\n    pass", ErrorKind.NOT_YET)
+        self.assert_stops("try:\n    print(nope)\nexcept BaseException:\n    pass", ErrorKind.NAME, 3)
+
+    def test_errors_inside_errors_are_measured(self):
+        self.assert_stops("e = ValueError(1)\nfor i in range(60):\n    e = ValueError(e, e)", ErrorKind.TOO_BIG, 3)
+
+
 class FriendlyErrorTests(RunnerTestCase):
     def test_syntax_errors_point_at_the_line(self):
         self.assert_stops('print("oi)', ErrorKind.SYNTAX_QUOTE)
@@ -118,6 +148,12 @@ class FriendlyErrorTests(RunnerTestCase):
         error = self.assert_stops('print(f"{1:99999}")', ErrorKind.NOT_YET)
         self.assertIn("{1:99999}", describe_error(error, "pt_br"))
 
+    def test_the_terminal_shows_the_name_python_gives_the_error(self):
+        names = {'int("")': "ValueError", '{}["a"]': "KeyError", "print(x)": "NameError", "if": "SyntaxError"}
+        for code, name in names.items():
+            with self.subTest(code=code):
+                self.assertTrue(describe_error(run_code(code).error, "pt_br").startswith(f"{name} · "))
+
     def test_long_detail_is_cut(self):
         self.assertEqual(len(shorten("x" * 100)), MAX_DETAIL_LENGTH)
 
@@ -126,9 +162,170 @@ class SandboxTests(RunnerTestCase):
     """Nada do jogador chega ao disco, à rede ou ao interior do Python."""
 
     def test_imports_and_later_chapters_are_refused_before_running(self):
-        for source in ("import os", "from os import path", "class A:\n    pass", "f = lambda: 1", "[x for x in [1]]"):
+        refused = (
+            ("import os", ErrorKind.IMPORT_NAME),
+            ("from os import path", ErrorKind.IMPORT_NAME),
+            ("from datetime import *", ErrorKind.IMPORT_NAME),
+            ("from . import datetime", ErrorKind.IMPORT_NAME),
+            ("class A:\n    x = 1", ErrorKind.NOT_YET),
+        )
+        for source, kind in refused:
             outcome = run_code('print("ran")\n' + source)
-            self.assertEqual((outcome.error.kind, outcome.output), (ErrorKind.NOT_YET, ()), source)
+            self.assertEqual((outcome.error.kind, outcome.output), (kind, ()), source)
+
+    def test_import_reaches_only_the_project_files(self):
+        files = {"tools": "def double(n):\n    return n * 2\n\ndef stuck():\n    while True:\n        pass"}
+        self.assertEqual(run_code("from tools import double\nprint(double(4))", files).output, ("8",))
+        self.assertEqual(run_code("from tools import double as twice\nprint(twice(4))", files).output, ("8",))
+        cases = (
+            ("from tools import triple", ErrorKind.IMPORT_NAME, "triple"),
+            ("from tool import double", ErrorKind.IMPORT_NAME, "from tool import double"),
+            ("import os", ErrorKind.IMPORT_NAME, "import os"),
+            ("from tools import __builtins__", ErrorKind.NOT_ALLOWED, "__builtins__"),
+            ("from tools import double as open", ErrorKind.NOT_ALLOWED, "double as open"),
+            ("import tools\ntools.double", ErrorKind.NOT_YET, "tools.double"),
+        )
+        for source, kind, detail in cases:
+            with self.subTest(source=source):
+                error = run_code(source, files).error
+                self.assertEqual((error.kind, error.detail), (kind, detail))
+        error = run_code("from tools import stuck, double\n\nstuck()", files).error
+        self.assertEqual((error.kind, error.line_no), (ErrorKind.ENDLESS, 3))
+
+    def test_open_reads_only_the_data_files_of_the_challenge(self):
+        files = {"players.csv": '"Rei, o Breve",Portugal\nZeca,Brazil\n', "tools": "x = 1"}
+        start = 'import csv\nwith open("players.csv") as file:\n    '
+        rows = run_code(start + "for row in csv.reader(file):\n        print(row[0])", files)
+        self.assertEqual(rows.output, ("Rei, o Breve", "Zeca"))
+        self.assertEqual(run_code(start + 'print([line.split(",")[0] for line in file])', files).error, None)
+        cases = (
+            ('open("/etc/passwd")', ErrorKind.NOT_ALLOWED),
+            ('open("tools")', ErrorKind.NOT_ALLOWED),
+            ('open("players.csv", "w")', ErrorKind.ARGUMENTS),
+            ("read = open", ErrorKind.NOT_ALLOWED),
+            ("def open(name): return name", ErrorKind.NOT_ALLOWED),
+            ('open("players.csv").write("x")', ErrorKind.NOT_YET),
+            ("import players.csv", ErrorKind.IMPORT_NAME),
+            ("from csv import writer", ErrorKind.IMPORT_NAME),
+            ("with 3 as file:\n    pass", ErrorKind.TYPE),
+            ('with open("players.csv") as file:\n    while True: pass', ErrorKind.ENDLESS),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(source, files).error.kind, kind)
+
+    def test_a_class_makes_cards_with_their_own_data(self):
+        player = (
+            "class Player:\n    def __init__(self, name, days):\n        self.name = name\n        self.days = days\n"
+            "    def came_back(self):\n        return self.days > 1\n"
+        )
+        ana = player + 'ana = Player("Ana", 2)\n'
+        self.assertEqual(run_code(ana + "print(ana.name, ana.came_back())").output, ("Ana True",))
+        suspect = (
+            "from player import Player\nclass Suspect(Player):\n    def __init__(self, name, days, reason):\n"
+            "        super().__init__(name, days)\n        self.reason = reason\n"
+            'x7 = Suspect("x7", 1, "no level")\nprint(x7.name, x7.came_back(), x7.reason)'
+        )
+        self.assertEqual(run_code(suspect, {"player": player}).output, ("x7 False no level",))
+        cases = (
+            ("ana.level", ErrorKind.ATTRIBUTE),
+            ("ana.format", ErrorKind.NOT_YET),
+            ("ana.name = 3", ErrorKind.NOT_YET),
+            ("ana.__class__", ErrorKind.NOT_ALLOWED),
+            ("ana.__init__(1, 2)", ErrorKind.NOT_ALLOWED),
+            ("Player()", ErrorKind.ARGUMENTS),
+            ("ana.came_back(1)", ErrorKind.ARGUMENTS),
+            ("ana + 1", ErrorKind.TYPE),
+            ('"text".days', ErrorKind.ATTRIBUTE),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(ana + source).error.kind, kind)
+
+    def test_a_class_never_opens_a_way_around_the_brakes(self):
+        cases = (
+            ("class A:\n    def format(self): pass\nf = '{:9999999}'.format", ErrorKind.NOT_YET),
+            ("class A:\n    def go(self):\n        self.gi_frame = 1\n(x for x in [1]).gi_frame", ErrorKind.NOT_YET),
+            ("class A:\n    def go(self):\n        self.mro = 1\nA.mro()", ErrorKind.NOT_YET),
+            ("class A(metaclass=print):\n    pass", ErrorKind.NOT_YET),
+            ("@print\nclass A:\n    pass", ErrorKind.NOT_YET),
+            ("class A:\n    print(1)", ErrorKind.NOT_YET),
+            ("class A:\n    def __del__(self): pass", ErrorKind.NOT_ALLOWED),
+            ("def __init__(self): pass", ErrorKind.NOT_ALLOWED),
+            ("class A:\n    def __init__(self):\n        self.__init__()\nA()", ErrorKind.NOT_ALLOWED),
+            ("class A:\n    def go(self):\n        self.go()\nA().go()", ErrorKind.ENDLESS),
+            ("class A:\n    def go(self):\n        while True: pass\nA().go()", ErrorKind.ENDLESS),
+            ("class A:\n    def go(self, other):\n        other.x = 1", ErrorKind.NOT_YET),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(source).error.kind, kind)
+        names = created_attributes([ast.parse("class A:\n    def level(self):\n        self.format = self.days")])
+        self.assertEqual(names, {"level"})
+
+    def test_a_class_cannot_hide_its_size_from_the_brakes(self):
+        """Cada um destes códigos congelava o jogo."""
+        grow = "for i in range(40):\n    x = {}\nprint(x)"
+        rows = "rows = [[] for i in range(40)]\ne = ValueError(rows[0])\nfor i in range(39):\n"
+        rows += "    rows[i].append(rows[i + 1])\n    rows[i].append(rows[i + 1])\n"
+        view = "class A:\n    def go(self):\n        self.mapping = 1\nx = 1\n"
+        cases = (
+            ("class I(int):\n    def bit_length(self): return 0\nI(9) ** I(999999999)", ErrorKind.NOT_YET),
+            ("class D(dict):\n    def keys(self): return []\nx = 1\n" + grow.format("D(a=x, b=x)"), ErrorKind.NOT_YET),
+            ("class L(list):\n    def go(self): pass\nx = 1\n" + grow.format("L([x, x]).go"), ErrorKind.NOT_YET),
+            ("class L(Exception):\n    def go(self): pass\nx = 1\n" + grow.format("L(x, x).go"), ErrorKind.NOT_YET),
+            (view + grow.format("{1: x, 2: x}.keys().mapping"), ErrorKind.NOT_YET),
+            (rows + "raise e", ErrorKind.TOO_BIG),
+        )
+        for code, kind in cases:
+            with self.subTest(code=code):
+                self.assertEqual(run_code(code).error.kind, kind)
+
+    def test_raise_stops_the_program_and_shows_its_message(self):
+        for source, detail in (
+            ('raise ValueError("totals differ")', "ValueError: totals differ"),
+            ("raise ValueError", "ValueError"),
+            ("raise ValueError()", "ValueError"),
+            ('def f():\n    raise ValueError("x" * 90)\nf()', f"ValueError: {'x' * 47}…"),
+        ):
+            with self.subTest(source=source):
+                error = run_code(source + '\nprint("after")').error
+                self.assertEqual((error.kind, error.detail), (ErrorKind.RAISED, detail))
+        self.assert_stops('raise "text"', ErrorKind.TYPE, 1)
+        self.assert_stops("raise", ErrorKind.OTHER, 1)
+        caught = 'try:\n    raise ValueError("no")\nexcept ValueError:\n    print("caught")'
+        self.assertEqual(run_code(caught).output, ("caught",))
+        self.assert_stops('try:\n    while True: pass\nexcept:\n    raise ValueError("no")', ErrorKind.ENDLESS, 2)
+
+    def test_a_data_file_is_not_importable(self):
+        names = importable_names({"players.csv": "", "local_time": ""})
+        self.assertEqual(names, ("local_time", "csv", "datetime", "json"))
+
+    def test_json_text_becomes_lists_and_dictionaries(self):
+        self.assertEqual(run_code('import json\nprint(json.loads("[1, 2]")[1])').output, ("2",))
+        for source, kind in (
+            ('json.loads("[1, 2")', ErrorKind.VALUE),
+            ("json.loads([1])", ErrorKind.TYPE),
+            ('json.loads("[1]", parse_int=str)', ErrorKind.ARGUMENTS),
+            ("json.dumps([1])", ErrorKind.NOT_YET),
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(run_code("import json\n" + source).error.kind, kind)
+
+    def test_a_date_gives_its_parts_and_nothing_else(self):
+        start = 'from datetime import datetime\nmoment = datetime.fromisoformat("2026-03-10T03:12:00")\n'
+        self.assertEqual(run_code(start + "print(moment.hour, moment.minute, moment.year)").output, ("3 12 2026",))
+        cases = (
+            ("moment.hour()", ErrorKind.TYPE),
+            ('"03:12".hour', ErrorKind.ATTRIBUTE),
+            ("moment.hour = 4", ErrorKind.NOT_YET),
+            ("moment.tzinfo", ErrorKind.NOT_YET),
+            ('moment.strftime("%H")', ErrorKind.NOT_YET),
+            ('datetime.fromisoformat("today")', ErrorKind.VALUE),
+        )
+        for source, kind in cases:
+            with self.subTest(source=source):
+                self.assertEqual(run_code(start + source).error.kind, kind)
 
     def test_dangerous_names_are_refused(self):
         for name in FORBIDDEN_NAMES:
@@ -144,7 +341,7 @@ class SandboxTests(RunnerTestCase):
         self.assert_stops("a = []\nadd = a.append", ErrorKind.NOT_YET, 2)
 
     def test_type_does_not_create_classes(self):
-        self.assert_stops('type("A", (), {})', ErrorKind.TYPE)
+        self.assert_stops('type("A", (), {})', ErrorKind.ARGUMENTS)
 
     def test_type_of_a_type_does_not_reach_the_metaclass(self):
         source = 'T = type(type(1))\nN = T("N", (type(1),), {})\nx = N(9)'
@@ -158,7 +355,8 @@ class SandboxTests(RunnerTestCase):
     def test_builtins_are_only_the_listed_ones(self):
         expected = {
             "abs", "bool", "dict", "enumerate", "float", "int", "len", "list", "max", "min",
-            "print", "range", "round", "sorted", "str", "sum", "type",
+            "print", "range", "round", "set", "sorted", "str", "sum", "super", "type", "__build_class__",
+            "Exception", "IndexError", "KeyError", "NameError", "TypeError", "ValueError", "ZeroDivisionError",
         }  # fmt: skip
         self.assertEqual(set(build_builtins(mock.Mock())), expected)
 
@@ -179,6 +377,31 @@ class BrakeTests(RunnerTestCase):
         self.assert_stops("while True:\n    pass", ErrorKind.ENDLESS)
         self.assert_stops("a = [1]\nfor x in a:\n    a.append(x)", ErrorKind.ENDLESS, 2)
         self.assert_stops("def f():\n    f()\nf()", ErrorKind.ENDLESS)
+
+    def test_lambda_runs_and_cannot_escape_the_brakes(self):
+        cards = 'cards = [{"id": "a", "points": 1}, {"id": "b", "points": 0}, {"id": "c", "points": 1}]\n'
+        ordered = 'for card in sorted(cards, key=lambda card: card["points"], reverse=True):\n    print(card["id"])'
+        self.assertEqual(run_code(cards + ordered).output, ("a", "c", "b"))
+        self.assertEqual(run_code("f = lambda: 0\nprint(f())").output, ("0",))
+        self.assert_stops("f = lambda: f()\nf()", ErrorKind.ENDLESS, 1)
+        self.assert_stops("f = lambda n: f(n - 1) + f(n - 1) if n else 1\nf(40)", ErrorKind.ENDLESS, 1)
+        self.assert_stops("f = lambda: open('x')\nf()", ErrorKind.NOT_ALLOWED, 1)
+
+    def test_comprehension_and_set_run_and_cannot_escape_the_brakes(self):
+        self.assertEqual(run_code("print([n * 2 for n in [1, 2, 3] if n > 1])").output, ("[4, 6]",))
+        self.assertEqual(run_code('print(sorted(set(["b", "a", "b"])))').output, ("['a', 'b']",))
+        self.assertEqual(run_code("print(len({n % 2 for n in range(9)}), {n: n for n in [1]})").output, ("2 {1: 1}",))
+        self.assertEqual(run_code("print(sum(n for n in [1, 2]))").output, ("3",))
+        sources = (
+            "[a for a in range(9000) for b in range(9000)]",
+            "set(a for a in range(9000) for b in range(9000))",
+            "values = [1]\n[values.append(n) for n in values]",
+        )
+        for source in sources:
+            with self.subTest(source=source), mock.patch("engines.python_runner.limits.MAX_SECONDS", 60.0):
+                self.assertEqual(run_code(source).error.kind, ErrorKind.ENDLESS)
+        self.assert_stops('x = "a" * 1000\nprint({x + str(n) for n in range(100)})', ErrorKind.TOO_BIG, 2)
+        self.assert_stops("[open('x') for n in [1]]", ErrorKind.NOT_ALLOWED, 1)
 
     def test_clock_stops_slow_steps(self):
         with mock.patch("engines.python_runner.limits.MAX_SECONDS", -1.0):
@@ -243,7 +466,7 @@ class SaveSafetyTests(unittest.TestCase):
             {
                 *("syntax", "syntax_quote", "syntax_bracket", "syntax_colon", "syntax_indent", "name", "local_name"),
                 *("type", "value", "index", "key", "zero_division", "assertion", "not_yet", "not_allowed"),
-                *("endless", "slow", "too_big", "other"),
+                *("endless", "slow", "too_big", "other", "attribute", "import_name", "raised", "arguments"),
             },
         )
 

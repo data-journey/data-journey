@@ -26,6 +26,13 @@ class Episode:
     when: LocalizedText | None = None
 
 
+def next_episode_id(episode_id, episode_ids):
+    """O episódio seguinte na ordem da história; vazio no último e em id desconhecido."""
+    order = list(episode_ids)
+    following = order[order.index(episode_id) + 1 :] if episode_id in order else []
+    return following[0] if following else ""
+
+
 def save_metadata(run_id, episode_id, player_name):
     """Dados que identificam um save: a partida, o episódio e o protagonista."""
     return {KEY_RUN: run_id, KEY_EPISODE: episode_id, KEY_PLAYER: player_name}

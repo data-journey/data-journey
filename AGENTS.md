@@ -74,6 +74,7 @@ Antes de atuar em cada domínio, carregue e siga a skill correspondente em `.age
 - **Placeholders substituíveis:** usar sempre os caminhos definitivos definidos em `openspec/specs/manga-assets-pipeline/spec.md` e registrar licenças de terceiros em `CREDITS.md`.
 
 ### Narrativa & Didática
+- **Tudo na história principal:** episódio, tela ou sistema novo entra direto no caminho de "Novo Jogo", ligado ao episódio anterior. Nunca criar protótipo nem entrada nova no menu "Protótipos" (decisão do criador em 2027-01-01).
 - **Tronco Comum + Bond Events + Finais no Encerramento:** todos os 7 arcos técnicos correm na linha principal; afinidade (Ranks 1–5) libera *Bond Events* e define o final.
 - **Zero punição / Zero beco sem saída:** todo desafio tem feedback cômico em personagem, dicas progressivas em 3 níveis e Maestria `S / A / B` sem Game Over.
 - **Respeitar os *Voice Cards*** de Yara, Lia e do Protagonista em `openspec/specs/narrative-and-characters/spec.md`.

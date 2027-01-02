@@ -30,8 +30,27 @@ init 999 python:
     from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
     from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
     from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
-    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_DICT, NOTE_F_STRING, NOTE_FUNCTION, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_SCOPE, NOTE_TEXT_METHODS, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
+    from engines.data.glossary_model import NOTE_AND_OR_NOT, NOTE_APPEND, NOTE_COMPARISON, NOTE_COMPREHENSION, NOTE_COUNT_GROUP, NOTE_MATCH_BY_ID, NOTE_IMPORT, NOTE_DATES, NOTE_CSV, NOTE_JSON, NOTE_CLASS, NOTE_METHOD, NOTE_INHERITANCE, NOTE_SUPER, NOTE_RAISE, NOTE_DICT, NOTE_F_STRING, NOTE_FUNCTION, NOTE_GET, NOTE_LAMBDA, NOTE_LIST_INDEX, NOTE_LIST_OF_DICTS, NOTE_SLICE, NOTE_READ_ERROR, NOTE_SCOPE, NOTE_SET, NOTE_SORTED, NOTE_TEXT_METHODS, NOTE_TRY_EXCEPT, NOTE_TYPES_INT, NOTE_VARIABLE_TEXT
+    from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
+    from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
+    from engines.challenges.collect_ids.content import CHALLENGE_ID_COLLECT_IDS
+    from engines.challenges.unique_ids.content import CHALLENGE_ID_UNIQUE_IDS
+    from engines.challenges.count_countries.content import CHALLENGE_ID_COUNT_COUNTRIES
+    from engines.challenges.match_ids.content import CHALLENGE_ID_MATCH_IDS
+    from engines.challenges.import_hour.content import CHALLENGE_ID_IMPORT_HOUR
+    from engines.challenges.read_hour.content import CHALLENGE_ID_READ_HOUR
+    from engines.challenges.read_csv.content import CHALLENGE_ID_READ_CSV
+    from engines.challenges.player_mould.content import CHALLENGE_ID_PLAYER_MOULD
+    from engines.challenges.player_answers.content import CHALLENGE_ID_PLAYER_ANSWERS
+    from engines.challenges.suspect_account.content import CHALLENGE_ID_SUSPECT_ACCOUNT
+    from engines.challenges.call_mother.content import CHALLENGE_ID_CALL_MOTHER
+    from engines.challenges.stop_report.content import CHALLENGE_ID_STOP_REPORT
+    from engines.challenges.same_second.content import CHALLENGE_ID_SAME_SECOND
+    from engines.challenges.who_came_back.content import CHALLENGE_ID_WHO_CAME_BACK
+    from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
+    from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
     from engines.challenges.loop_sum.session import LoopSumSession
+    from engines.data.glossary import DEFAULT_GLOSSARY
     from engines.challenges.training_extras.event_filter import CHALLENGE_ID_EXTRA_EVENT_FILTER
     from engines.challenges.training_extras.sr_stock import CHALLENGE_ID_EXTRA_SR_STOCK
     from engines.data.datasets import ACTION_KEEP, ACTION_LOCK_SSR, ACTION_SELL
@@ -50,6 +69,7 @@ init 999 python:
         def __init__(self, caption):
             self.caption = caption
             self.action = NullAction()
+            self.kwargs = {}
 
     class DJSnapshotLine(object):
         """Uma fala do histórico, só com o que a tela lê."""
@@ -206,6 +226,7 @@ label dj_snapshots:
         for dj_number, dj_note_id in enumerate((CH00_NOTE_ALGO, CH00_NOTE_LOOP, CH00_NOTE_TESTING), 1):
             unlock_note(dj_note_id)
             dj_shoot_guide("3{}_guia_manga".format(dj_number), dj_note_id)
+        dj_shoot_screen("34_caderno_nota_longa", "notebook_glossary", initial_note_id=CH00_NOTE_TESTING)
 
     $ dj_shoot_screen("81_roda_inicio", "dj_question_wheel", wheel_name="ch01_ep1_lia_wheel", exit_caption="Vamos digitar")
     $ dj_questions_asked = {"ch01_ep1_lia_wheel": ["python"]}
@@ -326,7 +347,73 @@ label dj_snapshots:
             ("_2_sem_if", ('    name = player["name"]', "", "", 'report = "Active: {len(active)}"')),
             ("_4_sucesso", ('    name = player["name"].strip().lower()', '    if int(player["matches"]) > 0:', "        active.append(name)", 'report = f"Active: {len(active)}"')),
         ))
-        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS), (117, NOTE_FUNCTION), (119, NOTE_SCOPE)):
+        dj_shoot_typed("122_pular", CHALLENGE_ID_SKIP_BLANK, (
+            ("_2_outro_erro", ("except KeyError:", "pass")),
+            ("_2_pega_tudo", ("except:", "skipped = skipped + 1")),
+            ("_4_sucesso", ("except ValueError:", "skipped = skipped + 1")),
+        ))
+        dj_shoot_typed("124_sem_nivel", CHALLENGE_ID_MISSING_LEVEL, (
+            ("_2_colchete", ('player["level"]',)),
+            ("_2_sem_reserva", ('player.get("level")',)),
+            ("_4_sucesso", ('player.get("level", "no level")',)),
+        ))
+        dj_shoot_typed("126_ordenar", CHALLENGE_ID_SORT_POINTS, (
+            ("_2_menor_primeiro", ("sorted(points)",)),
+            ("_4_sucesso", ("sorted(points, reverse=True)",)),
+        ))
+        dj_shoot_typed("128_lambda", CHALLENGE_ID_SORT_CARDS, (
+            ("_2_texto", ('"points"',)),
+            ("_2_outro_campo", ('lambda player: player["id"]',)),
+            ("_4_sucesso", ('lambda player: player["points"]',)),
+        ))
+        dj_shoot_typed("130_comprehension", CHALLENGE_ID_COLLECT_IDS, (
+            ("_2_ficha_inteira", ("players",)),
+            ("_2_sem_for", ('player["id"]',)),
+            ("_4_sucesso", ('[player["id"] for player in players]',)),
+        ))
+        dj_shoot_typed("132_set", CHALLENGE_ID_UNIQUE_IDS, (
+            ("_2_repetido", ("sorted(ids)",)),
+            ("_4_sucesso", ("set(ids)",)),
+        ))
+        dj_shoot_typed("134_contar", CHALLENGE_ID_COUNT_COUNTRIES, (
+            ("_2_sempre_um", ("1", "1")),
+            ("_2_um_a_mais", ("1", "counts[country] + 1")),
+            ("_4_sucesso", ("0", "counts[country] + 1")),
+        ))
+        dj_shoot_typed("136_cruzar", CHALLENGE_ID_MATCH_IDS, (
+            ("_2_todos", ("player_id in country_ids",)),
+            ("_4_sucesso", ("player_id in event_ids",)),
+        ))
+        dj_shoot_typed("138_import", CHALLENGE_ID_IMPORT_HOUR, (
+            ("_2_vazio", ("",)),
+            ("_2_copia", ("def local_hour(hour): return (hour + 15) % 24",)),
+            ("_4_sucesso", ("from local_time import local_hour",)),
+        ))
+        dj_shoot_typed("140_data", CHALLENGE_ID_READ_HOUR, (
+            ("_2_data_inteira", ("text",)),
+            ("_2_pergunta_ao_texto", ("text.hour",)),
+            ("_4_sucesso", ("moment.hour",)),
+        ))
+        dj_shoot_typed("142_csv", CHALLENGE_ID_READ_CSV, (
+            ("_2_rei_cortado", ('[line.split(",") for line in file]',)),
+            ("_2_sem_csv", ("reader(file)",)),
+            ("_4_sucesso", ("csv.reader(file)",)),
+        ))
+        dj_shoot_typed("144_json", CHALLENGE_ID_WHO_CAME_BACK, (
+            ("_2_ainda_texto", ("text", "player")),
+            ("_2_todo_mundo", ("json.loads(text)", "player")),
+            ("_4_sucesso", ("json.loads(text)", 'player["days"] > 1')),
+        ))
+        for dj_prefix, dj_id, dj_attempts in (
+            ("146_classe", CHALLENGE_ID_PLAYER_MOULD, (("_2_sem_self", ("level = level", "country = country")), ("_4_sucesso", ("self.level = level", "self.country = country")))),
+            ("148_metodo", CHALLENGE_ID_PLAYER_ANSWERS, (("_2_sem_self", ("days > 1",)), ("_4_sucesso", ("self.days > 1",)))),
+            ("150_heranca", CHALLENGE_ID_SUSPECT_ACCOUNT, (("_2_sem_mae", ("",)), ("_4_sucesso", ("(Player)",)))),
+            ("152_super", CHALLENGE_ID_CALL_MOTHER, (("_2_copiou", ("self.name = name; self.days = days",)), ("_4_sucesso", ("super().__init__(name, days)",)))),
+            ("154_raise", CHALLENGE_ID_STOP_REPORT, (("_2_sem_recado", ("raise ValueError",)), ("_4_sucesso", ('raise ValueError("totals differ")',)))),
+            ("156_segundo", CHALLENGE_ID_SAME_SECOND, (("_2_todo_mundo", ("json.loads(text)", "row", "counts.get(row[0], 0) + 1")), ("_4_sucesso", ("json.loads(text)", "row[1] == 0", "counts.get(row[0], 0) + 1")))),
+        ):
+            dj_shoot_typed(dj_prefix, dj_id, dj_attempts)
+        for dj_number, dj_note_id in ((92, NOTE_VARIABLE_TEXT), (93, NOTE_F_STRING), (96, NOTE_TEXT_METHODS), (97, NOTE_READ_ERROR), (100, NOTE_TYPES_INT), (101, NOTE_COMPARISON), (104, NOTE_AND_OR_NOT), (107, NOTE_LIST_INDEX), (108, NOTE_SLICE), (111, NOTE_APPEND), (114, NOTE_DICT), (115, NOTE_LIST_OF_DICTS), (117, NOTE_FUNCTION), (119, NOTE_SCOPE), (123, NOTE_TRY_EXCEPT), (125, NOTE_GET), (127, NOTE_SORTED), (129, NOTE_LAMBDA), (131, NOTE_COMPREHENSION), (133, NOTE_SET), (135, NOTE_COUNT_GROUP), (137, NOTE_MATCH_BY_ID), (139, NOTE_IMPORT), (141, NOTE_DATES), (143, NOTE_CSV), (145, NOTE_JSON), (147, NOTE_CLASS), (149, NOTE_METHOD), (151, NOTE_INHERITANCE), (153, NOTE_SUPER), (155, NOTE_RAISE)):
             dj_shoot_guide("{}_guia_manga".format(dj_number), dj_note_id)
 
     ## Um desafio em cada Rank: mostra as 3 cores e o botão de replay
@@ -347,4 +434,30 @@ label dj_snapshots:
             dj_shoot_screen("84_carregar_" + dj_page, "load")
         challenge_mastery = {dj_id: {"rank": RANK_S, "affinity_awarded": 2} for dj_id in CH00_TRIO_CHALLENGE_IDS}
         dj_shoot_screen("61_card_final_tudo_s", "chapter_end_card", chapter_title=CH00_TITLE, challenge_ids=CH00_TRIO_CHALLENGE_IDS)
+    ## Revisão do Cap. 2: Caderno cheio, estados do Vínculo, escolha sobre o CG e chat do Zeca
+    python:
+        unlocked_notes = list(DEFAULT_GLOSSARY._entries)
+        dj_shoot_screen("160_caderno_cheio", "notebook_glossary", initial_note_id=NOTE_RAISE)
+        dj_episode_id = "ch02_ep8"
+        affinity_points[CH00_MENTOR_LIA] = 12
+        available_bond_events = ["lia_bond_2"]
+        completed_bond_events = ["lia_bond_1"]
+        dj_shoot_screen("161_vinculos", "notebook_glossary", initial_tab=DJ_TAB_BONDS)
+        dj_bond_tonight = "lia_bond_2"
+        dj_shoot_screen("166_convite_aceito", "notebook_glossary", initial_tab=DJ_TAB_BONDS)
+        dj_bond_tonight = ""
+        quick_menu = True
+        dj_shoot_screen("163_roda_quick_menu", "dj_question_wheel", wheel_name="ch02_ep8_lia_wheel", exit_caption="Voltar pro código")
+        dj_chat_channel = "zeca"
+        dj_post_message("zeca", "bom dia")
+        renpy.show_screen("dj_chat")
+        dj_shoot_screen("165_chat_zeca", "dj_chat_line", who="ZecaPudim", what="bom dia")
+        dj_action = DJSnapshotChoice("Apagar a mensagem.")
+        dj_action.kwargs = {"is_action": True}
+        dj_shoot_screen("164_chat_acao", "dj_chat_reply", items=[dj_action, DJSnapshotChoice("Bom dia, Zeca.")])
+        dj_close_chat()
+    scene cg ch02_cg1
+    python:
+        dj_cg_actions = [DJSnapshotChoice(text) for text in ("Acenar a cada dez minutos, bem devagar.", "Deixar no escuro e digitar com a luz da tela.", "Acenar com o pé, sem parar de digitar.")]
+        dj_shoot_screen("162_escolha_no_cg", "choice", items=dj_cg_actions)
     $ renpy.quit()

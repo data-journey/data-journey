@@ -134,12 +134,28 @@ O jogo DEVE oferecer uma curva suave entre o nível zero absoluto e a programaç
 - O que foi digitado mora na Session, então entra no save.
 - Linhas prontas e só de leitura podem abrir o arquivo (`given_lines`), ficar entre as linhas do jogador (`PieceSlot.lines_above`, como o `for` do 1.6) ou fechar o arquivo (`closing_lines`).
 - **Recuo pelo jogador (decisão S1, 2026-12-29):** uma linha com `PieceSlot.max_indent` maior que 0 começa sem recuo; `TypedEditorSession.indent_line` move de 0 até o limite, em níveis de 4 espaços (`INDENT`), e pede teste novo só quando muda. O recuo vale para os 2 modos (digitar e blocos) e entra no código enviado. Na tela, Tab recua a linha ativa (numa linha sem recuo, segue indo para o próximo campo), Shift+Tab desfaz, e os botões `→`/`←` fazem o mesmo; cada nível aparece como uma guia `│`. Primeiro uso: desafio 1.7 B (`player_stack/`).
+- **Enter ao digitar:** Enter DEVE confirmar a linha (na última, testar), mesmo com o mouse parado sobre um botão.
 - Quando o mesmo arquivo roda uma vez por caso, o motor herda `FixedCasesEngine` (`engines/core/fixed_cases.py`): cada caso troca só as linhas prontas do alto e diz o texto exato esperado. Os casos DEVEM reprovar uma resposta escrita direto.
 - O terminal mostra uma frase simples no idioma do jogador. No 1.2 B, que ensina a ler o erro, um `NameError` aparece como o Python escreve, em inglês (`traceback_lines`), e o editor NÃO DEVE marcar a linha.
 
+**`try/except` no executor de Python (2.1, 2027-01-01):** o código do jogador pode usar `try`, `except` e `else`; `finally` é recusado.
+- Os freios de tempo, passos e memória NÃO DEVEM ser capturados pelo código do jogador: um `except:` sozinho segura só `Exception`.
+- Os nomes de erro liberados são os de `CATCHABLE_ERRORS` (`engines/python_runner/operations.py`).
+- Um caso de teste PODE exigir que o arquivo pare com um erro certo: `reward_expected_error` (`engines/core/fixed_cases.py`), usado no 1.9 A e no 2.1 A.
+
+**`lambda` no executor de Python (2.2, 2027-01-01):** cada chamada de uma `lambda` DEVE contar um passo, como a de uma função, para nenhum código travar o jogo.
+
+**Comprehension e `set` no executor de Python (2.3, 2027-01-01):** cada volta de uma *comprehension* DEVE contar um passo, e a lista, o conjunto ou o dicionário pronto DEVE passar pela medida de tamanho. A ordem de um `set` muda a cada execução: desafio que mostra um `set` DEVE ordenar antes de imprimir.
+
+**`import` e datas no executor de Python (2.5, 2027-01-01):** o código do jogador só importa os arquivos do próprio desafio (`FileCase.files`) e `datetime`; outro módulo ou `import *` DEVE ser recusado antes de rodar. O arquivo importado roda com os mesmos freios de passos e de tamanho. De uma data, só se leem `year`, `month`, `day`, `hour` e `minute`.
+
+**Arquivos de dados no executor de Python (2.6, 2027-01-01):** `open` DEVE achar só os arquivos de dados do próprio desafio, em memória e só para leitura; qualquer outro nome é recusado. De `csv` e `json`, existem só `reader` e `loads`, sem opções extras.
+
+**Classes e `raise` no executor de Python (2.7 a 2.9, 2027-01-01):** `class` DEVE aceitar só métodos no corpo e, no máximo, uma classe mãe, que DEVE ser uma classe criada na mesma execução (nunca `int`, `dict` ou `Exception`: uma filha delas enganaria os freios e congelaria o jogo). `__init__` só existe como método da classe ou em `super().__init__(...)`. Um atributo só pode ser escrito em `self` e só pode ser lido quando o próprio código o cria, e nunca com um nome que já exista nos valores do Python (`format`, `gi_frame`). `raise` mostra o tipo do erro e o recado do jogador, medido e guardado na hora do `raise`. Regras em `python_runner/class_rules.py`.
+
 **Digitação em degraus no Cap. 1 (aprovado em 2026-12-28):**
 - **1.1 a 1.3:** o jogador completa um pedaço da linha. **1.4 a 1.6:** escreve linhas inteiras, com o recuo pronto. **1.7 a 1.9:** escreve o corpo curto de uma função e recua por tecla ou botão.
-- No Cap. 1, cada linha digitada DEVE ser um campo próprio. O editor livre de várias linhas fica para o Cap. 2.
+- No Cap. 1, cada linha digitada DEVE ser um campo próprio. O Cap. 2 segue a mesma regra; o editor livre de várias linhas fica para depois do teste com jogadores (decidido em 2027-01-01).
 
 **Montar com blocos (aprovado em 2026-12-28):** todo desafio digitado DEVE ter esse botão desde o começo.
 - Os blocos montam o mesmo código, que passa pelo mesmo teste e pode dar Rank S.

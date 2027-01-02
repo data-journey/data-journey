@@ -1,6 +1,7 @@
 """O que a auditoria de level design já pegou e não pode voltar: chute que passa, dica perdida e resposta no Guia."""
 
 import os
+import re
 import sys
 import unittest
 
@@ -20,11 +21,14 @@ from engines.registry import (
 )
 
 LONGEST_PICKER = 6
+GAP = "___"
+INLINE_CODE = re.compile(r"`([^`]+)`")
 TYPED_CHALLENGE_IDS = tuple(
     challenge_id
     for challenge_id in DEFAULT_REGISTRY.list_ids()
     if screen_for_challenge(challenge_id) == SCREEN_TYPED_PIECE
 )
+CH02_CHALLENGE_IDS = tuple(challenge_id for challenge_id in TYPED_CHALLENGE_IDS if challenge_id.startswith("ch02_"))
 # Linhas prontas da resposta dos desafios 2 e 3: o Guia Mangá ensina a ideia com outro exemplo.
 ANSWER_SNIPPETS = ("total = 0", 'item["sell_gold"]', "count_ssr", "sell_total")
 
@@ -105,6 +109,24 @@ class TestHintsStayReachable(unittest.TestCase):
         self.assertFalse(session.can_review_hint)
         session.request_hint()
         self.assertEqual((session.showing_hint, session.max_hint_tier), (True, MAX_HINT_TIER))
+
+
+class TestLastHintAddsSomething(unittest.TestCase):
+    """Capítulo 2: a dica 3 mostra a linha do próprio arquivo com uma lacuna, e não o exemplo do cartão de novo."""
+
+    def test_the_gap_is_in_a_line_the_player_writes(self):
+        for challenge_id in CH02_CHALLENGE_IDS:
+            engine = create_challenge_session(challenge_id).engine
+            lines = [slot.code(engine.block_codes[token]) for slot in engine.slots for token in slot.blocks]
+            for language in SUPPORTED_LANGUAGES:
+                hint = engine.get_hint(MAX_HINT_TIER, language)
+                gapped = [code.strip() for code in INLINE_CODE.findall(hint) if GAP in code]
+                with self.subTest(challenge=challenge_id, language=language):
+                    self.assertTrue(gapped)
+                    patterns = [re.compile(re.escape(code).replace(GAP, ".+")) for code in gapped]
+                    for pattern in patterns:
+                        self.assertTrue(any(pattern.search(line) for line in lines), pattern.pattern)
+                    self.assertFalse(all(pattern.search(engine.definition.briefing.example) for pattern in patterns))
 
 
 class TestLeavingWarnsOnlyWithProgress(unittest.TestCase):

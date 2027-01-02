@@ -4,7 +4,7 @@
 ## Spec: openspec/changes/add-free-time/proposal.md
 
 init -1 python:
-    from engines.story.free_time import FreeTimePlace, bond_invite, next_bond_event
+    from engines.story.free_time import FreeTimePlace, bond_invite, has_reached, next_bond_event
 
     DJ_BOND_INVITE_LABEL = "{}_invite"
 

@@ -347,6 +347,7 @@ label ch01_ep9:
     show lights_out zorder 5
     "A luz apaga. Levanto o braço."
     hide lights_out
+    show lobby_player_line at lobby_screen_line
     "No telão, a linha continua no fundo do gráfico."
     mc "Dez mil contas entram e ninguém joga."
     "Penso na caixa de sapato. No barbante."

@@ -57,6 +57,7 @@ class TestTotalGems(unittest.TestCase):
         ("int(store_a) + int(store_c)", total.ERR_PYTHON),
         ("int(store_a + int(store_b)", total.ERR_PYTHON),
         ("", total.ERR_PYTHON),
+        ("int[store_a] + int[store_b]", total.ERR_SQUARE_BRACKETS),
     )
 
     def test_each_mistake_has_its_error(self):
@@ -92,7 +93,12 @@ class TestGoalCheck(unittest.TestCase):
         ("goal >= total", goal.ERR_REVERSED),
         ("False", goal.ERR_FIXED_ANSWER),
         ('"True"', goal.ERR_FIXED_ANSWER),
-        ("total >= 1000", goal.ERR_FIXED_ANSWER),
+        ("total >= 1000", goal.ERR_FIXED_GOAL),
+        ("total >= 500", goal.ERR_FIXED_GOAL),
+        ("total > 499", goal.ERR_FIXED_GOAL),
+        ("total >= 300", goal.ERR_FIXED_GOAL),
+        ("total > = goal", goal.ERR_SPLIT_SYMBOL),
+        ('"total >= goal"', goal.ERR_QUOTED_QUESTION),
         ("total = goal", goal.ERR_SINGLE_EQUAL),
         ("total => goal", goal.ERR_SWAPPED_SYMBOL),
         ("total =< goal", goal.ERR_SWAPPED_SYMBOL),
@@ -119,7 +125,7 @@ class TestGoalCheck(unittest.TestCase):
                 self.assertTrue(typed(GoalCheckSession, piece).run_tests().passed)
 
     def test_today_uses_the_total_fixed_in_the_first_challenge(self):
-        self.assertEqual(goal.TOTALS[goal.CASE_TODAY], sum(total.SALES[total.CASE_TODAY]))
+        self.assertEqual(goal.DAYS[goal.CASE_TODAY][0], sum(total.SALES[total.CASE_TODAY]))
 
 
 class TestBothChallenges(unittest.TestCase):

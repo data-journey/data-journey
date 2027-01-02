@@ -3,11 +3,16 @@
 The sentences live in `engines.screenplay.python_errors`; here an error is only its kind, line and detail.
 """
 
+import re
 from dataclasses import dataclass
 from enum import StrEnum
 
 PLAYER_FILE = "<player>"
 MAX_DETAIL_LENGTH = 30
+MAX_MESSAGE_LENGTH = 60
+RAISED_MARK = "raised_by_player"
+# What Python says when the parentheses hand over too much or too little
+WRONG_ARGUMENTS = re.compile(r"takes .*arguments?|missing \d+ required|unexpected keyword argument")
 ELLIPSIS = "…"
 
 
@@ -25,8 +30,12 @@ class ErrorKind(StrEnum):
     VALUE = "value"
     INDEX = "index"
     KEY = "key"
+    ATTRIBUTE = "attribute"
+    IMPORT_NAME = "import_name"
     ZERO_DIVISION = "zero_division"
     ASSERTION = "assertion"
+    RAISED = "raised"
+    ARGUMENTS = "arguments"
     NOT_YET = "not_yet"
     NOT_ALLOWED = "not_allowed"
     ENDLESS = "endless"
@@ -45,7 +54,7 @@ class RunError:
 
 
 class CodeStopped(BaseException):
-    """Raised by our own guards. A `BaseException`, so a future player `except Exception` cannot swallow it."""
+    """Raised by our own guards. A `BaseException`, so the player's `except Exception` cannot swallow it."""
 
     def __init__(self, kind: ErrorKind, detail: str = "") -> None:
         super().__init__(kind.value)
@@ -59,6 +68,8 @@ EXCEPTION_KINDS: tuple[tuple[type[BaseException], ErrorKind], ...] = (
     (NameError, ErrorKind.NAME),
     (IndexError, ErrorKind.INDEX),
     (KeyError, ErrorKind.KEY),
+    (AttributeError, ErrorKind.ATTRIBUTE),
+    (ImportError, ErrorKind.IMPORT_NAME),
     (ZeroDivisionError, ErrorKind.ZERO_DIVISION),
     (TypeError, ErrorKind.TYPE),
     (ValueError, ErrorKind.VALUE),
@@ -78,12 +89,12 @@ SYNTAX_MESSAGE_KINDS: tuple[tuple[str, ErrorKind], ...] = (
 )
 
 
-def shorten(text: str) -> str:
+def shorten(text: str, limit: int = MAX_DETAIL_LENGTH) -> str:
     """First line of `text`, cut to fit inside an error sentence."""
     first_line = text.strip().partition("\n")[0]
-    if len(first_line) <= MAX_DETAIL_LENGTH:
+    if len(first_line) <= limit:
         return first_line
-    return first_line[: MAX_DETAIL_LENGTH - 1] + ELLIPSIS
+    return first_line[: limit - 1] + ELLIPSIS
 
 
 def syntax_error(error: SyntaxError) -> RunError:
@@ -95,11 +106,22 @@ def syntax_error(error: SyntaxError) -> RunError:
     return RunError(kind, error.lineno)
 
 
+def raised_message(error: Exception) -> str:
+    """What the terminal shows for an error raised on purpose: its type and its message."""
+    text, name = str(error), type(error).__name__
+    return shorten(f"{name}: {text}" if text else name, MAX_MESSAGE_LENGTH)
+
+
 def runtime_error(error: BaseException) -> RunError:
     """Classify an exception raised while the player's code was running."""
     line_no = _player_line(error)
     if isinstance(error, CodeStopped):
         return RunError(error.kind, line_no, error.detail)
+    message = getattr(error, RAISED_MARK, "")
+    if message:
+        return RunError(ErrorKind.RAISED, line_no, message)
+    if isinstance(error, TypeError) and WRONG_ARGUMENTS.search(str(error)):
+        return RunError(ErrorKind.ARGUMENTS, line_no, _detail(error))
     kind = next((kind for exception, kind in EXCEPTION_KINDS if isinstance(error, exception)), ErrorKind.OTHER)
     return RunError(kind, line_no, _detail(error))
 
@@ -115,8 +137,10 @@ def _player_line(error: BaseException) -> int | None:
 
 
 def _detail(error: BaseException) -> str:
-    if isinstance(error, NameError):
+    if isinstance(error, (AttributeError, NameError)):
         return shorten(error.name or "")
+    if isinstance(error, ImportError):
+        return shorten(getattr(error, "name_from", None) or error.name or "")
     if isinstance(error, KeyError) and error.args:
         return shorten(repr(error.args[0]))
     return ""

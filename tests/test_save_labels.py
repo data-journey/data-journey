@@ -11,40 +11,75 @@ if str(GAME_DIR) not in sys.path:
     sys.path.insert(0, str(GAME_DIR))
 
 from engines.challenges.active_player.content import CHALLENGE_ID_ACTIVE_PLAYER
+from engines.challenges.call_mother.content import CHALLENGE_ID_CALL_MOTHER
 from engines.challenges.champion.content import CHALLENGE_ID_CHAMPION
 from engines.challenges.clean_name.content import CHALLENGE_ID_CLEAN_NAME
+from engines.challenges.collect_ids.content import CHALLENGE_ID_COLLECT_IDS
+from engines.challenges.count_countries.content import CHALLENGE_ID_COUNT_COUNTRIES
 from engines.challenges.first_assert.content import CHALLENGE_ID_FIRST_ASSERT
 from engines.challenges.first_function.content import CHALLENGE_ID_FIRST_FUNCTION
 from engines.challenges.function_result.content import CHALLENGE_ID_FUNCTION_RESULT
 from engines.challenges.goal_check.content import CHALLENGE_ID_GOAL_CHECK
 from engines.challenges.greeting_label.content import CHALLENGE_ID_GREETING_LABEL
 from engines.challenges.hourly_total.content import CHALLENGE_ID_HOURLY_TOTAL
+from engines.challenges.import_hour.content import CHALLENGE_ID_IMPORT_HOUR
+from engines.challenges.match_ids.content import CHALLENGE_ID_MATCH_IDS
+from engines.challenges.missing_level.content import CHALLENGE_ID_MISSING_LEVEL
 from engines.challenges.party_list.content import CHALLENGE_ID_PARTY_LIST
+from engines.challenges.player_answers.content import CHALLENGE_ID_PLAYER_ANSWERS
 from engines.challenges.player_card.content import CHALLENGE_ID_PLAYER_CARD
+from engines.challenges.player_mould.content import CHALLENGE_ID_PLAYER_MOULD
 from engines.challenges.player_stack.content import CHALLENGE_ID_PLAYER_STACK
 from engines.challenges.player_status.content import CHALLENGE_ID_PLAYER_STATUS
 from engines.challenges.podium.content import CHALLENGE_ID_PODIUM
+from engines.challenges.read_csv.content import CHALLENGE_ID_READ_CSV
 from engines.challenges.read_error.content import CHALLENGE_ID_READ_ERROR
+from engines.challenges.read_hour.content import CHALLENGE_ID_READ_HOUR
+from engines.challenges.same_second.content import CHALLENGE_ID_SAME_SECOND
+from engines.challenges.skip_blank.content import CHALLENGE_ID_SKIP_BLANK
+from engines.challenges.sort_cards.content import CHALLENGE_ID_SORT_CARDS
+from engines.challenges.sort_points.content import CHALLENGE_ID_SORT_POINTS
+from engines.challenges.stop_report.content import CHALLENGE_ID_STOP_REPORT
+from engines.challenges.suspect_account.content import CHALLENGE_ID_SUSPECT_ACCOUNT
 from engines.challenges.total_gems.content import CHALLENGE_ID_TOTAL_GEMS
+from engines.challenges.unique_ids.content import CHALLENGE_ID_UNIQUE_IDS
 from engines.challenges.weekly_report.content import CHALLENGE_ID_WEEKLY_REPORT
 from engines.challenges.welcome_message.content import CHALLENGE_ID_WELCOME_MESSAGE
+from engines.challenges.who_came_back.content import CHALLENGE_ID_WHO_CAME_BACK
 from engines.data.glossary_ch00 import CH00_ENTRIES
 from engines.data.glossary_model import (
     NOTE_ALGO_IF_ELSE,
     NOTE_AND_OR_NOT,
     NOTE_APPEND,
+    NOTE_CLASS,
     NOTE_COMPARISON,
+    NOTE_COMPREHENSION,
+    NOTE_COUNT_GROUP,
+    NOTE_CSV,
+    NOTE_DATES,
     NOTE_DICT,
     NOTE_F_STRING,
     NOTE_FUNCTION,
+    NOTE_GET,
+    NOTE_IMPORT,
+    NOTE_INHERITANCE,
+    NOTE_JSON,
+    NOTE_LAMBDA,
     NOTE_LIST_INDEX,
     NOTE_LIST_OF_DICTS,
     NOTE_LOOP_ACCUMULATOR,
+    NOTE_MATCH_BY_ID,
+    NOTE_METHOD,
+    NOTE_RAISE,
     NOTE_READ_ERROR,
     NOTE_SCOPE,
+    NOTE_SET,
     NOTE_SLICE,
+    NOTE_SORTED,
+    NOTE_SUPER,
     NOTE_TESTING,
     NOTE_TEXT_METHODS,
+    NOTE_TRY_EXCEPT,
     NOTE_TYPES_INT,
     NOTE_VARIABLE_TEXT,
 )
@@ -70,11 +105,9 @@ class TestSaveLabels(unittest.TestCase):
         expected = [step for pair in zip(notes, challenges, strict=True) for step in pair]
         self.assertEqual(labels, expected)
 
-    def test_each_challenge_of_chapter_1_comes_right_after_its_note(self):
+    def test_each_challenge_of_the_python_chapters_comes_right_after_its_note(self):
         steps_by_episode = {
-            "ch01_ep1": (
-                NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE
-            ),
+            "ch01_ep1": (NOTE_VARIABLE_TEXT, CHALLENGE_ID_GREETING_LABEL, NOTE_F_STRING, CHALLENGE_ID_WELCOME_MESSAGE),
             "ch01_ep2": (NOTE_TEXT_METHODS, CHALLENGE_ID_CLEAN_NAME, NOTE_READ_ERROR, CHALLENGE_ID_READ_ERROR),
             "ch01_ep3": (NOTE_TYPES_INT, CHALLENGE_ID_TOTAL_GEMS, NOTE_COMPARISON, CHALLENGE_ID_GOAL_CHECK),
             "ch01_ep4": (NOTE_ALGO_IF_ELSE, CHALLENGE_ID_PLAYER_STATUS, NOTE_AND_OR_NOT, CHALLENGE_ID_ACTIVE_PLAYER),
@@ -84,6 +117,15 @@ class TestSaveLabels(unittest.TestCase):
             "ch01_ep8": (NOTE_FUNCTION, CHALLENGE_ID_FIRST_FUNCTION, NOTE_SCOPE, CHALLENGE_ID_FUNCTION_RESULT),
             # O desafio de fechamento não tem conceito novo, por isso não tem nota antes.
             "ch01_ep9": (NOTE_TESTING, CHALLENGE_ID_FIRST_ASSERT, CHALLENGE_ID_WEEKLY_REPORT),
+            "ch02_ep1": (NOTE_TRY_EXCEPT, CHALLENGE_ID_SKIP_BLANK, NOTE_GET, CHALLENGE_ID_MISSING_LEVEL),
+            "ch02_ep2": (NOTE_SORTED, CHALLENGE_ID_SORT_POINTS, NOTE_LAMBDA, CHALLENGE_ID_SORT_CARDS),
+            "ch02_ep3": (NOTE_COMPREHENSION, CHALLENGE_ID_COLLECT_IDS, NOTE_SET, CHALLENGE_ID_UNIQUE_IDS),
+            "ch02_ep4": (NOTE_COUNT_GROUP, CHALLENGE_ID_COUNT_COUNTRIES, NOTE_MATCH_BY_ID, CHALLENGE_ID_MATCH_IDS),
+            "ch02_ep5": (NOTE_IMPORT, CHALLENGE_ID_IMPORT_HOUR, NOTE_DATES, CHALLENGE_ID_READ_HOUR),
+            "ch02_ep6": (NOTE_CSV, CHALLENGE_ID_READ_CSV, NOTE_JSON, CHALLENGE_ID_WHO_CAME_BACK),
+            "ch02_ep7": (NOTE_CLASS, CHALLENGE_ID_PLAYER_MOULD, NOTE_METHOD, CHALLENGE_ID_PLAYER_ANSWERS),
+            "ch02_ep8": (NOTE_INHERITANCE, CHALLENGE_ID_SUSPECT_ACCOUNT, NOTE_SUPER, CHALLENGE_ID_CALL_MOTHER),
+            "ch02_ep9": (NOTE_RAISE, CHALLENGE_ID_STOP_REPORT, CHALLENGE_ID_SAME_SECOND),
         }
         for episode, steps in steps_by_episode.items():
             with self.subTest(episode=episode):

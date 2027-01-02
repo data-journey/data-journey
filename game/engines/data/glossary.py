@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from engines.core.contracts import DEFAULT_LANGUAGE, resolve_localized
 from engines.data.glossary_ch00 import CH00_ENTRIES
 from engines.data.glossary_ch01 import CH01_ENTRIES
+from engines.data.glossary_ch02 import CH02_ENTRIES
 from engines.data.glossary_model import GlossaryEntry, GlossaryEntryView
 
 
@@ -17,7 +18,7 @@ class GlossaryCatalog:
     """Central catalog for Manga Guide lessons and Intern Notebook entries."""
 
     def __init__(self, entries: Iterable[GlossaryEntry] | None = None) -> None:
-        catalog_entries = list(entries) if entries is not None else [*CH00_ENTRIES, *CH01_ENTRIES]
+        catalog_entries = list(entries) if entries is not None else [*CH00_ENTRIES, *CH01_ENTRIES, *CH02_ENTRIES]
         self._entries: dict[str, GlossaryEntry] = {entry.note_id: entry for entry in catalog_entries}
 
     def get(self, note_id: str) -> GlossaryEntry:

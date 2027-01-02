@@ -239,18 +239,21 @@ WEEKLY_REPORT = ChallengeLines(
         ),
         concept=line(
             pt_br=(
-                "Nada novo: limpar texto, transformar em número, perguntar com `if`, guardar com `append` e montar "
-                "a frase.\n"
-                "O recuo diz quem manda: o que é do `for` leva um, o que é do `if` leva dois."
+                'Um método pode vir grudado no outro: `" PIE ".strip().lower()` corta as pontas e depois abaixa as '
+                "letras. Sai `pie`.\n"
+                "O resto você já usou na semana. O recuo diz quem manda: o que é do `for` leva um, o que é do `if` "
+                "leva dois."
             ),
             en=(
-                "Nothing new: clean text, turn it into a number, ask with `if`, keep with `append` and build the "
-                "sentence.\n"
-                "Indentation says who's in charge: one for what belongs to the `for`, two for the `if`."
+                'One method can come right after another: `" PIE ".strip().lower()` trims the ends, then lowers the '
+                "letters. Out comes `pie`.\n"
+                "You've used the rest this week. Indentation says who's in charge: one for what belongs to the "
+                "`for`, two for the `if`."
             ),
             ja=(
-                "新しいことはなし。文字をきれいにする、数字にする、`if` で聞く、`append` で入れる、文を作る。\n"
-                "字下げが持ち主を表す。`for` の中は1つ、`if` の中は2つ。"
+                'メソッドは続けて書ける。`" PIE ".strip().lower()` は、両はしを切ってから小文字にする。'
+                "結果は `pie`。\n"
+                "あとは今週やったこと。字下げが持ち主を表す。`for` の中は1つ、`if` の中は2つ。"
             ),
         ),
         example=(

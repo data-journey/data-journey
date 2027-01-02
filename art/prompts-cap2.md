@@ -40,30 +40,32 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | try / except | 2.1 | `ch02_p1_try_except.png` a `ch02_p4_try_except.png` | Falta |
-| 2 | .get | 2.1 | `ch02_p5_none_get.png` a `ch02_p8_none_get.png` | Falta |
-| 3 | Ordenar | 2.2 | `ch02_p9_sort.png` a `ch02_p12_sort.png` | Falta |
-| 4 | lambda | 2.2 | `ch02_p13_lambda.png` a `ch02_p16_lambda.png` | Falta |
-| 5 | Comprehension | 2.3 | `ch02_p17_comprehension.png` a `ch02_p20_comprehension.png` | Falta |
-| 6 | set | 2.3 | `ch02_p21_set.png` a `ch02_p24_set.png` | Falta |
-| 7 | Contar por grupo | 2.4 | `ch02_p25_count_group.png` a `ch02_p28_count_group.png` | Falta |
-| 8 | Cruzar por id | 2.4 | `ch02_p29_match_by_id.png` a `ch02_p32_match_by_id.png` | Falta |
-| 9 | Módulo e import | 2.5 | `ch02_p33_import.png` a `ch02_p36_import.png` | Falta |
-| 10 | Datas | 2.5 | `ch02_p37_dates.png` a `ch02_p40_dates.png` | Falta |
-| 11 | CSV | 2.6 | `ch02_p41_csv.png` a `ch02_p44_csv.png` | Falta |
-| 12 | JSON | 2.6 | `ch02_p45_json.png` a `ch02_p48_json.png` | Falta |
-| 13 | Classe | 2.7 | `ch02_p49_class.png` a `ch02_p52_class.png` | Falta |
-| 14 | Método | 2.7 | `ch02_p53_method.png` a `ch02_p56_method.png` | Falta |
-| 15 | Herança | 2.8 | `ch02_p57_inheritance.png` a `ch02_p60_inheritance.png` | Falta |
-| 16 | super() | 2.8 | `ch02_p61_super.png` a `ch02_p64_super.png` | Falta |
-| 17 | raise | 2.9 | `ch02_p65_raise.png` a `ch02_p68_raise.png` | Falta |
+| 1 | try / except | 2.1 | `ch02_p1_try_except.png` a `ch02_p4_try_except.png` | **No jogo** (2027-01-01) |
+| 2 | .get | 2.1 | `ch02_p5_none_get.png` a `ch02_p8_none_get.png` | **No jogo** (2027-01-01) |
+| 3 | Ordenar | 2.2 | `ch02_p9_sort.png` a `ch02_p12_sort.png` | **No jogo** (2027-01-01) |
+| 4 | lambda | 2.2 | `ch02_p13_lambda.png` a `ch02_p16_lambda.png` | **No jogo** (2027-01-01) |
+| 5 | Comprehension | 2.3 | `ch02_p17_comprehension.png` a `ch02_p20_comprehension.png` | **No jogo** (2027-01-01) |
+| 6 | set | 2.3 | `ch02_p21_set.png` a `ch02_p24_set.png` | **No jogo** (2027-01-01) |
+| 7 | Contar por grupo | 2.4 | `ch02_p25_count_group.png` a `ch02_p28_count_group.png` | **No jogo** (2027-01-01) |
+| 8 | Cruzar por id | 2.4 | `ch02_p29_match_by_id.png` a `ch02_p32_match_by_id.png` | **No jogo** (2027-01-01) |
+| 9 | Módulo e import | 2.5 | `ch02_p33_import.png` a `ch02_p36_import.png` | **No jogo** (2027-01-01) |
+| 10 | Datas | 2.5 | `ch02_p37_dates.png` a `ch02_p40_dates.png` | **No jogo** (2027-01-01) |
+| 11 | CSV | 2.6 | `ch02_p41_csv.png` a `ch02_p44_csv.png` | **No jogo** (2027-01-01) |
+| 12 | JSON | 2.6 | `ch02_p45_json.png` a `ch02_p48_json.png` | **No jogo** (2027-01-01) |
+| 13 | Classe | 2.7 | `ch02_p49_class.png` a `ch02_p52_class.png` | **No jogo** (2027-01-01) |
+| 14 | Método | 2.7 | `ch02_p53_method.png` a `ch02_p56_method.png` | **No jogo** (2027-01-01) |
+| 15 | Herança | 2.8 | `ch02_p57_inheritance.png` a `ch02_p60_inheritance.png` | **No jogo** (2027-01-01) |
+| 16 | super() | 2.8 | `ch02_p61_super.png` a `ch02_p64_super.png` | **No jogo** (2027-01-01) |
+| 17 | raise | 2.9 | `ch02_p65_raise.png` a `ch02_p68_raise.png` | **No jogo** (2027-01-01) |
+
+**No jogo** (2027-01-01) quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
 **Texto nunca vai na imagem.** Etiqueta, tela, placa e papel ficam **em branco**: o jogo escreve por fora, em 3 idiomas. As personagens das folhas são sempre gatos, nunca pessoas.
 
 ### Estilo do Guia
 
 ```text
-Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text.
+Wordless educational manga page, one sheet divided into a strict 2 by 2 grid of four equal 16:9 frames, read left to right and top to bottom, thin navy frame borders (#1A233A), equal gutters. Warm cream paper background (#FAF6EE), light radial speed lines only where there is surprise. Recurring mascot: a small round white calico kitten with orange patches on its ears and tail, two legs, very expressive face, no clothes unless described. Simple props, one idea per frame, large readable shapes. Allowed symbols: arrows, check mark, cross, question mark. No letters, no words, no numbers, no speech balloons with text. Every character in every frame is a cat with the same body as the mascot, never a human being. Any second character (visitor, clerk, guest, player, customer, owner, neighbour, partner) is a different cat, grey tabby. Clock faces show only two hands, calendar pages only empty squares, dials only small ticks.
 ```
 
 ### Negativo do Guia
@@ -86,40 +88,40 @@ Four-frame wordless sheet, 2x2. Frame 1: cards ride a conveyor belt until one bl
 
 Arquivos, na ordem: `ch02_p5_none_get.png`, `ch02_p6_none_get.png`, `ch02_p7_none_get.png`, `ch02_p8_none_get.png`
 
-**Tem de ficar claro sem legenda:** pedir com jeito devolve um "vazio" visível em vez de quebrar.
+**Tem de ficar claro sem legenda:** quem pede já leva um valor reserva; se a gaveta existe, volta o que está nela; se não existe, volta a reserva, e nada quebra.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a filing cabinet has a hole where one drawer should be, and the kitten falls halfway into it. Frame 2: the kitten instead asks politely at a small service counter. Frame 3: the clerk hands over an empty box drawn with a dotted outline, and nothing breaks. Frame 4: many dotted boxes now stand in a visible row with a small grey tag on each.
+Four-frame wordless sheet, 2x2. Frame 1: a filing cabinet has a star drawer but only a hole where the moon drawer should be, and the kitten falls halfway into the hole. Frame 2: at a small service counter, the kitten hands a clerk cat a star card together with its own grey spare box. Frame 3: the star drawer is there, so the clerk cat hands over the golden star from inside it, and the grey box stays unused on the counter. Frame 4: the kitten shows a moon card, the clerk cat finds only the hole and calmly hands over the grey spare box, and nobody falls.
 ```
 
 ### Ordenar (2.2)
 
 Arquivos, na ordem: `ch02_p9_sort.png`, `ch02_p10_sort.png`, `ch02_p11_sort.png`, `ch02_p12_sort.png`
 
-**Tem de ficar claro sem legenda:** ordenar só os números perde o dono de cada número.
+**Tem de ficar claro sem legenda:** a ordem normal vai do menor para o maior, uma alavanca inverte, e só os números não dizem de quem é cada um.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: coloured columns of different heights stand in a messy row. Frame 2: the kitten compares two neighbours and swaps them. Frame 3: the columns form a clean staircase, tallest first. Frame 4: the staircase is perfect but a group of players stands far away, nobody knowing which column is whose.
+Four-frame wordless sheet, 2x2. Frame 1: coloured columns of different heights stand in a messy row. Frame 2: the kitten claps and the columns step into a clean staircase, shortest first, so the kitten is left holding a winner's crown over the tiniest column, with a question mark. Frame 3: the kitten pulls a big lever and the same staircase turns around, tallest first. Frame 4: the crown sits on the tallest column, but a group of player kittens looks on with question marks, nobody knowing which column is whose.
 ```
 
 ### lambda (2.2)
 
 Arquivos, na ordem: `ch02_p13_lambda.png`, `ch02_p14_lambda.png`, `ch02_p15_lambda.png`, `ch02_p16_lambda.png`
 
-**Tem de ficar claro sem legenda:** a janelinha escolhe por qual campo ordenar, e a ficha inteira continua junta.
+**Tem de ficar claro sem legenda:** a janelinha escolhe o campo que ordena, a ficha anda inteira, e quem empata mantém a ordem em que já estava.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: player cards with several pictogram fields each lie on a table. Frame 2: the kitten holds up a small cardboard frame whose window reveals only the star field. Frame 3: the whole cards line up by what shows through the window, and each keeps its owner's portrait icon. Frame 4: two cards show the same stars, and the one with the earlier hourglass stays in front.
+Four-frame wordless sheet, 2x2. Frame 1: player cards on little legs wait in a line, each with a cat portrait and several pictogram fields, a red card somewhere ahead of a blue one. Frame 2: the kitten holds a small cardboard frame over a card, and its window reveals only the star field. Frame 3: the whole cards change places by the stars in the window, most stars first, and each keeps its own portrait. Frame 4: the red and the blue card show the same stars, and dotted arrows from their old places show the red one still ahead of the blue one.
 ```
 
 ### Comprehension (2.3)
 
 Arquivos, na ordem: `ch02_p17_comprehension.png`, `ch02_p18_comprehension.png`, `ch02_p19_comprehension.png`, `ch02_p20_comprehension.png`
 
-**Tem de ficar claro sem legenda:** uma máquina só pega cada ficha, tira o que interessa e descarta o que não serve.
+**Tem de ficar claro sem legenda:** de cada ficha sai uma cópia da etiqueta, na mesma ordem, e as fichas originais continuam inteiras.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: the kitten drags a huge sack of full player cards up a staircase. Frame 2: a compact machine takes a card and cuts out only its id tag. Frame 3: a small flap in the same machine drops unwanted cards aside. Frame 4: a neat little tray of tags is handed to a strict librarian cat in a mustard cardigan, who nods once.
+Four-frame wordless sheet, 2x2. Frame 1: the kitten drags a huge sack of full player cards up a staircase. Frame 2: the kitten feeds one card into a compact machine, which drops a copy of the card's coloured tag on a tray while the card rolls out whole on the other side. Frame 3: a line of cards goes through the same machine, and the tray fills with one tag for each card, in the same order of colours. Frame 4: the kitten hands the light tray of tags to a strict librarian cat in a mustard cardigan, who nods once, and the sack of whole cards rests behind them.
 ```
 
 ### set (2.3)
@@ -136,20 +138,20 @@ Four-frame wordless sheet, 2x2. Frame 1: a tray holds many tags and several have
 
 Arquivos, na ordem: `ch02_p25_count_group.png`, `ch02_p26_count_group.png`, `ch02_p27_count_group.png`, `ch02_p28_count_group.png`
 
-**Tem de ficar claro sem legenda:** cada ilha tem o próprio contador, e uma delas tem gente demais.
+**Tem de ficar claro sem legenda:** na primeira vez que uma ilha aparece, cria-se o contador dela; nas seguintes, só se soma mais um.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a paper map with invented island shapes lies on a corridor floor beside a bag of coffee beans. Frame 2: the kitten places beans on islands one by one, and each island has its own counting frame. Frame 3: one tiny island is buried under a heap of beans taller than the continents. Frame 4: the kitten looks up at the heap with sparkling eyes, a palm tree poking out of the beans.
+Four-frame wordless sheet, 2x2. Frame 1: a paper map with invented island shapes lies on a corridor floor beside a bag of coffee beans. Frame 2: the first bean lands on an island with nothing beside it, and the kitten hurries to set up a new counting frame there with a single bead. Frame 3: another bean lands on the same island, and the kitten just slides one more bead onto the frame that is already there. Frame 4: the kitten lines up the counting frames side by side, one for each island, and compares them at a glance.
 ```
 
 ### Cruzar por id (2.4)
 
 Arquivos, na ordem: `ch02_p29_match_by_id.png`, `ch02_p30_match_by_id.png`, `ch02_p31_match_by_id.png`, `ch02_p32_match_by_id.png`
 
-**Tem de ficar claro sem legenda:** o fio liga só quem tem a mesma etiqueta dos dois lados.
+**Tem de ficar claro sem legenda:** o fio liga só quem tem a mesma etiqueta dos dois lados; quem ficou sem par também aparece.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: two boards face each other: one with island cards, one with event tickets. Frame 2: the kitten ties a thread between cards and tickets that share the same tag shape. Frame 3: from the crowded tiny island not one thread reaches the other board. Frame 4: the kitten crouches and gently returns the beans to the bag, one by one.
+Four-frame wordless sheet, 2x2. Frame 1: two boards face each other: one with island cards, one with event tickets. Frame 2: the kitten ties a thread between cards and tickets that share the same tag shape. Frame 3: a few cards have no partner on the other board, and their loose thread hangs in the air with a question mark. Frame 4: the tied pairs are gathered in one neat stack, and the ones without a partner stay in a separate, visible stack.
 ```
 
 ### Módulo e import (2.5)
@@ -166,20 +168,20 @@ Four-frame wordless sheet, 2x2. Frame 1: a photocopier duplicates a machine that
 
 Arquivos, na ordem: `ch02_p37_dates.png`, `ch02_p38_dates.png`, `ch02_p39_dates.png`, `ch02_p40_dates.png`
 
-**Tem de ficar claro sem legenda:** a data congelada vira peças separadas, e relógios diferentes apontam para o mesmo instante.
+**Tem de ficar claro sem legenda:** a data congelada se abre em partes, e dá para pegar só a hora de cada ficha.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a calendar page is frozen inside a block of ice, and the kitten knocks on it. Frame 2: the ice opens into separate dials for day, hour and minute. Frame 3: clocks above several invented islands show morning, noon and night. Frame 4: all of them turn to the home clock and point to the same small hour, under a crescent moon.
+Four-frame wordless sheet, 2x2. Frame 1: a player card carries a calendar and a clock frozen together in one block of ice, and the kitten knocks on it. Frame 2: the ice opens into three separate parts: a calendar page, a dial with a short hour hand and a dial with a long minute hand, all without numerals. Frame 3: the kitten lifts out only the short-hand dial, and the other parts stay in place. Frame 4: a row of player cards each wears its own short-hand dial, the hands pointing in different directions, and the kitten tilts its head to follow one of them.
 ```
 
 ### CSV (2.6)
 
 Arquivos, na ordem: `ch02_p41_csv.png`, `ch02_p42_csv.png`, `ch02_p43_csv.png`, `ch02_p44_csv.png`
 
-**Tem de ficar claro sem legenda:** a vírgula dentro do nome corta no lugar errado, e a proteção resolve.
+**Tem de ficar claro sem legenda:** a proteção já vem em volta do nome; a tesoura comum não a enxerga, e a ferramenta certa não corta ali.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a proud king cat stands on a long paper ribbon divided by little hook marks. Frame 2: scissors cut at every hook, including one inside the king's own name plate. Frame 3: half of the king ends up in the wrong column, sitting confused on an island. Frame 4: with a protective bubble around the name plate, the cutter skips that hook and the king is whole again.
+Four-frame wordless sheet, 2x2. Frame 1: a proud king cat stands on a long paper ribbon divided by little hook marks, one of them inside his own name plate, which is already wrapped in a clear bubble. Frame 2: the kitten cuts at every hook with plain scissors, straight through the bubble too. Frame 3: half of the king ends up in the wrong column, sitting confused on an island. Frame 4: on a fresh copy of the same ribbon, the kitten rolls a cutter with a small round eye that sees the bubble and hops over it, and the king stays whole in his own column.
 ```
 
 ### JSON (2.6)
@@ -189,7 +191,7 @@ Arquivos, na ordem: `ch02_p45_json.png`, `ch02_p46_json.png`, `ch02_p47_json.png
 **Tem de ficar claro sem legenda:** o pacote abre em gavetas com nome, e dá para pegar uma só.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: a flat folded sheet arrives by elevator, sealed with a gear stamp. Frame 2: it unfolds into a pop-up cabinet with labelled pictogram drawers and small lists inside. Frame 3: the kitten takes just one drawer out. Frame 4: two pictures side by side: a big crowd arriving through a gate, and only a few coming back the next sunrise.
+Four-frame wordless sheet, 2x2. Frame 1: a flat folded sheet arrives by elevator, sealed with a gear stamp. Frame 2: it unfolds into a pop-up cabinet with labelled pictogram drawers and small lists inside. Frame 3: the kitten takes just one drawer out. Frame 4: the opened drawer shows a small list, and the kitten reads its items one by one while the rest of the cabinet stays closed.
 ```
 
 ### Classe (2.7)
@@ -206,10 +208,10 @@ Four-frame wordless sheet, 2x2. Frame 1: four long ribbons (faces, stars, island
 
 Arquivos, na ordem: `ch02_p53_method.png`, `ch02_p54_method.png`, `ch02_p55_method.png`, `ch02_p56_method.png`
 
-**Tem de ficar claro sem legenda:** a própria ficha responde, em vez de cada um medir de um jeito.
+**Tem de ficar claro sem legenda:** o botão é feito uma vez no molde, e cada ficha responde com os próprios dados.
 
 ```text
-Four-frame wordless sheet, 2x2. Frame 1: three clerks measure the same player card with three different rulers and argue. Frame 2: the kitten adds one round button to the card itself. Frame 3: it presses the button and a small lamp on the card answers. Frame 4: all three clerks see the same lamp and put their rulers away.
+Four-frame wordless sheet, 2x2. Frame 1: three clerk cats measure the same player card with three different rulers and argue. Frame 2: the kitten carves one round button and one small lamp into the card mould itself. Frame 3: two cards come out of the mould with the same button, the kitten presses both, and the lamp lights up on the card with footprints but stays dark on the card without them. Frame 4: all three clerk cats look at the lamps, agree and put their rulers away.
 ```
 
 ### Herança (2.8)
@@ -248,8 +250,12 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pixelneko_data_room_night.png` | Sala de dados, de madrugada | 2.8; volta em 6.5, 7.6, 7.7 e no fim | `game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
-| `corner_bakery_rain.png` | Padaria da esquina, chuva às 6h10 | Bond da Lia, Rank 2 | `game/images/backgrounds/corner_bakery.png` | Bom ter | Falta |
+| `pixelneko_data_room_night.png` | Sala de dados, de madrugada | 2.8; volta em 6.5, 7.6, 7.7 e no fim | `game/images/backgrounds/pixelneko_data_room.png` | Essencial | **No jogo** (2027-01-01) |
+| `corner_bakery_rain.png` | Padaria da esquina, chuva às 6h10 | Bond da Lia, Rank 2 | `game/images/backgrounds/corner_bakery.png` | Bom ter | **No jogo** (2027-01-01) |
+| `pixelneko_corridor_night.png` | Corredor às 23h, mesma arte de dia com a luz trocada | 2.8, cena 1 | `game/images/backgrounds/pixelneko_corridor.png` | Essencial | **No jogo** (2027-01-01) |
+| `pixelneko_break_room_dim.png` | Copa apagada, mesma arte de dia com a luz trocada | 2.8, tempo livre | `game/images/backgrounds/pixelneko_break_room.png` | Essencial | **No jogo** (2027-01-01) |
+| `pixelneko_meeting_room_night.png` | Sala de reunião à noite, mesma arte de dia com a luz trocada | Bond da Yara, Rank 2 | `game/images/backgrounds/pixelneko_meeting_room.png` | Essencial | **No jogo** (2027-01-01) |
+| `player_bedroom_night.png` | Quarto dele à noite, mesma arte de dia com a luz trocada | 2.4, 2.6 e 2.9 | `game/images/backgrounds/player_bedroom.png` | Essencial | **No jogo** (2027-01-01) |
 
 ### Estilo de cenário
 
@@ -289,8 +295,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ch02_cg1.png` | A luz apaga a cada dez minutos | 2.8, cena 3 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Bom ter | Falta |
-| `ch02_cg2.png` | A tampa da pizza | 2.9, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
+| `ch02_cg1.png` | A luz apaga a cada dez minutos | 2.8, cena 3 | `tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Bom ter | **No jogo** (2027-01-01) |
+| `ch02_cg2.png` | A tampa da pizza | 2.9, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | **No jogo** (2027-01-01) |
 
 ### Estilo de ilustração
 
@@ -330,8 +336,8 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pizza_lid.png` | Tampa da pizza | 2.8 e 2.9 | nenhuma | Essencial | Falta |
-| `tape_arc.png` | Arco de fita isolante no chão | 2.3, na copa | `game/images/backgrounds/pixelneko_break_room.png` | Bom ter | Falta |
+| `pizza_lid.png` | Tampa da pizza | 2.8 e 2.9 | nenhuma | Essencial | **No jogo** (2027-01-01) |
+| `tape_arc.png` | Arco de fita isolante no chão | 2.3, na copa | `game/images/backgrounds/pixelneko_break_room.png` | Bom ter | **No jogo** (2027-01-01) |
 
 ### Estilo de objeto
 
@@ -364,6 +370,24 @@ A wide semicircle of black electrical tape stuck on a floor, seen in the same lo
 ```
 
 **Conferir:** perspectiva deitada, combinando com o chão da copa.
+
+## Edições da revisão (2027-01-01, Codex CLI)
+
+Cada edição partiu do arquivo do jogo como referência e pediu para manter traço, luz e enquadramento.
+
+| Arquivo | Pedido |
+| :-- | :-- |
+| `ch02_cg1.png` e `ch02_cg1_wave.png` | Caixa parda igual a `pizza_lid.png`, tampa limpa de pé entre os dois monitores. Uma versão com os braços no teclado e outra com um braço erguido |
+| `player_bedroom_night.png` | Relógio marcando meia-noite |
+| `corner_bakery_rain.png` | Chuva fina nas janelas, manhã cinza |
+| `pixelneko_break_room_day.png` | A mesma copa, com luz da manhã |
+| `projector.png` | Projetor de mesa antigo, lente acesa, sem marca |
+| `world_map_floor.png` | Mapa-múndi de papel dobrado, visto de cima, com grãos de café em 5 lugares |
+| `ch02_p59`, `p62`, `p63` | A ficha mãe sem o bolso de anotações |
+| `ch02_p61` | Calendário vazio |
+| `ch02_p4`, `p5`, `p8`, `p51`, `p52`, `p57` | Detalhes que contradiziam a explicação do quadro |
+
+O `118 → 458` não está nas imagens: o jogo escreve por cima (`DJ_LID_NOTE`, em `game/images/placeholders.rpy`).
 
 ## Antes de entregar
 

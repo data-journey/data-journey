@@ -94,7 +94,7 @@ label dj_training_run(challenge_id):
     $ dj_play_bgm(DJ_BGM_CHALLENGE)
     $ _dj_payload = renpy.call_screen(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=False)
     $ dj_training_active = False
-    $ dj_play_bgm(DJ_BGM_OFFICE)
+    $ dj_play_bgm(dj_scene_bgm)
     if _dj_payload:
         $ dj_training_last_rank = record_training_completion(challenge_id, _dj_payload)
     return
@@ -102,6 +102,7 @@ label dj_training_run(challenge_id):
 label dj_run_challenge(challenge_id, mentor_id=None):
     $ show_vn_hud = False
     $ dj_playtest.start_challenge(challenge_id)
+    $ dj_was_silent = dj_bgm_silenced
     $ dj_play_bgm(DJ_BGM_CHALLENGE)
     $ dj_active_session = create_challenge_session(challenge_id)
     ## O load recomeça no último checkpoint com os dados mantidos (rascunho, dicas, cartão lido).
@@ -111,7 +112,7 @@ label dj_run_challenge(challenge_id, mentor_id=None):
     $ _dj_payload = renpy.call_screen(screen_for_challenge(challenge_id), challenge_id=challenge_id, is_replay=False)
     $ dj_active_session = None
     $ dj_last_step = challenge_id
-    $ dj_play_bgm(DJ_BGM_OFFICE)
+    $ dj_leave_challenge_bgm()
     $ last_challenge_failed_attempts = read_failed_attempts(_dj_payload)
     $ dj_playtest.finish_challenge(challenge_id, read_max_hint_tier(_dj_payload), last_challenge_failed_attempts)
     $ _dj_targets = DEFAULT_REGISTRY.get(challenge_id).definition.effective_reward_mentors if DEFAULT_REGISTRY.has(challenge_id) else mentor_id

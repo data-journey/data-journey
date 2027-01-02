@@ -11,7 +11,7 @@
 
 ## 3. Prova
 - [x] 3.1 Jogado por piloto automático (2026-12-28): 3 percursos completos, salvar e carregar no chat, e voltar na escolha que paga pontos sem somar duas vezes
-- [ ] 3.2 Criador joga "Protótipos > Episódio 1.2 inteiro" e aprova (dono: criador)
+- [ ] 3.2 Criador joga o episódio 1.2 em "Novo Jogo" e aprova (dono: criador)
 - [ ] 3.3 Tempo do episódio entre 15 e 25 minutos, medido com uma pessoa lendo (dono: criador)
 
 ## 4. Depois

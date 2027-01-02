@@ -24,6 +24,7 @@ from engines.challenges.player_status.rules import (
     ERR_OTHER_WORD,
     ERR_SECOND_IF,
     ERR_SEVEN_MISSED,
+    ERR_SWAPPED_SYMBOL,
     ERR_TWO_ANSWERS,
     ERR_WRONG_RANGE,
     LINE_CONDITION,
@@ -97,11 +98,11 @@ PLAYER_STATUS = ChallengeLines(
         controls=line(
             pt_br=(
                 "Digitar: escreva a linha inteira; o recuo da linha 5 já está pronto · "
-                "Montar com blocos: escolha cada linha numa lista · TESTAR confere 4 contas · Dica, se travar."
+                "Montar com blocos: escolha cada linha numa lista · TESTAR confere 5 contas · Dica, se travar."
             ),
             en=(
                 "Type: write the whole line; the indent of line 5 is already there · "
-                "Build with blocks: pick each line from a list · TEST checks 4 accounts · Hint, if you get stuck."
+                "Build with blocks: pick each line from a list · TEST checks 5 accounts · Hint, if you get stuck."
             ),
             ja=(
                 "入力する：1行を丸ごと書く。5行目の字下げは準備ずみ ・ "
@@ -112,8 +113,8 @@ PLAYER_STATUS = ChallengeLines(
     ),
     pretest=say(
         MENTOR_YARA,
-        pt_br="Quatro contas. A primeira é a sua. Descubra o que você é.",
-        en="Four accounts. The first one is yours. Find out what you are.",
+        pt_br="Cinco contas. A primeira é a sua. Descubra o que você é.",
+        en="Five accounts. The first one is yours. Find out what you are.",
         ja="アカウントは4つ。最初のがあなた。自分が何者か、確かめて。",
     ),
     hints={
@@ -241,6 +242,11 @@ PLAYER_STATUS = ChallengeLines(
             en="Without quotes, Python looks for a variable with that name and finds none. It's a text: add quotes.",
             ja="引用符がないと、Python はその名前の変数を探して、見つからない。文字列だから、引用符をつけて。",
         ),
+        ERR_SWAPPED_SYMBOL: line(
+            pt_br="O símbolo está de trás para frente. Escreva na ordem em que se fala: menor, depois igual.",
+            en="The symbol is back to front. Write it in the order you say it: less, then equal.",
+            ja="記号の順番が逆。言う順番どおりに書いて。「小さい」、次に「等しい」。",
+        ),
         ERR_STATUS_PYTHON: line(
             pt_br=(
                 "O Python parou. Leia a frase do terminal e compare a sua linha com a linha 2 ou a 3, que "
@@ -290,8 +296,8 @@ PLAYER_STATUS = ChallengeLines(
             ja="真ん中の引き出しの大きさが違う。7日まで、7日も含む。失敗したアカウントを見て。",
         ),
         FEEDBACK_PASS_HIGH: line(
-            pt_br="Quatro contas, quatro respostas certas. Você está descansando. Oficialmente. Aproveite.",
-            en="Four accounts, four right answers. You are resting. Officially. Enjoy it.",
+            pt_br="Cinco contas, cinco respostas certas. Você está descansando. Oficialmente. Aproveite.",
+            en="Five accounts, five right answers. You are resting. Officially. Enjoy it.",
             ja="4つのアカウントに、4つの正解。あなたはお休み中。公式に。楽しんで。",
         ),
         FEEDBACK_PASS_B: line(

@@ -37,12 +37,13 @@ Cor, coluna, glifo e atalho têm uma fonte só. A escala tipográfica (`DJ_TEXT_
 
 | `zorder` | Tela |
 | :--- | :--- |
+| 40 / 41 | chat do NekoSlack / resposta no chat |
 | 50 / 100 | HUD / menu rápido |
 | 105 | card final |
 | 110 | crachá, menu Desafios |
 | 115 / 118 | desafio / Cartão de Missão |
 | 120 / 130 | Caderno / Guia Mangá |
-| 140 / 150 / 200 | toast de afinidade / aviso / confirmação |
+| 140 / 150 / 200 | toast de afinidade / aviso e "Onde parei" / confirmação |
 
 #### Scenario: Tela modal nova
 - **GIVEN** uma tela nova com `modal True` e sem `key "game_menu"`, `key "rollback"` ou `key "rollforward"`

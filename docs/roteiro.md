@@ -46,7 +46,7 @@ LOOP_SUM = ChallengeLines(
     hints={
         1: say(MENTOR_LIA, …),   # dica 1: o conceito
         2: say(MENTOR_YARA, …),  # dica 2: o andaime
-        3: say(MENTOR_LIA, …),   # dica 3: a cola
+        3: say(MENTOR_LIA, …),   # dica 3: a cola com buraco
     },
     walkthrough=walkthrough(      # destrava depois da dica 3 + 1 teste errado
         step(SLOT_TOTAL_INIT, pt_br="A função devolve UMA soma…", en="…", ja="…"),
@@ -81,6 +81,8 @@ Cuidados:
 - Nomes de função, coluna e valor ficam em inglês e entre crases: `` `total += item["sell_gold"]` ``.
 - Números nas falas (ex.: "Resultado esperado: 35") precisam bater com os dados em `data/datasets.py`.
   Se os itens mudarem, revise as falas.
+- **Dica 3 é cola com buraco:** mostra a linha com `___` no pedaço que é o conceito novo e nunca a resposta inteira.
+  Quem ainda travar tem o passo a passo. `tests/test_challenge_fairness.py` reprova dica 3 que não acrescenta nada à 2.
 - Strings longas podem ser quebradas em pedaços dentro de parênteses; o Python junta tudo:
   ```python
   pt_br = (("Primeira parte da frase, segunda parte."),)

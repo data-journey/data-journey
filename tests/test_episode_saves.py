@@ -11,7 +11,7 @@ sys.path.insert(0, str(REPO_ROOT / "game"))
 
 from engines.core.contracts import LANG_EN, LANG_JA, LANG_PT_BR
 from engines.screenplay.episodes import EPISODE_CH00, EPISODES
-from engines.story.episodes import save_label, save_metadata
+from engines.story.episodes import next_episode_id, save_label, save_metadata
 from engines.story.save_pages import (
     AUTO_PAGE,
     EPISODE_PAGE,
@@ -24,7 +24,7 @@ from engines.story.save_pages import (
 RUN, OTHER_RUN = "run-a", "run-b"
 PLAYER = "Samu"
 EPISODE_1, EPISODE_4 = "ch01_ep1", "ch01_ep4"
-CHAPTER_1_OUTLINE = REPO_ROOT / "openspec/specs/story-script/ch01.md"
+CHAPTER_OUTLINES = tuple(REPO_ROOT / f"openspec/specs/story-script/{name}.md" for name in ("ch01", "ch02"))
 OUTLINE_EPISODE = re.compile(r"^## (\d\.\d) · (.+)$\n\*\*(\w+),", re.MULTILINE)
 
 
@@ -51,6 +51,15 @@ class TestSaveLabel(unittest.TestCase):
 
     def test_episode_from_a_newer_version_still_shows_the_player(self):
         self.assertEqual(save_label(save_metadata(RUN, "ch09_ep1", PLAYER), EPISODES, LANG_PT_BR), PLAYER)
+
+
+class TestNextEpisode(unittest.TestCase):
+    def test_an_old_save_finds_the_episode_after_the_one_it_played(self):
+        self.assertEqual(next_episode_id("ch01_ep9", EPISODES), "ch02_ep1")
+
+    def test_last_and_unknown_episodes_have_no_next(self):
+        self.assertEqual(next_episode_id(list(EPISODES)[-1], EPISODES), "")
+        self.assertEqual(next_episode_id("ch99_ep1", EPISODES), "")
 
 
 class TestPages(unittest.TestCase):
@@ -98,14 +107,16 @@ class TestSlotToReplace(unittest.TestCase):
 
 
 class TestEpisodeList(unittest.TestCase):
-    def test_chapter_one_matches_the_approved_outline(self):
-        outline = OUTLINE_EPISODE.findall(CHAPTER_1_OUTLINE.read_text(encoding="utf-8"))
+    def test_episodes_match_the_approved_outlines(self):
+        outlines = "\n".join(path.read_text(encoding="utf-8") for path in CHAPTER_OUTLINES)
+        outline = OUTLINE_EPISODE.findall(outlines)
         listed = [
             (episode.code, episode.title[LANG_PT_BR], episode.when[LANG_PT_BR].split()[-1])
             for episode in EPISODES.values()
             if episode.code
         ]
-        self.assertEqual(listed, outline)
+        # O capítulo em produção entra um episódio por vez, sempre na ordem do roteiro.
+        self.assertEqual(listed, outline[: len(listed)])
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ from engines.challenges.greeting_label.rules import (
     BLOCK_VISITOR,
     CASE_OTHER,
     CASE_PLAYER,
+    ERR_EXTRA_IN_PRINT,
     ERR_HARDCODED_NAME,
     ERR_LABEL_NOT_READ,
     ERR_NAME_WITHOUT_QUOTES,
@@ -48,6 +49,15 @@ from engines.screenplay.ui_labels import GREETING_CASE_LABELS
 
 NAME = "Ana"
 RIGHT_PIECES = ('"Ana"', "player_name")
+
+
+class TestEnterKey(unittest.TestCase):
+    def test_enter_reaches_the_field_before_the_mentor_buttons(self):
+        """No Ren'Py, o último filho da tela recebe a tecla primeiro: o mouse parado na mentora roubava o Enter."""
+        with open(os.path.join(GAME_DIR, "screens", "dj_ide_window.rpy"), encoding="utf-8") as file:
+            screen = file.read()
+        confirm_key = 'key ["K_RETURN", "K_KP_ENTER"] action DJInvoke(dj_confirm_field, session, active_lang)'
+        self.assertGreater(screen.index(confirm_key), screen.index("use dj_mentor_card"))
 
 
 def typed(name_piece, print_piece, player_name=NAME):
@@ -84,6 +94,7 @@ class TestDiagnosis(unittest.TestCase):
         ('"Anna"', "player_name", ERR_OTHER_NAME, LINE_NAME),
         ('"ana"', "player_name", ERR_TEXT_DIFFERS, LINE_NAME),
         ('"Ana "', "player_name", ERR_TEXT_DIFFERS, LINE_NAME),
+        ('"Ana"', '"Bento", player_name', ERR_EXTRA_IN_PRINT, LINE_PRINT),
         ("", "player_name", ERR_PYTHON, LINE_NAME),
         ('"Ana', "player_name", ERR_PYTHON, LINE_NAME),
         ('"Ana"', "Ana", ERR_PYTHON, LINE_PRINT),

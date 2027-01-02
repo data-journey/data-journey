@@ -75,5 +75,8 @@ screen dj_ide_window(session, active_lang, screen_name, is_replay, run_label, wa
             key "shift_K_TAB" action DJInvoke(dj_indent_field, session, session.active_line_id, -1)
         else:
             key "toggle_skip" action NullAction()
+    else:
+        ## Depois do cartão da mentora, para receber a tecla antes dele: o mouse parado num botão dela roubava o Enter.
+        key ["K_RETURN", "K_KP_ENTER"] action DJInvoke(dj_confirm_field, session, active_lang)
     key "rollback" action NullAction()
     key "rollforward" action NullAction()

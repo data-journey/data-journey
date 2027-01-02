@@ -47,6 +47,7 @@ SLOTS: tuple[PieceSlot, ...] = (
 ERR_SAME_FOR_ALL = "SAME_FOR_ALL"
 ERR_ONE_ACCOUNT = "ONE_ACCOUNT"
 ERR_MISSING_F = "MISSING_F"
+ERR_DOUBLE_BRACES = "DOUBLE_BRACES"
 ERR_MISSING_BRACES = "MISSING_BRACES"
 ERR_GLUED_TEXT = "GLUED_TEXT"
 ERR_TEXT_DIFFERS = "TEXT_DIFFERS"
@@ -56,6 +57,7 @@ ERROR_MENTOR_DISPATCH: dict[str, MentorPose] = {
     ERR_SAME_FOR_ALL: (MENTOR_YARA, EXPR_SMUG),
     ERR_ONE_ACCOUNT: (MENTOR_YARA, EXPR_SMUG),
     ERR_MISSING_F: (MENTOR_YARA, EXPR_EXPLAINING),
+    ERR_DOUBLE_BRACES: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_MISSING_BRACES: (MENTOR_YARA, EXPR_EXPLAINING),
     ERR_GLUED_TEXT: (MENTOR_YARA, EXPR_SMUG),
     ERR_TEXT_DIFFERS: (MENTOR_YARA, EXPR_EXPLAINING),
@@ -72,11 +74,13 @@ def has_value_in_f_string(code: str) -> bool:
     return any(isinstance(node, ast.FormattedValue) for node in ast.walk(ast.parse(code)))
 
 
-def diagnose_output(rows: list[OutputRow]) -> str:
+def diagnose_output(rows: list[OutputRow], piece: str) -> str:
     """Why code that ran did not welcome each account by its own name."""
     first_output = rows[0].actual or ""
     is_same_for_all = len({row.actual for row in rows}) == 1
     checks = (
+        # An f-string prints `{{` as a single brace: two typed and one printed means the `f` is there.
+        ("{{" in piece and "{" in first_output and "{{" not in first_output, ERR_DOUBLE_BRACES),
         ("{" in first_output, ERR_MISSING_F),
         (VARIABLE_NAME in first_output, ERR_MISSING_BRACES),
         (is_same_for_all and any(row.status == STATUS_PASS for row in rows), ERR_ONE_ACCOUNT),
