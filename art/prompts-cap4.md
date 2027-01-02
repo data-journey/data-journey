@@ -17,7 +17,7 @@ No Capítulo 4 a Maya entra na equipe, a Yara conta o segredo dela e o time prec
 3. Ilustrações, de cima para baixo na tabela.
 4. Objetos, de cima para baixo na tabela.
 
-Itens "Bom ter" ficam para o fim da lista deles.
+As listas seguem a ordem em que as imagens aparecem na história.
 
 ## Como montar cada prompt
 
@@ -41,15 +41,15 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | Arquivo como tabela | 4.1 | `ch04_p1_file_table.png` a `ch04_p4_file_table.png` | **Folha pronta** |
-| 2 | Coluna x linha | 4.1 | `ch04_p5_columnar.png` a `ch04_p8_columnar.png` | **Folha pronta** |
-| 3 | CTE | 4.2 | `ch04_p9_cte.png` a `ch04_p12_cte.png` | **Folha pronta** |
-| 4 | ROW_NUMBER | 4.2 | `ch04_p13_row_number.png` a `ch04_p16_row_number.png` | **Folha pronta** |
-| 5 | LAG | 4.3 | `ch04_p17_lag.png` a `ch04_p20_lag.png` | **Folha pronta** |
-| 6 | Soma acumulada | 4.3 | `ch04_p21_running_sum.png` a `ch04_p24_running_sum.png` | **Folha pronta** |
-| 7 | QUALIFY | 4.4 | `ch04_p25_qualify.png` a `ch04_p28_qualify.png` | **Folha pronta** |
-| 8 | Retenção por período | 4.4 | `ch04_p29_retention.png` a `ch04_p32_retention.png` | **Folha pronta** |
-| 9 | Ler o plano | 4.5 | `ch04_p33_read_plan.png` a `ch04_p36_read_plan.png` | **Folha pronta** |
+| 1 | Arquivo como tabela | 4.1 | `ch04_p1_file_table.png` a `ch04_p4_file_table.png` | **No jogo** (2027-01-02) |
+| 2 | Coluna x linha | 4.1 | `ch04_p5_columnar.png` a `ch04_p8_columnar.png` | **No jogo** (2027-01-02) |
+| 3 | CTE | 4.2 | `ch04_p9_cte.png` a `ch04_p12_cte.png` | **No jogo** (2027-01-02) |
+| 4 | ROW_NUMBER | 4.2 | `ch04_p13_row_number.png` a `ch04_p16_row_number.png` | **No jogo** (2027-01-02) |
+| 5 | LAG | 4.3 | `ch04_p17_lag.png` a `ch04_p20_lag.png` | **No jogo** (2027-01-02) |
+| 6 | Soma acumulada | 4.3 | `ch04_p21_running_sum.png` a `ch04_p24_running_sum.png` | **No jogo** (2027-01-02) |
+| 7 | QUALIFY | 4.4 | `ch04_p25_qualify.png` a `ch04_p28_qualify.png` | **No jogo** (2027-01-02) |
+| 8 | Retenção por período | 4.4 | `ch04_p29_retention.png` a `ch04_p32_retention.png` | **No jogo** (2027-01-02) |
+| 9 | Ler o plano | 4.5 | `ch04_p33_read_plan.png` a `ch04_p36_read_plan.png` | **No jogo** (2027-01-02) |
 
 **Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
@@ -163,7 +163,7 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pastel_stall.png` | Barraca de pastel | Bond da Maya, Rank 1 | `game/images/backgrounds/corner_bakery.png` | Bom ter | Falta |
+| `pastel_stall.png` | Barraca de pastel | Bond da Maya, Rank 1 | `game/images/backgrounds/corner_bakery.png` | Bom ter | **Gerado** (2027-01-02) |
 
 ### Estilo de cenário
 
@@ -193,8 +193,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ch04_cg1.png` | Dez centímetros | 4.4, cena 3 | `tools/masters/yara_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_server_room.png` | Essencial | Falta |
-| `ch04_cg2.png` | Duas capas | 4.5, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_meeting_room.png` | Essencial | Falta |
+| `ch04_cg1.png` | Dez centímetros | 4.4, cena 3 | `tools/masters/yara_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_server_room.png` | Essencial | **Gerado** (2027-01-02) |
+| `ch04_cg2.png` | Duas capas | 4.5, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/maya_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_meeting_room.png` | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de ilustração
 
@@ -234,7 +234,7 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ranking_print.png` | Print do ranking com dois furos de grampo | 4.2 e final A | nenhuma | Essencial | Falta |
+| `ranking_print.png` | Print do ranking com dois furos de grampo | 4.2 e final A | nenhuma | Essencial | **Gerado** (2027-01-02) |
 
 ### Estilo de objeto
 

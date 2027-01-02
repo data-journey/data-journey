@@ -17,7 +17,7 @@ No Capítulo 3 a Íris entra na equipe. Ele aprende SQL, segue os presentes fals
 3. Ilustrações, de cima para baixo na tabela.
 4. Objetos, de cima para baixo na tabela.
 
-Itens "Bom ter" ficam para o fim da lista deles.
+As listas seguem a ordem em que as imagens aparecem na história.
 
 ## Como montar cada prompt
 
@@ -41,21 +41,21 @@ Cada folha tem 4 quadros, na ordem de leitura. Pasta final: `game/images/manga_p
 
 | # | Folha (conceito) | Episódio | Arquivos finais | Situação |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | SELECT | 3.1 | `ch03_p1_select_limit.png` a `ch03_p4_select_limit.png` | **Folha pronta** |
-| 2 | WHERE | 3.1 | `ch03_p5_where.png` a `ch03_p8_where.png` | **Folha pronta** |
-| 3 | LIKE | 3.2 | `ch03_p9_in_like.png` a `ch03_p12_in_like.png` | **Folha pronta** |
-| 4 | ORDER BY | 3.2 | `ch03_p13_order_by.png` a `ch03_p16_order_by.png` | **Folha pronta** |
-| 5 | NULL | 3.3 | `ch03_p17_null.png` a `ch03_p20_null.png` | **Folha pronta** |
-| 6 | COUNT e o vazio | 3.3 | `ch03_p21_aggregate.png` a `ch03_p24_aggregate.png` | **Folha pronta** |
-| 7 | GROUP BY | 3.4 | `ch03_p25_group_by.png` a `ch03_p28_group_by.png` | **Folha pronta** |
-| 8 | HAVING | 3.4 | `ch03_p29_having.png` a `ch03_p32_having.png` | **Folha pronta** |
-| 9 | INNER JOIN | 3.5 | `ch03_p33_inner_join.png` a `ch03_p36_inner_join.png` | **Folha pronta** |
-| 10 | LEFT JOIN | 3.5 | `ch03_p37_left_join.png` a `ch03_p40_left_join.png` | **Folha pronta** |
-| 11 | JOIN que multiplica linhas | 3.6 | `ch03_p41_join_fanout.png` a `ch03_p44_join_fanout.png` | **Folha pronta** |
-| 12 | CASE | 3.6 | `ch03_p45_case.png` a `ch03_p48_case.png` | **Folha pronta** |
-| 13 | Datas em SQL | 3.7 | `ch03_p49_sql_dates.png` a `ch03_p52_sql_dates.png` | **Folha pronta** |
-| 14 | Subconsulta | 3.7 | `ch03_p53_subquery.png` a `ch03_p56_subquery.png` | **Folha pronta** |
-| 15 | Chave única | 3.8 | `ch03_p57_create_key.png` a `ch03_p60_create_key.png` | **Folha pronta** |
+| 1 | SELECT | 3.1 | `ch03_p1_select_limit.png` a `ch03_p4_select_limit.png` | **No jogo** (2027-01-02) |
+| 2 | WHERE | 3.1 | `ch03_p5_where.png` a `ch03_p8_where.png` | **No jogo** (2027-01-02) |
+| 3 | LIKE | 3.2 | `ch03_p9_in_like.png` a `ch03_p12_in_like.png` | **No jogo** (2027-01-02) |
+| 4 | ORDER BY | 3.2 | `ch03_p13_order_by.png` a `ch03_p16_order_by.png` | **No jogo** (2027-01-02) |
+| 5 | NULL | 3.3 | `ch03_p17_null.png` a `ch03_p20_null.png` | **No jogo** (2027-01-02) |
+| 6 | COUNT e o vazio | 3.3 | `ch03_p21_aggregate.png` a `ch03_p24_aggregate.png` | **No jogo** (2027-01-02) |
+| 7 | GROUP BY | 3.4 | `ch03_p25_group_by.png` a `ch03_p28_group_by.png` | **No jogo** (2027-01-02) |
+| 8 | HAVING | 3.4 | `ch03_p29_having.png` a `ch03_p32_having.png` | **No jogo** (2027-01-02) |
+| 9 | INNER JOIN | 3.5 | `ch03_p33_inner_join.png` a `ch03_p36_inner_join.png` | **No jogo** (2027-01-02) |
+| 10 | LEFT JOIN | 3.5 | `ch03_p37_left_join.png` a `ch03_p40_left_join.png` | **No jogo** (2027-01-02) |
+| 11 | JOIN que multiplica linhas | 3.6 | `ch03_p41_join_fanout.png` a `ch03_p44_join_fanout.png` | **No jogo** (2027-01-02) |
+| 12 | CASE | 3.6 | `ch03_p45_case.png` a `ch03_p48_case.png` | **No jogo** (2027-01-02) |
+| 13 | Datas em SQL | 3.7 | `ch03_p49_sql_dates.png` a `ch03_p52_sql_dates.png` | **No jogo** (2027-01-02) |
+| 14 | Subconsulta | 3.7 | `ch03_p53_subquery.png` a `ch03_p56_subquery.png` | **No jogo** (2027-01-02) |
+| 15 | Chave única | 3.8 | `ch03_p57_create_key.png` a `ch03_p60_create_key.png` | **No jogo** (2027-01-02) |
 
 **Folha pronta** quer dizer: gerada, conferida e guardada em `art/raw/manga_panels/`. O corte em 4 quadros entra no jogo junto com o episódio que usa a folha, para o pacote não crescer antes da hora.
 
@@ -229,12 +229,12 @@ Pasta final: `game/images/backgrounds/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `pixelneko_archive.png` | Arquivo da Íris | 3.2, depois 4.4, 5.2 e 6.4 | `game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
-| `pixelneko_archive_night.png` | Arquivo da Íris, à noite | 7.4 e final C | a versão de dia, depois de aprovada | Essencial | Falta |
-| `pixelneko_gift_storage.png` | Depósito de brindes | 3.3 | `game/images/backgrounds/pixelneko_data_room.png` | Bom ter | Falta |
-| `street_bus_stop.png` | Calçada e ponto de ônibus, fim de tarde | 3.6, 6.2 e semana final | `game/images/backgrounds/corner_bakery.png`<br>`game/images/backgrounds/pixelneko_lobby.png` | Essencial | Falta |
-| `street_bus_stop_rain.png` | Calçada, chuva à noite | Bond da Maya, Rank 3, e final D | a versão de fim de tarde, depois de aprovada | Essencial | Falta |
-| `pixelneko_lobby_blank.png` | Lobby de dia, telão apagado | 3.8, 4.1, 6.3, 7.5 e último quadro | `game/images/backgrounds/pixelneko_lobby.png`<br>`game/images/backgrounds/pixelneko_lobby_blank_night.png` | Essencial | Falta |
+| `pixelneko_archive.png` | Arquivo da Íris | 3.2, depois 4.4, 5.2 e 6.4 | `game/images/backgrounds/pixelneko_data_room.png` | Essencial | **Gerado** |
+| `pixelneko_archive_night.png` | Arquivo da Íris, à noite | 7.4 e final C | a versão de dia, depois de aprovada | Essencial | **Gerado** |
+| `pixelneko_gift_storage.png` | Depósito de brindes | 3.3 | `game/images/backgrounds/pixelneko_data_room.png` | Bom ter | **Gerado** |
+| `street_bus_stop.png` | Calçada e ponto de ônibus, fim de tarde | 3.6, 6.2 e semana final | `game/images/backgrounds/corner_bakery.png`<br>`game/images/backgrounds/pixelneko_lobby.png` | Essencial | **Gerado** |
+| `street_bus_stop_rain.png` | Calçada, chuva à noite | Bond da Maya, Rank 3, e final D | a versão de fim de tarde, depois de aprovada | Essencial | **Gerado** |
+| `pixelneko_lobby_blank.png` | Lobby de dia, telão apagado | 3.8, 4.1, 6.3, 7.5 e último quadro | `game/images/backgrounds/pixelneko_lobby.png`<br>`game/images/backgrounds/pixelneko_lobby_blank_night.png` | Essencial | **Gerado** |
 
 ### Estilo de cenário
 
@@ -310,8 +310,8 @@ Pasta final: `game/images/cg/`. Tamanho final: 1920x1080, PNG.
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `ch03_cg1.png` | O chão de barbante | 3.4, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_meeting_room.png` | Bom ter | Falta |
-| `ch03_cg2.png` | Quem assina, conserta | 3.6, cenas 3 e 4 | `tools/masters/yara_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | Falta |
+| `ch03_cg1.png` | O chão de barbante | 3.4, cena 3 | `tools/masters/yara_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_meeting_room.png` | Bom ter | **Gerado** |
+| `ch03_cg2.png` | Quem assina, conserta | 3.6, cenas 3 e 4 | `tools/masters/yara_master.jpg`<br>`tools/masters/iris_master.jpg`<br>`tools/masters/lia_master.jpg`<br>`game/images/characters/visitor_back.png`<br>`game/images/backgrounds/pixelneko_data_room.png` | Essencial | **Gerado** |
 
 ### Estilo de ilustração
 
@@ -351,8 +351,8 @@ Pasta final: `game/images/props/`. Tamanho final: PNG com fundo transparente, 40
 
 | Arquivo final | O que é | Onde aparece | Referência para anexar | Prioridade | Situação |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `badge_plain.png`<br>`badge_label.png`<br>`badge_junior.png` | Crachá provisório (3 estados) | 3.2 até o último quadro | `game/images/characters/visitor_back.png` | Essencial | Falta |
-| `labelled_mug.png` | Caneca etiquetada | 3.2, final C e último quadro | nenhuma | Bom ter | Falta |
+| `badge_plain.png`<br>`badge_label.png`<br>`badge_junior.png` | Crachá provisório (3 estados) | 3.2 até o último quadro | `game/images/characters/visitor_back.png` | Essencial | **Gerado** |
+| `labelled_mug.png` | Caneca etiquetada | 3.2, final C e último quadro | nenhuma | Bom ter | **Gerado** |
 
 ### Estilo de objeto
 
