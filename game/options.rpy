@@ -64,6 +64,7 @@ init python:
     build.classify("HANDOFF.md", None)
     build.classify("CLAUDE.md", None)
     build.classify("dist/**", None)
+    build.classify("old-game/**", None)
     build.classify("art/**", None)
     build.classify(".pre-commit-config.yaml", None)
     build.classify("pyproject.toml", None)
